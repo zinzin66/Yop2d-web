@@ -1,7 +1,7 @@
 # Demandes des utilisateurs (Discord, testeurs)
 
 Liste à relire facilement. Le détail technique est dans le `CLAUDE.md` du moteur (dépôt privé `yop2d-moteur`).
-Mise à jour : 05/11/2026.
+Mise à jour : 28/11/2026.
 
 ## Encore ouvert
 - **Abandon d'Android 7 (décision du 05/11/2026)** : trop lent pour un moteur avec des effets, aucun testeur ne l'a. Côté moteur : `minSdk` 26 dans le même build que PostHog (consignes dans `Doc/STATISTIQUES_POSTHOG.md`, dépôt privé). Les joueurs sur Android 7 gardent leur version actuelle, sans nouvelles mises à jour. **Côté site, À FAIRE LE JOUR DE LA PUBLICATION** (pas avant, car la version Play actuelle accepte encore Android 7) : remplacer « Android 7+ » par « Android 8+ » dans l'accueil (`outils/accueil/<langue>.json`, 9 langues, et `generer_accueil.py`), les FAQ, `llms.txt` (relancer `generer_accueil.py`), la page testeurs, `CLAUDE.md` (« Faits à respecter ») ; et, à la main par l'utilisateur : fiche Google Play et page itch.io. Publier la mise à jour avec un **déploiement progressif** (20 à 50 % des joueurs puis 100 %) et regarder *Android vitals* de la console.
@@ -139,3 +139,16 @@ Décision à prendre par l'utilisateur. Rien n'est commencé.
   - Variante possible : kit payant à sa sortie, gratuit quelques mois plus tard.
   - Next ouvre déjà les 32 exemples actuels : un kit 2D fait maintenant marchera aussi dans Next. Préparer 1 ou 2 kits avant la sortie.
   - À faire aussi sans attendre (rien à coder) : page de dons (Ko-fi ou « soutenir » sur itch.io).
+
+## À faire dans Yop2D Next (plus tard)
+Liste des chantiers notés pour Next (le dépôt de Next n'est pas ouvert depuis les sessions du site : à recopier dans son `SUITE.md`).
+- **Grille de tuiles isométrique (et hexagonale) dans l'éditeur de tuiles** (noté le 28/11/2026). Dans le moteur actuel, le nœud
+  « Forme de la grille » (carrée / hexagones / isométrique, 12/11/2026, `FormeGrille.java`) range bien la grille en losanges ou en
+  hexagones pour les chemins, les cases accessibles, le brouillard, les attaques, colonne / ligne touchée. MAIS l'éditeur de tuiles
+  peint toujours en CARRÉS : pour un décor iso il faut poser les images une par une (exemples Dungeon walk, Crypt key, Ruins maze).
+  À faire dans Next : 1) un éditeur de tuiles qui peint directement en losanges (iso 2:1, comme le pack « ruines » : case 128 x 64)
+  et en hexagones ; 2) l'« ancrage aux pieds » (un objet ou un mur plus haut que sa case dépasse vers le haut, ordre d'affichage selon
+  la position) ; 3) un MODÈLE « grille isométrique » pour débutants (il n'en existe aucun aujourd'hui) puis un guide sur le site.
+  Projet de test du moteur actuel : `tests/grilles_test.zip` (pion, 2 murs, boutons Carrée / Hexagones / Isométrique ; demande une
+  version de test du 15/11/2026 ou plus récente, pas la 1.0.1254 de Google Play). Pas encore testé sur tablette.
+  Lien avec les kits payants : le kit « donjon en vue isométrique » profiterait directement de cet éditeur.
