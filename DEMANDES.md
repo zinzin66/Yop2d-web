@@ -120,3 +120,22 @@ Idée de l'utilisateur : refaire Yop2D (« nouveau Yop2D ») en rassemblant des 
 Décision à prendre par l'utilisateur. Rien n'est commencé.
 
 **Essai fait le 16/11/2026 : les jeux de Yop2D tournent sur PC avec le MÊME code.** Au lieu de libGDX, Claude a écrit une petite « couche PC » qui fournit sur ordinateur les outils d'Android que le moteur appelle (dessin, images, texte, toucher, minuteries, fenêtre, réglages enregistrés). Le moteur n'est PAS modifié. Les **32 exemples du site** (Bounce, histoires, Nexus UI, tactique, tower defense, filtres, iso…) se lancent sans erreur dans une fenêtre PC, à environ 60 images par seconde. Code : branche `essai-pc` du dépôt du moteur, dossier `pc/` (mode d'emploi `pc/LISEZMOI.md`). Manque encore : le son, le dessin des fenêtres faites avec les widgets d'Android (boutons, listes, textes de l'interface) donc **l'éditeur**, et un programme à installer (.exe). Prochaine étape proposée : dessiner ces widgets pour ouvrir l'éditeur sur PC.
+
+## Organisation et kits payants (décision de l'utilisateur, 28/11/2026)
+- **Yop2D actuel** (Google Play) : corrections de bugs seulement. **Yop2D Next** (dépôt privé `zinzin66/yop2d-next`, 2D + 3D) :
+  l'obligatoire d'abord (statistiques PostHog et garde-fous « appareil pas assez puissant » en premier), puis les petits plus.
+  Détails : `PLAN.md` et `GARDE_FOUS.md` de Next. Estimation (pas une promesse) : version stable vers mi-février / mars 2027.
+- Le jour où Next remplace l'appli sur Google Play : le site passe de « moteur 2D » à « 2D et 3D » (accueil 10 langues, comparatif,
+  FAQ, llms.txt, llms-full.txt), configuration conseillée pour la 3D écrite clairement, page confidentialité (nouveaux signaux).
+- **Kits payants** pour couvrir les frais (objectif ~100 € par mois) : des JEUX COMPLETS prêts à transformer (pas des coquilles vides :
+  les modèles gratuits jouent déjà ce rôle). Contenu : projet zip, jeu fini (niveaux, écran titre, pause, sons, score), noms clairs,
+  nœuds rangés, fiche « comment le transformer », images CC0 seulement.
+  - Premiers kits proposés : plateforme (10 niveaux, boss), tower defense, visual novel court, donjon en vue isométrique ;
+    puis 1 ou 2 kits 3D, mis en vente LE JOUR de la sortie de Next (jamais avant : l'acheteur ne pourrait pas les ouvrir).
+  - Vente sur **itch.io** (prix libre, minimum 2-3 €). **Rien de payant ni aucun lien vers la vente dans l'application**
+    (règle Google Play : achat dans l'appli = système de paiement de Google obligatoire).
+  - Règles : tout ce qui sert à APPRENDRE reste gratuit (guides, modèles, exemples, packs actuels) ; écrire que les projets sont
+    fabriqués avec l'aide d'une IA et vérifiés par l'utilisateur ; jamais d'images Breezy, Rachel Chen, Potat0Master.
+  - Variante possible : kit payant à sa sortie, gratuit quelques mois plus tard.
+  - Next ouvre déjà les 32 exemples actuels : un kit 2D fait maintenant marchera aussi dans Next. Préparer 1 ou 2 kits avant la sortie.
+  - À faire aussi sans attendre (rien à coder) : page de dons (Ko-fi ou « soutenir » sur itch.io).
