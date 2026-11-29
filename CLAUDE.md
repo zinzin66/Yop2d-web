@@ -59,6 +59,7 @@ du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026)
   Depuis le 02/10/2026, le zip publié s'appelle `<id>-<version>.zip` (le cache du site, ~10 min, servait l'ancien zip
   sous le même nom) : les générateurs du moteur écrivent `<id>.zip`, `generer_exemples.py` le renomme et efface les
   versions précédentes. Un exemple modifié SANS changer sa `version` ne sera pas retéléchargé.
+- `modeles/` : **modèles de projet pour Yop2D Next** (depuis le 29/11/2026 : Next ne les embarque pas). `python3 outils/generer_modeles.py <clone du moteur>` lit `app/src/editeur/assets/modeles/` du moteur (branche `mise-a-jour-1-0`) et écrit `modeles/<id>-<empreinte>.zip` (projet + images/sons/polices de la bibliothèque utilisés + `modele_textes.json`, les textes `{{t:cle}}` en 9 langues), `<id>.png`, `modeles.json` (catégories + 59 modèles ; modèles « guide » sautés). Relancer après un changement des modèles du moteur.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
   `packs/LISEZMOI.md`). `python3 outils/generer_packs.py` fabrique `packs/<id>-<empreinte>.zip`, `packs/<id>.png` et
