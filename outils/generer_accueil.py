@@ -290,7 +290,7 @@ def nombre_noeuds():
     for nom in os.listdir(dossier):
         if nom.endswith(".json"):
             with open(os.path.join(dossier, nom), encoding="utf-8") as f:
-                total += len(json.load(f)["noeuds"])   # tous les nœuds (ceux d'une version récente portent « version minimale »)
+                total += len([n for n in json.load(f)["noeuds"] if not n.get("next")])   # sans ceux de Yop2D Next ; tous les nœuds (ceux d'une version récente portent « version minimale »)
     return total
 
 
@@ -807,11 +807,13 @@ def llms(t):
             versions_nv = bool(json.load(f).get("noms_en"))
     if versions_nv:
         lignes += ["Nodes marked \"[from version N]\" need Yop2D version N or newer (N = the last number of the version, e.g. 1.0.1262). If the user's version is older, tell them to update Yop2D. A newer version works.", ""]
+    if os.path.exists(chemin_nv) and json.load(open(chemin_nv, encoding="utf-8")).get("next_seulement"):
+        lignes += ["Nodes marked \"[Next version only]\" exist only in Yop2D Next, the new 2D + 3D version of Yop2D (now in testing, coming soon), not in the current Google Play version. Say so clearly when you suggest one.", ""]
     for nom in sorted(os.listdir(dossier)):
         if nom.endswith(".json"):
             with open(os.path.join(dossier, nom), encoding="utf-8") as f:
                 cat = json.load(f)
-            lignes.append(f"- {cat['categorie']}: " + "; ".join(n["nom"] + (f" [from version {n['nouveau']}]" if n.get("nouveau") else "") + (" [Yop2D Next only, coming soon]" if n.get("next") else "") for n in cat["noeuds"]))
+            lignes.append(f"- {cat['categorie']}: " + "; ".join(n["nom"] + (f" [from version {n['nouveau']}]" if n.get("nouveau") else "") + (" [Next version only]" if n.get("next") else "") for n in cat["noeuds"]))
     lignes += ["", "## Comparison with other engines", "", comp["intro"], ""]
     for ligne in comp["lignes"]:
         lignes.append(f"- {ligne[0]}: " + "; ".join(f"{c}: {v}" for c, v in zip(comp["colonnes"][1:], ligne[1:])))
