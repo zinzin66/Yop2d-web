@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>どうやるの？ | Yop2D Next</title>
+<meta name="description" content="Yop2D Next の「どうやるの？」かんたんレシピ（コードなし）：スライダー、スコア、シーン切り替え…検索つき。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ja/comment-faire.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/comment-faire.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/comment-faire.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/comment-faire.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/comment-faire.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/comment-faire.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/comment-faire.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/comment-faire.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/comment-faire.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/comment-faire.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/comment-faire.html">
+<style>
+:root{--fond:#121821;--carte:#1e2635;--bord:#2e3a52;--texte:#e8ecf2;--gris:#9aa6b8;--neon:#4cc9f0;--or:#f2c46b}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--fond:#f4f6fa;--carte:#fff;--bord:#d6dce8;--texte:#1b2230;--gris:#5b6578;--neon:#0f7fae;--or:#9a6a00}}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font-family:Inter,system-ui,sans-serif;line-height:1.45}
+header{background:var(--carte);border-bottom:1px solid var(--bord);padding:18px 16px 16px}
+.w{max-width:720px;margin:0 auto}a{color:var(--neon)}header a{text-decoration:none;font-size:15px}
+h1{font-size:26px;margin:8px 0 2px}.sous{color:var(--gris);margin:0 0 14px}
+.cherche{width:100%;font-size:18px;padding:13px 14px 13px 44px;border-radius:14px;border:2px solid var(--neon);background:var(--fond);color:var(--texte);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239aa6b8' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:14px center}
+html[dir="rtl"] .cherche{padding:13px 44px 13px 14px;background-position:calc(100% - 14px) center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--bord);border-radius:20px;padding:8px 14px;font-size:15px;color:var(--texte);background:var(--carte);cursor:pointer;font-family:inherit}
+.chip.on{border-color:var(--neon);color:var(--neon)}
+main{padding:0 16px 30px}.sec{color:var(--or);font-weight:700;margin:18px 0 6px;font-size:16px}
+.carte{display:flex;align-items:center;gap:12px;margin:8px 0;background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:13px 14px;
+ color:var(--texte);text-decoration:none}.carte:hover{border-color:var(--neon)}
+.ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;background:var(--fond)}
+.carte b{font-size:16px;display:block}.carte small{color:var(--gris);font-size:13px}.fl{margin-inline-start:auto;color:var(--gris);font-size:22px}
+.carte.bientot{opacity:.55}.compte,.note{color:var(--gris);font-size:14px;text-align:center;margin:16px 0}
+footer{color:var(--gris);font-size:14px;text-align:center;padding:20px 16px;border-top:1px solid var(--bord)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="../../ja/index.html">← Yop2D</a> · <a href="index.html">すべてのガイド</a>
+<h1>どうやるの？</h1>
+<p class="sous">Yop2D Next のかんたんレシピ</p>
+<input id="q" class="cherche" type="search" placeholder="何をしたい？（スライダー、スコア、メニュー…）" autocomplete="off" aria-label="何をしたい？（スライダー、スコア、メニュー…）">
+</div></header>
+<div class="w"><nav class="chips"><button class="chip on" data-t="">すべて</button><button class="chip" data-t="interface">🎛 UI</button><button class="chip" data-t="score">⭐ スコアとライフ</button><button class="chip" data-t="scenes">🎬 シーンとメニュー</button></nav>
+<main><section data-theme="interface"><div class="sec">🎛 UI</div><a class="carte" href="faire-curseur.html" data-theme="interface" data-mots="スライダーとその値 スライダーの値を表示するには？ スライダー + テキスト · ノード2つ volume son musique réglage barre valeur slider curseur nombre volumen sonido lautstärke regler suono volume som громкость звук 音量 声音 音 ボリューム الصوت"><span class="ic">🎚</span><span><b>スライダーとその値</b><small>スライダー + テキスト · ノード2つ</small></span><span class="fl">›</span></a><div class="carte bientot" data-theme="interface" data-mots="on / off スイッチ"><span class="ic">🔘</span><span><b>ON / OFF スイッチ</b><small>準備中</small></span></div><div class="carte bientot" data-theme="interface" data-mots="ポーズメニュー"><span class="ic">⏸</span><span><b>ポーズメニュー</b><small>準備中</small></span></div></section><section data-theme="score"><div class="sec">⭐ スコアとライフ</div><a class="carte" href="faire-score.html" data-theme="score" data-mots="スコアを表示する スコアを表示するには？ 変数 + テキスト · ノード3つ points score compteur pièce pièces coin coins counter puntos monedas punkte münzen punti monete pontos moedas очки монеты 分数 积分 金币 点数 コイン 得点 نقاط"><span class="ic">🏆</span><span><b>スコアを表示する</b><small>変数 + テキスト · ノード3つ</small></span><span class="fl">›</span></a><div class="carte bientot" data-theme="score" data-mots="ライフバー"><span class="ic">❤️</span><span><b>ライフバー</b><small>準備中</small></span></div><div class="carte bientot" data-theme="score" data-mots="タイマー"><span class="ic">⏱</span><span><b>タイマー</b><small>準備中</small></span></div></section><section data-theme="scenes"><div class="sec">🎬 シーンとメニュー</div><a class="carte" href="faire-changer-scene.html" data-theme="scenes" data-mots="シーンを切り替えるボタン シーンを切り替えるボタンを作るには？ メニュー → ゲーム · ノード2つ menu niveau level écran bouton jouer play start écran titre nivel pantalla botón ebene bildschirm livello schermata nível tela уровень экран кнопка 关卡 菜单 按钮 レベル 画面 ボタン مستوى زر"><span class="ic">🚪</span><span><b>シーンを切り替えるボタン</b><small>メニュー → ゲーム · ノード2つ</small></span><span class="fl">›</span></a></section>
+<p id="compte" class="compte" aria-live="polite"></p>
+<p class="note">欄に言葉を入れると、合うレシピだけが残ります。</p>
+</main></div>
+<footer>Yop2D · <a href="../../ja/index.html">zinzin66.github.io/Yop2d-web</a></footer>
+<script>const AUCUNE="\u3053\u306e\u8a00\u8449\u306e\u30ec\u30b7\u30d4\u306f\u3042\u308a\u307e\u305b\u3093\u3002\u5225\u306e\u8a00\u8449\u3092\u305f\u3081\u3059\u304b\u3001Discord \u3067\u805e\u3044\u3066\u306d\u3002",UNE="1 \u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f",PLUSIEURS="{n} \u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f";
+const q=document.getElementById('q'),cartes=[...document.querySelectorAll('.carte')],secs=[...document.querySelectorAll('section')],
+ chips=[...document.querySelectorAll('.chip')],compte=document.getElementById('compte');let theme='';
+const sans=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function maj(){const mots=sans(q.value.trim()).split(/\s+/).filter(Boolean);let n=0;
+ cartes.forEach(c=>{const ok=(!theme||c.dataset.theme===theme)&&mots.every(m=>sans(c.dataset.mots).includes(m));c.style.display=ok?'':'none';if(ok&&!c.classList.contains('bientot'))n++});
+ secs.forEach(s=>s.style.display=[...s.querySelectorAll('.carte')].some(c=>c.style.display!=='none')?'':'none');
+ compte.textContent=mots.length?(n===0?AUCUNE:(n===1?UNE:PLUSIEURS.replace('{n}',n))):'';}
+q.addEventListener('input',maj);chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));b.classList.add('on');theme=b.dataset.t;maj()}));
+</script>
+</body>
+</html>

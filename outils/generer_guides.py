@@ -132,10 +132,19 @@ FICHE_NEXT = {
 }
 
 
+# lien vers la page « Comment faire ? » (outils/generer_comment_faire.py) : en tête de « Tous les guides » et sur chaque fiche
+COMMENT_FAIRE = {"fr": "Comment faire ? Toutes les fiches courtes, avec une recherche", "en": "How do I…? All short recipes, with a search",
+                 "es": "¿Cómo se hace? Todas las fichas cortas, con buscador", "de": "Wie geht das? Alle kurzen Anleitungen, mit Suche",
+                 "it": "Come si fa? Tutte le schede brevi, con ricerca", "pt": "Como fazer? Todas as fichas curtas, com busca",
+                 "ru": "Как сделать? Все короткие инструкции, с поиском", "zh": "怎么做？所有简短教程，可搜索",
+                 "ja": "どうやるの？かんたんレシピ全部（検索つき）", "ar": "كيف أفعل؟ كل البطاقات القصيرة، مع بحث"}
+
+
 def bandeau_version(src, langue):
     """Bandeau « Demande la version N ou plus récente » si le guide porte "depuis": N (build du premier build qui contient la fonction)."""
     if src.get("next"):
-        return f'<p class="depuis">ℹ️ {html.escape(FICHE_NEXT[langue])}</p>\n'
+        return (f'<p class="depuis">ℹ️ {html.escape(FICHE_NEXT[langue])}</p>\n'
+                f'<p>🔍 <a href="comment-faire.html">{html.escape(COMMENT_FAIRE[langue])}</a></p>\n')
     depuis = src.get("depuis")
     if not depuis:
         return ""
@@ -381,6 +390,7 @@ def page_tous(langue, sources):
 <p class="langues">{langues_liens}</p>
 </header>
 <main>
+<p class="depuis">🔍 <a href="comment-faire.html"><b>{html.escape(COMMENT_FAIRE[langue])}</b></a></p>
 <p>{html.escape(intro)}</p>
 {chr(10).join(cartes)}
 <div class="nav">
