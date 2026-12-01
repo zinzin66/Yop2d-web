@@ -811,7 +811,7 @@ def llms(t):
         if nom.endswith(".json"):
             with open(os.path.join(dossier, nom), encoding="utf-8") as f:
                 cat = json.load(f)
-            lignes.append(f"- {cat['categorie']}: " + "; ".join(n["nom"] + (f" [from version {n['nouveau']}]" if n.get("nouveau") else "") for n in cat["noeuds"]))
+            lignes.append(f"- {cat['categorie']}: " + "; ".join(n["nom"] + (f" [from version {n['nouveau']}]" if n.get("nouveau") else "") + (" [Yop2D Next only, coming soon]" if n.get("next") else "") for n in cat["noeuds"]))
     lignes += ["", "## Comparison with other engines", "", comp["intro"], ""]
     for ligne in comp["lignes"]:
         lignes.append(f"- {ligne[0]}: " + "; ".join(f"{c}: {v}" for c, v in zip(comp["colonnes"][1:], ligne[1:])))

@@ -189,6 +189,28 @@ NOTICE = {
 }
 
 
+# Nœuds qui n'existent que dans Yop2D Next, pas encore public (liste "next_seulement" de nouveautes.json, à vider à la sortie).
+NOTICE_NEXT = {
+    "fr": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle.",
+    "en": "Only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version.",
+    "es": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual.",
+    "de": "Nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht.",
+    "it": "Solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale.",
+    "pt": "Só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual.",
+    "ru": "Только в Yop2D Next, новой 2D + 3D версии Yop2D (скоро): этого узла ещё нет в текущей версии.",
+    "zh": "仅在 Yop2D Next 中提供，这是 Yop2D 新的 2D + 3D 版本（即将推出）：当前版本中还没有这个节点。",
+    "ja": "Yop2D Next（Yop2D の新しい 2D + 3D 版、近日公開）のみ：このノードは現在のバージョンにはまだありません。",
+    "ar": "فقط في Yop2D Next، الإصدار الجديد ثنائي وثلاثي الأبعاد من Yop2D (قريبًا): هذه العقدة غير موجودة بعد في الإصدار الحالي.",
+}
+
+
+def lire_next_seulement():
+    chemin = os.path.join(RACINE, "aide", "source", "nouveautes.json")
+    if not os.path.exists(chemin):
+        return set()
+    return set(json.load(open(chemin, encoding="utf-8")).get("next_seulement", []))
+
+
 def lire_nouveautes():
     """Renvoie (build par défaut, {nom anglais du nœud: build minimal}).
     nouveautes.json : "noms_en" = liste (tous au même build "depuis") ou dictionnaire {nom: build}."""
@@ -252,6 +274,7 @@ def main():
             ordre_categories.append(n["categorie"])
 
     depuis, nouveaux_en = lire_nouveautes()
+    next_seulement = lire_next_seulement()
     manques = []
     for l in LANGUES:
         dossier = os.path.join(RACINE, "aide", "noeuds", l)
@@ -287,6 +310,9 @@ def main():
                     version = nouveaux_en[tr.get(n["cle_nom"], "en")]
                     entree["nouveau"] = version
                     entree["role"] = NOTICE[l].format(v=version) + (" " + entree["role"] if entree.get("role") else "")
+                if n["id"] in next_seulement:
+                    entree["next"] = True
+                    entree["role"] = NOTICE_NEXT[l] + (" " + entree["role"] if entree.get("role") else "")
                 liste.append(entree)
             slug = re.sub(r"[^a-z0-9]+", "-", cat.replace("cat_", "")).strip("-")
             with open(os.path.join(dossier, f"{i:02d}-{slug}.json"), "w", encoding="utf-8") as f:
