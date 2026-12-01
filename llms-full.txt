@@ -292,6 +292,83 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - The movement editor in pictures: The steps, the duration, the easing and the top buttons, explained. (https://zinzin66.github.io/Yop2d-web/guides/en/interface-mouvement.html)
 - The Blueprint in pictures: Every button of the top bar and every part of the node screen, explained. (https://zinzin66.github.io/Yop2d-web/guides/en/interface-blueprint.html)
 - Getting help from an AI: The right file, a ready-made message and what to give it. (https://zinzin66.github.io/Yop2d-web/guides/en/aide-ia.html)
+- A slider and its value: A slider to drag and a text that shows its value (0 to 100). (https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html)
+- Show a score: A score variable that goes up and a text that shows it on screen. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-score.html)
+- A button that changes scene: A menu screen with a Play button that opens the game scene. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-changer-scene.html)
+
+## How-to recipes (Yop2D Next)
+
+Short recipes for common tasks, with the exact object names, Inspector settings and nodes of Yop2D Next (the new 2D + 3D version). Follow them step by step.
+
+### How to make a button that changes scene?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-changer-scene.html)
+A menu screen with a Play button that opens the game scene. A scene = one screen of your game (menu, level 1, ending…).
+Step 1: two scenes:
+1. In the left panel, Scene tab, SCENES section: the first scene in the list (★) is where the game starts. It will be the menu.
+2. Tap New scene and call it Game. Put whatever you like in it (a background, a character…).
+Step 2: the button:
+1. Tap the first scene in the list to go back to the menu.
+2. Tap Object → Interactive → Button with text, in the middle of the screen.
+3. Name it play and type Play in its Text line.
+Step 3: the nodes:
+1. Open the Blueprint (the one of the menu scene).
+2. On Object Click: Object play.
+3. Go to scene: Scene Game.
+4. Connect the two nodes.
+The nodes:
+Nodes: On Object Click (play) → Go to scene (Game)
+Try it:
+From the menu scene, tap Play, then the game's Play button: the Game scene opens.
+Tip: Each scene has its own Blueprint: the button's nodes go in the Blueprint of the scene that contains the button (the menu).
+Tip: For an effect (circle, star, curtain…): use Go to scene with a transition instead.
+
+### How to show a slider's value?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html)
+A slider the player drags (for example the volume), and a text that shows its value. Two objects, two nodes.
+Step 1: the slider:
+1. Tap Object at the top of the editor, category Interface elements, then Slider.
+2. In the Inspector, type its name at the very top: volume.
+3. Still in the Inspector: Minimum value 0, Maximum value 100, Starting value 50.
+Step 2: the text:
+1. Tap Object → Texts → Text, and place it under the slider.
+2. Name it volume_label and type 50 in its Text line (the starting value).
+Step 3: the nodes:
+1. Open the Blueprint.
+2. Add When an interface element changes and choose the Object volume: it fires when the player lets go of the slider.
+3. Add Modify Text, Object volume_label, and type in New text: `=volume.progression`.
+4. Connect the two nodes.
+The nodes:
+Nodes: When an interface element changes (volume) → Modify Text (volume_label · =volume.progression)
+Try it:
+Tap Play, drag the slider and let go: the text shows its value, a whole number between 0 and 100.
+Tip: `=volume.progression` means: the value of the volume object. It also works for a switch or a checkbox (0 or 1).
+Tip: To see the text change while dragging, replace the event with Every frame.
+Tip: To keep the value in a variable (and use it elsewhere): the slider's Element style… button, Variable that receives the value (optional) line → New variable…
+
+### How to show a score?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-score.html)
+A score that goes up and shows on screen. To try it, a +1 button gives points; then you replace it with a coin to collect.
+Step 1: the score variable:
+1. In the left panel, Scene tab, GAME VARIABLES section: tap New variable.
+2. Name (no spaces): score; Type: Whole number; Starting value: 0. Then Apply.
+Step 2: the score text:
+1. Tap Object → Texts → Text, place it at the top of the screen.
+2. Name it score_label and type 0 in its Text line.
+Step 3: a button to earn points:
+1. Tap Object → Interactive → Button with text.
+2. Name it plus and type +1 in its Text line.
+Step 4: the nodes:
+1. Open the Blueprint.
+2. On Object Click: Object plus.
+3. Add to Variable: variable score, Value to add 1.
+4. Modify Text: Object score_label, New text `=score`.
+5. Connect the three nodes in this order.
+The nodes:
+Nodes: On Object Click (plus) → Add to Variable (score · + 1) → Modify Text (score_label · =score)
+Try it:
+Tap Play, then the +1 button several times: the score shows 1, 2, 3…
+Tip: `=score` means: the value of the score variable. You can write `=score * 10` to count 10 points per coin.
+Tip: For a real coin to collect: replace On Object Click with If object touches Tag (see the Coins and score guide).
 
 ## Node names in every language
 
