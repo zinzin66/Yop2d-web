@@ -79,6 +79,11 @@
       "exemple": "the spear (piercing 40) against heavy cavalry; the archer on the hill (height +15%)."
     },
     {
+      "nom": "Hit zone (fighting)",
+      "schema": "<b>Inputs:</b> Object, Who gets hit (tag of the target or its zones), Distance in front of the character (px), Zone width (px), Zone height (px), Start of the hit (seconds after the node), How long the zone is active (seconds), Damage taken off the target's life, Knockback: the target is pushed by (px), Vertical offset (px, negative = higher), Damage by zone hit (e.g. head=150, legs=70), Hit several targets at once, Direction of the hit, Show the zone in game (to adjust it) &nbsp;→&nbsp; <b>Outputs:</b> Hit / Missed",
+      "role": "For fighting games: makes an invisible zone appear IN FRONT of the object that hits, after a short delay, and keeps it active for a short moment. Any object with the chosen tag that enters the zone is hit (only once per hit): its “life” goes down (see “Give a unit sheet”) and it is pushed back. If the target is a character with CHILD zones (head, body, legs, each with its own tag), “Damage by zone hit” (e.g. head=150, legs=70) changes the damage, and “the involved object” is the character that was hit. Outputs “Hit” (once) and “Missed” (at the end, if nobody was hit). Example: Punch button → “Play animation” attack → Hit zone (start 0.12 s, duration 0.12 s); “Hit” → “Hit stop” and a sound. Tick “Show the zone in game” to adjust the size."
+    },
+    {
       "nom": "Apply data (unit, weapon)",
       "schema": "<b>Inputs:</b> Object, Name in donnees.txt (e.g. Knight) &nbsp;→&nbsp; <b>Outputs:</b> Found / Not found",
       "role": "Gives object A every value of a unit or weapon written in the donnees.txt file (Assets → Dialogues, or assets_ludexa/Textes/donnees.txt): health, attack, defense, movement, range, price… and its tags. One line is enough: “unite Knight: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=cavalry heavy”. You rebalance the game by editing the file, without touching the nodes. Exits “Found” / “Not found”. The file can also hold “arme Sword: attaque=5”, “etat Poison: duree=3, degats=2”, “regle: spear > cavalry = 150” (an attacker tagged spear deals 150% to a target tagged cavalry, applied automatically by “Attack”) and tile heights.",
@@ -184,6 +189,11 @@
       "schema": "<b>Inputs:</b> Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells) &nbsp;→&nbsp; <b>Outputs:</b> Target found / No target",
       "role": "Object A looks among the objects that carry one of the requested tags for those WITHIN ITS RANGE (same shapes as “Show reachable cells”), then picks one: the closest, the one with the least or the most health, or the lowest / highest value of a statistic. “Target found” output: it becomes “the involved object” (for Attack, Go to…). “No target” output: nobody in range. Perfect for the intelligence of a monster or a turret.",
       "exemple": "a monster: “Choose a target” (tag “hero”, the closest, range =monster.range), then “Attack” on “Target found”."
+    },
+    {
+      "nom": "Grid shape (hexagons, isometric)",
+      "schema": "<b>Inputs:</b> Cell shape, Cell width in pixels (0 = automatic), Cell height in pixels (0 = automatic), Corner of cell 0,0: x position, Corner of cell 0,0: y position, Number of columns (0 = grid without edges), Number of rows (0 = grid without edges)",
+      "role": "Changes the SHAPE of the whole game's grid: \"square\" (as before), \"hexagons\" (6 neighbors, offset columns) or \"isometric\" (diamond cells, angled view). Place it under \"At start\". After that, ALL grid nodes adapt: “Show reachable cells”, “Go to the cell (path)”, “Move the piece one cell” (with its 4 diagonals), “Place on a cell (column, row)”, paths, range, “Attack”, turns. Column / row numbers stay the same (0, 1, 2…); the green nodes \"Touched column\" / \"Touched row\" give the right cell. To draw the map, place your cell images (hexagons or diamonds); a \"Tile layer\" can serve as an invisible data map (terrain, walls): same cell number. Cell width / height: in pixels (0 = automatic)."
     },
     {
       "nom": "Fill the grid",

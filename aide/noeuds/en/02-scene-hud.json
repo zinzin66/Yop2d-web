@@ -163,6 +163,11 @@
       "exemple": "100 ms when the player gets hit."
     },
     {
+      "nom": "Show an alert window",
+      "schema": "<b>Inputs:</b> Title, Message, Button text, Pause the game while it is shown",
+      "role": "Shows a window with a title, a message and a button (OK). The game can pause meanwhile; what follows starts when the player taps the button."
+    },
+    {
       "nom": "Save state",
       "role": "Remembers the state of the scene (objects and variables) and the global variables, like a save point.",
       "exemple": "a checkpoint flag in the middle of the level."
@@ -174,15 +179,55 @@
     },
     {
       "nom": "Save variables to a file",
-      "schema": "<b>Inputs:</b> Save name, Variables (empty = all)",
+      "schema": "<b>Inputs:</b> Save name, Variables (empty = all), Also object variables (life, attack…)",
       "role": "Writes the values of your variables (global ones and the scene's) to a file on the device, so they are still there when the player closes and reopens the game. “Save name” lets you keep several games. Leave “Variables” empty to keep everything, or type names separated by commas (score, lives). Unlike “Save state”, it survives closing the game.",
       "exemple": "When the player scores: “Add to Variable” on “score”, then “Save variables to a file”. The score is written to the file at every point."
     },
     {
       "nom": "Load variables from a file",
-      "schema": "<b>Inputs:</b> Save name, Variables (empty = all) &nbsp;→&nbsp; <b>Outputs:</b> Loaded / No save found",
+      "schema": "<b>Inputs:</b> Save name, Variables (empty = all), Also object variables (life, attack…) &nbsp;→&nbsp; <b>Outputs:</b> Loaded / No save found",
       "role": "Brings back the values written by “Save variables to a file” (same save name). Every variable that still exists gets its saved value back. Output “Loaded” when it worked, “No save found” on the very first game. Often placed right after “At start”.",
       "exemple": "Right after “On Start”: “Load variables from a file”, then “Set a property” to show the score that was found."
+    },
+    {
+      "nom": "Delete a save",
+      "schema": "<b>Input:</b> Save name (* = all)",
+      "role": "Deletes a slot written by “Save variables to a file” (same “Save name”). Handy for “New game” or to erase the player's data. Write * instead of the name to delete ALL saves of this game. If the slot does not exist, nothing happens."
+    },
+    {
+      "nom": "If a save exists",
+      "schema": "<b>Input:</b> Save name &nbsp;→&nbsp; <b>Outputs:</b> True / False",
+      "role": "Tells whether a save already exists (same “Save name” as “Save variables to a file”) without loading anything. “True” output if there is one, “False” otherwise. For example to show or hide the “Continue” button of a menu."
+    },
+    {
+      "nom": "Change 3D quality",
+      "schema": "<b>Input:</b> Level",
+      "role": "Changes the quality level of 3D scenes for the player (Low, Medium, High, or Automatic = your settings), right away and for their next games. Connect it to the buttons of your options menu."
+    },
+    {
+      "nom": "Cinema camera (3D)",
+      "schema": "<b>Inputs:</b> Object, Duration (seconds), Distance (meters), Height (meters), The hero waits",
+      "role": "A small movie scene: the camera goes to look at the chosen object (a door opening, a boss arriving) for the duration, then comes back to the hero. The next nodes start afterwards. The hero waits meanwhile (unless “The hero waits” = no)."
+    },
+    {
+      "nom": "Enable / disable an element",
+      "schema": "<b>Inputs:</b> Object, The element becomes",
+      "role": "Greys out an interface element (it no longer reacts to the finger) or makes it usable again. Also works for an ordinary touchable object. Example: “Buy” disabled while coins < 10."
+    },
+    {
+      "nom": "Change the choices of a list",
+      "schema": "<b>Inputs:</b> Object, The choices (separated by commas), Choice shown (0 = the 1st, -1 = no change)",
+      "role": "Replaces the choices of a drop-down list, single choice, tabs, scrolling list or inventory, and can choose which one is shown. Example: choices “Sword, Bow, Staff”, choice shown 0."
+    },
+    {
+      "nom": "3D atmosphere",
+      "schema": "<b>Inputs:</b> Time of day, Fog (0 to 100, empty = no change), Sun strength (0 to 200, empty = no change)",
+      "role": "Changes the atmosphere of the 3D scene during the game: time of day (morning, noon, evening, night), fog, sun strength. For example: night falls when the hero enters the forest. The scene settings come back in the next scene."
+    },
+    {
+      "nom": "Hero 3D camera",
+      "schema": "<b>Inputs:</b> View, Distance (m, 0 = automatic)",
+      "role": "Changes the camera that follows the hero of a 3D scene: behind them, top view, or through their eyes (first person). For example: top view in a dungeon, through their eyes when entering a house."
     }
   ]
 }

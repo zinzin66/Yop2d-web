@@ -18,6 +18,7 @@ import sys
 
 LANGUES = ["fr", "en", "es", "de", "it", "pt", "ru", "zh", "ja", "ar"]
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOMS_NEXT = {}   # noms des événements propres à Yop2D Next : {langue: {clé: nom}}
 
 # Événements écrits en Java : même ordre que RegistreNoeuds.java (clé de nom, classe).
 EVENEMENTS = [
@@ -42,6 +43,13 @@ EVENEMENTS = [
     ("noeud_evenement_local", "NoeudEventPersonnalise"),
     ("noeud_au_clic_action_aventure", "NoeudEventBoutonAction"),
     ("noeud_si_objet_touche_tag", "NoeudEventCollisionTag"),
+    # Propres à Yop2D Next (noms dans aide/source/noeuds_next.json, fabriqué par importer_noeuds_next.py)
+    ("noeud_event_plus_de_vie", "NoeudEventPlusDeVie"),
+    ("noeud_event_heros_tombe", "NoeudEventHerosTombe"),
+    ("noeud_event_attaque_ennemi", "NoeudEventAttaqueEnnemi"),
+    ("noeud_event_video_finie", "NoeudEventVideoFinie"),
+    ("noeud_event_valeur_ui", "NoeudEventValeurUI"),
+    ("noeud_event_champ_valide", "NoeudEventChampValide"),
 ]
 # Cibles et réglages des événements (lus dans les classes Java).
 CIBLES_EVENEMENTS = {
@@ -51,6 +59,8 @@ CIBLES_EVENEMENTS = {
     "NoeudEventSortieZone": ["objet", "objetB"], "NoeudEventSurvolObjet": ["objet"],
     "NoeudEventFinSurvol": ["objet"], "NoeudEventChoc": ["objet"],
     "NoeudEventVariableChange": ["variable"], "NoeudEventCollisionTag": ["objet"],
+    "NoeudEventPlusDeVie": ["objet"], "NoeudEventAttaqueEnnemi": ["objet"], "NoeudEventVideoFinie": ["objet"],
+    "NoeudEventValeurUI": ["objet"], "NoeudEventChampValide": ["objet"],
 }
 REGLAGES_EVENEMENTS = {"NoeudEventPersonnalise": ["Nom de l'événement"], "NoeudEventCollisionTag": ["Tag"]}
 
@@ -88,6 +98,9 @@ def echapper(texte):
 class Traductions:
     def __init__(self, assets, catalogue):
         self.lang = {l: lire_json(os.path.join(assets, f"lang_{l}.json")) for l in LANGUES}
+        for l, noms in NOMS_NEXT.items():
+            for cle, v in noms.items():
+                self.lang[l].setdefault(cle, v)
         self.secours = {}
         # Traductions déclarées dans le catalogue (même logique que CatalogueNoeuds.java).
         for valeur, noms in catalogue.get("libelles", {}).items():
@@ -195,7 +208,20 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     assets = os.path.join(sys.argv[1], "app", "src", "main", "assets")
+    if os.path.exists(os.path.join(sys.argv[1], "donnees", "yop2d", "catalogue_noeuds.json")):
+        assets = os.path.join(sys.argv[1], "donnees", "yop2d")      # clone de Yop2D Next (mêmes fichiers)
     catalogue = lire_json(os.path.join(assets, "catalogue_noeuds.json"))
+    # Nœuds propres à Yop2D Next (3D, vidéo, interface…) : ajoutés au catalogue, noms dans les 10 langues
+    chemin_next = os.path.join(RACINE, "aide", "source", "noeuds_next.json")
+    if os.path.exists(chemin_next):
+        nxt = json.load(open(chemin_next, encoding="utf-8"))
+        deja = {n["cle"] for n in catalogue["noeuds"]}
+        for n in nxt["noeuds"]:
+            if n["cle"] not in deja:
+                catalogue["noeuds"].append(n)
+        for cle, noms in nxt["noms"].items():
+            for l in LANGUES:
+                NOMS_NEXT.setdefault(l, {})[cle] = noms[l]
     tr = Traductions(assets, catalogue)
     descriptions = {}
     for l in LANGUES:

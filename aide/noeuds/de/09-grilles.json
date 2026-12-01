@@ -79,6 +79,11 @@
       "exemple": "der Speer (Durchschlag 40) gegen schwere Reiterei; der Bogenschütze auf dem Hügel (Höhe +15 %)."
     },
     {
+      "nom": "Trefferzone (Kampf)",
+      "schema": "<b>Eingänge:</b> Objekt, Wer getroffen wird (Tag des Ziels oder seiner Zonen), Abstand vor der Figur (px), Breite der Zone (px), Höhe der Zone (px), Beginn des Schlags (Sekunden nach dem Knoten), Dauer der aktiven Zone (Sekunden), Schaden, der vom Leben des Ziels abgezogen wird, Rückstoß: das Ziel wird geschoben um (px), Vertikaler Versatz (px, negativ = höher), Schaden je nach getroffener Zone (z. B. kopf=150, beine=70), Mehrere Ziele gleichzeitig treffen, Richtung des Schlags, Zone im Spiel zeigen (zum Einstellen) &nbsp;→&nbsp; <b>Ausgänge:</b> Getroffen / Verfehlt",
+      "role": "Für Kampfspiele: lässt kurz nach dem Knoten eine unsichtbare Zone VOR dem schlagenden Objekt erscheinen und hält sie einen Moment aktiv. Jedes Objekt mit dem gewählten Tag, das in die Zone gerät, wird getroffen (nur einmal pro Schlag): sein „Leben“ sinkt (siehe „Einheitenblatt geben“) und es wird zurückgestoßen. Ist das Ziel eine Figur mit UNTERZONEN (Kopf, Körper, Beine, jede mit eigenem Tag), ändert „Schaden je nach getroffener Zone“ (z. B. kopf=150, beine=70) den Schaden, und „das beteiligte Objekt“ ist die getroffene Figur. Ausgänge „Getroffen“ (einmal) und „Verfehlt“ (am Ende, wenn niemand getroffen wurde). Beispiel: Schlag-Knopf → „Animation abspielen“ Angriff → Trefferzone (Beginn 0,12 s, Dauer 0,12 s); „Getroffen“ → „Trefferstopp“ und ein Ton. „Zone im Spiel zeigen“ hilft beim Einstellen."
+    },
+    {
       "nom": "Daten anwenden (Einheit, Waffe)",
       "schema": "<b>Eingänge:</b> Objekt, Name in donnees.txt (z. B. Ritter) &nbsp;→&nbsp; <b>Ausgänge:</b> Gefunden / Nicht gefunden",
       "role": "Gibt Objekt A alle Werte einer Einheit oder Waffe aus der Datei donnees.txt (Assets → Dialoge, oder assets_ludexa/Textes/donnees.txt): Leben, Angriff, Verteidigung, Bewegung, Reichweite, Preis… und ihre Tags. Eine Zeile genügt: „unite Ritter: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=reiterei schwer“. Das Spiel wird durch Bearbeiten der Datei ausbalanciert, ohne die Nodes anzufassen. Ausgänge „Gefunden“ / „Nicht gefunden“. Die Datei kann auch „arme Schwert: attaque=5“, „etat Gift: duree=3, degats=2“, „regle: speer > reiterei = 150“ (ein Angreifer mit Tag speer verursacht 150 % bei einem Ziel mit Tag reiterei, automatisch von „Angreifen“ angewendet) und die Höhen der Felder enthalten.",
@@ -184,6 +189,11 @@
       "schema": "<b>Eingänge:</b> Objekt, Tags möglicher Ziele (durch Komma getrennt), Welches Ziel wählen?, Reichweite in Feldern (0 = unbegrenzt; z. B. =monster.portee), Mindestreichweite (0 = keine), Form der Reichweite, Meine Positionen (Spalte,Zeile; z. B. 2,1 ; -2,1), Statistik (für die Statistik-Regeln, z. B. defense), Reichweite in Pixeln als Kreis (0 = Reichweite in Feldern nutzen) &nbsp;→&nbsp; <b>Ausgänge:</b> Ziel gefunden / Kein Ziel",
       "role": "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei „Erreichbare Felder zeigen“) und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder den niedrigsten / höchsten Wert einer Statistik. Ausgang „Ziel gefunden“: es wird zum „beteiligten Objekt“ (für Angreifen, Gehe zu…). Ausgang „Kein Ziel“: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms.",
       "exemple": "ein Monster: „Ziel wählen“ (Tag „held“, der nächste), dann „Angreifen“ bei „Ziel gefunden“."
+    },
+    {
+      "nom": "Form des Rasters (Sechsecke, isometrisch)",
+      "schema": "<b>Eingänge:</b> Form der Felder, Feldbreite in Pixeln (0 = automatisch), Feldhöhe in Pixeln (0 = automatisch), Ecke von Feld 0,0: x-Position, Ecke von Feld 0,0: y-Position, Anzahl Spalten (0 = Raster ohne Rand), Anzahl Zeilen (0 = Raster ohne Rand)",
+      "role": "Ändert die FORM des Rasters im ganzen Spiel: „quadratisch“ (wie bisher), „Sechsecke“ (6 Nachbarn, versetzte Spalten) oder „isometrisch“ (rautenförmige Felder, schräge Ansicht). Unter „Beim Start“ setzen. Danach passen sich ALLE Raster-Knoten an: „Erreichbare Felder zeigen“, „Zum Feld gehen (Weg)“, „Figur ein Feld bewegen“ (mit seinen 4 Diagonalen), „Auf ein Feld setzen (Spalte, Zeile)“, Wege, Reichweite, „Angreifen“, Züge. Spalten- und Zeilennummern bleiben gleich (0, 1, 2 …); die grünen Knoten „Berührte Spalte“ / „Berührte Zeile“ liefern das richtige Feld. Zum Zeichnen der Karte setzt du die Bilder deiner Felder (Sechsecke oder Rauten); eine „Kachelebene“ kann als unsichtbare Datenkarte dienen (Gelände, Wände): gleiche Feldnummer. Feldbreite / -höhe: in Pixeln (0 = automatisch)."
     },
     {
       "nom": "Raster füllen",

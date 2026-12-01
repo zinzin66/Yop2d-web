@@ -962,5 +962,121 @@
  "recalibrer_inclinaison": [
   "La façon dont le joueur tient son téléphone à cet instant devient le « zéro » de l'inclinaison : inclinaison.x et inclinaison.y valent 0, et les objets pilotés en « Incliner » ou les billes restent immobiles. Utile quand le joueur se réinstalle, ou au début d'un niveau. Sans ce nœud, le zéro est la position du téléphone au lancement du jeu.",
   "Un bouton « Recentrer » → ce nœud : la bille se calme, même si le joueur a changé de position."
+ ],
+ "poser_corps": [
+  "Pose dans la scène un corps fabriqué avec l'outil « Corps » des Assets : un pantin, une voiture, une grue… Toutes ses pièces arrivent d'un coup, déjà reliées (charnières, ressorts, roues…), et tombent ou roulent en physique réaliste. Chaque pièce s'appelle « nom du corps_nom de la pièce » et porte le tag du corps ; chaque liaison s'appelle « nom du corps_nom de la liaison » (pour la régler avec « Régler une liaison »). Poser deux fois le même corps donne « Voiture » puis « Voiture_2 ».",
+  null
+ ],
+ "supprimer_sauvegarde": [
+  "Efface un emplacement écrit par [[sauvegarder_variables]] (même « Nom de la sauvegarde »). Utile pour « Nouvelle partie » ou pour effacer ses données. Écris * à la place du nom pour effacer TOUTES les sauvegardes de ce jeu. Si l'emplacement n'existe pas, il ne se passe rien.",
+  null
+ ],
+ "si_sauvegarde_existe": [
+  "Dit si une sauvegarde existe déjà (même « Nom de la sauvegarde » que [[sauvegarder_variables]]), sans rien charger. Sortie « Vrai » s'il y en a une, « Faux » sinon. Par exemple pour montrer ou cacher le bouton « Continuer » d'un menu.",
+  null
+ ],
+ "zone_de_coup": [
+  "Pour les jeux de combat : fait apparaître une zone invisible DEVANT l'objet qui frappe, après un petit délai, et la garde active un court moment. Tout objet qui porte le tag choisi et qui entre dans la zone est touché (une seule fois par coup) : sa « vie » baisse (voir [[definir_fiche]]) et il est repoussé. Si la cible est un personnage avec des zones ENFANTS (tête, corps, jambes, chacune avec son tag), « Dégâts selon la zone touchée » (ex. tete=150, jambes=70) change les dégâts, et « l'objet impliqué » est le personnage touché. Sorties « Touché » (une fois) et « Raté » (à la fin, si personne n'a été touché). Exemple : bouton Poing → [[jouer_animation]] attaque → Zone de coup (début 0,12 s, durée 0,12 s) ; « Touché » → [[arret_sur_image]] et un son. Coche « Montrer la zone en jeu » pour régler la taille.",
+  null
+ ],
+ "forme_grille": [
+  "Change la FORME de la grille de tout le jeu : « carrée » (comme avant), « hexagones » (6 voisines, colonnes décalées) ou « isométrique » (cases en losange, vue en biais). À poser sous « Au démarrage ». Ensuite, TOUS les nœuds de grille s'adaptent : [[montrer_cases]], [[chemin_vers_case]], [[pion_une_case]] (avec ses 4 diagonales), [[placer_case]], les chemins, la portée, [[attaquer]], les tours. Les numéros de colonne / ligne restent les mêmes (0, 1, 2…) ; les nœuds verts « Colonne touchée » / « Ligne touchée » donnent la bonne case. Pour dessiner la carte, pose les images de tes cases (hexagones ou losanges) ; un « Décor en tuiles » peut servir de carte de données invisible (terrains, murs) : même numéro de case. Largeur / hauteur d'une case : en pixels (0 = automatique).",
+  null
+ ],
+ "changer_police": [
+  "Change la police d'un objet texte pendant le jeu. Touche la ligne « Police » pour la choisir dans la bibliothèque (aperçu « Abc 123 »). La première carte remet la police normale. Utile pour un personnage qui crie, un sous-titre ou un message d'alerte. Pour la taille et l'alignement, utilise [[modifier_propriete]].",
+  null
+ ],
+ "afficher_alerte": [
+  "Affiche une fenêtre avec un titre, un message et un bouton (OK). Le jeu peut se mettre en pause pendant ce temps ; la suite part quand le joueur touche le bouton.",
+  null
+ ],
+ "perso_regarder": [
+  "Un personnage de l'Atelier tourne la tête vers le doigt ou vers un objet (Objet B), sans s'arrêter de bouger. « En marche : non » l'arrête.",
+  null
+ ],
+ "perso_viser": [
+  "Un personnage de l'Atelier pointe son bras de devant vers le doigt ou vers un objet (Objet B) : pour tirer, montrer, viser. « En marche : non » l'arrête.",
+  null
+ ],
+ "donner_ligne_tableau": [
+  "L'objet reçoit toutes les valeurs d'une ligne d'un tableau de données (Ajouter → Outils → Tableaux de données) : chaque colonne devient une variable de l'objet (« Vie » → vie, « Gagne XP » → gagne_xp), une colonne image change son image. Ligne vide : la ligne qui porte le nom de l'objet (« Slime 2 » prend « Slime »), sinon un de ses tags. Exemple : au démarrage, chaque monstre prend sa vie et son attaque.",
+  null
+ ],
+ "pour_chaque_ligne": [
+  "Passe sur chaque ligne d'un tableau de données, tout de suite, l'une après l'autre : la sortie « Pour chacune » part une fois par ligne (la variable ligne_tableau contient son nom, numero_ligne son numéro), puis « Fini ». Exemple : créer un monstre pour chaque ligne du tableau Monstres.",
+  null
+ ],
+ "pour_chaque_objet": [
+  "Passe sur chaque objet qui porte un tag, tout de suite, l'un après l'autre : la sortie « Pour chacun » part une fois par objet (il devient l'objet impliqué ; numero_objet = son numéro), puis « Fini ». Exemple : donner à chaque monstre (tag monstre) sa ligne du tableau, ou compter ceux qui ont plus de 10 de vie.",
+  null
+ ],
+ "NoeudEventVideoFinie": [
+  "Se déclenche quand la vidéo d'un objet « Vidéo » arrive au bout (sauf si elle est en boucle). Exemple : après la cinématique d'intro, « Changer de scène » vers le menu.",
+  null
+ ],
+ "jouer_video": [
+  "Lance la vidéo d'un objet « Vidéo » (là où elle s'était arrêtée, ou depuis le début). Le son de la vidéo joue avec elle.",
+  null
+ ],
+ "pause_video": [
+  "Arrête la vidéo à l'image où elle est ; « Jouer la vidéo » la reprend là.",
+  null
+ ],
+ "arreter_video": [
+  "Arrête la vidéo et revient à sa première image.",
+  null
+ ],
+ "NoeudEventValeurUI": [
+  "Se déclenche quand le joueur change la valeur d'un élément d'interface : liste de choix, choix unique, onglets, nombre − / +, liste qui défile, inventaire, étoiles, interrupteur, case à cocher, curseur (quand on le lâche). Le numéro du choix se lit avec =nom.progression (à partir de 0), son texte avec =nom.texte.",
+  null
+ ],
+ "NoeudEventChampValide": [
+  "Se déclenche quand le joueur a fini d'écrire dans un champ de texte (touche OK). Le texte est déjà dans la variable du champ, et se lit aussi avec =nom.texte. Par exemple : relier à « Condition » (reponse = 42) pour vérifier une réponse.",
+  null
+ ],
+ "NoeudEventHerosTombe": [
+  "Se déclenche quand le héros 3D tombe dans le vide : il revient tout seul au dernier point de passage touché (Objets -> Formes -> Point de passage), ou à sa place de départ. Par exemple : relier à « Ajouter à une variable » (vies, -1).",
+  null
+ ],
+ "NoeudEventAttaqueEnnemi": [
+  "Se déclenche quand un ennemi 3D qui poursuit le héros l'attaque de près (réglage « Il attaque à » de l'ennemi). Choisis l'ennemi, ou « # tag » pour tous les ennemis d'un tag. Par exemple : relier à « Ajouter à une variable » (vies, -1).",
+  null
+ ],
+ "cinema_3d": [
+  "Petite scène de cinéma : la caméra va regarder l'objet choisi (une porte qui s'ouvre, un boss qui arrive) pendant la durée, puis revient au héros. Les nœuds suivants partent après. Le héros attend pendant ce temps (sauf « Le héros attend » = non).",
+  null
+ ],
+ "glisser_3d": [
+  "Fait bouger un objet 3D en douceur depuis sa place : une porte qui monte (Y 300) ou qui s'ouvre en tournant (90 degrés), un pont qui descend, un coffre qui s'ouvre. Son corps solide suit : on passe quand la porte est ouverte.",
+  null
+ ],
+ "activer_element": [
+  "Grise un élément d'interface (il ne réagit plus au doigt) ou le rend de nouveau utilisable. Marche aussi pour un objet ordinaire touchable. Exemple : « Acheter » désactivé tant que pieces < 10.",
+  null
+ ],
+ "changer_choix": [
+  "Remplace les choix d'une liste de choix, d'un choix unique, d'onglets, d'une liste qui défile ou d'un inventaire, et peut choisir lequel est montré. Exemple : choix « Épée, Arc, Bâton », choix montré 0.",
+  null
+ ],
+ "enlever_vie": [
+  "Enlève des points de vie à l'objet (réglage « Points de vie » de son Inspecteur). À zéro, l'événement « Quand un objet n'a plus de vie » part, puis l'objet disparaît (sauf si « Disparaît à zéro » = non). Un nombre négatif soigne. Exemple : « Si # balle touche # ennemi » -> Enlever des points de vie (Objet impliqué, 1).",
+  null
+ ],
+ "NoeudEventPlusDeVie": [
+  "Se déclenche quand un objet arrive à zéro point de vie (nœud « Enlever des points de vie »). Choisis l'objet, ou « # tag ». Par exemple : ajouter 10 au score, lancer une explosion.",
+  null
+ ],
+ "ambiance_3d": [
+  "Change l'ambiance de la scène 3D pendant le jeu : moment de la journée (matin, midi, soir, nuit), brouillard, force du soleil. Par exemple : la nuit tombe quand le héros entre dans la forêt. Les réglages de la scène reviennent à la scène suivante.",
+  null
+ ],
+ "camera_3d": [
+  "Change la caméra qui suit le héros d'une scène 3D : derrière lui, vue de dessus, ou par ses yeux (1re personne). Par exemple : vue de dessus dans un donjon, par ses yeux en entrant dans une maison.",
+  null
+ ],
+ "qualite_3d": [
+  "Change le niveau de qualité des scènes 3D pour le joueur (Bas, Moyen, Haut, ou Automatique = tes réglages), tout de suite et pour ses parties suivantes. À relier aux boutons de ton menu d'options.",
+  null
  ]
 }

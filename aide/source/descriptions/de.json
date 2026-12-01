@@ -962,5 +962,121 @@
  "recalibrer_inclinaison": [
   "Die Art, wie der Spieler das Handy gerade hält, wird zur „Null“ der Neigung: inclinaison.x und inclinaison.y sind 0, und mit „Neigen“ gesteuerte Objekte oder Murmeln bleiben ruhig. Praktisch, wenn der Spieler sich neu hinsetzt, oder zu Beginn eines Levels. Ohne diesen Knoten ist die Null die Handyhaltung beim Spielstart.",
   "Ein Knopf „Neu ausrichten“ → dieser Knoten: Die Murmel beruhigt sich, auch wenn der Spieler seine Haltung geändert hat."
+ ],
+ "poser_corps": [
+  "Setzt einen mit dem Werkzeug „Körper“ der Assets gebauten Körper in die Szene: eine Puppe, ein Auto, einen Kran … Alle Teile kommen auf einmal, schon verbunden (Scharniere, Federn, Räder …), und fallen oder rollen mit realistischer Physik. Jedes Teil heißt „Körpername_Teilname“ und trägt den Tag des Körpers; jede Verbindung heißt „Körpername_Verbindungsname“. Wird derselbe Körper zweimal gesetzt, entstehen „Auto“ und „Auto_2“.",
+  null
+ ],
+ "supprimer_sauvegarde": [
+  "Löscht einen von [[sauvegarder_variables]] geschriebenen Speicherstand (gleicher „Name des Speicherstands“). Praktisch für „Neues Spiel“ oder um die Daten des Spielers zu löschen. Schreibe * statt des Namens, um ALLE Spielstände dieses Spiels zu löschen. Gibt es ihn nicht, passiert nichts.",
+  null
+ ],
+ "si_sauvegarde_existe": [
+  "Sagt, ob schon ein Speicherstand existiert (gleicher „Name des Speicherstands“ wie bei [[sauvegarder_variables]]), ohne etwas zu laden. Ausgang „Wahr“, wenn einer da ist, sonst „Falsch“. Zum Beispiel, um den Knopf „Weiter“ eines Menüs zu zeigen oder zu verstecken.",
+  null
+ ],
+ "zone_de_coup": [
+  "Für Kampfspiele: lässt kurz nach dem Knoten eine unsichtbare Zone VOR dem schlagenden Objekt erscheinen und hält sie einen Moment aktiv. Jedes Objekt mit dem gewählten Tag, das in die Zone gerät, wird getroffen (nur einmal pro Schlag): sein „Leben“ sinkt (siehe [[definir_fiche]]) und es wird zurückgestoßen. Ist das Ziel eine Figur mit UNTERZONEN (Kopf, Körper, Beine, jede mit eigenem Tag), ändert „Schaden je nach getroffener Zone“ (z. B. kopf=150, beine=70) den Schaden, und „das beteiligte Objekt“ ist die getroffene Figur. Ausgänge „Getroffen“ (einmal) und „Verfehlt“ (am Ende, wenn niemand getroffen wurde). Beispiel: Schlag-Knopf → [[jouer_animation]] Angriff → Trefferzone (Beginn 0,12 s, Dauer 0,12 s); „Getroffen“ → [[arret_sur_image]] und ein Ton. „Zone im Spiel zeigen“ hilft beim Einstellen.",
+  null
+ ],
+ "forme_grille": [
+  "Ändert die FORM des Rasters im ganzen Spiel: „quadratisch“ (wie bisher), „Sechsecke“ (6 Nachbarn, versetzte Spalten) oder „isometrisch“ (rautenförmige Felder, schräge Ansicht). Unter „Beim Start“ setzen. Danach passen sich ALLE Raster-Knoten an: [[montrer_cases]], [[chemin_vers_case]], [[pion_une_case]] (mit seinen 4 Diagonalen), [[placer_case]], Wege, Reichweite, [[attaquer]], Züge. Spalten- und Zeilennummern bleiben gleich (0, 1, 2 …); die grünen Knoten „Berührte Spalte“ / „Berührte Zeile“ liefern das richtige Feld. Zum Zeichnen der Karte setzt du die Bilder deiner Felder (Sechsecke oder Rauten); eine „Kachelebene“ kann als unsichtbare Datenkarte dienen (Gelände, Wände): gleiche Feldnummer. Feldbreite / -höhe: in Pixeln (0 = automatisch).",
+  null
+ ],
+ "changer_police": [
+  "Ändert die Schriftart eines Textobjekts während des Spiels. Tippe auf die Zeile „Schriftart“, um sie in der Bibliothek zu wählen (Vorschau „Abc 123“). Die erste Karte stellt die normale Schrift wieder her. Praktisch für eine schreiende Figur, einen Untertitel oder eine Warnung. Für Größe und Ausrichtung nutze [[modifier_propriete]].",
+  null
+ ],
+ "afficher_alerte": [
+  "Zeigt ein Fenster mit Titel, Nachricht und einer Taste (OK). Das Spiel kann solange pausieren; es geht weiter, wenn der Spieler die Taste antippt.",
+  null
+ ],
+ "perso_regarder": [
+  "Eine Figur aus der Werkstatt dreht den Kopf zum Finger oder zu einem Objekt (Objekt B), ohne aufzuhören, sich zu bewegen. „An: nein“ stoppt es.",
+  null
+ ],
+ "perso_viser": [
+  "Eine Figur aus der Werkstatt richtet den vorderen Arm auf den Finger oder ein Objekt (Objekt B): zum Schießen, Zeigen, Zielen. „An: nein“ stoppt es.",
+  null
+ ],
+ "donner_ligne_tableau": [
+  "Das Objekt erhält alle Werte einer Zeile einer Datentabelle (Hinzufügen → Werkzeuge → Datentabellen): jede Spalte wird eine Objektvariable, eine Bildspalte ändert sein Bild. Leere Zeile: die Zeile mit dem Namen des Objekts („Slime 2“ nimmt „Slime“) oder eines seiner Tags.",
+  null
+ ],
+ "pour_chaque_ligne": [
+  "Geht sofort jede Zeile einer Datentabelle durch: der Ausgang „Für jede“ läuft einmal pro Zeile (die Variable ligne_tableau enthält ihren Namen), dann „Fertig“.",
+  null
+ ],
+ "pour_chaque_objet": [
+  "Geht sofort jedes Objekt mit einem Tag durch: der Ausgang „Für jedes“ läuft einmal pro Objekt (es wird das beteiligte Objekt), dann „Fertig“.",
+  null
+ ],
+ "NoeudEventVideoFinie": [
+  "Startet, wenn das Video eines „Video“-Objekts zu Ende ist (außer in Schleife). Beispiel: nach dem Intro „Szene wechseln“ zum Menü.",
+  null
+ ],
+ "jouer_video": [
+  "Startet das Video eines „Video“-Objekts (dort, wo es stehen blieb, oder von Anfang an). Der Ton läuft mit.",
+  null
+ ],
+ "pause_video": [
+  "Hält das Video beim aktuellen Bild an; „Video abspielen“ setzt dort fort.",
+  null
+ ],
+ "arreter_video": [
+  "Stoppt das Video und springt zum ersten Bild zurück.",
+  null
+ ],
+ "NoeudEventValeurUI": [
+  "Startet, wenn der Spieler den Wert eines Oberflächenelements ändert: Auswahlliste, Einzelauswahl, Reiter, Zahl − / +, Scrollliste, Inventar, Sterne, Schalter, Kontrollkästchen, Schieberegler (beim Loslassen). Die Nummer der Option liest man mit =name.progression (ab 0), ihren Text mit =name.texte.",
+  null
+ ],
+ "NoeudEventChampValide": [
+  "Startet, wenn der Spieler in einem Textfeld fertig geschrieben hat (tippt OK). Der Text ist schon in der Variable des Felds und lässt sich auch mit =name.texte lesen. Zum Beispiel: mit „Bedingung“ (reponse = 42) verbinden, um eine Antwort zu prüfen.",
+  null
+ ],
+ "NoeudEventHerosTombe": [
+  "Wird ausgelöst, wenn der 3D-Held ins Leere fällt: Er kommt von selbst zum zuletzt berührten Kontrollpunkt zurück (Objekte -> Formen -> Kontrollpunkt) oder an seinen Startplatz. Zum Beispiel: mit „Zu einer Variable addieren“ (Leben, -1) verbinden.",
+  null
+ ],
+ "NoeudEventAttaqueEnnemi": [
+  "Wird ausgelöst, wenn ein 3D-Gegner, der den Helden verfolgt, ihn aus der Nähe angreift (Einstellung „Greift an ab“ des Gegners). Wähle den Gegner oder „# Tag“ für alle Gegner mit einem Tag. Zum Beispiel: mit „Zu einer Variable addieren“ (Leben, -1) verbinden.",
+  null
+ ],
+ "cinema_3d": [
+  "Kleine Kinoszene: Die Kamera schaut für die Dauer auf das gewählte Objekt (eine Tür, die aufgeht, ein Boss, der kommt) und kehrt dann zum Helden zurück. Die nächsten Knoten starten danach. Der Held wartet so lange (außer „Der Held wartet“ = nein).",
+  null
+ ],
+ "glisser_3d": [
+  "Bewegt ein 3D-Objekt sanft von seinem Platz: eine Tür, die hochfährt (Y 300) oder sich drehend öffnet (90 Grad), eine Brücke, die sich senkt, eine Truhe, die aufgeht. Sein fester Körper folgt: Man kommt durch, wenn die Tür offen ist.",
+  null
+ ],
+ "activer_element": [
+  "Graut ein Oberflächenelement aus (es reagiert nicht mehr auf den Finger) oder macht es wieder nutzbar. Geht auch bei einem normalen antippbaren Objekt. Beispiel: „Kaufen“ deaktiviert, solange muenzen < 10.",
+  null
+ ],
+ "changer_choix": [
+  "Ersetzt die Optionen einer Auswahlliste, Einzelauswahl, Reiter, Scrollliste oder eines Inventars und kann wählen, welche gezeigt wird. Beispiel: Optionen „Schwert, Bogen, Stab“, gezeigte Option 0.",
+  null
+ ],
+ "enlever_vie": [
+  "Zieht dem Objekt Lebenspunkte ab (Einstellung „Lebenspunkte“ im Inspektor). Bei null startet das Ereignis „Wenn ein Objekt kein Leben mehr hat“, dann verschwindet das Objekt (außer „Verschwindet bei null“ = nein). Eine negative Zahl heilt. Beispiel: „Wenn # kugel # gegner berührt“ -> Lebenspunkte abziehen (Beteiligtes Objekt, 1).",
+  null
+ ],
+ "NoeudEventPlusDeVie": [
+  "Wird ausgelöst, wenn ein Objekt null Lebenspunkte erreicht (Knoten „Lebenspunkte abziehen“). Wähle das Objekt oder „# Tag“. Zum Beispiel: 10 zur Punktzahl addieren, eine Explosion starten.",
+  null
+ ],
+ "ambiance_3d": [
+  "Ändert die Stimmung der 3D-Szene im Spiel: Tageszeit (Morgen, Mittag, Abend, Nacht), Nebel, Sonnenstärke. Zum Beispiel: Die Nacht bricht herein, wenn der Held den Wald betritt. In der nächsten Szene gelten wieder deren Einstellungen.",
+  null
+ ],
+ "camera_3d": [
+  "Ändert die Kamera, die dem Helden einer 3D-Szene folgt: hinter ihm, Draufsicht oder mit seinen Augen (Ich-Perspektive). Zum Beispiel: Draufsicht in einem Verlies, mit seinen Augen beim Betreten eines Hauses.",
+  null
+ ],
+ "qualite_3d": [
+  "Ändert die Qualitätsstufe der 3D-Szenen für den Spieler (Niedrig, Mittel, Hoch oder Automatisch = deine Einstellungen), sofort und für seine nächsten Spiele. Verbinde ihn mit den Knöpfen deines Optionsmenüs.",
+  null
  ]
 }

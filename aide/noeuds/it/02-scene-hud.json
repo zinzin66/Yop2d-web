@@ -163,6 +163,11 @@
       "exemple": "100 ms quando il giocatore viene colpito."
     },
     {
+      "nom": "Mostra una finestra di avviso",
+      "schema": "<b>Ingressi:</b> Titolo, Messaggio, Testo del pulsante, Metti in pausa il gioco mentre è visibile",
+      "role": "Mostra una finestra con un titolo, un messaggio e un pulsante (OK). Il gioco può andare in pausa nel frattempo; il seguito parte quando il giocatore tocca il pulsante."
+    },
+    {
       "nom": "Salva stato",
       "role": "Memorizza lo stato della scena (oggetti e variabili) e le variabili globali, come un punto di salvataggio.",
       "exemple": "una bandiera checkpoint a metà livello."
@@ -174,15 +179,55 @@
     },
     {
       "nom": "Salva le variabili in un file",
-      "schema": "<b>Ingressi:</b> Nome del salvataggio, Variabili (vuoto = tutte)",
+      "schema": "<b>Ingressi:</b> Nome del salvataggio, Variabili (vuoto = tutte), Anche le variabili degli oggetti (vita, attacco…)",
       "role": "Scrive i valori delle tue variabili (globali e della scena) in un file sul dispositivo: saranno ancora lì quando il giocatore chiude e riapre il gioco. «Nome del salvataggio» permette di avere più partite. Lascia «Variabili» vuoto per salvare tutto, oppure scrivi i nomi separati da virgole (punti, vite). A differenza di «Salva stato», sopravvive alla chiusura del gioco.",
       "exemple": "Quando il giocatore fa un punto: «Aggiungi alla Variabile» su «score», poi «Salva le variabili in un file». Il punteggio viene scritto nel file a ogni punto."
     },
     {
       "nom": "Carica le variabili da un file",
-      "schema": "<b>Ingressi:</b> Nome del salvataggio, Variabili (vuoto = tutte) &nbsp;→&nbsp; <b>Uscite:</b> Caricato / Nessun salvataggio",
+      "schema": "<b>Ingressi:</b> Nome del salvataggio, Variabili (vuoto = tutte), Anche le variabili degli oggetti (vita, attacco…) &nbsp;→&nbsp; <b>Uscite:</b> Caricato / Nessun salvataggio",
       "role": "Recupera i valori scritti da «Salva le variabili in un file» (stesso nome di salvataggio). Ogni variabile che esiste ancora riprende il suo valore. Uscita «Caricato» se è andata bene, «Nessun salvataggio» alla primissima partita. Spesso si mette subito dopo «All'avvio».",
       "exemple": "Subito dopo «All'Avvio»: «Carica le variabili da un file», poi «Modifica una proprietà» per mostrare il punteggio ritrovato."
+    },
+    {
+      "nom": "Elimina un salvataggio",
+      "schema": "<b>Ingresso:</b> Nome del salvataggio (* = tutti)",
+      "role": "Elimina un salvataggio scritto da «Salva le variabili in un file» (stesso «Nome del salvataggio»). Utile per «Nuova partita» o per cancellare i dati del giocatore. Scrivi * al posto del nome per eliminare TUTTI i salvataggi di questo gioco. Se non esiste, non succede nulla."
+    },
+    {
+      "nom": "Se esiste un salvataggio",
+      "schema": "<b>Ingresso:</b> Nome del salvataggio &nbsp;→&nbsp; <b>Uscite:</b> Vero / Falso",
+      "role": "Dice se esiste già un salvataggio (stesso «Nome del salvataggio» di «Salva le variabili in un file») senza caricare nulla. Uscita «Vero» se c'è, «Falso» altrimenti. Per esempio per mostrare o nascondere il pulsante «Continua» di un menu."
+    },
+    {
+      "nom": "Cambia la qualità 3D",
+      "schema": "<b>Ingresso:</b> Livello",
+      "role": "Cambia il livello di qualità delle scene 3D per il giocatore (Basso, Medio, Alto o Automatico = le tue impostazioni), subito e per le partite successive. Collegalo ai pulsanti del tuo menu opzioni."
+    },
+    {
+      "nom": "Telecamera cinema (3D)",
+      "schema": "<b>Ingressi:</b> Oggetto, Durata (secondi), Distanza (metri), Altezza (metri), L'eroe aspetta",
+      "role": "Piccola scena di cinema: la telecamera va a guardare l'oggetto scelto (una porta che si apre, un boss che arriva) per la durata, poi torna all'eroe. I nodi successivi partono dopo. L'eroe aspetta nel frattempo (salvo «L'eroe aspetta» = no)."
+    },
+    {
+      "nom": "Attiva / disattiva un elemento",
+      "schema": "<b>Ingressi:</b> Oggetto, L'elemento diventa",
+      "role": "Rende grigio un elemento d'interfaccia (non reagisce più al dito) o lo rende di nuovo utilizzabile. Funziona anche per un oggetto normale toccabile. Esempio: «Compra» disattivato finché monete < 10."
+    },
+    {
+      "nom": "Cambia le scelte di una lista",
+      "schema": "<b>Ingressi:</b> Oggetto, Le scelte (separate da virgole), Scelta mostrata (0 = la 1ª, -1 = non cambia)",
+      "role": "Sostituisce le scelte di un elenco a discesa, scelta unica, schede, lista scorrevole o inventario, e può scegliere quale mostrare. Esempio: scelte «Spada, Arco, Bastone», scelta mostrata 0."
+    },
+    {
+      "nom": "Atmosfera 3D",
+      "schema": "<b>Ingressi:</b> Momento della giornata, Nebbia (da 0 a 100, vuoto = nessun cambio), Forza del sole (da 0 a 200, vuoto = nessun cambio)",
+      "role": "Cambia l'atmosfera della scena 3D durante il gioco: momento della giornata (mattina, mezzogiorno, sera, notte), nebbia, forza del sole. Per esempio: cala la notte quando l'eroe entra nella foresta. Le impostazioni della scena tornano alla scena successiva."
+    },
+    {
+      "nom": "Telecamera 3D dell'eroe",
+      "schema": "<b>Ingressi:</b> Vista, Distanza (m, 0 = automatica)",
+      "role": "Cambia la telecamera che segue l'eroe di una scena 3D: dietro di lui, vista dall'alto o con i suoi occhi (prima persona). Per esempio: vista dall'alto in un dungeon, con i suoi occhi entrando in una casa."
     }
   ]
 }

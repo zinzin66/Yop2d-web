@@ -163,6 +163,11 @@
       "exemple": "100 ms, wenn der Spieler getroffen wird."
     },
     {
+      "nom": "Hinweisfenster anzeigen",
+      "schema": "<b>Eingänge:</b> Titel, Nachricht, Text der Taste, Spiel pausieren, solange es angezeigt wird",
+      "role": "Zeigt ein Fenster mit Titel, Nachricht und einer Taste (OK). Das Spiel kann solange pausieren; es geht weiter, wenn der Spieler die Taste antippt."
+    },
+    {
       "nom": "Zustand speichern",
       "role": "Merkt sich den Zustand der Szene (Objekte und Variablen) und die globalen Variablen, wie ein Speicherpunkt.",
       "exemple": "eine Checkpoint-Fahne mitten im Level."
@@ -174,15 +179,55 @@
     },
     {
       "nom": "Variablen in einer Datei speichern",
-      "schema": "<b>Eingänge:</b> Name des Speicherstands, Variablen (leer = alle)",
+      "schema": "<b>Eingänge:</b> Name des Speicherstands, Variablen (leer = alle), Auch Objektvariablen (Leben, Angriff…)",
       "role": "Schreibt die Werte deiner Variablen (globale und die der Szene) in eine Datei auf dem Gerät: Sie sind wieder da, wenn der Spieler das Spiel schließt und neu öffnet. Mit „Name des Speicherstands“ kannst du mehrere Spielstände haben. Lass „Variablen“ leer, um alles zu speichern, oder schreibe Namen mit Kommas (punkte, leben). Anders als „Zustand speichern“ übersteht es das Schließen des Spiels.",
       "exemple": "Wenn der Spieler einen Punkt bekommt: „Zu Variable hinzufügen“ auf „score“, dann „Variablen in einer Datei speichern“. Der Punktestand wird bei jedem Punkt in die Datei geschrieben."
     },
     {
       "nom": "Variablen aus einer Datei laden",
-      "schema": "<b>Eingänge:</b> Name des Speicherstands, Variablen (leer = alle) &nbsp;→&nbsp; <b>Ausgänge:</b> Geladen / Kein Speicherstand",
+      "schema": "<b>Eingänge:</b> Name des Speicherstands, Variablen (leer = alle), Auch Objektvariablen (Leben, Angriff…) &nbsp;→&nbsp; <b>Ausgänge:</b> Geladen / Kein Speicherstand",
       "role": "Holt die Werte zurück, die „Variablen in einer Datei speichern“ geschrieben hat (gleicher Name). Jede Variable, die noch existiert, bekommt ihren Wert zurück. Ausgang „Geladen“, wenn es geklappt hat, „Kein Speicherstand“ beim allerersten Spiel. Steht oft direkt nach „Beim Start“.",
       "exemple": "Direkt nach „Beim Start“: „Variablen aus einer Datei laden“, dann „Eigenschaft ändern“, um den wiedergefundenen Punktestand anzuzeigen."
+    },
+    {
+      "nom": "Speicherstand löschen",
+      "schema": "<b>Eingang:</b> Name des Speicherstands (* = alle)",
+      "role": "Löscht einen von „Variablen in einer Datei speichern“ geschriebenen Speicherstand (gleicher „Name des Speicherstands“). Praktisch für „Neues Spiel“ oder um die Daten des Spielers zu löschen. Schreibe * statt des Namens, um ALLE Spielstände dieses Spiels zu löschen. Gibt es ihn nicht, passiert nichts."
+    },
+    {
+      "nom": "Wenn ein Speicherstand existiert",
+      "schema": "<b>Eingang:</b> Name des Speicherstands &nbsp;→&nbsp; <b>Ausgänge:</b> Wahr / Falsch",
+      "role": "Sagt, ob schon ein Speicherstand existiert (gleicher „Name des Speicherstands“ wie bei „Variablen in einer Datei speichern“), ohne etwas zu laden. Ausgang „Wahr“, wenn einer da ist, sonst „Falsch“. Zum Beispiel, um den Knopf „Weiter“ eines Menüs zu zeigen oder zu verstecken."
+    },
+    {
+      "nom": "3D-Qualität ändern",
+      "schema": "<b>Eingang:</b> Stufe",
+      "role": "Ändert die Qualitätsstufe der 3D-Szenen für den Spieler (Niedrig, Mittel, Hoch oder Automatisch = deine Einstellungen), sofort und für seine nächsten Spiele. Verbinde ihn mit den Knöpfen deines Optionsmenüs."
+    },
+    {
+      "nom": "Kinokamera (3D)",
+      "schema": "<b>Eingänge:</b> Objekt, Dauer (Sekunden), Entfernung (Meter), Höhe (Meter), Der Held wartet",
+      "role": "Kleine Kinoszene: Die Kamera schaut für die Dauer auf das gewählte Objekt (eine Tür, die aufgeht, ein Boss, der kommt) und kehrt dann zum Helden zurück. Die nächsten Knoten starten danach. Der Held wartet so lange (außer „Der Held wartet“ = nein)."
+    },
+    {
+      "nom": "Element aktivieren / deaktivieren",
+      "schema": "<b>Eingänge:</b> Objekt, Das Element wird",
+      "role": "Graut ein Oberflächenelement aus (es reagiert nicht mehr auf den Finger) oder macht es wieder nutzbar. Geht auch bei einem normalen antippbaren Objekt. Beispiel: „Kaufen“ deaktiviert, solange muenzen < 10."
+    },
+    {
+      "nom": "Optionen einer Liste ändern",
+      "schema": "<b>Eingänge:</b> Objekt, Die Optionen (durch Kommas getrennt), Gezeigte Option (0 = die 1., -1 = unverändert)",
+      "role": "Ersetzt die Optionen einer Auswahlliste, Einzelauswahl, Reiter, Scrollliste oder eines Inventars und kann wählen, welche gezeigt wird. Beispiel: Optionen „Schwert, Bogen, Stab“, gezeigte Option 0."
+    },
+    {
+      "nom": "3D-Stimmung",
+      "schema": "<b>Eingänge:</b> Tageszeit, Nebel (0 bis 100, leer = keine Änderung), Sonnenstärke (0 bis 200, leer = keine Änderung)",
+      "role": "Ändert die Stimmung der 3D-Szene im Spiel: Tageszeit (Morgen, Mittag, Abend, Nacht), Nebel, Sonnenstärke. Zum Beispiel: Die Nacht bricht herein, wenn der Held den Wald betritt. In der nächsten Szene gelten wieder deren Einstellungen."
+    },
+    {
+      "nom": "3D-Kamera des Helden",
+      "schema": "<b>Eingänge:</b> Ansicht, Abstand (m, 0 = automatisch)",
+      "role": "Ändert die Kamera, die dem Helden einer 3D-Szene folgt: hinter ihm, Draufsicht oder mit seinen Augen (Ich-Perspektive). Zum Beispiel: Draufsicht in einem Verlies, mit seinen Augen beim Betreten eines Hauses."
     }
   ]
 }

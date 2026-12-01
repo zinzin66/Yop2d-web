@@ -962,5 +962,121 @@
  "recalibrer_inclinaison": [
   "Il modo in cui il giocatore tiene il telefono in questo momento diventa lo «zero» dell'inclinazione: inclinaison.x e inclinaison.y valgono 0, e gli oggetti controllati con «Inclinare» o le biglie restano fermi. Utile quando il giocatore si sistema o a inizio livello. Senza questo nodo, lo zero è la posizione del telefono all'avvio del gioco.",
   "Un pulsante «Ricentra» → questo nodo: la biglia si calma, anche se il giocatore ha cambiato posizione."
+ ],
+ "poser_corps": [
+  "Posa nella scena un corpo fatto con lo strumento «Corpo» degli Asset: un pupazzo, un'auto, una gru… Tutti i pezzi arrivano insieme, già collegati (cerniere, molle, ruote…), e cadono o rotolano con fisica realistica. Ogni pezzo si chiama «nome del corpo_nome del pezzo» e porta il tag del corpo; ogni collegamento si chiama «nome del corpo_nome del collegamento». Posare due volte lo stesso corpo dà «Auto» e «Auto_2».",
+  null
+ ],
+ "supprimer_sauvegarde": [
+  "Elimina un salvataggio scritto da [[sauvegarder_variables]] (stesso «Nome del salvataggio»). Utile per «Nuova partita» o per cancellare i dati del giocatore. Scrivi * al posto del nome per eliminare TUTTI i salvataggi di questo gioco. Se non esiste, non succede nulla.",
+  null
+ ],
+ "si_sauvegarde_existe": [
+  "Dice se esiste già un salvataggio (stesso «Nome del salvataggio» di [[sauvegarder_variables]]) senza caricare nulla. Uscita «Vero» se c'è, «Falso» altrimenti. Per esempio per mostrare o nascondere il pulsante «Continua» di un menu.",
+  null
+ ],
+ "zone_de_coup": [
+  "Per i giochi di combattimento: fa comparire una zona invisibile DAVANTI all'oggetto che colpisce, dopo un breve ritardo, e la tiene attiva per un istante. Ogni oggetto con il tag scelto che entra nella zona viene colpito (una sola volta per colpo): la sua «vita» scende (vedi [[definir_fiche]]) e viene spinto indietro. Se il bersaglio è un personaggio con zone FIGLIE (testa, corpo, gambe, ciascuna con il suo tag), «Danno in base alla zona colpita» (es. testa=150, gambe=70) cambia il danno, e «l'oggetto coinvolto» è il personaggio colpito. Uscite «Colpito» (una volta) e «Mancato» (alla fine, se nessuno è stato colpito). Esempio: pulsante Pugno → [[jouer_animation]] attacco → Zona di colpo (inizio 0,12 s, durata 0,12 s); «Colpito» → [[arret_sur_image]] e un suono. Spunta «Mostrare la zona nel gioco» per regolare la dimensione.",
+  null
+ ],
+ "forme_grille": [
+  "Cambia la FORMA della griglia di tutto il gioco: «quadrata» (come prima), «esagoni» (6 vicine, colonne sfalsate) o «isometrica» (caselle a rombo, vista obliqua). Mettilo sotto «All'avvio». Poi TUTTI i nodi della griglia si adattano: [[montrer_cases]], [[chemin_vers_case]], [[pion_une_case]] (con le sue 4 diagonali), [[placer_case]], i percorsi, la portata, [[attaquer]], i turni. I numeri di colonna / riga restano gli stessi (0, 1, 2…); i nodi verdi «Colonna toccata» / «Riga toccata» danno la casella giusta. Per disegnare la mappa, posiziona le immagini delle caselle (esagoni o rombi); un «Livello di tessere» può fare da mappa dati invisibile (terreni, muri): stesso numero di casella. Larghezza / altezza della casella: in pixel (0 = automatico).",
+  null
+ ],
+ "changer_police": [
+  "Cambia il carattere di un oggetto testo durante il gioco. Tocca la riga «Carattere» per sceglierlo nella libreria (anteprima «Abc 123»). La prima scheda rimette il carattere normale. Utile per un personaggio che urla, un sottotitolo o un avviso. Per dimensione e allineamento usa [[modifier_propriete]].",
+  null
+ ],
+ "afficher_alerte": [
+  "Mostra una finestra con un titolo, un messaggio e un pulsante (OK). Il gioco può andare in pausa nel frattempo; il seguito parte quando il giocatore tocca il pulsante.",
+  null
+ ],
+ "perso_regarder": [
+  "Un personaggio del Laboratorio gira la testa verso il dito o un oggetto (Oggetto B) continuando a muoversi. «Attivo: no» lo ferma.",
+  null
+ ],
+ "perso_viser": [
+  "Un personaggio del Laboratorio punta il braccio davanti verso il dito o un oggetto (Oggetto B): per sparare, indicare, mirare. «Attivo: no» lo ferma.",
+  null
+ ],
+ "donner_ligne_tableau": [
+  "L'oggetto riceve tutti i valori di una riga di una tabella dati (Aggiungi → Strumenti → Tabelle dati): ogni colonna diventa una variabile dell'oggetto, una colonna immagine cambia la sua immagine. Riga vuota: la riga con il nome dell'oggetto («Slime 2» prende «Slime») o uno dei suoi tag.",
+  null
+ ],
+ "pour_chaque_ligne": [
+  "Passa subito su ogni riga di una tabella dati: l'uscita «Per ognuna» parte una volta per riga (la variabile ligne_tableau contiene il suo nome), poi «Finito».",
+  null
+ ],
+ "pour_chaque_objet": [
+  "Passa subito su ogni oggetto con un tag: l'uscita «Per ognuno» parte una volta per oggetto (diventa l'oggetto coinvolto), poi «Finito».",
+  null
+ ],
+ "NoeudEventVideoFinie": [
+  "Si attiva quando il video di un oggetto «Video» arriva alla fine (tranne se è in loop). Esempio: dopo l'intro, «Cambia scena» verso il menu.",
+  null
+ ],
+ "jouer_video": [
+  "Avvia il video di un oggetto «Video» (dove si era fermato, o dall'inizio). Il suono del video va con lui.",
+  null
+ ],
+ "pause_video": [
+  "Ferma il video all'immagine attuale; «Riproduci il video» lo riprende lì.",
+  null
+ ],
+ "arreter_video": [
+  "Ferma il video e torna alla prima immagine.",
+  null
+ ],
+ "NoeudEventValeurUI": [
+  "Si attiva quando il giocatore cambia il valore di un elemento d'interfaccia: elenco a discesa, scelta unica, schede, numero − / +, lista scorrevole, inventario, stelle, interruttore, casella, cursore (quando lo si lascia). Il numero della scelta si legge con =nome.progression (da 0), il testo con =nome.texte.",
+  null
+ ],
+ "NoeudEventChampValide": [
+  "Si attiva quando il giocatore ha finito di scrivere in un campo di testo (tocca OK). Il testo è già nella variabile del campo e si legge anche con =nome.texte. Per esempio: collegalo a «Condizione» (reponse = 42) per controllare una risposta.",
+  null
+ ],
+ "NoeudEventHerosTombe": [
+  "Si attiva quando l'eroe 3D cade nel vuoto: torna da solo all'ultimo checkpoint toccato (Oggetti -> Forme -> Checkpoint), o al suo posto di partenza. Per esempio: collegare ad «Aggiungi a una variabile» (vite, -1).",
+  null
+ ],
+ "NoeudEventAttaqueEnnemi": [
+  "Si attiva quando un nemico 3D che insegue l'eroe lo attacca da vicino (impostazione «Attacca a» del nemico). Scegli il nemico, o «# tag» per tutti i nemici di un tag. Per esempio: collegare ad «Aggiungi a una variabile» (vite, -1).",
+  null
+ ],
+ "cinema_3d": [
+  "Piccola scena di cinema: la telecamera va a guardare l'oggetto scelto (una porta che si apre, un boss che arriva) per la durata, poi torna all'eroe. I nodi successivi partono dopo. L'eroe aspetta nel frattempo (salvo «L'eroe aspetta» = no).",
+  null
+ ],
+ "glisser_3d": [
+  "Muove dolcemente un oggetto 3D dal suo posto: una porta che sale (Y 300) o che si apre ruotando (90 gradi), un ponte che scende, un forziere che si apre. Il suo corpo solido segue: si passa quando la porta è aperta.",
+  null
+ ],
+ "activer_element": [
+  "Rende grigio un elemento d'interfaccia (non reagisce più al dito) o lo rende di nuovo utilizzabile. Funziona anche per un oggetto normale toccabile. Esempio: «Compra» disattivato finché monete < 10.",
+  null
+ ],
+ "changer_choix": [
+  "Sostituisce le scelte di un elenco a discesa, scelta unica, schede, lista scorrevole o inventario, e può scegliere quale mostrare. Esempio: scelte «Spada, Arco, Bastone», scelta mostrata 0.",
+  null
+ ],
+ "enlever_vie": [
+  "Toglie punti vita all'oggetto (impostazione «Punti vita» del suo Ispettore). A zero parte l'evento «Quando un oggetto non ha più vita», poi l'oggetto sparisce (salvo «Sparisce a zero» = no). Un numero negativo cura. Esempio: «Se # proiettile tocca # nemico» -> Togli punti vita (Oggetto coinvolto, 1).",
+  null
+ ],
+ "NoeudEventPlusDeVie": [
+  "Si attiva quando un oggetto arriva a zero punti vita (nodo «Togli punti vita»). Scegli l'oggetto, o «# tag». Per esempio: aggiungere 10 al punteggio, lanciare un'esplosione.",
+  null
+ ],
+ "ambiance_3d": [
+  "Cambia l'atmosfera della scena 3D durante il gioco: momento della giornata (mattina, mezzogiorno, sera, notte), nebbia, forza del sole. Per esempio: cala la notte quando l'eroe entra nella foresta. Le impostazioni della scena tornano alla scena successiva.",
+  null
+ ],
+ "camera_3d": [
+  "Cambia la telecamera che segue l'eroe di una scena 3D: dietro di lui, vista dall'alto o con i suoi occhi (prima persona). Per esempio: vista dall'alto in un dungeon, con i suoi occhi entrando in una casa.",
+  null
+ ],
+ "qualite_3d": [
+  "Cambia il livello di qualità delle scene 3D per il giocatore (Basso, Medio, Alto o Automatico = le tue impostazioni), subito e per le partite successive. Collegalo ai pulsanti del tuo menu opzioni.",
+  null
  ]
 }
