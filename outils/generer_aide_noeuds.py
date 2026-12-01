@@ -191,16 +191,16 @@ NOTICE = {
 
 # Nœuds qui n'existent que dans Yop2D Next, pas encore public (liste "next_seulement" de nouveautes.json, à vider à la sortie).
 NOTICE_NEXT = {
-    "fr": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle.",
-    "en": "Only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version.",
-    "es": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual.",
-    "de": "Nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht.",
-    "it": "Solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale.",
-    "pt": "Só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual.",
-    "ru": "Только в Yop2D Next, новой 2D + 3D версии Yop2D (скоро): этого узла ещё нет в текущей версии.",
-    "zh": "仅在 Yop2D Next 中提供，这是 Yop2D 新的 2D + 3D 版本（即将推出）：当前版本中还没有这个节点。",
-    "ja": "Yop2D Next（Yop2D の新しい 2D + 3D 版、近日公開）のみ：このノードは現在のバージョンにはまだありません。",
-    "ar": "فقط في Yop2D Next، الإصدار الجديد ثنائي وثلاثي الأبعاد من Yop2D (قريبًا): هذه العقدة غير موجودة بعد في الإصدار الحالي.",
+    "fr": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle.",
+    "en": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version.",
+    "es": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual.",
+    "de": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht.",
+    "it": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale.",
+    "pt": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual.",
+    "ru": "Версия Next: только в Yop2D Next, новой 2D + 3D версии Yop2D (скоро): этого узла ещё нет в текущей версии.",
+    "zh": "Next 版本：仅在 Yop2D Next 中提供，这是 Yop2D 新的 2D + 3D 版本（即将推出）：当前版本中还没有这个节点。",
+    "ja": "Next 版：Yop2D Next（Yop2D の新しい 2D + 3D 版、近日公開）のみ：このノードは現在のバージョンにはまだありません。",
+    "ar": "إصدار Next: فقط في Yop2D Next، الإصدار الجديد ثنائي وثلاثي الأبعاد من Yop2D (قريبًا): هذه العقدة غير موجودة بعد في الإصدار الحالي.",
 }
 
 

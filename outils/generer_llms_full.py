@@ -153,6 +153,7 @@ def noeuds():
         lignes += ["", f"### {cat['categorie']}", ""]
         for n in cat["noeuds"]:
             marque = f" [newer than {n['nouveau']}]" if n.get("nouveau") else ""
+            marque += " [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version]" if n.get("next") else ""
             ligne = f"- **{n['nom']}**{marque}"
             if n.get("schema"):
                 ligne += f" ({sans_html(n['schema'])})"
