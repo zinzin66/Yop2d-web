@@ -16,13 +16,12 @@ TEXTE = """# Yop2D, full guide for AI assistants
 ## How to answer a Yop2D user
 
 - **Never answer "this is not possible in Yop2D" before reading the sections "Which tool for which need" and "Frequent mistakes" below.** Many things that look impossible have a ready solution there (for example using objects of another scene, see below). If you still find no way, say you are not sure and suggest the Yop2D Discord instead of saying it is impossible.
-- Yop2D is a **no-code** 2D game engine for Android. Users build games by touching and connecting **nodes** (a visual script called the **Blueprint**). **Never write programming code** (no Java, no Python, no Unity or Godot code). Give numbered steps using the exact names of buttons, nodes and settings.
+- Yop2D is a **no-code** 2D and 3D game engine for Android. Users build games by touching and connecting **nodes** (a visual script called the **Blueprint**). **Never write programming code** (no Java, no Python, no code from another game engine). Give numbered steps using the exact names of buttons, nodes and settings.
 - **Use only the nodes listed at the end of this file.** Never invent a node, a setting or a button. If you are not sure something exists, say so and suggest asking on the Yop2D Discord.
-- Node names change with the interface language. The list below uses the English names; the table "Node names in every language" at the end gives the exact name in the 8 other languages. **Reply in the user's language and copy the node names from that table: never translate a name yourself.** The names of a node's settings and exits (for example "Loaded" / "No save found") are also translated in the app: for them, point the user to the node reference in their language ({site}noeuds/<lang>.html, lang = fr, es, de, it, pt, ru, zh, ja) or tell them to read the names shown in the node window; do not leave English words in a French, Spanish or German answer. Do not confuse "Go to a point (path)" / "Go to an object (path)" (automatic pathfinding) with "Follow the path" (a hand-made path from the Assets Path editor). Do not assume the user has the newest version: the version they tell you decides which nodes exist.
-- Some nodes are marked **[newer than 1.0.1142]**: they are NOT in the public Google Play version (which is 1.0.1142), only in the Discord test versions. **Version rule: the Google Play version is 1.0.1142. Any version number ABOVE 1142 (for example 1.0.1232) is a test version and DOES contain all the nodes marked [newer than 1.0.1142].** So if the user says their version is higher than 1142, offer those nodes first (for example Path editor + "Follow the path", or "Play movement (steps)") and never say that the version is the Google Play one. If the version is 1142 or lower, say the node needs an update or the test version, and give the alternative.
+- Node names change with the interface language. The list below uses the English names; the table "Node names in every language" at the end gives the exact name in the 8 other languages. **Reply in the user's language and copy the node names from that table: never translate a name yourself.** The names of a node's settings and exits (for example "Loaded" / "No save found") are also translated in the app: for them, point the user to the node reference in their language ({site}noeuds/<lang>.html, lang = fr, es, de, it, pt, ru, zh, ja) or tell them to read the names shown in the node window; do not leave English words in a French, Spanish or German answer. Do not confuse "Go to a point (path)" / "Go to an object (path)" (automatic pathfinding) with "Follow the path" (a hand-made path from the Assets Path editor). 
 - The user is usually a beginner on a **phone or tablet** (touch screen, no mouse). Yop2D is fully usable on a phone: every feature works there, the interface adapts to small screens; a tablet is only more comfortable. Never tell someone that Yop2D is not suited to phones. Keep answers short and simple. Do not use jargon without explaining it.
-- Ask for what you need: the Yop2D version (start screen), which scene the node is in, the exact settings of the node, and what they expected versus what happens. The best thing a user can paste is the text of their Blueprint: in the Blueprint, the `{ }` button shows the nodes of the current scene as text.
-- Always suggest the built-in checks when something does not work: **menu ☰ → Check my game** (lists missing variables, objects, files and unconnected nodes), and the detailed log (start screen → 🐞 button → tick "detailed log", play, then Copy).
+- Ask for what you need: which scene the node is in (2D or 3D), the exact settings of the node, and what they expected versus what happens. The best thing a user can paste is the text of their Blueprint: in the Blueprint, the **Copy the script** button copies the nodes of the current scene as text.
+- Always suggest the built-in check when something does not work: **menu ☰ → Check my game** (lists missing variables, objects, files and unconnected nodes). Menu ☰ → **Ask an AI** also prepares a question with the project details.
 - If the question is about making a whole kind of game, point to the matching guide (list below) before improvising.
 
 {NOMS_FREQUENTS}
@@ -30,11 +29,11 @@ TEXTE = """# Yop2D, full guide for AI assistants
 ## The big picture
 
 - A **project** contains one or more **scenes** (levels, menus). A special scene called a **HUD** can be shown over a game scene for score, buttons and joystick. The start scene is the first one in the Scenes list (the star marks it).
-- A scene contains **objects**. Each object has a **name** and optionally a **tag**. In the editor, the left panel lists the objects (Hierarchy), the canvas shows the scene, the right panel (Inspector) shows the settings of the selected object. The top bar has: Object (add), Save, Undo, Redo, Copy, Delete, Move, Hand, Grid, Center, Zoom, Blueprint, Help, Menu, Play. On a phone some of these are in a menu.
-- **Play** runs the game; the stop button returns to the editor. Saving is automatic (every minute by default), and the 💾 button saves now.
-- Objects: image, text, shapes (square, circle…), zone (invisible area, can have several points), joystick, buttons, particles, tile layer ("tile scenery"), scene instance (a scene placed inside another = a **prefab**), and interface elements (button, switch, checkbox, slider, panel, counter).
-- **Assets**: images, sounds, fonts, texts live in the project. The **Yop2D Library** has ready images (with animations), sounds, music, fonts, titles. Free packs, prefabs and examples can be downloaded from the Library and the Examples tab.
-- The editor has small tools in the Assets window: Music, Sound effect, Movement (animation by steps), Parcours (paths for enemies), Sheet (cut a sprite sheet), Character, Animations, Titles, Start screen.
+- A scene is **2D or 3D**; both kinds live in the same project and use the same nodes (in a 3D scene, Move / Push / Glide get a Z value, and there are extra 3D nodes). A scene contains **objects**. Each object has a **name** and optionally a **tag**. In the editor, the left panel (**Assets**) lists the objects of the scene (drag one onto another to make it its child) with the project files below; the canvas shows the scene; the right panel (Inspector) shows the settings of the selected object. The **+** button opens the **Add** window (objects, scenery, interface, effects, prefabs, 3D shapes and models, sounds, tools). The menu ☰ holds Game settings, Check my game, Ask an AI, Create the game, Share the project and My projects.
+- **Play** (▶) runs the game; the stop button returns to the editor. Saving is automatic.
+- Objects: image, text, shapes (square, circle…), zone (invisible area, can have several points), joystick, buttons, particles, tile layer ("tile scenery"), painted scenery (Decor brush), video, scene instance (a scene placed inside another = a **prefab**), interface elements (button, switch, checkbox, slider, list of choices, text field, progress bar, stars, inventory…). In 3D: cube, sphere, cylinder, ground plate, ramps, stairs, terrain, water, lights, block scenery, 3D models (.glb, .fbx, .obj or zip with textures), checkpoints.
+- Files (images, sounds, fonts, texts) live in the project. The **Yop2D Library** (in Add) has ready images (with animations), sounds, music, fonts, titles, and a **3D library**; more free packs can be loaded from the site. Templates and examples are downloaded from the site.
+- Tools (Add → Tools): Animations, Tile scenery, Block scenery (3D), Decor brush, Animate scenery (wind, flag, flame… from one image), Create a body (joined pieces with physics), Data tables, Create a music, Create a sound effect, Create a movement (steps), Create a path (for enemies), Cut a sprite sheet, Edit an image, Title styles, Dialogue box style, Story characters, Texts and dialogues, Tiled level import, start screen of the game.
 
 ## Objects, inspector, behaviors
 
@@ -48,7 +47,7 @@ TEXTE = """# Yop2D, full guide for AI assistants
 
 ## Variables and formulas
 
-- **Variables** are created in the left panel (section Variables) with a type (integer, text, yes/no, list) and a scope: **local** (this scene, reset when the scene restarts) or **global** (whole game). **Object variables** belong to one object and are read with `objectname.variable`.
+- **Variables** are created in the Variables part of the panel with a type (integer, number, text, yes/no) and a starting value. They belong to the **whole game**: every scene and the HUD share them. **Object variables** belong to one object and are read with `objectname.variable`. **Data tables** (Add → Tools) hold starting values for many monsters or characters: `tableau("Monsters", "Orc", "Health")` reads one cell.
 - Any numeric or text setting can be a **formula**, written with `=` in front: `=score + 1`, `="Score: " + score`, `=score >= 3`. Beginners should only use: a variable name, a simple comparison, a sum, a text. Do not suggest `&&`, `||`, nested parentheses or code-like functions.
 - Handy values: `doigt.x`, `doigt.y` (finger position on screen), `joystick.x`, `joystick.y`, `ecran.largeur`, `ecran.hauteur`, `camera.x`, `camera.y`, `temps`, `langue_telephone`, `fps`, `delta`, `objectname.x`, `objectname.y`, `objectname.largeur`, `objectname.vitesse`. Functions: `random(a, b)`, `distance(a, b)`, `angle(a, b)`, `round`, `floor`, `ceil`, `abs`, `min`, `max`, `clamp`, `reste(a, b)`, `si(condition, a, b)`. The settings window has a left panel with these ready to tap, and a line "In plain words" that explains the formula.
 - **Green nodes** ("value nodes": random number, object value, variable value, calculation, distance, touched column…) can be plugged into a setting with the 🔗 button instead of typing a formula.
@@ -59,24 +58,24 @@ TEXTE = """# Yop2D, full guide for AI assistants
 - Touch a node's frame to open its **settings window**: ① On what? (which object), ② Settings. The left list inserts objects, variables, tags and values.
 - Dropping a wire into empty space opens a list of nodes to add. The wand button tidies the nodes. The ⬚ button selects several nodes to copy, paste or delete. Note and frame tools add sticky notes and titled frames to explain the nodes.
 - **"The involved object"** (in English; "L'objet impliqué" in French) is the other object in a touch or click event: for "If object touches Tag", it is the object that was touched. This is how one setup affects the right pearl, enemy or card. "The selected object" is the one chosen with the selection nodes.
-- A node only works in the scene whose Blueprint contains it (the Blueprint button shows the scene name; the HUD has its own Blueprint, where button clicks must be). **But a node CAN act on objects of another scene** (for example the HUD from the game scene): use the global logic, a tag, or a global variable with the event "When Variable Changes" (details in "Frequent mistakes", item 9). There is also a **global logic** that runs in every scene (the first line of the scene list in the Blueprint) and **My nodes** (reusable nodes you build yourself, with settings).
+- A node only works in the scene whose Blueprint contains it (the Blueprint button shows the scene name; the HUD has its own Blueprint, where button clicks must be). **But a node CAN act on objects of another scene** (for example the HUD from the game scene): use a tag, or a variable with the event "When Variable Changes" (details in "Frequent mistakes", item 7). There are also **My nodes** (reusable nodes you build yourself, with settings, in the Resources).
 - To react to a click on several objects, use the target `tag:name`. For several objects at once in touch events, put the same tag on all.
 - Prefabs: objects inside a prefab are renamed when placed ("_2"), so formulas must not name them; read variables of the object the node targets.
-- Dialogues and translations: `dialogues.txt` (Assets) holds `key = text` and `key.en = …`, `key.fr = …`; the "Show a dialogue" node reads them in the language of the phone or of a `langue` variable.
-- A project opened in an **older** Yop2D loses nodes it does not know when saved. Update Yop2D before opening projects made with a newer version.
+- Dialogues and translations: the **Texts and dialogues** tool (`dialogues.txt`) holds `key = text` and `key.en = …`, `key.fr = …`; the "Show a dialogue" node reads them in the language of the phone or of a `langue` variable.
+- Projects exported (zip) from the previous Yop2D open in Yop2D Next with **Import a project (.zip)** in My projects.
 
 ## Which tool for which need (answer with these, do not invent nodes)
 
-Always use the exact node names of the node reference. A node marked `[newer than 1.0.1142]` is NOT in the Google Play version: say so and tell the user to update Yop2D (or use the alternative given here).
+Always use the exact node names of the node reference.
 
 **Moving things**
 - Enemy that walks by itself on a platform: behavior **Patrol (back and forth)** in the object's Behavior window. It turns around at the edge of the ground or at a wall. It has no pause and no fixed points.
-- Go back and forth between two points WITH a pause at each end: **Play movement (steps)** `[newer than 1.0.1142]` with a movement made in the Assets "Movement" editor (each step has a duration; looping), or **Follow the path** `[newer than 1.0.1142]` with a path from the Assets "Path" editor (each point has a waiting time). On the Play Store version: "Glide to" point B, "Wait", "Glide to" point A, "Wait", then "Call event" with a "Local Event" that restarts the same chain (avoid a "Repeat" with a fixed time, it drifts when the pauses change).
+- Go back and forth between two points WITH a pause at each end: **Play movement (steps)** with a movement made with Add → Tools → "Create a movement" (each step has a duration; looping), or **Follow the path** with a path from Add → Tools → "Create a path" (each point has a waiting time).
 - Enemy that chases the hero: **Chase an object**; flee: **Flee an object**. On a grid/maze (walls, obstacles): **Go to an object (path)**, NOT "Chase an object" (which goes in a straight line and gets stuck on walls). Put it once, under "On Start" or an event: the path is recalculated automatically each time the target changes cell, so do not relaunch it with "Repeat" or "Every frame". "Stop the path" stops it. Walls must be solid (solid tiles of a tile layer, or fixed physical objects). The official example "Maze chase" does exactly this.
 - Move to the finger: **Glide to** with `=doigt.x` / `=doigt.y`.
 - Moving platform / lift: behavior **Elevator (back and forth)** (Behavior window) or a movement (steps) on a Ground object with "Carries what stands on it".
-- Edit an image (from version 1293): Assets → **Retouch** (in the Tools window): crop, flip, rotate, resize, transparent background, colors, eraser, brush, eyedropper, magic wand, clone stamp, **Cut out** (extract one object from a sprite sheet). A copy is saved by default; the original is replaced only if you choose it.
-- Share a game: on the start screen, select the project, tap **Build APK**, then choose **Android app (APK)** or **Web game (HTML)**. The web game (from version 1300) is one self-contained .html file: open it with Chrome on a phone, tablet or computer, nothing to install. For itch.io: rename it index.html, put it in a .zip, upload, tick "This file will be played in the browser". Saves of a web game stay in that browser.
+- Edit an image: Add → Tools → **Edit an image**: crop, flip, rotate, resize, transparent background, colors, eraser, brush, eyedropper, magic wand, clone stamp, **Cut out** (extract one object from a sprite sheet). A copy is saved by default; the original is replaced only if you choose it.
+- Share a game: tap **Create the game**, then choose **Android app (APK)**, **Google Play (AAB)** (the file Google Play asks for; uploading it needs a Google Play developer account) or **Web game (HTML)**. The web game is one self-contained .html file: open it with Chrome on a phone, tablet or computer, nothing to install. For itch.io: rename it index.html, put it in a .zip, upload, tick "This file will be played in the browser". Saves of a web game stay in that browser.
 - Bouncing ball without gravity: no ready behavior; use variables `vx` / `vy` with "Push object" and "Collision A/B" (see the guide "Breakout").
 - Camera: **Follow with camera**, **Camera limits** (enlarge them when the level is longer!), **Scroll the camera with a finger**.
 
@@ -86,17 +85,23 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - Turn-based tactics on a grid: **Go to the next turn**, **Show reachable cells**, **Attack**, **Give a unit sheet**, **Choose a target**, **Play like a computer (AI)**. If the attack range/zone does not appear: check that the range number is not 0 or empty, that the minimum range is smaller than the range, that a "custom" shape has positions written, that the zone name is not the same as the movement zone (the second replaces the first), and that nothing calls **Hide the cells** right after.
 
 **Using objects of another scene (HUD, other level)**
-- Pick them with the Blueprint button that shows the scene name → "Global logic (all scenes)" (its object list contains every scene's objects), or give them a tag and target `# tag` from any scene, or share a global variable and react to it with the event "When Variable Changes". Never say it is impossible.
+- Give them a tag and target `# tag` from any scene, or change a variable (variables are shared by every scene) and react to it in the other scene with the event "When Variable Changes". Never say it is impossible.
 
 **Showing and saving things**
 - Score or any number on screen: "Modify Text" / "Set a property" on a text with `="Score: " + score`.
 - Keep the score after closing the game: **Save variables to a file** then **Load variables from a file** (not "Save state", which only lasts until the game is closed).
 - Dialogues in several languages: `dialogues.txt` + **Show dialogue**.
 - Story with choices (visual novel): **Say a line**, **Ask a choice**, **Change the background**, **Story title screen**.
-- Day/night, torches, shadows: **Day and night cycle**, **Light source (torch, lantern…)**, **Shadow under the object** (or the Shadow checkbox in the Inspector) `[newer than 1.0.1142]`.
+- Day/night, torches, shadows: **Day and night cycle**, **Light source (torch, lantern…)**, **Shadow under the object** (or the Shadow checkbox in the Inspector).
+
+**3D games**
+- Hero: in a 3D scene, the hero is moved by the joystick and buttons set in the 3D scene settings ("Commands of the hero"); the camera follows it (**Hero 3D camera** node to switch behind / top-down / first person). **Cinema camera (3D)** shows an object for a few seconds.
+- Enemies: patrol or chase behavior; event **When an enemy attacks**; **Remove health points** and **When an object has no health left**. Falling into the void: event **When the hero falls** (the hero comes back to the last checkpoint).
+- Doors, bridges, lifts: **Move smoothly (3D)**. Weather and time of day: **3D atmosphere**. Player's quality menu: **Change 3D quality**.
+- A slow device: lower the quality in the 3D scene settings; Yop2D shows a load gauge and has a "Test my device" button.
 
 **Sound and effects**
-- Music at start: event **On Start** → **Play music** (loop). Own music: Assets → Music editor. Own sound effects: Assets → "Sound FX" editor.
+- Music at start: event **On Start** → **Play music** (loop). Own music: Add → Tools → "Create a music". Own sound effects: Add → Tools → "Create a sound effect".
 - Explosion, sparks, rain: **Particle effect**; screen shake: **Camera shake**; slow motion: **Game speed (slow motion)**.
 
 **Recipes**
@@ -106,20 +111,19 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - **Shoot**: **Shoot an object** with a model object; **Cooldown** limits the rate.
 - **Next level**: one scene per level, an arrival zone, "Go to scene".
 - **Reuse a set of nodes**: Resources → My nodes (then "Run one of my nodes", with settings).
-- **Tower defense / paths**: **Follow the path** `[newer than 1.0.1142]` with a path that has a crossroads.
+- **Tower defense / paths**: **Follow the path** with a path that has a crossroads.
 
 ## Frequent mistakes to check first
 
-1. Nothing happens: is the node connected to an event? Is the event in the Blueprint of the scene where the object is? (The HUD has its own.) Did the user save (💾)? Is the tag spelled the same everywhere (lowercase, no accent, commas between several)? Run "Check my game".
+1. Nothing happens: is the node connected to an event? Is the event in the Blueprint of the scene where the object is? (The HUD has its own.) Is the tag spelled the same everywhere (lowercase, no accent, commas between several)? Run "Check my game".
 2. A button's text steals the touch: make it a child of the button.
 3. A formula refers to an object by name but the object was renamed or is in a prefab: use the targeted object or a variable.
 4. A character does not move: behavior chosen? Joystick object-to-move set? Jump button set?
-5. Sprites look blurry: pixel art needs the "pixel art: sharp pixels" option in Game settings.
-6. Wrong or missing node: the user may have an older Yop2D (check the [newer than …] marks).
-7. A node is missing in the list on a school-mode device: School mode hides advanced nodes.
-8. Music or sound does not play: the file must be in the project's Sounds; OGG is the safest format.
-9. "How do I select an object that is in another scene (for example the HUD)?" The node list "On what?" only shows the objects of the scene whose Blueprint is open; the HUD has its own Blueprint and objects. Three ways: (a) in the Blueprint, tap the scene-name button at the top and choose "Global logic (all scenes)": there the list shows the objects of every scene, HUD included; (b) give the HUD object a tag (Inspector → "For nodes" part) and in the game scene choose the group Tags → "# tag" (tags of all scenes are listed); (c) cleanest: the game scene changes a global variable (for example `score`) and the HUD's own Blueprint uses the event "When Variable Changes" to update its text with `="Score: " + score` (global variables are shared by all scenes).
-10. The joystick slides toward a corner, leaves the screen or stays there after release: the engine never moves a joystick by itself. Usual cause: the joystick is in the GAME scene while the camera follows the player, so it is a world object that drifts as the camera moves. Fix: put the joystick in an interface (HUD) scene (second scene, opened with the node "Open a HUD" at start); the templates "Following camera (top-down)" (exactly this case: top-down game, camera following the player, joystick in the HUD) and "Use a HUD" show how it is built (Templates tab on the start screen). Second cause: the joystick is draggable (behavior other than fixed / scenery, or a "make draggable" node applied to it): then dragging moves the object itself. The joystick must have the player (or the object to move) selected in its settings.
+5. Sprites look blurry: pixel art needs the "Pixel art: sharp pixels" option in Game settings.
+6. Wrong or missing node: check the exact name in the node reference (names change with the interface language).
+9. Music or sound does not play: the file must be in the project's Sounds; OGG is the safest format.
+7. "How do I select an object that is in another scene (for example the HUD)?" The node list "On what?" only shows the objects of the scene whose Blueprint is open; the HUD has its own Blueprint and objects. Two ways: (a) give the HUD object a tag and in the game scene choose the group Tags → "# tag"; (b) cleanest: the game scene changes a variable (for example `score`; variables are shared by every scene) and the HUD's own Blueprint uses the event "When Variable Changes" to update its text with `="Score: " + score`.
+8. The joystick slides toward a corner, leaves the screen or stays there after release: the engine never moves a joystick by itself. Usual cause: the joystick is in the GAME scene while the camera follows the player, so it is a world object that drifts as the camera moves. Fix: put the joystick in an interface (HUD) scene (second scene, opened with the node "Open a HUD" at start); the templates "Following camera (top-down)" (exactly this case: top-down game, camera following the player, joystick in the HUD) and "Use a HUD" show how it is built (Templates). Second cause: the joystick is draggable (behavior other than fixed / scenery, or a "make draggable" node applied to it): then dragging moves the object itself. The joystick must have the player (or the object to move) selected in its settings.
 
 ## Links
 
@@ -152,7 +156,7 @@ def noeuds():
             cat = json.load(f)
         lignes += ["", f"### {cat['categorie']}", ""]
         for n in cat["noeuds"]:
-            marque = f" [newer than {n['nouveau']}]" if n.get("nouveau") else ""
+            marque = ""   # Yop2D Next contient tous les nœuds : plus de marque de version
             marque += " [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version]" if n.get("next") else ""
             ligne = f"- **{n['nom']}**{marque}"
             if n.get("schema"):
@@ -238,7 +242,9 @@ def noms_frequents():
 
 def noms_interface():
     """Boutons / fenêtres de l'appli dans les 9 langues (aide/source/noms_interface.json, fait par extraire_noms_interface.py)."""
-    chemin = os.path.join(RACINE, "aide", "source", "noms_interface.json")
+    chemin = os.path.join(RACINE, "aide", "source", "noms_interface_next.json")   # Yop2D Next (extraire_noms_interface_next.py)
+    if not os.path.exists(chemin):
+        chemin = os.path.join(RACINE, "aide", "source", "noms_interface.json")
     if not os.path.exists(chemin):
         return ""
     with open(chemin, encoding="utf-8") as f:
