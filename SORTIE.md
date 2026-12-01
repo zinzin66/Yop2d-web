@@ -2,6 +2,45 @@
 
 À relire le jour de la publication, dans l'ordre. Les demandes des utilisateurs sont dans `DEMANDES.md`. Mise à jour : 05/11/2026.
 
+## ★ SORTIE DE YOP2D NEXT : tout ce qu'il faut faire sur le site (écrit le 01/12/2026)
+
+Tout est préparé dans la demande de fusion **en brouillon #162** (branche `ccr-5e18bb3b-1o97e0`) :
+https://github.com/zinzin66/Yop2d-web/pull/162 — NE PAS la fusionner avant la sortie de Next.
+
+### Déjà en ligne (rien à faire)
+- Aide des nœuds : 267 nœuds dont **29 propres à Next**, marqués « Version Next » (aide, pages `noeuds/`, llms.txt, llms-full.txt) — PR #158 et #161.
+
+### Ce que contient la #162 (prêt)
+- Accueil + FAQ en 10 langues : « 2D et 3D » partout, **Godot retiré** (règle de Next : jamais ce mot visible), AAB pour Google Play,
+  mentions « à partir de la version 1262 / 1266 / 1293 / 1300 » enlevées, limite « 3D pour des jeux simples à moyens ».
+- **14 cartes** de nouveautés (3D x5, AAB, Pinceau de décor, Animer un décor, Créer un corps, Tableaux de données, vidéos,
+  manette / Tiled / hexagones, partager un projet, anciens projets) ; cartes « Export APK » et « jeu web » complétées.
+- Carte et point « inclus » de l'**Atelier personnage RETIRÉS** (caché dans Next, pas fini : ne pas en parler).
+- llms.txt et llms-full.txt réécrits pour l'interface de Next + tableau des boutons de Next en 9 langues.
+
+### Le jour de la sortie, dans l'ordre
+1. Mettre la branche de la #162 à jour avec `main` (fusionner `main` dedans si GitHub montre un conflit).
+2. **Réécrire 7 descriptions de nœuds** (10 langues, `aide/source/descriptions/<langue>.json`) qui citent l'interface du Yop2D actuel :
+   `changer_image`, `jouer_mouvement` (« Assets → Mouvement » → « Ajouter → Outils → Créer un mouvement »), `passage_decor`,
+   `NoeudEventNouvelleScene` (« Logique globale » : n'existe pas dans Next), `suivre_parcours` (→ « Créer un parcours »),
+   `appliquer_donnees`, `poser_corps`. (Décision de l'utilisateur : attendre la sortie.)
+3. Dans `aide/source/nouveautes.json` : **vider `next_seulement`** (enlève « Version Next ») ET **vider `noms_en`** (les « version 1261 / 1262 »
+   ne veulent rien dire dans Next).
+4. Relancer, avec un clone à jour de `zinzin66/yop2d-next` :
+   `python3 outils/importer_noeuds_next.py <clone>` (nouveaux nœuds de Next éventuels),
+   `python3 outils/generer_aide_noeuds.py <clone>`, `python3 outils/generer_pages_noeuds.py`,
+   `python3 outils/extraire_noms_interface_next.py <clone>`, `python3 outils/generer_accueil.py`, `python3 outils/generer_llms_full.py`.
+   Vérifier : `grep -ril godot` ne doit rien trouver dans les pages, llms.txt, llms-full.txt.
+5. Sortir la #162 du brouillon et la fusionner (bouton « Merge »).
+
+### À vérifier / décider ce jour-là
+- Envoi réel d'un **AAB** de jeu sur une console Google Play (pas encore testé au 01/12) : la FAQ dit « Oui » pour Google Play.
+- **Éditeur sur PC** : pas annoncé (Next ne fabrique que des versions Android et web). Ne l'écrire que s'il est vraiment distribué.
+- Cartes des **guides et missions** du Yop2D actuel (« Ton premier jeu », « Mon héros animé et 4 missions »…) : NE PAS Y TOUCHER,
+  c'est l'autre conversation (guides de Next : `outils/guides_next.py` de Next et `guides_next/` du site).
+- Configuration conseillée pour la 3D (fiche Play / site) : à écrire (A_FAIRE.md de Next).
+- Sitemap : rien à ajouter tant qu'il n'y a pas de nouvelle page.
+
 ## Avant la publication (côté moteur, par l'utilisateur et l'autre session)
 - [ ] Le changement des statistiques (PostHog) et `minSdk 26` (abandon d'Android 7) sont faits dans le même build : voir `Doc/STATISTIQUES_POSTHOG.md` du dépôt privé du moteur.
 - [ ] Build de test donné aux testeurs ; dans PostHog, l'événement `yop2d_ouvert` arrive sans personne identifiée.
