@@ -83,11 +83,14 @@ def main():
     liste.sort(key=lambda x: (x["ordre"], x["id"]))
     gardes.add("modeles.json")
     for f in os.listdir(sortie):
-        if f not in gardes:
+        if f not in gardes and not os.path.isdir(os.path.join(site, "outils", "modeles_next", f.rsplit("-", 1)[0].rsplit(".", 1)[0])):
             os.remove(os.path.join(sortie, f))
     json.dump({"categories": categories, "modeles": liste}, open(os.path.join(sortie, "modeles.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("%d modèles, %.1f Mo" % (len(liste), sum(x["taille"] for x in liste) / 1048576))
+    # les modèles propres à Yop2D Next (outils/modeles_next/), qui ne sont pas dans le Yop2D actuel
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(site, "outils", "ajouter_modeles_next.py")], check=True)
 
 
 if __name__ == "__main__":
