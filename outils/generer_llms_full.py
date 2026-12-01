@@ -253,9 +253,33 @@ def noms_interface():
     return "\n".join(lignes)
 
 
+def recettes():
+    """Fiches « Comment faire » (guides/source/faire-*/en.json, Yop2D Next) recopiées en entier : les IA y trouvent les
+    objets, les réglages exacts de l'Inspecteur et les nœuds (01/12/2026 : une IA disait qu'aucune doc n'expliquait le curseur)."""
+    import re as _re
+    propre = lambda t: _re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t.replace("**", ""))
+    sortie = []
+    for chemin in sorted(glob.glob(os.path.join(RACINE, "guides", "source", "faire-*", "en.json"))):
+        g = json.load(open(chemin, encoding="utf-8"))
+        nom = os.path.basename(os.path.dirname(chemin))
+        sortie.append(f"\n### {g['h1']}\n({SITE}guides/en/{nom}.html)")
+        for b in g["blocs"]:
+            if b[0] == "p": sortie.append(propre(b[1]))
+            elif b[0] == "h2": sortie.append(propre(b[1]) + ":")
+            elif b[0] in ("tip", "attention"): sortie.append("Tip: " + propre(b[1]))
+            elif b[0] == "bloc":
+                for x in b[1]:
+                    if x[0] == "ol": sortie += [f"{i + 1}. {propre(t)}" for i, t in enumerate(x[1])]
+            elif b[0] == "chaine":
+                sortie.append("Nodes: " + " → ".join(e[1] + (f" ({e[2]})" if len(e) > 2 and e[2] else "") for e in b[1] if e[0] != "→"))
+    return "\n".join(sortie)
+
+
 def main():
     sortie = TEXTE.replace("{site}", SITE).replace("{NOMS_FREQUENTS}", noms_frequents() + "\n\n" + noms_interface())
     sortie += "\n## Guides\n\n" + "\n".join(guides()) + "\n"
+    sortie += ("\n## How-to recipes (Yop2D Next)\n\nShort recipes for common tasks, with the exact object names, Inspector settings and nodes "
+               "of Yop2D Next (the new 2D + 3D version). Follow them step by step.\n" + recettes() + "\n")
     sortie += ("\n## Node names in every language\n\n"
                "The user's Yop2D may be in any of 9 languages. When the user writes in another language, use the node names "
                "from this table and never translate a node name yourself. English name first, then the exact name in "

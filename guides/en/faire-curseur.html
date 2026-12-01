@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to show a slider&#x27;s value? | Yop2D Next</title>
+<meta name="description" content="In Yop2D Next, without code: a slider the player drags (volume, speed…) and a text that shows its value.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-curseur.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-curseur.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-curseur.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-curseur.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-curseur.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-curseur.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-curseur.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-curseur.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-curseur.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to show a slider's value?",
+ "description": "In Yop2D Next, without code: a slider the player drags (volume, speed…) and a text that shows its value.",
+ "inLanguage": "en",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (no-code 2D game engine for Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "The slider",
+   "text": "Tap Object at the top of the editor, category Interface elements, then Slider."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The text",
+   "text": "Tap Object → Texts → Text, and place it under the slider."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The nodes",
+   "text": "Open the Blueprint."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>How to show a slider's value?</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../faire-curseur.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/faire-curseur.html" hreflang="es">Español</a> · <a href="../de/faire-curseur.html" hreflang="de">Deutsch</a> · <a href="../it/faire-curseur.html" hreflang="it">Italiano</a> · <a href="../pt/faire-curseur.html" hreflang="pt">Português</a> · <a href="../ru/faire-curseur.html" hreflang="ru">Русский</a> · <a href="../zh/faire-curseur.html" hreflang="zh">中文</a> · <a href="../ja/faire-curseur.html" hreflang="ja">日本語</a> · <a href="../ar/faire-curseur.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>A <strong>slider</strong> the player drags (for example the volume), and a <strong>text</strong> that shows its value. Two objects, two nodes.</p>
+<div class="besoin">
+<b>You need:</b>
+<ul><li>a 2D project open in Yop2D Next.</li></ul>
+</div>
+<h2>Step 1: the slider</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> at the top of the editor, category <strong>Interface elements</strong>, then <strong>Slider</strong>.</li><li>In the Inspector, type its name at the very top: <strong>volume</strong>.</li><li>Still in the Inspector: <strong>Minimum value</strong> 0, <strong>Maximum value</strong> 100, <strong>Starting value</strong> 50.</li></ol>
+</div>
+<h2>Step 2: the text</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Texts</strong> → <strong>Text</strong>, and place it under the slider.</li><li>Name it <strong>volume_label</strong> and type <strong>50</strong> in its <strong>Text</strong> line (the starting value).</li></ol>
+</div>
+<h2>Step 3: the nodes</h2>
+<div class="method">
+<ol><li>Open the <strong>Blueprint</strong>.</li><li>Add <strong>When an interface element changes</strong> and choose the Object <strong>volume</strong>: it fires when the player lets go of the slider.</li><li>Add <strong>Modify Text</strong>, Object <strong>volume_label</strong>, and type in <strong>New text</strong>: <code>=volume.progression</code>.</li><li>Connect the two nodes.</li></ol>
+</div>
+<h2>The nodes</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>When an interface element changes</b><span>volume</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modify Text</b><span>volume_label · =volume.progression</span></div>
+</div>
+<h2>Try it</h2>
+<p>Tap <strong>Play</strong>, drag the slider and let go: the text shows its value, a whole number between 0 and 100.</p>
+<div class="tip">👉 <code>=volume.progression</code> means: the value of the <strong>volume</strong> object. It also works for a switch or a checkbox (0 or 1).</div>
+<div class="tip">👉 To see the text change <strong>while</strong> dragging, replace the event with <strong>Every frame</strong>.</div>
+<div class="tip">👉 To keep the value in a variable (and use it elsewhere): the slider's <strong>Element style…</strong> button, <strong>Variable that receives the value (optional)</strong> line → <strong>New variable…</strong></div>
+
+<div class="nav">
+<a href="../en/aide-ia.html">← Getting help from an AI</a>
+<a href="../en/faire-score.html">Next guide: Show a score →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>

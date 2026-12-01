@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment afficher la valeur d&#x27;un curseur ? | Yop2D Next</title>
+<meta name="description" content="Dans Yop2D Next, sans code : un curseur que le joueur fait glisser (volume, vitesse…) et un texte qui affiche sa valeur.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/faire-curseur.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-curseur.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-curseur.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-curseur.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-curseur.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-curseur.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-curseur.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-curseur.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-curseur.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-curseur.html">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Comment afficher la valeur d'un curseur ?",
+ "description": "Dans Yop2D Next, sans code : un curseur que le joueur fait glisser (volume, vitesse…) et un texte qui affiche sa valeur.",
+ "inLanguage": "fr",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (moteur de jeu 2D sans code pour Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "Le curseur",
+   "text": "Touche Objet en haut de l'éditeur, catégorie Éléments d'interface, puis Curseur."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Le texte",
+   "text": "Touche Objet → Textes → Texte, et place-le sous le curseur."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Les nœuds",
+   "text": "Ouvre le Blueprint."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../fr/index.html">← Yop2D</a>
+<h1>Comment afficher la valeur d'un curseur ?</h1>
+<p>Guide débutant · sans code</p>
+<p class="langues"><strong>Français</strong> · <a href="en/faire-curseur.html" hreflang="en">English</a> · <a href="es/faire-curseur.html" hreflang="es">Español</a> · <a href="de/faire-curseur.html" hreflang="de">Deutsch</a> · <a href="it/faire-curseur.html" hreflang="it">Italiano</a> · <a href="pt/faire-curseur.html" hreflang="pt">Português</a> · <a href="ru/faire-curseur.html" hreflang="ru">Русский</a> · <a href="zh/faire-curseur.html" hreflang="zh">中文</a> · <a href="ja/faire-curseur.html" hreflang="ja">日本語</a> · <a href="ar/faire-curseur.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible). Les noms des boutons et des nœuds sont ceux de Yop2D Next.</p>
+<p>Un <strong>curseur</strong> que le joueur fait glisser (par exemple le volume), et un <strong>texte</strong> qui affiche sa valeur. Deux objets, deux nœuds.</p>
+<div class="besoin">
+<b>Il te faut :</b>
+<ul><li>un projet 2D ouvert dans Yop2D Next.</li></ul>
+</div>
+<h2>Étape 1 : le curseur</h2>
+<div class="method">
+<ol><li>Touche <strong>Objet</strong> en haut de l'éditeur, catégorie <strong>Éléments d'interface</strong>, puis <strong>Curseur</strong>.</li><li>Dans l'Inspecteur, écris son nom tout en haut : <strong>volume</strong>.</li><li>Toujours dans l'Inspecteur : <strong>Valeur mini</strong> 0, <strong>Valeur maxi</strong> 100, <strong>Valeur de départ</strong> 50.</li></ol>
+</div>
+<h2>Étape 2 : le texte</h2>
+<div class="method">
+<ol><li>Touche <strong>Objet</strong> → <strong>Textes</strong> → <strong>Texte</strong>, et place-le sous le curseur.</li><li>Nomme-le <strong>volume_label</strong> et écris <strong>50</strong> dans sa ligne <strong>Texte</strong> (la valeur de départ).</li></ol>
+</div>
+<h2>Étape 3 : les nœuds</h2>
+<div class="method">
+<ol><li>Ouvre le <strong>Blueprint</strong>.</li><li>Ajoute <strong>Quand un élément d'interface change</strong> et choisis l'Objet <strong>volume</strong> : il part quand le joueur lâche le curseur.</li><li>Ajoute <strong>Modifier Texte</strong>, Objet <strong>volume_label</strong>, et écris dans <strong>Nouveau texte</strong> : <code>=volume.progression</code>.</li><li>Relie les deux nœuds.</li></ol>
+</div>
+<h2>Les nœuds</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>Quand un élément d'interface change</b><span>volume</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modifier Texte</b><span>volume_label · =volume.progression</span></div>
+</div>
+<h2>Essaie</h2>
+<p>Touche <strong>Jouer</strong>, fais glisser le curseur puis lâche-le : le texte affiche sa valeur, un nombre entier entre 0 et 100.</p>
+<div class="tip">👉 <code>=volume.progression</code> veut dire : la valeur de l'objet <strong>volume</strong>. Cela marche aussi pour un interrupteur ou une case à cocher (0 ou 1).</div>
+<div class="tip">👉 Pour voir le texte changer <strong>pendant</strong> le glissement, remplace l'événement par <strong>À chaque image</strong>.</div>
+<div class="tip">👉 Pour garder la valeur dans une variable (et t'en servir ailleurs) : bouton <strong>Style de l'élément…</strong> du curseur, ligne <strong>Variable qui reçoit la valeur (facultatif)</strong> → <strong>Nouvelle variable…</strong></div>
+
+<div class="nav">
+<a href="aide-ia.html">← Se faire aider par une IA</a>
+<a href="faire-score.html">Guide suivant : Afficher un score →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, moteur de jeu 2D gratuit et sans code pour Android · <a href="../fr/index.html">Site officiel</a> · <a href="../noeuds/fr.html">Référence des nœuds</a></p>
+</footer>
+</body>
+</html>

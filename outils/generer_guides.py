@@ -26,13 +26,13 @@ import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
-GUIDES = ["plateforme", "deplacer-personnage", "sauter", "comportements", "pieces-score", "vie-game-over", "casse-briques", "pong", "tower-defense", "jeu-tactique", "niveau-suivant", "particules-effets", "lumieres", "histoire-choix", "prefabs", "musique", "atelier-personnage", "capteurs", "deux-joueurs", "jeu-web", "interface-demarrage", "interface-editeur", "interface-assets", "interface-bibliotheque", "interface-comportement", "interface-mouvement", "interface-blueprint", "aide-ia"]
+GUIDES = ["plateforme", "deplacer-personnage", "sauter", "comportements", "pieces-score", "vie-game-over", "casse-briques", "pong", "tower-defense", "jeu-tactique", "niveau-suivant", "particules-effets", "lumieres", "histoire-choix", "prefabs", "musique", "atelier-personnage", "capteurs", "deux-joueurs", "jeu-web", "interface-demarrage", "interface-editeur", "interface-assets", "interface-bibliotheque", "interface-comportement", "interface-mouvement", "interface-blueprint", "aide-ia", "faire-curseur", "faire-score", "faire-changer-scene"]
 
 spec = importlib.util.spec_from_file_location("gen", os.path.join(RACINE, "outils", "generer_aide_noeuds.py"))
 gen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gen)
 # Arabe (bêta, 08/11/2026) : ajouté ici seulement, les pages des nœuds restent en anglais pour l'arabe.
-gen.LANGUES.append("ar")
+if "ar" not in gen.LANGUES: gen.LANGUES.append("ar")
 gen.GUILLEMETS["ar"] = ("«", "»")
 LANGUES = gen.LANGUES
 RTL = ["ar"]
@@ -117,8 +117,25 @@ TOUS = {
 }
 
 
+# Fiches « Comment faire » écrites pour Yop2D Next (01/12/2026) : "next": true dans la source
+FICHE_NEXT = {
+    "fr": "Pour Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible). Les noms des boutons et des nœuds sont ceux de Yop2D Next.",
+    "en": "For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.",
+    "es": "Para Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto). Los nombres de botones y nodos son los de Yop2D Next.",
+    "de": "Für Yop2D Next, die neue 2D- + 3D-Version von Yop2D (bald verfügbar). Die Namen der Schaltflächen und Knoten sind die von Yop2D Next.",
+    "it": "Per Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile). I nomi di pulsanti e nodi sono quelli di Yop2D Next.",
+    "pt": "Para o Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve). Os nomes dos botões e dos nós são os do Yop2D Next.",
+    "ru": "Для Yop2D Next — новой 2D + 3D версии Yop2D (скоро). Названия кнопок и узлов — как в Yop2D Next.",
+    "zh": "适用于 Yop2D Next，即 Yop2D 新的 2D + 3D 版本（即将推出）。按钮和节点的名称以 Yop2D Next 为准。",
+    "ja": "Yop2D Next（Yop2D の新しい 2D + 3D 版、もうすぐ公開）向けです。ボタンやノードの名前は Yop2D Next のものです。",
+    "ar": "خاص بـ Yop2D Next، الإصدار الجديد ثنائي وثلاثي الأبعاد من Yop2D (قريبًا). أسماء الأزرار والعقد هي أسماء Yop2D Next.",
+}
+
+
 def bandeau_version(src, langue):
     """Bandeau « Demande la version N ou plus récente » si le guide porte "depuis": N (build du premier build qui contient la fonction)."""
+    if src.get("next"):
+        return f'<p class="depuis">ℹ️ {html.escape(FICHE_NEXT[langue])}</p>\n'
     depuis = src.get("depuis")
     if not depuis:
         return ""

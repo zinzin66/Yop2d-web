@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cómo mostrar el valor de un control deslizante? | Yop2D Next</title>
+<meta name="description" content="En Yop2D Next, sin código: un control deslizante que el jugador arrastra (volumen, velocidad…) y un texto que muestra su valor.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-curseur.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-curseur.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-curseur.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-curseur.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-curseur.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-curseur.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-curseur.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-curseur.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-curseur.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-curseur.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "¿Cómo mostrar el valor de un control deslizante?",
+ "description": "En Yop2D Next, sin código: un control deslizante que el jugador arrastra (volumen, velocidad…) y un texto que muestra su valor.",
+ "inLanguage": "es",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (motor de juegos 2D sin código para Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "El control deslizante",
+   "text": "Toca Objeto arriba del editor, categoría Elementos de interfaz, y luego Control deslizante."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "El texto",
+   "text": "Toca Objeto → Textos → Texto y colócalo debajo del control."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Los nodos",
+   "text": "Abre el Blueprint."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../es/index.html">← Yop2D</a>
+<h1>¿Cómo mostrar el valor de un control deslizante?</h1>
+<p>Guía para principiantes · sin código</p>
+<p class="langues"><a href="../faire-curseur.html" hreflang="fr">Français</a> · <a href="../en/faire-curseur.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/faire-curseur.html" hreflang="de">Deutsch</a> · <a href="../it/faire-curseur.html" hreflang="it">Italiano</a> · <a href="../pt/faire-curseur.html" hreflang="pt">Português</a> · <a href="../ru/faire-curseur.html" hreflang="ru">Русский</a> · <a href="../zh/faire-curseur.html" hreflang="zh">中文</a> · <a href="../ja/faire-curseur.html" hreflang="ja">日本語</a> · <a href="../ar/faire-curseur.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto). Los nombres de botones y nodos son los de Yop2D Next.</p>
+<p>Un <strong>control deslizante</strong> que el jugador arrastra (por ejemplo el volumen) y un <strong>texto</strong> que muestra su valor. Dos objetos, dos nodos.</p>
+<div class="besoin">
+<b>Necesitas:</b>
+<ul><li>un proyecto 2D abierto en Yop2D Next.</li></ul>
+</div>
+<h2>Paso 1: el control deslizante</h2>
+<div class="method">
+<ol><li>Toca <strong>Objeto</strong> arriba del editor, categoría <strong>Elementos de interfaz</strong>, y luego <strong>Control deslizante</strong>.</li><li>En el Inspector, escribe su nombre arriba del todo: <strong>volume</strong>.</li><li>También en el Inspector: <strong>Valor mínimo</strong> 0, <strong>Valor máximo</strong> 100, <strong>Valor inicial</strong> 50.</li></ol>
+</div>
+<h2>Paso 2: el texto</h2>
+<div class="method">
+<ol><li>Toca <strong>Objeto</strong> → <strong>Textos</strong> → <strong>Texto</strong> y colócalo debajo del control.</li><li>Llámalo <strong>volume_label</strong> y escribe <strong>50</strong> en su línea <strong>Texto</strong> (el valor inicial).</li></ol>
+</div>
+<h2>Paso 3: los nodos</h2>
+<div class="method">
+<ol><li>Abre el <strong>Blueprint</strong>.</li><li>Añade <strong>Cuando cambia un elemento de interfaz</strong> y elige el Objeto <strong>volume</strong>: se activa cuando el jugador suelta el control.</li><li>Añade <strong>Modificar Texto</strong>, Objeto <strong>volume_label</strong>, y escribe en <strong>Texto nuevo</strong>: <code>=volume.progression</code>.</li><li>Une los dos nodos.</li></ol>
+</div>
+<h2>Los nodos</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>Cuando cambia un elemento de interfaz</b><span>volume</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modificar Texto</b><span>volume_label · =volume.progression</span></div>
+</div>
+<h2>Pruébalo</h2>
+<p>Toca <strong>Jugar</strong>, arrastra el control y suéltalo: el texto muestra su valor, un número entero entre 0 y 100.</p>
+<div class="tip">👉 <code>=volume.progression</code> significa: el valor del objeto <strong>volume</strong>. También funciona con un interruptor o una casilla (0 o 1).</div>
+<div class="tip">👉 Para ver el texto cambiar <strong>mientras</strong> arrastras, cambia el evento por <strong>Cada fotograma</strong>.</div>
+<div class="tip">👉 Para guardar el valor en una variable (y usarla en otro sitio): botón <strong>Estilo del elemento…</strong> del control, línea <strong>Variable que recibe el valor (opcional)</strong> → <strong>Nueva variable…</strong></div>
+
+<div class="nav">
+<a href="../es/interface-blueprint.html">← El Blueprint en imágenes</a>
+<a href="../es/faire-score.html">Siguiente guía: Mostrar una puntuación →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, motor de juegos 2D gratuito y sin código para Android · <a href="../../es/index.html">Sitio oficial</a> · <a href="../../noeuds/es.html">Referencia de nodos</a></p>
+</footer>
+</body>
+</html>
