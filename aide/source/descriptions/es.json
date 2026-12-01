@@ -962,5 +962,121 @@
  "recalibrer_inclinaison": [
   "La forma en que el jugador sostiene el teléfono en este momento pasa a ser el «cero» de la inclinación: inclinaison.x e inclinaison.y valen 0, y los objetos controlados con «Inclinar» o las canicas se quedan quietos. Útil cuando el jugador se acomoda o al empezar un nivel. Sin este nodo, el cero es la posición del teléfono al iniciar el juego.",
   "Un botón «Recentrar» → este nodo: la canica se calma, aunque el jugador haya cambiado de postura."
+ ],
+ "poser_corps": [
+  "Coloca en la escena un cuerpo hecho con la herramienta «Cuerpo» de Assets: un muñeco, un coche, una grúa… Todas sus piezas llegan a la vez, ya unidas (bisagras, muelles, ruedas…), y caen o ruedan con física realista. Cada pieza se llama «nombre del cuerpo_nombre de la pieza» y lleva la etiqueta del cuerpo; cada unión se llama «nombre del cuerpo_nombre de la unión». Colocar dos veces el mismo cuerpo da «Coche» y «Coche_2».",
+  null
+ ],
+ "supprimer_sauvegarde": [
+  "Borra una partida guardada con [[sauvegarder_variables]] (mismo «Nombre de la partida»). Útil para «Nueva partida» o para borrar los datos del jugador. Escribe * en lugar del nombre para borrar TODAS las partidas de este juego. Si no existe, no pasa nada.",
+  null
+ ],
+ "si_sauvegarde_existe": [
+  "Dice si ya existe una partida guardada (mismo «Nombre de la partida» que [[sauvegarder_variables]]) sin cargar nada. Salida «Verdadero» si existe, «Falso» si no. Por ejemplo, para mostrar u ocultar el botón «Continuar» de un menú.",
+  null
+ ],
+ "zone_de_coup": [
+  "Para juegos de combate: hace aparecer una zona invisible DELANTE del objeto que golpea, tras un breve retraso, y la mantiene activa un instante. Todo objeto con la etiqueta elegida que entre en la zona recibe el golpe (una sola vez por golpe): su «vida» baja (ver [[definir_fiche]]) y es empujado hacia atrás. Si el objetivo es un personaje con zonas HIJAS (cabeza, cuerpo, piernas, cada una con su etiqueta), «Daño según la zona golpeada» (ej. cabeza=150, piernas=70) cambia el daño, y «el objeto implicado» es el personaje golpeado. Salidas «Golpeado» (una vez) y «Fallado» (al final, si nadie fue golpeado). Ejemplo: botón Puño → [[jouer_animation]] ataque → Zona de golpe (inicio 0,12 s, duración 0,12 s); «Golpeado» → [[arret_sur_image]] y un sonido. Marca «Mostrar la zona en el juego» para ajustar el tamaño.",
+  null
+ ],
+ "forme_grille": [
+  "Cambia la FORMA de la cuadrícula de todo el juego: «cuadrada» (como antes), «hexágonos» (6 vecinas, columnas desplazadas) o «isométrica» (casillas en rombo, vista en diagonal). Colócalo bajo «Al iniciar». Después, TODOS los nodos de cuadrícula se adaptan: [[montrer_cases]], [[chemin_vers_case]], [[pion_une_case]] (con sus 4 diagonales), [[placer_case]], los caminos, el alcance, [[attaquer]], los turnos. Los números de columna / fila no cambian (0, 1, 2…); los nodos verdes «Columna tocada» / «Fila tocada» dan la casilla correcta. Para dibujar el mapa, coloca las imágenes de tus casillas (hexágonos o rombos); un «Decorado de teselas» puede servir de mapa de datos invisible (terrenos, muros): mismo número de casilla. Ancho / alto de casilla: en píxeles (0 = automático).",
+  null
+ ],
+ "changer_police": [
+  "Cambia la fuente de un objeto de texto durante el juego. Toca la línea «Fuente» para elegirla en la biblioteca (vista previa «Abc 123»). La primera tarjeta vuelve a la fuente normal. Útil para un personaje que grita, un subtítulo o un aviso. Para el tamaño y la alineación, usa [[modifier_propriete]].",
+  null
+ ],
+ "afficher_alerte": [
+  "Muestra una ventana con un título, un mensaje y un botón (OK). El juego puede pausarse mientras tanto; lo siguiente empieza cuando el jugador toca el botón.",
+  null
+ ],
+ "perso_regarder": [
+  "Un personaje del Taller gira la cabeza hacia el dedo o un objeto (Objeto B) sin dejar de moverse. «Activado: no» lo detiene.",
+  null
+ ],
+ "perso_viser": [
+  "Un personaje del Taller apunta con el brazo de delante hacia el dedo o un objeto (Objeto B): para disparar, señalar, apuntar. «Activado: no» lo detiene.",
+  null
+ ],
+ "donner_ligne_tableau": [
+  "El objeto recibe todos los valores de una fila de una tabla de datos (Añadir → Herramientas → Tablas de datos): cada columna se vuelve una variable del objeto, una columna de imagen cambia su imagen. Fila vacía: la fila con el nombre del objeto («Slime 2» toma «Slime») o una de sus etiquetas.",
+  null
+ ],
+ "pour_chaque_ligne": [
+  "Recorre cada fila de una tabla de datos, al instante: la salida «Para cada una» se ejecuta una vez por fila (la variable ligne_tableau contiene su nombre), y luego «Terminado».",
+  null
+ ],
+ "pour_chaque_objet": [
+  "Recorre cada objeto con una etiqueta, al instante: la salida «Para cada uno» se ejecuta una vez por objeto (se vuelve el objeto implicado), y luego «Terminado».",
+  null
+ ],
+ "NoeudEventVideoFinie": [
+  "Se activa cuando el vídeo de un objeto «Vídeo» llega al final (salvo si está en bucle). Ejemplo: tras la cinemática de intro, «Cambiar de escena» al menú.",
+  null
+ ],
+ "jouer_video": [
+  "Lanza el vídeo de un objeto «Vídeo» (donde se paró, o desde el principio). El sonido del vídeo suena con él.",
+  null
+ ],
+ "pause_video": [
+  "Para el vídeo en la imagen actual; «Reproducir el vídeo» lo reanuda ahí.",
+  null
+ ],
+ "arreter_video": [
+  "Detiene el vídeo y vuelve a su primera imagen.",
+  null
+ ],
+ "NoeudEventValeurUI": [
+  "Se activa cuando el jugador cambia el valor de un elemento de interfaz: lista desplegable, opción única, pestañas, número − / +, lista desplazable, inventario, estrellas, interruptor, casilla, deslizador (al soltarlo). El número de la opción se lee con =nombre.progression (desde 0), su texto con =nombre.texte.",
+  null
+ ],
+ "NoeudEventChampValide": [
+  "Se activa cuando el jugador termina de escribir en un campo de texto (toca OK). El texto ya está en la variable del campo y también se lee con =nombre.texte. Por ejemplo: conéctalo a «Condición» (reponse = 42) para comprobar una respuesta.",
+  null
+ ],
+ "NoeudEventHerosTombe": [
+  "Se activa cuando el héroe 3D cae al vacío: vuelve solo al último punto de control tocado (Objetos -> Formas -> Punto de control), o a su lugar de salida. Por ejemplo: conectar a «Añadir a una variable» (vidas, -1).",
+  null
+ ],
+ "NoeudEventAttaqueEnnemi": [
+  "Se activa cuando un enemigo 3D que persigue al héroe lo ataca de cerca (ajuste «Ataca a» del enemigo). Elige el enemigo, o «# etiqueta» para todos los enemigos de una etiqueta. Por ejemplo: conectar a «Añadir a una variable» (vidas, -1).",
+  null
+ ],
+ "cinema_3d": [
+  "Pequeña escena de cine: la cámara va a mirar el objeto elegido (una puerta que se abre, un jefe que llega) durante la duración y luego vuelve al héroe. Los nodos siguientes salen después. El héroe espera mientras tanto (salvo «El héroe espera» = no).",
+  null
+ ],
+ "glisser_3d": [
+  "Mueve suavemente un objeto 3D desde su lugar: una puerta que sube (Y 300) o se abre girando (90 grados), un puente que baja, un cofre que se abre. Su cuerpo sólido sigue: se pasa cuando la puerta está abierta.",
+  null
+ ],
+ "activer_element": [
+  "Pone en gris un elemento de interfaz (ya no reacciona al dedo) o lo vuelve utilizable. También funciona con un objeto normal tocable. Ejemplo: «Comprar» desactivado mientras monedas < 10.",
+  null
+ ],
+ "changer_choix": [
+  "Reemplaza las opciones de una lista desplegable, opción única, pestañas, lista desplazable o inventario, y puede elegir cuál se muestra. Ejemplo: opciones «Espada, Arco, Bastón», opción mostrada 0.",
+  null
+ ],
+ "enlever_vie": [
+  "Quita puntos de vida al objeto (ajuste «Puntos de vida» de su Inspector). A cero, se lanza el evento «Cuando un objeto se queda sin vida» y luego el objeto desaparece (salvo si «Desaparece a cero» = no). Un número negativo cura. Ejemplo: «Si # bala toca # enemigo» -> Quitar puntos de vida (Objeto implicado, 1).",
+  null
+ ],
+ "NoeudEventPlusDeVie": [
+  "Se activa cuando un objeto llega a cero puntos de vida (nodo «Quitar puntos de vida»). Elige el objeto, o «# etiqueta». Por ejemplo: sumar 10 a la puntuación, lanzar una explosión.",
+  null
+ ],
+ "ambiance_3d": [
+  "Cambia el ambiente de la escena 3D durante el juego: momento del día (mañana, mediodía, tarde, noche), niebla, fuerza del sol. Por ejemplo: cae la noche cuando el héroe entra en el bosque. Los ajustes de la escena vuelven en la escena siguiente.",
+  null
+ ],
+ "camera_3d": [
+  "Cambia la cámara que sigue al héroe de una escena 3D: detrás de él, vista desde arriba o con sus ojos (primera persona). Por ejemplo: vista desde arriba en una mazmorra, con sus ojos al entrar en una casa.",
+  null
+ ],
+ "qualite_3d": [
+  "Cambia el nivel de calidad de las escenas 3D para el jugador (Bajo, Medio, Alto o Automático = tus ajustes), al instante y para sus próximas partidas. Conéctalo a los botones de tu menú de opciones.",
+  null
  ]
 }

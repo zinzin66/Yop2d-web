@@ -79,6 +79,12 @@
       "exemple": "a lança (perfuração 40) contra a cavalaria pesada; o arqueiro na colina (altura +15 %)."
     },
     {
+      "nom": "Zona de golpe (luta)",
+      "schema": "<b>Entradas:</b> Objeto, Quem é atingido (tag do alvo ou de suas zonas), Distância à frente do personagem (px), Largura da zona (px), Altura da zona (px), Início do golpe (segundos após o nó), Duração da zona ativa (segundos), Dano retirado da vida do alvo, Recuo: o alvo é empurrado (px), Deslocamento vertical (px, negativo = mais alto), Dano conforme a zona atingida (ex. cabeca=150, pernas=70), Atingir vários alvos ao mesmo tempo, Direção do golpe, Mostrar a zona no jogo (para ajustá-la) &nbsp;→&nbsp; <b>Saídas:</b> Atingido / Errou",
+      "role": "Só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Para jogos de luta: faz aparecer uma zona invisível À FRENTE do objeto que bate, após um pequeno atraso, e a mantém ativa por um instante. Todo objeto com a tag escolhida que entra na zona é atingido (uma só vez por golpe): sua “vida” diminui (veja “Dar uma ficha de unidade”) e ele é empurrado para trás. Se o alvo for um personagem com zonas FILHAS (cabeça, corpo, pernas, cada uma com sua tag), “Dano conforme a zona atingida” (ex. cabeca=150, pernas=70) muda o dano, e “o objeto envolvido” é o personagem atingido. Saídas “Atingido” (uma vez) e “Errou” (no fim, se ninguém foi atingido). Exemplo: botão Soco → “Reproduzir animação” ataque → Zona de golpe (início 0,12 s, duração 0,12 s); “Atingido” → “Pausa de impacto” e um som. Marque “Mostrar a zona no jogo” para ajustar o tamanho.",
+      "next": true
+    },
+    {
       "nom": "Aplicar dados (unidade, arma)",
       "schema": "<b>Entradas:</b> Objeto, Nome em donnees.txt (ex. Cavaleiro) &nbsp;→&nbsp; <b>Saídas:</b> Encontrado / Não encontrado",
       "role": "Dá ao objeto A todos os valores de uma unidade ou arma escritos no arquivo donnees.txt (Assets → Diálogos, ou assets_ludexa/Textes/donnees.txt): vida, ataque, defesa, movimento, alcance, preço… e suas tags. Uma linha basta: “unite Cavaleiro: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=cavalaria pesado”. Reequilibra-se o jogo editando o arquivo, sem mexer nos nós. Saídas “Encontrado” / “Não encontrado”. O arquivo também pode conter “arme Espada: attaque=5”, “etat Veneno: duree=3, degats=2”, “regle: lança > cavalaria = 150” (um atacante com tag lança causa 150 % num alvo com tag cavalaria, aplicado automaticamente por “Atacar”) e as alturas das casas.",
@@ -184,6 +190,12 @@
       "schema": "<b>Entradas:</b> Objeto, Tags dos alvos possíveis (separadas por vírgula), Qual alvo escolher?, Alcance em casas (0 = sem limite; ex. =monstro.portee), Alcance mínimo (0 = nenhum), Forma do alcance, Minhas posições (coluna,linha; ex. 2,1 ; -2,1), Estatística (para as regras «estatística», ex. defense), Alcance em pixels, em círculo (0 = usar o alcance em casas) &nbsp;→&nbsp; <b>Saídas:</b> Alvo encontrado / Nenhum alvo",
       "role": "O objeto A procura, entre os objetos com uma das tags pedidas, os que estão DENTRO DO SEU ALCANCE (mesmas formas de “Mostrar casas alcançáveis”) e escolhe um: o mais próximo, o que tem menos ou mais vida, ou o menor / maior valor de uma estatística. Saída “Alvo encontrado”: ele se torna “o objeto envolvido” (para Atacar, Ir até…). Saída “Nenhum alvo”: ninguém ao alcance. Perfeito para a inteligência de um monstro ou torre.",
       "exemple": "um monstro: “Escolher um alvo” (tag “heroi”, a mais próxima), depois “Atacar” em “Alvo encontrado”."
+    },
+    {
+      "nom": "Forma da grade (hexágonos, isométrica)",
+      "schema": "<b>Entradas:</b> Forma das casas, Largura da casa em pixels (0 = automático), Altura da casa em pixels (0 = automático), Canto da casa 0,0: posição x, Canto da casa 0,0: posição y, Número de colunas (0 = grade sem bordas), Número de linhas (0 = grade sem bordas)",
+      "role": "Só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Muda a FORMA da grade de todo o jogo: “quadrada” (como antes), “hexágonos” (6 vizinhas, colunas deslocadas) ou “isométrica” (casas em losango, vista inclinada). Coloque sob “Ao iniciar”. Depois, TODOS os nós de grade se adaptam: “Mostrar casas alcançáveis”, “Ir para a casa (caminho)”, “Mover a peça uma casa” (com suas 4 diagonais), “Colocar em uma casa (coluna, linha)”, os caminhos, o alcance, “Atacar”, os turnos. Os números de coluna / linha continuam os mesmos (0, 1, 2…); os nós verdes “Coluna tocada” / “Linha tocada” dão a casa certa. Para desenhar o mapa, coloque as imagens das casas (hexágonos ou losangos); um “Cenário de blocos” pode servir de mapa de dados invisível (terrenos, paredes): mesmo número de casa. Largura / altura da casa: em pixels (0 = automático).",
+      "next": true
     },
     {
       "nom": "Preencher a grade",

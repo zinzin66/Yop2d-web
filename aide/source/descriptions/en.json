@@ -962,5 +962,121 @@
  "recalibrer_inclinaison": [
   "The way the player holds their phone right now becomes the “zero” of the tilt: inclinaison.x and inclinaison.y are 0, and objects driven by “Tilt” or marbles stay still. Handy when the player settles into a new position, or at the start of a level. Without this node, the zero is the phone position when the game starts.",
   "A “Recenter” button → this node: the marble calms down, even if the player changed position."
+ ],
+ "poser_corps": [
+  "Places in the scene a body made with the “Body” tool in Assets: a ragdoll, a car, a crane… All its parts arrive at once, already linked (hinges, springs, wheels…), and fall or roll with realistic physics. Each part is called “body name_part name” and carries the body's tag; each link is called “body name_link name” (to adjust it with “Adjust a link”). Placing the same body twice gives “Car” then “Car_2”.",
+  null
+ ],
+ "supprimer_sauvegarde": [
+  "Deletes a slot written by [[sauvegarder_variables]] (same “Save name”). Handy for “New game” or to erase the player's data. Write * instead of the name to delete ALL saves of this game. If the slot does not exist, nothing happens.",
+  null
+ ],
+ "si_sauvegarde_existe": [
+  "Tells whether a save already exists (same “Save name” as [[sauvegarder_variables]]) without loading anything. “True” output if there is one, “False” otherwise. For example to show or hide the “Continue” button of a menu.",
+  null
+ ],
+ "zone_de_coup": [
+  "For fighting games: makes an invisible zone appear IN FRONT of the object that hits, after a short delay, and keeps it active for a short moment. Any object with the chosen tag that enters the zone is hit (only once per hit): its “life” goes down (see [[definir_fiche]]) and it is pushed back. If the target is a character with CHILD zones (head, body, legs, each with its own tag), “Damage by zone hit” (e.g. head=150, legs=70) changes the damage, and “the involved object” is the character that was hit. Outputs “Hit” (once) and “Missed” (at the end, if nobody was hit). Example: Punch button → [[jouer_animation]] attack → Hit zone (start 0.12 s, duration 0.12 s); “Hit” → [[arret_sur_image]] and a sound. Tick “Show the zone in game” to adjust the size.",
+  null
+ ],
+ "forme_grille": [
+  "Changes the SHAPE of the whole game's grid: \"square\" (as before), \"hexagons\" (6 neighbors, offset columns) or \"isometric\" (diamond cells, angled view). Place it under \"At start\". After that, ALL grid nodes adapt: [[montrer_cases]], [[chemin_vers_case]], [[pion_une_case]] (with its 4 diagonals), [[placer_case]], paths, range, [[attaquer]], turns. Column / row numbers stay the same (0, 1, 2…); the green nodes \"Touched column\" / \"Touched row\" give the right cell. To draw the map, place your cell images (hexagons or diamonds); a \"Tile layer\" can serve as an invisible data map (terrain, walls): same cell number. Cell width / height: in pixels (0 = automatic).",
+  null
+ ],
+ "changer_police": [
+  "Changes the font of a text object during the game. Tap the “Font” line to pick it in the library (preview “Abc 123”). The first card brings back the normal font. Handy for a shouting character, a subtitle or a warning message. For size and alignment, use [[modifier_propriete]].",
+  null
+ ],
+ "afficher_alerte": [
+  "Shows a window with a title, a message and a button (OK). The game can pause meanwhile; what follows starts when the player taps the button.",
+  null
+ ],
+ "perso_regarder": [
+  "A Workshop character turns its head toward the finger or an object (Object B) while it keeps moving. “On: no” stops it.",
+  null
+ ],
+ "perso_viser": [
+  "A Workshop character points its front arm at the finger or an object (Object B): to shoot, point, aim. “On: no” stops it.",
+  null
+ ],
+ "donner_ligne_tableau": [
+  "The object receives all the values of a row of a data table (Add → Tools → Data tables): each column becomes an object variable (“Vie” → vie, “Gagne XP” → gagne_xp), an image column changes its image. Empty row: the row named like the object (“Slime 2” takes “Slime”), otherwise one of its tags. Example: at start, each monster gets its health and attack.",
+  null
+ ],
+ "pour_chaque_ligne": [
+  "Goes through each row of a data table, right away, one after another: the “For each one” output runs once per row (the ligne_tableau variable holds its name, numero_ligne its number), then “Done”.",
+  null
+ ],
+ "pour_chaque_objet": [
+  "Goes through each object that has a tag, right away, one after another: the “For each one” output runs once per object (it becomes the involved object; numero_objet = its number), then “Done”.",
+  null
+ ],
+ "NoeudEventVideoFinie": [
+  "Fires when the video of a “Video” object reaches the end (unless it loops). Example: after the intro cutscene, “Change scene” to the menu.",
+  null
+ ],
+ "jouer_video": [
+  "Starts the video of a “Video” object (where it stopped, or from the start). The video's sound plays with it.",
+  null
+ ],
+ "pause_video": [
+  "Stops the video on the current frame; “Play the video” resumes it there.",
+  null
+ ],
+ "arreter_video": [
+  "Stops the video and goes back to its first frame.",
+  null
+ ],
+ "NoeudEventValeurUI": [
+  "Fires when the player changes the value of an interface element: drop-down list, single choice, tabs, number − / +, scrolling list, inventory, stars, switch, checkbox, slider (when released). The choice number is read with =name.progression (from 0), its text with =name.texte.",
+  null
+ ],
+ "NoeudEventChampValide": [
+  "Fires when the player has finished writing in a text field (taps OK). The text is already in the field's variable, and can also be read with =name.texte. For example: connect to “Condition” (reponse = 42) to check an answer.",
+  null
+ ],
+ "NoeudEventHerosTombe": [
+  "Triggers when the 3D hero falls into the void: they come back by themselves to the last checkpoint touched (Objects -> Shapes -> Checkpoint), or to their starting place. For example: link to “Add to a variable” (lives, -1).",
+  null
+ ],
+ "NoeudEventAttaqueEnnemi": [
+  "Triggers when a 3D enemy chasing the hero attacks them up close (the enemy's “Attacks within” setting). Choose the enemy, or “# tag” for all enemies with a tag. For example: link to “Add to a variable” (lives, -1).",
+  null
+ ],
+ "cinema_3d": [
+  "A small movie scene: the camera goes to look at the chosen object (a door opening, a boss arriving) for the duration, then comes back to the hero. The next nodes start afterwards. The hero waits meanwhile (unless “The hero waits” = no).",
+  null
+ ],
+ "glisser_3d": [
+  "Moves a 3D object smoothly from its place: a door that rises (Y 300) or opens by turning (90 degrees), a bridge that lowers, a chest that opens. Its solid body follows: you can pass when the door is open.",
+  null
+ ],
+ "activer_element": [
+  "Greys out an interface element (it no longer reacts to the finger) or makes it usable again. Also works for an ordinary touchable object. Example: “Buy” disabled while coins < 10.",
+  null
+ ],
+ "changer_choix": [
+  "Replaces the choices of a drop-down list, single choice, tabs, scrolling list or inventory, and can choose which one is shown. Example: choices “Sword, Bow, Staff”, choice shown 0.",
+  null
+ ],
+ "enlever_vie": [
+  "Removes health points from the object (“Health points” setting in its Inspector). At zero, the “When an object has no health left” event starts, then the object disappears (unless “Disappears at zero” = no). A negative number heals. Example: “If # bullet touches # enemy” -> Remove health points (Involved object, 1).",
+  null
+ ],
+ "NoeudEventPlusDeVie": [
+  "Triggers when an object reaches zero health points (“Remove health points” node). Choose the object, or “# tag”. For example: add 10 to the score, launch an explosion.",
+  null
+ ],
+ "ambiance_3d": [
+  "Changes the atmosphere of the 3D scene during the game: time of day (morning, noon, evening, night), fog, sun strength. For example: night falls when the hero enters the forest. The scene settings come back in the next scene.",
+  null
+ ],
+ "camera_3d": [
+  "Changes the camera that follows the hero of a 3D scene: behind them, top view, or through their eyes (first person). For example: top view in a dungeon, through their eyes when entering a house.",
+  null
+ ],
+ "qualite_3d": [
+  "Changes the quality level of 3D scenes for the player (Low, Medium, High, or Automatic = your settings), right away and for their next games. Connect it to the buttons of your options menu.",
+  null
  ]
 }

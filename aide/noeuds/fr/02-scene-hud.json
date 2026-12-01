@@ -163,6 +163,12 @@
       "exemple": "100 ms quand le joueur est touché."
     },
     {
+      "nom": "Afficher une fenêtre d'alerte",
+      "schema": "<b>Entrées :</b> Titre, Message, Texte du bouton, Mettre le jeu en pause pendant la fenêtre",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Affiche une fenêtre avec un titre, un message et un bouton (OK). Le jeu peut se mettre en pause pendant ce temps ; la suite part quand le joueur touche le bouton.",
+      "next": true
+    },
+    {
       "nom": "Sauvegarder l'état",
       "role": "Mémorise l'état de la scène (objets et variables) et les variables globales, comme un point de sauvegarde.",
       "exemple": "un drapeau de checkpoint au milieu du niveau."
@@ -174,15 +180,63 @@
     },
     {
       "nom": "Sauvegarder les variables dans un fichier",
-      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes)",
+      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes), Aussi les variables des objets (vie, attaque…)",
       "role": "Écrit les valeurs de tes variables (globales et de la scène) dans un fichier sur l'appareil : elles seront encore là quand le joueur fermera puis rouvrira le jeu. « Nom de la sauvegarde » permet d'avoir plusieurs parties. Laisse « Variables » vide pour tout garder, ou écris des noms séparés par des virgules (score, vies). Contrairement à « Sauvegarder l'état », ça survit à la fermeture du jeu.",
       "exemple": "Quand le joueur gagne un point : « Ajouter à Variable » sur « score », puis « Sauvegarder les variables dans un fichier ». Le score est écrit dans le fichier à chaque point."
     },
     {
       "nom": "Charger les variables depuis un fichier",
-      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes) &nbsp;→&nbsp; <b>Sorties :</b> Chargé / Pas de sauvegarde",
+      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes), Aussi les variables des objets (vie, attaque…) &nbsp;→&nbsp; <b>Sorties :</b> Chargé / Pas de sauvegarde",
       "role": "Reprend les valeurs écrites par « Sauvegarder les variables dans un fichier » (même nom de sauvegarde). Chaque variable qui existe encore retrouve sa valeur. Sortie « Chargé » si tout s'est bien passé, « Pas de sauvegarde » à la toute première partie. À mettre souvent juste après « Au démarrage ».",
       "exemple": "Juste après « Au Démarrage » : « Charger les variables depuis un fichier », puis « Modifier une propriété » pour afficher le score retrouvé."
+    },
+    {
+      "nom": "Supprimer une sauvegarde",
+      "schema": "<b>Entrée :</b> Nom de la sauvegarde (* = toutes)",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Efface un emplacement écrit par « Sauvegarder les variables dans un fichier » (même « Nom de la sauvegarde »). Utile pour « Nouvelle partie » ou pour effacer ses données. Écris * à la place du nom pour effacer TOUTES les sauvegardes de ce jeu. Si l'emplacement n'existe pas, il ne se passe rien.",
+      "next": true
+    },
+    {
+      "nom": "Si une sauvegarde existe",
+      "schema": "<b>Entrée :</b> Nom de la sauvegarde &nbsp;→&nbsp; <b>Sorties :</b> Vrai / Faux",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Dit si une sauvegarde existe déjà (même « Nom de la sauvegarde » que « Sauvegarder les variables dans un fichier »), sans rien charger. Sortie « Vrai » s'il y en a une, « Faux » sinon. Par exemple pour montrer ou cacher le bouton « Continuer » d'un menu.",
+      "next": true
+    },
+    {
+      "nom": "Changer la qualité 3D",
+      "schema": "<b>Entrée :</b> Niveau",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Change le niveau de qualité des scènes 3D pour le joueur (Bas, Moyen, Haut, ou Automatique = tes réglages), tout de suite et pour ses parties suivantes. À relier aux boutons de ton menu d'options.",
+      "next": true
+    },
+    {
+      "nom": "Caméra cinéma (3D)",
+      "schema": "<b>Entrées :</b> Objet, Durée (secondes), Distance (mètres), Hauteur (mètres), Le héros attend",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Petite scène de cinéma : la caméra va regarder l'objet choisi (une porte qui s'ouvre, un boss qui arrive) pendant la durée, puis revient au héros. Les nœuds suivants partent après. Le héros attend pendant ce temps (sauf « Le héros attend » = non).",
+      "next": true
+    },
+    {
+      "nom": "Activer / désactiver un élément",
+      "schema": "<b>Entrées :</b> Objet, L'élément devient",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Grise un élément d'interface (il ne réagit plus au doigt) ou le rend de nouveau utilisable. Marche aussi pour un objet ordinaire touchable. Exemple : « Acheter » désactivé tant que pieces < 10.",
+      "next": true
+    },
+    {
+      "nom": "Changer les choix d'une liste",
+      "schema": "<b>Entrées :</b> Objet, Les choix (séparés par des virgules), Choix montré (0 = le 1er, -1 = ne change pas)",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Remplace les choix d'une liste de choix, d'un choix unique, d'onglets, d'une liste qui défile ou d'un inventaire, et peut choisir lequel est montré. Exemple : choix « Épée, Arc, Bâton », choix montré 0.",
+      "next": true
+    },
+    {
+      "nom": "Ambiance 3D",
+      "schema": "<b>Entrées :</b> Moment de la journée, Brouillard (0 à 100, vide = ne change pas), Force du soleil (0 à 200, vide = ne change pas)",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Change l'ambiance de la scène 3D pendant le jeu : moment de la journée (matin, midi, soir, nuit), brouillard, force du soleil. Par exemple : la nuit tombe quand le héros entre dans la forêt. Les réglages de la scène reviennent à la scène suivante.",
+      "next": true
+    },
+    {
+      "nom": "Caméra 3D du héros",
+      "schema": "<b>Entrées :</b> Vue, Distance (m, 0 = automatique)",
+      "role": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Change la caméra qui suit le héros d'une scène 3D : derrière lui, vue de dessus, ou par ses yeux (1re personne). Par exemple : vue de dessus dans un donjon, par ses yeux en entrant dans une maison.",
+      "next": true
     }
   ]
 }

@@ -18,6 +18,7 @@ import sys
 
 LANGUES = ["fr", "en", "es", "de", "it", "pt", "ru", "zh", "ja", "ar"]
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOMS_NEXT = {}   # noms des événements propres à Yop2D Next : {langue: {clé: nom}}
 
 # Événements écrits en Java : même ordre que RegistreNoeuds.java (clé de nom, classe).
 EVENEMENTS = [
@@ -42,6 +43,13 @@ EVENEMENTS = [
     ("noeud_evenement_local", "NoeudEventPersonnalise"),
     ("noeud_au_clic_action_aventure", "NoeudEventBoutonAction"),
     ("noeud_si_objet_touche_tag", "NoeudEventCollisionTag"),
+    # Propres à Yop2D Next (noms dans aide/source/noeuds_next.json, fabriqué par importer_noeuds_next.py)
+    ("noeud_event_plus_de_vie", "NoeudEventPlusDeVie"),
+    ("noeud_event_heros_tombe", "NoeudEventHerosTombe"),
+    ("noeud_event_attaque_ennemi", "NoeudEventAttaqueEnnemi"),
+    ("noeud_event_video_finie", "NoeudEventVideoFinie"),
+    ("noeud_event_valeur_ui", "NoeudEventValeurUI"),
+    ("noeud_event_champ_valide", "NoeudEventChampValide"),
 ]
 # Cibles et réglages des événements (lus dans les classes Java).
 CIBLES_EVENEMENTS = {
@@ -51,6 +59,8 @@ CIBLES_EVENEMENTS = {
     "NoeudEventSortieZone": ["objet", "objetB"], "NoeudEventSurvolObjet": ["objet"],
     "NoeudEventFinSurvol": ["objet"], "NoeudEventChoc": ["objet"],
     "NoeudEventVariableChange": ["variable"], "NoeudEventCollisionTag": ["objet"],
+    "NoeudEventPlusDeVie": ["objet"], "NoeudEventAttaqueEnnemi": ["objet"], "NoeudEventVideoFinie": ["objet"],
+    "NoeudEventValeurUI": ["objet"], "NoeudEventChampValide": ["objet"],
 }
 REGLAGES_EVENEMENTS = {"NoeudEventPersonnalise": ["Nom de l'événement"], "NoeudEventCollisionTag": ["Tag"]}
 
@@ -88,6 +98,9 @@ def echapper(texte):
 class Traductions:
     def __init__(self, assets, catalogue):
         self.lang = {l: lire_json(os.path.join(assets, f"lang_{l}.json")) for l in LANGUES}
+        for l, noms in NOMS_NEXT.items():
+            for cle, v in noms.items():
+                self.lang[l].setdefault(cle, v)
         self.secours = {}
         # Traductions déclarées dans le catalogue (même logique que CatalogueNoeuds.java).
         for valeur, noms in catalogue.get("libelles", {}).items():
@@ -176,6 +189,28 @@ NOTICE = {
 }
 
 
+# Nœuds qui n'existent que dans Yop2D Next, pas encore public (liste "next_seulement" de nouveautes.json, à vider à la sortie).
+NOTICE_NEXT = {
+    "fr": "Seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle.",
+    "en": "Only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version.",
+    "es": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual.",
+    "de": "Nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht.",
+    "it": "Solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale.",
+    "pt": "Só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual.",
+    "ru": "Только в Yop2D Next, новой 2D + 3D версии Yop2D (скоро): этого узла ещё нет в текущей версии.",
+    "zh": "仅在 Yop2D Next 中提供，这是 Yop2D 新的 2D + 3D 版本（即将推出）：当前版本中还没有这个节点。",
+    "ja": "Yop2D Next（Yop2D の新しい 2D + 3D 版、近日公開）のみ：このノードは現在のバージョンにはまだありません。",
+    "ar": "فقط في Yop2D Next، الإصدار الجديد ثنائي وثلاثي الأبعاد من Yop2D (قريبًا): هذه العقدة غير موجودة بعد في الإصدار الحالي.",
+}
+
+
+def lire_next_seulement():
+    chemin = os.path.join(RACINE, "aide", "source", "nouveautes.json")
+    if not os.path.exists(chemin):
+        return set()
+    return set(json.load(open(chemin, encoding="utf-8")).get("next_seulement", []))
+
+
 def lire_nouveautes():
     """Renvoie (build par défaut, {nom anglais du nœud: build minimal}).
     nouveautes.json : "noms_en" = liste (tous au même build "depuis") ou dictionnaire {nom: build}."""
@@ -195,7 +230,20 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     assets = os.path.join(sys.argv[1], "app", "src", "main", "assets")
+    if os.path.exists(os.path.join(sys.argv[1], "donnees", "yop2d", "catalogue_noeuds.json")):
+        assets = os.path.join(sys.argv[1], "donnees", "yop2d")      # clone de Yop2D Next (mêmes fichiers)
     catalogue = lire_json(os.path.join(assets, "catalogue_noeuds.json"))
+    # Nœuds propres à Yop2D Next (3D, vidéo, interface…) : ajoutés au catalogue, noms dans les 10 langues
+    chemin_next = os.path.join(RACINE, "aide", "source", "noeuds_next.json")
+    if os.path.exists(chemin_next):
+        nxt = json.load(open(chemin_next, encoding="utf-8"))
+        deja = {n["cle"] for n in catalogue["noeuds"]}
+        for n in nxt["noeuds"]:
+            if n["cle"] not in deja:
+                catalogue["noeuds"].append(n)
+        for cle, noms in nxt["noms"].items():
+            for l in LANGUES:
+                NOMS_NEXT.setdefault(l, {})[cle] = noms[l]
     tr = Traductions(assets, catalogue)
     descriptions = {}
     for l in LANGUES:
@@ -226,6 +274,7 @@ def main():
             ordre_categories.append(n["categorie"])
 
     depuis, nouveaux_en = lire_nouveautes()
+    next_seulement = lire_next_seulement()
     manques = []
     for l in LANGUES:
         dossier = os.path.join(RACINE, "aide", "noeuds", l)
@@ -261,6 +310,9 @@ def main():
                     version = nouveaux_en[tr.get(n["cle_nom"], "en")]
                     entree["nouveau"] = version
                     entree["role"] = NOTICE[l].format(v=version) + (" " + entree["role"] if entree.get("role") else "")
+                if n["id"] in next_seulement:
+                    entree["next"] = True
+                    entree["role"] = NOTICE_NEXT[l] + (" " + entree["role"] if entree.get("role") else "")
                 liste.append(entree)
             slug = re.sub(r"[^a-z0-9]+", "-", cat.replace("cat_", "")).strip("-")
             with open(os.path.join(dossier, f"{i:02d}-{slug}.json"), "w", encoding="utf-8") as f:

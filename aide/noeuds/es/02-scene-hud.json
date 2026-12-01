@@ -163,6 +163,12 @@
       "exemple": "100 ms cuando golpean al jugador."
     },
     {
+      "nom": "Mostrar una ventana de alerta",
+      "schema": "<b>Entradas:</b> Título, Mensaje, Texto del botón, Pausar el juego mientras se muestra",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Muestra una ventana con un título, un mensaje y un botón (OK). El juego puede pausarse mientras tanto; lo siguiente empieza cuando el jugador toca el botón.",
+      "next": true
+    },
+    {
       "nom": "Guardar estado",
       "role": "Guarda el estado de la escena (objetos y variables) y las variables globales, como un punto de guardado.",
       "exemple": "una bandera de checkpoint a mitad del nivel."
@@ -174,15 +180,63 @@
     },
     {
       "nom": "Guardar variables en un archivo",
-      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas)",
+      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas), También las variables de los objetos (vida, ataque…)",
       "role": "Escribe los valores de tus variables (globales y de la escena) en un archivo del dispositivo: seguirán ahí cuando el jugador cierre y vuelva a abrir el juego. «Nombre de la partida» permite tener varias partidas. Deja «Variables» vacío para guardarlo todo, o escribe nombres separados por comas (puntos, vidas). A diferencia de «Guardar estado», sobrevive al cierre del juego.",
       "exemple": "Cuando el jugador gana un punto: «Añadir a Variable» sobre «score» y luego «Guardar variables en un archivo». La puntuación se escribe en el archivo con cada punto."
     },
     {
       "nom": "Cargar variables desde un archivo",
-      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas) &nbsp;→&nbsp; <b>Salidas:</b> Cargado / Sin partida guardada",
+      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas), También las variables de los objetos (vida, ataque…) &nbsp;→&nbsp; <b>Salidas:</b> Cargado / Sin partida guardada",
       "role": "Recupera los valores escritos por «Guardar variables en un archivo» (mismo nombre de partida). Cada variable que aún existe recupera su valor. Salida «Cargado» si todo fue bien, «Sin partida guardada» en la primera partida. Suele ponerse justo después de «Al empezar».",
       "exemple": "Justo después de «Al Iniciar»: «Cargar variables desde un archivo» y luego «Modificar una propiedad» para mostrar la puntuación recuperada."
+    },
+    {
+      "nom": "Borrar una partida guardada",
+      "schema": "<b>Entrada:</b> Nombre de la partida (* = todas)",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Borra una partida guardada con «Guardar variables en un archivo» (mismo «Nombre de la partida»). Útil para «Nueva partida» o para borrar los datos del jugador. Escribe * en lugar del nombre para borrar TODAS las partidas de este juego. Si no existe, no pasa nada.",
+      "next": true
+    },
+    {
+      "nom": "Si existe una partida guardada",
+      "schema": "<b>Entrada:</b> Nombre de la partida &nbsp;→&nbsp; <b>Salidas:</b> Verdadero / Falso",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Dice si ya existe una partida guardada (mismo «Nombre de la partida» que «Guardar variables en un archivo») sin cargar nada. Salida «Verdadero» si existe, «Falso» si no. Por ejemplo, para mostrar u ocultar el botón «Continuar» de un menú.",
+      "next": true
+    },
+    {
+      "nom": "Cambiar la calidad 3D",
+      "schema": "<b>Entrada:</b> Nivel",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cambia el nivel de calidad de las escenas 3D para el jugador (Bajo, Medio, Alto o Automático = tus ajustes), al instante y para sus próximas partidas. Conéctalo a los botones de tu menú de opciones.",
+      "next": true
+    },
+    {
+      "nom": "Cámara de cine (3D)",
+      "schema": "<b>Entradas:</b> Objeto, Duración (segundos), Distancia (metros), Altura (metros), El héroe espera",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Pequeña escena de cine: la cámara va a mirar el objeto elegido (una puerta que se abre, un jefe que llega) durante la duración y luego vuelve al héroe. Los nodos siguientes salen después. El héroe espera mientras tanto (salvo «El héroe espera» = no).",
+      "next": true
+    },
+    {
+      "nom": "Activar / desactivar un elemento",
+      "schema": "<b>Entradas:</b> Objeto, El elemento queda",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Pone en gris un elemento de interfaz (ya no reacciona al dedo) o lo vuelve utilizable. También funciona con un objeto normal tocable. Ejemplo: «Comprar» desactivado mientras monedas < 10.",
+      "next": true
+    },
+    {
+      "nom": "Cambiar las opciones de una lista",
+      "schema": "<b>Entradas:</b> Objeto, Las opciones (separadas por comas), Opción mostrada (0 = la 1.ª, -1 = no cambia)",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Reemplaza las opciones de una lista desplegable, opción única, pestañas, lista desplazable o inventario, y puede elegir cuál se muestra. Ejemplo: opciones «Espada, Arco, Bastón», opción mostrada 0.",
+      "next": true
+    },
+    {
+      "nom": "Ambiente 3D",
+      "schema": "<b>Entradas:</b> Momento del día, Niebla (0 a 100, vacío = sin cambio), Fuerza del sol (0 a 200, vacío = sin cambio)",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cambia el ambiente de la escena 3D durante el juego: momento del día (mañana, mediodía, tarde, noche), niebla, fuerza del sol. Por ejemplo: cae la noche cuando el héroe entra en el bosque. Los ajustes de la escena vuelven en la escena siguiente.",
+      "next": true
+    },
+    {
+      "nom": "Cámara 3D del héroe",
+      "schema": "<b>Entradas:</b> Vista, Distancia (m, 0 = automática)",
+      "role": "Solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cambia la cámara que sigue al héroe de una escena 3D: detrás de él, vista desde arriba o con sus ojos (primera persona). Por ejemplo: vista desde arriba en una mazmorra, con sus ojos al entrar en una casa.",
+      "next": true
     }
   ]
 }
