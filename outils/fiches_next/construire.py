@@ -1,10 +1,10 @@
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from textes import T
-N1 = json.load(open('/tmp/claude-0/noms_next.json')); N3 = json.load(open('/tmp/claude-0/noms_next3.json')); N4 = json.load(open('/tmp/claude-0/noms_next4.json'))
+N1 = json.load(open('/tmp/claude-0/noms_next.json')); N3 = json.load(open('/tmp/claude-0/noms_next3.json')); N4 = json.load(open('/tmp/claude-0/noms_next4.json')); N5 = json.load(open('/tmp/claude-0/noms_next5.json'))
 SITE = '/home/user/Yop2d-web/guides/source/'
 def sub(l, s):
-    N = {**N1[l], **N3[l], **N4[l]}
+    N = {**N1[l], **N3[l], **N4[l], **N5[l]}
     def r(m):
         k = m.group(1)
         if k not in N: raise SystemExit(f"nom manquant {l} {k}")
@@ -14,7 +14,7 @@ def S(l, x):
     if isinstance(x, list): return [S(l, y) for y in x]
     return sub(l, x)
 for l, P in T.items():
-    N = {**N1[l], **N3[l], **N4[l]}
+    N = {**N1[l], **N3[l], **N4[l], **N5[l]}
     fr = l == "fr"
     def fiche(p, etapes_h, listes, chaine, extra):
         blocs = [["p", S(l, P[p + "_intro"])], ["besoin", [P["besoin"]]]]

@@ -279,7 +279,7 @@ def main():
     sortie = TEXTE.replace("{site}", SITE).replace("{NOMS_FREQUENTS}", noms_frequents() + "\n\n" + noms_interface())
     sortie += "\n## Guides\n\n" + "\n".join(guides()) + "\n"
     sortie += ("\n## How-to recipes (Yop2D Next)\n\nShort recipes for common tasks, with the exact object names, Inspector settings and nodes "
-               "of Yop2D Next (the new 2D + 3D version). Follow them step by step.\n" + recettes() + "\n")
+               "of Yop2D Next (the new 2D + 3D version). Follow them step by step. Searchable list for humans: " + SITE + "guides/en/comment-faire.html\n" + recettes() + "\n")
     sortie += ("\n## Node names in every language\n\n"
                "The user's Yop2D may be in any of 9 languages. When the user writes in another language, use the node names "
                "from this table and never translate a node name yourself. English name first, then the exact name in "
