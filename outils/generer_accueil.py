@@ -19,21 +19,28 @@ import re
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
-LANGUES = ["en", "fr", "es", "de", "it", "pt", "ru", "zh", "ja", "ar"]
+LANGUES = ["en", "fr", "es", "de", "it", "pt", "ru", "zh", "ja", "ar", "fa", "id"]
 # Arabe (bêta, 08/11/2026) : accueil + 6 guides débutants traduits ; pages des nœuds, exemples et autres guides en anglais.
-RTL = ["ar"]
-PAGES_EN = ["ar"]
+# Persan et indonésien (02/12/2026) : ACCUEIL seulement (langues de Yop2D Next) ; guides, nœuds, exemples en anglais.
+RTL = ["ar", "fa"]
+PAGES_EN = ["ar", "fa", "id"]
 
 
 def langue_pages(langue):
     return "en" if langue in PAGES_EN else langue
 
 
+def page_guides(langue, page):
+    """Chemin d'une page de guides/ (index.html, comment-faire.html) : dans la langue si elle existe, sinon en anglais."""
+    if langue == "fr": return f"guides/{page}"
+    return f"guides/{langue}/{page}" if os.path.exists(os.path.join(RACINE, "guides", langue, page)) else f"guides/en/{page}"
+
+
 def langue_noeuds(langue):
     """Langue de la page « tous les nœuds » : celle de l'accueil si noeuds/<langue>.html existe (arabe depuis le 16/11/2026), sinon anglais."""
     return langue if os.path.exists(os.path.join(RACINE, "noeuds", f"{langue}.html")) else "en"
 NOMS_LANGUES = {"fr": "Français", "en": "English", "es": "Español", "de": "Deutsch", "it": "Italiano",
-                "pt": "Português", "ru": "Русский", "zh": "中文", "ja": "日本語", "ar": "العربية"}
+                "pt": "Português", "ru": "Русский", "zh": "中文", "ja": "日本語", "ar": "العربية", "fa": "فارسی", "id": "Bahasa Indonesia"}
 APK = "https://github.com/zinzin66/yop2d/releases/latest/download/Yop2D.apk"
 # False = le gros bouton « Télécharger l'APK » et la note d'installation sont cachés de l'accueil (Yop2D est public sur
 # Google Play depuis le 02/11/2026 : le magasin est la voie principale). Remettre True pour les montrer de nouveau.
@@ -393,16 +400,17 @@ def bloc_types(langue, t, base):
 
 
 COMMENT_FAIRE_MENU = {"fr": "Comment faire ?", "en": "How do I…?", "es": "¿Cómo se hace?", "de": "Wie geht das?", "it": "Come si fa?",
-                      "pt": "Como fazer?", "ru": "Как сделать?", "zh": "怎么做？", "ja": "どうやるの？", "ar": "كيف أفعل؟"}
+                      "pt": "Como fazer?", "ru": "Как сделать?", "zh": "怎么做？", "ja": "どうやるの？", "ar": "كيف أفعل؟",
+                      "fa": "چطور بسازم؟", "id": "Bagaimana caranya?"}
 
 
 def barre_haut(langue, t, base):
     a2 = t["accueil2"]; m = a2["menu"]
     exemples = f"{base}exemples/{langue_pages(langue)}.html"
     noeuds = f"{base}noeuds/{langue_noeuds(langue)}.html"
-    guides_tous = f"{base}guides/index.html" if langue == "fr" else f"{base}guides/{langue}/index.html"
+    guides_tous = base + page_guides(langue, "index.html")
     # page « Comment faire ? » (fiches courtes + recherche, 01/12/2026 : l'utilisateur ne la trouvait pas)
-    comment = f"{base}guides/comment-faire.html" if langue == "fr" else f"{base}guides/{langue}/comment-faire.html"
+    comment = base + page_guides(langue, "comment-faire.html")
     entrees = [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), (comment, COMMENT_FAIRE_MENU[langue]), ("#features", m["editeur"]),
                (noeuds, m["noeuds"]), ("#ia-box", m["ia"]), ("#faq", m["faq"]), ("#school", m["ecole"]),
                ("#comparison", m["comparatif"]), ("#community", m["communaute"])]
@@ -611,11 +619,11 @@ fetch("https://api.github.com/repos/zinzin66/yop2d/releases?per_page=100").then(
 <section id="guides">
 <h2>{e(t["guides"]["titre"])}</h2>
 <p>{liens(t["guides"]["texte"], base)}</p>
-<p style="text-align:center;margin:1rem 0 1.5rem"><a class="btn btn-download" href="{base}{"guides/comment-faire.html" if langue == "fr" else f"guides/{langue}/comment-faire.html"}">🔍 {e(COMMENT_FAIRE_MENU[langue])}</a></p>
+<p style="text-align:center;margin:1rem 0 1.5rem"><a class="btn btn-download" href="{base}{page_guides(langue, "comment-faire.html")}">🔍 {e(COMMENT_FAIRE_MENU[langue])}</a></p>
 <div class="grid">
 {guides}
 </div>
-<p style="text-align:center;margin-top:1.5rem"><a class="btn btn-download" href="{base}{"guides/index.html" if langue == "fr" else f"guides/{langue}/index.html"}">📚 {e(t["guides"]["tous"])} →</a></p>
+<p style="text-align:center;margin-top:1.5rem"><a class="btn btn-download" href="{base}{page_guides(langue, "index.html")}">📚 {e(t["guides"]["tous"])} →</a></p>
 </section>
 
 <section id="nodes-dictionary">
@@ -726,7 +734,7 @@ def llms(t):
         f"Full guide for AI assistants (how the engine works, common mistakes, every node with its exact name): {SITE}llms-full.txt . Read it before answering Yop2D questions.",
         "",
         "Yop2D is made by an independent developer. The interface, built-in help, guides and "
-        "node reference are available in 9 languages: " + ", ".join(NOMS_LANGUES[l] for l in LANGUES if l != "ar") + ". "
+        "node reference are available in 9 languages: " + ", ".join(NOMS_LANGUES[l] for l in LANGUES if l not in ("ar", "fa", "id")) + ". "
         "Arabic is also available in the app (experimental), and the homepage and several guides of the site exist in Arabic.",
         "",
         "Key facts:",
