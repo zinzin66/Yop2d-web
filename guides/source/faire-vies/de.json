@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Wie hat man 3 Leben? | Yop2D Next",
+ "description": "In Yop2D Next, ohne Code: 3 Leben auf dem Bildschirm, der Held blinkt, wenn er getroffen wird, bei 0 beginnt die Szene von vorn.",
+ "h1": "Wie hat man 3 Leben?",
+ "carte": [
+  "3 Leben haben",
+  "Die Leben sinken, wenn du getroffen wirst; bei 0 geht es von vorn los."
+ ],
+ "etapes": [
+  [
+   "Die Variable vies",
+   "Linker Bereich, Reiter Szene, Abschnitt SPIELVARIABLEN: tippe auf Neue Variable. Name (ohne Leerzeichen): vies; Typ: Ganze Zahl; Startwert: 3. Dann Übernehmen."
+  ],
+  [
+   "Der Text der Leben",
+   "Tippe auf Objekt → Texte → Text."
+  ],
+  [
+   "Der Held und der Gegner",
+   "Setz ein Objekt in die Szene (ein Bild oder ein Quadrat) und nenne es heros."
+  ],
+  [
+   "Die Knoten",
+   "Öffne den Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Der Held hat **3 Leben**, die auf dem Bildschirm zu sehen sind. Wenn er einen Gegner berührt, verliert er ein Leben und **blinkt**. Bei 0 beginnt die Szene von vorn."
+  ],
+  [
+   "besoin",
+   [
+    "ein 2D-Projekt, das in Yop2D Next geöffnet ist."
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 1: die Variable vies"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Linker Bereich, Reiter **Szene**, Abschnitt **SPIELVARIABLEN**: tippe auf **Neue Variable**. Name (ohne Leerzeichen): **vies**; Typ: **Ganze Zahl**; Startwert: **3**. Dann **Übernehmen**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 2: der Text der Leben"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tippe auf **Objekt** → **Texte** → **Text**.",
+      "Nenne es **vies_label** und schreib **3** in seine Zeile **Text**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 3: der Held und der Gegner"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **heros**.",
+      "Wähle **heros**, tippe im Inspektor auf **⚙ Verhalten des Objekts** und wähle **Figur von oben**.",
+      "Tippe auf **Objekt** → **Interaktiv** → **Joystick**.",
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **ennemi**.",
+      "Im Inspektor, Zeile **Tag (Objektfamilie)**, schreib **ennemi**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 4: die Knoten"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Öffne den **Blueprint**.",
+      "**Wenn Objekt Tag berührt**: Objekt **heros**, Tag (getroffene Objektfamilie) **ennemi**",
+      "**Zu Variable hinzufügen**: Variable **vies**, Hinzuzufügender Wert **-1**",
+      "**Text ändern**: Objekt **vies_label**, Neuer Text `=vies`",
+      "**Blinken**: Objekt **heros**, Dauer (Millisekunden, 0 = endlos) **1500**",
+      "**Wenn eine Variable…**: Variable **vies**, Vergleich **ist höchstens**, Wert **0**",
+      "Ausgang **Wahr** → **Variable ändern** (Variable **vies**, Wert **3**) → **Szene neu starten**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Die Knoten"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Wenn Objekt Tag berührt",
+     "heros · ennemi"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Zu Variable hinzufügen",
+     "vies · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Text ändern",
+     "=vies"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Blinken",
+     "heros · 1500"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Wenn eine Variable…",
+     "vies · ist höchstens 0"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Wenn eine Variable…",
+     ""
+    ],
+    [
+     "→",
+     "Wahr"
+    ],
+    [
+     "n",
+     "Variable ändern",
+     "vies · 3"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Szene neu starten",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ausprobieren"
+  ],
+  [
+   "p",
+   "Tippe auf **Spielen** und berühre den Gegner: die Zahl sinkt und der Held blinkt. Bei 0 beginnt alles von vorn mit 3 Leben."
+  ],
+  [
+   "tip",
+   "Für einen echten Endbildschirm ersetze **Szene neu starten** durch **Zur Szene wechseln** (siehe die Anleitung [Ein „Verloren“-Bildschirm](guide:faire-perdre))."
+  ]
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "next": true,
+ "titre_page": "Wie gewinnt man, wenn alle Münzen eingesammelt sind? | Yop2D Next",
+ "description": "In Yop2D Next, ohne Code: der Held sammelt die Münzen ein und bei der letzten erscheint „Super!“.",
+ "h1": "Wie gewinnt man, wenn alle Münzen eingesammelt sind?",
+ "carte": [
+  "Das Spiel gewinnen",
+  "„Super!“, wenn alle Münzen eingesammelt sind."
+ ],
+ "etapes": [
+  [
+   "Der Held",
+   "Setz ein Objekt in die Szene (ein Bild oder ein Quadrat) und nenne es heros."
+  ],
+  [
+   "Die Münzen",
+   "Setz ein Objekt in die Szene (ein Bild oder ein Quadrat) und nenne es piece."
+  ],
+  [
+   "Die Siegesnachricht",
+   "Tippe auf Objekt → Texte → Text."
+  ],
+  [
+   "Die Variable score",
+   "Linker Bereich, Reiter Szene, Abschnitt SPIELVARIABLEN: tippe auf Neue Variable. Name (ohne Leerzeichen): score; Typ: Ganze Zahl; Startwert: 0. Dann Übernehmen."
+  ],
+  [
+   "Die Knoten",
+   "Öffne den Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Der Held **sammelt 3 Münzen** ein. Jede Münze erhöht den Punktestand; bei der dritten erscheint die Nachricht **Super!** und das Spiel hält an."
+  ],
+  [
+   "besoin",
+   [
+    "ein 2D-Projekt, das in Yop2D Next geöffnet ist."
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 1: der Held"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **heros**.",
+      "Wähle **heros**, tippe im Inspektor auf **⚙ Verhalten des Objekts** und wähle **Figur von oben**.",
+      "Tippe auf **Objekt** → **Interaktiv** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 2: die Münzen"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **piece**.",
+      "Im Inspektor, Zeile **Tag (Objektfamilie)**, schreib **piece**.",
+      "Füge auf dieselbe Weise 2 weitere Münzen hinzu (gleicher Tag **piece**)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 3: die Siegesnachricht"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tippe auf **Objekt** → **Texte** → **Text**.",
+      "Nenne es **bravo** und schreib **Super!** in seine Zeile **Text**.",
+      "Entferne im Inspektor das Häkchen bei **Im Spiel sichtbar**: am Anfang ist es versteckt."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 4: die Variable score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Linker Bereich, Reiter **Szene**, Abschnitt **SPIELVARIABLEN**: tippe auf **Neue Variable**. Name (ohne Leerzeichen): **score**; Typ: **Ganze Zahl**; Startwert: **0**. Dann **Übernehmen**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 5: die Knoten"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Öffne den **Blueprint**.",
+      "**Wenn Objekt Tag berührt**: Objekt **heros**, Tag (getroffene Objektfamilie) **piece**",
+      "**Objekt zerstören**: Objekt **Das beteiligte Objekt (das berührte Objekt)**",
+      "**Zu Variable hinzufügen**: Variable **score**, Hinzuzufügender Wert **1**",
+      "**Wenn eine Variable…**: Variable **score**, Vergleich **ist mindestens**, Wert **3**",
+      "Ausgang **Wahr** → **Sichtbarkeit** (Objekt **bravo**, Sichtbar (ja / nein) **Ja**) → **Spiel pausieren**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Die Knoten"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Wenn Objekt Tag berührt",
+     "heros · piece"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Objekt zerstören",
+     "Das beteiligte Objekt (das berührte Objekt)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Zu Variable hinzufügen",
+     "score · 1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Wenn eine Variable…",
+     "score · ist mindestens 3"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Wenn eine Variable…",
+     ""
+    ],
+    [
+     "→",
+     "Wahr"
+    ],
+    [
+     "n",
+     "Sichtbarkeit",
+     "bravo · Ja"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Spiel pausieren",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ausprobieren"
+  ],
+  [
+   "p",
+   "Tippe auf **Spielen** und sammle die 3 Münzen ein: jede verschwindet, und bei der letzten erscheint **Super!**."
+  ],
+  [
+   "tip",
+   "**Das beteiligte Objekt (das berührte Objekt)** = die Münze, die der Held gerade berührt hat: eine einzige Knotengruppe reicht für alle Münzen."
+  ]
+ ]
+}
