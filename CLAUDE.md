@@ -7,6 +7,11 @@ Le code du moteur est dans le dépôt **PRIVÉ** `zinzin66/yop2d-moteur` (branch
 (Releases, fichier `Yop2D.apk`) : le bouton « Télécharger » du site et la recherche de mises à jour
 du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026).
 
+## DÉCISION DU 02/12/2026 : TOUT POUR YOP2D NEXT
+Le Yop2D actuel (Java) est ABANDONNÉ au profit de Yop2D Next : tous les nouveaux changements, améliorations, jeux, exemples,
+tutoriels sont pour NEXT UNIQUEMENT (exemples -> `exemples_next/`, modèles Next, `guides_next/`, fiches « Comment faire » Next).
+Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur Java), sauf demande contraire de l'utilisateur.
+
 ## L'utilisateur
 - Ne sait pas programmer : expliquer simplement, en français, sans jargon.
 - Travaille uniquement sur une tablette Android, avec GitHub dans le navigateur.
