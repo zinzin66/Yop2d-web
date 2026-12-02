@@ -78,6 +78,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   + « La nuit des squelettes » (3D, course de survie au crépuscule vue par les yeux du héros, `essai_min` 260).
   + « As et jokers » (2D, poker et jokers façon Balatro simplifié, 52 cartes dessinées, `essai_min` 262 ; nœuds « Piocher des cartes »,
   « Ranger les cartes », « Combinaison de cartes (poker) » ajoutés à l'aide et à `next_seulement`).
+  + « Petit bolide » (2D, on construit son véhicule puis « Go ! », 3 niveaux, `essai_min` 264 ; nouveau nœud « Assembler les pièces »
+  (physique_assembler) ajouté à l'aide et à `next_seulement`).
 - `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 10 langues). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
