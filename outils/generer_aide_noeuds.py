@@ -50,6 +50,7 @@ EVENEMENTS = [
     ("noeud_event_video_finie", "NoeudEventVideoFinie"),
     ("noeud_event_valeur_ui", "NoeudEventValeurUI"),
     ("noeud_event_champ_valide", "NoeudEventChampValide"),
+    ("noeud_event_corde_coupee", "NoeudEventCordeCoupee"),
 ]
 # Cibles et réglages des événements (lus dans les classes Java).
 CIBLES_EVENEMENTS = {
@@ -60,7 +61,7 @@ CIBLES_EVENEMENTS = {
     "NoeudEventFinSurvol": ["objet"], "NoeudEventChoc": ["objet"],
     "NoeudEventVariableChange": ["variable"], "NoeudEventCollisionTag": ["objet"],
     "NoeudEventPlusDeVie": ["objet"], "NoeudEventAttaqueEnnemi": ["objet"], "NoeudEventVideoFinie": ["objet"],
-    "NoeudEventValeurUI": ["objet"], "NoeudEventChampValide": ["objet"],
+    "NoeudEventValeurUI": ["objet"], "NoeudEventChampValide": ["objet"], "NoeudEventCordeCoupee": ["objet"],
 }
 REGLAGES_EVENEMENTS = {"NoeudEventPersonnalise": ["Nom de l'événement"], "NoeudEventCollisionTag": ["Tag"]}
 

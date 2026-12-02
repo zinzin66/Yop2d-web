@@ -7,6 +7,11 @@ Le code du moteur est dans le dépôt **PRIVÉ** `zinzin66/yop2d-moteur` (branch
 (Releases, fichier `Yop2D.apk`) : le bouton « Télécharger » du site et la recherche de mises à jour
 du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026).
 
+## DÉCISION DU 02/12/2026 : TOUT POUR YOP2D NEXT
+Le Yop2D actuel (Java) est ABANDONNÉ au profit de Yop2D Next : tous les nouveaux changements, améliorations, jeux, exemples,
+tutoriels sont pour NEXT UNIQUEMENT (exemples -> `exemples_next/`, modèles Next, `guides_next/`, fiches « Comment faire » Next).
+Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur Java), sauf demande contraire de l'utilisateur.
+
 ## L'utilisateur
 - Ne sait pas programmer : expliquer simplement, en français, sans jargon.
 - Travaille uniquement sur une tablette Android, avec GitHub dans le navigateur.
@@ -67,6 +72,9 @@ du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026)
   `<id>.png` de Next en `exemples_next/<id>-<empreinte>.zip/.png` et écrit `exemples_next/exemples_next.json` (lu par la page Exemples de
   Next, en tête ; le Yop2D actuel ne le lit pas). 7 jeux : Château de nuit, Course dans les collines, Parcours en hauteur, Pong 3D,
   Slalom en voiture, Défense du village, Stand de tir de la fête. Pas de page HTML ni de llms.txt tant que Next n'est pas sorti.
+  02/12/2026 : + « Miam ! » (2D, style couper la corde, 3 niveaux, images HD dessinées ; `essai_min` 259 = 1er essai avec les cordes
+  coupables). Les jeux 2D de Next vont AUSSI dans `exemples_next/` (le dossier de Next s'appelle encore `outils/exemples3d/`). Aide des nœuds :
+  événement « Quand une corde est coupée » (NoeudEventCordeCoupee, ajouté à EVENEMENTS / CIBLES de generer_aide_noeuds.py et à `next_seulement`).
 - `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 10 langues). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
