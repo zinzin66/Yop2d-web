@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Comment avoir 3 vies ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : 3 vies affichées, le héros clignote quand il est touché, à 0 on recommence.",
+ "h1": "Comment avoir 3 vies ?",
+ "carte": [
+  "Avoir 3 vies",
+  "Les vies baissent quand on est touché ; à 0, on recommence."
+ ],
+ "etapes": [
+  [
+   "La variable vies",
+   "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : vies ; Type : Nombre entier ; Valeur de départ : 3. Puis Valider."
+  ],
+  [
+   "Le texte des vies",
+   "Touche Objet → Textes → Texte."
+  ],
+  [
+   "Le héros et l'ennemi",
+   "Pose un objet dans la scène (une image ou un Carré) et nomme-le heros."
+  ],
+  [
+   "Les nœuds",
+   "Ouvre le Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Le héros a **3 vies**, affichées à l'écran. Quand il touche un ennemi, il perd une vie et **clignote**. À 0, la scène recommence."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : la variable vies"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panneau de gauche, onglet **Scène**, partie **VARIABLES DU JEU** : touche **Nouvelle variable**. Nom (sans espace) : **vies** ; Type : **Nombre entier** ; Valeur de départ : **3**. Puis **Valider**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : le texte des vies"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Textes** → **Texte**.",
+      "Nomme-le **vies_label** et écris **3** dans sa ligne **Texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : le héros et l'ennemi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **heros**.",
+      "Sélectionne **heros**, touche **⚙ Comportement de l'objet** dans l'Inspecteur et choisis **Personnage vu de dessus**.",
+      "Touche **Objet** → **Interactifs** → **Joystick**.",
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **ennemi**.",
+      "Dans l'Inspecteur, ligne **Tag (famille d'objets)**, écris **ennemi**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 4 : les nœuds"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Si objet touche Tag** : Objet **heros**, Tag (famille d'objets touchée) **ennemi**",
+      "**Ajouter à Variable** : Variable **vies**, Valeur à ajouter **-1**",
+      "**Modifier Texte** : Objet **vies_label**, Nouveau texte `=vies`",
+      "**Clignoter** : Objet **heros**, Durée (millisecondes, 0 = sans fin) **1500**",
+      "**Si une variable…** : Variable **vies**, Comparaison **est au plus**, Valeur **0**",
+      "Sortie **Vrai** → **Modifier Variable** (Variable **vies**, Valeur **3**) → **Recommencer la scène**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Si objet touche Tag",
+     "heros · ennemi"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Ajouter à Variable",
+     "vies · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifier Texte",
+     "=vies"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Clignoter",
+     "heros · 1500"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Si une variable…",
+     "vies · est au plus 0"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Si une variable…",
+     ""
+    ],
+    [
+     "→",
+     "Vrai"
+    ],
+    [
+     "n",
+     "Modifier Variable",
+     "vies · 3"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Recommencer la scène",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer** et touche l'ennemi : le chiffre baisse et le héros clignote. À 0, tout recommence avec 3 vies."
+  ],
+  [
+   "tip",
+   "Pour un vrai écran de fin, remplace **Recommencer la scène** par **Changer de scène** (voir la fiche [Un écran « Perdu »](guide:faire-perdre))."
+  ]
+ ]
+}

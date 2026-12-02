@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "How to have 3 lives? | Yop2D Next",
+ "description": "In Yop2D Next, without code: 3 lives on screen, the hero blinks when hit, at 0 the scene starts over.",
+ "h1": "How to have 3 lives?",
+ "carte": [
+  "Having 3 lives",
+  "Lives go down when you are hit; at 0, start over."
+ ],
+ "etapes": [
+  [
+   "The vies variable",
+   "Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): vies; Type: Whole number; Starting value: 3. Then Apply."
+  ],
+  [
+   "The lives text",
+   "Tap Object → Texts → Text."
+  ],
+  [
+   "The hero and the enemy",
+   "Put an object in the scene (an image or a Square) and name it heros."
+  ],
+  [
+   "The nodes",
+   "Open the Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "The hero has **3 lives**, shown on screen. When it touches an enemy, it loses a life and **blinks**. At 0, the scene starts over."
+  ],
+  [
+   "besoin",
+   [
+    "a 2D project open in Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Step 1: the vies variable"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Left panel, **Scene** tab, **GAME VARIABLES** section: tap **New variable**. Name (no spaces): **vies**; Type: **Whole number**; Starting value: **3**. Then **Apply**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 2: the lives text"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tap **Object** → **Texts** → **Text**.",
+      "Name it **vies_label** and type **3** in its **Text** line."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 3: the hero and the enemy"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Put an object in the scene (an image or a **Square**) and name it **heros**.",
+      "Select **heros**, tap **⚙ Object behavior** in the Inspector and choose **Top-down character**.",
+      "Tap **Object** → **Interactive** → **Joystick**.",
+      "Put an object in the scene (an image or a **Square**) and name it **ennemi**.",
+      "In the Inspector, **Tag (family of objects)** line, type **ennemi**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 4: the nodes"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Open the **Blueprint**.",
+      "**If object touches Tag**: Object **heros**, Tag (family of objects touched) **ennemi**",
+      "**Add to Variable**: Variable **vies**, Value to add **-1**",
+      "**Modify Text**: Object **vies_label**, New text `=vies`",
+      "**Blink**: Object **heros**, Duration (milliseconds, 0 = endless) **1500**",
+      "**If a variable…**: Variable **vies**, Comparison **is at most**, Value **0**",
+      "**True** output → **Modify Variable** (Variable **vies**, Value **3**) → **Restart the scene**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "The nodes"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "If object touches Tag",
+     "heros · ennemi"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Add to Variable",
+     "vies · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modify Text",
+     "=vies"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Blink",
+     "heros · 1500"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "If a variable…",
+     "vies · is at most 0"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "If a variable…",
+     ""
+    ],
+    [
+     "→",
+     "True"
+    ],
+    [
+     "n",
+     "Modify Variable",
+     "vies · 3"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Restart the scene",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Try it"
+  ],
+  [
+   "p",
+   "Tap **Play** and touch the enemy: the number goes down and the hero blinks. At 0, everything starts over with 3 lives."
+  ],
+  [
+   "tip",
+   "For a real end screen, replace **Restart the scene** with **Go to scene** (see the [A “Game over” screen](guide:faire-perdre) recipe)."
+  ]
+ ]
+}
