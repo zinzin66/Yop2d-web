@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моя игра не работает: решения | Yop2D</title>
+<meta name="description" content="Ничего не происходит, касание не срабатывает, переменная не сбрасывается на ноль… Самые частые проблемы в Yop2D и как их исправить.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ru/depannage.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/depannage.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/depannage.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/depannage.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/depannage.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/depannage.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/depannage.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/depannage.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/depannage.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/depannage.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Моя игра не работает: решения",
+ "description": "Ничего не происходит, касание не срабатывает, переменная не сбрасывается на ноль… Самые частые проблемы в Yop2D и как их исправить.",
+ "inLanguage": "ru",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ru/index.html">← Yop2D</a>
+<h1>Моя игра не работает: решения</h1>
+<p>Руководство для новичков · без кода</p>
+<p class="langues"><a href="../depannage.html" hreflang="fr">Français</a> · <a href="../en/depannage.html" hreflang="en">English</a> · <a href="../es/depannage.html" hreflang="es">Español</a> · <a href="../de/depannage.html" hreflang="de">Deutsch</a> · <a href="../it/depannage.html" hreflang="it">Italiano</a> · <a href="../pt/depannage.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../zh/depannage.html" hreflang="zh">中文</a> · <a href="../ja/depannage.html" hreflang="ja">日本語</a> · <a href="../ar/depannage.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для Yop2D Next — новой 2D + 3D версии Yop2D (скоро). Названия кнопок и узлов — как в Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Как сделать? Все короткие инструкции, с поиском</a></p>
+<p>Проблемы, которые чаще всего встречаются у новичков, и как их исправить. Найди ту, что похожа на твою.</p>
+<div class="tip">👉 Непонятное слово? Смотри <a href="../ru/glossaire.html">Слова Yop2D</a>.</div>
+<h2>Ничего не происходит, когда я играю</h2>
+<div class="method">
+<ul><li>Каждая цепочка узлов должна <strong>начинаться с события</strong> («При старте», «Клик по объекту»…). Узел сам по себе, ни с чем не соединённый, ничего не делает.</li><li>Проверь, что ты в <strong>Blueprint нужной сцены</strong>: у каждой сцены свой.</li><li>Проверь <strong>провода</strong>: выход предыдущего узла должен идти ко входу следующего.</li></ul>
+</div>
+<h2>Касание двух объектов не срабатывает</h2>
+<div class="method">
+<ul><li>Тег должен быть написан <strong>точно так же</strong> в Инспекторе и в «Если объект касается тега»: без лишней заглавной буквы, без пробела, без другого акцента.</li><li>Несколько тегов у одного объекта? Раздели их <strong>запятой</strong>: <code>ennemi, danger</code>.</li><li>Касание срабатывает только <strong>в начале</strong> касания: если два объекта уже касаются друг друга при запуске, ничего не произойдёт.</li></ul>
+</div>
+<h2>Текст показывает «score» вместо числа</h2>
+<div class="method">
+<ul><li>Пиши <strong><code>=score</code></strong> со знаком <strong>=</strong> впереди: без него Yop2D пишет слово как есть.</li></ul>
+</div>
+<h2>Переменная не сбрасывается на ноль, когда я начинаю заново</h2>
+<div class="method">
+<ul><li>«Перезапустить сцену» ставит объекты на место, но <strong>не трогает переменные игры</strong>.</li><li>Прямо перед ним добавь «Изменить переменную», чтобы вернуть переменной начальное значение (см. <a href="../ru/faire-barre-vie.html">Полоска здоровья</a>).</li></ul>
+</div>
+<h2>Кнопки не отвечают во время паузы</h2>
+<div class="method">
+<ul><li>Во время паузы сцена игры больше не реагирует. Кнопки должны быть в <strong>HUD</strong>, сцене поверх игры (см. <a href="../ru/faire-pause.html">Меню паузы</a>).</li></ul>
+</div>
+<h2>Мой персонаж проваливается сквозь землю</h2>
+<div class="method">
+<ul><li>У земли должно быть поведение <strong>Пол / стена</strong> (в <strong>⚙ Поведение объекта</strong>).</li><li>У персонажа должно быть поведение, которое знает про землю: <strong>Персонаж платформера</strong>.</li></ul>
+</div>
+<h2>Мой персонаж не двигается джойстиком</h2>
+<div class="method">
+<ul><li>В сцене должен быть объект <strong>Джойстик</strong> (<strong>Объект</strong> → <strong>Интерактивные</strong> → <strong>Джойстик</strong>).</li><li>У персонажа должно быть поведение <strong>Персонаж платформера</strong> или <strong>Персонаж (вид сверху)</strong>, а в строке <strong>Управление</strong> выбрано <strong>Джойстик</strong>.</li></ul>
+</div>
+<h2>Мои копии не появляются</h2>
+<div class="method">
+<ul><li>В «Клонировать (Spawner)» <strong>Объект</strong> — это место, где появляется копия, а <strong>Объект B</strong> — образец, который копируют.</li><li>Образец можно спрятать (галочка <strong>Видно в игре</strong> снята): копии будут видны.</li></ul>
+</div>
+<h2>Моя игра начинается не с той сцены</h2>
+<div class="method">
+<ul><li>Ещё раз нажми на нужную сцену в списке, потом <strong>Начальная сцена игры</strong>: рядом с ней появится ★.</li></ul>
+</div>
+<h2>Игра тормозит или действие повторяется без конца</h2>
+<div class="method">
+<ul><li>«Каждый кадр» срабатывает примерно 60 раз в секунду: не ставь туда узел, который создаёт объекты или играет звук.</li><li>Чтобы делать что-то время от времени, лучше используй «Повторять» (см. <a href="../ru/faire-minuteur.html">Таймер</a>).</li></ul>
+</div>
+<div class="tip">👉 Не нашёл? Опиши свою проблему ИИ с помощью руководства <a href="../en/aide-ia.html">Помощь от ИИ</a> или задай вопрос в Discord.</div>
+
+<div class="nav">
+<a href="../ru/glossaire.html">← Слова Yop2D</a>
+<a href="../ru/faire-curseur.html">Следующее руководство: Ползунок и его значение →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D — бесплатный 2D-движок без кода для Android · <a href="../../ru/index.html">Официальный сайт</a> · <a href="../../noeuds/ru.html">Справочник узлов</a></p>
+</footer>
+</body>
+</html>
