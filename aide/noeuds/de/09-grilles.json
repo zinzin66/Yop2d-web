@@ -140,7 +140,7 @@
     },
     {
       "nom": "Wie ein Computer spielen (KI)",
-      "schema": "<b>Eingänge:</b> Objekt, Tags der Gegner (z. B. Spieler), Spielstil, Bewegungsgeschwindigkeit, Weitere Tags, die den Weg blockieren (z. B. eigene Verbündete) &nbsp;→&nbsp; <b>Ausgänge:</b> Angekommen / Kein Ziel",
+      "schema": "<b>Eingänge:</b> Objekt, Tags der Gegner (z. B. Spieler), Spielstil, Bewegungsgeschwindigkeit, Weitere Tags, die den Weg blockieren (z. B. eigene Verbündete) &nbsp;→&nbsp; <b>Ausgänge:</b> Angekommen / Keine Karte",
       "role": "Lässt eine Einheit wie ein Computer von allein spielen. Sie prüft, wohin sie gehen kann (Bewegung, Wände, Gelände, blockierende Einheiten), sucht die Gegner (ihre Tags) und wählt je nach STIL das beste Feld zum Angreifen: aggressiv (meister Schaden, ein Ziel zuerst erledigen), vorsichtig (meidet den Gegenangriff) oder defensiv (mag Felder mit hoher Verteidigung). Niemand in Reichweite: Sie nähert sich dem nächsten Gegner. Nach der Ankunft kommt der Ausgang „Angekommen“: Das beteiligte Objekt ist das gewählte Ziel und die Statistik „cible_ia“ der Einheit ist 1 (kann angreifen) oder 0 (nur genähert). Sie nutzt Bewegung, Reichweite (und „portee_min“) und das Einheitenblatt. Ausgang „Kein Gegner“, wenn keiner mehr da ist.",
       "exemple": "Zug der Monster: für jedes Monster Wie ein Computer spielen (Gegner = Spieler) → bei Ankunft, wenn cible_ia = 1, Angreifen."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Ziel wählen",
-      "schema": "<b>Eingänge:</b> Objekt, Tags möglicher Ziele (durch Komma getrennt), Welches Ziel wählen?, Reichweite in Feldern (0 = unbegrenzt; z. B. =monster.portee), Mindestreichweite (0 = keine), Form der Reichweite, Meine Positionen (Spalte,Zeile; z. B. 2,1 ; -2,1), Statistik (für die Statistik-Regeln, z. B. defense), Reichweite in Pixeln als Kreis (0 = Reichweite in Feldern nutzen) &nbsp;→&nbsp; <b>Ausgänge:</b> Ziel gefunden / Kein Ziel",
+      "schema": "<b>Eingänge:</b> Objekt, Tags möglicher Ziele (durch Komma getrennt), Welches Ziel wählen?, Reichweite in Feldern (0 = unbegrenzt; z. B. =monster.portee), Mindestreichweite (0 = keine), Form der Reichweite, Meine Positionen (Spalte,Zeile; z. B. 2,1 ; -2,1), Statistik (für die Statistik-Regeln, z. B. defense), Reichweite in Pixeln als Kreis (0 = Reichweite in Feldern nutzen) &nbsp;→&nbsp; <b>Ausgänge:</b> Ziel gefunden / Keine Karte",
       "role": "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei „Erreichbare Felder zeigen“) und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder den niedrigsten / höchsten Wert einer Statistik. Ausgang „Ziel gefunden“: es wird zum „beteiligten Objekt“ (für Angreifen, Gehe zu…). Ausgang „Kein Ziel“: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms.",
       "exemple": "ein Monster: „Ziel wählen“ (Tag „held“, der nächste), dann „Angreifen“ bei „Ziel gefunden“."
     },
@@ -214,6 +214,24 @@
       "schema": "<b>Eingang:</b> Objekt",
       "role": "Verteilt alle Teile im Raster von Objekt A neu, ohne eine Reihe zu bilden und mit mindestens einem möglichen Zug.",
       "exemple": "ein „Mischen“-Knopf, wenn der Spieler feststeckt."
+    },
+    {
+      "nom": "Karten ziehen",
+      "schema": "<b>Eingänge:</b> Tag des Stapels, Tag der Hand, Karten auf der Hand (auffüllen bis), Mitte der Reihe: X, Mitte der Reihe: Y, Abstand zwischen den Karten (Pixel)",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Füllt die Hand auf: nimmt zufällige Karten aus dem Stapel (Objekte mit dem Stapel-Tag), bis die Hand die gewünschte Anzahl hat, gibt ihnen stattdessen den Hand-Tag, zeigt sie und legt sie nach Wert sortiert in eine Reihe. Jede Karte kann eine Variable „valeur“ (2 bis 14, Ass = 14) und eine Variable „couleur“ haben. Beispiel: zu Beginn und nach jeder gespielten Hand „Karten ziehen“ (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Karten anordnen",
+      "schema": "<b>Eingänge:</b> Tag der Karten, Mitte der Reihe: X, Mitte der Reihe: Y, Abstand zwischen den Karten (Pixel), Tag der angehobenen (gewählten) Karten, Höhe der angehobenen Karten (Pixel)",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Reiht die Objekte eines Tags sanft in einer zentrierten Reihe auf, sortiert nach ihrer Variable „valeur“. Objekte, die auch den Tag der angehobenen Karten („choisie“) haben, liegen etwas höher. Beispiel: nach dem Antippen einer Karte (sie bekommt oder verliert den Tag „choisie“) hebt oder senkt „Karten anordnen“ (main) sie.",
+      "next": true
+    },
+    {
+      "nom": "Kartenkombination (Poker)",
+      "schema": "<b>Eingang:</b> Tag der zu prüfenden Karten &nbsp;→&nbsp; <b>Ausgänge:</b> Höchste Karte / Paar / Zwei Paare / Drilling / Straße / Flush / Full House / Vierling / Straight Flush / Keine Karte / Danach",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Schaut sich die Karten eines Tags an (Variablen „valeur“ 2 bis 14 und „couleur“) und geht über den Ausgang ihrer Poker-Kombination weiter: Höchste Karte, Paar, Zwei Paare, Drilling, Straße, Flush, Full House, Vierling, Straight Flush (Straße und Flush brauchen 5 Karten). Es schreibt auch Variablen: „combinaison“ (ihr Name), „cartes_jetons“ (2 bis 10 = ihr Wert, Bube / Dame / König = 10, Ass = 11) und „cartes_nombre“. Beispiel: Knopf „Spielen“ -> Kombination (choisie) -> Paar -> Variable ändern (mult, 2).",
+      "next": true
     },
     {
       "nom": "Plätze mischen",

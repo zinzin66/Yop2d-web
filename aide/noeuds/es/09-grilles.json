@@ -140,7 +140,7 @@
     },
     {
       "nom": "Jugar como un ordenador (IA)",
-      "schema": "<b>Entradas:</b> Objeto, Tags de enemigos (ej. jugador), Estilo de juego, Velocidad de movimiento, Otros tags que bloquean el camino (ej. sus aliados) &nbsp;→&nbsp; <b>Salidas:</b> Llegó / Ningún objetivo",
+      "schema": "<b>Entradas:</b> Objeto, Tags de enemigos (ej. jugador), Estilo de juego, Velocidad de movimiento, Otros tags que bloquean el camino (ej. sus aliados) &nbsp;→&nbsp; <b>Salidas:</b> Llegó / Ninguna carta",
       "role": "Hace jugar a una unidad sola, como un ordenador. Mira adónde puede ir (movimiento, muros, terrenos, unidades que bloquean), busca a los enemigos (sus tags) y elige la mejor casilla desde donde atacar según su ESTILO: agresivo (el máximo daño, rematar un objetivo primero), prudente (evita el contraataque) o defensivo (le gustan las casillas de gran defensa). Si no hay nadie a su alcance, se acerca al enemigo más cercano. Al llegar, sale «Llegó»: el objeto implicado es el objetivo elegido y la estadística «cible_ia» de la unidad vale 1 (puede atacar) o 0 (solo se acercó). Usa su movimiento, alcance (y «portee_min») y su ficha de unidad. Salida «Sin enemigos» si ya no quedan.",
       "exemple": "turno de los monstruos: para cada monstruo, Jugar como un ordenador (enemigos = jugador) → al llegar, si cible_ia = 1, Atacar."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Elegir un objetivo",
-      "schema": "<b>Entradas:</b> Objeto, Etiquetas de los objetivos posibles (separadas por comas), ¿Qué objetivo elegir?, Alcance en casillas (0 = sin límite; p. ej. =monstruo.portee), Alcance mínimo (0 = ninguno), Forma del alcance, Mis posiciones (columna,fila; p. ej. 2,1 ; -2,1), Estadística (para las reglas «estadística», p. ej. defense), Alcance en píxeles, en círculo (0 = usar el alcance en casillas) &nbsp;→&nbsp; <b>Salidas:</b> Objetivo encontrado / Ningún objetivo",
+      "schema": "<b>Entradas:</b> Objeto, Etiquetas de los objetivos posibles (separadas por comas), ¿Qué objetivo elegir?, Alcance en casillas (0 = sin límite; p. ej. =monstruo.portee), Alcance mínimo (0 = ninguno), Forma del alcance, Mis posiciones (columna,fila; p. ej. 2,1 ; -2,1), Estadística (para las reglas «estadística», p. ej. defense), Alcance en píxeles, en círculo (0 = usar el alcance en casillas) &nbsp;→&nbsp; <b>Salidas:</b> Objetivo encontrado / Ninguna carta",
       "role": "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta.",
       "exemple": "un monstruo: «Elegir un objetivo» (tag «heroe», la más cercana), luego «Atacar» en «Objetivo encontrado»."
     },
@@ -214,6 +214,24 @@
       "schema": "<b>Entrada:</b> Objeto",
       "role": "Cambia de sitio todas las piezas de la cuadrícula del objeto A, sin crear alineaciones y dejando al menos una jugada posible.",
       "exemple": "un botón «Mezclar» cuando el jugador está atascado."
+    },
+    {
+      "nom": "Robar cartas",
+      "schema": "<b>Entradas:</b> Etiqueta del mazo, Etiqueta de la mano, Cartas en la mano (completar hasta), Centro de la fila: X, Centro de la fila: Y, Separación entre cartas (píxeles)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Completa la mano: toma cartas al azar del mazo (objetos con la etiqueta del mazo) hasta tener el número deseado en la mano, les pone la etiqueta de la mano, las muestra y las alinea ordenadas por valor. Cada carta puede tener una variable «valeur» (2 a 14, el As vale 14) y una variable «couleur». Ejemplo: al inicio y tras cada mano jugada, «Robar cartas» (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Ordenar las cartas",
+      "schema": "<b>Entradas:</b> Etiqueta de las cartas, Centro de la fila: X, Centro de la fila: Y, Separación entre cartas (píxeles), Etiqueta de las cartas levantadas (elegidas), Altura de las cartas levantadas (píxeles)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Alinea suavemente los objetos de una etiqueta en una fila centrada, ordenados por su variable «valeur». Los que además tienen la etiqueta de cartas levantadas («choisie») quedan un poco más arriba. Ejemplo: tras tocar una carta (recibe o pierde la etiqueta «choisie»), «Ordenar las cartas» (main) la levanta o la baja.",
+      "next": true
+    },
+    {
+      "nom": "Combinación de cartas (póker)",
+      "schema": "<b>Entrada:</b> Etiqueta de las cartas a mirar &nbsp;→&nbsp; <b>Salidas:</b> Carta alta / Pareja / Doble pareja / Trío / Escalera / Color / Full / Póker / Escalera de color / Ninguna carta / Después",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Mira las cartas de una etiqueta (variables «valeur» de 2 a 14 y «couleur») y sale por la salida de su combinación de póker: Carta alta, Pareja, Doble pareja, Trío, Escalera, Color, Full, Póker, Escalera de color (escalera y color necesitan 5 cartas). También escribe variables: «combinaison» (su nombre), «cartes_jetons» (2 a 10 = su valor, Sota / Reina / Rey = 10, As = 11) y «cartes_nombre». Ejemplo: botón «Jugar» -> Combinación (choisie) -> Pareja -> Modificar variable (mult, 2).",
+      "next": true
     },
     {
       "nom": "Mezclar los lugares",
