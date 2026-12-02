@@ -95,6 +95,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   + « Pico et le grenier mystérieux » (03/12/2026, point & clic, 3 pièces + inventaire, `essai_min` 266, aucun nœud nouveau).
   + « Qui est qui ? » (03/12/2026, deviner l'animal secret du hibou, 16 cartes, 3 manches, `essai_min` 266, aucun nœud nouveau).
   + « Les 7 différences » (03/12/2026, 3 images chambre / jardin / plage, loupe pour un indice, `essai_min` 266, aucun nœud nouveau).
+  + « Les champignons chanteurs » (03/12/2026, style Simon : répéter une mélodie qui s'allonge, record, `essai_min` 266, aucun nœud nouveau).
+  « Qui est qui ? » passé en version 2 (random(a, b) inclut b : le hibou tirait parfois 17 = aucune carte).
 - `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 12 langues depuis le 02/12/2026 : + persan fa, indonésien id). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
