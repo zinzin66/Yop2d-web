@@ -5,10 +5,50 @@ projet/ (le projet, textes en français) + vignette.png. Les textes du projet (�
 modele.json) deviennent « {{t:cle}} » : Next les met dans la langue de l'utilisateur à l'ouverture.
 Écrit modeles/<id>-<empreinte>.zip, modeles/<id>.png et ajoute / met à jour l'entrée dans modeles/modeles.json
 (« essai_min » : une version de Next plus ancienne refuse le modèle et demande une mise à jour).
-Relancé tout seul à la fin de generer_modeles.py.   python3 outils/ajouter_modeles_next.py"""
+Relancé tout seul à la fin de generer_modeles.py.   python3 outils/ajouter_modeles_next.py
+
+LANGUES EN PLUS (02/12/2026) : les textes des modèles (catégories, noms, descriptions, textes {{t:cle}} du jeu) qui n'ont pas
+l'arabe (ar), le persan (fa) ou l'indonésien (id) les prennent dans outils/modeles_langues/<langue>.json
+{"texte français": "traduction"} (traduits par Claude, pas relus). Un texte déjà traduit dans la source n'est jamais remplacé.
+Nouveau texte français dans un modèle -> ajouter sa traduction dans ces fichiers (le script liste ceux qui manquent)."""
 import hashlib, io, json, os, zipfile
 
 DATE = (2026, 1, 1, 0, 0, 0)
+DOSSIER_LANGUES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modeles_langues")
+LANGUES_PLUS = ["ar", "fa", "id"]
+_TABLES = {}
+MANQUANTS = []
+
+
+def completer_langues(o):
+    """ajoute ar / fa / id (s'ils manquent) à chaque texte {"fr": …, "en": …} trouvé dans o (dictionnaire ou liste), sur place"""
+    if not _TABLES:
+        for lg in LANGUES_PLUS:
+            f = os.path.join(DOSSIER_LANGUES, lg + ".json")
+            _TABLES[lg] = json.load(open(f, encoding="utf-8")) if os.path.isfile(f) else {}
+    if isinstance(o, dict):
+        if isinstance(o.get("fr"), str) and "en" in o:
+            for lg in LANGUES_PLUS:
+                if not o.get(lg):
+                    t = _TABLES[lg].get(o["fr"])
+                    if t:
+                        o[lg] = t
+                    elif o["fr"] and (lg, o["fr"]) not in MANQUANTS:
+                        MANQUANTS.append((lg, o["fr"]))
+            return o
+        for v in o.values():
+            completer_langues(v)
+    elif isinstance(o, list):
+        for v in o:
+            completer_langues(v)
+    return o
+
+
+def signaler_manquants():
+    if MANQUANTS:
+        print("TEXTES SANS TRADUCTION (à ajouter dans outils/modeles_langues/<langue>.json, sinon affichés en anglais) :")
+        for lg, t in MANQUANTS:
+            print("  %s : %s" % (lg, t.replace("\n", " ")[:90]))
 
 
 def main():
@@ -22,7 +62,7 @@ def main():
         mj = os.path.join(src, mid, "modele.json")
         if not os.path.isfile(mj):
             continue
-        m = json.load(open(mj, encoding="utf-8"))
+        m = completer_langues(json.load(open(mj, encoding="utf-8")))
         projet = os.path.join(src, mid, "projet")
         fichiers = {}
         for racine, _, noms in os.walk(projet):
@@ -64,6 +104,7 @@ def main():
         print("%-20s %6d Ko  %d textes traduits  (Next : essai %s au moins)" % (mid, len(octets) // 1024, n_remplaces, m.get("essai_min", "-")))
     liste.sort(key=lambda x: (x["ordre"], x["id"]))
     json.dump(d, open(lj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    signaler_manquants()
 
 
 if __name__ == "__main__":

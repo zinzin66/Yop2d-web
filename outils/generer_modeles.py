@@ -5,13 +5,16 @@
 
 Lit app/src/editeur/assets/modeles/<id>/ du moteur (modele.json + projet/ + vignette.png) et écrit dans modeles/ :
   - <id>-<empreinte>.zip : le projet du modèle + les images / sons / polices de la bibliothèque qu'il utilise
-    + modele_textes.json (les textes {{t:cle}} en 9 langues : Next les remplace dans la langue de l'utilisateur) ;
+    + modele_textes.json (les textes {{t:cle}} en 12 langues : Next les remplace dans la langue de l'utilisateur) ;
   - <id>.png : la vignette ;
-  - modeles.json : catégories (nom en 9 langues, ordre) + modèles (nom, description, catégorie, ordre, fichier, taille).
+  - modeles.json : catégories (nom en 12 langues, ordre) + modèles (nom, description, catégorie, ordre, fichier, taille).
+Le moteur donne 9 langues ; l'arabe, le persan et l'indonésien viennent de outils/modeles_langues/<langue>.json (voir
+ajouter_modeles_next.py, completer_langues).
 Les modèles « guide » (projets de départ des guides intégrés du Yop2D actuel) sont sautés.
 Un modèle modifié dans le moteur -> relancer : l'empreinte change, l'ancien zip est effacé.
 """
 import hashlib, io, json, os, re, sys, zipfile
+from ajouter_modeles_next import completer_langues, signaler_manquants
 
 CHEMIN = re.compile(r'assets_ludexa/[^"\r\n,;|]+?\.(png|jpg|jpeg|webp|ogg|wav|mp3|ttf|otf)')
 DATE = (2026, 1, 1, 0, 0, 0)
@@ -25,7 +28,7 @@ def main():
     site = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sortie = os.path.join(site, "modeles")
     os.makedirs(sortie, exist_ok=True)
-    categories = json.load(open(os.path.join(src, "categories.json"), encoding="utf-8"))
+    categories = completer_langues(json.load(open(os.path.join(src, "categories.json"), encoding="utf-8")))
     liste, gardes = [], set()
     for mid in sorted(os.listdir(src)):
         mj = os.path.join(src, mid, "modele.json")
@@ -34,6 +37,7 @@ def main():
         m = json.load(open(mj, encoding="utf-8"))
         if m.get("guide"):
             continue
+        completer_langues(m)
         projet = os.path.join(src, mid, "projet")
         fichiers = {}          # chemin dans le zip -> octets
         for racine, _, noms in os.walk(projet):
@@ -88,6 +92,7 @@ def main():
     json.dump({"categories": categories, "modeles": liste}, open(os.path.join(sortie, "modeles.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("%d modèles, %.1f Mo" % (len(liste), sum(x["taille"] for x in liste) / 1048576))
+    signaler_manquants()
     # les modèles propres à Yop2D Next (outils/modeles_next/), qui ne sont pas dans le Yop2D actuel
     import subprocess
     subprocess.run([sys.executable, os.path.join(site, "outils", "ajouter_modeles_next.py")], check=True)
