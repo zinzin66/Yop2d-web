@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to make a timer? | Yop2D Next</title>
+<meta name="description" content="In Yop2D Next, without code: a 30-second countdown shown on screen.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-minuteur.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-minuteur.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-minuteur.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-minuteur.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-minuteur.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-minuteur.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-minuteur.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-minuteur.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-minuteur.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-minuteur.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-minuteur.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to make a timer?",
+ "description": "In Yop2D Next, without code: a 30-second countdown shown on screen.",
+ "inLanguage": "en",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (no-code 2D game engine for Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "The temps variable",
+   "text": "Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): temps; Type: Whole number; Starting value: 30. Then Apply."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The text",
+   "text": "Tap Object → Texts → Text."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The nodes",
+   "text": "Open the Blueprint."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>How to make a timer?</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../faire-minuteur.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/faire-minuteur.html" hreflang="es">Español</a> · <a href="../de/faire-minuteur.html" hreflang="de">Deutsch</a> · <a href="../it/faire-minuteur.html" hreflang="it">Italiano</a> · <a href="../pt/faire-minuteur.html" hreflang="pt">Português</a> · <a href="../ru/faire-minuteur.html" hreflang="ru">Русский</a> · <a href="../zh/faire-minuteur.html" hreflang="zh">中文</a> · <a href="../ja/faire-minuteur.html" hreflang="ja">日本語</a> · <a href="../ar/faire-minuteur.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>A <strong>countdown</strong>: 30, 29, 28… then “Time's up!”. A single <strong>Repeat</strong> node does all the work.</p>
+<div class="besoin">
+<b>You need:</b>
+<ul><li>a 2D project open in Yop2D Next.</li></ul>
+</div>
+<h2>Step 1: the temps variable</h2>
+<div class="method">
+<ol><li>Left panel, <strong>Scene</strong> tab, <strong>GAME VARIABLES</strong> section: tap <strong>New variable</strong>. Name (no spaces): <strong>temps</strong>; Type: <strong>Whole number</strong>; Starting value: <strong>30</strong>. Then <strong>Apply</strong>.</li></ol>
+</div>
+<h2>Step 2: the text</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Texts</strong> → <strong>Text</strong>.</li><li>Name it <strong>temps_label</strong> and type <strong>30</strong> in its <strong>Text</strong> line.</li></ol>
+</div>
+<h2>Step 3: the nodes</h2>
+<div class="method">
+<ol><li>Open the <strong>Blueprint</strong>.</li><li><strong>On Start</strong> → <strong>Repeat</strong>: <strong>Every (seconds)</strong> 1, <strong>Number of times (0 = endless)</strong> 30.</li><li><strong>Each time</strong> output → <strong>Add to Variable</strong> (Variable <strong>temps</strong>, Value to add <strong>-1</strong>) → <strong>Modify Text</strong>: Object <strong>temps_label</strong>, New text <code>=temps</code></li><li><strong>Finished</strong> output → <strong>Modify Text</strong> (Object <strong>temps_label</strong>, New text <strong>Time's up!</strong>)</li></ol>
+</div>
+<h2>The nodes</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>On Start</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Repeat</b><span>1 · 30</span></div>
+<div class="fleche"><em>Each time</em> →</div>
+<div class="noeud"><b>Add to Variable</b><span>temps · -1</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modify Text</b><span>temps_label · =temps</span></div>
+</div>
+<div class="chaine">
+<div class="noeud"><b>Repeat</b></div>
+<div class="fleche"><em>Finished</em> →</div>
+<div class="noeud"><b>Modify Text</b><span>Time's up!</span></div>
+</div>
+<h2>Try it</h2>
+<p>Tap <strong>Play</strong>: the text counts 30, 29, 28… then shows “Time's up!”.</p>
+<div class="tip">👉 Instead of the last <strong>Modify Text</strong>, you can use <strong>Pause the game</strong> or <strong>Go to scene</strong> (a “You lost” screen).</div>
+
+<div class="nav">
+<a href="../en/faire-barre-vie.html">← A health bar</a>
+<a href="index.html">All guides →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>

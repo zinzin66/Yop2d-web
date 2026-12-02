@@ -41,19 +41,29 @@ FICHES = [
       "it": "Menu → gioco · 2 nodi", "pt": "Menu → jogo · 2 nós", "ru": "Меню → игра · 2 узла", "zh": "菜单 → 游戏 · 2 个节点",
       "ja": "メニュー → ゲーム · ノード2つ", "ar": "قائمة ← لعبة · عقدتان"},
      "menu niveau level écran bouton jouer play start écran titre nivel pantalla botón ebene bildschirm livello schermata nível tela уровень экран кнопка 关卡 菜单 按钮 レベル 画面 ボタン مستوى زر"),
+    ("faire-interrupteur", "interface", "🔘",
+     {"fr": "Interrupteur + variable · 4 nœuds", "en": "Switch + variable · 4 nodes", "es": "Interruptor + variable · 4 nodos", "de": "Schalter + Variable · 4 Knoten",
+      "it": "Interruttore + variabile · 4 nodi", "pt": "Interruptor + variável · 4 nós", "ru": "Переключатель + переменная · 4 узла", "zh": "开关 + 变量 · 4 个节点",
+      "ja": "スイッチ + 変数 · ノード4つ", "ar": "مفتاح + متغير · 4 عقد"},
+     "on off allumer éteindre couper son musique case bouton switch toggle sound music encender apagar música schalter musik ton accendere spegnere musica ligar desligar música выключатель музыка звук 开关 音乐 声音 スイッチ 音楽 تشغيل إيقاف موسيقى"),
+    ("faire-pause", "interface", "⏸",
+     {"fr": "HUD + 2 boutons · 7 nœuds", "en": "HUD + 2 buttons · 7 nodes", "es": "HUD + 2 botones · 7 nodos", "de": "HUD + 2 Schaltflächen · 7 Knoten",
+      "it": "HUD + 2 pulsanti · 7 nodi", "pt": "HUD + 2 botões · 7 nós", "ru": "HUD + 2 кнопки · 7 узлов", "zh": "HUD + 2 个按钮 · 7 个节点",
+      "ja": "HUD + ボタン2つ · ノード7つ", "ar": "HUD + زران · 7 عقد"},
+     "pause reprendre arrêter figer stop menu hud resume freeze pausa reanudar menú weiter anhalten riprendere continuar пауза продолжить меню 暂停 继续 菜单 ポーズ 再開 メニュー إيقاف استئناف قائمة"),
+    ("faire-barre-vie", "score", "❤️",
+     {"fr": "Variable + barre · 6 nœuds", "en": "Variable + bar · 6 nodes", "es": "Variable + barra · 6 nodos", "de": "Variable + Leiste · 6 Knoten",
+      "it": "Variabile + barra · 6 nodi", "pt": "Variável + barra · 6 nós", "ru": "Переменная + полоска · 6 узлов", "zh": "变量 + 生命条 · 6 个节点",
+      "ja": "変数 + バー · ノード6つ", "ar": "متغير + شريط · 6 عقد"},
+     "vie vies santé points de vie pv dégâts barre progression perdre health life hp damage bar vida salud daño leben schaden vita danni vida dano здоровье жизнь урон 生命 血量 伤害 ライフ 体力 ダメージ صحة حياة ضرر"),
+    ("faire-minuteur", "score", "⏱",
+     {"fr": "Variable + texte · 5 nœuds", "en": "Variable + text · 5 nodes", "es": "Variable + texto · 5 nodos", "de": "Variable + Text · 5 Knoten",
+      "it": "Variabile + testo · 5 nodi", "pt": "Variável + texto · 5 nós", "ru": "Переменная + текст · 5 узлов", "zh": "变量 + 文字 · 5 个节点",
+      "ja": "変数 + テキスト · ノード5つ", "ar": "متغير + نص · 5 عقد"},
+     "temps chrono chronomètre compte à rebours secondes timer countdown time seconds tiempo cuenta atrás zeit countdown sekunden tempo conto alla rovescia cronômetro время отсчёт секунды 时间 倒计时 秒 時間 カウントダウン 秒 وقت عد تنازلي ثواني"),
 ]
 
-BIENTOT = [
-    ("interface", "🔘", {"fr": "Un interrupteur ON / OFF", "en": "An ON / OFF switch", "es": "Un interruptor ON / OFF", "de": "Ein Schalter EIN / AUS",
-                         "it": "Un interruttore ON / OFF", "pt": "Um interruptor LIGA / DESLIGA", "ru": "Переключатель ВКЛ / ВЫКЛ", "zh": "开 / 关开关",
-                         "ja": "ON / OFF スイッチ", "ar": "مفتاح تشغيل / إيقاف"}),
-    ("interface", "⏸", {"fr": "Un menu pause", "en": "A pause menu", "es": "Un menú de pausa", "de": "Ein Pausenmenü", "it": "Un menu di pausa",
-                        "pt": "Um menu de pausa", "ru": "Меню паузы", "zh": "暂停菜单", "ja": "ポーズメニュー", "ar": "قائمة إيقاف مؤقت"}),
-    ("score", "❤️", {"fr": "Une barre de vie", "en": "A health bar", "es": "Una barra de vida", "de": "Eine Lebensleiste", "it": "Una barra della vita",
-                     "pt": "Uma barra de vida", "ru": "Полоска здоровья", "zh": "生命条", "ja": "ライフバー", "ar": "شريط الصحة"}),
-    ("score", "⏱", {"fr": "Un minuteur", "en": "A timer", "es": "Un temporizador", "de": "Ein Timer", "it": "Un timer", "pt": "Um cronômetro",
-                    "ru": "Таймер", "zh": "计时器", "ja": "タイマー", "ar": "مؤقت"}),
-]
+BIENTOT = []   # (thème, icône, {langue: titre}) : fiche annoncée seulement
 
 UI = {
     "fr": dict(titre="Comment faire ?", sous="Des fiches courtes pour Yop2D Next", cherche="Que veux-tu faire ? (curseur, score, menu…)", tout="Tout",

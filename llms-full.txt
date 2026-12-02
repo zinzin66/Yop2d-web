@@ -295,10 +295,41 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - A slider and its value: A slider to drag and a text that shows its value (0 to 100). (https://zinzin66.github.io/Yop2d-web/guides/en/faire-curseur.html)
 - Show a score: A score variable that goes up and a text that shows it on screen. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-score.html)
 - A button that changes scene: A menu screen with a Play button that opens the game scene. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-changer-scene.html)
+- An ON / OFF switch: A switch that turns the music on or off. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-interrupteur.html)
+- A pause menu: A pause button that freezes the game and a Resume button. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-pause.html)
+- A health bar: A bar that goes down when you lose health; at zero, you start again. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-barre-vie.html)
+- A timer: A 30-second countdown shown on screen. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-minuteur.html)
 
 ## How-to recipes (Yop2D Next)
 
 Short recipes for common tasks, with the exact object names, Inspector settings and nodes of Yop2D Next (the new 2D + 3D version). Follow them step by step. Searchable list for humans: https://zinzin66.github.io/Yop2d-web/guides/en/comment-faire.html
+
+### How to make a health bar?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-barre-vie.html)
+A health bar that goes down when the player loses health. When health reaches 0, the scene restarts. To try it, a -10 button removes health.
+Step 1: the vie variable:
+1. Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): vie; Type: Whole number; Starting value: 100. Then Apply.
+Step 2: the bar:
+1. Tap Object → Interface (HUD) → Progress bar.
+2. Name it vie_barre.
+3. In the Inspector: Minimum value 0, Maximum value 100, Starting value 100.
+Step 3: a button to try it:
+1. Tap Object → Interactive → Button with text.
+2. Name it aie and type -10 in its Text line.
+Step 4: the nodes:
+1. Open the Blueprint.
+2. On Object Click: Object aie
+3. Add to Variable: Variable vie, Value to add -10
+4. Set Progress: Object vie_barre, New progress `=vie`
+5. If a variable…: Variable vie, Comparison is at most, Value 0
+6. True output → Modify Variable (Variable vie, Value 100) → Restart the scene
+The nodes:
+Nodes: On Object Click (aie) → Add to Variable (vie · -10) → Set Progress (vie_barre · =vie)
+Nodes: If a variable… (vie · is at most 0) → Modify Variable (vie · 100) → Restart the scene
+Try it:
+Tap Play, then -10 several times: the bar goes down. At 0, the scene restarts with a full bar.
+Tip: Restart the scene does not reset the game variables to their starting value: that's why Modify Variable sets vie back to 100 just before.
+Tip: For a real game: replace On Object Click with If object touches Tag (the hero touches an enemy).
 
 ### How to make a button that changes scene?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-changer-scene.html)
@@ -306,6 +337,7 @@ A menu screen with a Play button that opens the game scene. A scene = one screen
 Step 1: two scenes:
 1. In the left panel, Scene tab, SCENES section: the first scene in the list (★) is where the game starts. It will be the menu.
 2. Tap New scene and call it Game. Put whatever you like in it (a background, a character…).
+Tip: When you tap New scene, Yop2D asks 2D or 3D: choose 2D scene.
 Step 2: the button:
 1. Tap the first scene in the list to go back to the menu.
 2. Tap Object → Interactive → Button with text, in the middle of the screen.
@@ -344,6 +376,71 @@ Tap Play, drag the slider and let go: the text shows its value, a whole number b
 Tip: `=volume.progression` means: the value of the volume object. It also works for a switch or a checkbox (0 or 1).
 Tip: To see the text change while dragging, replace the event with Every frame.
 Tip: To keep the value in a variable (and use it elsewhere): the slider's Settings and style… button, Variable that receives the value (optional) line → New variable…
+
+### How to make an ON / OFF switch?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-interrupteur.html)
+A switch the player taps to turn the music on or off. Its value goes into a variable, and a node chooses what happens next.
+Step 1: the switch:
+1. Tap Object → Interface elements → Switch.
+2. Name it musique.
+3. In the Inspector, tap the Settings and style… button, Variable that receives the value (optional) line → New variable…: type son, then close the window.
+Step 2: the nodes:
+1. Open the Blueprint.
+2. When an interface element changes: Object musique
+3. If a variable…: Variable son, Comparison is at least, Value 1
+4. True output → Play music (Music file : Import or listen to sounds…)
+5. False output → Stop music
+The nodes:
+Nodes: When an interface element changes (musique) → If a variable… (son · is at least 1) → Play music
+Nodes: If a variable… → Stop music
+Try it:
+Tap Play, then the switch: the music starts. Tap it again: it stops.
+Tip: The switch value can also be read with `=musique.progression`: 1 for ON, 0 for OFF (see the A slider and its value recipe).
+
+### How to make a timer?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-minuteur.html)
+A countdown: 30, 29, 28… then “Time's up!”. A single Repeat node does all the work.
+Step 1: the temps variable:
+1. Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): temps; Type: Whole number; Starting value: 30. Then Apply.
+Step 2: the text:
+1. Tap Object → Texts → Text.
+2. Name it temps_label and type 30 in its Text line.
+Step 3: the nodes:
+1. Open the Blueprint.
+2. On Start → Repeat: Every (seconds) 1, Number of times (0 = endless) 30.
+3. Each time output → Add to Variable (Variable temps, Value to add -1) → Modify Text: Object temps_label, New text `=temps`
+4. Finished output → Modify Text (Object temps_label, New text Time's up!)
+The nodes:
+Nodes: On Start → Repeat (1 · 30) → Add to Variable (temps · -1) → Modify Text (temps_label · =temps)
+Nodes: Repeat → Modify Text (Time's up!)
+Try it:
+Tap Play: the text counts 30, 29, 28… then shows “Time's up!”.
+Tip: Instead of the last Modify Text, you can use Pause the game or Go to scene (a “You lost” screen).
+
+### How to make a pause menu?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-pause.html)
+A pause button that freezes the whole game, and a Resume button that appears during the pause. Both buttons go in a HUD: a scene laid over the game.
+Step 1: the HUD scene:
+1. Left panel, Scene tab, SCENES section: tap New scene, choose 2D scene and call it HUD.
+Step 2: the two buttons:
+1. Tap Object → Interactive → Button with text.
+2. Name it pause and type II in its Text line.
+3. Tap Object → Interactive → Button with text.
+4. Name it reprendre, type Resume in its Text line, and untick Visible in the game in the Inspector: it is hidden at the start.
+Step 3: the HUD's nodes:
+1. Open the Blueprint.
+2. On Object Click: Object pause → Pause the game → Visibility: Object reprendre, Visible (yes / no) Yes
+3. On Object Click: Object reprendre → Resume the game → Visibility: Object reprendre, Visible (yes / no) No
+Step 4: open the HUD:
+1. Tap the first scene in the list (the game's) and open its Blueprint.
+2. On Start → Open a HUD: Scene HUD
+The nodes:
+Nodes: On Object Click (pause) → Pause the game → Visibility (reprendre · Yes)
+Nodes: On Object Click (reprendre) → Resume the game → Visibility (reprendre · No)
+Nodes: On Start → Open a HUD (HUD)
+Try it:
+Tap Play: the II button is at the top. Tap it: everything stops and Resume appears. Tap Resume: the game goes on.
+Tip: The buttons must be in the HUD: during the pause, the game scene no longer reacts, but the HUD keeps going.
 
 ### How to show a score?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-score.html)

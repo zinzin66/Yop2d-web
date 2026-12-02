@@ -1,0 +1,181 @@
+{
+ "next": true,
+ "titre_page": "Comment faire une barre de vie ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : une variable vie et une barre qui descend ; à zéro, la scène recommence.",
+ "h1": "Comment faire une barre de vie ?",
+ "carte": [
+  "Une barre de vie",
+  "Une barre qui descend quand on perd de la vie ; à zéro, on recommence."
+ ],
+ "etapes": [
+  [
+   "La variable vie",
+   "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : vie ; Type : Nombre entier ; Valeur de départ : 100. Puis Valider."
+  ],
+  [
+   "La barre",
+   "Touche Objet → Interface (HUD) → Barre de progression."
+  ],
+  [
+   "Un bouton pour essayer",
+   "Touche Objet → Interactifs → Bouton avec texte."
+  ],
+  [
+   "Les nœuds",
+   "Ouvre le Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Une **barre de vie** qui descend quand le joueur perd de la vie. Quand la vie arrive à 0, la scène recommence. Pour essayer, un bouton **-10** fait perdre de la vie."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : la variable vie"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panneau de gauche, onglet **Scène**, partie **VARIABLES DU JEU** : touche **Nouvelle variable**. Nom (sans espace) : **vie** ; Type : **Nombre entier** ; Valeur de départ : **100**. Puis **Valider**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : la barre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Interface (HUD)** → **Barre de progression**.",
+      "Nomme-le **vie_barre**.",
+      "Dans l'Inspecteur : **Valeur mini** 0, **Valeur maxi** 100, **Valeur de départ** 100."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : un bouton pour essayer"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Interactifs** → **Bouton avec texte**.",
+      "Nomme-le **aie** et écris **-10** dans sa ligne **Texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 4 : les nœuds"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Au Clic sur Objet** : Objet **aie**",
+      "**Ajouter à Variable** : Variable **vie**, Valeur à ajouter **-10**",
+      "**Définir la Progression** : Objet **vie_barre**, Nouvelle progression `=vie`",
+      "**Si une variable…** : Variable **vie**, Comparaison **est au plus**, Valeur **0**",
+      "Sortie **Vrai** → **Modifier Variable** (Variable **vie**, Valeur **100**) → **Recommencer la scène**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Au Clic sur Objet",
+     "aie"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Ajouter à Variable",
+     "vie · -10"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Définir la Progression",
+     "vie_barre · =vie"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Si une variable…",
+     "vie · est au plus 0"
+    ],
+    [
+     "→",
+     "Vrai"
+    ],
+    [
+     "n",
+     "Modifier Variable",
+     "vie · 100"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Recommencer la scène",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer**, puis **-10** plusieurs fois : la barre descend. À 0, la scène recommence avec la barre pleine."
+  ],
+  [
+   "attention",
+   "**Recommencer la scène** ne remet pas les variables du jeu à leur valeur de départ : c'est pour ça que **Modifier Variable** remet **vie** à 100 juste avant."
+  ],
+  [
+   "tip",
+   "Pour un vrai jeu : remplace **Au Clic sur Objet** par **Si objet touche Tag** (le héros touche un ennemi)."
+  ]
+ ]
+}

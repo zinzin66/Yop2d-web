@@ -1,0 +1,181 @@
+{
+ "next": true,
+ "titre_page": "Wie macht man eine Lebensleiste? | Yop2D Next",
+ "description": "In Yop2D Next, ohne Code: eine Lebensvariable und eine Leiste, die sinkt; bei null beginnt die Szene neu.",
+ "h1": "Wie macht man eine Lebensleiste?",
+ "carte": [
+  "Eine Lebensleiste",
+  "Eine Leiste, die sinkt, wenn man Leben verliert; bei null geht es von vorn los."
+ ],
+ "etapes": [
+  [
+   "Die Variable vie",
+   "Linker Bereich, Reiter Szene, Abschnitt SPIELVARIABLEN: tippe auf Neue Variable. Name (ohne Leerzeichen): vie; Typ: Ganze Zahl; Startwert: 100. Dann Übernehmen."
+  ],
+  [
+   "Die Leiste",
+   "Tippe auf Objekt → Oberfläche (HUD) → Fortschrittsbalken."
+  ],
+  [
+   "Eine Schaltfläche zum Ausprobieren",
+   "Tippe auf Objekt → Interaktiv → Schaltfläche mit Text."
+  ],
+  [
+   "Die Knoten",
+   "Öffne den Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Eine **Lebensleiste**, die sinkt, wenn der Spieler Leben verliert. Wenn das Leben 0 erreicht, beginnt die Szene neu. Zum Ausprobieren nimmt eine Schaltfläche **-10** Leben weg."
+  ],
+  [
+   "besoin",
+   [
+    "ein 2D-Projekt, das in Yop2D Next geöffnet ist."
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 1: die Variable vie"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Linker Bereich, Reiter **Szene**, Abschnitt **SPIELVARIABLEN**: tippe auf **Neue Variable**. Name (ohne Leerzeichen): **vie**; Typ: **Ganze Zahl**; Startwert: **100**. Dann **Übernehmen**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 2: die Leiste"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tippe auf **Objekt** → **Oberfläche (HUD)** → **Fortschrittsbalken**.",
+      "Nenne es **vie_barre**.",
+      "Im Inspektor: **Mindestwert** 0, **Höchstwert** 100, **Startwert** 100."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 3: eine Schaltfläche zum Ausprobieren"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tippe auf **Objekt** → **Interaktiv** → **Schaltfläche mit Text**.",
+      "Nenne es **aie** und schreib **-10** in seine Zeile **Text**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 4: die Knoten"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Öffne den **Blueprint**.",
+      "**Bei Objektklick**: Objekt **aie**",
+      "**Zu Variable hinzufügen**: Variable **vie**, Hinzuzufügender Wert **-10**",
+      "**Fortschritt festlegen**: Objekt **vie_barre**, Neuer Fortschritt `=vie`",
+      "**Wenn eine Variable…**: Variable **vie**, Vergleich **ist höchstens**, Wert **0**",
+      "Ausgang **Wahr** → **Variable ändern** (Variable **vie**, Wert **100**) → **Szene neu starten**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Die Knoten"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Bei Objektklick",
+     "aie"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Zu Variable hinzufügen",
+     "vie · -10"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Fortschritt festlegen",
+     "vie_barre · =vie"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Wenn eine Variable…",
+     "vie · ist höchstens 0"
+    ],
+    [
+     "→",
+     "Wahr"
+    ],
+    [
+     "n",
+     "Variable ändern",
+     "vie · 100"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Szene neu starten",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ausprobieren"
+  ],
+  [
+   "p",
+   "Tippe auf **Spielen**, dann mehrmals auf **-10**: die Leiste sinkt. Bei 0 beginnt die Szene mit voller Leiste neu."
+  ],
+  [
+   "attention",
+   "**Szene neu starten** setzt die Spielvariablen nicht auf ihren Startwert zurück: deshalb setzt **Variable ändern** **vie** kurz davor wieder auf 100."
+  ],
+  [
+   "tip",
+   "Für ein echtes Spiel: ersetze **Bei Objektklick** durch **Wenn Objekt Tag berührt** (der Held berührt einen Gegner)."
+  ]
+ ]
+}
