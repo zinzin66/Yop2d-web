@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to keep the score after closing the game? | Yop2D Next</title>
+<meta name="description" content="In Yop2D Next, without code: the score is saved in a file and comes back the next time.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-sauvegarde.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-sauvegarde.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-sauvegarde.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-sauvegarde.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-sauvegarde.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-sauvegarde.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-sauvegarde.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-sauvegarde.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-sauvegarde.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-sauvegarde.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-sauvegarde.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to keep the score after closing the game?",
+ "description": "In Yop2D Next, without code: the score is saved in a file and comes back the next time.",
+ "inLanguage": "en",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (no-code 2D game engine for Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "The score variable",
+   "text": "Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): score; Type: Whole number; Starting value: 0. Then Apply."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The text",
+   "text": "Tap Object → Texts → Text."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "A button to try it",
+   "text": "Tap Object → Interactive → Button with text."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The nodes",
+   "text": "Open the Blueprint."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>How to keep the score after closing the game?</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../faire-sauvegarde.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/faire-sauvegarde.html" hreflang="es">Español</a> · <a href="../de/faire-sauvegarde.html" hreflang="de">Deutsch</a> · <a href="../it/faire-sauvegarde.html" hreflang="it">Italiano</a> · <a href="../pt/faire-sauvegarde.html" hreflang="pt">Português</a> · <a href="../ru/faire-sauvegarde.html" hreflang="ru">Русский</a> · <a href="../zh/faire-sauvegarde.html" hreflang="zh">中文</a> · <a href="../ja/faire-sauvegarde.html" hreflang="ja">日本語</a> · <a href="../ar/faire-sauvegarde.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>The <strong>score</strong> is written to a file each time a point is won, and read back at the start: it comes back even after closing the game.</p>
+<div class="besoin">
+<b>You need:</b>
+<ul><li>a 2D project open in Yop2D Next.</li></ul>
+</div>
+<h2>Step 1: the score variable</h2>
+<div class="method">
+<ol><li>Left panel, <strong>Scene</strong> tab, <strong>GAME VARIABLES</strong> section: tap <strong>New variable</strong>. Name (no spaces): <strong>score</strong>; Type: <strong>Whole number</strong>; Starting value: <strong>0</strong>. Then <strong>Apply</strong>.</li></ol>
+</div>
+<h2>Step 2: the text</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Texts</strong> → <strong>Text</strong>.</li><li>Name it <strong>score_label</strong> and type <strong>0</strong> in its <strong>Text</strong> line.</li></ol>
+</div>
+<h2>Step 3: a button to try it</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Interactive</strong> → <strong>Button with text</strong>.</li><li>Name it <strong>plus</strong> and type <strong>+1</strong> in its <strong>Text</strong> line.</li></ol>
+</div>
+<h2>Step 4: the nodes</h2>
+<div class="method">
+<ol><li>Open the <strong>Blueprint</strong>.</li><li><strong>On Start</strong> → <strong>Load variables from a file</strong>: Variables (empty = all) <strong>score</strong></li><li><strong>Loaded</strong> output → <strong>Modify Text</strong> (Object <strong>score_label</strong>, New text <code>=score</code>)</li><li><strong>On Object Click</strong>: Object <strong>plus</strong> → <strong>Add to Variable</strong>: Variable <strong>score</strong>, Value to add <strong>1</strong> → <strong>Modify Text</strong> (<code>=score</code>) → <strong>Save variables to a file</strong>: Variables (empty = all) <strong>score</strong></li></ol>
+</div>
+<h2>The nodes</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>On Start</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Load variables from a file</b><span>score</span></div>
+<div class="fleche"><em>Loaded</em> →</div>
+<div class="noeud"><b>Modify Text</b><span>score_label · =score</span></div>
+</div>
+<div class="chaine">
+<div class="noeud evenement"><b>On Object Click</b><span>plus</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Add to Variable</b><span>score · 1</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modify Text</b><span>=score</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Save variables to a file</b><span>score</span></div>
+</div>
+<h2>Try it</h2>
+<p>Tap <strong>Play</strong>, then <strong>+1</strong> three times: the score is 3. Stop the game and play it again: it still shows 3.</p>
+<div class="tip">👉 For a <strong>high score</strong>: make a second variable <strong>record</strong> and save only that one. The <strong>Save name</strong> setting lets you have several saves.</div>
+
+<div class="nav">
+<a href="../en/faire-musique.html">← Looping background music</a>
+<a href="index.html">All guides →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>
