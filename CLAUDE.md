@@ -84,8 +84,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   (dessiner_doigt) et événement « Quand un dessin est terminé » (NoeudEventDessinFini, ajouté à EVENEMENTS / CIBLES de generer_aide_noeuds.py)
   ajoutés à l'aide et à `next_seulement`).
   + « Tire les tiges » (03/12/2026, petit jeu court avec Pico, 4 niveaux, `essai_min` 266, aucun nœud nouveau). Idées de petits jeux suivants :
-  A_FAIRE.md de Next (« Relie les points »…).
+  A_FAIRE.md de Next.
   + « Sauve Pico ! » (03/12/2026, aligner 3 pour repousser un mur à pointes, 3 niveaux, `essai_min` 266, aucun nœud nouveau).
+  + « Relie les points » (03/12/2026, idée de l'utilisateur, 3 grilles, `essai_min` 274 ; nouveau nœud « Relier les points » (relier_points)
+  ajouté à l'aide et à `next_seulement`).
 - `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 10 langues). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
