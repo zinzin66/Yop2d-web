@@ -80,6 +80,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   « Ranger les cartes », « Combinaison de cartes (poker) » ajoutés à l'aide et à `next_seulement`).
   + « Petit bolide » (2D, on construit son véhicule puis « Go ! », 3 niveaux, `essai_min` 264 ; nouveau nœud « Assembler les pièces »
   (physique_assembler) ajouté à l'aide et à `next_seulement`).
+  + « Coup de crayon » (2D, style cahier, on dessine au doigt pour résoudre 4 énigmes, `essai_min` 266 ; nœud « Dessiner au doigt »
+  (dessiner_doigt) et événement « Quand un dessin est terminé » (NoeudEventDessinFini, ajouté à EVENEMENTS / CIBLES de generer_aide_noeuds.py)
+  ajoutés à l'aide et à `next_seulement`).
 - `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 10 langues). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
