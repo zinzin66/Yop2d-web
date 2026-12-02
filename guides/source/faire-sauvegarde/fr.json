@@ -1,0 +1,182 @@
+{
+ "next": true,
+ "titre_page": "Comment garder le score après la fermeture du jeu ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : le score est sauvegardé dans un fichier et revient au prochain lancement.",
+ "h1": "Comment garder le score après la fermeture du jeu ?",
+ "carte": [
+  "Garder le score (sauvegarde)",
+  "Le score revient quand on rouvre le jeu."
+ ],
+ "etapes": [
+  [
+   "La variable score",
+   "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : score ; Type : Nombre entier ; Valeur de départ : 0. Puis Valider."
+  ],
+  [
+   "Le texte",
+   "Touche Objet → Textes → Texte."
+  ],
+  [
+   "Un bouton pour essayer",
+   "Touche Objet → Interactifs → Bouton avec texte."
+  ],
+  [
+   "Les nœuds",
+   "Ouvre le Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Le **score** est écrit dans un fichier à chaque point gagné, et relu au démarrage : il revient même après avoir fermé le jeu."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : la variable score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panneau de gauche, onglet **Scène**, partie **VARIABLES DU JEU** : touche **Nouvelle variable**. Nom (sans espace) : **score** ; Type : **Nombre entier** ; Valeur de départ : **0**. Puis **Valider**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : le texte"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Textes** → **Texte**.",
+      "Nomme-le **score_label** et écris **0** dans sa ligne **Texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : un bouton pour essayer"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Interactifs** → **Bouton avec texte**.",
+      "Nomme-le **plus** et écris **+1** dans sa ligne **Texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 4 : les nœuds"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Au Démarrage** → **Charger les variables depuis un fichier** : Variables (vide = toutes) **score**",
+      "Sortie **Chargé** → **Modifier Texte** (Objet **score_label**, Nouveau texte `=score`)",
+      "**Au Clic sur Objet** : Objet **plus** → **Ajouter à Variable** : Variable **score**, Valeur à ajouter **1** → **Modifier Texte** (`=score`) → **Sauvegarder les variables dans un fichier** : Variables (vide = toutes) **score**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Au Démarrage",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Charger les variables depuis un fichier",
+     "score"
+    ],
+    [
+     "→",
+     "Chargé"
+    ],
+    [
+     "n",
+     "Modifier Texte",
+     "score_label · =score"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Au Clic sur Objet",
+     "plus"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Ajouter à Variable",
+     "score · 1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifier Texte",
+     "=score"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Sauvegarder les variables dans un fichier",
+     "score"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer**, puis **+1** trois fois : le score fait 3. Arrête le jeu et relance-le : il affiche encore 3."
+  ],
+  [
+   "tip",
+   "Pour un **meilleur score** : fais une deuxième variable **record** et ne sauvegarde qu'elle. Le réglage **Nom de la sauvegarde** permet d'avoir plusieurs sauvegardes."
+  ]
+ ]
+}

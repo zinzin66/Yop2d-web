@@ -299,10 +299,39 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - A pause menu: A pause button that freezes the game and a Resume button. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-pause.html)
 - A health bar: A bar that goes down when you lose health; at zero, you start again. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-barre-vie.html)
 - A timer: A 30-second countdown shown on screen. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-minuteur.html)
+- A camera that follows the hero: The camera follows the hero all over the level. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-camera.html)
+- Animation that follows the movement: Walk, jump, idle: the right animation on its own. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-animations.html)
+- Jumping with a button: A joystick to walk and a button to jump. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-sauter-bouton.html)
+- An enemy that walks back and forth: It walks on its own and turns around. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-patrouille.html)
+- An enemy that chases the hero: An enemy that follows the hero everywhere. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-poursuite.html)
+- Shooting a projectile: A Fire button that shoots a bullet. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-tirer.html)
+- A sound effect on contact: A sound when the hero touches a coin. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-bruitage.html)
+- Looping background music: Music that starts with the game and never stops. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-musique.html)
+- Keeping the score (saving): The score comes back when the game is opened again. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-sauvegarde.html)
 
 ## How-to recipes (Yop2D Next)
 
 Short recipes for common tasks, with the exact object names, Inspector settings and nodes of Yop2D Next (the new 2D + 3D version). Follow them step by step. Searchable list for humans: https://zinzin66.github.io/Yop2d-web/guides/en/comment-faire.html
+
+### How to change the animation with the movement?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-animations.html)
+A hero that walks when it moves, plays the jump animation in the air and stands still at rest. The Platform character behaviour picks the animation on its own.
+Step 1: the ground:
+1. Put an object in the scene (an image or a Square) and name it sol.
+2. Stretch it so it covers the whole width of the screen.
+3. Select sol, tap ⚙ Object behavior in the Inspector and choose Ground / wall.
+Step 2: the hero:
+1. Tap Object → Shapes → Image: the Library opens. Family Characters: tap a character, then With its animations.
+2. Name it heros.
+Step 3: the controls:
+1. Select heros, tap ⚙ Object behavior in the Inspector and choose Platform character.
+2. Further down, ANIMATIONS PLAYED AUTOMATICALLY section: Yop2D has already sorted the animations (Standing still, Walking, In the air…). Touch a line to choose another animation.
+3. Tap Object → Interactive → Joystick.
+The nodes:
+No node needed: the behaviour does everything.
+Try it:
+Tap Play and push the joystick: the hero walks with its animation, jumps, then stops and plays the idle animation again.
+Tip: With your own images: give your animations names that contain “walk”, “jump” or “idle”, or pick them by hand by tapping the lines.
 
 ### How to make a health bar?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-barre-vie.html)
@@ -330,6 +359,42 @@ Try it:
 Tap Play, then -10 several times: the bar goes down. At 0, the scene restarts with a full bar.
 Tip: Restart the scene does not reset the game variables to their starting value: that's why Modify Variable sets vie back to 100 just before.
 Tip: For a real game: replace On Object Click with If object touches Tag (the hero touches an enemy).
+
+### How to play a sound effect on contact?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-bruitage.html)
+A sound when the hero touches a coin. The coin has a tag (a family of objects): the same node works for every coin.
+Step 1: the hero:
+1. Put an object in the scene (an image or a Square) and name it heros.
+2. Select heros, tap ⚙ Object behavior in the Inspector and choose Top-down character.
+3. Tap Object → Interactive → Joystick.
+Step 2: the coin:
+1. Put an object in the scene (an image or a Square) and name it piece.
+2. In the Inspector, Tag (family of objects) line, type piece.
+Step 3: the nodes:
+1. Open the Blueprint.
+2. If object touches Tag: Object heros, Tag (family of objects touched) piece
+3. Play sound: Sound file line → Import or listen to sounds… → Sound effects family, choose a sound.
+The nodes:
+Nodes: If object touches Tag (heros · piece) → Play sound
+Try it:
+Tap Play and make the hero touch the coin: you hear the sound.
+Tip: To pick up the coin and count points: see the A score on screen recipe.
+
+### How to make a camera that follows the hero?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-camera.html)
+Just one node, Follow with camera, and the camera stays on your hero, even when it goes further than the screen.
+Step 1: the hero:
+1. Put an object in the scene (an image or a Square) and name it heros.
+2. Select heros, tap ⚙ Object behavior in the Inspector and choose Top-down character.
+3. Tap Object → Interactive → Joystick.
+Step 2: the nodes:
+1. Open the Blueprint.
+2. On Start → Follow with camera: Object heros
+The nodes:
+Nodes: On Start → Follow with camera (heros)
+Try it:
+Tap Play and move your hero: the screen follows it.
+Tip: To stop the camera at the edges of your level, add Camera limits right after. To see further ahead of the hero: Object further right on screen (pixels, 0 = centre, negative = left) setting.
 
 ### How to make a button that changes scene?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-changer-scene.html)
@@ -417,6 +482,36 @@ Try it:
 Tap Play: the text counts 30, 29, 28… then shows “Time's up!”.
 Tip: Instead of the last Modify Text, you can use Pause the game or Go to scene (a “You lost” screen).
 
+### How to add looping background music?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-musique.html)
+Music that starts with the game and starts again on its own when it ends.
+Step 1: the nodes:
+1. Open the Blueprint.
+2. On Start → Play music
+3. Play music: Music file line → Import or listen to sounds… → Music family, choose a piece of music; Loop (yes / no) line: yes.
+The nodes:
+Nodes: On Start → Play music (Loop · yes)
+Try it:
+Tap Play: the music starts, and starts over when it ends.
+Tip: To let the player turn the music off: see the An ON / OFF switch recipe.
+
+### How to make an enemy that walks back and forth?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-patrouille.html)
+An enemy that walks on its own on its ground and turns around at the edge. The Patrol (back and forth) behaviour does everything.
+Step 1: the ground:
+1. Put an object in the scene (an image or a Square) and name it sol.
+2. Stretch it so it covers the whole width of the screen.
+3. Select sol, tap ⚙ Object behavior in the Inspector and choose Ground / wall.
+Step 2: the enemy:
+1. Tap Object → Shapes → Image: the Library opens. Family Enemies & animals: tap an enemy, then With its animations.
+2. Name it garde. Put it on the ground.
+3. Select garde, tap ⚙ Object behavior in the Inspector and choose Patrol (back and forth).
+The nodes:
+No node needed: the behaviour does everything.
+Try it:
+Tap Play: the enemy goes from one edge of the ground to the other, without falling.
+Tip: It turns around at the edge of its ground (it doesn't fall into the void) and against a wall. The library enemies face left.
+
 ### How to make a pause menu?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-pause.html)
 A pause button that freezes the whole game, and a Resume button that appears during the pause. Both buttons go in a HUD: a scene laid over the game.
@@ -442,6 +537,70 @@ Try it:
 Tap Play: the II button is at the top. Tap it: everything stops and Resume appears. Tap Resume: the game goes on.
 Tip: The buttons must be in the HUD: during the pause, the game scene no longer reacts, but the HUD keeps going.
 
+### How to make an enemy that chases the hero?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-poursuite.html)
+An enemy that keeps heading towards the hero. Just one node: Chase an object.
+Step 1: the hero:
+1. Put an object in the scene (an image or a Square) and name it heros.
+2. Select heros, tap ⚙ Object behavior in the Inspector and choose Top-down character.
+3. Tap Object → Interactive → Joystick.
+Step 2: the enemy:
+1. Put an object in the scene (an image or a Square) and name it ennemi.
+Step 3: the nodes:
+1. Open the Blueprint.
+2. On Start → Chase an object: Object ennemi, Object B heros, Speed 4
+The nodes:
+Nodes: On Start → Chase an object (ennemi → heros · 4)
+Try it:
+Tap Play and move your hero: the enemy follows it.
+Tip: A smaller speed gives a slower enemy, easier to escape. To lose when it catches you: If object touches Tag (see the A health bar recipe).
+
+### How to make the hero jump with a button?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-sauter-bouton.html)
+A joystick to walk and a button to jump, set in the behaviour window, without any node.
+Step 1: the ground:
+1. Put an object in the scene (an image or a Square) and name it sol.
+2. Stretch it so it covers the whole width of the screen.
+3. Select sol, tap ⚙ Object behavior in the Inspector and choose Ground / wall.
+Step 2: the hero:
+1. Put an object in the scene (an image or a Square) and name it heros.
+2. Select heros, tap ⚙ Object behavior in the Inspector and choose Platform character.
+Step 3: the controls:
+1. Tap Object → Interactive → Joystick.
+2. Tap Object → Interactive → Button with text.
+3. Name it saut and type Jump in its Text line.
+Step 4: the setting:
+1. Select heros and open ⚙ Object behavior again.
+2. Controls line: Joystick. Jump button line: choose saut.
+The nodes:
+No node needed: the behaviour does everything.
+Try it:
+Tap Play: the joystick makes the hero walk, the Jump button makes it jump.
+Tip: No button: push the joystick up to jump.
+
+### How to keep the score after closing the game?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-sauvegarde.html)
+The score is written to a file each time a point is won, and read back at the start: it comes back even after closing the game.
+Step 1: the score variable:
+1. Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): score; Type: Whole number; Starting value: 0. Then Apply.
+Step 2: the text:
+1. Tap Object → Texts → Text.
+2. Name it score_label and type 0 in its Text line.
+Step 3: a button to try it:
+1. Tap Object → Interactive → Button with text.
+2. Name it plus and type +1 in its Text line.
+Step 4: the nodes:
+1. Open the Blueprint.
+2. On Start → Load variables from a file: Variables (empty = all) score
+3. Loaded output → Modify Text (Object score_label, New text `=score`)
+4. On Object Click: Object plus → Add to Variable: Variable score, Value to add 1 → Modify Text (`=score`) → Save variables to a file: Variables (empty = all) score
+The nodes:
+Nodes: On Start → Load variables from a file (score) → Modify Text (score_label · =score)
+Nodes: On Object Click (plus) → Add to Variable (score · 1) → Modify Text (=score) → Save variables to a file (score)
+Try it:
+Tap Play, then +1 three times: the score is 3. Stop the game and play it again: it still shows 3.
+Tip: For a high score: make a second variable record and save only that one. The Save name setting lets you have several saves.
+
 ### How to show a score?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-score.html)
 A score that goes up and shows on screen. To try it, a +1 button gives points; then you replace it with a coin to collect.
@@ -466,6 +625,27 @@ Try it:
 Tap Play, then the +1 button several times: the score shows 1, 2, 3…
 Tip: `=score` means: the value of the score variable. You can write `=score * 10` to count 10 points per coin.
 Tip: For a real coin to collect: replace On Object Click with If object touches Tag (see the Coins and score guide).
+
+### How to shoot a projectile?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-tirer.html)
+A Fire button: each tap shoots a bullet from the hero. The bullet is a hidden model: Yop2D makes a copy of it for each shot.
+Step 1: the hero:
+1. Put an object in the scene (an image or a Square) and name it heros.
+Step 2: the shot's model:
+1. Put an object in the scene (an image or a Square) and name it balle.
+2. Make it small and untick Visible in the game: it is the model, Yop2D makes copies of it.
+Step 3: the button:
+1. Tap Object → Interactive → Button with text.
+2. Name it feu and type Fire in its Text line.
+Step 4: the nodes:
+1. Open the Blueprint.
+2. On Object Click: Object feu
+3. Shoot an object: Object heros, Model name balle, Direction 0 (to the right)
+The nodes:
+Nodes: On Object Click (feu) → Shoot an object (heros · balle · 0)
+Try it:
+Tap Play, then Fire: a bullet flies to the right. It disappears when it leaves the screen.
+Tip: Direction: 0 = to the right, 90 = down, 180 = to the left, 270 = up.
 
 ## Node names in every language
 
