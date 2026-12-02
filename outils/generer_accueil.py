@@ -255,6 +255,7 @@ JS = """
   var demande = new URLSearchParams(location.search).get('lang');
   if (demande) {
     demande = demande.slice(0, 2).toLowerCase();
+    if (demande === 'in') demande = 'id';
     if (demande !== 'en' && LANGUES.indexOf(demande) >= 0) { location.replace(adresse(demande) + location.hash); return; }
     if (demande === 'en') { ecrire('en'); return; }
   }
@@ -262,6 +263,7 @@ JS = """
   if (choix && choix !== 'en' && LANGUES.indexOf(choix) >= 0) { location.replace(adresse(choix) + location.hash); return; }
   if (choix === 'en') return;
   var tel = (navigator.language || '').slice(0, 2).toLowerCase();
+  if (tel === 'in') tel = 'id';
   if (tel !== 'en' && SUGGESTIONS[tel]) {
     var b = document.getElementById('lang-suggest');
     b.innerHTML = '🌍 <a href="' + adresse(tel) + '" hreflang="' + tel + '">' + SUGGESTIONS[tel] + '</a>';
@@ -309,6 +311,7 @@ def nombre_exemples():
 
 def cartes_guides(langue):
     dossier = os.path.join(RACINE, "aide", "guides", langue)
+    if not os.path.isdir(dossier): dossier = os.path.join(RACINE, "aide", "guides", "en")   # persan, indonésien : guides en anglais
     cartes = []
     for nom in sorted(os.listdir(dossier)):
         if nom.endswith(".json"):
