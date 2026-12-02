@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Como ter 3 vidas? | Yop2D Next",
+ "description": "No Yop2D Next, sem código: 3 vidas na tela, o herói pisca quando é atingido, e em 0 tudo recomeça.",
+ "h1": "Como ter 3 vidas?",
+ "carte": [
+  "Ter 3 vidas",
+  "As vidas diminuem quando você é atingido; em 0, recomeça."
+ ],
+ "etapes": [
+  [
+   "A variável vies",
+   "Painel da esquerda, aba Cena, parte VARIÁVEIS DO JOGO: toque em Nova variável. Nome (sem espaços): vies; Tipo: Número inteiro; Valor inicial: 3. Depois Aplicar."
+  ],
+  [
+   "O texto das vidas",
+   "Toque em Objeto → Textos → Texto."
+  ],
+  [
+   "O herói e o inimigo",
+   "Coloque um objeto na cena (uma imagem ou um Quadrado) e chame-o de heros."
+  ],
+  [
+   "Os nós",
+   "Abra o Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "O herói tem **3 vidas**, mostradas na tela. Quando ele toca um inimigo, perde uma vida e **pisca**. Em 0, a cena recomeça."
+  ],
+  [
+   "besoin",
+   [
+    "um projeto 2D aberto no Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Passo 1: a variável vies"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Painel da esquerda, aba **Cena**, parte **VARIÁVEIS DO JOGO**: toque em **Nova variável**. Nome (sem espaços): **vies**; Tipo: **Número inteiro**; Valor inicial: **3**. Depois **Aplicar**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 2: o texto das vidas"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Toque em **Objeto** → **Textos** → **Texto**.",
+      "Chame-o de **vies_label** e escreva **3** na linha **Texto**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 3: o herói e o inimigo"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Coloque um objeto na cena (uma imagem ou um **Quadrado**) e chame-o de **heros**.",
+      "Selecione **heros**, toque em **⚙ Comportamento do objeto** no Inspetor e escolha **Personagem visto de cima**.",
+      "Toque em **Objeto** → **Interativos** → **Joystick**.",
+      "Coloque um objeto na cena (uma imagem ou um **Quadrado**) e chame-o de **ennemi**.",
+      "No Inspetor, linha **Tag (família de objetos)**, escreva **ennemi**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 4: os nós"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Abra o **Blueprint**.",
+      "**Se o objeto tocar no Tag**: Objeto **heros**, Tag (família de objetos tocada) **ennemi**",
+      "**Adicionar à Variável**: Variável **vies**, Valor a adicionar **-1**",
+      "**Modificar Texto**: Objeto **vies_label**, Novo texto `=vies`",
+      "**Piscar**: Objeto **heros**, Duração (milissegundos, 0 = sem fim) **1500**",
+      "**Se uma variável…**: Variável **vies**, Comparação **é no máximo**, Valor **0**",
+      "Saída **Verdadeiro** → **Modificar Variável** (Variável **vies**, Valor **3**) → **Reiniciar a cena**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Os nós"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Se o objeto tocar no Tag",
+     "heros · ennemi"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Adicionar à Variável",
+     "vies · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modificar Texto",
+     "=vies"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Piscar",
+     "heros · 1500"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Se uma variável…",
+     "vies · é no máximo 0"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Se uma variável…",
+     ""
+    ],
+    [
+     "→",
+     "Verdadeiro"
+    ],
+    [
+     "n",
+     "Modificar Variável",
+     "vies · 3"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Reiniciar a cena",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Experimente"
+  ],
+  [
+   "p",
+   "Toque em **Jogar** e toque o inimigo: o número diminui e o herói pisca. Em 0, tudo recomeça com 3 vidas."
+  ],
+  [
+   "tip",
+   "Para uma verdadeira tela de fim, troque **Reiniciar a cena** por **Ir para a cena** (veja a ficha [Uma tela de “Você perdeu”](guide:faire-perdre))."
+  ]
+ ]
+}

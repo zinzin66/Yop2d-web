@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "How to make a door that opens with a key? | Yop2D Next",
+ "description": "In Yop2D Next, without code: the hero picks up the key, then the door disappears when it touches it.",
+ "h1": "How to make a door that opens with a key?",
+ "carte": [
+  "A door and a key",
+  "The door only opens if you have the key."
+ ],
+ "etapes": [
+  [
+   "The cle variable",
+   "Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): cle; Type: Whole number; Starting value: 0. Then Apply."
+  ],
+  [
+   "The hero",
+   "Put an object in the scene (an image or a Square) and name it heros."
+  ],
+  [
+   "The key",
+   "Put an object in the scene (an image or a Square) and name it cle_obj."
+  ],
+  [
+   "The door",
+   "Put an object in the scene (an image or a Square) and name it porte."
+  ],
+  [
+   "The nodes",
+   "Open the Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "A **door** that blocks the way and a **key**. Without the key, the door stays shut. With the key, it disappears when the hero touches it."
+  ],
+  [
+   "besoin",
+   [
+    "a 2D project open in Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Step 1: the cle variable"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Left panel, **Scene** tab, **GAME VARIABLES** section: tap **New variable**. Name (no spaces): **cle**; Type: **Whole number**; Starting value: **0**. Then **Apply**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 2: the hero"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Put an object in the scene (an image or a **Square**) and name it **heros**.",
+      "Select **heros**, tap **⚙ Object behavior** in the Inspector and choose **Top-down character**.",
+      "Tap **Object** → **Interactive** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 3: the key"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Put an object in the scene (an image or a **Square**) and name it **cle_obj**.",
+      "In the Inspector, **Tag (family of objects)** line, type **cle**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 4: the door"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Put an object in the scene (an image or a **Square**) and name it **porte**.",
+      "In the Inspector, **Tag (family of objects)** line, type **porte**.",
+      "Select **porte**, tap **⚙ Object behavior** in the Inspector and choose **Ground / wall**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 5: the nodes"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Open the **Blueprint**.",
+      "**If object touches Tag**: Object **heros**, Tag (family of objects touched) **cle** → **Destroy Object**: Object **The involved object (the touched object)** → **Modify Variable**: Variable **cle**, Value **1**",
+      "**If object touches Tag**: Object **heros**, Tag (family of objects touched) **porte** → **If a variable…**: Variable **cle**, Comparison **is at least**, Value **1**",
+      "**True** output → **Destroy Object** (Object **porte**)"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "The nodes"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "If object touches Tag",
+     "heros · cle"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Destroy Object",
+     "The involved object (the touched object)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modify Variable",
+     "cle · 1"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "If object touches Tag",
+     "heros · porte"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "If a variable…",
+     "cle · is at least 1"
+    ],
+    [
+     "→",
+     "True"
+    ],
+    [
+     "n",
+     "Destroy Object",
+     "porte"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Try it"
+  ],
+  [
+   "p",
+   "Tap **Play**. Touch the door: it doesn't open. Pick up the key, touch the door again: it disappears."
+  ],
+  [
+   "tip",
+   "For a door that opens instead of disappearing: replace **Destroy Object** with **Change Image** (an open-door image) and remove its behaviour."
+  ]
+ ]
+}

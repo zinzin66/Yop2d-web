@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Come avere 3 vite? | Yop2D Next",
+ "description": "In Yop2D Next, senza codice: 3 vite sullo schermo, l'eroe lampeggia quando viene colpito, a 0 si ricomincia.",
+ "h1": "Come avere 3 vite?",
+ "carte": [
+  "Avere 3 vite",
+  "Le vite scendono quando vieni colpito; a 0 si ricomincia."
+ ],
+ "etapes": [
+  [
+   "La variabile vies",
+   "Pannello a sinistra, scheda Scena, sezione VARIABILI DEL GIOCO: tocca Nuova variabile. Nome (senza spazi): vies; Tipo: Numero intero; Valore iniziale: 3. Poi Applica."
+  ],
+  [
+   "Il testo delle vite",
+   "Tocca Oggetto → Testi → Testo."
+  ],
+  [
+   "L'eroe e il nemico",
+   "Metti un oggetto nella scena (un'immagine o un Quadrato) e chiamalo heros."
+  ],
+  [
+   "I nodi",
+   "Apri il Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "L'eroe ha **3 vite**, mostrate sullo schermo. Quando tocca un nemico, perde una vita e **lampeggia**. A 0, la scena ricomincia."
+  ],
+  [
+   "besoin",
+   [
+    "un progetto 2D aperto in Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Passo 1: la variabile vies"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pannello a sinistra, scheda **Scena**, sezione **VARIABILI DEL GIOCO**: tocca **Nuova variabile**. Nome (senza spazi): **vies**; Tipo: **Numero intero**; Valore iniziale: **3**. Poi **Applica**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 2: il testo delle vite"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tocca **Oggetto** → **Testi** → **Testo**.",
+      "Chiamalo **vies_label** e scrivi **3** nella sua riga **Testo**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 3: l'eroe e il nemico"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Metti un oggetto nella scena (un'immagine o un **Quadrato**) e chiamalo **heros**.",
+      "Seleziona **heros**, tocca **⚙ Comportamento dell'oggetto** nell'Ispettore e scegli **Personaggio visto dall'alto**.",
+      "Tocca **Oggetto** → **Interattivi** → **Joystick**.",
+      "Metti un oggetto nella scena (un'immagine o un **Quadrato**) e chiamalo **ennemi**.",
+      "Nell'Ispettore, riga **Tag (famiglia di oggetti)**, scrivi **ennemi**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 4: i nodi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Apri il **Blueprint**.",
+      "**Se l'oggetto tocca il Tag**: Oggetto **heros**, Tag (famiglia di oggetti toccata) **ennemi**",
+      "**Aggiungi alla Variabile**: Variabile **vies**, Valore da aggiungere **-1**",
+      "**Modifica Testo**: Oggetto **vies_label**, Nuovo testo `=vies`",
+      "**Lampeggiare**: Oggetto **heros**, Durata (millisecondi, 0 = senza fine) **1500**",
+      "**Se una variabile…**: Variabile **vies**, Confronto **è al massimo**, Valore **0**",
+      "Uscita **Vero** → **Modifica Variabile** (Variabile **vies**, Valore **3**) → **Ricomincia la scena**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "I nodi"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Se l'oggetto tocca il Tag",
+     "heros · ennemi"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Aggiungi alla Variabile",
+     "vies · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifica Testo",
+     "=vies"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Lampeggiare",
+     "heros · 1500"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Se una variabile…",
+     "vies · è al massimo 0"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Se una variabile…",
+     ""
+    ],
+    [
+     "→",
+     "Vero"
+    ],
+    [
+     "n",
+     "Modifica Variabile",
+     "vies · 3"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Ricomincia la scena",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Provalo"
+  ],
+  [
+   "p",
+   "Tocca **Gioca** e tocca il nemico: il numero scende e l'eroe lampeggia. A 0, tutto ricomincia con 3 vite."
+  ],
+  [
+   "tip",
+   "Per una vera schermata di fine, sostituisci **Ricomincia la scena** con **Vai alla scena** (vedi la scheda [Una schermata “Hai perso”](guide:faire-perdre))."
+  ]
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "next": true,
+ "titre_page": "¿Cómo ganar cuando se han recogido todas las monedas? | Yop2D Next",
+ "description": "En Yop2D Next, sin código: el héroe recoge las monedas y aparece «¡Bravo!» con la última.",
+ "h1": "¿Cómo ganar cuando se han recogido todas las monedas?",
+ "carte": [
+  "Ganar la partida",
+  "«¡Bravo!» cuando se han recogido todas las monedas."
+ ],
+ "etapes": [
+  [
+   "El héroe",
+   "Pon un objeto en la escena (una imagen o un Cuadrado) y llámalo heros."
+  ],
+  [
+   "Las monedas",
+   "Pon un objeto en la escena (una imagen o un Cuadrado) y llámalo piece."
+  ],
+  [
+   "El mensaje de victoria",
+   "Toca Objeto → Textos → Texto."
+  ],
+  [
+   "La variable score",
+   "Panel izquierdo, pestaña Escena, sección VARIABLES DEL JUEGO: toca Nueva variable. Nombre (sin espacios): score; Tipo: Número entero; Valor inicial: 0. Luego Aplicar."
+  ],
+  [
+   "Los nodos",
+   "Abre el Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "El héroe **recoge 3 monedas**. Cada moneda sube la puntuación; con la tercera aparece el mensaje **¡Bravo!** y el juego se detiene."
+  ],
+  [
+   "besoin",
+   [
+    "un proyecto 2D abierto en Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Paso 1: el héroe"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pon un objeto en la escena (una imagen o un **Cuadrado**) y llámalo **heros**.",
+      "Selecciona **heros**, toca **⚙ Comportamiento del objeto** en el Inspector y elige **Personaje visto desde arriba**.",
+      "Toca **Objeto** → **Interactivos** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 2: las monedas"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pon un objeto en la escena (una imagen o un **Cuadrado**) y llámalo **piece**.",
+      "En el Inspector, línea **Tag (familia de objetos)**, escribe **piece**.",
+      "Añade 2 monedas más de la misma manera (mismo tag **piece**)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 3: el mensaje de victoria"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Toca **Objeto** → **Textos** → **Texto**.",
+      "Llámalo **bravo** y escribe **¡Bravo!** en su línea **Texto**.",
+      "Desmarca **Visible en el juego** en el Inspector: está oculto al empezar."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 4: la variable score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panel izquierdo, pestaña **Escena**, sección **VARIABLES DEL JUEGO**: toca **Nueva variable**. Nombre (sin espacios): **score**; Tipo: **Número entero**; Valor inicial: **0**. Luego **Aplicar**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 5: los nodos"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Abre el **Blueprint**.",
+      "**Si el objeto toca el Tag**: Objeto **heros**, Tag (familia de objetos tocada) **piece**",
+      "**Destruir Objeto**: Objeto **El objeto implicado (el objeto tocado)**",
+      "**Añadir a Variable**: Variable **score**, Valor a añadir **1**",
+      "**Si una variable…**: Variable **score**, Comparación **es al menos**, Valor **3**",
+      "Salida **Verdadero** → **Visibilidad** (Objeto **bravo**, Visible (sí / no) **Sí**) → **Pausar el juego**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Los nodos"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Si el objeto toca el Tag",
+     "heros · piece"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Destruir Objeto",
+     "El objeto implicado (el objeto tocado)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Añadir a Variable",
+     "score · 1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Si una variable…",
+     "score · es al menos 3"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Si una variable…",
+     ""
+    ],
+    [
+     "→",
+     "Verdadero"
+    ],
+    [
+     "n",
+     "Visibilidad",
+     "bravo · Sí"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Pausar el juego",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Pruébalo"
+  ],
+  [
+   "p",
+   "Toca **Jugar** y recoge las 3 monedas: cada una desaparece y con la última aparece **¡Bravo!**."
+  ],
+  [
+   "tip",
+   "**El objeto implicado (el objeto tocado)** = la moneda que el héroe acaba de tocar: un solo grupo de nodos sirve para todas las monedas."
+  ]
+ ]
+}

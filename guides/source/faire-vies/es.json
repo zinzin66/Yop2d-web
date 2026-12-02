@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "¿Cómo tener 3 vidas? | Yop2D Next",
+ "description": "En Yop2D Next, sin código: 3 vidas en pantalla, el héroe parpadea cuando lo tocan, a 0 la escena vuelve a empezar.",
+ "h1": "¿Cómo tener 3 vidas?",
+ "carte": [
+  "Tener 3 vidas",
+  "Las vidas bajan cuando te tocan; a 0, vuelta a empezar."
+ ],
+ "etapes": [
+  [
+   "La variable vies",
+   "Panel izquierdo, pestaña Escena, sección VARIABLES DEL JUEGO: toca Nueva variable. Nombre (sin espacios): vies; Tipo: Número entero; Valor inicial: 3. Luego Aplicar."
+  ],
+  [
+   "El texto de las vidas",
+   "Toca Objeto → Textos → Texto."
+  ],
+  [
+   "El héroe y el enemigo",
+   "Pon un objeto en la escena (una imagen o un Cuadrado) y llámalo heros."
+  ],
+  [
+   "Los nodos",
+   "Abre el Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "El héroe tiene **3 vidas**, que se ven en pantalla. Cuando toca a un enemigo, pierde una vida y **parpadea**. A 0, la escena vuelve a empezar."
+  ],
+  [
+   "besoin",
+   [
+    "un proyecto 2D abierto en Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Paso 1: la variable vies"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panel izquierdo, pestaña **Escena**, sección **VARIABLES DEL JUEGO**: toca **Nueva variable**. Nombre (sin espacios): **vies**; Tipo: **Número entero**; Valor inicial: **3**. Luego **Aplicar**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 2: el texto de las vidas"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Toca **Objeto** → **Textos** → **Texto**.",
+      "Llámalo **vies_label** y escribe **3** en su línea **Texto**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 3: el héroe y el enemigo"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pon un objeto en la escena (una imagen o un **Cuadrado**) y llámalo **heros**.",
+      "Selecciona **heros**, toca **⚙ Comportamiento del objeto** en el Inspector y elige **Personaje visto desde arriba**.",
+      "Toca **Objeto** → **Interactivos** → **Joystick**.",
+      "Pon un objeto en la escena (una imagen o un **Cuadrado**) y llámalo **ennemi**.",
+      "En el Inspector, línea **Tag (familia de objetos)**, escribe **ennemi**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 4: los nodos"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Abre el **Blueprint**.",
+      "**Si el objeto toca el Tag**: Objeto **heros**, Tag (familia de objetos tocada) **ennemi**",
+      "**Añadir a Variable**: Variable **vies**, Valor a añadir **-1**",
+      "**Modificar Texto**: Objeto **vies_label**, Texto nuevo `=vies`",
+      "**Parpadear**: Objeto **heros**, Duración (milisegundos, 0 = sin fin) **1500**",
+      "**Si una variable…**: Variable **vies**, Comparación **es como máximo**, Valor **0**",
+      "Salida **Verdadero** → **Modificar Variable** (Variable **vies**, Valor **3**) → **Reiniciar la escena**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Los nodos"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Si el objeto toca el Tag",
+     "heros · ennemi"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Añadir a Variable",
+     "vies · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modificar Texto",
+     "=vies"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Parpadear",
+     "heros · 1500"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Si una variable…",
+     "vies · es como máximo 0"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Si una variable…",
+     ""
+    ],
+    [
+     "→",
+     "Verdadero"
+    ],
+    [
+     "n",
+     "Modificar Variable",
+     "vies · 3"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Reiniciar la escena",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Pruébalo"
+  ],
+  [
+   "p",
+   "Toca **Jugar** y toca al enemigo: el número baja y el héroe parpadea. A 0, todo vuelve a empezar con 3 vidas."
+  ],
+  [
+   "tip",
+   "Para una verdadera pantalla de fin, cambia **Reiniciar la escena** por **Ir a la escena** (mira la ficha [Una pantalla de «Has perdido»](guide:faire-perdre))."
+  ]
+ ]
+}

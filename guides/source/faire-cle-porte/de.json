@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Wie macht man eine Tür, die sich mit einem Schlüssel öffnet? | Yop2D Next",
+ "description": "In Yop2D Next, ohne Code: der Held hebt den Schlüssel auf, dann verschwindet die Tür, wenn er sie berührt.",
+ "h1": "Wie macht man eine Tür, die sich mit einem Schlüssel öffnet?",
+ "carte": [
+  "Eine Tür und ein Schlüssel",
+  "Die Tür öffnet sich nur, wenn du den Schlüssel hast."
+ ],
+ "etapes": [
+  [
+   "Die Variable cle",
+   "Linker Bereich, Reiter Szene, Abschnitt SPIELVARIABLEN: tippe auf Neue Variable. Name (ohne Leerzeichen): cle; Typ: Ganze Zahl; Startwert: 0. Dann Übernehmen."
+  ],
+  [
+   "Der Held",
+   "Setz ein Objekt in die Szene (ein Bild oder ein Quadrat) und nenne es heros."
+  ],
+  [
+   "Der Schlüssel",
+   "Setz ein Objekt in die Szene (ein Bild oder ein Quadrat) und nenne es cle_obj."
+  ],
+  [
+   "Die Tür",
+   "Setz ein Objekt in die Szene (ein Bild oder ein Quadrat) und nenne es porte."
+  ],
+  [
+   "Die Knoten",
+   "Öffne den Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Eine **Tür**, die den Weg versperrt, und ein **Schlüssel**. Ohne den Schlüssel bleibt die Tür zu. Mit dem Schlüssel verschwindet sie, wenn der Held sie berührt."
+  ],
+  [
+   "besoin",
+   [
+    "ein 2D-Projekt, das in Yop2D Next geöffnet ist."
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 1: die Variable cle"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Linker Bereich, Reiter **Szene**, Abschnitt **SPIELVARIABLEN**: tippe auf **Neue Variable**. Name (ohne Leerzeichen): **cle**; Typ: **Ganze Zahl**; Startwert: **0**. Dann **Übernehmen**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 2: der Held"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **heros**.",
+      "Wähle **heros**, tippe im Inspektor auf **⚙ Verhalten des Objekts** und wähle **Figur von oben**.",
+      "Tippe auf **Objekt** → **Interaktiv** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 3: der Schlüssel"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **cle_obj**.",
+      "Im Inspektor, Zeile **Tag (Objektfamilie)**, schreib **cle**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 4: die Tür"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setz ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **porte**.",
+      "Im Inspektor, Zeile **Tag (Objektfamilie)**, schreib **porte**.",
+      "Wähle **porte**, tippe im Inspektor auf **⚙ Verhalten des Objekts** und wähle **Boden / Wand**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 5: die Knoten"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Öffne den **Blueprint**.",
+      "**Wenn Objekt Tag berührt**: Objekt **heros**, Tag (getroffene Objektfamilie) **cle** → **Objekt zerstören**: Objekt **Das beteiligte Objekt (das berührte Objekt)** → **Variable ändern**: Variable **cle**, Wert **1**",
+      "**Wenn Objekt Tag berührt**: Objekt **heros**, Tag (getroffene Objektfamilie) **porte** → **Wenn eine Variable…**: Variable **cle**, Vergleich **ist mindestens**, Wert **1**",
+      "Ausgang **Wahr** → **Objekt zerstören** (Objekt **porte**)"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Die Knoten"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Wenn Objekt Tag berührt",
+     "heros · cle"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Objekt zerstören",
+     "Das beteiligte Objekt (das berührte Objekt)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Variable ändern",
+     "cle · 1"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Wenn Objekt Tag berührt",
+     "heros · porte"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Wenn eine Variable…",
+     "cle · ist mindestens 1"
+    ],
+    [
+     "→",
+     "Wahr"
+    ],
+    [
+     "n",
+     "Objekt zerstören",
+     "porte"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ausprobieren"
+  ],
+  [
+   "p",
+   "Tippe auf **Spielen**. Berühre die Tür: sie öffnet sich nicht. Heb den Schlüssel auf und berühre die Tür noch einmal: sie verschwindet."
+  ],
+  [
+   "tip",
+   "Für eine Tür, die sich öffnet, statt zu verschwinden: ersetze **Objekt zerstören** durch **Bild ändern** (ein Bild einer offenen Tür) und entferne ihr Verhalten."
+  ]
+ ]
+}

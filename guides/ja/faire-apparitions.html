@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 秒ごとに敵を出す方法 | Yop2D Next</title>
+<meta name="description" content="Yop2D Next で、コードなし：かくれた敵のモデルと、2 秒ごとに出てくるそのコピー。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-apparitions.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-apparitions.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-apparitions.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-apparitions.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-apparitions.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-apparitions.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-apparitions.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-apparitions.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-apparitions.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-apparitions.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-apparitions.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "2 秒ごとに敵を出す方法",
+ "description": "Yop2D Next で、コードなし：かくれた敵のモデルと、2 秒ごとに出てくるそのコピー。",
+ "inLanguage": "ja",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D（Android 向けのコード不要 2D ゲームエンジン）"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "モデル",
+   "text": "シーンにオブジェクト（画像か四角形）を置いて、名前を modele にしよう。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "出発点",
+   "text": "シーンにオブジェクト（画像か四角形）を置いて、名前を depart にしよう。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "ノード",
+   "text": "Blueprint を開く。"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ja/index.html">← Yop2D</a>
+<h1>2 秒ごとに敵を出す方法</h1>
+<p>初心者ガイド · コード不要</p>
+<p class="langues"><a href="../faire-apparitions.html" hreflang="fr">Français</a> · <a href="../en/faire-apparitions.html" hreflang="en">English</a> · <a href="../es/faire-apparitions.html" hreflang="es">Español</a> · <a href="../de/faire-apparitions.html" hreflang="de">Deutsch</a> · <a href="../it/faire-apparitions.html" hreflang="it">Italiano</a> · <a href="../pt/faire-apparitions.html" hreflang="pt">Português</a> · <a href="../ru/faire-apparitions.html" hreflang="ru">Русский</a> · <a href="../zh/faire-apparitions.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/faire-apparitions.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Yop2D Next（Yop2D の新しい 2D + 3D 版、もうすぐ公開）向けです。ボタンやノードの名前は Yop2D Next のものです。</p>
+<p>🔍 <a href="comment-faire.html">どうやるの？かんたんレシピ全部（検索つき）</a></p>
+<p>かくれた<strong>敵のモデル</strong>と<strong>出発点</strong>。2 秒ごとに、Yop2D が出発点にモデルの<strong>コピー</strong>を作る。</p>
+<div class="besoin">
+<b>用意するもの：</b>
+<ul><li>Yop2D Next で開いた 2D プロジェクト。</li></ul>
+</div>
+<h2>ステップ 1：モデル</h2>
+<div class="method">
+<ol><li>シーンにオブジェクト（画像か<strong>四角形</strong>）を置いて、名前を <strong>modele</strong> にしよう。</li><li>インスペクターで <strong>ゲーム中に表示</strong> のチェックを外そう：最初はかくれている。</li></ol>
+</div>
+<h2>ステップ 2：出発点</h2>
+<div class="method">
+<ol><li>シーンにオブジェクト（画像か<strong>四角形</strong>）を置いて、名前を <strong>depart</strong> にしよう。</li><li>小さくしよう：場所のしるしにするだけ。<strong>ゲーム中に表示</strong> のチェックを外してもいい。</li></ol>
+</div>
+<h2>ステップ 3：ノード</h2>
+<div class="method">
+<ol><li><strong>Blueprint</strong> を開く。</li><li><strong>起動時</strong> → <strong>繰り返す</strong>：<strong>間隔（秒）</strong> 2、<strong>回数（0 = 無限）</strong> 0（ずっと）。</li><li><strong>毎回</strong> の出口 → <strong>クローンを生成 (スポナー)</strong> (オブジェクト <strong>depart</strong>, オブジェクト B <strong>modele</strong>)</li></ol>
+</div>
+<h2>ノード</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>起動時</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>繰り返す</b><span>2 · 0</span></div>
+<div class="fleche"><em>毎回</em> →</div>
+<div class="noeud"><b>クローンを生成 (スポナー)</b><span>depart · modele</span></div>
+</div>
+<h2>ためしてみよう</h2>
+<p><strong>プレイ</strong> をタッチ：2 秒ごとに出発点に新しい敵が出てくる。</p>
+<div class="tip">👉 コピーはモデルの動き方を引きつぐ：<strong>⚙ オブジェクトのふるまい</strong> で <strong>パトロール（行ったり来たり）</strong> や <strong>落ちてはずむ</strong> にすると、コピーがそれぞれひとりで動く。</div>
+
+<div class="nav">
+<a href="../ja/faire-niveau-suivant.html">← 次のステージへ進む</a>
+<a href="../ja/faire-fleches.html">次のガイド： 画面の矢印 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D、Android 向けの無料・コード不要の 2D ゲームエンジン · <a href="../../ja/index.html">公式サイト</a> · <a href="../../noeuds/ja.html">ノードリファレンス</a></p>
+</footer>
+</body>
+</html>

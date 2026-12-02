@@ -1,0 +1,207 @@
+{
+ "next": true,
+ "titre_page": "Comment gagner quand toutes les pièces sont ramassées ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : le héros ramasse les pièces et « Bravo ! » s'affiche à la dernière.",
+ "h1": "Comment gagner quand toutes les pièces sont ramassées ?",
+ "carte": [
+  "Gagner la partie",
+  "« Bravo ! » quand toutes les pièces sont ramassées."
+ ],
+ "etapes": [
+  [
+   "Le héros",
+   "Pose un objet dans la scène (une image ou un Carré) et nomme-le heros."
+  ],
+  [
+   "Les pièces",
+   "Pose un objet dans la scène (une image ou un Carré) et nomme-le piece."
+  ],
+  [
+   "Le message de victoire",
+   "Touche Objet → Textes → Texte."
+  ],
+  [
+   "La variable score",
+   "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : score ; Type : Nombre entier ; Valeur de départ : 0. Puis Valider."
+  ],
+  [
+   "Les nœuds",
+   "Ouvre le Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Le héros **ramasse 3 pièces**. À chaque pièce, le score monte ; à la troisième, le message **Bravo !** apparaît et le jeu s'arrête."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : le héros"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **heros**.",
+      "Sélectionne **heros**, touche **⚙ Comportement de l'objet** dans l'Inspecteur et choisis **Personnage vu de dessus**.",
+      "Touche **Objet** → **Interactifs** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : les pièces"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **piece**.",
+      "Dans l'Inspecteur, ligne **Tag (famille d'objets)**, écris **piece**.",
+      "Ajoute 2 autres pièces de la même façon (même tag **piece**)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : le message de victoire"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Textes** → **Texte**.",
+      "Nomme-le **bravo** et écris **Bravo !** dans sa ligne **Texte**.",
+      "Décoche **Visible en jeu** dans l'Inspecteur : il est caché au départ."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 4 : la variable score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panneau de gauche, onglet **Scène**, partie **VARIABLES DU JEU** : touche **Nouvelle variable**. Nom (sans espace) : **score** ; Type : **Nombre entier** ; Valeur de départ : **0**. Puis **Valider**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 5 : les nœuds"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Si objet touche Tag** : Objet **heros**, Tag (famille d'objets touchée) **piece**",
+      "**Détruire Objet** : Objet **L'objet impliqué (l'objet touché)**",
+      "**Ajouter à Variable** : Variable **score**, Valeur à ajouter **1**",
+      "**Si une variable…** : Variable **score**, Comparaison **est au moins**, Valeur **3**",
+      "Sortie **Vrai** → **Visibilité** (Objet **bravo**, Visible (oui / non) **Oui**) → **Mettre le jeu en pause**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Si objet touche Tag",
+     "heros · piece"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Détruire Objet",
+     "L'objet impliqué (l'objet touché)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Ajouter à Variable",
+     "score · 1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Si une variable…",
+     "score · est au moins 3"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "Si une variable…",
+     ""
+    ],
+    [
+     "→",
+     "Vrai"
+    ],
+    [
+     "n",
+     "Visibilité",
+     "bravo · Oui"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Mettre le jeu en pause",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer** et ramasse les 3 pièces : chacune disparaît, et à la dernière **Bravo !** s'affiche."
+  ],
+  [
+   "tip",
+   "**L'objet impliqué (l'objet touché)** = la pièce que le héros vient de toucher : un seul groupe de nœuds marche pour toutes les pièces."
+  ]
+ ]
+}

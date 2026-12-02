@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Comment faire une porte qui s'ouvre avec une clé ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : le héros ramasse la clé, puis la porte disparaît quand il la touche.",
+ "h1": "Comment faire une porte qui s'ouvre avec une clé ?",
+ "carte": [
+  "Une porte et une clé",
+  "La porte s'ouvre seulement si on a la clé."
+ ],
+ "etapes": [
+  [
+   "La variable cle",
+   "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : cle ; Type : Nombre entier ; Valeur de départ : 0. Puis Valider."
+  ],
+  [
+   "Le héros",
+   "Pose un objet dans la scène (une image ou un Carré) et nomme-le heros."
+  ],
+  [
+   "La clé",
+   "Pose un objet dans la scène (une image ou un Carré) et nomme-le cle_obj."
+  ],
+  [
+   "La porte",
+   "Pose un objet dans la scène (une image ou un Carré) et nomme-le porte."
+  ],
+  [
+   "Les nœuds",
+   "Ouvre le Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Une **porte** qui bloque le passage et une **clé**. Sans la clé, la porte reste fermée. Avec la clé, elle disparaît quand le héros la touche."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : la variable cle"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panneau de gauche, onglet **Scène**, partie **VARIABLES DU JEU** : touche **Nouvelle variable**. Nom (sans espace) : **cle** ; Type : **Nombre entier** ; Valeur de départ : **0**. Puis **Valider**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : le héros"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **heros**.",
+      "Sélectionne **heros**, touche **⚙ Comportement de l'objet** dans l'Inspecteur et choisis **Personnage vu de dessus**.",
+      "Touche **Objet** → **Interactifs** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : la clé"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **cle_obj**.",
+      "Dans l'Inspecteur, ligne **Tag (famille d'objets)**, écris **cle**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 4 : la porte"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **porte**.",
+      "Dans l'Inspecteur, ligne **Tag (famille d'objets)**, écris **porte**.",
+      "Sélectionne **porte**, touche **⚙ Comportement de l'objet** dans l'Inspecteur et choisis **Sol / mur**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 5 : les nœuds"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Si objet touche Tag** : Objet **heros**, Tag (famille d'objets touchée) **cle** → **Détruire Objet** : Objet **L'objet impliqué (l'objet touché)** → **Modifier Variable** : Variable **cle**, Valeur **1**",
+      "**Si objet touche Tag** : Objet **heros**, Tag (famille d'objets touchée) **porte** → **Si une variable…** : Variable **cle**, Comparaison **est au moins**, Valeur **1**",
+      "Sortie **Vrai** → **Détruire Objet** (Objet **porte**)"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Si objet touche Tag",
+     "heros · cle"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Détruire Objet",
+     "L'objet impliqué (l'objet touché)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifier Variable",
+     "cle · 1"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Si objet touche Tag",
+     "heros · porte"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Si une variable…",
+     "cle · est au moins 1"
+    ],
+    [
+     "→",
+     "Vrai"
+    ],
+    [
+     "n",
+     "Détruire Objet",
+     "porte"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer**. Touche la porte : elle ne s'ouvre pas. Ramasse la clé, retouche la porte : elle disparaît."
+  ],
+  [
+   "tip",
+   "Pour une porte qui s'ouvre au lieu de disparaître : remplace **Détruire Objet** par **Changer Image** (une image de porte ouverte) et enlève son comportement."
+  ]
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "next": true,
+ "titre_page": "Come fare una porta che si apre con una chiave? | Yop2D Next",
+ "description": "In Yop2D Next, senza codice: l'eroe raccoglie la chiave, poi la porta sparisce quando la tocca.",
+ "h1": "Come fare una porta che si apre con una chiave?",
+ "carte": [
+  "Una porta e una chiave",
+  "La porta si apre solo se hai la chiave."
+ ],
+ "etapes": [
+  [
+   "La variabile cle",
+   "Pannello a sinistra, scheda Scena, sezione VARIABILI DEL GIOCO: tocca Nuova variabile. Nome (senza spazi): cle; Tipo: Numero intero; Valore iniziale: 0. Poi Applica."
+  ],
+  [
+   "L'eroe",
+   "Metti un oggetto nella scena (un'immagine o un Quadrato) e chiamalo heros."
+  ],
+  [
+   "La chiave",
+   "Metti un oggetto nella scena (un'immagine o un Quadrato) e chiamalo cle_obj."
+  ],
+  [
+   "La porta",
+   "Metti un oggetto nella scena (un'immagine o un Quadrato) e chiamalo porte."
+  ],
+  [
+   "I nodi",
+   "Apri il Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Una **porta** che blocca il passaggio e una **chiave**. Senza la chiave, la porta resta chiusa. Con la chiave, sparisce quando l'eroe la tocca."
+  ],
+  [
+   "besoin",
+   [
+    "un progetto 2D aperto in Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Passo 1: la variabile cle"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pannello a sinistra, scheda **Scena**, sezione **VARIABILI DEL GIOCO**: tocca **Nuova variabile**. Nome (senza spazi): **cle**; Tipo: **Numero intero**; Valore iniziale: **0**. Poi **Applica**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 2: l'eroe"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Metti un oggetto nella scena (un'immagine o un **Quadrato**) e chiamalo **heros**.",
+      "Seleziona **heros**, tocca **⚙ Comportamento dell'oggetto** nell'Ispettore e scegli **Personaggio visto dall'alto**.",
+      "Tocca **Oggetto** → **Interattivi** → **Joystick**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 3: la chiave"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Metti un oggetto nella scena (un'immagine o un **Quadrato**) e chiamalo **cle_obj**.",
+      "Nell'Ispettore, riga **Tag (famiglia di oggetti)**, scrivi **cle**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 4: la porta"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Metti un oggetto nella scena (un'immagine o un **Quadrato**) e chiamalo **porte**.",
+      "Nell'Ispettore, riga **Tag (famiglia di oggetti)**, scrivi **porte**.",
+      "Seleziona **porte**, tocca **⚙ Comportamento dell'oggetto** nell'Ispettore e scegli **Suolo / muro**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 5: i nodi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Apri il **Blueprint**.",
+      "**Se l'oggetto tocca il Tag**: Oggetto **heros**, Tag (famiglia di oggetti toccata) **cle** → **Distruggi Oggetto**: Oggetto **L'oggetto coinvolto (l'oggetto toccato)** → **Modifica Variabile**: Variabile **cle**, Valore **1**",
+      "**Se l'oggetto tocca il Tag**: Oggetto **heros**, Tag (famiglia di oggetti toccata) **porte** → **Se una variabile…**: Variabile **cle**, Confronto **è almeno**, Valore **1**",
+      "Uscita **Vero** → **Distruggi Oggetto** (Oggetto **porte**)"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "I nodi"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Se l'oggetto tocca il Tag",
+     "heros · cle"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Distruggi Oggetto",
+     "L'oggetto coinvolto (l'oggetto toccato)"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifica Variabile",
+     "cle · 1"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Se l'oggetto tocca il Tag",
+     "heros · porte"
+    ],
+    [
+     "→"
+    ],
+    [
+     "cond",
+     "Se una variabile…",
+     "cle · è almeno 1"
+    ],
+    [
+     "→",
+     "Vero"
+    ],
+    [
+     "n",
+     "Distruggi Oggetto",
+     "porte"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Provalo"
+  ],
+  [
+   "p",
+   "Tocca **Gioca**. Tocca la porta: non si apre. Raccogli la chiave, ritocca la porta: sparisce."
+  ],
+  [
+   "tip",
+   "Per una porta che si apre invece di sparire: sostituisci **Distruggi Oggetto** con **Cambia Immagine** (un'immagine di porta aperta) e togli il suo comportamento."
+  ]
+ ]
+}
