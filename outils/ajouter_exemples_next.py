@@ -3,7 +3,7 @@
 Décision de l'utilisateur : rien dans l'APK, tout sur le site ; Next les télécharge quand on les touche (page « Exemples »).
 
 Source :
-  - outils/exemples_next/source.json (ce dépôt) : id, ordre, version, essai_min, nom et description en 10 langues ;
+  - outils/exemples_next/source.json (ce dépôt) : id, ordre, version, essai_min, nom et description en 12 langues (avec fa, id) ;
   - <clone de yop2d-next>/outils/exemples3d/<id>.zip et <id>.png (fabriqués par outils/creer_exemples_3d.gd et
     outils/capture_vignettes_3d.gd de Next).
 Écrit exemples_next/<id>-<empreinte>.zip, exemples_next/<id>-<empreinte>.png et exemples_next/exemples_next.json
@@ -15,7 +15,7 @@ Le Yop2D actuel ne lit PAS ce dossier (il lit exemples/exemples.json).
 """
 import glob, hashlib, json, os, shutil, sys
 
-LANGUES = ["fr", "en", "es", "de", "it", "pt", "ru", "zh", "ja", "ar"]
+LANGUES = ["fr", "en", "es", "de", "it", "pt", "ru", "zh", "ja", "ar", "fa", "id"]   # 12 langues de Next (persan et indonésien depuis le 02/12/2026)
 
 
 def empreinte(chemin):
