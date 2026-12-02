@@ -1,0 +1,181 @@
+{
+ "next": true,
+ "titre_page": "How to make a health bar? | Yop2D Next",
+ "description": "In Yop2D Next, without code: a health variable and a bar that goes down; at zero, the scene restarts.",
+ "h1": "How to make a health bar?",
+ "carte": [
+  "A health bar",
+  "A bar that goes down when you lose health; at zero, you start again."
+ ],
+ "etapes": [
+  [
+   "The vie variable",
+   "Left panel, Scene tab, GAME VARIABLES section: tap New variable. Name (no spaces): vie; Type: Whole number; Starting value: 100. Then Apply."
+  ],
+  [
+   "The bar",
+   "Tap Object → Interface (HUD) → Progress bar."
+  ],
+  [
+   "A button to try it",
+   "Tap Object → Interactive → Button with text."
+  ],
+  [
+   "The nodes",
+   "Open the Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "A **health bar** that goes down when the player loses health. When health reaches 0, the scene restarts. To try it, a **-10** button removes health."
+  ],
+  [
+   "besoin",
+   [
+    "a 2D project open in Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Step 1: the vie variable"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Left panel, **Scene** tab, **GAME VARIABLES** section: tap **New variable**. Name (no spaces): **vie**; Type: **Whole number**; Starting value: **100**. Then **Apply**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 2: the bar"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tap **Object** → **Interface (HUD)** → **Progress bar**.",
+      "Name it **vie_barre**.",
+      "In the Inspector: **Minimum value** 0, **Maximum value** 100, **Starting value** 100."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 3: a button to try it"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tap **Object** → **Interactive** → **Button with text**.",
+      "Name it **aie** and type **-10** in its **Text** line."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Step 4: the nodes"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Open the **Blueprint**.",
+      "**On Object Click**: Object **aie**",
+      "**Add to Variable**: Variable **vie**, Value to add **-10**",
+      "**Set Progress**: Object **vie_barre**, New progress `=vie`",
+      "**If a variable…**: Variable **vie**, Comparison **is at most**, Value **0**",
+      "**True** output → **Modify Variable** (Variable **vie**, Value **100**) → **Restart the scene**"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "The nodes"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "On Object Click",
+     "aie"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Add to Variable",
+     "vie · -10"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Set Progress",
+     "vie_barre · =vie"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "cond",
+     "If a variable…",
+     "vie · is at most 0"
+    ],
+    [
+     "→",
+     "True"
+    ],
+    [
+     "n",
+     "Modify Variable",
+     "vie · 100"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Restart the scene",
+     ""
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Try it"
+  ],
+  [
+   "p",
+   "Tap **Play**, then **-10** several times: the bar goes down. At 0, the scene restarts with a full bar."
+  ],
+  [
+   "attention",
+   "**Restart the scene** does not reset the game variables to their starting value: that's why **Modify Variable** sets **vie** back to 100 just before."
+  ],
+  [
+   "tip",
+   "For a real game: replace **On Object Click** with **If object touches Tag** (the hero touches an enemy)."
+  ]
+ ]
+}

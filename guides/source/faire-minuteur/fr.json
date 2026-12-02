@@ -1,0 +1,155 @@
+{
+ "next": true,
+ "titre_page": "Comment faire un minuteur ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : un compte à rebours de 30 secondes affiché à l'écran.",
+ "h1": "Comment faire un minuteur ?",
+ "carte": [
+  "Un minuteur",
+  "Un compte à rebours de 30 secondes affiché à l'écran."
+ ],
+ "etapes": [
+  [
+   "La variable temps",
+   "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : temps ; Type : Nombre entier ; Valeur de départ : 30. Puis Valider."
+  ],
+  [
+   "Le texte",
+   "Touche Objet → Textes → Texte."
+  ],
+  [
+   "Les nœuds",
+   "Ouvre le Blueprint."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Un **compte à rebours** : 30, 29, 28… puis « Temps écoulé ! ». Un seul nœud **Répéter** fait tout le travail."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : la variable temps"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Panneau de gauche, onglet **Scène**, partie **VARIABLES DU JEU** : touche **Nouvelle variable**. Nom (sans espace) : **temps** ; Type : **Nombre entier** ; Valeur de départ : **30**. Puis **Valider**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : le texte"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Textes** → **Texte**.",
+      "Nomme-le **temps_label** et écris **30** dans sa ligne **Texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : les nœuds"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Au Démarrage** → **Répéter** : **Toutes les (secondes)** 1, **Nombre de fois (0 = sans fin)** 30.",
+      "Sortie **À chaque fois** → **Ajouter à Variable** (Variable **temps**, Valeur à ajouter **-1**) → **Modifier Texte** : Objet **temps_label**, Nouveau texte `=temps`",
+      "Sortie **Terminé** → **Modifier Texte** (Objet **temps_label**, Nouveau texte **Temps écoulé !**)"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Au Démarrage",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Répéter",
+     "1 · 30"
+    ],
+    [
+     "→",
+     "À chaque fois"
+    ],
+    [
+     "n",
+     "Ajouter à Variable",
+     "temps · -1"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifier Texte",
+     "temps_label · =temps"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "n",
+     "Répéter",
+     ""
+    ],
+    [
+     "→",
+     "Terminé"
+    ],
+    [
+     "n",
+     "Modifier Texte",
+     "Temps écoulé !"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer** : le texte compte 30, 29, 28… puis affiche « Temps écoulé ! »."
+  ],
+  [
+   "tip",
+   "À la place du dernier **Modifier Texte**, tu peux mettre **Mettre le jeu en pause** ou **Changer de scène** (un écran « Perdu »)."
+  ]
+ ]
+}

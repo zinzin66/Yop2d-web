@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment faire un minuteur ? | Yop2D Next</title>
+<meta name="description" content="Dans Yop2D Next, sans code : un compte à rebours de 30 secondes affiché à l&#x27;écran.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/faire-minuteur.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-minuteur.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-minuteur.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-minuteur.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-minuteur.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-minuteur.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-minuteur.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-minuteur.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-minuteur.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-minuteur.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-minuteur.html">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Comment faire un minuteur ?",
+ "description": "Dans Yop2D Next, sans code : un compte à rebours de 30 secondes affiché à l'écran.",
+ "inLanguage": "fr",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (moteur de jeu 2D sans code pour Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "La variable temps",
+   "text": "Panneau de gauche, onglet Scène, partie VARIABLES DU JEU : touche Nouvelle variable. Nom (sans espace) : temps ; Type : Nombre entier ; Valeur de départ : 30. Puis Valider."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Le texte",
+   "text": "Touche Objet → Textes → Texte."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Les nœuds",
+   "text": "Ouvre le Blueprint."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../fr/index.html">← Yop2D</a>
+<h1>Comment faire un minuteur ?</h1>
+<p>Guide débutant · sans code</p>
+<p class="langues"><strong>Français</strong> · <a href="en/faire-minuteur.html" hreflang="en">English</a> · <a href="es/faire-minuteur.html" hreflang="es">Español</a> · <a href="de/faire-minuteur.html" hreflang="de">Deutsch</a> · <a href="it/faire-minuteur.html" hreflang="it">Italiano</a> · <a href="pt/faire-minuteur.html" hreflang="pt">Português</a> · <a href="ru/faire-minuteur.html" hreflang="ru">Русский</a> · <a href="zh/faire-minuteur.html" hreflang="zh">中文</a> · <a href="ja/faire-minuteur.html" hreflang="ja">日本語</a> · <a href="ar/faire-minuteur.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible). Les noms des boutons et des nœuds sont ceux de Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Comment faire ? Toutes les fiches courtes, avec une recherche</a></p>
+<p>Un <strong>compte à rebours</strong> : 30, 29, 28… puis « Temps écoulé ! ». Un seul nœud <strong>Répéter</strong> fait tout le travail.</p>
+<div class="besoin">
+<b>Il te faut :</b>
+<ul><li>un projet 2D ouvert dans Yop2D Next.</li></ul>
+</div>
+<h2>Étape 1 : la variable temps</h2>
+<div class="method">
+<ol><li>Panneau de gauche, onglet <strong>Scène</strong>, partie <strong>VARIABLES DU JEU</strong> : touche <strong>Nouvelle variable</strong>. Nom (sans espace) : <strong>temps</strong> ; Type : <strong>Nombre entier</strong> ; Valeur de départ : <strong>30</strong>. Puis <strong>Valider</strong>.</li></ol>
+</div>
+<h2>Étape 2 : le texte</h2>
+<div class="method">
+<ol><li>Touche <strong>Objet</strong> → <strong>Textes</strong> → <strong>Texte</strong>.</li><li>Nomme-le <strong>temps_label</strong> et écris <strong>30</strong> dans sa ligne <strong>Texte</strong>.</li></ol>
+</div>
+<h2>Étape 3 : les nœuds</h2>
+<div class="method">
+<ol><li>Ouvre le <strong>Blueprint</strong>.</li><li><strong>Au Démarrage</strong> → <strong>Répéter</strong> : <strong>Toutes les (secondes)</strong> 1, <strong>Nombre de fois (0 = sans fin)</strong> 30.</li><li>Sortie <strong>À chaque fois</strong> → <strong>Ajouter à Variable</strong> (Variable <strong>temps</strong>, Valeur à ajouter <strong>-1</strong>) → <strong>Modifier Texte</strong> : Objet <strong>temps_label</strong>, Nouveau texte <code>=temps</code></li><li>Sortie <strong>Terminé</strong> → <strong>Modifier Texte</strong> (Objet <strong>temps_label</strong>, Nouveau texte <strong>Temps écoulé !</strong>)</li></ol>
+</div>
+<h2>Les nœuds</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>Au Démarrage</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Répéter</b><span>1 · 30</span></div>
+<div class="fleche"><em>À chaque fois</em> →</div>
+<div class="noeud"><b>Ajouter à Variable</b><span>temps · -1</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modifier Texte</b><span>temps_label · =temps</span></div>
+</div>
+<div class="chaine">
+<div class="noeud"><b>Répéter</b></div>
+<div class="fleche"><em>Terminé</em> →</div>
+<div class="noeud"><b>Modifier Texte</b><span>Temps écoulé !</span></div>
+</div>
+<h2>Essaie</h2>
+<p>Touche <strong>Jouer</strong> : le texte compte 30, 29, 28… puis affiche « Temps écoulé ! ».</p>
+<div class="tip">👉 À la place du dernier <strong>Modifier Texte</strong>, tu peux mettre <strong>Mettre le jeu en pause</strong> ou <strong>Changer de scène</strong> (un écran « Perdu »).</div>
+
+<div class="nav">
+<a href="faire-barre-vie.html">← Une barre de vie</a>
+<a href="index.html">Tous les guides →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, moteur de jeu 2D gratuit et sans code pour Android · <a href="../fr/index.html">Site officiel</a> · <a href="../noeuds/fr.html">Référence des nœuds</a></p>
+</footer>
+</body>
+</html>
