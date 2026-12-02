@@ -392,12 +392,18 @@ def bloc_types(langue, t, base):
 </section>"""
 
 
+COMMENT_FAIRE_MENU = {"fr": "Comment faire ?", "en": "How do I…?", "es": "¿Cómo se hace?", "de": "Wie geht das?", "it": "Come si fa?",
+                      "pt": "Como fazer?", "ru": "Как сделать?", "zh": "怎么做？", "ja": "どうやるの？", "ar": "كيف أفعل؟"}
+
+
 def barre_haut(langue, t, base):
     a2 = t["accueil2"]; m = a2["menu"]
     exemples = f"{base}exemples/{langue_pages(langue)}.html"
     noeuds = f"{base}noeuds/{langue_noeuds(langue)}.html"
     guides_tous = f"{base}guides/index.html" if langue == "fr" else f"{base}guides/{langue}/index.html"
-    entrees = [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), ("#features", m["editeur"]),
+    # page « Comment faire ? » (fiches courtes + recherche, 01/12/2026 : l'utilisateur ne la trouvait pas)
+    comment = f"{base}guides/comment-faire.html" if langue == "fr" else f"{base}guides/{langue}/comment-faire.html"
+    entrees = [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), (comment, COMMENT_FAIRE_MENU[langue]), ("#features", m["editeur"]),
                (noeuds, m["noeuds"]), ("#ia-box", m["ia"]), ("#faq", m["faq"]), ("#school", m["ecole"]),
                ("#comparison", m["comparatif"]), ("#community", m["communaute"])]
     liste = "\n".join(f'<a href="{h}">{e(n)}</a>' for h, n in entrees)
@@ -605,6 +611,7 @@ fetch("https://api.github.com/repos/zinzin66/yop2d/releases?per_page=100").then(
 <section id="guides">
 <h2>{e(t["guides"]["titre"])}</h2>
 <p>{liens(t["guides"]["texte"], base)}</p>
+<p style="text-align:center;margin:1rem 0 1.5rem"><a class="btn btn-download" href="{base}{"guides/comment-faire.html" if langue == "fr" else f"guides/{langue}/comment-faire.html"}">🔍 {e(COMMENT_FAIRE_MENU[langue])}</a></p>
 <div class="grid">
 {guides}
 </div>
