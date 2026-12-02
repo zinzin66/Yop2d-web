@@ -183,6 +183,13 @@ FICHES = [
 
 BIENTOT = []   # (thème, icône, {langue: titre}) : fiche annoncée seulement
 
+# liens du haut vers le dictionnaire et le dépannage (02/12/2026)
+AIDES = {"fr": ("Les mots de Yop2D", "Mon jeu ne marche pas"), "en": ("Yop2D words", "My game doesn't work"),
+         "es": ("Las palabras de Yop2D", "Mi juego no funciona"), "de": ("Die Wörter von Yop2D", "Mein Spiel funktioniert nicht"),
+         "it": ("Le parole di Yop2D", "Il mio gioco non funziona"), "pt": ("As palavras do Yop2D", "Meu jogo não funciona"),
+         "ru": ("Слова Yop2D", "Моя игра не работает"), "zh": ("Yop2D 词汇", "我的游戏不工作"), "ja": ("Yop2D の用語", "ゲームが動かない"),
+         "ar": ("كلمات Yop2D", "لعبتي لا تعمل")}
+
 UI = {
     "fr": dict(titre="Comment faire ?", sous="Des fiches courtes pour Yop2D Next", cherche="Que veux-tu faire ? (curseur, score, menu…)", tout="Tout",
                bientot="Bientôt", aucune="Aucune fiche pour ce mot. Essaie un autre mot, ou demande sur Discord.", une="1 fiche trouvée", plusieurs="{n} fiches trouvées",
@@ -300,7 +307,7 @@ q.addEventListener('input',maj);chips.forEach(b=>b.addEventListener('click',()=>
 </head>
 <body>
 <header><div class="w">
-<a href="{accueil}">{"→" if langue == "ar" else "←"} Yop2D</a> · <a href="index.html">{ui["guides"]}</a>
+<a href="{accueil}">{"→" if langue == "ar" else "←"} Yop2D</a> · <a href="index.html">{ui["guides"]}</a> · <a href="glossaire.html">📖 {html.escape(AIDES[langue][0])}</a> · <a href="depannage.html">🛠 {html.escape(AIDES[langue][1])}</a>
 <h1>{html.escape(ui["titre"])}</h1>
 <p class="sous">{html.escape(ui["sous"])}</p>
 <input id="q" class="cherche" type="search" placeholder="{html.escape(ui["cherche"])}" autocomplete="off" aria-label="{html.escape(ui["cherche"])}">

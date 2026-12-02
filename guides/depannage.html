@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon jeu ne marche pas : les solutions | Yop2D</title>
+<meta name="description" content="Rien ne se passe, le contact ne marche pas, la variable ne revient pas à zéro… Les problèmes les plus fréquents dans Yop2D et leur solution.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/depannage.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/depannage.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Mon jeu ne marche pas : les solutions",
+ "description": "Rien ne se passe, le contact ne marche pas, la variable ne revient pas à zéro… Les problèmes les plus fréquents dans Yop2D et leur solution.",
+ "inLanguage": "fr",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../fr/index.html">← Yop2D</a>
+<h1>Mon jeu ne marche pas : les solutions</h1>
+<p>Guide débutant · sans code</p>
+<p class="langues"><strong>Français</strong> · <a href="en/depannage.html" hreflang="en">English</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible). Les noms des boutons et des nœuds sont ceux de Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Comment faire ? Toutes les fiches courtes, avec une recherche</a></p>
+<p>Les problèmes que les débutants rencontrent le plus souvent, et comment les régler. Cherche celui qui ressemble au tien.</p>
+<div class="tip">👉 Un mot que tu ne comprends pas ? Voir <a href="glossaire.html">Les mots de Yop2D</a>.</div>
+<h2>Il ne se passe rien quand je joue</h2>
+<div class="method">
+<ul><li>Chaque chaîne de nœuds doit <strong>commencer par un événement</strong> (« Au Démarrage », « Au Clic sur Objet »…). Un nœud seul, qui n'est relié à rien, ne fait rien.</li><li>Vérifie que tu es dans le <strong>Blueprint de la bonne scène</strong> : chaque scène a le sien.</li><li>Vérifie les <strong>fils</strong> : la sortie du nœud d'avant doit aller vers l'entrée du suivant.</li></ul>
+</div>
+<h2>Le contact entre deux objets ne marche pas</h2>
+<div class="method">
+<ul><li>Le tag doit être écrit <strong>exactement pareil</strong> dans l'Inspecteur et dans « Si objet touche Tag » : pas de majuscule en trop, pas d'espace, pas d'accent différent.</li><li>Plusieurs tags pour un objet ? Sépare-les par une <strong>virgule</strong> : <code>ennemi, danger</code>.</li><li>Le contact ne part qu'<strong>au début</strong> du contact : si les deux objets se touchent déjà au départ, rien ne se passe.</li></ul>
+</div>
+<h2>Le texte affiche « score » au lieu du nombre</h2>
+<div class="method">
+<ul><li>Écris <strong><code>=score</code></strong> avec le signe <strong>=</strong> devant : sans lui, Yop2D écrit le mot tel quel.</li></ul>
+</div>
+<h2>La variable ne revient pas à zéro quand je recommence</h2>
+<div class="method">
+<ul><li>« Recommencer la scène » remet les objets à leur place, mais <strong>pas les variables du jeu</strong>.</li><li>Juste avant, mets « Modifier Variable » pour remettre la variable à sa valeur de départ (voir <a href="faire-barre-vie.html">Une barre de vie</a>).</li></ul>
+</div>
+<h2>Les boutons ne répondent plus pendant la pause</h2>
+<div class="method">
+<ul><li>Pendant la pause, la scène du jeu ne réagit plus. Les boutons doivent être dans un <strong>HUD</strong>, une scène posée par-dessus le jeu (voir <a href="faire-pause.html">Un menu pause</a>).</li></ul>
+</div>
+<h2>Mon personnage tombe à travers le sol</h2>
+<div class="method">
+<ul><li>Le sol doit avoir le comportement <strong>Sol / mur</strong> (dans <strong>⚙ Comportement de l'objet</strong>).</li><li>Le personnage doit avoir un comportement qui connaît le sol : <strong>Personnage de plateforme</strong>.</li></ul>
+</div>
+<h2>Mon personnage ne bouge pas avec le joystick</h2>
+<div class="method">
+<ul><li>Il faut un objet <strong>Joystick</strong> dans la scène (<strong>Objet</strong> → <strong>Interactifs</strong> → <strong>Joystick</strong>).</li><li>Le personnage doit avoir le comportement <strong>Personnage de plateforme</strong> ou <strong>Personnage vu de dessus</strong>, avec la ligne <strong>Commandes</strong> sur <strong>Joystick</strong>.</li></ul>
+</div>
+<h2>Mes copies n'apparaissent pas</h2>
+<div class="method">
+<ul><li>Dans « Générer un clone (Spawner) », l'<strong>Objet</strong> est l'endroit où la copie apparaît, et l'<strong>Objet B</strong> est le modèle à copier.</li><li>Le modèle peut être caché (<strong>Visible en jeu</strong> décoché) : les copies, elles, sont visibles.</li></ul>
+</div>
+<h2>Mon jeu commence sur la mauvaise scène</h2>
+<div class="method">
+<ul><li>Touche encore la bonne scène dans la liste, puis <strong>Scène de départ du jeu</strong> : une ★ apparaît à côté d'elle.</li></ul>
+</div>
+<h2>Le jeu ralentit ou une action se répète sans arrêt</h2>
+<div class="method">
+<ul><li>« À chaque image » s'exécute environ 60 fois par seconde : n'y mets pas un nœud qui crée des objets ou joue un son.</li><li>Pour faire quelque chose de temps en temps, utilise plutôt « Répéter » (voir <a href="faire-minuteur.html">Un minuteur</a>).</li></ul>
+</div>
+<div class="tip">👉 Tu ne trouves pas ? Décris ton problème à une IA avec le guide <a href="aide-ia.html">Se faire aider par une IA</a>, ou pose ta question sur Discord.</div>
+
+<div class="nav">
+<a href="glossaire.html">← Les mots de Yop2D</a>
+<a href="faire-curseur.html">Guide suivant : Un curseur et sa valeur →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, moteur de jeu 2D gratuit et sans code pour Android · <a href="../fr/index.html">Site officiel</a> · <a href="../noeuds/fr.html">Référence des nœuds</a></p>
+</footer>
+</body>
+</html>
