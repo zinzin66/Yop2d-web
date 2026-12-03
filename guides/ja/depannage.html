@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ゲームが動かない：直し方 | Yop2D</title>
+<meta name="description" content="何も起きない、ぶつかっても反応しない、変数が 0 にもどらない…Yop2D でよくある問題とその直し方。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ja/depannage.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/depannage.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/depannage.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/depannage.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/depannage.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/depannage.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/depannage.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/depannage.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/depannage.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/depannage.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "ゲームが動かない：直し方",
+ "description": "何も起きない、ぶつかっても反応しない、変数が 0 にもどらない…Yop2D でよくある問題とその直し方。",
+ "inLanguage": "ja",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ja/index.html">← Yop2D</a>
+<h1>ゲームが動かない：直し方</h1>
+<p>初心者ガイド · コード不要</p>
+<p class="langues"><a href="../depannage.html" hreflang="fr">Français</a> · <a href="../en/depannage.html" hreflang="en">English</a> · <a href="../es/depannage.html" hreflang="es">Español</a> · <a href="../de/depannage.html" hreflang="de">Deutsch</a> · <a href="../it/depannage.html" hreflang="it">Italiano</a> · <a href="../pt/depannage.html" hreflang="pt">Português</a> · <a href="../ru/depannage.html" hreflang="ru">Русский</a> · <a href="../zh/depannage.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/depannage.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Yop2D Next（Yop2D の新しい 2D + 3D 版、もうすぐ公開）向けです。ボタンやノードの名前は Yop2D Next のものです。</p>
+<p>🔍 <a href="comment-faire.html">どうやるの？かんたんレシピ全部（検索つき）</a></p>
+<p>はじめての人がよくぶつかる問題と、その直し方。きみのと似ているものをさがしてみよう。</p>
+<div class="tip">👉 わからない言葉がある？<a href="../ja/glossaire.html">Yop2D の用語集</a> を見てね。</div>
+<h2>遊んでも何も起きない</h2>
+<div class="method">
+<ul><li>ノードのつながりはどれも<strong>イベントから始めよう</strong>（「起動時」「オブジェクトクリック時」…）。どこにもつながっていないノードだけでは何もしないよ。</li><li><strong>正しいシーンの Blueprint</strong> にいるかたしかめよう：シーンごとに別々にあるよ。</li><li><strong>線</strong>をたしかめよう：前のノードの出口が次のノードの入口につながっていないとだめだよ。</li></ul>
+</div>
+<h2>2 つのオブジェクトがぶつかっても反応しない</h2>
+<div class="method">
+<ul><li>タグは、インスペクターと「オブジェクトがタグに触れた場合」で<strong>まったく同じ</strong>に書こう：大文字、スペース、アクセントのちがいもだめだよ。</li><li>1 つのオブジェクトにタグがいくつもある？<strong>カンマ</strong>で区切ろう：<code>ennemi, danger</code>。</li><li>ぶつかったときの反応は、ふれた<strong>最初</strong>だけ：始めたときにもう 2 つがふれていると、何も起きないよ。</li></ul>
+</div>
+<h2>テキストに数ではなく「score」と出る</h2>
+<div class="method">
+<ul><li>前に <strong>=</strong> をつけて <strong><code>=score</code></strong> と書こう：つけないと、Yop2D はその言葉をそのまま書くよ。</li></ul>
+</div>
+<h2>やり直しても変数が 0 にもどらない</h2>
+<div class="method">
+<ul><li>「シーンをやり直す」はオブジェクトを元の場所にもどすけど、<strong>ゲームの変数はもどさない</strong>よ。</li><li>そのすぐ前に「変数を変更」を足して、変数を最初の値にもどそう（<a href="../ja/faire-barre-vie.html">ライフバー</a> を見てね）。</li></ul>
+</div>
+<h2>ポーズ中にボタンが反応しない</h2>
+<div class="method">
+<ul><li>ポーズ中は、ゲームのシーンが反応しなくなるよ。ボタンは <strong>HUD</strong>、つまりゲームの上に重ねたシーンに置こう（<a href="../ja/faire-pause.html">ポーズメニュー</a> を見てね）。</li></ul>
+</div>
+<h2>キャラクターが地面をすりぬけて落ちる</h2>
+<div class="method">
+<ul><li>地面には <strong>地面 / かべ</strong> の動き方が必要だよ（<strong>⚙ オブジェクトのふるまい</strong> の中）。</li><li>キャラクターには地面がわかる動き方が必要：<strong>アクションゲームのキャラ</strong>。</li></ul>
+</div>
+<h2>キャラクターがジョイスティックで動かない</h2>
+<div class="method">
+<ul><li>シーンに <strong>ジョイスティック</strong> オブジェクトが必要だよ（<strong>オブジェクト</strong> → <strong>操作用</strong> → <strong>ジョイスティック</strong>）。</li><li>キャラクターには <strong>アクションゲームのキャラ</strong> か <strong>上から見たキャラ</strong> の動き方をつけて、<strong>そうさ</strong> の行を <strong>ジョイスティック</strong> にしよう。</li></ul>
+</div>
+<h2>コピーが出てこない</h2>
+<div class="method">
+<ul><li>「クローンを生成 (スポナー)」では、<strong>オブジェクト</strong> がコピーの出てくる場所、<strong>オブジェクト B</strong> がコピーするお手本だよ。</li><li>お手本はかくしてもいいよ（<strong>ゲーム中に表示</strong> のチェックを外す）：コピーは見えるよ。</li></ul>
+</div>
+<h2>ゲームがちがうシーンから始まる</h2>
+<div class="method">
+<ul><li>リストで正しいシーンをもう一度タッチして、<strong>ゲームの最初のシーン</strong> をタッチしよう：横に ★ がつくよ。</li></ul>
+</div>
+<h2>ゲームがおそくなる、または動作が終わらずにくり返す</h2>
+<div class="method">
+<ul><li>「毎フレーム」は 1 秒に約 60 回動くよ：オブジェクトを作るノードや音を鳴らすノードはそこに置かないでね。</li><li>ときどき何かをしたいなら、かわりに「繰り返す」を使おう（<a href="../ja/faire-minuteur.html">タイマー</a> を見てね）。</li></ul>
+</div>
+<div class="tip">👉 見つからない？<a href="../en/aide-ia.html">AI に助けてもらう</a> ガイドを使って AI に問題を説明するか、Discord で質問しよう。</div>
+
+<div class="nav">
+<a href="../ja/glossaire.html">← Yop2D の用語集</a>
+<a href="../ja/faire-curseur.html">次のガイド： スライダーとその値 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D、Android 向けの無料・コード不要の 2D ゲームエンジン · <a href="../../ja/index.html">公式サイト</a> · <a href="../../noeuds/ja.html">ノードリファレンス</a></p>
+</footer>
+</body>
+</html>

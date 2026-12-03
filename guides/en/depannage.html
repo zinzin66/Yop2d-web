@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My game doesn&#x27;t work: the fixes | Yop2D</title>
+<meta name="description" content="Nothing happens, contact doesn&#x27;t work, the variable doesn&#x27;t go back to zero… The most common problems in Yop2D and how to fix them.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/depannage.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/depannage.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/depannage.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/depannage.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/depannage.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/depannage.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/depannage.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/depannage.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/depannage.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "My game doesn't work: the fixes",
+ "description": "Nothing happens, contact doesn't work, the variable doesn't go back to zero… The most common problems in Yop2D and how to fix them.",
+ "inLanguage": "en",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>My game doesn't work: the fixes</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../depannage.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/depannage.html" hreflang="es">Español</a> · <a href="../de/depannage.html" hreflang="de">Deutsch</a> · <a href="../it/depannage.html" hreflang="it">Italiano</a> · <a href="../pt/depannage.html" hreflang="pt">Português</a> · <a href="../ru/depannage.html" hreflang="ru">Русский</a> · <a href="../zh/depannage.html" hreflang="zh">中文</a> · <a href="../ja/depannage.html" hreflang="ja">日本語</a> · <a href="../ar/depannage.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>The problems beginners meet most often, and how to fix them. Look for the one that looks like yours.</p>
+<div class="tip">👉 A word you don't understand? See <a href="../en/glossaire.html">Yop2D words</a>.</div>
+<h2>Nothing happens when I play</h2>
+<div class="method">
+<ul><li>Each chain of nodes must <strong>start with an event</strong> (“On Start”, “On Object Click”…). A node on its own, connected to nothing, does nothing.</li><li>Check that you are in the <strong>Blueprint of the right scene</strong>: each scene has its own.</li><li>Check the <strong>wires</strong>: the output of the node before must go to the input of the next one.</li></ul>
+</div>
+<h2>Contact between two objects doesn't work</h2>
+<div class="method">
+<ul><li>The tag must be written <strong>exactly the same</strong> in the Inspector and in “If object touches Tag”: no extra capital letter, no space, no different accent.</li><li>Several tags for one object? Separate them with a <strong>comma</strong>: <code>ennemi, danger</code>.</li><li>Contact only fires <strong>at the start</strong> of the contact: if both objects already touch at the start, nothing happens.</li></ul>
+</div>
+<h2>The text shows “score” instead of the number</h2>
+<div class="method">
+<ul><li>Write <strong><code>=score</code></strong> with the <strong>=</strong> sign in front: without it, Yop2D writes the word as it is.</li></ul>
+</div>
+<h2>The variable doesn't go back to zero when I start over</h2>
+<div class="method">
+<ul><li>“Restart the scene” puts the objects back in place, but <strong>not the game's variables</strong>.</li><li>Just before it, add “Modify Variable” to set the variable back to its starting value (see <a href="../en/faire-barre-vie.html">A health bar</a>).</li></ul>
+</div>
+<h2>Buttons stop responding during the pause</h2>
+<div class="method">
+<ul><li>During the pause, the game scene no longer reacts. The buttons must be in a <strong>HUD</strong>, a scene laid over the game (see <a href="../en/faire-pause.html">A pause menu</a>).</li></ul>
+</div>
+<h2>My character falls through the ground</h2>
+<div class="method">
+<ul><li>The ground must have the <strong>Ground / wall</strong> behaviour (in <strong>⚙ Object behavior</strong>).</li><li>The character must have a behaviour that knows about the ground: <strong>Platform character</strong>.</li></ul>
+</div>
+<h2>My character doesn't move with the joystick</h2>
+<div class="method">
+<ul><li>There must be a <strong>Joystick</strong> object in the scene (<strong>Object</strong> → <strong>Interactive</strong> → <strong>Joystick</strong>).</li><li>The character must have the <strong>Platform character</strong> or <strong>Top-down character</strong> behaviour, with the <strong>Controls</strong> line set to <strong>Joystick</strong>.</li></ul>
+</div>
+<h2>My copies don't appear</h2>
+<div class="method">
+<ul><li>In “Generate clone (Spawner)”, the <strong>Object</strong> is where the copy appears, and the <strong>Object B</strong> is the model to copy.</li><li>The model can be hidden (<strong>Visible in the game</strong> unticked): the copies are visible.</li></ul>
+</div>
+<h2>My game starts on the wrong scene</h2>
+<div class="method">
+<ul><li>Tap the right scene in the list again, then <strong>Starting scene of the game</strong>: a ★ appears next to it.</li></ul>
+</div>
+<h2>The game slows down or an action repeats endlessly</h2>
+<div class="method">
+<ul><li>“Every frame” runs about 60 times per second: don't put a node there that creates objects or plays a sound.</li><li>To do something from time to time, use “Repeat” instead (see <a href="../en/faire-minuteur.html">A timer</a>).</li></ul>
+</div>
+<div class="tip">👉 Can't find it? Describe your problem to an AI with the <a href="../en/aide-ia.html">Getting help from an AI</a> guide, or ask your question on Discord.</div>
+
+<div class="nav">
+<a href="../en/glossaire.html">← Yop2D words</a>
+<a href="../en/faire-curseur.html">Next guide: A slider and its value →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>
