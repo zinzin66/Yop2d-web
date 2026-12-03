@@ -50,6 +50,40 @@
       "exemple": "bastone + straccio = torcia."
     },
     {
+      "nom": "Salva stato",
+      "role": "Memorizza lo stato della scena (oggetti e variabili) e le variabili globali, come un punto di salvataggio.",
+      "exemple": "una bandiera checkpoint a metà livello."
+    },
+    {
+      "nom": "Ripristina stato",
+      "role": "Rimette la scena com'era all'ultimo «Salva stato». Se non c'è ancora un salvataggio, non cambia nulla.",
+      "exemple": "ripartire dal checkpoint dopo una caduta."
+    },
+    {
+      "nom": "Salva le variabili in un file",
+      "schema": "<b>Ingressi:</b> Nome del salvataggio, Variabili (vuoto = tutte), Anche le variabili degli oggetti (vita, attacco…)",
+      "role": "Scrive i valori delle tue variabili (globali e della scena) in un file sul dispositivo: saranno ancora lì quando il giocatore chiude e riapre il gioco. «Nome del salvataggio» permette di avere più partite. Lascia «Variabili» vuoto per salvare tutto, oppure scrivi i nomi separati da virgole (punti, vite). A differenza di «Salva stato», sopravvive alla chiusura del gioco.",
+      "exemple": "Quando il giocatore fa un punto: «Aggiungi alla Variabile» su «score», poi «Salva le variabili in un file». Il punteggio viene scritto nel file a ogni punto."
+    },
+    {
+      "nom": "Carica le variabili da un file",
+      "schema": "<b>Ingressi:</b> Nome del salvataggio, Variabili (vuoto = tutte), Anche le variabili degli oggetti (vita, attacco…) &nbsp;→&nbsp; <b>Uscite:</b> Caricato / Nessun salvataggio",
+      "role": "Recupera i valori scritti da «Salva le variabili in un file» (stesso nome di salvataggio). Ogni variabile che esiste ancora riprende il suo valore. Uscita «Caricato» se è andata bene, «Nessun salvataggio» alla primissima partita. Spesso si mette subito dopo «All'avvio».",
+      "exemple": "Subito dopo «All'Avvio»: «Carica le variabili da un file», poi «Modifica una proprietà» per mostrare il punteggio ritrovato."
+    },
+    {
+      "nom": "Elimina un salvataggio",
+      "schema": "<b>Ingresso:</b> Nome del salvataggio (* = tutti)",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Elimina un salvataggio scritto da «Salva le variabili in un file» (stesso «Nome del salvataggio»). Utile per «Nuova partita» o per cancellare i dati del giocatore. Scrivi * al posto del nome per eliminare TUTTI i salvataggi di questo gioco. Se non esiste, non succede nulla.",
+      "next": true
+    },
+    {
+      "nom": "Se esiste un salvataggio",
+      "schema": "<b>Ingresso:</b> Nome del salvataggio &nbsp;→&nbsp; <b>Uscite:</b> Vero / Falso",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Dice se esiste già un salvataggio (stesso «Nome del salvataggio» di «Salva le variabili in un file») senza caricare nulla. Uscita «Vero» se c'è, «Falso» altrimenti. Per esempio per mostrare o nascondere il pulsante «Continua» di un menu.",
+      "next": true
+    },
+    {
       "nom": "Dare i valori di una riga (tabella)",
       "schema": "<b>Ingressi:</b> Oggetto, Tabella dati, Riga (vuoto = il nome dell'oggetto) &nbsp;→&nbsp; <b>Uscite:</b> Trovato / Non trovato",
       "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. L'oggetto riceve tutti i valori di una riga di una tabella dati (Aggiungi → Strumenti → Tabelle dati): ogni colonna diventa una variabile dell'oggetto, una colonna immagine cambia la sua immagine. Riga vuota: la riga con il nome dell'oggetto («Slime 2» prende «Slime») o uno dei suoi tag.",

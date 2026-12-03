@@ -1,0 +1,53 @@
+{
+  "categorie": "Puzzles et cartes",
+  "noeuds": [
+    {
+      "nom": "Remplir la grille",
+      "schema": "<b>Entrées :</b> Objet, Colonnes, Lignes, Objets modèles (noms séparés par des virgules)",
+      "role": "Découpe l'objet A (le plateau) en colonnes et lignes, et pose dans chaque case une copie d'un objet modèle tiré au hasard (au moins 3 modèles, noms séparés par des virgules). Il n'y a jamais d'alignement au départ, et les pièces tombent du haut à l'arrivée. À utiliser avant « Jouer sur la grille (aligner 3) ».",
+      "exemple": "au démarrage, une grille 8 x 8 de bonbons « red, orange, yellow, green, blue, pink »."
+    },
+    {
+      "nom": "Relier les points",
+      "schema": "<b>Entrées :</b> Objet, Colonnes, Lignes, Tag des points, Épaisseur du fil (% de la case), Doigt : X, Doigt : Y &nbsp;→&nbsp; <b>Sorties :</b> Paire reliée / Fini",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Jeu de fils à relier (à mettre sous « Doigt appuyé ») : la grille = l'objet choisi, découpé en colonnes x lignes ; les points = objets du tag choisi, leur variable « couleur » (#rrggbb) forme les paires. Le doigt tire un fil de case en case depuis un point jusqu'à son jumeau ; revenir en arrière raccourcit le fil ; passer sur un autre fil le coupe. Sorties « Paire reliée » et « Tout est relié » ; variables « fils_relies » et « cases_remplies » (%). Exemple : Doigt appuyé -> Relier les points (Grille, 5 x 5) -> Tout est relié -> niveau suivant.",
+      "next": true
+    },
+    {
+      "nom": "Jouer sur la grille (aligner 3)",
+      "schema": "<b>Entrées :</b> Objet, Position X du doigt, Position Y du doigt &nbsp;→&nbsp; <b>Sorties :</b> Pour chaque pièce alignée / Coup terminé / Échange refusé",
+      "role": "Le cœur d'un jeu « aligner 3 » (style Candy Crush), à placer sous « Doigt appuyé ». Toucher une pièce la choisit, toucher sa voisine (ou glisser le doigt vers elle) les échange. L'échange ne reste que s'il aligne 3 pièces pareilles ou plus ; sinon elles reviennent (« Échange refusé »). Chaque pièce alignée lance « Pour chaque pièce alignée » (l'objet impliqué est la pièce), puis disparaît ; les pièces tombent, de nouvelles arrivent et les combos partent tout seuls. Quand tout est calme : « Coup terminé ». Sans coup possible, la grille se mélange seule.",
+      "exemple": "« Pour chaque pièce alignée » : +10 points et des étincelles sur la pièce ; « Coup terminé » : un coup de moins."
+    },
+    {
+      "nom": "Mélanger la grille",
+      "schema": "<b>Entrée :</b> Objet",
+      "role": "Change la place de toutes les pièces de la grille de l'objet A, sans créer d'alignement et en gardant au moins un coup possible.",
+      "exemple": "un bouton « Mélanger » quand le joueur est bloqué."
+    },
+    {
+      "nom": "Piocher des cartes",
+      "schema": "<b>Entrées :</b> Tag du paquet, Tag de la main, Cartes en main (on complète jusqu'à), Centre de la rangée : X, Centre de la rangée : Y, Écart entre les cartes (pixels)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Complète la main : prend au hasard des cartes du paquet (objets du tag du paquet) jusqu'à avoir le nombre voulu en main, leur donne le tag de la main à la place, les montre et les range en une rangée triée par valeur. Chaque carte peut avoir une variable « valeur » (2 à 14, l'As vaut 14) et une variable « couleur ». Exemple : au départ et après chaque main jouée, « Piocher des cartes » (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Ranger les cartes",
+      "schema": "<b>Entrées :</b> Tag des cartes, Centre de la rangée : X, Centre de la rangée : Y, Écart entre les cartes (pixels), Tag des cartes levées (choisies), Hauteur des cartes levées (pixels)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Aligne en douceur les objets d'un tag en une rangée centrée, triés par leur variable « valeur ». Ceux qui ont aussi le tag des cartes levées (« choisie ») sont un peu plus haut. Exemple : après avoir touché une carte (elle reçoit ou perd le tag « choisie »), « Ranger les cartes » (main) la lève ou la baisse.",
+      "next": true
+    },
+    {
+      "nom": "Combinaison de cartes (poker)",
+      "schema": "<b>Entrée :</b> Tag des cartes à regarder &nbsp;→&nbsp; <b>Sorties :</b> Carte haute / Paire / Deux paires / Brelan / Suite / Couleur / Full / Carré / Quinte flush / Aucune carte / Ensuite",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Regarde les cartes d'un tag (variables « valeur » de 2 à 14 et « couleur ») et part par la sortie de leur combinaison de poker : Carte haute, Paire, Deux paires, Brelan, Suite, Couleur, Full, Carré, Quinte flush (suite et couleur demandent 5 cartes). Il écrit aussi des variables : « combinaison » (son nom), « cartes_jetons » (2 à 10 = leur valeur, Valet / Dame / Roi = 10, As = 11) et « cartes_nombre ». Exemple : bouton « Jouer » -> Combinaison (choisie) -> Paire -> Modifier Variable (mult, 2).",
+      "next": true
+    },
+    {
+      "nom": "Mélanger les places",
+      "schema": "<b>Entrée :</b> Objet",
+      "role": "Échange au hasard les places de tous les objets portant le tag choisi (Objet A = « # tag »). Leurs objets enfants les suivent.",
+      "exemple": "mélanger les cartes d'un memory au début de la partie, ou les gobelets d'un bonneteau."
+    }
+  ]
+}

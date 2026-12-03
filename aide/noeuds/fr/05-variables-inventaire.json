@@ -50,6 +50,40 @@
       "exemple": "bâton + chiffon = torche."
     },
     {
+      "nom": "Sauvegarder l'état",
+      "role": "Mémorise l'état de la scène (objets et variables) et les variables globales, comme un point de sauvegarde.",
+      "exemple": "un drapeau de checkpoint au milieu du niveau."
+    },
+    {
+      "nom": "Restaurer l'état",
+      "role": "Remet la scène comme au dernier « Sauvegarder l'état ». S'il n'y a pas encore de sauvegarde, rien ne change.",
+      "exemple": "repartir du checkpoint après une chute."
+    },
+    {
+      "nom": "Sauvegarder les variables dans un fichier",
+      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes), Aussi les variables des objets (vie, attaque…)",
+      "role": "Écrit les valeurs de tes variables (globales et de la scène) dans un fichier sur l'appareil : elles seront encore là quand le joueur fermera puis rouvrira le jeu. « Nom de la sauvegarde » permet d'avoir plusieurs parties. Laisse « Variables » vide pour tout garder, ou écris des noms séparés par des virgules (score, vies). Contrairement à « Sauvegarder l'état », ça survit à la fermeture du jeu.",
+      "exemple": "Quand le joueur gagne un point : « Ajouter à Variable » sur « score », puis « Sauvegarder les variables dans un fichier ». Le score est écrit dans le fichier à chaque point."
+    },
+    {
+      "nom": "Charger les variables depuis un fichier",
+      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes), Aussi les variables des objets (vie, attaque…) &nbsp;→&nbsp; <b>Sorties :</b> Chargé / Pas de sauvegarde",
+      "role": "Reprend les valeurs écrites par « Sauvegarder les variables dans un fichier » (même nom de sauvegarde). Chaque variable qui existe encore retrouve sa valeur. Sortie « Chargé » si tout s'est bien passé, « Pas de sauvegarde » à la toute première partie. À mettre souvent juste après « Au démarrage ».",
+      "exemple": "Juste après « Au Démarrage » : « Charger les variables depuis un fichier », puis « Modifier une propriété » pour afficher le score retrouvé."
+    },
+    {
+      "nom": "Supprimer une sauvegarde",
+      "schema": "<b>Entrée :</b> Nom de la sauvegarde (* = toutes)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Efface un emplacement écrit par « Sauvegarder les variables dans un fichier » (même « Nom de la sauvegarde »). Utile pour « Nouvelle partie » ou pour effacer ses données. Écris * à la place du nom pour effacer TOUTES les sauvegardes de ce jeu. Si l'emplacement n'existe pas, il ne se passe rien.",
+      "next": true
+    },
+    {
+      "nom": "Si une sauvegarde existe",
+      "schema": "<b>Entrée :</b> Nom de la sauvegarde &nbsp;→&nbsp; <b>Sorties :</b> Vrai / Faux",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Dit si une sauvegarde existe déjà (même « Nom de la sauvegarde » que « Sauvegarder les variables dans un fichier »), sans rien charger. Sortie « Vrai » s'il y en a une, « Faux » sinon. Par exemple pour montrer ou cacher le bouton « Continuer » d'un menu.",
+      "next": true
+    },
+    {
       "nom": "Donner les valeurs d'une ligne (tableau)",
       "schema": "<b>Entrées :</b> Objet, Tableau de données, Ligne (vide = le nom de l'objet) &nbsp;→&nbsp; <b>Sorties :</b> Trouvé / Introuvable",
       "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. L'objet reçoit toutes les valeurs d'une ligne d'un tableau de données (Ajouter → Outils → Tableaux de données) : chaque colonne devient une variable de l'objet (« Vie » → vie, « Gagne XP » → gagne_xp), une colonne image change son image. Ligne vide : la ligne qui porte le nom de l'objet (« Slime 2 » prend « Slime »), sinon un de ses tags. Exemple : au démarrage, chaque monstre prend sa vie et son attaque.",

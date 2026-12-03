@@ -1,0 +1,65 @@
+{
+  "categorie": "Partículas e luzes",
+  "noeuds": [
+    {
+      "nom": "Efeito de partículas",
+      "schema": "<b>Entradas:</b> Objeto, Modelo, Quantidade (0 = a do modelo), Cor (vazio = a do modelo), Tamanho (1 = normal), Imagem (vazio = formas do modelo)",
+      "role": "Lança uma rajada de partículas no objeto: explosão, faíscas, poeira, fumaça, fogo, chuva, neve, confete, rastro, rastro longo, hiperespaço ou linhas de velocidade. Quantidade, cor e tamanho ajustáveis. Com uma imagem (ajuste “Imagem”), cada partícula vira essa imagem: uma explosão desenhada, uma estrela, uma folha…",
+      "exemple": "um inimigo atingido explode em magenta: modelo Explosão, cor #FF40D0."
+    },
+    {
+      "nom": "Ligar / desligar partículas",
+      "schema": "<b>Entradas:</b> Objeto, Estado",
+      "role": "Liga ou desliga um objeto “Partículas”: ele emite sem parar ou para (as partículas já lançadas terminam a vida).",
+      "exemple": "ligar o propulsor quando a nave avança."
+    },
+    {
+      "nom": "Rajada de partículas",
+      "schema": "<b>Entradas:</b> Objeto, Número de partículas",
+      "role": "Lança de uma vez várias partículas a partir de um objeto “Partículas”, com as configurações dele (modelo, cor, tamanho).",
+      "exemple": "80 confetes quando a fase é vencida."
+    },
+    {
+      "nom": "Mudar o modelo de partículas",
+      "schema": "<b>Entradas:</b> Objeto, Modelo",
+      "role": "Muda o modelo de um objeto “Partículas” durante o jogo.",
+      "exemple": "um fogo que vira fumaça quando é apagado."
+    },
+    {
+      "nom": "Eletrocussão",
+      "schema": "<b>Entradas:</b> Objeto, Cor dos raios, Duração (segundos, 0 = sem fim), Intensidade (0 = parar, 1 a 3)",
+      "role": "Raios estalam em volta do objeto: ele pisca na cor do raio, treme e solta faíscas. Duração 0 = sem fim (cerca elétrica); intensidade 0 = parar.",
+      "exemple": "o mago toca numa armadilha: “Eletrocussão” no mago (1 segundo), “Esperar” 1 segundo, depois “Reiniciar a cena”."
+    },
+    {
+      "nom": "Escuridão e clima de luz",
+      "schema": "<b>Entradas:</b> Cor da noite, Escuridão (%, 0 = pleno dia, 100 = quase preto total), Muda em (segundos: 30 = um pôr do sol)",
+      "role": "Escurece todo o jogo (sob os botões e a pontuação) com a cor que escolher. Escuridão 0 = pleno dia, 100 = preto total, exceto em volta das fontes de luz. O nível e a cor mudam suavemente: com 30 segundos vai-se do dia ao crepúsculo laranja e depois à noite azul, como um pôr do sol.",
+      "exemple": "um pôr do sol: “Escuridão e clima de luz” laranja, escuridão 40, em 6 segundos; “Esperar” 6 segundos; depois “Escuridão e clima de luz” azul-noite, escuridão 90, em 6 segundos."
+    },
+    {
+      "nom": "Ciclo de dia e noite",
+      "schema": "<b>Entradas:</b> Duração de um dia completo (segundos, 0 = parar), Começamos em…, Repetir sem fim (sim) ou um só dia (não)",
+      "role": "Faz todo o jogo passar do dia ao entardecer laranja, à noite azul, ao amanhecer e de novo ao dia, sozinho. Você escolhe a duração de um dia completo (30 a 120 segundos para um jogo vivo), o momento de início e se o ciclo se repete sem fim. Com o jogo em pausa o ciclo congela. Duração 0 = parar o ciclo (o céu fica como está). Um ajuste manual com “Escuridão e clima de luz” assume o controle. Suas luzes (“Fonte de luz (tocha, lanterna…)”) continuam acesas: veem-se melhor à noite.",
+      "exemple": "um mundo vivo: ao começar, “Ciclo de dia e noite” com 90 segundos, início “Pleno dia”, em loop."
+    },
+    {
+      "nom": "Fonte de luz (tocha, lanterna…)",
+      "schema": "<b>Entradas:</b> Objeto, Cor da luz, Raio (pixels: distância do centro), Iluminação (%, 100 = normal, 200 = muito forte), Brilho colorido (%, 0 = nenhum, 200 = muito forte), Oscilação, Acendimento, Deslocamento horizontal (pixels), Deslocamento vertical (pixels, negativo = para cima)",
+      "role": "Prende uma luz ao objeto: ela o segue quando se move (tocha de um personagem, lanterna, fogo…), mesmo que o objeto seja filho de outro. Ajustes: cor, raio em pixels (distância do centro), iluminação (100 = normal, até 300: mais forte e mais longe), brilho colorido (0 = nenhum), oscilação (nenhuma, vela, tocha, pisca) e deslocamento. Uma luz por objeto, 8 no máximo ao mesmo tempo. Ela atravessa a escuridão de “Escuridão e clima de luz”; sem escuridão só acrescenta o brilho. Ajuste “Acendimento”: “Só quando escurece” acende a luz sozinha ao cair da noite (ideal com “Ciclo de dia e noite”).",
+      "exemple": "a tocha de um personagem: em um objeto “lanterna” filho do herói, raio 360, oscilação “tocha”."
+    },
+    {
+      "nom": "Apagar a luz do objeto",
+      "schema": "<b>Entrada:</b> Objeto",
+      "role": "Apaga a luz presa ao objeto. Para acendê-la de novo, use “Fonte de luz (tocha, lanterna…)” outra vez.",
+      "exemple": "um botão “Lanterna” apaga a luz do herói."
+    },
+    {
+      "nom": "Rastro do objeto",
+      "schema": "<b>Entradas:</b> Objeto, Modelo, Cor (vazio = a do modelo), Tamanho (1 = normal)",
+      "role": "O objeto deixa um rastro de partículas ao se mover (modelo, cor e tamanho à escolha). Colocado no modelo de um tiro, cada tiro o herda. Modelo “Nenhum” para removê-lo.",
+      "exemple": "tiros que deixam um rastro luminoso: alvo = o modelo do tiro, modelo Rastro."
+    }
+  ]
+}

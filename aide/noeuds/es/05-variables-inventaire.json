@@ -50,6 +50,40 @@
       "exemple": "palo + trapo = antorcha."
     },
     {
+      "nom": "Guardar estado",
+      "role": "Guarda el estado de la escena (objetos y variables) y las variables globales, como un punto de guardado.",
+      "exemple": "una bandera de checkpoint a mitad del nivel."
+    },
+    {
+      "nom": "Restaurar estado",
+      "role": "Deja la escena como en el último «Guardar estado». Si todavía no hay ninguno, no cambia nada.",
+      "exemple": "volver al checkpoint después de una caída."
+    },
+    {
+      "nom": "Guardar variables en un archivo",
+      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas), También las variables de los objetos (vida, ataque…)",
+      "role": "Escribe los valores de tus variables (globales y de la escena) en un archivo del dispositivo: seguirán ahí cuando el jugador cierre y vuelva a abrir el juego. «Nombre de la partida» permite tener varias partidas. Deja «Variables» vacío para guardarlo todo, o escribe nombres separados por comas (puntos, vidas). A diferencia de «Guardar estado», sobrevive al cierre del juego.",
+      "exemple": "Cuando el jugador gana un punto: «Añadir a Variable» sobre «score» y luego «Guardar variables en un archivo». La puntuación se escribe en el archivo con cada punto."
+    },
+    {
+      "nom": "Cargar variables desde un archivo",
+      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas), También las variables de los objetos (vida, ataque…) &nbsp;→&nbsp; <b>Salidas:</b> Cargado / Sin partida guardada",
+      "role": "Recupera los valores escritos por «Guardar variables en un archivo» (mismo nombre de partida). Cada variable que aún existe recupera su valor. Salida «Cargado» si todo fue bien, «Sin partida guardada» en la primera partida. Suele ponerse justo después de «Al empezar».",
+      "exemple": "Justo después de «Al Iniciar»: «Cargar variables desde un archivo» y luego «Modificar una propiedad» para mostrar la puntuación recuperada."
+    },
+    {
+      "nom": "Borrar una partida guardada",
+      "schema": "<b>Entrada:</b> Nombre de la partida (* = todas)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Borra una partida guardada con «Guardar variables en un archivo» (mismo «Nombre de la partida»). Útil para «Nueva partida» o para borrar los datos del jugador. Escribe * en lugar del nombre para borrar TODAS las partidas de este juego. Si no existe, no pasa nada.",
+      "next": true
+    },
+    {
+      "nom": "Si existe una partida guardada",
+      "schema": "<b>Entrada:</b> Nombre de la partida &nbsp;→&nbsp; <b>Salidas:</b> Verdadero / Falso",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Dice si ya existe una partida guardada (mismo «Nombre de la partida» que «Guardar variables en un archivo») sin cargar nada. Salida «Verdadero» si existe, «Falso» si no. Por ejemplo, para mostrar u ocultar el botón «Continuar» de un menú.",
+      "next": true
+    },
+    {
       "nom": "Dar los valores de una fila (tabla)",
       "schema": "<b>Entradas:</b> Objeto, Tabla de datos, Fila (vacío = el nombre del objeto) &nbsp;→&nbsp; <b>Salidas:</b> Encontrado / No encontrado",
       "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. El objeto recibe todos los valores de una fila de una tabla de datos (Añadir → Herramientas → Tablas de datos): cada columna se vuelve una variable del objeto, una columna de imagen cambia su imagen. Fila vacía: la fila con el nombre del objeto («Slime 2» toma «Slime») o una de sus etiquetas.",

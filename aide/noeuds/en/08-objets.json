@@ -1,0 +1,88 @@
+{
+  "categorie": "Objects (create, destroy, shoot)",
+  "noeuds": [
+    {
+      "nom": "Set a property",
+      "schema": "<b>Inputs:</b> Object, Property, Value",
+      "role": "Changes an object property chosen from a list (x, y, rotation, opacity, text…).",
+      "exemple": "set the rotation of a clock hand to =temps * 90."
+    },
+    {
+      "nom": "Give a tag (object family)",
+      "schema": "<b>Inputs:</b> Object, Tag",
+      "role": "Gives the object a new tag (label).",
+      "exemple": "a defeated enemy gets the tag “harmless”."
+    },
+    {
+      "nom": "Destroy Object",
+      "schema": "<b>Input:</b> Object",
+      "role": "Removes the chosen object from the scene.",
+      "exemple": "choose “Implied Object” to destroy the coin the player just touched."
+    },
+    {
+      "nom": "Destroy by Tag",
+      "schema": "<b>Input:</b> Tag to destroy",
+      "role": "Removes all objects with this tag.",
+      "exemple": "a bomb destroys every “Enemy” object."
+    },
+    {
+      "nom": "Generate clone (Spawner)",
+      "schema": "<b>Inputs:</b> Object A, Object B",
+      "role": "Creates a copy of object B (the model) at the place of object A (the spawn point).",
+      "exemple": "a cannon (A) that spawns cannonballs (B)."
+    },
+    {
+      "nom": "Lock / unlock the object",
+      "schema": "<b>Inputs:</b> Object, Locked (yes / no)",
+      "role": "Locks or unlocks the object in the editor (the padlock). It has no effect during the game: to stop an object from being dragged, use “Change the behavior”."
+    },
+    {
+      "nom": "Link two objects",
+      "schema": "<b>Inputs:</b> Object A, Object B",
+      "role": "Attaches object A (the child) to object B (the parent): A follows B when it moves.",
+      "exemple": "a sword that follows the character's hand."
+    },
+    {
+      "nom": "Create a copy of the object",
+      "schema": "<b>Inputs:</b> Object B, X position, Y position",
+      "role": "Creates a copy of object B (the model) at position X, Y. The copy becomes the “Implied Object”.",
+      "exemple": "drop a rock at a random position: X = random(0, 800)."
+    },
+    {
+      "nom": "Shoot an object",
+      "schema": "<b>Inputs:</b> Object A, Object B, Model name, Direction, Speed, Destroy off screen (yes / no), Shot lifetime (seconds, 0 = unlimited)",
+      "role": "Creates a projectile (the object named in “Model name”) at object A, and launches it at the chosen speed: 0°, 90°, 180°, 270°, towards object B (“Toward target”) or along A's angle.",
+      "exemple": "a ship firing lasers upwards (270)."
+    },
+    {
+      "nom": "Launch a guided missile (curve)",
+      "schema": "<b>Inputs:</b> Object A, Object B, Model name (image facing right), Starting direction (0 = right, 90 = down, 180 = left, 270 = up), Speed, Turn: degrees per step (small = wide curve), Wait before aiming (seconds), Lifetime (seconds, 0 = endless)",
+      "role": "Launches a missile that starts in one direction, then slowly turns toward its target: it follows a real curve. “Object A” is the one that fires, “Object B” is the target to follow. The model is a hidden object whose image faces right. A small “Turn” gives a wide curve; when its lifetime ends, a missile that hit nothing explodes.",
+      "exemple": "an enemy fires a missile at the ship: object A = the enemy, object B = the ship, lifetime 3 seconds."
+    },
+    {
+      "nom": "Destroy the object after a delay (seconds)",
+      "schema": "<b>Inputs:</b> Object, Delay (seconds)",
+      "role": "Removes the chosen object after a delay (in seconds). Handy to make an explosion disappear once its animation is over.",
+      "exemple": "after “Generate clone (Spawner)” and “Play animation”, the explosion image is destroyed 0.4 seconds later."
+    },
+    {
+      "nom": "Set Progress",
+      "schema": "<b>Inputs:</b> Object, New progress",
+      "role": "Sets how full a progress bar is, between its minimum and maximum.",
+      "exemple": "“New progress” = vie (health), for a health bar."
+    },
+    {
+      "nom": "Create object",
+      "schema": "<b>Inputs:</b> Object, X position, Y position",
+      "role": "Creates a copy of the chosen object (the model) at position X, Y.",
+      "exemple": "add a crate at an exact spot."
+    },
+    {
+      "nom": "Remove health points",
+      "schema": "<b>Inputs:</b> Object, Points removed (negative = heal), Disappears at zero",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Removes health points from the object (“Health points” setting in its Inspector). At zero, the “When an object has no health left” event starts, then the object disappears (unless “Disappears at zero” = no). A negative number heals. Example: “If # bullet touches # enemy” -> Remove health points (Involved object, 1).",
+      "next": true
+    }
+  ]
+}

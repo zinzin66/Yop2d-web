@@ -67,152 +67,10 @@
       "nouveau": "1262"
     },
     {
-      "nom": "Mensagem curta embaixo da tela",
-      "schema": "<b>Entrada:</b> Mensagem",
-      "role": "Mostra uma mensagenzinha embaixo na tela por alguns segundos. Comece com = para mostrar um cálculo.",
-      "exemple": "=\"Pontos: \" + score"
-    },
-    {
-      "nom": "Anotar no registro (para depurar)",
-      "schema": "<b>Entrada:</b> Mensagem",
-      "role": "Escreve uma mensagem no registro do projeto (arquivo de diagnóstico), sem mostrar nada no jogo. Comece com = para escrever um cálculo.",
-      "exemple": "=\"vida = \" + vie, para conferir um valor durante um teste."
-    },
-    {
-      "nom": "Fixar a câmera",
-      "schema": "<b>Entradas:</b> Objeto, Seguir em X (sim / não), Seguir em Y (sim / não), Paralaxe só em X (sim / não), Objeto mais embaixo na tela (pixels, 0 = centro, 300 = para baixo), Objeto mais à direita na tela (pixels, 0 = centro, negativo = esquerda)",
-      "role": "A câmera segue o objeto escolhido, se quiser só na horizontal ou só na vertical. Sem objeto, a câmera para de seguir.",
-      "exemple": "seguir o jogador numa fase grande de plataforma."
-    },
-    {
-      "nom": "Limites da câmera",
-      "schema": "<b>Entradas:</b> X mínimo (borda esquerda do nível), X máximo (borda direita), Y mínimo (topo), Y máximo (fundo; tudo 0 = sem limites)",
-      "role": "Impede a câmera de sair das bordas do nível: nunca mostra o vazio além. Tudo 0 = sem limites.",
-      "exemple": "nível com 6480 pixels de largura: X mínimo 0, X máximo 6480, Y mínimo 0, Y máximo 1080, com “Fixar a câmera” no jogador."
-    },
-    {
-      "nom": "Rolar a câmera com o dedo",
-      "schema": "<b>Entradas:</b> Ativado (sim / não), Rolar para os lados (sim / não), Rolar para cima e para baixo (sim / não)",
-      "role": "Ativa (ou desativa) a rolagem da tela com o dedo: ao arrastar na cena, a câmera se move. Um simples toque continua sendo um toque (uma torre, um botão). Os botões do HUD nunca rolam. A câmera não sai dos limites definidos em “Limites da câmera”.",
-      "exemple": "Ao começar: Limites da câmera (0, 3840, 0, 1080) e depois Rolar a câmera com o dedo: o jogador arrasta um mapa de duas telas de largura."
-    },
-    {
-      "nom": "Suavização da câmera",
-      "schema": "<b>Entrada:</b> Velocidade de seguimento (0.01 a 1)",
-      "role": "Ajusta a rapidez com que a câmera alcança o objeto seguido: 0.01 = bem suave, 1 = grudada no objeto.",
-      "exemple": "0.1 para uma câmera suave que segue com um pequeno atraso."
-    },
-    {
-      "nom": "Flash da tela",
-      "schema": "<b>Entradas:</b> Cor, Intensidade (%, 0 = nenhuma), Duração (segundos)",
-      "role": "Faz um clarão de cor na tela inteira, que some em um instante (intensidade em %, duração em segundos).",
-      "exemple": "um clarão vermelho de 0,5 segundo quando o jogador é atingido."
-    },
-    {
-      "nom": "Tonalidade da tela",
-      "schema": "<b>Entradas:</b> Cor, Intensidade (%, 0 = nenhuma), Transição (segundos)",
-      "role": "Coloca uma cor sobre todo o jogo (abaixo do HUD), com uma transição suave. Intensidade 0 para remover.",
-      "exemple": "a noite cai: azul-escuro, intensidade 55, transição de 2 segundos."
-    },
-    {
-      "nom": "Bordas escurecidas",
-      "schema": "<b>Entradas:</b> Cor, Intensidade (%, 0 = nenhuma), Transição (segundos)",
-      "role": "Escurece suavemente as bordas da tela, como no cinema (abaixo do HUD). Intensidade 0 para remover.",
-      "exemple": "um clima tenso numa caverna: intensidade 75."
-    },
-    {
-      "nom": "Esmaecimento da tela",
-      "schema": "<b>Entradas:</b> Sentido, Cor, Duração (segundos)",
-      "role": "Faz a tela inteira sumir para uma cor, ou reaparecer a partir dela. O esmaecimento continua de uma cena para outra.",
-      "exemple": "“Esmaecimento da tela” (desaparecer), “Esperar” 1 segundo, “Ir para a cena” e depois “Esmaecimento da tela” (aparecer) no início da próxima fase."
-    },
-    {
-      "nom": "Ambiente (chuva, neve, noite…)",
-      "schema": "<b>Entradas:</b> O que cai ou voa, Luz, Força, Sons de ambiente (chuva, vento, trovão…), Chega em (segundos)",
-      "role": "Coloca um ambiente em toda a tela, que fica até o próximo nó Ambiente: o que cai ou voa (chuva, tempestade com raios, neve, pétalas, folhas, vaga-lumes, corações, bolhas, névoa) e uma luz (noite, pôr do sol, lembrança, sonho, medo, escuro). O antigo some enquanto o novo chega.",
-      "exemple": "depois da escolha “Ir embora”, tempestade e luz de noite; “nenhuma” e “normal” tiram tudo."
-    },
-    {
-      "nom": "Dar zoom na tela",
-      "schema": "<b>Entradas:</b> Zoom (%, 100 = normal), Para, Duração (segundos)",
-      "role": "Aumenta suavemente toda a tela do jogo (a cena, ou o cenário e os personagens de uma história) para o centro, o rosto, um lado, o alto ou embaixo. 100 = voltar ao normal; a caixa de diálogo e o HUD não se mexem.",
-      "exemple": "zoom 140 no rosto por 2 segundos quando a Hana tem medo, depois zoom 100."
-    },
-    {
-      "nom": "Escuridão e clima de luz",
-      "schema": "<b>Entradas:</b> Cor da noite, Escuridão (%, 0 = pleno dia, 100 = quase preto total), Muda em (segundos: 30 = um pôr do sol)",
-      "role": "Escurece todo o jogo (sob os botões e a pontuação) com a cor que escolher. Escuridão 0 = pleno dia, 100 = preto total, exceto em volta das fontes de luz. O nível e a cor mudam suavemente: com 30 segundos vai-se do dia ao crepúsculo laranja e depois à noite azul, como um pôr do sol.",
-      "exemple": "um pôr do sol: “Escuridão e clima de luz” laranja, escuridão 40, em 6 segundos; “Esperar” 6 segundos; depois “Escuridão e clima de luz” azul-noite, escuridão 90, em 6 segundos."
-    },
-    {
-      "nom": "Ciclo de dia e noite",
-      "schema": "<b>Entradas:</b> Duração de um dia completo (segundos, 0 = parar), Começamos em…, Repetir sem fim (sim) ou um só dia (não)",
-      "role": "Faz todo o jogo passar do dia ao entardecer laranja, à noite azul, ao amanhecer e de novo ao dia, sozinho. Você escolhe a duração de um dia completo (30 a 120 segundos para um jogo vivo), o momento de início e se o ciclo se repete sem fim. Com o jogo em pausa o ciclo congela. Duração 0 = parar o ciclo (o céu fica como está). Um ajuste manual com “Escuridão e clima de luz” assume o controle. Suas luzes (“Fonte de luz (tocha, lanterna…)”) continuam acesas: veem-se melhor à noite.",
-      "exemple": "um mundo vivo: ao começar, “Ciclo de dia e noite” com 90 segundos, início “Pleno dia”, em loop."
-    },
-    {
-      "nom": "Tremor da câmera",
-      "schema": "<b>Entradas:</b> Intensidade, Duração (milissegundos, 1000 = 1 s)",
-      "role": "Sacode a tela com a força e a duração escolhidas (em milissegundos).",
-      "exemple": "uma explosão: intensidade 15, duração 400."
-    },
-    {
       "nom": "Vibração",
       "schema": "<b>Entrada:</b> Duração (milissegundos, 1000 = 1 s)",
       "role": "Faz o celular vibrar pela duração escolhida (em milissegundos). Sem vibração, nada acontece.",
       "exemple": "100 ms quando o jogador é atingido."
-    },
-    {
-      "nom": "Mostrar uma janela de alerta",
-      "schema": "<b>Entradas:</b> Título, Mensagem, Texto do botão, Pausar o jogo enquanto aparece",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Mostra uma janela com um título, uma mensagem e um botão (OK). O jogo pode pausar enquanto isso; a continuação começa quando o jogador toca o botão.",
-      "next": true
-    },
-    {
-      "nom": "Salvar estado",
-      "role": "Guarda o estado da cena (objetos e variáveis) e as variáveis globais, como um ponto de salvamento.",
-      "exemple": "uma bandeira de checkpoint no meio da fase."
-    },
-    {
-      "nom": "Restaurar estado",
-      "role": "Deixa a cena como estava no último “Salvar estado”. Se ainda não houver salvamento, nada muda.",
-      "exemple": "voltar ao checkpoint depois de uma queda."
-    },
-    {
-      "nom": "Salvar variáveis em um arquivo",
-      "schema": "<b>Entradas:</b> Nome do salvamento, Variáveis (vazio = todas), Também as variáveis dos objetos (vida, ataque…)",
-      "role": "Escreve os valores das suas variáveis (globais e da cena) em um arquivo no aparelho: elas continuam lá quando o jogador fechar e reabrir o jogo. “Nome do salvamento” permite ter vários jogos. Deixe “Variáveis” vazio para guardar tudo, ou escreva nomes separados por vírgulas (pontos, vidas). Ao contrário de “Salvar estado”, sobrevive ao fechamento do jogo.",
-      "exemple": "Quando o jogador ganha um ponto: “Adicionar à Variável” em “score” e depois “Salvar variáveis em um arquivo”. A pontuação é gravada no arquivo a cada ponto."
-    },
-    {
-      "nom": "Carregar variáveis de um arquivo",
-      "schema": "<b>Entradas:</b> Nome do salvamento, Variáveis (vazio = todas), Também as variáveis dos objetos (vida, ataque…) &nbsp;→&nbsp; <b>Saídas:</b> Carregado / Sem salvamento",
-      "role": "Recupera os valores escritos por “Salvar variáveis em um arquivo” (mesmo nome de salvamento). Cada variável que ainda existe volta ao seu valor. Saída “Carregado” se deu certo, “Sem salvamento” no primeiro jogo. Costuma ficar logo depois de “Ao iniciar”.",
-      "exemple": "Logo depois de “Ao Iniciar”: “Carregar variáveis de um arquivo” e depois “Modificar uma propriedade” para mostrar a pontuação recuperada."
-    },
-    {
-      "nom": "Apagar um salvamento",
-      "schema": "<b>Entrada:</b> Nome do salvamento (* = todos)",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Apaga um salvamento escrito por “Salvar variáveis em um arquivo” (mesmo “Nome do salvamento”). Útil para “Novo jogo” ou para apagar os dados do jogador. Escreva * no lugar do nome para apagar TODOS os salvamentos deste jogo. Se não existir, nada acontece.",
-      "next": true
-    },
-    {
-      "nom": "Se existe um salvamento",
-      "schema": "<b>Entrada:</b> Nome do salvamento &nbsp;→&nbsp; <b>Saídas:</b> Verdadeiro / Falso",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Diz se já existe um salvamento (mesmo “Nome do salvamento” de “Salvar variáveis em um arquivo”) sem carregar nada. Saída “Verdadeiro” se existir, “Falso” se não. Por exemplo, para mostrar ou esconder o botão “Continuar” de um menu.",
-      "next": true
-    },
-    {
-      "nom": "Mudar a qualidade 3D",
-      "schema": "<b>Entrada:</b> Nível",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Muda o nível de qualidade das cenas 3D para o jogador (Baixo, Médio, Alto ou Automático = seus ajustes), na hora e para as próximas partidas. Ligue-o aos botões do seu menu de opções.",
-      "next": true
-    },
-    {
-      "nom": "Câmera de cinema (3D)",
-      "schema": "<b>Entradas:</b> Objeto, Duração (segundos), Distância (metros), Altura (metros), O herói espera",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Pequena cena de cinema: a câmera vai olhar o objeto escolhido (uma porta que abre, um chefão que chega) durante a duração e depois volta ao herói. Os nós seguintes partem depois. O herói espera enquanto isso (a não ser que “O herói espera” = não).",
-      "next": true
     },
     {
       "nom": "Ativar / desativar um elemento",
@@ -224,18 +82,6 @@
       "nom": "Mudar as opções de uma lista",
       "schema": "<b>Entradas:</b> Objeto, As opções (separadas por vírgulas), Opção mostrada (0 = a 1ª, -1 = não muda)",
       "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Substitui as opções de uma lista de opções, escolha única, abas, lista rolável ou inventário, e pode escolher qual é mostrada. Exemplo: opções “Espada, Arco, Cajado”, opção mostrada 0.",
-      "next": true
-    },
-    {
-      "nom": "Ambiente 3D",
-      "schema": "<b>Entradas:</b> Momento do dia, Neblina (0 a 100, vazio = sem mudança), Força do sol (0 a 200, vazio = sem mudança)",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Muda o ambiente da cena 3D durante o jogo: momento do dia (manhã, meio-dia, tarde, noite), neblina, força do sol. Por exemplo: a noite cai quando o herói entra na floresta. Os ajustes da cena voltam na cena seguinte.",
-      "next": true
-    },
-    {
-      "nom": "Câmera 3D do herói",
-      "schema": "<b>Entradas:</b> Vista, Distância (m, 0 = automática)",
-      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Muda a câmera que segue o herói de uma cena 3D: atrás dele, vista de cima ou pelos olhos dele (primeira pessoa). Por exemplo: vista de cima numa masmorra, pelos olhos dele ao entrar numa casa.",
       "next": true
     }
   ]

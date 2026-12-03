@@ -67,152 +67,10 @@
       "nouveau": "1262"
     },
     {
-      "nom": "Small message at the bottom of the screen",
-      "schema": "<b>Input:</b> Message",
-      "role": "Shows a small message at the bottom of the screen for a few seconds. Start with = to show a calculation.",
-      "exemple": "=\"Score: \" + score"
-    },
-    {
-      "nom": "Write to the log (for debugging)",
-      "schema": "<b>Input:</b> Message",
-      "role": "Writes a message in the project log (diagnostic file), without showing anything in the game. Start with = to write a calculation.",
-      "exemple": "=\"health = \" + vie, to check a value while testing."
-    },
-    {
-      "nom": "Follow with camera",
-      "schema": "<b>Inputs:</b> Object, Follow X (yes / no), Follow Y (yes / no), Parallax X only (yes / no), Object lower on screen (pixels, 0 = centre, 300 = towards the bottom), Object further right on screen (pixels, 0 = centre, negative = left)",
-      "role": "The camera follows the chosen object. You can make it follow only horizontally or vertically. With no object, the camera stops following.",
-      "exemple": "follow the player through a big platform level."
-    },
-    {
-      "nom": "Camera limits",
-      "schema": "<b>Inputs:</b> Minimum X (left edge of the level), Maximum X (right edge), Minimum Y (top), Maximum Y (bottom; all 0 = no limits)",
-      "role": "Keeps the camera inside the level edges: it never shows the empty space beyond. All 0 = no limits.",
-      "exemple": "a level 6480 pixels wide: minimum X 0, maximum X 6480, minimum Y 0, maximum Y 1080, with “Follow with camera” on the player."
-    },
-    {
-      "nom": "Scroll the camera with a finger",
-      "schema": "<b>Inputs:</b> On (yes / no), Scroll sideways (yes / no), Scroll up and down (yes / no)",
-      "role": "Turns finger scrolling on (or off): dragging in the scene moves the camera. A simple tap is still a tap (a tower, a button). HUD buttons never scroll. The camera stays inside the limits set with “Camera limits”.",
-      "exemple": "On start: Camera limits (0, 3840, 0, 1080), then Scroll the camera with a finger: the player drags a map two screens wide."
-    },
-    {
-      "nom": "Camera smoothing",
-      "schema": "<b>Input:</b> Follow speed (0.01 to 1)",
-      "role": "Sets how fast the camera catches up with the followed object: 0.01 = very soft, 1 = stuck to the object.",
-      "exemple": "0.1 for a smooth camera that follows with a slight delay."
-    },
-    {
-      "nom": "Screen flash",
-      "schema": "<b>Inputs:</b> Color, Intensity (%, 0 = none), Duration (seconds)",
-      "role": "Flashes a color over the whole screen, fading out in a moment (intensity in %, duration in seconds).",
-      "exemple": "a 0.5-second red flash when the player is hit."
-    },
-    {
-      "nom": "Screen tint",
-      "schema": "<b>Inputs:</b> Color, Intensity (%, 0 = none), Transition (seconds)",
-      "role": "Lays a color over the whole game (under the HUD), with a smooth transition. Intensity 0 removes it.",
-      "exemple": "night falls: dark blue, intensity 55, 2-second transition."
-    },
-    {
-      "nom": "Vignette",
-      "schema": "<b>Inputs:</b> Color, Intensity (%, 0 = none), Transition (seconds)",
-      "role": "Gently darkens the edges of the screen, like in a movie (under the HUD). Intensity 0 removes it.",
-      "exemple": "a scary mood in a cave: intensity 75."
-    },
-    {
-      "nom": "Screen fade",
-      "schema": "<b>Inputs:</b> Direction, Color, Duration (seconds)",
-      "role": "Fades the whole screen out to a color, or back in from it. The fade carries over from one scene to the next.",
-      "exemple": "“Screen fade” (fade out), “Wait” 1 second, “Go to scene”, then “Screen fade” (fade in) when the next level starts."
-    },
-    {
-      "nom": "Atmosphere (rain, snow, night…)",
-      "schema": "<b>Inputs:</b> What falls or floats, Light, Strength, Ambient sounds (rain, wind, thunder…), Appears over (seconds)",
-      "role": "Puts an atmosphere over the whole screen that stays until the next Atmosphere node: what falls or floats (rain, storm with lightning, snow, petals, leaves, fireflies, hearts, bubbles, mist) and a light (night, sunset, memory, dream, fear, dark). The old one fades out while the new one comes in.",
-      "exemple": "after the \"Leave\" choice, storm and night light; \"none\" and \"normal\" remove everything."
-    },
-    {
-      "nom": "Zoom the screen",
-      "schema": "<b>Inputs:</b> Zoom (%, 100 = normal), Towards, Duration (seconds)",
-      "role": "Smoothly enlarges the whole game screen (the scene, or a story's background and characters) towards the center, the face, a side, the top or the bottom. 100 = back to normal; the dialogue box and the HUD don't move.",
-      "exemple": "zoom 140 towards the face for 2 seconds when Hana is scared, then zoom 100."
-    },
-    {
-      "nom": "Darkness and light mood",
-      "schema": "<b>Inputs:</b> Color of the night, Darkness (%, 0 = full day, 100 = almost pitch black), Changes over (seconds: 30 = a real sunset)",
-      "role": "Darkens the whole game (under the buttons and score) with the color you choose. Darkness 0 = full daylight, 100 = pitch black, except around light sources. The level and the color change smoothly: over 30 seconds you go from day to an orange dusk and then a blue night, like a sunset.",
-      "exemple": "a sunset: “Darkness and light mood” orange, darkness 40, over 6 seconds; “Wait” 6 seconds; then “Darkness and light mood” night blue, darkness 90, over 6 seconds."
-    },
-    {
-      "nom": "Day and night cycle",
-      "schema": "<b>Inputs:</b> Length of a full day (seconds, 0 = stop), We start at…, Repeat forever (yes) or one day only (no)",
-      "role": "Takes the whole game from day to an orange evening, a blue night, dawn, then day again, all by itself. You choose the length of a full day (30 to 120 seconds for a lively game), the starting moment and whether the cycle repeats forever. A paused game freezes the cycle. Length 0 = stop the cycle (the sky stays as it is). A manual setting with “Darkness and light mood” takes over. Your lights (“Light source (torch, lantern…)”) stay on: you see them better at night.",
-      "exemple": "a living world: on start, “Day and night cycle” with a length of 90 seconds, starting “Full day”, looping."
-    },
-    {
-      "nom": "Camera shake",
-      "schema": "<b>Inputs:</b> Strength, Duration (milliseconds, 1000 = 1 s)",
-      "role": "Shakes the screen with the chosen strength and duration (in milliseconds).",
-      "exemple": "an explosion: intensity 15, duration 400."
-    },
-    {
       "nom": "Vibration",
       "schema": "<b>Input:</b> Duration (milliseconds, 1000 = 1 s)",
       "role": "Makes the phone vibrate for the chosen duration (in milliseconds). Without a vibration motor, nothing happens.",
       "exemple": "100 ms when the player gets hit."
-    },
-    {
-      "nom": "Show an alert window",
-      "schema": "<b>Inputs:</b> Title, Message, Button text, Pause the game while it is shown",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Shows a window with a title, a message and a button (OK). The game can pause meanwhile; what follows starts when the player taps the button.",
-      "next": true
-    },
-    {
-      "nom": "Save state",
-      "role": "Remembers the state of the scene (objects and variables) and the global variables, like a save point.",
-      "exemple": "a checkpoint flag in the middle of the level."
-    },
-    {
-      "nom": "Restore state",
-      "role": "Puts the scene back as it was at the last “Save state”. If there is no save yet, nothing changes.",
-      "exemple": "start again from the checkpoint after a fall."
-    },
-    {
-      "nom": "Save variables to a file",
-      "schema": "<b>Inputs:</b> Save name, Variables (empty = all), Also object variables (life, attack…)",
-      "role": "Writes the values of your variables (global ones and the scene's) to a file on the device, so they are still there when the player closes and reopens the game. “Save name” lets you keep several games. Leave “Variables” empty to keep everything, or type names separated by commas (score, lives). Unlike “Save state”, it survives closing the game.",
-      "exemple": "When the player scores: “Add to Variable” on “score”, then “Save variables to a file”. The score is written to the file at every point."
-    },
-    {
-      "nom": "Load variables from a file",
-      "schema": "<b>Inputs:</b> Save name, Variables (empty = all), Also object variables (life, attack…) &nbsp;→&nbsp; <b>Outputs:</b> Loaded / No save found",
-      "role": "Brings back the values written by “Save variables to a file” (same save name). Every variable that still exists gets its saved value back. Output “Loaded” when it worked, “No save found” on the very first game. Often placed right after “At start”.",
-      "exemple": "Right after “On Start”: “Load variables from a file”, then “Set a property” to show the score that was found."
-    },
-    {
-      "nom": "Delete a save",
-      "schema": "<b>Input:</b> Save name (* = all)",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Deletes a slot written by “Save variables to a file” (same “Save name”). Handy for “New game” or to erase the player's data. Write * instead of the name to delete ALL saves of this game. If the slot does not exist, nothing happens.",
-      "next": true
-    },
-    {
-      "nom": "If a save exists",
-      "schema": "<b>Input:</b> Save name &nbsp;→&nbsp; <b>Outputs:</b> True / False",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Tells whether a save already exists (same “Save name” as “Save variables to a file”) without loading anything. “True” output if there is one, “False” otherwise. For example to show or hide the “Continue” button of a menu.",
-      "next": true
-    },
-    {
-      "nom": "Change 3D quality",
-      "schema": "<b>Input:</b> Level",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the quality level of 3D scenes for the player (Low, Medium, High, or Automatic = your settings), right away and for their next games. Connect it to the buttons of your options menu.",
-      "next": true
-    },
-    {
-      "nom": "Cinema camera (3D)",
-      "schema": "<b>Inputs:</b> Object, Duration (seconds), Distance (meters), Height (meters), The hero waits",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A small movie scene: the camera goes to look at the chosen object (a door opening, a boss arriving) for the duration, then comes back to the hero. The next nodes start afterwards. The hero waits meanwhile (unless “The hero waits” = no).",
-      "next": true
     },
     {
       "nom": "Enable / disable an element",
@@ -224,18 +82,6 @@
       "nom": "Change the choices of a list",
       "schema": "<b>Inputs:</b> Object, The choices (separated by commas), Choice shown (0 = the 1st, -1 = no change)",
       "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Replaces the choices of a drop-down list, single choice, tabs, scrolling list or inventory, and can choose which one is shown. Example: choices “Sword, Bow, Staff”, choice shown 0.",
-      "next": true
-    },
-    {
-      "nom": "3D atmosphere",
-      "schema": "<b>Inputs:</b> Time of day, Fog (0 to 100, empty = no change), Sun strength (0 to 200, empty = no change)",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the atmosphere of the 3D scene during the game: time of day (morning, noon, evening, night), fog, sun strength. For example: night falls when the hero enters the forest. The scene settings come back in the next scene.",
-      "next": true
-    },
-    {
-      "nom": "Hero 3D camera",
-      "schema": "<b>Inputs:</b> View, Distance (m, 0 = automatic)",
-      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the camera that follows the hero of a 3D scene: behind them, top view, or through their eyes (first person). For example: top view in a dungeon, through their eyes when entering a house.",
       "next": true
     }
   ]

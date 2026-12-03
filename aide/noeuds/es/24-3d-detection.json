@@ -1,0 +1,41 @@
+{
+  "categorie": "Detección y valores 3D",
+  "noeuds": [
+    {
+      "nom": "Rayo: ¿qué hay delante? (3D)",
+      "schema": "<b>Entradas:</b> Objeto, Dirección, Alcance (metros), Solo los objetos del tag (vacío = todos), Variable que recibe la distancia (cm, opcional)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Lanza un rayo invisible desde el objeto (delante, detrás, de lado, arriba o abajo) y mira qué toca primero. Salida «Toca algo»: el objeto tocado pasa a ser el objeto implicado. Si no: «Nada». Con un tag, los demás objetos se atraviesan. Por ejemplo: ¿ve el guardia al héroe? ¿Hay un muro delante? Un disparo láser.",
+      "next": true
+    },
+    {
+      "nom": "Si el objeto ve a otro (3D)",
+      "schema": "<b>Entradas:</b> Objeto A, Objeto B, Campo de visión (grados, 360 = alrededor), Alcance (metros), Los muros tapan la vista",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Comprueba si el objeto (Objeto) ve al objeto B: bastante cerca, delante de él (en su campo de visión) y no escondido detrás de un muro. Salida «Lo ve»: el objeto B pasa a ser el objeto implicado. Por ejemplo: un guardia que da la alarma cuando ve al héroe (en «Cada fotograma»), un juego de sigilo.",
+      "next": true
+    },
+    {
+      "nom": "Punto tocado en el suelo (3D)",
+      "schema": "<b>Entradas:</b> Da, Altura del suelo (cm)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cable verde: el punto del suelo que toca el dedo en la escena 3D (x, y o z, en cm). Por ejemplo: «Deslizar hacia» ese punto para ir donde tocas, o poner una torre ahí.",
+      "next": true
+    },
+    {
+      "nom": "Valor 3D de un objeto",
+      "schema": "<b>Entradas:</b> Objeto, Da",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cable verde: un valor propio del 3D. Velocidad (m/s); velocidad hacia arriba (negativa cuando cae); en el suelo (1 = sí, 0 = no); inclinaciones en grados. En una fórmula: Heros.vitesse3d, Heros.vitesseHaut, Heros.auSol, Heros.rotationX, Heros.rotationZ.",
+      "next": true
+    },
+    {
+      "nom": "Ángulo hacia un objeto (3D)",
+      "schema": "<b>Entradas:</b> Objeto A, Objeto B",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cable verde: el ángulo (en grados) que debe tomar el objeto para mirar al objeto B, sobre el suelo. Conéctalo en la casilla «Girar sobre sí mismo» de «Girar (3D)» (Poner en); o para compararlo con la rotación del objeto. En una fórmula: angle3d(Garde, Heros).",
+      "next": true
+    },
+    {
+      "nom": "Para cada objeto cercano (3D)",
+      "schema": "<b>Entradas:</b> Objeto, Radio (metros), Etiqueta (vacío = todos los objetos)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Hace la rama «Para cada uno» una vez por cada objeto a menos de «Radio» metros del objeto, del más cercano al más lejano: se convierte en el objeto implicado. Luego la rama «Terminado». Por ejemplo: una bomba que quita vida a todos los enemigos de alrededor, un imán que atrae las monedas cercanas. La variable nombre_proches dice cuántos hay.",
+      "next": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "categorie": "Quebra-cabeças e cartas",
+  "noeuds": [
+    {
+      "nom": "Preencher a grade",
+      "schema": "<b>Entradas:</b> Objeto, Colunas, Linhas, Objetos modelo (nomes separados por vírgulas)",
+      "role": "Divide o objeto A (o tabuleiro) em colunas e linhas e coloca em cada casa uma cópia de um objeto modelo sorteado (pelo menos 3 modelos, nomes separados por vírgulas). Nunca há alinhamento no início, e as peças caem de cima. Use antes de “Jogar na grade (alinhar 3)”.",
+      "exemple": "no início, uma grade 8 x 8 de doces “red, orange, yellow, green, blue, pink”."
+    },
+    {
+      "nom": "Ligar os pontos",
+      "schema": "<b>Entradas:</b> Objeto, Colunas, Linhas, Tag dos pontos, Espessura do fio (% da casa), Dedo: X, Dedo: Y &nbsp;→&nbsp; <b>Saídas:</b> Par ligado / Concluído",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Jogo de fios para ligar (coloque sob “Dedo pressionado”): a grade = o objeto escolhido, dividido em colunas x linhas; os pontos = objetos com a tag escolhida, a variável “couleur” (#rrggbb) forma os pares. O dedo puxa um fio de casa em casa de um ponto até o seu gêmeo; voltar encurta o fio; passar sobre outro fio o corta. Saídas “Par ligado” e “Tudo ligado”; variáveis “fils_relies” e “cases_remplies” (%). Exemplo: Dedo pressionado -> Ligar os pontos (Grade, 5 x 5) -> Tudo ligado -> próximo nível.",
+      "next": true
+    },
+    {
+      "nom": "Jogar na grade (alinhar 3)",
+      "schema": "<b>Entradas:</b> Objeto, Posição X do dedo, Posição Y do dedo &nbsp;→&nbsp; <b>Saídas:</b> Para cada peça alinhada / Jogada concluída / Troca recusada",
+      "role": "O coração de um jogo de “alinhar 3” (estilo Candy Crush), para colocar sob “Dedo pressionado”. Tocar uma peça a escolhe; tocar a vizinha (ou deslizar o dedo até ela) troca as duas. A troca só fica se alinhar 3 ou mais peças iguais; senão elas voltam (“Troca recusada”). Cada peça alinhada dispara “Para cada peça alinhada” (o objeto envolvido é a peça) e depois some; as peças caem, chegam novas e os combos acontecem sozinhos. Quando tudo fica parado: “Jogada concluída”. Sem jogada possível, a grade se embaralha sozinha.",
+      "exemple": "“Para cada peça alinhada”: +10 pontos e brilhos na peça; “Jogada concluída”: uma jogada a menos."
+    },
+    {
+      "nom": "Embaralhar a grade",
+      "schema": "<b>Entrada:</b> Objeto",
+      "role": "Troca de lugar todas as peças da grade do objeto A, sem criar alinhamento e mantendo pelo menos uma jogada possível.",
+      "exemple": "um botão “Embaralhar” quando o jogador está travado."
+    },
+    {
+      "nom": "Comprar cartas",
+      "schema": "<b>Entradas:</b> Tag do baralho, Tag da mão, Cartas na mão (completar até), Centro da fileira: X, Centro da fileira: Y, Espaço entre as cartas (pixels)",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Completa a mão: pega cartas ao acaso do baralho (objetos com a tag do baralho) até ter o número desejado na mão, dá a elas a tag da mão, mostra-as e alinha-as ordenadas por valor. Cada carta pode ter uma variável “valeur” (2 a 14, o Ás vale 14) e uma variável “couleur”. Exemplo: no início e após cada mão jogada, “Comprar cartas” (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Arrumar as cartas",
+      "schema": "<b>Entradas:</b> Tag das cartas, Centro da fileira: X, Centro da fileira: Y, Espaço entre as cartas (pixels), Tag das cartas levantadas (escolhidas), Altura das cartas levantadas (pixels)",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Alinha suavemente os objetos de uma tag numa fileira centrada, ordenados pela variável “valeur”. Os que também têm a tag das cartas levantadas (“choisie”) ficam um pouco mais acima. Exemplo: depois de tocar numa carta (ela ganha ou perde a tag “choisie”), “Arrumar as cartas” (main) levanta-a ou abaixa-a.",
+      "next": true
+    },
+    {
+      "nom": "Combinação de cartas (pôquer)",
+      "schema": "<b>Entrada:</b> Tag das cartas a verificar &nbsp;→&nbsp; <b>Saídas:</b> Carta alta / Par / Dois pares / Trinca / Sequência / Flush / Full house / Quadra / Straight flush / Nenhuma carta / Depois",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Olha as cartas de uma tag (variáveis “valeur” de 2 a 14 e “couleur”) e sai pela saída da combinação de pôquer: Carta alta, Par, Dois pares, Trinca, Sequência, Flush, Full house, Quadra, Straight flush (sequência e flush pedem 5 cartas). Também escreve variáveis: “combinaison” (o nome), “cartes_jetons” (2 a 10 = o valor, Valete / Dama / Rei = 10, Ás = 11) e “cartes_nombre”. Exemplo: botão “Jogar” -> Combinação (choisie) -> Par -> Modificar variável (mult, 2).",
+      "next": true
+    },
+    {
+      "nom": "Embaralhar os lugares",
+      "schema": "<b>Entrada:</b> Objeto",
+      "role": "Troca ao acaso os lugares de todos os objetos com a tag escolhida (Objeto A = “# tag”). Os objetos filhos os acompanham.",
+      "exemple": "embaralhar as cartas de um jogo da memória no início, ou os copos de um jogo de copinhos."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "categorie": "Rätsel und Karten",
+  "noeuds": [
+    {
+      "nom": "Raster füllen",
+      "schema": "<b>Eingänge:</b> Objekt, Spalten, Zeilen, Vorlage-Objekte (Namen mit Kommas getrennt)",
+      "role": "Teilt Objekt A (das Spielbrett) in Spalten und Zeilen und legt in jedes Feld eine Kopie eines zufällig gewählten Vorlage-Objekts (mindestens 3 Vorlagen, Namen mit Kommas getrennt). Am Anfang gibt es nie eine Reihe, und die Teile fallen von oben herein. Vor „Auf dem Raster spielen (3 in einer Reihe)“ verwenden.",
+      "exemple": "beim Start ein 8 x 8-Raster aus Bonbons „red, orange, yellow, green, blue, pink“."
+    },
+    {
+      "nom": "Punkte verbinden",
+      "schema": "<b>Eingänge:</b> Objekt, Spalten, Zeilen, Tag der Punkte, Fadenstärke (% des Feldes), Finger: X, Finger: Y &nbsp;→&nbsp; <b>Ausgänge:</b> Paar verbunden / Fertig",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Fäden-Verbindungsspiel (unter „Finger gedrückt“ setzen): das Raster = das gewählte Objekt, in Spalten x Zeilen geteilt; die Punkte = Objekte mit dem gewählten Tag, ihre Variable „couleur“ (#rrggbb) bildet die Paare. Der Finger zieht einen Faden Feld für Feld von einem Punkt zu seinem Zwilling; zurückgehen kürzt den Faden; über einen anderen Faden fahren schneidet ihn. Ausgänge „Paar verbunden“ und „Alles verbunden“; Variablen „fils_relies“ und „cases_remplies“ (%). Beispiel: Finger gedrückt -> Punkte verbinden (Raster, 5 x 5) -> Alles verbunden -> nächstes Level.",
+      "next": true
+    },
+    {
+      "nom": "Auf dem Raster spielen (3 in einer Reihe)",
+      "schema": "<b>Eingänge:</b> Objekt, Finger-X-Position, Finger-Y-Position &nbsp;→&nbsp; <b>Ausgänge:</b> Für jedes passende Teil / Zug beendet / Tausch abgelehnt",
+      "role": "Das Herz eines „3 in einer Reihe“-Spiels (wie Candy Crush), unter „Finger gedrückt“ zu setzen. Ein Teil antippen wählt es aus, das Nachbarteil antippen (oder den Finger dorthin ziehen) tauscht sie. Der Tausch bleibt nur, wenn 3 oder mehr gleiche Teile in einer Reihe sind; sonst gehen sie zurück („Tausch abgelehnt“). Jedes passende Teil startet „Für jedes passende Teil“ (das beteiligte Objekt ist das Teil) und verschwindet dann; Teile fallen nach, neue kommen, und Kombos laufen von selbst. Wenn alles ruhig ist: „Zug beendet“. Ohne möglichen Zug mischt sich das Raster selbst.",
+      "exemple": "„Für jedes passende Teil“: +10 Punkte und Funken auf dem Teil; „Zug beendet“: ein Zug weniger."
+    },
+    {
+      "nom": "Raster mischen",
+      "schema": "<b>Eingang:</b> Objekt",
+      "role": "Verteilt alle Teile im Raster von Objekt A neu, ohne eine Reihe zu bilden und mit mindestens einem möglichen Zug.",
+      "exemple": "ein „Mischen“-Knopf, wenn der Spieler feststeckt."
+    },
+    {
+      "nom": "Karten ziehen",
+      "schema": "<b>Eingänge:</b> Tag des Stapels, Tag der Hand, Karten auf der Hand (auffüllen bis), Mitte der Reihe: X, Mitte der Reihe: Y, Abstand zwischen den Karten (Pixel)",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Füllt die Hand auf: nimmt zufällige Karten aus dem Stapel (Objekte mit dem Stapel-Tag), bis die Hand die gewünschte Anzahl hat, gibt ihnen stattdessen den Hand-Tag, zeigt sie und legt sie nach Wert sortiert in eine Reihe. Jede Karte kann eine Variable „valeur“ (2 bis 14, Ass = 14) und eine Variable „couleur“ haben. Beispiel: zu Beginn und nach jeder gespielten Hand „Karten ziehen“ (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Karten anordnen",
+      "schema": "<b>Eingänge:</b> Tag der Karten, Mitte der Reihe: X, Mitte der Reihe: Y, Abstand zwischen den Karten (Pixel), Tag der angehobenen (gewählten) Karten, Höhe der angehobenen Karten (Pixel)",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Reiht die Objekte eines Tags sanft in einer zentrierten Reihe auf, sortiert nach ihrer Variable „valeur“. Objekte, die auch den Tag der angehobenen Karten („choisie“) haben, liegen etwas höher. Beispiel: nach dem Antippen einer Karte (sie bekommt oder verliert den Tag „choisie“) hebt oder senkt „Karten anordnen“ (main) sie.",
+      "next": true
+    },
+    {
+      "nom": "Kartenkombination (Poker)",
+      "schema": "<b>Eingang:</b> Tag der zu prüfenden Karten &nbsp;→&nbsp; <b>Ausgänge:</b> Höchste Karte / Paar / Zwei Paare / Drilling / Straße / Flush / Full House / Vierling / Straight Flush / Keine Karte / Danach",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Schaut sich die Karten eines Tags an (Variablen „valeur“ 2 bis 14 und „couleur“) und geht über den Ausgang ihrer Poker-Kombination weiter: Höchste Karte, Paar, Zwei Paare, Drilling, Straße, Flush, Full House, Vierling, Straight Flush (Straße und Flush brauchen 5 Karten). Es schreibt auch Variablen: „combinaison“ (ihr Name), „cartes_jetons“ (2 bis 10 = ihr Wert, Bube / Dame / König = 10, Ass = 11) und „cartes_nombre“. Beispiel: Knopf „Spielen“ -> Kombination (choisie) -> Paar -> Variable ändern (mult, 2).",
+      "next": true
+    },
+    {
+      "nom": "Plätze mischen",
+      "schema": "<b>Eingang:</b> Objekt",
+      "role": "Vertauscht zufällig die Plätze aller Objekte mit dem gewählten Tag (Objekt A = „# Tag“). Ihre Kindobjekte folgen ihnen.",
+      "exemple": "die Karten eines Memory-Spiels zu Beginn mischen oder die Becher eines Hütchenspiels."
+    }
+  ]
+}

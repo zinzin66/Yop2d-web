@@ -1,0 +1,88 @@
+{
+  "categorie": "Oggetti (creare, distruggere, sparare)",
+  "noeuds": [
+    {
+      "nom": "Modifica una proprietà",
+      "schema": "<b>Ingressi:</b> Oggetto, Proprietà, Valore",
+      "role": "Cambia una proprietà dell'oggetto scelta da un elenco (x, y, rotazione, opacità, testo…).",
+      "exemple": "impostare la rotazione di una lancetta a =temps * 90."
+    },
+    {
+      "nom": "Dare un tag (famiglia di oggetti)",
+      "schema": "<b>Ingressi:</b> Oggetto, Tag",
+      "role": "Dà un nuovo tag (etichetta) all'oggetto.",
+      "exemple": "un nemico sconfitto prende il tag «innocuo»."
+    },
+    {
+      "nom": "Distruggi Oggetto",
+      "schema": "<b>Ingresso:</b> Oggetto",
+      "role": "Elimina l'oggetto scelto dalla scena.",
+      "exemple": "scegliere «Oggetto Implicato» per distruggere la moneta appena toccata dal giocatore."
+    },
+    {
+      "nom": "Distruggi tramite Tag",
+      "schema": "<b>Ingresso:</b> Tag da distruggere",
+      "role": "Elimina tutti gli oggetti con questo tag.",
+      "exemple": "una bomba distrugge tutti gli oggetti «Nemico»."
+    },
+    {
+      "nom": "Genera clone (Spawner)",
+      "schema": "<b>Ingressi:</b> Oggetto A, Oggetto B",
+      "role": "Crea una copia dell'oggetto B (il modello) al posto dell'oggetto A (il punto di comparsa).",
+      "exemple": "un cannone (A) che fa apparire palle (B)."
+    },
+    {
+      "nom": "Blocca / sblocca l'oggetto",
+      "schema": "<b>Ingressi:</b> Oggetto, Bloccato (sì / no)",
+      "role": "Blocca o sblocca l'oggetto nell'editor (il lucchetto). Non ha alcun effetto durante il gioco: per impedire di trascinare un oggetto, usa «Cambia il comportamento»."
+    },
+    {
+      "nom": "Collega due oggetti",
+      "schema": "<b>Ingressi:</b> Oggetto A, Oggetto B",
+      "role": "Attacca l'oggetto A (il figlio) all'oggetto B (il genitore): A segue B quando si muove.",
+      "exemple": "una spada che segue la mano del personaggio."
+    },
+    {
+      "nom": "Crea una copia dell'oggetto",
+      "schema": "<b>Ingressi:</b> Oggetto B, Posizione X, Posizione Y",
+      "role": "Crea una copia dell'oggetto B (il modello) alla posizione X, Y. La copia diventa l'«Oggetto Implicato».",
+      "exemple": "far cadere un sasso in una posizione a caso: X = random(0, 800)."
+    },
+    {
+      "nom": "Spara un oggetto",
+      "schema": "<b>Ingressi:</b> Oggetto A, Oggetto B, Nome del modello, Direzione, Velocità, Distruggi fuori dallo schermo (sì / no), Durata del colpo (secondi, 0 = illimitata)",
+      "role": "Crea un proiettile (l'oggetto indicato in «Nome del modello») nel punto dell'oggetto A e lo lancia alla velocità scelta: 0°, 90°, 180°, 270°, verso l'oggetto B («Verso il bersaglio») o secondo l'angolo di A.",
+      "exemple": "un'astronave che spara laser verso l'alto (270)."
+    },
+    {
+      "nom": "Lanciare un missile guidato (curva)",
+      "schema": "<b>Ingressi:</b> Oggetto A, Oggetto B, Nome del modello (immagine verso destra), Direzione iniziale (0 = destra, 90 = giù, 180 = sinistra, 270 = su), Velocità, Virata: gradi per passo (piccolo = curva ampia), Attesa prima di mirare (secondi), Durata (secondi, 0 = senza fine)",
+      "role": "Lancia un missile che parte in una direzione e poi gira piano piano verso il bersaglio: descrive una vera curva. «Oggetto A» è chi spara, «Oggetto B» il bersaglio da seguire. Il modello è un oggetto nascosto con l'immagine rivolta a destra. Una «Curva» piccola dà un arco ampio; quando finisce la durata, un missile che non ha colpito nulla esplode.",
+      "exemple": "un nemico lancia un missile verso la nave: oggetto A = il nemico, oggetto B = la nave, durata 3 secondi."
+    },
+    {
+      "nom": "Distruggere l'oggetto dopo un ritardo (secondi)",
+      "schema": "<b>Ingressi:</b> Oggetto, Ritardo (secondi)",
+      "role": "Elimina l'oggetto scelto dopo un ritardo (in secondi). Utile per far sparire un'esplosione quando la sua animazione è finita.",
+      "exemple": "dopo «Genera clone (Spawner)» e «Riproduci animazione», l'immagine dell'esplosione viene distrutta 0,4 secondi dopo."
+    },
+    {
+      "nom": "Imposta Progresso",
+      "schema": "<b>Ingressi:</b> Oggetto, Nuovo progresso",
+      "role": "Regola il riempimento di una barra di avanzamento, tra il suo minimo e il suo massimo.",
+      "exemple": "«Nuovo progresso» = vie, per una barra della vita."
+    },
+    {
+      "nom": "Crea oggetto",
+      "schema": "<b>Ingressi:</b> Oggetto, Posizione X, Posizione Y",
+      "role": "Crea una copia dell'oggetto scelto (il modello) alla posizione X, Y.",
+      "exemple": "aggiungere una cassa in un punto preciso."
+    },
+    {
+      "nom": "Togli punti vita",
+      "schema": "<b>Ingressi:</b> Oggetto, Punti tolti (negativo = curare), Sparisce a zero",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Toglie punti vita all'oggetto (impostazione «Punti vita» del suo Ispettore). A zero parte l'evento «Quando un oggetto non ha più vita», poi l'oggetto sparisce (salvo «Sparisce a zero» = no). Un numero negativo cura. Esempio: «Se # proiettile tocca # nemico» -> Togli punti vita (Oggetto coinvolto, 1).",
+      "next": true
+    }
+  ]
+}

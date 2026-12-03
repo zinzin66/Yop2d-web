@@ -1,0 +1,65 @@
+{
+  "categorie": "Partículas y luces",
+  "noeuds": [
+    {
+      "nom": "Efecto de partículas",
+      "schema": "<b>Entradas:</b> Objeto, Modelo, Cantidad (0 = la del modelo), Color (vacío = el del modelo), Tamaño (1 = normal), Imagen (vacío = formas del modelo)",
+      "role": "Lanza una ráfaga de partículas sobre el objeto: explosión, chispas, polvo, humo, fuego, lluvia, nieve, confeti, estela, estela larga, hiperespacio o líneas de velocidad. Cantidad, color y tamaño ajustables. Con una imagen (ajuste «Imagen»), cada partícula se convierte en esa imagen: una explosión dibujada, una estrella, una hoja…",
+      "exemple": "un enemigo alcanzado explota en magenta: modelo Explosión, color #FF40D0."
+    },
+    {
+      "nom": "Encender / apagar partículas",
+      "schema": "<b>Entradas:</b> Objeto, Estado",
+      "role": "Enciende o apaga un objeto «Partículas»: emite sin parar o se detiene (las partículas ya lanzadas terminan su vida).",
+      "exemple": "encender el reactor cuando la nave avanza."
+    },
+    {
+      "nom": "Ráfaga de partículas",
+      "schema": "<b>Entradas:</b> Objeto, Número de partículas",
+      "role": "Lanza de golpe varias partículas desde un objeto «Partículas», con sus ajustes (modelo, color, tamaño).",
+      "exemple": "80 confetis al ganar el nivel."
+    },
+    {
+      "nom": "Cambiar el modelo de partículas",
+      "schema": "<b>Entradas:</b> Objeto, Modelo",
+      "role": "Cambia el modelo de un objeto «Partículas» durante el juego.",
+      "exemple": "un fuego que se convierte en humo al apagarlo."
+    },
+    {
+      "nom": "Electrocución",
+      "schema": "<b>Entradas:</b> Objeto, Color de los rayos, Duración (segundos, 0 = sin fin), Intensidad (0 = detener, 1 a 3)",
+      "role": "Rayos chisporrotean alrededor del objeto: parpadea con el color del rayo, tiembla y suelta chispas. Duración 0 = sin fin (valla eléctrica); intensidad 0 = detener.",
+      "exemple": "el mago toca una trampa: «Electrocución» sobre el mago (1 segundo), «Esperar» 1 segundo y luego «Reiniciar la escena»."
+    },
+    {
+      "nom": "Oscuridad y ambiente de luz",
+      "schema": "<b>Entradas:</b> Color de la noche, Oscuridad (%, 0 = pleno día, 100 = casi negro total), Cambia en (segundos: 30 = un atardecer)",
+      "role": "Oscurece todo el juego (bajo los botones y la puntuación) con el color que elijas. Oscuridad 0 = pleno día, 100 = negro total, salvo alrededor de las fuentes de luz. El nivel y el color cambian suavemente: con 30 segundos se pasa del día al crepúsculo naranja y luego a la noche azul, como una puesta de sol.",
+      "exemple": "una puesta de sol: «Oscuridad y ambiente de luz» naranja, oscuridad 40, en 6 segundos; «Esperar» 6 segundos; luego «Oscuridad y ambiente de luz» azul noche, oscuridad 90, en 6 segundos."
+    },
+    {
+      "nom": "Ciclo de día y noche",
+      "schema": "<b>Entradas:</b> Duración de un día completo (segundos, 0 = detener), Empezamos en…, Repetir sin fin (sí) o un solo día (no)",
+      "role": "Hace pasar todo el juego del día al atardecer naranja, a la noche azul, al amanecer y otra vez al día, solo. Eliges la duración de un día completo (de 30 a 120 segundos para un juego vivo), el momento de inicio y si el ciclo se repite sin fin. Con el juego en pausa el ciclo se congela. Duración 0 = detener el ciclo (el cielo se queda como está). Un ajuste manual con «Oscuridad y ambiente de luz» toma el control. Tus luces («Fuente de luz (antorcha, farol…)») siguen encendidas: se ven mejor de noche.",
+      "exemple": "un mundo vivo: al empezar, «Ciclo de día y noche» con 90 segundos, inicio «Pleno día», en bucle."
+    },
+    {
+      "nom": "Fuente de luz (antorcha, farol…)",
+      "schema": "<b>Entradas:</b> Objeto, Color de la luz, Radio (píxeles: distancia desde el centro), Iluminación (%, 100 = normal, 200 = muy fuerte), Resplandor de color (%, 0 = ninguno, 200 = muy fuerte), Parpadeo, Encendido, Desplazamiento horizontal (píxeles), Desplazamiento vertical (píxeles, negativo = arriba)",
+      "role": "Une una luz al objeto: lo sigue cuando se mueve (antorcha de un personaje, farol, fuego…), aunque el objeto sea hijo de otro. Ajustes: color, radio en píxeles (distancia al centro), iluminación (100 = normal, hasta 300: más fuerte y más lejos), resplandor de color (0 = ninguno), parpadeo (ninguno, vela, antorcha, parpadea) y desplazamiento. Una luz por objeto, 8 como máximo a la vez. Atraviesa la oscuridad de «Oscuridad y ambiente de luz»; sin oscuridad solo añade su resplandor. Ajuste «Encendido»: «Solo cuando oscurece» enciende la luz sola al caer la noche (ideal con «Ciclo de día y noche»).",
+      "exemple": "la antorcha de un personaje: sobre un objeto «farol» hijo del héroe, radio 360, parpadeo «antorcha»."
+    },
+    {
+      "nom": "Apagar la luz del objeto",
+      "schema": "<b>Entrada:</b> Objeto",
+      "role": "Apaga la luz unida al objeto. Para encenderla de nuevo, usa otra vez «Fuente de luz (antorcha, farol…)».",
+      "exemple": "un botón «Farol» apaga la luz del héroe."
+    },
+    {
+      "nom": "Estela del objeto",
+      "schema": "<b>Entradas:</b> Objeto, Modelo, Color (vacío = el del modelo), Tamaño (1 = normal)",
+      "role": "El objeto deja una estela de partículas detrás al moverse (modelo, color y tamaño a elegir). Puesta en el modelo de un disparo, cada disparo la hereda. Modelo «Ninguno» para quitarla.",
+      "exemple": "disparos que dejan una estela luminosa: objetivo = el modelo del disparo, modelo Estela."
+    }
+  ]
+}

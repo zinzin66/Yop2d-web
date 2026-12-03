@@ -1,0 +1,59 @@
+{
+  "categorie": "Effets d'écran et transitions",
+  "noeuds": [
+    {
+      "nom": "Flash de l'écran",
+      "schema": "<b>Entrées :</b> Couleur, Intensité (%, 0 = aucune), Durée (secondes)",
+      "role": "Fait un éclair de couleur sur tout l'écran, qui s'efface en quelques instants (intensité en %, durée en secondes).",
+      "exemple": "un flash rouge de 0,5 seconde quand le joueur est touché."
+    },
+    {
+      "nom": "Teinte de l'écran",
+      "schema": "<b>Entrées :</b> Couleur, Intensité (%, 0 = aucune), Transition (secondes)",
+      "role": "Pose une couleur sur tout le jeu (sous le HUD), avec une transition douce. Intensité 0 pour l'enlever.",
+      "exemple": "la nuit tombe : bleu foncé, intensité 55, transition 2 secondes."
+    },
+    {
+      "nom": "Bords assombris",
+      "schema": "<b>Entrées :</b> Couleur, Intensité (%, 0 = aucune), Transition (secondes)",
+      "role": "Assombrit doucement les bords de l'écran, comme au cinéma (sous le HUD). Intensité 0 pour l'enlever.",
+      "exemple": "une ambiance angoissante dans une grotte : intensité 75."
+    },
+    {
+      "nom": "Fondu de l'écran",
+      "schema": "<b>Entrées :</b> Sens, Couleur, Durée (secondes)",
+      "role": "Fait disparaître tout l'écran vers une couleur, ou le fait réapparaître depuis elle. Le fondu continue d'une scène à l'autre.",
+      "exemple": "« Fondu de l'écran » (disparaître), « Attendre » 1 seconde, « Changer de scène », puis « Fondu de l'écran » (apparaître) au démarrage du niveau suivant."
+    },
+    {
+      "nom": "Ambiance (pluie, neige, nuit…)",
+      "schema": "<b>Entrées :</b> Ce qui tombe ou vole, Lumière, Force, Sons d'ambiance (pluie, vent, tonnerre…), Arrive en (secondes)",
+      "role": "Met une ambiance sur tout l'écran, qui reste jusqu'au prochain nœud Ambiance : ce qui tombe ou vole (pluie, orage avec éclairs, neige, pétales, feuilles, lucioles, cœurs, bulles, brume) et une lumière (nuit, coucher de soleil, souvenir, rêve, peur, sombre). L'ancienne s'efface pendant que la nouvelle arrive.",
+      "exemple": "après le choix « Partir », orage et lumière de nuit ; « aucune » et « normale » enlèvent tout."
+    },
+    {
+      "nom": "Transition de l'écran (rond, étoile…)",
+      "schema": "<b>Entrées :</b> Forme, Sens, Couleur, Durée (secondes), Centre : objet (nom ; rond, étoile, losange, cœur, héros) &nbsp;→&nbsp; <b>Sorties :</b> Suivant / Tout de suite",
+      "role": "Couvre ou découvre l'écran avec une forme (19 au choix : rond, étoile, cœur, rideau, horloge, damier, tourbillon…). « Fermer » couvre l'écran et il reste couvert ; « Ouvrir » le découvre. « Suivant » part quand c'est fini, « Tout de suite » part aussitôt.",
+      "exemple": "rond qui se ferme → « Changer de scène » → rond qui s'ouvre. Pour changer de scène en une seule étape : « Changer de scène avec transition »."
+    },
+    {
+      "nom": "Filtre d'écran",
+      "schema": "<b>Entrées :</b> Filtre, Force (%), Apparition (secondes), Durée (secondes, 0 = sans fin), Garder dans la scène suivante, Filtrer aussi les boutons et textes (HUD), Lampe torche : objet éclairé (nom ; vide = celui que suit la caméra), Lampe torche : taille de la lumière (%) &nbsp;→&nbsp; <b>Sorties :</b> Ensuite / Quand c'est fini",
+      "role": "Donne un « look » à tout le jeu, boutons et textes compris : télé, VHS, noir et blanc, sous l'eau, cauchemar, lampe torche… 32 filtres au choix. Il apparaît doucement, reste le temps voulu (0 = jusqu'à ce qu'on l'arrête) et peut continuer dans la scène suivante. « Ensuite » part tout de suite, « Quand c'est fini » à la fin de la durée.",
+      "exemple": "le héros est touché : filtre « Blessé » pendant 2 secondes ; ou « Lampe torche » dans une grotte."
+    },
+    {
+      "nom": "Arrêter le filtre",
+      "schema": "<b>Entrée :</b> Disparition (secondes) &nbsp;→&nbsp; <b>Sorties :</b> Ensuite / Quand c'est fini",
+      "role": "Fait disparaître en douceur le filtre d'écran en cours. « Ensuite » part tout de suite, « Quand c'est fini » quand le filtre a disparu.",
+      "exemple": "le héros sort de la grotte : arrêter la lampe torche en 1 seconde."
+    },
+    {
+      "nom": "Changer de scène avec transition",
+      "schema": "<b>Entrées :</b> Scène, Forme, Couleur, Fermeture (secondes), Pause écran fermé (secondes), Ouverture (secondes), Forme pour rouvrir, Centre : objet (nom ; rond, étoile, losange, cœur, héros) &nbsp;→&nbsp; <b>Sortie :</b> aucune (fin du script)",
+      "role": "Change de scène avec une transition : l'écran se couvre avec une forme (rond, étoile, cœur, rideau, tourbillon… 19 formes), la nouvelle scène arrive, puis l'écran se rouvre. Il n'y a pas de sortie : la suite se règle dans « Au démarrage » de la nouvelle scène.",
+      "exemple": "on touche la porte : passer à la scène « Maison » avec un rond qui se ferme sur le héros."
+    }
+  ]
+}
