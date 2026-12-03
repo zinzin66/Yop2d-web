@@ -50,6 +50,40 @@
       "exemple": "graveto + pano = tocha."
     },
     {
+      "nom": "Salvar estado",
+      "role": "Guarda o estado da cena (objetos e variáveis) e as variáveis globais, como um ponto de salvamento.",
+      "exemple": "uma bandeira de checkpoint no meio da fase."
+    },
+    {
+      "nom": "Restaurar estado",
+      "role": "Deixa a cena como estava no último “Salvar estado”. Se ainda não houver salvamento, nada muda.",
+      "exemple": "voltar ao checkpoint depois de uma queda."
+    },
+    {
+      "nom": "Salvar variáveis em um arquivo",
+      "schema": "<b>Entradas:</b> Nome do salvamento, Variáveis (vazio = todas), Também as variáveis dos objetos (vida, ataque…)",
+      "role": "Escreve os valores das suas variáveis (globais e da cena) em um arquivo no aparelho: elas continuam lá quando o jogador fechar e reabrir o jogo. “Nome do salvamento” permite ter vários jogos. Deixe “Variáveis” vazio para guardar tudo, ou escreva nomes separados por vírgulas (pontos, vidas). Ao contrário de “Salvar estado”, sobrevive ao fechamento do jogo.",
+      "exemple": "Quando o jogador ganha um ponto: “Adicionar à Variável” em “score” e depois “Salvar variáveis em um arquivo”. A pontuação é gravada no arquivo a cada ponto."
+    },
+    {
+      "nom": "Carregar variáveis de um arquivo",
+      "schema": "<b>Entradas:</b> Nome do salvamento, Variáveis (vazio = todas), Também as variáveis dos objetos (vida, ataque…) &nbsp;→&nbsp; <b>Saídas:</b> Carregado / Sem salvamento",
+      "role": "Recupera os valores escritos por “Salvar variáveis em um arquivo” (mesmo nome de salvamento). Cada variável que ainda existe volta ao seu valor. Saída “Carregado” se deu certo, “Sem salvamento” no primeiro jogo. Costuma ficar logo depois de “Ao iniciar”.",
+      "exemple": "Logo depois de “Ao Iniciar”: “Carregar variáveis de um arquivo” e depois “Modificar uma propriedade” para mostrar a pontuação recuperada."
+    },
+    {
+      "nom": "Apagar um salvamento",
+      "schema": "<b>Entrada:</b> Nome do salvamento (* = todos)",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Apaga um salvamento escrito por “Salvar variáveis em um arquivo” (mesmo “Nome do salvamento”). Útil para “Novo jogo” ou para apagar os dados do jogador. Escreva * no lugar do nome para apagar TODOS os salvamentos deste jogo. Se não existir, nada acontece.",
+      "next": true
+    },
+    {
+      "nom": "Se existe um salvamento",
+      "schema": "<b>Entrada:</b> Nome do salvamento &nbsp;→&nbsp; <b>Saídas:</b> Verdadeiro / Falso",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Diz se já existe um salvamento (mesmo “Nome do salvamento” de “Salvar variáveis em um arquivo”) sem carregar nada. Saída “Verdadeiro” se existir, “Falso” se não. Por exemplo, para mostrar ou esconder o botão “Continuar” de um menu.",
+      "next": true
+    },
+    {
       "nom": "Dar os valores de uma linha (tabela)",
       "schema": "<b>Entradas:</b> Objeto, Tabela de dados, Linha (vazio = o nome do objeto) &nbsp;→&nbsp; <b>Saídas:</b> Encontrado / Não encontrado",
       "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. O objeto recebe todos os valores de uma linha de uma tabela de dados (Adicionar → Ferramentas → Tabelas de dados): cada coluna vira uma variável do objeto, uma coluna de imagem muda sua imagem. Linha vazia: a linha com o nome do objeto (“Slime 2” pega “Slime”) ou uma de suas tags.",

@@ -1,0 +1,53 @@
+{
+  "categorie": "Puzzle e carte",
+  "noeuds": [
+    {
+      "nom": "Riempire la griglia",
+      "schema": "<b>Ingressi:</b> Oggetto, Colonne, Righe, Oggetti modello (nomi separati da virgole)",
+      "role": "Divide l'oggetto A (il tabellone) in colonne e righe e mette in ogni casella una copia di un oggetto modello scelto a caso (almeno 3 modelli, nomi separati da virgole). All'inizio non c'è mai un allineamento, e i pezzi cadono dall'alto. Da usare prima di «Giocare sulla griglia (allinea 3)».",
+      "exemple": "all'avvio, una griglia 8 x 8 di caramelle «red, orange, yellow, green, blue, pink»."
+    },
+    {
+      "nom": "Collegare i punti",
+      "schema": "<b>Ingressi:</b> Oggetto, Colonne, Righe, Tag dei punti, Spessore del filo (% della casella), Dito: X, Dito: Y &nbsp;→&nbsp; <b>Uscite:</b> Coppia collegata / Finito",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Gioco di fili da collegare (mettilo sotto «Dito premuto»): la griglia = l'oggetto scelto, diviso in colonne x righe; i punti = oggetti con il tag scelto, la loro variabile «couleur» (#rrggbb) forma le coppie. Il dito tira un filo di casella in casella da un punto al suo gemello; tornare indietro accorcia il filo; passare su un altro filo lo taglia. Uscite «Coppia collegata» e «Tutto collegato»; variabili «fils_relies» e «cases_remplies» (%). Esempio: Dito premuto -> Collegare i punti (Griglia, 5 x 5) -> Tutto collegato -> livello successivo.",
+      "next": true
+    },
+    {
+      "nom": "Giocare sulla griglia (allinea 3)",
+      "schema": "<b>Ingressi:</b> Oggetto, Posizione X del dito, Posizione Y del dito &nbsp;→&nbsp; <b>Uscite:</b> Per ogni pezzo allineato / Mossa terminata / Scambio rifiutato",
+      "role": "Il cuore di un gioco «allinea 3» (stile Candy Crush), da mettere sotto «Dito premuto». Toccare un pezzo lo sceglie, toccare il vicino (o far scorrere il dito verso di lui) li scambia. Lo scambio resta solo se allinea 3 o più pezzi uguali; altrimenti tornano indietro («Scambio rifiutato»). Ogni pezzo allineato avvia «Per ogni pezzo allineato» (l'oggetto coinvolto è il pezzo) e poi scompare; i pezzi cadono, ne arrivano di nuovi e le combo partono da sole. Quando tutto è fermo: «Mossa terminata». Senza mosse possibili, la griglia si mescola da sola.",
+      "exemple": "«Per ogni pezzo allineato»: +10 punti e scintille sul pezzo; «Mossa terminata»: una mossa in meno."
+    },
+    {
+      "nom": "Mescolare la griglia",
+      "schema": "<b>Ingresso:</b> Oggetto",
+      "role": "Cambia posto a tutti i pezzi della griglia dell'oggetto A, senza creare allineamenti e lasciando almeno una mossa possibile.",
+      "exemple": "un pulsante «Mescola» quando il giocatore è bloccato."
+    },
+    {
+      "nom": "Pescare carte",
+      "schema": "<b>Ingressi:</b> Tag del mazzo, Tag della mano, Carte in mano (completare fino a), Centro della fila: X, Centro della fila: Y, Distanza tra le carte (pixel)",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Completa la mano: prende carte a caso dal mazzo (oggetti con il tag del mazzo) finché la mano ha il numero voluto, dà loro il tag della mano, le mostra e le mette in fila ordinate per valore. Ogni carta può avere una variabile «valeur» (da 2 a 14, l'Asso vale 14) e una variabile «couleur». Esempio: all'inizio e dopo ogni mano giocata, «Pescare carte» (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Sistemare le carte",
+      "schema": "<b>Ingressi:</b> Tag delle carte, Centro della fila: X, Centro della fila: Y, Distanza tra le carte (pixel), Tag delle carte sollevate (scelte), Altezza delle carte sollevate (pixel)",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Allinea dolcemente gli oggetti di un tag in una fila centrata, ordinati per la loro variabile «valeur». Quelli che hanno anche il tag delle carte sollevate («choisie») stanno un po' più in alto. Esempio: dopo aver toccato una carta (riceve o perde il tag «choisie»), «Sistemare le carte» (main) la solleva o la abbassa.",
+      "next": true
+    },
+    {
+      "nom": "Combinazione di carte (poker)",
+      "schema": "<b>Ingresso:</b> Tag delle carte da guardare &nbsp;→&nbsp; <b>Uscite:</b> Carta alta / Coppia / Doppia coppia / Tris / Scala / Colore / Full / Poker / Scala colore / Nessuna carta / Poi",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Guarda le carte di un tag (variabili «valeur» da 2 a 14 e «couleur») ed esce dall'uscita della loro combinazione di poker: Carta alta, Coppia, Doppia coppia, Tris, Scala, Colore, Full, Poker, Scala colore (scala e colore richiedono 5 carte). Scrive anche delle variabili: «combinaison» (il nome), «cartes_jetons» (da 2 a 10 = il valore, Fante / Donna / Re = 10, Asso = 11) e «cartes_nombre». Esempio: pulsante «Gioca» -> Combinazione (choisie) -> Coppia -> Modifica variabile (mult, 2).",
+      "next": true
+    },
+    {
+      "nom": "Mescolare i posti",
+      "schema": "<b>Ingresso:</b> Oggetto",
+      "role": "Scambia a caso i posti di tutti gli oggetti con il tag scelto (Oggetto A = «# tag»). I loro oggetti figli li seguono.",
+      "exemple": "mescolare le carte di un memory all'inizio della partita, o i bicchieri del gioco delle tre carte."
+    }
+  ]
+}

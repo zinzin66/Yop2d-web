@@ -67,152 +67,10 @@
       "nouveau": "1262"
     },
     {
-      "nom": "Mensaje corto abajo de la pantalla",
-      "schema": "<b>Entrada:</b> Mensaje",
-      "role": "Muestra un mensajito en la parte baja de la pantalla durante unos segundos. Empieza por = para mostrar un cálculo.",
-      "exemple": "=\"Puntos: \" + score"
-    },
-    {
-      "nom": "Anotar en el registro (para depurar)",
-      "schema": "<b>Entrada:</b> Mensaje",
-      "role": "Escribe un mensaje en el registro del proyecto (archivo de diagnóstico), sin mostrar nada en el juego. Empieza por = para escribir un cálculo.",
-      "exemple": "=\"vida = \" + vie, para comprobar un valor durante una prueba."
-    },
-    {
-      "nom": "Fijar la cámara",
-      "schema": "<b>Entradas:</b> Objeto, Seguir en X (sí / no), Seguir en Y (sí / no), Paralaje solo en X (sí / no), Objeto más abajo en la pantalla (píxeles, 0 = centro, 300 = hacia abajo), Objeto más a la derecha en la pantalla (píxeles, 0 = centro, negativo = izquierda)",
-      "role": "La cámara sigue al objeto elegido. Puedes hacer que siga solo en horizontal o en vertical. Sin objeto, la cámara deja de seguir.",
-      "exemple": "seguir al jugador en un gran nivel de plataformas."
-    },
-    {
-      "nom": "Límites de la cámara",
-      "schema": "<b>Entradas:</b> X mínimo (borde izquierdo del nivel), X máximo (borde derecho), Y mínimo (arriba), Y máximo (abajo; todo a 0 = sin límites)",
-      "role": "Impide que la cámara salga de los bordes del nivel: nunca muestra el vacío de más allá. Todo a 0 = sin límites.",
-      "exemple": "nivel de 6480 píxeles de ancho: X mínimo 0, X máximo 6480, Y mínimo 0, Y máximo 1080, con «Fijar la cámara» sobre el jugador."
-    },
-    {
-      "nom": "Desplazar la cámara con el dedo",
-      "schema": "<b>Entradas:</b> Activado (sí / no), Desplazar de lado (sí / no), Desplazar arriba y abajo (sí / no)",
-      "role": "Activa (o corta) el desplazamiento de la pantalla con el dedo: al arrastrar en la escena se mueve la cámara. Un simple toque sigue siendo un toque (una torre, un botón). Los botones del HUD nunca desplazan. La cámara no sale de los límites fijados con «Límites de la cámara».",
-      "exemple": "Al empezar: Límites de la cámara (0, 3840, 0, 1080) y luego Desplazar la cámara con el dedo: el jugador arrastra un mapa de dos pantallas de ancho."
-    },
-    {
-      "nom": "Suavizado de cámara",
-      "schema": "<b>Entrada:</b> Velocidad de seguimiento (0.01 a 1)",
-      "role": "Ajusta la rapidez con la que la cámara alcanza al objeto seguido: 0.01 = muy suave, 1 = pegada al objeto.",
-      "exemple": "0.1 para una cámara suave que sigue con un ligero retraso."
-    },
-    {
-      "nom": "Destello de pantalla",
-      "schema": "<b>Entradas:</b> Color, Intensidad (%, 0 = ninguna), Duración (segundos)",
-      "role": "Hace un destello de color en toda la pantalla, que se desvanece en un instante (intensidad en %, duración en segundos).",
-      "exemple": "un destello rojo de 0,5 segundos cuando golpean al jugador."
-    },
-    {
-      "nom": "Tinte de pantalla",
-      "schema": "<b>Entradas:</b> Color, Intensidad (%, 0 = ninguna), Transición (segundos)",
-      "role": "Pone un color sobre todo el juego (bajo el HUD), con una transición suave. Intensidad 0 para quitarlo.",
-      "exemple": "cae la noche: azul oscuro, intensidad 55, transición de 2 segundos."
-    },
-    {
-      "nom": "Bordes oscurecidos",
-      "schema": "<b>Entradas:</b> Color, Intensidad (%, 0 = ninguna), Transición (segundos)",
-      "role": "Oscurece suavemente los bordes de la pantalla, como en el cine (bajo el HUD). Intensidad 0 para quitarlo.",
-      "exemple": "un ambiente inquietante en una cueva: intensidad 75."
-    },
-    {
-      "nom": "Fundido de pantalla",
-      "schema": "<b>Entradas:</b> Sentido, Color, Duración (segundos)",
-      "role": "Hace desaparecer toda la pantalla hacia un color, o la hace aparecer desde él. El fundido continúa de una escena a otra.",
-      "exemple": "«Fundido de pantalla» (desaparecer), «Esperar» 1 segundo, «Ir a la escena», y luego «Fundido de pantalla» (aparecer) al empezar el siguiente nivel."
-    },
-    {
-      "nom": "Ambiente (lluvia, nieve, noche…)",
-      "schema": "<b>Entradas:</b> Lo que cae o vuela, Luz, Fuerza, Sonidos de ambiente (lluvia, viento, truenos…), Llega en (segundos)",
-      "role": "Pone un ambiente en toda la pantalla, que se queda hasta el siguiente nodo Ambiente: lo que cae o vuela (lluvia, tormenta con rayos, nieve, pétalos, hojas, luciérnagas, corazones, burbujas, bruma) y una luz (noche, atardecer, recuerdo, sueño, miedo, oscuro). El anterior se borra mientras llega el nuevo.",
-      "exemple": "tras la elección «Irse», tormenta y luz de noche; «ninguna» y «normal» lo quitan todo."
-    },
-    {
-      "nom": "Hacer zoom en la pantalla",
-      "schema": "<b>Entradas:</b> Zoom (%, 100 = normal), Hacia, Duración (segundos)",
-      "role": "Agranda suavemente toda la pantalla del juego (la escena, o el decorado y los personajes de una historia) hacia el centro, la cara, un lado, arriba o abajo. 100 = volver a lo normal; el cuadro de diálogo y el HUD no se mueven.",
-      "exemple": "zoom 140 hacia la cara durante 2 segundos cuando Hana tiene miedo, luego zoom 100."
-    },
-    {
-      "nom": "Oscuridad y ambiente de luz",
-      "schema": "<b>Entradas:</b> Color de la noche, Oscuridad (%, 0 = pleno día, 100 = casi negro total), Cambia en (segundos: 30 = un atardecer)",
-      "role": "Oscurece todo el juego (bajo los botones y la puntuación) con el color que elijas. Oscuridad 0 = pleno día, 100 = negro total, salvo alrededor de las fuentes de luz. El nivel y el color cambian suavemente: con 30 segundos se pasa del día al crepúsculo naranja y luego a la noche azul, como una puesta de sol.",
-      "exemple": "una puesta de sol: «Oscuridad y ambiente de luz» naranja, oscuridad 40, en 6 segundos; «Esperar» 6 segundos; luego «Oscuridad y ambiente de luz» azul noche, oscuridad 90, en 6 segundos."
-    },
-    {
-      "nom": "Ciclo de día y noche",
-      "schema": "<b>Entradas:</b> Duración de un día completo (segundos, 0 = detener), Empezamos en…, Repetir sin fin (sí) o un solo día (no)",
-      "role": "Hace pasar todo el juego del día al atardecer naranja, a la noche azul, al amanecer y otra vez al día, solo. Eliges la duración de un día completo (de 30 a 120 segundos para un juego vivo), el momento de inicio y si el ciclo se repite sin fin. Con el juego en pausa el ciclo se congela. Duración 0 = detener el ciclo (el cielo se queda como está). Un ajuste manual con «Oscuridad y ambiente de luz» toma el control. Tus luces («Fuente de luz (antorcha, farol…)») siguen encendidas: se ven mejor de noche.",
-      "exemple": "un mundo vivo: al empezar, «Ciclo de día y noche» con 90 segundos, inicio «Pleno día», en bucle."
-    },
-    {
-      "nom": "Temblor de cámara",
-      "schema": "<b>Entradas:</b> Intensidad, Duración (milisegundos, 1000 = 1 s)",
-      "role": "Sacude la pantalla con la fuerza y la duración elegidas (en milisegundos).",
-      "exemple": "una explosión: intensidad 15, duración 400."
-    },
-    {
       "nom": "Vibración",
       "schema": "<b>Entrada:</b> Duración (milisegundos, 1000 = 1 s)",
       "role": "Hace vibrar el teléfono durante el tiempo elegido (en milisegundos). Sin vibrador, no pasa nada.",
       "exemple": "100 ms cuando golpean al jugador."
-    },
-    {
-      "nom": "Mostrar una ventana de alerta",
-      "schema": "<b>Entradas:</b> Título, Mensaje, Texto del botón, Pausar el juego mientras se muestra",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Muestra una ventana con un título, un mensaje y un botón (OK). El juego puede pausarse mientras tanto; lo siguiente empieza cuando el jugador toca el botón.",
-      "next": true
-    },
-    {
-      "nom": "Guardar estado",
-      "role": "Guarda el estado de la escena (objetos y variables) y las variables globales, como un punto de guardado.",
-      "exemple": "una bandera de checkpoint a mitad del nivel."
-    },
-    {
-      "nom": "Restaurar estado",
-      "role": "Deja la escena como en el último «Guardar estado». Si todavía no hay ninguno, no cambia nada.",
-      "exemple": "volver al checkpoint después de una caída."
-    },
-    {
-      "nom": "Guardar variables en un archivo",
-      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas), También las variables de los objetos (vida, ataque…)",
-      "role": "Escribe los valores de tus variables (globales y de la escena) en un archivo del dispositivo: seguirán ahí cuando el jugador cierre y vuelva a abrir el juego. «Nombre de la partida» permite tener varias partidas. Deja «Variables» vacío para guardarlo todo, o escribe nombres separados por comas (puntos, vidas). A diferencia de «Guardar estado», sobrevive al cierre del juego.",
-      "exemple": "Cuando el jugador gana un punto: «Añadir a Variable» sobre «score» y luego «Guardar variables en un archivo». La puntuación se escribe en el archivo con cada punto."
-    },
-    {
-      "nom": "Cargar variables desde un archivo",
-      "schema": "<b>Entradas:</b> Nombre de la partida, Variables (vacío = todas), También las variables de los objetos (vida, ataque…) &nbsp;→&nbsp; <b>Salidas:</b> Cargado / Sin partida guardada",
-      "role": "Recupera los valores escritos por «Guardar variables en un archivo» (mismo nombre de partida). Cada variable que aún existe recupera su valor. Salida «Cargado» si todo fue bien, «Sin partida guardada» en la primera partida. Suele ponerse justo después de «Al empezar».",
-      "exemple": "Justo después de «Al Iniciar»: «Cargar variables desde un archivo» y luego «Modificar una propiedad» para mostrar la puntuación recuperada."
-    },
-    {
-      "nom": "Borrar una partida guardada",
-      "schema": "<b>Entrada:</b> Nombre de la partida (* = todas)",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Borra una partida guardada con «Guardar variables en un archivo» (mismo «Nombre de la partida»). Útil para «Nueva partida» o para borrar los datos del jugador. Escribe * en lugar del nombre para borrar TODAS las partidas de este juego. Si no existe, no pasa nada.",
-      "next": true
-    },
-    {
-      "nom": "Si existe una partida guardada",
-      "schema": "<b>Entrada:</b> Nombre de la partida &nbsp;→&nbsp; <b>Salidas:</b> Verdadero / Falso",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Dice si ya existe una partida guardada (mismo «Nombre de la partida» que «Guardar variables en un archivo») sin cargar nada. Salida «Verdadero» si existe, «Falso» si no. Por ejemplo, para mostrar u ocultar el botón «Continuar» de un menú.",
-      "next": true
-    },
-    {
-      "nom": "Cambiar la calidad 3D",
-      "schema": "<b>Entrada:</b> Nivel",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cambia el nivel de calidad de las escenas 3D para el jugador (Bajo, Medio, Alto o Automático = tus ajustes), al instante y para sus próximas partidas. Conéctalo a los botones de tu menú de opciones.",
-      "next": true
-    },
-    {
-      "nom": "Cámara de cine (3D)",
-      "schema": "<b>Entradas:</b> Objeto, Duración (segundos), Distancia (metros), Altura (metros), El héroe espera",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Pequeña escena de cine: la cámara va a mirar el objeto elegido (una puerta que se abre, un jefe que llega) durante la duración y luego vuelve al héroe. Los nodos siguientes salen después. El héroe espera mientras tanto (salvo «El héroe espera» = no).",
-      "next": true
     },
     {
       "nom": "Activar / desactivar un elemento",
@@ -224,18 +82,6 @@
       "nom": "Cambiar las opciones de una lista",
       "schema": "<b>Entradas:</b> Objeto, Las opciones (separadas por comas), Opción mostrada (0 = la 1.ª, -1 = no cambia)",
       "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Reemplaza las opciones de una lista desplegable, opción única, pestañas, lista desplazable o inventario, y puede elegir cuál se muestra. Ejemplo: opciones «Espada, Arco, Bastón», opción mostrada 0.",
-      "next": true
-    },
-    {
-      "nom": "Ambiente 3D",
-      "schema": "<b>Entradas:</b> Momento del día, Niebla (0 a 100, vacío = sin cambio), Fuerza del sol (0 a 200, vacío = sin cambio)",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cambia el ambiente de la escena 3D durante el juego: momento del día (mañana, mediodía, tarde, noche), niebla, fuerza del sol. Por ejemplo: cae la noche cuando el héroe entra en el bosque. Los ajustes de la escena vuelven en la escena siguiente.",
-      "next": true
-    },
-    {
-      "nom": "Cámara 3D del héroe",
-      "schema": "<b>Entradas:</b> Vista, Distancia (m, 0 = automática)",
-      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Cambia la cámara que sigue al héroe de una escena 3D: detrás de él, vista desde arriba o con sus ojos (primera persona). Por ejemplo: vista desde arriba en una mazmorra, con sus ojos al entrar en una casa.",
       "next": true
     }
   ]

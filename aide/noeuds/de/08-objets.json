@@ -1,0 +1,88 @@
+{
+  "categorie": "Objekte (erstellen, zerstören, schießen)",
+  "noeuds": [
+    {
+      "nom": "Eigenschaft ändern",
+      "schema": "<b>Eingänge:</b> Objekt, Eigenschaft, Wert",
+      "role": "Ändert eine Eigenschaft des Objekts aus einer Liste (x, y, Drehung, Deckkraft, Text…).",
+      "exemple": "die Drehung eines Uhrzeigers auf =temps * 90 setzen."
+    },
+    {
+      "nom": "Tag geben (Objektfamilie)",
+      "schema": "<b>Eingänge:</b> Objekt, Tag",
+      "role": "Gibt dem Objekt einen neuen Tag (Etikett).",
+      "exemple": "ein besiegter Gegner bekommt den Tag „harmlos“."
+    },
+    {
+      "nom": "Objekt zerstören",
+      "schema": "<b>Eingang:</b> Objekt",
+      "role": "Entfernt das gewählte Objekt aus der Szene.",
+      "exemple": "„Impliziertes Objekt“ wählen, um die gerade berührte Münze zu zerstören."
+    },
+    {
+      "nom": "Zerstören nach Tag",
+      "schema": "<b>Eingang:</b> Zu zerstörender Tag",
+      "role": "Entfernt alle Objekte mit diesem Tag.",
+      "exemple": "eine Bombe zerstört alle Objekte „Gegner“."
+    },
+    {
+      "nom": "Klon erzeugen (Spawner)",
+      "schema": "<b>Eingänge:</b> Objekt A, Objekt B",
+      "role": "Erstellt eine Kopie von Objekt B (der Vorlage) an der Stelle von Objekt A (dem Erscheinungspunkt).",
+      "exemple": "eine Kanone (A), die Kugeln (B) erscheinen lässt."
+    },
+    {
+      "nom": "Objekt sperren / entsperren",
+      "schema": "<b>Eingänge:</b> Objekt, Gesperrt (ja / nein)",
+      "role": "Sperrt oder entsperrt das Objekt im Editor (das Schloss). Im Spiel hat das keine Wirkung: Um das Ziehen eines Objekts zu verhindern, nutze „Verhalten ändern“."
+    },
+    {
+      "nom": "Zwei Objekte verknüpfen",
+      "schema": "<b>Eingänge:</b> Objekt A, Objekt B",
+      "role": "Hängt Objekt A (das Kind) an Objekt B (die Eltern): A folgt B, wenn es sich bewegt.",
+      "exemple": "ein Schwert, das der Hand der Figur folgt."
+    },
+    {
+      "nom": "Eine Kopie des Objekts erstellen",
+      "schema": "<b>Eingänge:</b> Objekt B, X-Position, Y-Position",
+      "role": "Erstellt eine Kopie von Objekt B (der Vorlage) an der Position X, Y. Die Kopie wird zum „Impliziertes Objekt“.",
+      "exemple": "einen Stein an zufälliger Stelle fallen lassen: X = random(0, 800)."
+    },
+    {
+      "nom": "Ein Objekt abfeuern",
+      "schema": "<b>Eingänge:</b> Objekt A, Objekt B, Modellname, Richtung, Geschwindigkeit, Außerhalb des Bildschirms zerstören (ja / nein), Lebensdauer des Schusses (Sekunden, 0 = unbegrenzt)",
+      "role": "Erstellt ein Geschoss (das Objekt aus „Modellname“) bei Objekt A und schießt es mit der gewählten Geschwindigkeit ab: 0°, 90°, 180°, 270°, zu Objekt B („Zum Ziel“) oder im Winkel von A.",
+      "exemple": "ein Raumschiff, das Laser nach oben schießt (270)."
+    },
+    {
+      "nom": "Lenkrakete abfeuern (Kurve)",
+      "schema": "<b>Eingänge:</b> Objekt A, Objekt B, Modellname (Bild nach rechts), Startrichtung (0 = rechts, 90 = unten, 180 = links, 270 = oben), Geschwindigkeit, Kurve: Grad pro Schritt (klein = weite Kurve), Wartezeit vor dem Zielen (Sekunden), Lebensdauer (Sekunden, 0 = endlos)",
+      "role": "Startet eine Rakete, die in eine Richtung losfliegt und dann langsam auf ihr Ziel einschwenkt: eine echte Kurve. „Objekt A“ ist der Schütze, „Objekt B“ das Ziel. Das Modell ist ein verstecktes Objekt, dessen Bild nach rechts schaut. Eine kleine „Kurve“ ergibt einen weiten Bogen; ist die Lebensdauer um, explodiert eine Rakete, die nichts getroffen hat.",
+      "exemple": "ein Gegner feuert eine Rakete auf das Schiff: Objekt A = der Gegner, Objekt B = das Schiff, Lebensdauer 3 Sekunden."
+    },
+    {
+      "nom": "Objekt nach einer Verzögerung zerstören (Sekunden)",
+      "schema": "<b>Eingänge:</b> Objekt, Verzögerung (Sekunden)",
+      "role": "Entfernt das gewählte Objekt nach einer Verzögerung (in Sekunden). Praktisch, damit eine Explosion nach ihrer Animation verschwindet.",
+      "exemple": "nach „Klon erzeugen (Spawner)“ und „Animation abspielen“ wird das Explosionsbild 0,4 Sekunden später zerstört."
+    },
+    {
+      "nom": "Fortschritt festlegen",
+      "schema": "<b>Eingänge:</b> Objekt, Neuer Fortschritt",
+      "role": "Stellt die Füllung eines Fortschrittsbalkens zwischen Minimum und Maximum ein.",
+      "exemple": "„Neuer Fortschritt“ = vie, für eine Lebensleiste."
+    },
+    {
+      "nom": "Objekt erstellen",
+      "schema": "<b>Eingänge:</b> Objekt, X-Position, Y-Position",
+      "role": "Erstellt eine Kopie des gewählten Objekts (der Vorlage) an der Position X, Y.",
+      "exemple": "eine Kiste an eine genaue Stelle setzen."
+    },
+    {
+      "nom": "Lebenspunkte abziehen",
+      "schema": "<b>Eingänge:</b> Objekt, Abgezogene Punkte (negativ = heilen), Verschwindet bei null",
+      "role": "Version Next: nur in Yop2D Next, der neuen 2D- + 3D-Version von Yop2D (bald verfügbar): Diesen Knoten gibt es in der aktuellen Version noch nicht. Zieht dem Objekt Lebenspunkte ab (Einstellung „Lebenspunkte“ im Inspektor). Bei null startet das Ereignis „Wenn ein Objekt kein Leben mehr hat“, dann verschwindet das Objekt (außer „Verschwindet bei null“ = nein). Eine negative Zahl heilt. Beispiel: „Wenn # kugel # gegner berührt“ -> Lebenspunkte abziehen (Beteiligtes Objekt, 1).",
+      "next": true
+    }
+  ]
+}

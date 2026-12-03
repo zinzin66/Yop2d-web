@@ -1,0 +1,41 @@
+{
+  "categorie": "Rilevamento e valori 3D",
+  "noeuds": [
+    {
+      "nom": "Raggio: cosa c'è davanti? (3D)",
+      "schema": "<b>Ingressi:</b> Oggetto, Direzione, Portata (metri), Solo gli oggetti del tag (vuoto = tutti), Variabile che riceve la distanza (cm, facoltativo)",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Lancia un raggio invisibile dall'oggetto (davanti, dietro, di lato, in alto o in basso) e guarda cosa tocca per primo. Uscita «Tocca qualcosa»: l'oggetto toccato diventa l'oggetto coinvolto. Altrimenti: «Niente». Con un tag, gli altri oggetti vengono attraversati. Per esempio: la guardia vede l'eroe? C'è un muro davanti? Un colpo laser.",
+      "next": true
+    },
+    {
+      "nom": "Se l'oggetto ne vede un altro (3D)",
+      "schema": "<b>Ingressi:</b> Oggetto A, Oggetto B, Campo visivo (gradi, 360 = tutto intorno), Portata (metri), I muri coprono la vista",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Controlla se l'oggetto (Oggetto) vede l'oggetto B: abbastanza vicino, davanti a sé (nel suo campo visivo) e non nascosto dietro un muro. Uscita «Lo vede»: l'oggetto B diventa l'oggetto coinvolto. Per esempio: una guardia che dà l'allarme quando vede l'eroe (in «Ogni fotogramma»), un gioco stealth.",
+      "next": true
+    },
+    {
+      "nom": "Punto toccato sul suolo (3D)",
+      "schema": "<b>Ingressi:</b> Dà, Altezza del suolo (cm)",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Filo verde: il punto del suolo che il dito tocca nella scena 3D (x, y o z, in cm). Per esempio: «Scivola verso» quel punto per andare dove tocchi, o mettere lì una torre.",
+      "next": true
+    },
+    {
+      "nom": "Valore 3D di un oggetto",
+      "schema": "<b>Ingressi:</b> Oggetto, Dà",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Filo verde: un valore proprio del 3D. Velocità (m/s); velocità verso l'alto (negativa quando cade); a terra (1 = sì, 0 = no); inclinazioni in gradi. In una formula: Heros.vitesse3d, Heros.vitesseHaut, Heros.auSol, Heros.rotationX, Heros.rotationZ.",
+      "next": true
+    },
+    {
+      "nom": "Angolo verso un oggetto (3D)",
+      "schema": "<b>Ingressi:</b> Oggetto A, Oggetto B",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Filo verde: l'angolo (in gradi) che l'oggetto deve prendere per guardare l'oggetto B, sul suolo. Da collegare alla casella «Ruotare su se stesso» di «Ruota (3D)» (Imposta a); o per confrontarlo con la rotazione dell'oggetto. In una formula: angle3d(Garde, Heros).",
+      "next": true
+    },
+    {
+      "nom": "Per ogni oggetto vicino (3D)",
+      "schema": "<b>Ingressi:</b> Oggetto, Raggio (metri), Tag (vuoto = tutti gli oggetti)",
+      "role": "Versione Next: solo in Yop2D Next, la nuova versione 2D + 3D di Yop2D (presto disponibile): questo nodo non esiste ancora nella versione attuale. Esegue il ramo «Per ognuno» una volta per ogni oggetto a meno di «Raggio» metri dall'oggetto, dal più vicino al più lontano: diventa l'oggetto coinvolto. Poi il ramo «Finito». Per esempio: una bomba che toglie vita a tutti i nemici intorno, una calamita che attira le monete vicine. La variabile nombre_proches dice quanti sono.",
+      "next": true
+    }
+  ]
+}

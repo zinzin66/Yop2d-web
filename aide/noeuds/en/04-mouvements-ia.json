@@ -1,0 +1,173 @@
+{
+  "categorie": "Movements & AI",
+  "noeuds": [
+    {
+      "nom": "Move Object",
+      "schema": "<b>Inputs:</b> Object, X, Y",
+      "role": "Puts the object directly at position X, Y (teleport).",
+      "exemple": "put the player back at the start."
+    },
+    {
+      "nom": "Push object",
+      "schema": "<b>Inputs:</b> Object, Add X, Add Y",
+      "role": "Moves the object by the given distance from where it is now. A physics object is stopped by walls.",
+      "exemple": "linked to “Object Held Down”: “Add X” = 5 moves right."
+    },
+    {
+      "nom": "Rotation",
+      "schema": "<b>Inputs:</b> Object, Angle (degrees)",
+      "role": "Turns the object to the given angle, in degrees.",
+      "exemple": "=wheel.rotation + 5 linked to “Every frame” keeps the object “wheel” spinning."
+    },
+    {
+      "nom": "Play movement (steps)",
+      "schema": "<b>Inputs:</b> Object, Movement name",
+      "role": "Plays on the object a movement made in Assets → Movement (steps: position, rotation, size, transparency). The engine computes everything in between. While it moves, the object's gravity and controls are switched off. The next nodes run without waiting.",
+      "exemple": "a platform that goes up and down in a loop, or a sliding door."
+    },
+    {
+      "nom": "Stop the movement",
+      "schema": "<b>Input:</b> Object",
+      "role": "Stops the movement running on the object. It stays where it is.",
+      "exemple": "stop the platform when the player presses a button."
+    },
+    {
+      "nom": "Spin the object continuously",
+      "schema": "<b>Inputs:</b> Object, Spin speed (degrees per second, negative = other way, 0 = stop)",
+      "role": "Makes the object spin on itself without stopping, at the speed you choose in degrees per second. A negative number spins the other way, 0 stops the rotation. The movement follows game time: it stops while the game is paused.",
+      "exemple": "A spinning saw: \"At start\" → this node on the saw, speed 360."
+    },
+    {
+      "nom": "Follow the path",
+      "schema": "<b>Inputs:</b> Object, Path name, Speed (pixels per second), Turn to face the way it goes (yes / no), Random side offset (pixels, ±: each one walks in its own lane), Avoid the others: step aside to avoid overlapping and overtake slower ones (yes / no), Usable width to step aside (pixels on each side of the road centre), Image angle (0 = faces right, 90 = faces down) &nbsp;→&nbsp; <b>Outputs:</b> Right away / Arrived",
+      "role": "Makes the object follow a path drawn with the “Path” tool in Assets: it is placed on the starting point, then moves from point to point at the chosen speed. At a crossroads it picks its exit as you set it (random, take turns, by a variable). The “Reached the end” exit fires when it reaches a point with no exit. With “Random side offset”, each object walks in its own lane (random shift): several enemies advance side by side instead of overlapping. With “Avoid the others”, an object that catches up with a slower one steps aside, overtakes it and returns to its lane; if the road is too narrow, it follows instead.",
+      "exemple": "An enemy appears: Follow the path “Enemy_path”, speed 150. “Reached the end” exit → Deal damage to the base, then Destroy the object."
+    },
+    {
+      "nom": "Stop following the path",
+      "schema": "<b>Input:</b> Object",
+      "role": "Stops the object where it is: it no longer follows its path (the “Reached the end” exit will not fire).",
+      "exemple": "An enemy is frozen by a trap: Stop the path, then later Follow the path again so it moves on."
+    },
+    {
+      "nom": "Stop the object",
+      "schema": "<b>Input:</b> Object",
+      "role": "Stops the object dead: no more speed, push, jump or automatic movement.",
+      "exemple": "freeze an enemy hit by an ice spell."
+    },
+    {
+      "nom": "Stop movements",
+      "schema": "<b>Input:</b> Object",
+      "role": "Turns off the object's automatic movements: move continuously, pursue and flee.",
+      "exemple": "the enemy stops chasing when the player hides."
+    },
+    {
+      "nom": "Move forward continuously",
+      "schema": "<b>Inputs:</b> Object, Speed",
+      "role": "The object moves by itself, in the direction it is facing, at the chosen speed.",
+      "exemple": "a bullet or a moving car."
+    },
+    {
+      "nom": "Go to an object (path)",
+      "schema": "<b>Inputs:</b> Object A, Object B, Speed, Diagonals (yes / no), Stop, These tags block the path (other units, separated by commas), Stay in the shown zone (the path never leaves the range), Name of the zone to respect (empty = the unnamed zone) &nbsp;→&nbsp; <b>Outputs:</b> Right away / Arrived",
+      "role": "Object A goes to object B, finding the shortest path by itself, square by square, without going through walls (\"Solid\" tiles of a tile layer, fixed physical objects). The path is updated when B moves. “Arrived” runs when A touches B. The \"Stop\" setting lets the object stop on a neighbouring cell, well centered (grid games); \"These tags block the path\" makes it go around other units. In the advanced settings, “Stay in the shown zone” limits the path to the cells shown by “Show reachable cells”: the object never walks through a cell outside its range.",
+      "exemple": "a ghost chasing the player through a maze."
+    },
+    {
+      "nom": "Go to a point (path)",
+      "schema": "<b>Inputs:</b> Object, X position, Y position, Speed, Diagonals (yes / no), These tags block the path (other units, separated by commas), Stay in the shown zone (the path never leaves the range), Name of the zone to respect (empty = the unnamed zone) &nbsp;→&nbsp; <b>Outputs:</b> Right away / Arrived",
+      "role": "Object A goes to point X, Y around the walls, by the shortest path (square by square). With =doigt.x and =doigt.y, it goes where the screen is touched. “Arrived” runs on arrival. If there is no path, it stays where it is. In the advanced settings, “Stay in the shown zone” limits the path to the cells shown by “Show reachable cells”: the object never walks through a cell outside its range.",
+      "exemple": "tap a square to send the hero there, in a strategy game or a dungeon."
+    },
+    {
+      "nom": "Stop the path",
+      "schema": "<b>Input:</b> Object",
+      "role": "The object stops following its path (“Go to an object (path)” or “Go to a point (path)”) and stays where it is.",
+      "exemple": "the fly stops when the game is won."
+    },
+    {
+      "nom": "Place on a cell (column, row)",
+      "schema": "<b>Inputs:</b> Object, Column (0 = the first), Row (0 = the first)",
+      "role": "Puts object A exactly in the middle of the chosen cell (column and row, counted from 0 at the top left). The grid is the one of the scene's tile map. With the 🔗 button, plug in “Touched column” and “Touched row” to send it to the cell the finger touches.",
+      "exemple": "move a piece to the touched cell in a board game."
+    },
+    {
+      "nom": "Center on its cell",
+      "schema": "<b>Input:</b> Object",
+      "role": "Object A stays in its cell but goes back exactly to the middle. Handy when a move stopped between two cells.",
+      "exemple": "re-center a hero after its move."
+    },
+    {
+      "nom": "Go to the cell (path)",
+      "schema": "<b>Inputs:</b> Object, Column, Row, Speed, Diagonals (yes / no), These tags block the path (other units, separated by commas), Stay in the shown zone (the path never leaves the range), Name of the zone to respect (empty = the unnamed zone) &nbsp;→&nbsp; <b>Outputs:</b> Right away / Arrived",
+      "role": "The object walks to the CENTER of the cell (column, row), going around walls, blocking terrains and the units with the given tags. Default: the cell touched by the finger. \"Arrived\" output once on the cell. In the advanced settings, “Stay in the shown zone” limits the path to the cells shown by “Show reachable cells”: the object never walks through a cell outside its range.",
+      "exemple": "send a hero to a touched blue cell."
+    },
+    {
+      "nom": "Move the piece one cell",
+      "schema": "<b>Inputs:</b> Object, Direction, Speed, These tags block the path (other units, separated by commas) &nbsp;→&nbsp; <b>Outputs:</b> Arrived / Blocked (wall, terrain, unit, edge)",
+      "role": "Moves the piece one cell (up, down, left, right), well centered. If the cell is a wall, a blocking terrain, a unit (tags) or the edge of the map: \"Blocked\" output. Otherwise \"Arrived\" at the end of the step.",
+      "exemple": "move a board-game piece with ◀ ▶ ▲ ▼ buttons."
+    },
+    {
+      "nom": "Chase an object",
+      "schema": "<b>Inputs:</b> Object A, Object B, Speed",
+      "role": "Object A moves by itself towards object B, at the chosen speed.",
+      "exemple": "a ghost following the player."
+    },
+    {
+      "nom": "Flee an object",
+      "schema": "<b>Inputs:</b> Object A, Object B, Speed",
+      "role": "Object A moves by itself away from object B, at the chosen speed.",
+      "exemple": "a chicken running away from the player."
+    },
+    {
+      "nom": "Screen wrap",
+      "schema": "<b>Input:</b> Object",
+      "role": "Whatever leaves one side of the screen comes back on the opposite side (Pac-Man effect).",
+      "exemple": "an asteroid that leaves on the right and comes back on the left."
+    },
+    {
+      "nom": "Clamp to screen",
+      "schema": "<b>Inputs:</b> Object, Margin",
+      "role": "Stops the object from leaving the screen. The margin stops it a little before the edge.",
+      "exemple": "the player's ship always stays visible."
+    },
+    {
+      "nom": "Push at an angle",
+      "schema": "<b>Inputs:</b> Object, Angle (0 = right, 90 = down), Force",
+      "role": "Pushes the object in a direction (in degrees: 0 = right, 90 = down, 180 = left, 270 = up) with the chosen force.",
+      "exemple": "a spring that sends the player diagonally."
+    },
+    {
+      "nom": "Impulse (jump)",
+      "schema": "<b>Inputs:</b> Object, Vertical force (negative = up)",
+      "role": "Launches the object upwards (negative number) or downwards (positive), and gives it physics so it falls back.",
+      "exemple": "a jump: force -15."
+    },
+    {
+      "nom": "Change the behavior",
+      "schema": "<b>Inputs:</b> Object, How it moves, Speed, Jump height, Is a ladder, Collectable",
+      "role": "Changes what the object does during the game, with the same choices as the Inspector's \"Object behavior\" window: Scenery, Ground / wall, Falls and bounces, Platform character, Patrol (back and forth), Top-down character, Dragged with a finger. You can also change the speed, the jump height, \"is a ladder\" and \"collectable\". Every setting left on \"(don't change)\" keeps its value.",
+      "exemple": "a crate standing still (Ground / wall) starts to fall when a lever is pulled: Change the behavior → Falls and bounces."
+    },
+    {
+      "nom": "Bounce around",
+      "schema": "<b>Inputs:</b> Object, Strength (0 = stop), Duration (milliseconds, 1000 = 1 s), Keep going while moving (yes / no)",
+      "role": "Makes the object hop (a small visual bounce) with the chosen intensity and duration. 0 stops it. It can keep going while the object moves.",
+      "exemple": "a character that hops as it walks."
+    },
+    {
+      "nom": "Face towards",
+      "schema": "<b>Inputs:</b> Object A, Object B, Angle offset (degrees)",
+      "role": "Turns object A towards object B. The offset fixes the image's direction (0 = the image faces right).",
+      "exemple": "a turret aiming at the player."
+    },
+    {
+      "nom": "Glide to",
+      "schema": "<b>Inputs:</b> Object, X position, Y position, Duration (seconds)",
+      "role": "Smoothly moves the object to position X, Y over the chosen time (seconds). The next nodes run without waiting.",
+      "exemple": "a moving platform or a menu sliding onto the screen."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "categorie": "Bildschirmeffekte und Übergänge",
+  "noeuds": [
+    {
+      "nom": "Bildschirmblitz",
+      "schema": "<b>Eingänge:</b> Farbe, Stärke (%, 0 = keine), Dauer (Sekunden)",
+      "role": "Lässt den ganzen Bildschirm kurz in einer Farbe aufblitzen, die schnell verblasst (Stärke in %, Dauer in Sekunden).",
+      "exemple": "ein roter Blitz von 0,5 Sekunden, wenn der Spieler getroffen wird."
+    },
+    {
+      "nom": "Bildschirmtönung",
+      "schema": "<b>Eingänge:</b> Farbe, Stärke (%, 0 = keine), Übergang (Sekunden)",
+      "role": "Legt eine Farbe über das ganze Spiel (unter dem HUD), mit sanftem Übergang. Stärke 0 entfernt sie.",
+      "exemple": "die Nacht bricht herein: Dunkelblau, Stärke 55, Übergang 2 Sekunden."
+    },
+    {
+      "nom": "Abgedunkelte Ränder",
+      "schema": "<b>Eingänge:</b> Farbe, Stärke (%, 0 = keine), Übergang (Sekunden)",
+      "role": "Dunkelt die Bildschirmränder sanft ab, wie im Kino (unter dem HUD). Stärke 0 entfernt es.",
+      "exemple": "eine unheimliche Stimmung in einer Höhle: Stärke 75."
+    },
+    {
+      "nom": "Bildschirmüberblendung",
+      "schema": "<b>Eingänge:</b> Richtung, Farbe, Dauer (Sekunden)",
+      "role": "Blendet den ganzen Bildschirm zu einer Farbe aus oder aus ihr wieder ein. Die Überblendung läuft über den Szenenwechsel hinweg weiter.",
+      "exemple": "„Bildschirmüberblendung“ (ausblenden), „Warten“ 1 Sekunde, „Zur Szene wechseln“, dann „Bildschirmüberblendung“ (einblenden) beim Start des nächsten Levels."
+    },
+    {
+      "nom": "Stimmung (Regen, Schnee, Nacht…)",
+      "schema": "<b>Eingänge:</b> Was fällt oder schwebt, Licht, Stärke, Umgebungsgeräusche (Regen, Wind, Donner…), Erscheint in (Sekunden)",
+      "role": "Legt eine Stimmung über den ganzen Bildschirm, die bis zum nächsten Stimmungs-Knoten bleibt: was fällt oder schwebt (Regen, Gewitter mit Blitzen, Schnee, Blütenblätter, Blätter, Glühwürmchen, Herzen, Blasen, Nebel) und ein Licht (Nacht, Sonnenuntergang, Erinnerung, Traum, Angst, dunkel). Die alte verblasst, während die neue kommt.",
+      "exemple": "nach der Wahl „Gehen“ Gewitter und Nachtlicht; „keine“ und „normal“ entfernen alles."
+    },
+    {
+      "nom": "Bildschirmübergang (Kreis, Stern…)",
+      "schema": "<b>Eingänge:</b> Form, Richtung, Farbe, Dauer (Sekunden), Mitte: Objekt (Name; Kreis, Stern, Raute, Herz, Held) &nbsp;→&nbsp; <b>Ausgänge:</b> Weiter / Sofort",
+      "role": "Bedeckt oder enthüllt den Bildschirm mit einer Form (19 zur Auswahl: Kreis, Stern, Herz, Vorhang, Uhr, Schachbrett, Wirbel…). „Schließen“ bedeckt den Bildschirm und er bleibt bedeckt; „Öffnen“ enthüllt ihn. „Weiter“ läuft, wenn es fertig ist, „Sofort“ läuft gleich.",
+      "exemple": "Kreis schließt sich → „Zur Szene wechseln“ → Kreis öffnet sich. Für einen Szenenwechsel in einem Schritt: „Mit Übergang zur Szene wechseln“."
+    },
+    {
+      "nom": "Bildschirmfilter",
+      "schema": "<b>Eingänge:</b> Filter, Stärke (%), Einblenden (Sekunden), Dauer (Sekunden, 0 = endlos), In der nächsten Szene behalten, Auch Knöpfe und Texte filtern (HUD), Taschenlampe: beleuchtetes Objekt (Name; leer = das, dem die Kamera folgt), Taschenlampe: Lichtgröße (%) &nbsp;→&nbsp; <b>Ausgänge:</b> Danach / Wenn es vorbei ist",
+      "role": "Gibt dem ganzen Spiel einen „Look“, Schaltflächen und Texte inklusive: Fernseher, VHS, Schwarzweiß, Unterwasser, Albtraum, Taschenlampe… 32 Filter zur Auswahl. Er blendet sanft ein, bleibt so lange du willst (0 = bis du ihn stoppst) und kann in der nächsten Szene weiterlaufen. „Danach“ läuft sofort, „Wenn es vorbei ist“ am Ende der Dauer.",
+      "exemple": "der Held wird getroffen: Filter „Verletzt“ für 2 Sekunden; oder „Taschenlampe“ in einer Höhle."
+    },
+    {
+      "nom": "Filter stoppen",
+      "schema": "<b>Eingang:</b> Ausblenden (Sekunden) &nbsp;→&nbsp; <b>Ausgänge:</b> Danach / Wenn es vorbei ist",
+      "role": "Blendet den aktuellen Bildschirmfilter sanft aus. „Danach“ läuft sofort, „Wenn es vorbei ist“, sobald der Filter verschwunden ist.",
+      "exemple": "der Held verlässt die Höhle: die Taschenlampe in 1 Sekunde ausblenden."
+    },
+    {
+      "nom": "Mit Übergang zur Szene wechseln",
+      "schema": "<b>Eingänge:</b> Szene, Form, Farbe, Schließen (Sekunden), Pause bei geschlossenem Bild (Sekunden), Öffnen (Sekunden), Form zum Öffnen, Mitte: Objekt (Name; Kreis, Stern, Raute, Herz, Held) &nbsp;→&nbsp; <b>Ausgang:</b> keiner (Ende des Skripts)",
+      "role": "Wechselt die Szene mit einem Übergang: Der Bildschirm wird von einer Form bedeckt (Kreis, Stern, Herz, Vorhang, Wirbel… 19 Formen), die neue Szene erscheint, dann öffnet sich der Bildschirm wieder. Es gibt keinen Ausgang: Wie es weitergeht, stellst du in „Beim Start“ der neuen Szene ein.",
+      "exemple": "die Tür wird berührt: zur Szene „Haus“ wechseln, mit einem Kreis, der sich um den Helden schließt."
+    }
+  ]
+}

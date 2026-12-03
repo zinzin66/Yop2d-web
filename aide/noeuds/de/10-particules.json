@@ -1,0 +1,65 @@
+{
+  "categorie": "Partikel und Licht",
+  "noeuds": [
+    {
+      "nom": "Partikeleffekt",
+      "schema": "<b>Eingänge:</b> Objekt, Vorlage, Anzahl (0 = wie Vorlage), Farbe (leer = wie Vorlage), Größe (1 = normal), Bild (leer = Formen der Vorlage)",
+      "role": "Lässt am Objekt einen Partikelstoß los: Explosion, Funken, Staub, Rauch, Feuer, Regen, Schnee, Konfetti, Spur, Schweif, Hyperraum oder Geschwindigkeitslinien. Anzahl, Farbe und Größe einstellbar. Mit einem Bild (Einstellung „Bild“) wird jedes Partikel zu diesem Bild: eine gezeichnete Explosion, ein Stern, ein Blatt…",
+      "exemple": "ein getroffener Gegner explodiert in Magenta: Vorlage Explosion, Farbe #FF40D0."
+    },
+    {
+      "nom": "Partikel ein / aus",
+      "schema": "<b>Eingänge:</b> Objekt, Zustand",
+      "role": "Schaltet ein „Partikel“-Objekt ein oder aus: Es sprüht dauerhaft oder hört auf (schon ausgestoßene Partikel leben zu Ende).",
+      "exemple": "das Triebwerk einschalten, wenn das Raumschiff fliegt."
+    },
+    {
+      "nom": "Partikelstoß",
+      "schema": "<b>Eingänge:</b> Objekt, Anzahl der Partikel",
+      "role": "Stößt aus einem „Partikel“-Objekt auf einmal viele Partikel aus, mit dessen Einstellungen (Vorlage, Farbe, Größe).",
+      "exemple": "80 Konfetti, wenn das Level gewonnen ist."
+    },
+    {
+      "nom": "Partikelvorlage ändern",
+      "schema": "<b>Eingänge:</b> Objekt, Vorlage",
+      "role": "Ändert während des Spiels die Vorlage eines „Partikel“-Objekts.",
+      "exemple": "ein Feuer, das beim Löschen zu Rauch wird."
+    },
+    {
+      "nom": "Stromschlag",
+      "schema": "<b>Eingänge:</b> Objekt, Blitzfarbe, Dauer (Sekunden, 0 = endlos), Stärke (0 = stoppen, 1 bis 3)",
+      "role": "Blitze knistern um das Objekt: Es blinkt in der Blitzfarbe, zittert und sprüht Funken. Dauer 0 = endlos (Elektrozaun); Stärke 0 = stoppen.",
+      "exemple": "der Zauberer berührt eine Falle: „Stromschlag“ auf den Zauberer (1 Sekunde), „Warten“ 1 Sekunde, dann „Szene neu starten“."
+    },
+    {
+      "nom": "Dunkelheit und Lichtstimmung",
+      "schema": "<b>Eingänge:</b> Farbe der Nacht, Dunkelheit (%, 0 = Tag, 100 = fast tiefschwarz), Ändert sich in (Sekunden: 30 = ein Sonnenuntergang)",
+      "role": "Verdunkelt das ganze Spiel (unter Buttons und Punktestand) in der gewählten Farbe. Dunkelheit 0 = voller Tag, 100 = völlig schwarz, außer rund um Lichtquellen. Stufe und Farbe ändern sich sanft: in 30 Sekunden geht es vom Tag über ein oranges Abendrot zur blauen Nacht, wie ein Sonnenuntergang.",
+      "exemple": "ein Sonnenuntergang: „Dunkelheit und Lichtstimmung“ orange, Dunkelheit 40, in 6 Sekunden; „Warten“ 6 Sekunden; dann „Dunkelheit und Lichtstimmung“ Nachtblau, Dunkelheit 90, in 6 Sekunden."
+    },
+    {
+      "nom": "Tag-Nacht-Zyklus",
+      "schema": "<b>Eingänge:</b> Dauer eines ganzen Tages (Sekunden, 0 = stoppen), Wir beginnen bei…, Endlos wiederholen (ja) oder nur ein Tag (nein)",
+      "role": "Lässt das ganze Spiel von allein vom Tag über einen orangen Abend zur blauen Nacht, zur Morgendämmerung und wieder zum Tag wechseln. Du wählst die Dauer eines ganzen Tages (30 bis 120 Sekunden für ein lebendiges Spiel), den Startzeitpunkt und ob sich der Zyklus endlos wiederholt. Bei Pause steht der Zyklus still. Dauer 0 = Zyklus anhalten (der Himmel bleibt, wie er ist). Eine manuelle Einstellung mit „Dunkelheit und Lichtstimmung“ übernimmt. Deine Lichter („Lichtquelle (Fackel, Laterne…)“) bleiben an: Nachts sieht man sie besser.",
+      "exemple": "eine lebendige Welt: beim Start „Tag-Nacht-Zyklus“ mit 90 Sekunden, Start „Voller Tag“, Schleife."
+    },
+    {
+      "nom": "Lichtquelle (Fackel, Laterne…)",
+      "schema": "<b>Eingänge:</b> Objekt, Lichtfarbe, Radius (Pixel: Abstand vom Zentrum), Beleuchtung (%, 100 = normal, 200 = sehr stark), Farbiger Schein (%, 0 = keiner, 200 = sehr stark), Flackern, Einschalten, Horizontal verschieben (Pixel), Vertikal verschieben (Pixel, negativ = nach oben)",
+      "role": "Hängt ein Licht an das Objekt: Es folgt dem Objekt, wenn es sich bewegt (Fackel einer Figur, Laterne, Feuer …), auch wenn das Objekt ein Kind eines anderen ist. Einstellungen: Farbe, Radius in Pixeln (Abstand vom Zentrum), Beleuchtung (100 = normal, bis 300: stärker und weiter), farbiger Schein (0 = keiner), Flackern (keins, Kerze, Fackel, flackert) und Versatz. Ein Licht pro Objekt, höchstens 8 gleichzeitig. Es durchdringt die Dunkelheit von „Dunkelheit und Lichtstimmung“; ohne Dunkelheit fügt es nur seinen Schein hinzu. Einstellung „Einschalten“: „Nur wenn es dunkel ist“ schaltet das Licht bei Einbruch der Nacht von allein ein (ideal mit „Tag-Nacht-Zyklus“).",
+      "exemple": "die Fackel einer Figur: an einem Objekt „Laterne“, Kind des Helden, Radius 360, Flackern „Fackel“."
+    },
+    {
+      "nom": "Licht des Objekts ausschalten",
+      "schema": "<b>Eingang:</b> Objekt",
+      "role": "Schaltet das am Objekt befestigte Licht aus. Zum Wiedereinschalten nimmst du erneut „Lichtquelle (Fackel, Laterne…)“.",
+      "exemple": "ein Button „Laterne“ schaltet das Licht des Helden aus."
+    },
+    {
+      "nom": "Objektspur",
+      "schema": "<b>Eingänge:</b> Objekt, Vorlage, Farbe (leer = wie Vorlage), Größe (1 = normal)",
+      "role": "Das Objekt zieht beim Bewegen eine Partikelspur hinter sich her (Vorlage, Farbe und Größe wählbar). Auf die Vorlage eines Schusses gesetzt, erbt jeder Schuss sie. Vorlage „Keiner“ entfernt sie.",
+      "exemple": "Schüsse mit leuchtender Spur: Ziel = die Vorlage des Schusses, Vorlage Spur."
+    }
+  ]
+}

@@ -67,152 +67,10 @@
       "nouveau": "1262"
     },
     {
-      "nom": "Petit message en bas de l'écran",
-      "schema": "<b>Entrée :</b> Message",
-      "role": "Affiche un petit message en bas de l'écran pendant quelques secondes. Commence par = pour afficher un calcul.",
-      "exemple": "=\"Score : \" + score"
-    },
-    {
-      "nom": "Noter dans le journal (pour déboguer)",
-      "schema": "<b>Entrée :</b> Message",
-      "role": "Écrit un message dans le journal du projet (fichier de diagnostic), sans rien afficher dans le jeu. Commence par = pour écrire un calcul.",
-      "exemple": "=\"vie = \" + vie, pour vérifier une valeur pendant un test."
-    },
-    {
-      "nom": "Fixer la caméra",
-      "schema": "<b>Entrées :</b> Objet, Suivre en X (oui / non), Suivre en Y (oui / non), Parallaxe en X seulement (oui / non), Objet plus bas à l'écran (pixels, 0 = au centre, 300 = vers le bas), Objet plus à droite à l'écran (pixels, 0 = au centre, négatif = à gauche)",
-      "role": "La caméra suit l'objet choisi. Tu peux la faire suivre seulement à l'horizontale ou à la verticale. Sans objet, la caméra ne suit plus rien.",
-      "exemple": "suivre le joueur dans un grand niveau de plateforme."
-    },
-    {
-      "nom": "Limites de la caméra",
-      "schema": "<b>Entrées :</b> X minimum (bord gauche du niveau), X maximum (bord droit), Y minimum (haut), Y maximum (bas ; tout à 0 = sans limites)",
-      "role": "Empêche la caméra de sortir des bords du niveau : elle ne montre jamais le vide au-delà. Tout à 0 = plus de limites.",
-      "exemple": "niveau de 6480 pixels de large : X minimum 0, X maximum 6480, Y minimum 0, Y maximum 1080, avec « Fixer la caméra » sur le joueur."
-    },
-    {
-      "nom": "Faire défiler la caméra au doigt",
-      "schema": "<b>Entrées :</b> Activé (oui / non), Glisser de gauche à droite (oui / non), Glisser de haut en bas (oui / non)",
-      "role": "Active (ou coupe) le défilement de l'écran au doigt : en glissant dans la scène, on déplace la caméra. Un simple toucher reste un toucher (une tour, un bouton). Les boutons du HUD ne font jamais défiler. La caméra ne sort pas des limites réglées avec « Limites de la caméra ».",
-      "exemple": "Au démarrage : Limites de la caméra (0, 3840, 0, 1080), puis Faire défiler la caméra au doigt : le joueur fait glisser la carte de deux écrans de large."
-    },
-    {
-      "nom": "Élasticité de la caméra",
-      "schema": "<b>Entrée :</b> Vitesse de suivi (0.01 à 1)",
-      "role": "Règle la vitesse à laquelle la caméra rattrape l'objet suivi : 0.01 = très souple, 1 = collée à l'objet.",
-      "exemple": "0.1 pour une caméra douce qui suit avec un léger retard."
-    },
-    {
-      "nom": "Flash de l'écran",
-      "schema": "<b>Entrées :</b> Couleur, Intensité (%, 0 = aucune), Durée (secondes)",
-      "role": "Fait un éclair de couleur sur tout l'écran, qui s'efface en quelques instants (intensité en %, durée en secondes).",
-      "exemple": "un flash rouge de 0,5 seconde quand le joueur est touché."
-    },
-    {
-      "nom": "Teinte de l'écran",
-      "schema": "<b>Entrées :</b> Couleur, Intensité (%, 0 = aucune), Transition (secondes)",
-      "role": "Pose une couleur sur tout le jeu (sous le HUD), avec une transition douce. Intensité 0 pour l'enlever.",
-      "exemple": "la nuit tombe : bleu foncé, intensité 55, transition 2 secondes."
-    },
-    {
-      "nom": "Bords assombris",
-      "schema": "<b>Entrées :</b> Couleur, Intensité (%, 0 = aucune), Transition (secondes)",
-      "role": "Assombrit doucement les bords de l'écran, comme au cinéma (sous le HUD). Intensité 0 pour l'enlever.",
-      "exemple": "une ambiance angoissante dans une grotte : intensité 75."
-    },
-    {
-      "nom": "Fondu de l'écran",
-      "schema": "<b>Entrées :</b> Sens, Couleur, Durée (secondes)",
-      "role": "Fait disparaître tout l'écran vers une couleur, ou le fait réapparaître depuis elle. Le fondu continue d'une scène à l'autre.",
-      "exemple": "« Fondu de l'écran » (disparaître), « Attendre » 1 seconde, « Changer de scène », puis « Fondu de l'écran » (apparaître) au démarrage du niveau suivant."
-    },
-    {
-      "nom": "Ambiance (pluie, neige, nuit…)",
-      "schema": "<b>Entrées :</b> Ce qui tombe ou vole, Lumière, Force, Sons d'ambiance (pluie, vent, tonnerre…), Arrive en (secondes)",
-      "role": "Met une ambiance sur tout l'écran, qui reste jusqu'au prochain nœud Ambiance : ce qui tombe ou vole (pluie, orage avec éclairs, neige, pétales, feuilles, lucioles, cœurs, bulles, brume) et une lumière (nuit, coucher de soleil, souvenir, rêve, peur, sombre). L'ancienne s'efface pendant que la nouvelle arrive.",
-      "exemple": "après le choix « Partir », orage et lumière de nuit ; « aucune » et « normale » enlèvent tout."
-    },
-    {
-      "nom": "Zoomer l'écran",
-      "schema": "<b>Entrées :</b> Zoom (%, 100 = normal), Vers, Durée (secondes)",
-      "role": "Grossit tout l'écran du jeu (la scène, ou le décor et les personnages d'une histoire) en douceur, vers le centre, le visage, un côté, le haut ou le bas. 100 = revenir à la normale ; la boîte de dialogue et le HUD ne bougent pas.",
-      "exemple": "zoom 140 vers le visage pendant 2 secondes quand Hana a peur, puis zoom 100."
-    },
-    {
-      "nom": "Obscurité et ambiance de lumière",
-      "schema": "<b>Entrées :</b> Couleur de la nuit, Obscurité (%, 0 = plein jour, 100 = noir presque total), Change en (secondes : 30 = un vrai coucher de soleil)",
-      "role": "Assombrit tout le jeu (sous les boutons et le score) avec la couleur de ton choix. Obscurité 0 = plein jour, 100 = noir complet, sauf autour des sources de lumière. Le niveau et la couleur changent en douceur : avec 30 secondes, on passe du jour au crépuscule orange puis à la nuit bleue, comme un coucher de soleil.",
-      "exemple": "un coucher de soleil : « Obscurité et ambiance de lumière » orange, obscurité 40, en 6 secondes ; « Attendre » 6 secondes ; puis « Obscurité et ambiance de lumière » bleu nuit, obscurité 90, en 6 secondes."
-    },
-    {
-      "nom": "Cycle jour et nuit",
-      "schema": "<b>Entrées :</b> Durée d'une journée complète (secondes, 0 = arrêter), On commence au moment…, Recommencer sans fin (oui) ou une seule journée (non)",
-      "role": "Fait passer tout le jeu du jour au soir orange, à la nuit bleue, à l'aube, puis au jour, tout seul. Tu choisis la durée d'une journée complète (30 à 120 secondes pour un jeu vivant), le moment de départ et si le cycle recommence sans fin. Le jeu en pause fige le cycle. Durée 0 = arrêter le cycle (le ciel reste comme il est). Un réglage à la main avec « Obscurité et ambiance de lumière » reprend la main. Tes lumières (« Source de lumière (torche, lanterne…) ») restent allumées : on les voit mieux la nuit.",
-      "exemple": "un monde vivant : au démarrage, « Cycle jour et nuit » avec une durée de 90 secondes, début « Plein jour », en boucle."
-    },
-    {
-      "nom": "Tremblement de la caméra",
-      "schema": "<b>Entrées :</b> Intensité, Durée (millisecondes, 1000 = 1 s)",
-      "role": "Secoue l'écran avec la force et la durée choisies (en millisecondes).",
-      "exemple": "une explosion : intensité 15, durée 400."
-    },
-    {
       "nom": "Vibration",
       "schema": "<b>Entrée :</b> Durée (millisecondes, 1000 = 1 s)",
       "role": "Fait vibrer le téléphone pendant la durée choisie (en millisecondes). Sans vibreur, il ne se passe rien.",
       "exemple": "100 ms quand le joueur est touché."
-    },
-    {
-      "nom": "Afficher une fenêtre d'alerte",
-      "schema": "<b>Entrées :</b> Titre, Message, Texte du bouton, Mettre le jeu en pause pendant la fenêtre",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Affiche une fenêtre avec un titre, un message et un bouton (OK). Le jeu peut se mettre en pause pendant ce temps ; la suite part quand le joueur touche le bouton.",
-      "next": true
-    },
-    {
-      "nom": "Sauvegarder l'état",
-      "role": "Mémorise l'état de la scène (objets et variables) et les variables globales, comme un point de sauvegarde.",
-      "exemple": "un drapeau de checkpoint au milieu du niveau."
-    },
-    {
-      "nom": "Restaurer l'état",
-      "role": "Remet la scène comme au dernier « Sauvegarder l'état ». S'il n'y a pas encore de sauvegarde, rien ne change.",
-      "exemple": "repartir du checkpoint après une chute."
-    },
-    {
-      "nom": "Sauvegarder les variables dans un fichier",
-      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes), Aussi les variables des objets (vie, attaque…)",
-      "role": "Écrit les valeurs de tes variables (globales et de la scène) dans un fichier sur l'appareil : elles seront encore là quand le joueur fermera puis rouvrira le jeu. « Nom de la sauvegarde » permet d'avoir plusieurs parties. Laisse « Variables » vide pour tout garder, ou écris des noms séparés par des virgules (score, vies). Contrairement à « Sauvegarder l'état », ça survit à la fermeture du jeu.",
-      "exemple": "Quand le joueur gagne un point : « Ajouter à Variable » sur « score », puis « Sauvegarder les variables dans un fichier ». Le score est écrit dans le fichier à chaque point."
-    },
-    {
-      "nom": "Charger les variables depuis un fichier",
-      "schema": "<b>Entrées :</b> Nom de la sauvegarde, Variables (vide = toutes), Aussi les variables des objets (vie, attaque…) &nbsp;→&nbsp; <b>Sorties :</b> Chargé / Pas de sauvegarde",
-      "role": "Reprend les valeurs écrites par « Sauvegarder les variables dans un fichier » (même nom de sauvegarde). Chaque variable qui existe encore retrouve sa valeur. Sortie « Chargé » si tout s'est bien passé, « Pas de sauvegarde » à la toute première partie. À mettre souvent juste après « Au démarrage ».",
-      "exemple": "Juste après « Au Démarrage » : « Charger les variables depuis un fichier », puis « Modifier une propriété » pour afficher le score retrouvé."
-    },
-    {
-      "nom": "Supprimer une sauvegarde",
-      "schema": "<b>Entrée :</b> Nom de la sauvegarde (* = toutes)",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Efface un emplacement écrit par « Sauvegarder les variables dans un fichier » (même « Nom de la sauvegarde »). Utile pour « Nouvelle partie » ou pour effacer ses données. Écris * à la place du nom pour effacer TOUTES les sauvegardes de ce jeu. Si l'emplacement n'existe pas, il ne se passe rien.",
-      "next": true
-    },
-    {
-      "nom": "Si une sauvegarde existe",
-      "schema": "<b>Entrée :</b> Nom de la sauvegarde &nbsp;→&nbsp; <b>Sorties :</b> Vrai / Faux",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Dit si une sauvegarde existe déjà (même « Nom de la sauvegarde » que « Sauvegarder les variables dans un fichier »), sans rien charger. Sortie « Vrai » s'il y en a une, « Faux » sinon. Par exemple pour montrer ou cacher le bouton « Continuer » d'un menu.",
-      "next": true
-    },
-    {
-      "nom": "Changer la qualité 3D",
-      "schema": "<b>Entrée :</b> Niveau",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Change le niveau de qualité des scènes 3D pour le joueur (Bas, Moyen, Haut, ou Automatique = tes réglages), tout de suite et pour ses parties suivantes. À relier aux boutons de ton menu d'options.",
-      "next": true
-    },
-    {
-      "nom": "Caméra cinéma (3D)",
-      "schema": "<b>Entrées :</b> Objet, Durée (secondes), Distance (mètres), Hauteur (mètres), Le héros attend",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Petite scène de cinéma : la caméra va regarder l'objet choisi (une porte qui s'ouvre, un boss qui arrive) pendant la durée, puis revient au héros. Les nœuds suivants partent après. Le héros attend pendant ce temps (sauf « Le héros attend » = non).",
-      "next": true
     },
     {
       "nom": "Activer / désactiver un élément",
@@ -224,18 +82,6 @@
       "nom": "Changer les choix d'une liste",
       "schema": "<b>Entrées :</b> Objet, Les choix (séparés par des virgules), Choix montré (0 = le 1er, -1 = ne change pas)",
       "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Remplace les choix d'une liste de choix, d'un choix unique, d'onglets, d'une liste qui défile ou d'un inventaire, et peut choisir lequel est montré. Exemple : choix « Épée, Arc, Bâton », choix montré 0.",
-      "next": true
-    },
-    {
-      "nom": "Ambiance 3D",
-      "schema": "<b>Entrées :</b> Moment de la journée, Brouillard (0 à 100, vide = ne change pas), Force du soleil (0 à 200, vide = ne change pas)",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Change l'ambiance de la scène 3D pendant le jeu : moment de la journée (matin, midi, soir, nuit), brouillard, force du soleil. Par exemple : la nuit tombe quand le héros entre dans la forêt. Les réglages de la scène reviennent à la scène suivante.",
-      "next": true
-    },
-    {
-      "nom": "Caméra 3D du héros",
-      "schema": "<b>Entrées :</b> Vue, Distance (m, 0 = automatique)",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Change la caméra qui suit le héros d'une scène 3D : derrière lui, vue de dessus, ou par ses yeux (1re personne). Par exemple : vue de dessus dans un donjon, par ses yeux en entrant dans une maison.",
       "next": true
     }
   ]

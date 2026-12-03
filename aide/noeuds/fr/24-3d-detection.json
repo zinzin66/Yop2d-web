@@ -1,0 +1,41 @@
+{
+  "categorie": "Détection et valeurs 3D",
+  "noeuds": [
+    {
+      "nom": "Rayon : qu'y a-t-il devant ? (3D)",
+      "schema": "<b>Entrées :</b> Objet, Direction, Portée (mètres), Seulement les objets du tag (vide = tout), Variable qui reçoit la distance (cm, facultatif)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Lance un rayon invisible depuis l'objet (devant lui, derrière, sur le côté, en haut ou en bas) et regarde ce qu'il touche en premier. Sortie « Touche quelque chose » : l'objet touché devient l'objet impliqué. Sinon : « Rien ». Avec un tag, les autres objets sont traversés. Par exemple : le garde voit-il le héros ? Y a-t-il un mur devant ? Un tir laser.",
+      "next": true
+    },
+    {
+      "nom": "Si l'objet en voit un autre (3D)",
+      "schema": "<b>Entrées :</b> Objet A, Objet B, Champ de vision (degrés, 360 = tout autour), Portée (mètres), Les murs cachent la vue",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Regarde si l'objet (Objet) voit l'objet B : assez près, devant lui (dans son champ de vision), et pas caché derrière un mur. Sortie « Le voit » : l'objet B devient l'objet impliqué. Par exemple : un garde qui donne l'alerte quand il voit le héros (dans « Chaque image »), un jeu d'infiltration.",
+      "next": true
+    },
+    {
+      "nom": "Point touché au sol (3D)",
+      "schema": "<b>Entrées :</b> Donne, Hauteur du sol (cm)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Fil vert : l'endroit du sol que le doigt touche dans la scène 3D (x, y ou z, en cm). Par exemple : « Glisser vers » ce point pour aller là où l'on touche, ou poser une tour à cet endroit.",
+      "next": true
+    },
+    {
+      "nom": "Valeur 3D d'un objet",
+      "schema": "<b>Entrées :</b> Objet, Donne",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Fil vert : une valeur propre à la 3D. Vitesse (m/s) ; vitesse vers le haut (négative quand il tombe) ; posé au sol (1 = oui, 0 = non) ; inclinaisons en degrés. Dans une formule : Heros.vitesse3d, Heros.vitesseHaut, Heros.auSol, Heros.rotationX, Heros.rotationZ.",
+      "next": true
+    },
+    {
+      "nom": "Angle vers un objet (3D)",
+      "schema": "<b>Entrées :</b> Objet A, Objet B",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Fil vert : l'angle (en degrés) que doit prendre l'objet pour regarder l'objet B, au sol. À brancher dans la case « Tourner sur soi » de « Tourner (3D) » (Mettre à) ; ou pour comparer avec la rotation de l'objet. Dans une formule : angle3d(Garde, Heros).",
+      "next": true
+    },
+    {
+      "nom": "Pour chaque objet proche (3D)",
+      "schema": "<b>Entrées :</b> Objet, Rayon (mètres), Tag (vide = tous les objets)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Fait la suite « Pour chacun » une fois pour chaque objet à moins de « Rayon » mètres de l'objet, du plus proche au plus loin : il devient l'objet impliqué. Puis la suite « Fini ». Par exemple : une bombe qui enlève de la vie à tous les ennemis autour, un aimant qui attire les pièces proches. La variable nombre_proches donne combien il y en a.",
+      "next": true
+    }
+  ]
+}

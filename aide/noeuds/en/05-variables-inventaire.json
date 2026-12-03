@@ -50,6 +50,40 @@
       "exemple": "stick + cloth = torch."
     },
     {
+      "nom": "Save state",
+      "role": "Remembers the state of the scene (objects and variables) and the global variables, like a save point.",
+      "exemple": "a checkpoint flag in the middle of the level."
+    },
+    {
+      "nom": "Restore state",
+      "role": "Puts the scene back as it was at the last “Save state”. If there is no save yet, nothing changes.",
+      "exemple": "start again from the checkpoint after a fall."
+    },
+    {
+      "nom": "Save variables to a file",
+      "schema": "<b>Inputs:</b> Save name, Variables (empty = all), Also object variables (life, attack…)",
+      "role": "Writes the values of your variables (global ones and the scene's) to a file on the device, so they are still there when the player closes and reopens the game. “Save name” lets you keep several games. Leave “Variables” empty to keep everything, or type names separated by commas (score, lives). Unlike “Save state”, it survives closing the game.",
+      "exemple": "When the player scores: “Add to Variable” on “score”, then “Save variables to a file”. The score is written to the file at every point."
+    },
+    {
+      "nom": "Load variables from a file",
+      "schema": "<b>Inputs:</b> Save name, Variables (empty = all), Also object variables (life, attack…) &nbsp;→&nbsp; <b>Outputs:</b> Loaded / No save found",
+      "role": "Brings back the values written by “Save variables to a file” (same save name). Every variable that still exists gets its saved value back. Output “Loaded” when it worked, “No save found” on the very first game. Often placed right after “At start”.",
+      "exemple": "Right after “On Start”: “Load variables from a file”, then “Set a property” to show the score that was found."
+    },
+    {
+      "nom": "Delete a save",
+      "schema": "<b>Input:</b> Save name (* = all)",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Deletes a slot written by “Save variables to a file” (same “Save name”). Handy for “New game” or to erase the player's data. Write * instead of the name to delete ALL saves of this game. If the slot does not exist, nothing happens.",
+      "next": true
+    },
+    {
+      "nom": "If a save exists",
+      "schema": "<b>Input:</b> Save name &nbsp;→&nbsp; <b>Outputs:</b> True / False",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Tells whether a save already exists (same “Save name” as “Save variables to a file”) without loading anything. “True” output if there is one, “False” otherwise. For example to show or hide the “Continue” button of a menu.",
+      "next": true
+    },
+    {
       "nom": "Give a row's values (table)",
       "schema": "<b>Inputs:</b> Object, Data table, Row (empty = the object's name) &nbsp;→&nbsp; <b>Outputs:</b> Found / Not found",
       "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object receives all the values of a row of a data table (Add → Tools → Data tables): each column becomes an object variable (“Vie” → vie, “Gagne XP” → gagne_xp), an image column changes its image. Empty row: the row named like the object (“Slime 2” takes “Slime”), otherwise one of its tags. Example: at start, each monster gets its health and attack.",

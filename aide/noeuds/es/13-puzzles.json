@@ -1,0 +1,53 @@
+{
+  "categorie": "Puzles y cartas",
+  "noeuds": [
+    {
+      "nom": "Rellenar la cuadrícula",
+      "schema": "<b>Entradas:</b> Objeto, Columnas, Filas, Objetos modelo (nombres separados por comas)",
+      "role": "Divide el objeto A (el tablero) en columnas y filas y pone en cada casilla una copia de un objeto modelo elegido al azar (al menos 3 modelos, nombres separados por comas). Nunca hay alineaciones al empezar, y las piezas caen desde arriba. Úsalo antes de «Jugar en la cuadrícula (unir 3)».",
+      "exemple": "al empezar, una cuadrícula de 8 x 8 caramelos «red, orange, yellow, green, blue, pink»."
+    },
+    {
+      "nom": "Unir los puntos",
+      "schema": "<b>Entradas:</b> Objeto, Columnas, Filas, Etiqueta de los puntos, Grosor del hilo (% de la casilla), Dedo: X, Dedo: Y &nbsp;→&nbsp; <b>Salidas:</b> Pareja unida / Terminado",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Juego de hilos que unir (ponlo bajo «Dedo presionado»): la cuadrícula = el objeto elegido, dividido en columnas x filas; los puntos = objetos con la etiqueta elegida, su variable «couleur» (#rrggbb) forma las parejas. El dedo tira un hilo de casilla en casilla desde un punto hasta su gemelo; volver atrás acorta el hilo; pasar por otro hilo lo corta. Salidas «Pareja unida» y «Todo unido»; variables «fils_relies» y «cases_remplies» (%). Ejemplo: Dedo presionado -> Unir los puntos (Cuadrícula, 5 x 5) -> Todo unido -> nivel siguiente.",
+      "next": true
+    },
+    {
+      "nom": "Jugar en la cuadrícula (unir 3)",
+      "schema": "<b>Entradas:</b> Objeto, Posición X del dedo, Posición Y del dedo &nbsp;→&nbsp; <b>Salidas:</b> Por cada pieza alineada / Jugada terminada / Intercambio rechazado",
+      "role": "El corazón de un juego de «unir 3» (estilo Candy Crush), para poner bajo «Dedo presionado». Tocar una pieza la elige; tocar su vecina (o deslizar el dedo hacia ella) las intercambia. El intercambio solo se queda si alinea 3 piezas iguales o más; si no, vuelven («Intercambio rechazado»). Cada pieza alineada lanza «Por cada pieza alineada» (el objeto implicado es la pieza) y luego desaparece; las piezas caen, llegan nuevas y los combos salen solos. Cuando todo se calma: «Jugada terminada». Sin jugadas posibles, la cuadrícula se mezcla sola.",
+      "exemple": "«Por cada pieza alineada»: +10 puntos y destellos en la pieza; «Jugada terminada»: un movimiento menos."
+    },
+    {
+      "nom": "Mezclar la cuadrícula",
+      "schema": "<b>Entrada:</b> Objeto",
+      "role": "Cambia de sitio todas las piezas de la cuadrícula del objeto A, sin crear alineaciones y dejando al menos una jugada posible.",
+      "exemple": "un botón «Mezclar» cuando el jugador está atascado."
+    },
+    {
+      "nom": "Robar cartas",
+      "schema": "<b>Entradas:</b> Etiqueta del mazo, Etiqueta de la mano, Cartas en la mano (completar hasta), Centro de la fila: X, Centro de la fila: Y, Separación entre cartas (píxeles)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Completa la mano: toma cartas al azar del mazo (objetos con la etiqueta del mazo) hasta tener el número deseado en la mano, les pone la etiqueta de la mano, las muestra y las alinea ordenadas por valor. Cada carta puede tener una variable «valeur» (2 a 14, el As vale 14) y una variable «couleur». Ejemplo: al inicio y tras cada mano jugada, «Robar cartas» (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Ordenar las cartas",
+      "schema": "<b>Entradas:</b> Etiqueta de las cartas, Centro de la fila: X, Centro de la fila: Y, Separación entre cartas (píxeles), Etiqueta de las cartas levantadas (elegidas), Altura de las cartas levantadas (píxeles)",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Alinea suavemente los objetos de una etiqueta en una fila centrada, ordenados por su variable «valeur». Los que además tienen la etiqueta de cartas levantadas («choisie») quedan un poco más arriba. Ejemplo: tras tocar una carta (recibe o pierde la etiqueta «choisie»), «Ordenar las cartas» (main) la levanta o la baja.",
+      "next": true
+    },
+    {
+      "nom": "Combinación de cartas (póker)",
+      "schema": "<b>Entrada:</b> Etiqueta de las cartas a mirar &nbsp;→&nbsp; <b>Salidas:</b> Carta alta / Pareja / Doble pareja / Trío / Escalera / Color / Full / Póker / Escalera de color / Ninguna carta / Después",
+      "role": "Versión Next: solo en Yop2D Next, la nueva versión 2D + 3D de Yop2D (disponible pronto): este nodo todavía no existe en la versión actual. Mira las cartas de una etiqueta (variables «valeur» de 2 a 14 y «couleur») y sale por la salida de su combinación de póker: Carta alta, Pareja, Doble pareja, Trío, Escalera, Color, Full, Póker, Escalera de color (escalera y color necesitan 5 cartas). También escribe variables: «combinaison» (su nombre), «cartes_jetons» (2 a 10 = su valor, Sota / Reina / Rey = 10, As = 11) y «cartes_nombre». Ejemplo: botón «Jugar» -> Combinación (choisie) -> Pareja -> Modificar variable (mult, 2).",
+      "next": true
+    },
+    {
+      "nom": "Mezclar los lugares",
+      "schema": "<b>Entrada:</b> Objeto",
+      "role": "Intercambia al azar los lugares de todos los objetos con la etiqueta elegida (Objeto A = «# etiqueta»). Sus objetos hijos los siguen.",
+      "exemple": "mezclar las cartas de un juego de memoria al empezar, o los vasos de un trile."
+    }
+  ]
+}
