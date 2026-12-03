@@ -65,7 +65,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   sous le même nom) : les générateurs du moteur écrivent `<id>.zip`, `generer_exemples.py` le renomme et efface les
   versions précédentes. Un exemple modifié SANS changer sa `version` ne sera pas retéléchargé.
 - `modeles/` : **modèles de projet pour Yop2D Next** (depuis le 29/11/2026 : Next ne les embarque pas). `python3 outils/generer_modeles.py <clone du moteur>` lit `app/src/editeur/assets/modeles/` du moteur (branche `mise-a-jour-1-0`) et écrit `modeles/<id>-<empreinte>.zip` (projet + images/sons/polices de la bibliothèque utilisés + `modele_textes.json`, les textes `{{t:cle}}` en 9 langues), `<id>.png`, `modeles.json` (catégories + 59 modèles ; modèles « guide » sautés). Relancer après un changement des modèles du moteur.
+- LANGUES DES MODÈLES (02/12/2026) : le moteur Java donne 9 langues ; ar, fa, id (catégories, noms, descriptions, textes {{t:cle}} du jeu) viennent de `outils/modeles_langues/<langue>.json` {"français": "traduction"} (traduits par Claude, PAS RELUS), ajoutés par `completer_langues` d'ajouter_modeles_next.py (les 2 scripts listent les textes sans traduction). Guides pas à pas : fa / id des étapes, noms et descriptions écrits par `outils/guides_next.py` de Next (traductions dans `outils/langues/fa.json`, `id.json` de Next) ; textes du jeu des projets de guides en 12 langues (premier_jeu, premiere_histoire, mission_victoire, mission_apk passés en version 2). Vérifié : modèles, guides, musiques = 12 langues.
 - MODÈLES PROPRES À NEXT (01/12/2026) : `outils/modeles_next/<id>/` (modele.json : nom, description, catégorie, ordre, **essai_min**, textes en 10 langues ; projet/ ; vignette.png) -> `python3 outils/ajouter_modeles_next.py` (lancé aussi à la fin de generer_modeles.py) ajoute le zip, la vignette et l'entrée dans modeles/modeles.json ; les textes du projet égaux au français deviennent {{t:cle}}. Next refuse un modèle dont essai_min dépasse son numéro d'essai. Premier : tableau_monstres (Tableaux de données, généré par outils/creer_exemple_tableaux.gd de Next).
+- RÈGLE (03/12/2026, rappel de l'utilisateur) : Next a **12 langues** (les 10 + persan `fa` + indonésien `id`) : tout texte pour Next (noms et
+  descriptions d'exemples, nœuds…) doit les avoir. Dans Next : `outils/langues/fa.json` et `id.json` puis `ajouter_langues.py`.
+  FAIT (02/12/2026) : fa / id (et ar pour les modèles) dans modeles/modeles.json, guides_next/guides_next.json, musiques/musiques.json (voir « LANGUES DES MODÈLES »).
 - `exemples_next/` : **exemples propres à Yop2D Next (les jeux 3D)** (02/12/2026, décision de l'utilisateur : RIEN dans l'APK de Next, tout
   se télécharge depuis le site : jeux, exemples, tutos). Textes (nom, description 10 langues, `version`, `essai_min`, ordre) :
   `outils/exemples_next/source.json`. `python3 outils/ajouter_exemples_next.py <clone de yop2d-next>` copie `outils/exemples3d/<id>.zip` et
@@ -75,7 +79,31 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   02/12/2026 : + « Miam ! » (2D, style couper la corde, 3 niveaux, images HD dessinées ; `essai_min` 259 = 1er essai avec les cordes
   coupables). Les jeux 2D de Next vont AUSSI dans `exemples_next/` (le dossier de Next s'appelle encore `outils/exemples3d/`). Aide des nœuds :
   événement « Quand une corde est coupée » (NoeudEventCordeCoupee, ajouté à EVENEMENTS / CIBLES de generer_aide_noeuds.py et à `next_seulement`).
-- `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 10 langues). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
+  + « La nuit des squelettes » (3D, course de survie au crépuscule vue par les yeux du héros, `essai_min` 260).
+  + « As et jokers » (2D, poker et jokers façon Balatro simplifié, 52 cartes dessinées, `essai_min` 262 ; nœuds « Piocher des cartes »,
+  « Ranger les cartes », « Combinaison de cartes (poker) » ajoutés à l'aide et à `next_seulement`).
+  + « Petit bolide » (2D, on construit son véhicule puis « Go ! », 3 niveaux, `essai_min` 264 ; nouveau nœud « Assembler les pièces »
+  (physique_assembler) ajouté à l'aide et à `next_seulement`).
+  + « Coup de crayon » (2D, style cahier, on dessine au doigt pour résoudre 4 énigmes, `essai_min` 266 ; nœud « Dessiner au doigt »
+  (dessiner_doigt) et événement « Quand un dessin est terminé » (NoeudEventDessinFini, ajouté à EVENEMENTS / CIBLES de generer_aide_noeuds.py)
+  ajoutés à l'aide et à `next_seulement`).
+  + « Tire les tiges » (03/12/2026, petit jeu court avec Pico, 4 niveaux, `essai_min` 266, aucun nœud nouveau). Idées de petits jeux suivants :
+  A_FAIRE.md de Next.
+  + « Sauve Pico ! » (03/12/2026, aligner 3 pour repousser un mur à pointes, 3 niveaux, `essai_min` 266, aucun nœud nouveau).
+  + « Relie les points » (03/12/2026, idée de l'utilisateur, 3 grilles, `essai_min` 274 ; nouveau nœud « Relier les points » (relier_points)
+  ajouté à l'aide et à `next_seulement`).
+  + « Pico et le grenier mystérieux » (03/12/2026, point & clic, 3 pièces + inventaire, `essai_min` 266, aucun nœud nouveau).
+  + « Qui est qui ? » (03/12/2026, deviner l'animal secret du hibou, 16 cartes, 3 manches, `essai_min` 266, aucun nœud nouveau).
+  + « Les 7 différences » (03/12/2026, 3 images chambre / jardin / plage, loupe pour un indice, `essai_min` 266, aucun nœud nouveau).
+  + « Les champignons chanteurs » (03/12/2026, style Simon : répéter une mélodie qui s'allonge, record, `essai_min` 266, aucun nœud nouveau).
+  « Qui est qui ? » passé en version 2 (random(a, b) inclut b : le hibou tirait parfois 17 = aucune carte).
+  + « Les caisses de pommes » (03/12/2026, style Sokoban, 3 niveaux, flèches et Recommencer, `essai_min` 266, aucun nœud nouveau).
+  + « Objets cachés » (03/12/2026, 2 scènes : boutique du hibou, forêt d'automne ; 8 objets chacune, loupe, chronomètre, `essai_min` 266, aucun nœud nouveau).
+  + « Le chemin de Pico » (03/12/2026, jeu de plateau façon jeu de l'oie contre le hibou = l'ordinateur, 30 cases, `essai_min` 266, aucun nœud nouveau).
+  + « Mon Pico » (03/12/2026, compagnon virtuel : 4 jauges, manger / laver / dormir / jouer, sauvegarde, `essai_min` 266, aucun nœud nouveau).
+  + « La fête des champignons » (03/12/2026, jeu de rythme : notes qui tombent sur 4 champignons, mélodie = tableau de données « Chanson », `essai_min` 266, aucun nœud nouveau).
+  + « Mini-golf » (03/12/2026, 3D, 3 trous : tout droit, virage, champignons-rebonds + mare ; viser = tirer le doigt en arrière, `essai_min` 266, aucun nœud nouveau). Liste d'exemples demandée le 03/12 : TOUTE FAITE.
+- `musiques/` : **musiques toutes faites pour l'outil Musique de Yop2D Next** (29/11/2026) : `python3 outils/creer_musiques.py` écrit `musiques/<id>.musique.json` (même format que le Yop2D actuel) + `musiques/musiques.json` (nom / description 12 langues depuis le 02/12/2026 : + persan fa, indonésien id). 10 musiques : les 7 composées pour les jeux du Yop2D actuel (calme, action, mystère, menu, joyeuse, donjon, pirate) retranscrites note par note + héroïque, boss, rêverie. Ajouter une musique = une fonction + une ligne dans MUSIQUES.
 - `packs/` : **packs de la bibliothèque du moteur** (depuis le 02/10/2026, onglet « Packs à télécharger »). Un dossier
   par pack (`packs/<id>/<Dossier>/...`, `Animations/<nom>/`, `Licence.txt`, `pack.json` facultatif : voir
   `packs/LISEZMOI.md`). `python3 outils/generer_packs.py` fabrique `packs/<id>-<empreinte>.zip`, `packs/<id>.png` et
@@ -289,6 +317,10 @@ les fichiers locaux, puis envoyer des captures à l'utilisateur.
 - 07/11/2026 : SORTIE 1.0.1254 (build normal + AAB, envoyée à Google Play le 07/11, en vérification ; déploiement progressif prévu à 20 %). Cause : message Google « trop de plantages » (Android vitals : 5 utilisateurs seulement, tous sur la 1142 du canal « Tests fermés » ; une seule personne suffit à dépasser le seuil). Correctifs du moteur : boucle de nœuds sans « Attendre » arrêtée après 400 nœuds (au lieu d'un StackOverflowError), sons de la Bibliothèque et musique préparés en arrière-plan (ANR). Site (branche ccr-f7072937-okoblj, PAS de fusion avant que Google ait publié) : aide des nœuds 236 (nœud « Flou de l'objet » décrit en 9 langues, repris du moteur), pages noeuds/, accueil et llms.txt régénérés ; 59 modèles et 31 exemples déjà bons. Brouillon v1.0.1254 créé dans zinzin66/yop2d (jamais publié : AFFICHER_APK reste False).
 - 07/11/2026 : analyse « que manque-t-il à Yop2D ? » (lecture du code du moteur) : la liste priorisée (export AAB des jeux, capteurs pencher / secouer, manette, partage de projet, export web, débogage en temps réel) est dans la dernière section de `DEMANDES.md`. La 3D (Star2D) a été jugée non prioritaire.
 - 07/11/2026 (suite) : GUIDE « atelier-personnage » (16e/17e de la liste, 9 langues) pour l'ATELIER PERSONNAGE du moteur (Assets → bouton « Personnage » : une seule image → squelette, contours à points, tampon, animations repos / marche / course / saut / attaque / touché ; publié et validé, inclus dans la 1.0.1254 sur Google Play). Source `guides/source/atelier-personnage/<langue>.json`, noms de boutons = ceux de `TextesAtelier.java` du moteur (branche `mise-a-jour-1-0`, la plus à jour : `main` du moteur est VIEUX, ne pas s'y fier). Accueil : carte « Animer un personnage avec une seule image » (65 cartes), llms.txt (liste des outils), sitemap. Aide des nœuds vérifiée : 236 nœuds, à jour avec le moteur. Capture de l'étape 1 (squelette, en anglais) : `guides/img/atelier_squelette.jpg` ; à faire : captures des étapes Contours, Tampon, Animer, Créer.
+- 02/12/2026 : PERSAN (fa, droite à gauche) et INDONÉSIEN (id) : 11e et 12e langues de Yop2D Next (PR #14 de Next, fusionnée ; traductions par Claude,
+  PAS RELUES). Site : ACCUEIL seulement (`outils/accueil/fa.json`, `id.json` ; pages `fa/`, `id/` ; RTL / PAGES_EN de generer_accueil.py,
+  `page_guides()` et `cartes_guides()` renvoient vers l'anglais ; « in » du navigateur = « id » ; sitemap). Guides, nœuds, exemples : en anglais.
+  Phrase « bientôt dans Yop2D Next » ajoutée à `langues_interface` des 2 langues (l'appli actuelle n'a pas ces langues).
 
 ## Moteurs de recherche
 - Google Search Console : propriété `https://zinzin66.github.io/Yop2d-web/`, fichiers

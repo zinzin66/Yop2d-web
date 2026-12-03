@@ -140,7 +140,7 @@
     },
     {
       "nom": "Jogar como um computador (IA)",
-      "schema": "<b>Entradas:</b> Objeto, Tags dos inimigos (ex. jogador), Estilo de jogo, Velocidade do movimento, Outras tags que bloqueiam o caminho (ex. seus aliados) &nbsp;→&nbsp; <b>Saídas:</b> Chegou / Nenhum alvo",
+      "schema": "<b>Entradas:</b> Objeto, Tags dos inimigos (ex. jogador), Estilo de jogo, Velocidade do movimento, Outras tags que bloqueiam o caminho (ex. seus aliados) &nbsp;→&nbsp; <b>Saídas:</b> Chegou / Nenhuma carta",
       "role": "Faz uma unidade jogar sozinha, como um computador. Ela olha aonde pode ir (movimento, paredes, terrenos, unidades que bloqueiam), procura os inimigos (suas tags) e escolhe a melhor casa de onde atacar conforme seu ESTILO: agressivo (o máximo de dano, acabar um alvo primeiro), prudente (evita o contra-ataque) ou defensivo (gosta de casas de alta defesa). Ninguém ao alcance: ela se aproxima do inimigo mais próximo. Ao chegar, sai “Chegou”: o objeto envolvido é o alvo escolhido e a estatística “cible_ia” da unidade vale 1 (pode atacar) ou 0 (só se aproximou). Usa o movimento, o alcance (e “portee_min”) e a ficha da unidade. Saída “Sem inimigos” se não houver mais.",
       "exemple": "turno dos monstros: para cada monstro, Jogar como um computador (inimigos = jogador) → ao chegar, se cible_ia = 1, Atacar."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Escolher um alvo",
-      "schema": "<b>Entradas:</b> Objeto, Tags dos alvos possíveis (separadas por vírgula), Qual alvo escolher?, Alcance em casas (0 = sem limite; ex. =monstro.portee), Alcance mínimo (0 = nenhum), Forma do alcance, Minhas posições (coluna,linha; ex. 2,1 ; -2,1), Estatística (para as regras «estatística», ex. defense), Alcance em pixels, em círculo (0 = usar o alcance em casas) &nbsp;→&nbsp; <b>Saídas:</b> Alvo encontrado / Nenhum alvo",
+      "schema": "<b>Entradas:</b> Objeto, Tags dos alvos possíveis (separadas por vírgula), Qual alvo escolher?, Alcance em casas (0 = sem limite; ex. =monstro.portee), Alcance mínimo (0 = nenhum), Forma do alcance, Minhas posições (coluna,linha; ex. 2,1 ; -2,1), Estatística (para as regras «estatística», ex. defense), Alcance em pixels, em círculo (0 = usar o alcance em casas) &nbsp;→&nbsp; <b>Saídas:</b> Alvo encontrado / Nenhuma carta",
       "role": "O objeto A procura, entre os objetos com uma das tags pedidas, os que estão DENTRO DO SEU ALCANCE (mesmas formas de “Mostrar casas alcançáveis”) e escolhe um: o mais próximo, o que tem menos ou mais vida, ou o menor / maior valor de uma estatística. Saída “Alvo encontrado”: ele se torna “o objeto envolvido” (para Atacar, Ir até…). Saída “Nenhum alvo”: ninguém ao alcance. Perfeito para a inteligência de um monstro ou torre.",
       "exemple": "um monstro: “Escolher um alvo” (tag “heroi”, a mais próxima), depois “Atacar” em “Alvo encontrado”."
     },
@@ -204,6 +204,12 @@
       "exemple": "no início, uma grade 8 x 8 de doces “red, orange, yellow, green, blue, pink”."
     },
     {
+      "nom": "Ligar os pontos",
+      "schema": "<b>Entradas:</b> Objeto, Colunas, Linhas, Tag dos pontos, Espessura do fio (% da casa), Dedo: X, Dedo: Y &nbsp;→&nbsp; <b>Saídas:</b> Par ligado / Concluído",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Jogo de fios para ligar (coloque sob “Dedo pressionado”): a grade = o objeto escolhido, dividido em colunas x linhas; os pontos = objetos com a tag escolhida, a variável “couleur” (#rrggbb) forma os pares. O dedo puxa um fio de casa em casa de um ponto até o seu gêmeo; voltar encurta o fio; passar sobre outro fio o corta. Saídas “Par ligado” e “Tudo ligado”; variáveis “fils_relies” e “cases_remplies” (%). Exemplo: Dedo pressionado -> Ligar os pontos (Grade, 5 x 5) -> Tudo ligado -> próximo nível.",
+      "next": true
+    },
+    {
       "nom": "Jogar na grade (alinhar 3)",
       "schema": "<b>Entradas:</b> Objeto, Posição X do dedo, Posição Y do dedo &nbsp;→&nbsp; <b>Saídas:</b> Para cada peça alinhada / Jogada concluída / Troca recusada",
       "role": "O coração de um jogo de “alinhar 3” (estilo Candy Crush), para colocar sob “Dedo pressionado”. Tocar uma peça a escolhe; tocar a vizinha (ou deslizar o dedo até ela) troca as duas. A troca só fica se alinhar 3 ou mais peças iguais; senão elas voltam (“Troca recusada”). Cada peça alinhada dispara “Para cada peça alinhada” (o objeto envolvido é a peça) e depois some; as peças caem, chegam novas e os combos acontecem sozinhos. Quando tudo fica parado: “Jogada concluída”. Sem jogada possível, a grade se embaralha sozinha.",
@@ -214,6 +220,24 @@
       "schema": "<b>Entrada:</b> Objeto",
       "role": "Troca de lugar todas as peças da grade do objeto A, sem criar alinhamento e mantendo pelo menos uma jogada possível.",
       "exemple": "um botão “Embaralhar” quando o jogador está travado."
+    },
+    {
+      "nom": "Comprar cartas",
+      "schema": "<b>Entradas:</b> Tag do baralho, Tag da mão, Cartas na mão (completar até), Centro da fileira: X, Centro da fileira: Y, Espaço entre as cartas (pixels)",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Completa a mão: pega cartas ao acaso do baralho (objetos com a tag do baralho) até ter o número desejado na mão, dá a elas a tag da mão, mostra-as e alinha-as ordenadas por valor. Cada carta pode ter uma variável “valeur” (2 a 14, o Ás vale 14) e uma variável “couleur”. Exemplo: no início e após cada mão jogada, “Comprar cartas” (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Arrumar as cartas",
+      "schema": "<b>Entradas:</b> Tag das cartas, Centro da fileira: X, Centro da fileira: Y, Espaço entre as cartas (pixels), Tag das cartas levantadas (escolhidas), Altura das cartas levantadas (pixels)",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Alinha suavemente os objetos de uma tag numa fileira centrada, ordenados pela variável “valeur”. Os que também têm a tag das cartas levantadas (“choisie”) ficam um pouco mais acima. Exemplo: depois de tocar numa carta (ela ganha ou perde a tag “choisie”), “Arrumar as cartas” (main) levanta-a ou abaixa-a.",
+      "next": true
+    },
+    {
+      "nom": "Combinação de cartas (pôquer)",
+      "schema": "<b>Entrada:</b> Tag das cartas a verificar &nbsp;→&nbsp; <b>Saídas:</b> Carta alta / Par / Dois pares / Trinca / Sequência / Flush / Full house / Quadra / Straight flush / Nenhuma carta / Depois",
+      "role": "Versão Next: só no Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve): este nó ainda não existe na versão atual. Olha as cartas de uma tag (variáveis “valeur” de 2 a 14 e “couleur”) e sai pela saída da combinação de pôquer: Carta alta, Par, Dois pares, Trinca, Sequência, Flush, Full house, Quadra, Straight flush (sequência e flush pedem 5 cartas). Também escreve variáveis: “combinaison” (o nome), “cartes_jetons” (2 a 10 = o valor, Valete / Dama / Rei = 10, Ás = 11) e “cartes_nombre”. Exemplo: botão “Jogar” -> Combinação (choisie) -> Par -> Modificar variável (mult, 2).",
+      "next": true
     },
     {
       "nom": "Embaralhar os lugares",

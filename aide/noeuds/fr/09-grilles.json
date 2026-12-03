@@ -140,7 +140,7 @@
     },
     {
       "nom": "Jouer comme un ordinateur (IA)",
-      "schema": "<b>Entrées :</b> Objet, Tags des ennemis (ex. joueur), Style de jeu, Vitesse du déplacement, Autres tags qui bloquent le chemin (ex. ennemi : ses propres alliés) &nbsp;→&nbsp; <b>Sorties :</b> Arrivé / Aucune cible",
+      "schema": "<b>Entrées :</b> Objet, Tags des ennemis (ex. joueur), Style de jeu, Vitesse du déplacement, Autres tags qui bloquent le chemin (ex. ennemi : ses propres alliés) &nbsp;→&nbsp; <b>Sorties :</b> Arrivé / Aucune carte",
       "role": "Fait jouer une unité toute seule, comme un ordinateur. Elle regarde où elle peut aller (mouvement, murs, terrains, unités qui bloquent), cherche les ennemis (leurs tags) et choisit la meilleure case d'où attaquer selon son STYLE : agressif (le plus de dégâts, achever une cible en priorité), prudent (évite la riposte) ou défensif (aime les cases à forte défense). Personne à portée : elle se rapproche de l'ennemi le plus proche. Une fois arrivée, la sortie « Arrivé » part : l'objet impliqué est la cible choisie et la statistique « cible_ia » de l'unité vaut 1 (on peut attaquer) ou 0 (juste rapprochée). Utilise son mouvement, sa portée (et « portee_min ») et sa fiche d'unité. Sortie « Aucun ennemi » s'il n'y en a plus.",
       "exemple": "tour des monstres : pour chaque monstre, Jouer comme un ordinateur (ennemis = joueur) → à l'arrivée, si cible_ia = 1, Attaquer."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Choisir une cible",
-      "schema": "<b>Entrées :</b> Objet, Tags des cibles possibles (séparés par une virgule), Quelle cible choisir ?, Portée en cases (0 = sans limite ; ex. =monstre.portee), Portée minimale (0 = aucune), Forme de la portée, Mes positions (colonne,ligne ; ex. 2,1 ; -2,1), Statistique (pour les règles « statistique », ex. defense), Portée en pixels, en cercle (0 = utiliser la portée en cases) &nbsp;→&nbsp; <b>Sorties :</b> Cible trouvée / Aucune cible",
+      "schema": "<b>Entrées :</b> Objet, Tags des cibles possibles (séparés par une virgule), Quelle cible choisir ?, Portée en cases (0 = sans limite ; ex. =monstre.portee), Portée minimale (0 = aucune), Forme de la portée, Mes positions (colonne,ligne ; ex. 2,1 ; -2,1), Statistique (pour les règles « statistique », ex. defense), Portée en pixels, en cercle (0 = utiliser la portée en cases) &nbsp;→&nbsp; <b>Sorties :</b> Cible trouvée / Aucune carte",
       "role": "L'objet A cherche, parmi les objets qui portent un des tags demandés, ceux qui sont DANS SA PORTÉE (mêmes formes que « Montrer les cases accessibles »), puis en choisit un : la plus proche, celle qui a le moins ou le plus de vie, ou la plus basse / haute valeur d'une statistique. Sortie « Cible trouvée » : elle devient « l'objet impliqué » (pour Attaquer, Aller vers…). Sortie « Aucune cible » : personne à portée. Parfait pour l'intelligence d'un monstre ou d'une tourelle.",
       "exemple": "un monstre : « Choisir une cible » (tag « heros », la plus proche, portée =monstre.portee), puis « Attaquer » sur « Cible trouvée »."
     },
@@ -204,6 +204,12 @@
       "exemple": "au démarrage, une grille 8 x 8 de bonbons « red, orange, yellow, green, blue, pink »."
     },
     {
+      "nom": "Relier les points",
+      "schema": "<b>Entrées :</b> Objet, Colonnes, Lignes, Tag des points, Épaisseur du fil (% de la case), Doigt : X, Doigt : Y &nbsp;→&nbsp; <b>Sorties :</b> Paire reliée / Fini",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Jeu de fils à relier (à mettre sous « Doigt appuyé ») : la grille = l'objet choisi, découpé en colonnes x lignes ; les points = objets du tag choisi, leur variable « couleur » (#rrggbb) forme les paires. Le doigt tire un fil de case en case depuis un point jusqu'à son jumeau ; revenir en arrière raccourcit le fil ; passer sur un autre fil le coupe. Sorties « Paire reliée » et « Tout est relié » ; variables « fils_relies » et « cases_remplies » (%). Exemple : Doigt appuyé -> Relier les points (Grille, 5 x 5) -> Tout est relié -> niveau suivant.",
+      "next": true
+    },
+    {
       "nom": "Jouer sur la grille (aligner 3)",
       "schema": "<b>Entrées :</b> Objet, Position X du doigt, Position Y du doigt &nbsp;→&nbsp; <b>Sorties :</b> Pour chaque pièce alignée / Coup terminé / Échange refusé",
       "role": "Le cœur d'un jeu « aligner 3 » (style Candy Crush), à placer sous « Doigt appuyé ». Toucher une pièce la choisit, toucher sa voisine (ou glisser le doigt vers elle) les échange. L'échange ne reste que s'il aligne 3 pièces pareilles ou plus ; sinon elles reviennent (« Échange refusé »). Chaque pièce alignée lance « Pour chaque pièce alignée » (l'objet impliqué est la pièce), puis disparaît ; les pièces tombent, de nouvelles arrivent et les combos partent tout seuls. Quand tout est calme : « Coup terminé ». Sans coup possible, la grille se mélange seule.",
@@ -214,6 +220,24 @@
       "schema": "<b>Entrée :</b> Objet",
       "role": "Change la place de toutes les pièces de la grille de l'objet A, sans créer d'alignement et en gardant au moins un coup possible.",
       "exemple": "un bouton « Mélanger » quand le joueur est bloqué."
+    },
+    {
+      "nom": "Piocher des cartes",
+      "schema": "<b>Entrées :</b> Tag du paquet, Tag de la main, Cartes en main (on complète jusqu'à), Centre de la rangée : X, Centre de la rangée : Y, Écart entre les cartes (pixels)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Complète la main : prend au hasard des cartes du paquet (objets du tag du paquet) jusqu'à avoir le nombre voulu en main, leur donne le tag de la main à la place, les montre et les range en une rangée triée par valeur. Chaque carte peut avoir une variable « valeur » (2 à 14, l'As vaut 14) et une variable « couleur ». Exemple : au départ et après chaque main jouée, « Piocher des cartes » (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Ranger les cartes",
+      "schema": "<b>Entrées :</b> Tag des cartes, Centre de la rangée : X, Centre de la rangée : Y, Écart entre les cartes (pixels), Tag des cartes levées (choisies), Hauteur des cartes levées (pixels)",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Aligne en douceur les objets d'un tag en une rangée centrée, triés par leur variable « valeur ». Ceux qui ont aussi le tag des cartes levées (« choisie ») sont un peu plus haut. Exemple : après avoir touché une carte (elle reçoit ou perd le tag « choisie »), « Ranger les cartes » (main) la lève ou la baisse.",
+      "next": true
+    },
+    {
+      "nom": "Combinaison de cartes (poker)",
+      "schema": "<b>Entrée :</b> Tag des cartes à regarder &nbsp;→&nbsp; <b>Sorties :</b> Carte haute / Paire / Deux paires / Brelan / Suite / Couleur / Full / Carré / Quinte flush / Aucune carte / Ensuite",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Regarde les cartes d'un tag (variables « valeur » de 2 à 14 et « couleur ») et part par la sortie de leur combinaison de poker : Carte haute, Paire, Deux paires, Brelan, Suite, Couleur, Full, Carré, Quinte flush (suite et couleur demandent 5 cartes). Il écrit aussi des variables : « combinaison » (son nom), « cartes_jetons » (2 à 10 = leur valeur, Valet / Dame / Roi = 10, As = 11) et « cartes_nombre ». Exemple : bouton « Jouer » -> Combinaison (choisie) -> Paire -> Modifier Variable (mult, 2).",
+      "next": true
     },
     {
       "nom": "Mélanger les places",

@@ -4,7 +4,7 @@
     python3 outils/creer_musiques.py
 
 Écrit musiques/<id>.musique.json (même format que le Yop2D actuel : 4 pistes, des blocs de notes) et musiques/musiques.json
-(liste : nom et description en 10 langues, style, tempo, durée, fichier, taille). Les 7 premières sont les musiques déjà composées
+(liste : nom et description en 12 langues, style, tempo, durée, fichier, taille). Les 7 premières sont les musiques déjà composées
 pour les jeux et la bibliothèque du Yop2D actuel (outils/modeles/composer_bibliotheque_sons.py, composer_musique.py,
 composer_sons_donjon.py, composer_sons_pirate.py du moteur), retranscrites note par note ; les 3 dernières sont nouvelles.
 Temps : 1 pas = 1/4 de temps, une mesure = 16 pas. Piste « melodie » / « accords » : piano ou cordes ; « basse » ; « batterie » :
@@ -205,48 +205,48 @@ def reverie():
     return m
 
 
-# nom et description en 10 langues (fr, en, es, de, it, pt, ru, zh, ja, ar)
-L = ["fr", "en", "es", "de", "it", "pt", "ru", "zh", "ja", "ar"]
+# nom et description en 12 langues (fr, en, es, de, it, pt, ru, zh, ja, ar + persan fa, indonésien id : langues de Yop2D Next)
+L = ["fr", "en", "es", "de", "it", "pt", "ru", "zh", "ja", "ar", "fa", "id"]
 MUSIQUES = [
-    (calme, "calme", ["Calme", "Calm", "Calma", "Ruhig", "Calma", "Calma", "Спокойствие", "平静", "おだやか", "هدوء"],
+    (calme, "calme", ["Calme", "Calm", "Calma", "Ruhig", "Calma", "Calma", "Спокойствие", "平静", "おだやか", "هدوء", "آرام", "Tenang"],
      ["Douce et posée, pour un menu ou une balade", "Soft and relaxed, for a menu or a walk", "Suave y tranquila, para un menú o un paseo",
       "Sanft und ruhig, für ein Menü oder einen Spaziergang", "Dolce e tranquilla, per un menu o una passeggiata", "Suave e tranquila, para um menu ou um passeio",
-      "Мягкая и спокойная, для меню или прогулки", "柔和平静，适合菜单或漫步", "やさしく落ち着いた曲。メニューや散歩に", "ناعمة وهادئة، لقائمة أو نزهة"]),
-    (action, "action", ["Action", "Action", "Acción", "Action", "Azione", "Ação", "Экшен", "动作", "アクション", "حركة"],
+      "Мягкая и спокойная, для меню или прогулки", "柔和平静，适合菜单或漫步", "やさしく落ち着いた曲。メニューや散歩に", "ناعمة وهادئة، لقائمة أو نزهة", "نرم و آرام، برای منو یا گردش", "Lembut dan santai, untuk menu atau jalan-jalan"]),
+    (action, "action", ["Action", "Action", "Acción", "Action", "Azione", "Ação", "Экшен", "动作", "アクション", "حركة", "اکشن", "Aksi"],
      ["Rapide et énergique, pour courir et combattre", "Fast and energetic, for running and fighting", "Rápida y enérgica, para correr y luchar",
       "Schnell und energisch, zum Rennen und Kämpfen", "Veloce ed energica, per correre e combattere", "Rápida e enérgica, para correr e lutar",
-      "Быстрая и бодрая, для бега и боя", "快速有力，适合奔跑和战斗", "速くて力強い。走る・戦う場面に", "سريعة ونشيطة، للجري والقتال"]),
-    (mystere, "mystere", ["Mystère", "Mystery", "Misterio", "Geheimnis", "Mistero", "Mistério", "Тайна", "神秘", "ミステリー", "غموض"],
+      "Быстрая и бодрая, для бега и боя", "快速有力，适合奔跑和战斗", "速くて力強い。走る・戦う場面に", "سريعة ونشيطة، للجري والقتال", "تند و پرانرژی، برای دویدن و جنگیدن", "Cepat dan bersemangat, untuk berlari dan bertarung"]),
+    (mystere, "mystere", ["Mystère", "Mystery", "Misterio", "Geheimnis", "Mistero", "Mistério", "Тайна", "神秘", "ミステリー", "غموض", "راز", "Misteri"],
      ["Lente et étrange, pour une grotte ou une énigme", "Slow and strange, for a cave or a puzzle", "Lenta y extraña, para una cueva o un enigma",
       "Langsam und seltsam, für eine Höhle oder ein Rätsel", "Lenta e strana, per una grotta o un enigma", "Lenta e estranha, para uma caverna ou um enigma",
-      "Медленная и странная, для пещеры или загадки", "缓慢而奇异，适合洞穴或谜题", "ゆっくり不思議な曲。洞くつや謎解きに", "بطيئة وغريبة، لكهف أو لغز"]),
-    (menu, "calme", ["Menu", "Menu", "Menú", "Menü", "Menu", "Menu", "Меню", "菜单", "メニュー", "قائمة"],
+      "Медленная и странная, для пещеры или загадки", "缓慢而奇异，适合洞穴或谜题", "ゆっくり不思議な曲。洞くつや謎解きに", "بطيئة وغريبة، لكهف أو لغز", "آهسته و عجیب، برای غار یا معما", "Lambat dan aneh, untuk gua atau teka-teki"]),
+    (menu, "calme", ["Menu", "Menu", "Menú", "Menü", "Menu", "Menu", "Меню", "菜单", "メニュー", "قائمة", "منو", "Menu"],
      ["Accords jazzy et légers pour l'écran titre", "Light jazzy chords for the title screen", "Acordes jazzy y ligeros para la pantalla de título",
       "Leichte, jazzige Akkorde für den Titelbildschirm", "Accordi jazz leggeri per la schermata del titolo", "Acordes jazzy e leves para a tela de título",
-      "Лёгкие джазовые аккорды для титульного экрана", "轻快的爵士和弦，适合标题画面", "タイトル画面にぴったりの軽いジャズ風コード", "أوتار جاز خفيفة لشاشة العنوان"]),
-    (joyeuse, "joyeux", ["Joyeuse", "Happy", "Alegre", "Fröhlich", "Allegra", "Alegre", "Весёлая", "欢快", "楽しい", "مرحة"],
+      "Лёгкие джазовые аккорды для титульного экрана", "轻快的爵士和弦，适合标题画面", "タイトル画面にぴったりの軽いジャズ風コード", "أوتار جاز خفيفة لشاشة العنوان", "آکوردهای سبک و جَزی برای صفحهٔ عنوان", "Akor jazz yang ringan untuk layar judul"]),
+    (joyeuse, "joyeux", ["Joyeuse", "Happy", "Alegre", "Fröhlich", "Allegra", "Alegre", "Весёлая", "欢快", "楽しい", "مرحة", "شاد", "Ceria"],
      ["Gaie et sautillante, pour un jeu de plateforme", "Cheerful and bouncy, for a platform game", "Alegre y saltarina, para un juego de plataformas",
       "Fröhlich und hüpfend, für ein Jump'n'Run", "Allegra e saltellante, per un platform", "Alegre e saltitante, para um jogo de plataforma",
-      "Весёлая и прыгучая, для платформера", "欢快跳跃，适合平台游戏", "明るく弾む曲。アクションゲームに", "مرحة وقافزة، للعبة منصات"]),
-    (donjon, "donjon", ["Donjon", "Dungeon", "Mazmorra", "Verlies", "Dungeon", "Masmorra", "Подземелье", "地牢", "ダンジョン", "زنزانة"],
+      "Весёлая и прыгучая, для платформера", "欢快跳跃，适合平台游戏", "明るく弾む曲。アクションゲームに", "مرحة وقافزة، للعبة منصات", "شاد و پرجنب‌وجوش، برای بازی سکویی", "Ceria dan melompat-lompat, untuk game platform"]),
+    (donjon, "donjon", ["Donjon", "Dungeon", "Mazmorra", "Verlies", "Dungeon", "Masmorra", "Подземелье", "地牢", "ダンジョン", "زنزانة", "سیاه‌چال", "Ruang bawah tanah"],
      ["Sombre, avec des cloches qui résonnent", "Dark, with ringing bells", "Oscura, con campanas que resuenan", "Düster, mit hallenden Glocken",
-      "Cupa, con campane che risuonano", "Sombria, com sinos que ressoam", "Мрачная, со звонящими колоколами", "阴暗，伴有回响的钟声", "鐘の響く暗い曲", "مظلمة مع أجراس ترن"]),
-    (pirate, "pirate", ["Pirates", "Pirates", "Piratas", "Piraten", "Pirati", "Piratas", "Пираты", "海盗", "海賊", "قراصنة"],
+      "Cupa, con campane che risuonano", "Sombria, com sinos que ressoam", "Мрачная, со звонящими колоколами", "阴暗，伴有回响的钟声", "鐘の響く暗い曲", "مظلمة مع أجراس ترن", "تاریک، با زنگ‌هایی که طنین می‌اندازند", "Gelap, dengan lonceng yang bergema"]),
+    (pirate, "pirate", ["Pirates", "Pirates", "Piratas", "Piraten", "Pirati", "Piratas", "Пираты", "海盗", "海賊", "قراصنة", "دزدان دریایی", "Bajak laut"],
      ["Un air de marin qui tangue (en 6/8)", "A rolling sea shanty (in 6/8)", "Una canción marinera que se balancea (en 6/8)",
       "Ein schaukelndes Seemannslied (im 6/8-Takt)", "Un'aria marinaresca che ondeggia (in 6/8)", "Uma canção de marinheiro que balança (em 6/8)",
-      "Качающаяся морская песня (на 6/8)", "摇摆的水手小调（6/8 拍）", "ゆれる船乗りの歌（8分の6拍子）", "أغنية بحارة متمايلة (6/8)"]),
-    (heroique, "action", ["Héroïque", "Heroic", "Heroica", "Heldenhaft", "Eroica", "Heroica", "Героическая", "英雄", "勇ましい", "بطولية"],
+      "Качающаяся морская песня (на 6/8)", "摇摆的水手小调（6/8 拍）", "ゆれる船乗りの歌（8分の6拍子）", "أغنية بحارة متمايلة (6/8)", "آواز ملوانی که تاب می‌خورد (در 6/8)", "Lagu pelaut yang berayun (dalam 6/8)"]),
+    (heroique, "action", ["Héroïque", "Heroic", "Heroica", "Heldenhaft", "Eroica", "Heroica", "Героическая", "英雄", "勇ましい", "بطولية", "حماسی", "Heroik"],
      ["Grande et fière, pour un départ à l'aventure", "Grand and proud, to set off on an adventure", "Grande y orgullosa, para partir a la aventura",
       "Groß und stolz, für den Aufbruch ins Abenteuer", "Grande e fiera, per partire all'avventura", "Grande e orgulhosa, para partir em aventura",
-      "Величественная, для начала приключения", "宏大而自豪，适合踏上冒险", "冒険の始まりにぴったりの堂々とした曲", "عظيمة وفخورة، للانطلاق في مغامرة"]),
-    (boss, "action", ["Combat de boss", "Boss fight", "Combate contra el jefe", "Bosskampf", "Scontro col boss", "Luta contra o chefe", "Битва с боссом", "首领战", "ボス戦", "قتال الزعيم"],
+      "Величественная, для начала приключения", "宏大而自豪，适合踏上冒险", "冒険の始まりにぴったりの堂々とした曲", "عظيمة وفخورة، للانطلاق في مغامرة", "باشکوه و پرغرور، برای آغاز یک ماجراجویی", "Megah dan gagah, untuk memulai petualangan"]),
+    (boss, "action", ["Combat de boss", "Boss fight", "Combate contra el jefe", "Bosskampf", "Scontro col boss", "Luta contra o chefe", "Битва с боссом", "首领战", "ボス戦", "قتال الزعيم", "نبرد با غول آخر", "Melawan bos"],
      ["Tendue et rapide pour le grand combat final", "Tense and fast for the big final battle", "Tensa y rápida para el gran combate final",
       "Angespannt und schnell für den großen Endkampf", "Tesa e veloce per la grande battaglia finale", "Tensa e rápida para a grande batalha final",
-      "Напряжённая и быстрая для финальной битвы", "紧张快速，适合最终大战", "最後の大決戦に。速くて緊張感のある曲", "متوترة وسريعة للمعركة النهائية الكبرى"]),
-    (reverie, "calme", ["Rêverie", "Daydream", "Ensueño", "Träumerei", "Fantasticheria", "Devaneio", "Мечта", "遐想", "夢見ごこち", "حلم يقظة"],
+      "Напряжённая и быстрая для финальной битвы", "紧张快速，适合最终大战", "最後の大決戦に。速くて緊張感のある曲", "متوترة وسريعة للمعركة النهائية الكبرى", "پرتنش و تند، برای نبرد بزرگ پایانی", "Tegang dan cepat untuk pertarungan akhir yang besar"]),
+    (reverie, "calme", ["Rêverie", "Daydream", "Ensueño", "Träumerei", "Fantasticheria", "Devaneio", "Мечта", "遐想", "夢見ごこち", "حلم يقظة", "رؤیا", "Lamunan"],
      ["Lente et étoilée, pour la nuit ou une histoire", "Slow and starry, for the night or a story", "Lenta y estrellada, para la noche o una historia",
       "Langsam und sternenklar, für die Nacht oder eine Geschichte", "Lenta e stellata, per la notte o una storia", "Lenta e estrelada, para a noite ou uma história",
-      "Медленная и звёздная, для ночи или истории", "缓慢如星空，适合夜晚或故事", "星空のようにゆっくり。夜や物語に", "بطيئة ومليئة بالنجوم، لليل أو قصة"]),
+      "Медленная и звёздная, для ночи или истории", "缓慢如星空，适合夜晚或故事", "星空のようにゆっくり。夜や物語に", "بطيئة ومليئة بالنجوم، لليل أو قصة", "آهسته و پرستاره، برای شب یا یک داستان", "Lambat dan berbintang, untuk malam atau sebuah cerita"]),
 ]
 
 

@@ -140,7 +140,7 @@
     },
     {
       "nom": "Play like a computer (AI)",
-      "schema": "<b>Inputs:</b> Object, Enemy tags (e.g. player), Play style, Movement speed, Other tags that block the path (e.g. its own allies) &nbsp;→&nbsp; <b>Outputs:</b> Arrived / No target",
+      "schema": "<b>Inputs:</b> Object, Enemy tags (e.g. player), Play style, Movement speed, Other tags that block the path (e.g. its own allies) &nbsp;→&nbsp; <b>Outputs:</b> Arrived / No card",
       "role": "Makes a unit play by itself, like a computer. It looks at where it can go (movement, walls, terrain, blocking units), finds the enemies (their tags) and picks the best tile to attack from according to its STYLE: aggressive (most damage, finishing a target first), cautious (avoids the counterattack) or defensive (likes high-defense tiles). Nobody in range: it moves toward the nearest enemy. Once it arrives, the “Arrived” exit fires: the involved object is the chosen target and the unit's “cible_ia” statistic is 1 (can attack) or 0 (just moved closer). It uses the unit's movement, range (and “portee_min”) and unit sheet. Exit “No enemy” if there are none left.",
       "exemple": "monsters' turn: for each monster, Play like a computer (enemies = player) → on arrival, if cible_ia = 1, Attack."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Choose a target",
-      "schema": "<b>Inputs:</b> Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells) &nbsp;→&nbsp; <b>Outputs:</b> Target found / No target",
+      "schema": "<b>Inputs:</b> Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells) &nbsp;→&nbsp; <b>Outputs:</b> Target found / No card",
       "role": "Object A looks among the objects that carry one of the requested tags for those WITHIN ITS RANGE (same shapes as “Show reachable cells”), then picks one: the closest, the one with the least or the most health, or the lowest / highest value of a statistic. “Target found” output: it becomes “the involved object” (for Attack, Go to…). “No target” output: nobody in range. Perfect for the intelligence of a monster or a turret.",
       "exemple": "a monster: “Choose a target” (tag “hero”, the closest, range =monster.range), then “Attack” on “Target found”."
     },
@@ -204,6 +204,12 @@
       "exemple": "at the start, an 8 x 8 grid of candies \"red, orange, yellow, green, blue, pink\"."
     },
     {
+      "nom": "Connect the dots",
+      "schema": "<b>Inputs:</b> Object, Columns, Rows, Dots' tag, Wire thickness (% of the cell), Finger: X, Finger: Y &nbsp;→&nbsp; <b>Outputs:</b> Pair connected / Done",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Wire-connecting game (put it under “Finger pressed”): the grid = the chosen object, cut into columns x rows; the dots = objects with the chosen tag, their “couleur” variable (#rrggbb) makes the pairs. The finger pulls a wire cell by cell from a dot to its twin; going back shortens the wire; crossing another wire cuts it. Outputs “Pair connected” and “Everything connected”; variables “fils_relies” and “cases_remplies” (%). Example: Finger pressed -> Connect the dots (Grid, 5 x 5) -> Everything connected -> next level.",
+      "next": true
+    },
+    {
       "nom": "Play on the grid (match 3)",
       "schema": "<b>Inputs:</b> Object, Finger X position, Finger Y position &nbsp;→&nbsp; <b>Outputs:</b> For each matched piece / Move finished / Swap refused",
       "role": "The heart of a match-3 game (Candy Crush style), to put under “Finger held down”. Touching a piece selects it, touching its neighbour (or sliding the finger to it) swaps them. The swap only stays if it lines up 3 or more identical pieces; otherwise they go back (“Swap refused”). Each matched piece starts “For each matched piece” (the involved object is the piece), then disappears; pieces fall, new ones arrive and combos happen by themselves. When everything is still: “Move finished”. With no possible move, the grid shuffles itself.",
@@ -214,6 +220,24 @@
       "schema": "<b>Input:</b> Object",
       "role": "Moves all the pieces of object A's grid to new places, without creating a match and keeping at least one possible move.",
       "exemple": "a \"Shuffle\" button when the player is stuck."
+    },
+    {
+      "nom": "Draw cards",
+      "schema": "<b>Inputs:</b> Deck tag, Hand tag, Cards in hand (fill up to), Row centre: X, Row centre: Y, Gap between cards (pixels)",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fills the hand: takes random cards from the deck (objects with the deck tag) until the hand has the wanted number, gives them the hand tag instead, shows them and lines them up sorted by value. Each card can have a “valeur” variable (2 to 14, Ace = 14) and a “couleur” variable. Example: at start and after each hand played, “Draw cards” (paquet, main, 8).",
+      "next": true
+    },
+    {
+      "nom": "Arrange the cards",
+      "schema": "<b>Inputs:</b> Cards' tag, Row centre: X, Row centre: Y, Gap between cards (pixels), Tag of raised (chosen) cards, Height of raised cards (pixels)",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Smoothly lines up the objects of a tag in a centred row, sorted by their “valeur” variable. Those that also have the raised-cards tag (“choisie”) sit a bit higher. Example: after tapping a card (it gets or loses the “choisie” tag), “Arrange the cards” (main) raises or lowers it.",
+      "next": true
+    },
+    {
+      "nom": "Card combination (poker)",
+      "schema": "<b>Input:</b> Tag of the cards to check &nbsp;→&nbsp; <b>Outputs:</b> High card / Pair / Two pair / Three of a kind / Straight / Flush / Full house / Four of a kind / Straight flush / No card / Then",
+      "role": "Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Looks at the cards of a tag (variables “valeur” 2 to 14 and “couleur”) and leaves by the output of their poker combination: High card, Pair, Two pair, Three of a kind, Straight, Flush, Full house, Four of a kind, Straight flush (straight and flush need 5 cards). It also writes variables: “combinaison” (its name), “cartes_jetons” (2 to 10 = their value, Jack / Queen / King = 10, Ace = 11) and “cartes_nombre”. Example: “Play” button -> Combination (choisie) -> Pair -> Set Variable (mult, 2).",
+      "next": true
     },
     {
       "nom": "Shuffle places",
