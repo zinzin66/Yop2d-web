@@ -84,6 +84,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   « Ranger les cartes », « Combinaison de cartes (poker) » ajoutés à l'aide et à `next_seulement`).
   + « Petit bolide » (2D, on construit son véhicule puis « Go ! », 3 niveaux, `essai_min` 264 ; nouveau nœud « Assembler les pièces »
   (physique_assembler) ajouté à l'aide et à `next_seulement`).
+  03/12/2026 : « Petit bolide » passé en version 2 (« Go ! » avec le véhicule vide = message gentil, on reste dans l'atelier ; trouvé par le robot testeur de Next).
   + « Coup de crayon » (2D, style cahier, on dessine au doigt pour résoudre 4 énigmes, `essai_min` 266 ; nœud « Dessiner au doigt »
   (dessiner_doigt) et événement « Quand un dessin est terminé » (NoeudEventDessinFini, ajouté à EVENEMENTS / CIBLES de generer_aide_noeuds.py)
   ajoutés à l'aide et à `next_seulement`).
