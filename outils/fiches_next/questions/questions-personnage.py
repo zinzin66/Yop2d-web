@@ -70,10 +70,10 @@ T["fr"] = {
     "Mets-les après **{N:À chaque image}** ou après un clic : sauter seulement au sol, un bruit de pas seulement quand il marche…"]]]],
   ["h2", "Comment faire réapparaître le héros au dernier drapeau (checkpoint) ?", "checkpoint"],
   ["bloc", [["ol", [
-    "Crée 2 variables **departx** et **departy** (**{N:Nombre à virgule}**).",
-    "**{N:Au Démarrage}** → **{N:Modifier Variable}** (departx, `=heros.x`) → **{N:Modifier Variable}** (departy, `=heros.y`).",
+    "Crée 2 variables **posx** et **posy** (**{N:Nombre à virgule}**).",
+    "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Un drapeau avec le tag **drapeau** : **{N:Si objet touche Tag}** (heros, drapeau) → les deux mêmes **{N:Modifier Variable}**.",
-    "Une **{N:Zone}** tout en bas du niveau, avec le tag **vide** : **{N:Si objet touche Tag}** (heros, vide) → **{N:Déplacer Objet}** (heros, X `=departx`, Y `=departy`).",
+    "Une **{N:Zone}** tout en bas du niveau, avec le tag **vide** : **{N:Si objet touche Tag}** (heros, vide) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
     "En 3D, c'est tout prêt : pose un **{N:Point de passage}** (panneau **{N:Objets}** → **{N:Formes}**) et choisis **{N:Vide autour des sols}** dans **{N:Réglages de la scène 3D}**. Le héros qui tombe y revient tout seul, et **{N:Quand le héros tombe}** se lance."]]]],
   ["h2", "Comment faire un trampoline qui fait sauter très haut ?", "trampoline"],
   ["bloc", [["ul", [
@@ -154,10 +154,10 @@ T["en"] = {
     "Put them after **{N:À chaque image}** or after a tap: jump only on the ground, footstep sounds only when it walks…"]]]],
   ["h2", "How do I make the hero come back at the last flag (checkpoint)?", "checkpoint"],
   ["bloc", [["ol", [
-    "Create 2 variables **startx** and **starty** (**{N:Nombre à virgule}**).",
-    "**{N:Au Démarrage}** → **{N:Modifier Variable}** (startx, `=heros.x`) → **{N:Modifier Variable}** (starty, `=heros.y`).",
+    "Create 2 variables **posx** and **posy** (**{N:Nombre à virgule}**).",
+    "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "A flag with the tag **flag**: **{N:Si objet touche Tag}** (heros, flag) → the same two **{N:Modifier Variable}**.",
-    "A **{N:Zone}** at the very bottom of the level, with the tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=departx`, Y `=departy`).",
+    "A **{N:Zone}** at the very bottom of the level, with the tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
     "In 3D, it is ready-made: place a **{N:Point de passage}** (**{N:Objets}** panel → **{N:Formes}**) and choose **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. A hero who falls comes back there by itself, and **{N:Quand le héros tombe}** starts."]]]],
   ["h2", "How do I make a trampoline that sends the hero very high?", "trampoline"],
   ["bloc", [["ul", [
