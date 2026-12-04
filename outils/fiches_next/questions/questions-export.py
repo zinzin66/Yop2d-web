@@ -58,7 +58,7 @@ T["fr"] = {
    "**{N:Auto}** suit l'écran : le jeu va plus vite sur un écran rapide (90 ou 120 Hz). 30 le rend plus lent ; 90 et 120, plus rapide."]]]],
   ["h2", "À quoi sert « {N:Prévenir le joueur si son appareil a du mal} » ?", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}** : la case **{N:Prévenir le joueur si son appareil a du mal}** (cochée au départ). Elle sert aussi pour les jeux 2D.",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}** : la case **{N:Prévenir le joueur si son appareil a du mal}** (cochée au départ). Elle sert aussi pour les jeux 2D.",
    "Dans le jeu créé, si le jeu reste vraiment trop lent sur le téléphone du joueur (pendant 8 secondes), un petit message poli lui conseille, **une seule fois**, de fermer les autres applications.",
    "Décoche-la si tu ne veux jamais de ce message. Quand tu essaies ton jeu avec **{N:Jouer}**, Yop2D te prévient aussi, avec des conseils (moins d'objets, images plus petites)."]]]],
   ["tip", "Pour fabriquer ton jeu : [Créer l'APK](guide:faire-apk), [Créer un jeu web](guide:faire-jeu-web), [Changer l'icône et le nom](guide:faire-icone)."]
@@ -122,7 +122,7 @@ T["en"] = {
    "**{N:Auto}** follows the screen: the game runs faster on a fast screen (90 or 120 Hz). 30 makes it slower; 90 and 120, faster."]]]],
   ["h2", "What is “{N:Prévenir le joueur si son appareil a du mal}” for?", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**: the **{N:Prévenir le joueur si son appareil a du mal}** box (ticked at the start). It also works for 2D games.",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: the **{N:Prévenir le joueur si son appareil a du mal}** box (ticked at the start). It also works for 2D games.",
    "In the created game, if the game stays really too slow on the player's phone (for 8 seconds), a small polite message advises them, **only once**, to close the other apps.",
    "Untick it if you never want this message. When you try your game with **{N:Jouer}**, Yop2D warns you too, with tips (fewer objects, smaller images)."]]]],
   ["tip", "To make your game: [Create the APK](guide:faire-apk), [Create a web game](guide:faire-jeu-web), [Change the icon and the name](guide:faire-icone)."]

@@ -85,7 +85,7 @@ T = {
   ["bloc", [["ul", [
     "Una copia prende il nome del suo modello, seguito da «_clone_» e da un numero: ogni copia ha un nome diverso, ma non lo conosci in anticipo.",
     "Non puntare a una copia con il suo nome. Puntale con il loro **tag** (le copie tengono il tag del modello): **{N:Tags (tous les objets de ce tag)}**.",
-    "Subito dopo **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** o **{N:Faire apparaître une copie sur un objet}**, il nodo seguente può puntare a **{N:L'objet impliqué (l'objet touché)}**: è la copia appena apparsa.",
+    "Subito dopo **{N:Créer un objet}** o **{N:Faire apparaître une copie sur un objet}**, il nodo seguente può puntare a **{N:L'objet impliqué (l'objet touché)}**: è la copia appena apparsa.",
     "Per agire su ogni copia, una dopo l'altra: **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "Il mio gioco (APK) non si installa", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

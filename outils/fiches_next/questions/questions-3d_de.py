@@ -126,7 +126,7 @@ T = {
 
   ["h2", "Wie gebe ich der Figur ein Schwert in die Hand?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Leg das Schwert in die Szene (ein importiertes Modell oder eine einfache Form wie ein langgezogener **{N:Cylindre}**). Dreh es im Editor so, wie es gehalten werden soll.",
+    "Leg das Schwert in die Szene: **{N:Ajouter}** → **{N:Bibliothèque 3D}** → Reiter **{N:Armes}** (Schwert, großes Schwert, Schilde) oder ein importiertes Modell. Dreh es im Editor so, wie es gehalten werden soll.",
     "Blueprint: **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**: Objekt = das Schwert, **{N:Objet B}** = die Figur (ein animiertes 3D-Modell), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
     "Das Schwert folgt jeder Bewegung der Figur. Andere Stellen: **{N:Main gauche}**, **{N:Tête}** (ein Hut), **{N:Dos}** (eine Tasche), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "Zum Loslassen: derselbe Knoten mit **{N:Comment}**: **{N:Décrocher}**. Wenn die Hand nicht gefunden wird: Schreib den Namen des Knochens in **{N:Nom exact de l'os (facultatif)}**."]]]],

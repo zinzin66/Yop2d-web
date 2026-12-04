@@ -41,10 +41,10 @@ T = {
   ["bloc", [["ul", [
    "**In 3D**, un suono in loop (cascata, fuoco da campo): tocca l'oggetto, poi nell'Ispettore, parte **{N:SON AUTOUR DE LUI}**, scegli un **{N:Son en boucle}** e regola **{N:S'entend jusqu'à (mètres)}**.",
    "**In 3D**, un suono suonato una volta sola (un'esplosione lontana, una porta che cigola): nodo **{N:Jouer un son à cet endroit (3D)}**. È più forte quando la telecamera è vicina.",
-   "**In 2D**, Yop2D Next non sa ancora farlo da solo: regola solo il volume del nodo **{N:Jouer un son}** (più basso per un suono lontano)."]]]],
+   "**In 2D** anche: tocca l'oggetto, poi nell'Ispettore, parte **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, e regola **{N:S'entend jusqu'à (pixels)}**. Il suono è più forte quando l'oggetto è vicino al centro dello schermo."]]]],
   ["h2", "Come metto un video nel mio gioco?", "mettre-video"],
   ["bloc", [["ol", [
-   "In una scena 2D, tocca **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "In una scena 2D, tocca **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**. In una scena 3D: **{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}** (uno schermo in piedi nella scena).",
    "Nell'Ispettore, tocca la riga **{N:Vidéo}** → **{N:Importer une vidéo de la tablette…}** (meglio .mp4). Yop2D la prepara: può volerci un momento.",
    "La casella **{N:Commence toute seule au début de la scène}** è già spuntata. Puoi anche spuntare **{N:En boucle}** o **{N:Sans le son}**. Per una scena animata, allarga l'oggetto su tutto lo schermo del gioco.",
    "Nodi: **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. Dopo l'introduzione: **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],

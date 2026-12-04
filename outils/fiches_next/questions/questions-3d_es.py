@@ -126,7 +126,7 @@ T = {
 
   ["h2", "¿Cómo pongo una espada en la mano del personaje?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Coloca la espada en la escena (un modelo importado, o una forma sencilla como un **{N:Cylindre}** estirado). Gírala en el editor como se debe sujetar.",
+    "Pon la espada en la escena: **{N:Ajouter}** → **{N:Bibliothèque 3D}** → pestaña **{N:Armes}** (espada, espada grande, escudos), o un modelo importado. Gírala en el editor como debe sostenerse.",
     "Blueprint: **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**: Objeto = la espada, **{N:Objet B}** = el personaje (un modelo 3D animado), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
     "La espada sigue cada movimiento del personaje. Otros sitios: **{N:Main gauche}**, **{N:Tête}** (un sombrero), **{N:Dos}** (una mochila), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "Para soltarla: el mismo nodo con **{N:Comment}**: **{N:Décrocher}**. Si no encuentra la mano: escribe el nombre del hueso en **{N:Nom exact de l'os (facultatif)}**."]]]],

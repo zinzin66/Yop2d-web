@@ -126,7 +126,7 @@ T = {
 
   ["h2", "Come metto una spada in mano al personaggio?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Metti la spada nella scena (un modello importato, o una forma semplice come un **{N:Cylindre}** allungato). Girala nell'editor come deve essere tenuta.",
+    "Metti la spada nella scena: **{N:Ajouter}** → **{N:Bibliothèque 3D}** → scheda **{N:Armes}** (spada, spadone, scudi), o un modello importato. Girala nell'editor come deve essere tenuta.",
     "Blueprint: **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**: Oggetto = la spada, **{N:Objet B}** = il personaggio (un modello 3D animato), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
     "La spada segue ogni movimento del personaggio. Altri posti: **{N:Main gauche}**, **{N:Tête}** (un cappello), **{N:Dos}** (uno zaino), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "Per staccarla: lo stesso nodo con **{N:Comment}**: **{N:Décrocher}**. Se la mano non viene trovata: scrivi il nome dell'osso in **{N:Nom exact de l'os (facultatif)}**."]]]],

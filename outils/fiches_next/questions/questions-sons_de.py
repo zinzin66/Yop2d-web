@@ -41,10 +41,10 @@ T = {
   ["bloc", [["ul", [
    "**In 3D**, ein Geräusch in Schleife (Wasserfall, Lagerfeuer): Tippe auf das Objekt, dann im Inspektor, Teil **{N:SON AUTOUR DE LUI}**, wähle bei **{N:Son en boucle}** ein Geräusch und stell **{N:S'entend jusqu'à (mètres)}** ein.",
    "**In 3D**, ein Geräusch, das einmal spielt (eine ferne Explosion, eine knarrende Tür): Knoten **{N:Jouer un son à cet endroit (3D)}**. Es ist lauter, wenn die Kamera nah ist.",
-   "**In 2D** kann Yop2D Next das noch nicht von selbst: Stell einfach die Lautstärke des Knotens **{N:Jouer un son}** ein (leiser für ein fernes Geräusch)."]]]],
+   "**In 2D** auch: Tippe auf das Objekt, dann im Inspektor, Teil **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, und stelle **{N:S'entend jusqu'à (pixels)}** ein. Der Ton ist lauter, wenn das Objekt nahe der Bildschirmmitte ist."]]]],
   ["h2", "Wie füge ich ein Video in mein Spiel ein?", "mettre-video"],
   ["bloc", [["ol", [
-   "Tippe in einer 2D-Szene auf **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "Tippe in einer 2D-Szene auf **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**. In einer 3D-Szene: **{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}** (ein stehender Bildschirm in der Szene).",
    "Tippe im Inspektor auf die Zeile **{N:Vidéo}** → **{N:Importer une vidéo de la tablette…}** (.mp4 empfohlen). Yop2D bereitet es vor: Das kann einen Moment dauern.",
    "Das Kästchen **{N:Commence toute seule au début de la scène}** ist schon angekreuzt. Du kannst auch **{N:En boucle}** oder **{N:Sans le son}** ankreuzen. Für eine Zwischensequenz ziehst du das Objekt über den ganzen Spielbildschirm.",
    "Knoten: **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. Nach dem Intro: **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],

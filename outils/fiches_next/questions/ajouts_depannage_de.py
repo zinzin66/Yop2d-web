@@ -85,7 +85,7 @@ T = {
   ["bloc", [["ul", [
     "Eine Kopie bekommt den Namen ihrer Vorlage, danach „_clone_“ und eine Nummer: Jede Kopie hat einen anderen Namen, aber du kennst ihn vorher nicht.",
     "Ziele nicht mit ihrem Namen auf eine Kopie. Ziele über ihren **Tag** (Kopien behalten den Tag der Vorlage): **{N:Tags (tous les objets de ce tag)}**.",
-    "Gleich nach **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** oder **{N:Faire apparaître une copie sur un objet}** kann der nächste Knoten **{N:L'objet impliqué (l'objet touché)}** treffen: Das ist die Kopie, die gerade erschienen ist.",
+    "Gleich nach **{N:Créer un objet}** oder **{N:Faire apparaître une copie sur un objet}** kann der nächste Knoten **{N:L'objet impliqué (l'objet touché)}** treffen: Das ist die Kopie, die gerade erschienen ist.",
     "Um nacheinander auf jede Kopie zu wirken: **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "Mein Spiel (APK) lässt sich nicht installieren", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

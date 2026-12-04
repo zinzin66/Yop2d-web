@@ -45,7 +45,7 @@ T = {
    "Questa impostazione vale per tutto il progetto: lasciala senza spunta se le tue immagini sono disegnate in alta definizione."]]]],
   ["h2", "Come dipingo erba e fiori con il dito?", "peindre-herbe"],
   ["bloc", [["ol", [
-   "In una scena 2D, tocca **{N:Ajouter}** → **{N:Décors}** → **{N:Pinceau de décor}**.",
+   "In una scena 2D, tocca **{N:Ajouter}** → **{N:Outils}** → **{N:Pinceau de décor}**.",
    "**{N:Ajouter des images…}**: erba, fiori, sassolini. Toccane una o più (vengono mescolate).",
    "Un dito = dipingere, due dita = spostare e zoomare. **{N:Gomme}** per togliere. Scegli **{N:Devant}** o **{N:Derrière}** i personaggi.",
    "Tocca **{N:Terminé}**: tutto quello che hai dipinto diventa un solo oggetto **{N:Décor peint}**. Non blocca niente, a meno che spunti **{N:Bloque les personnages}**."]]]],

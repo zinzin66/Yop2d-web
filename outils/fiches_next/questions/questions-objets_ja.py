@@ -84,7 +84,7 @@ T = {
   ["bloc", [["ul", [
     "**3D では**：インスペクターの **{N:SON AUTOUR DE LUI}** の部分 → **{N:Son en boucle}**：プロジェクトの音をえらんでね。**{N:S'entend jusqu'à (mètres)}** と **{N:Volume (%)}** も決めてね。",
     "ゲーム中、音はオブジェクトのある場所でくりかえし鳴るよ：近づくと大きくなるよ。同じ場所で 1 回だけ鳴らすなら：**{N:Jouer un son à cet endroit (3D)}**。",
-    "**2D では**、この設定はないよ：ノード **{N:Jouer un son}** と **{N:Jouer la musique}** を使ってね。[くりかえす音楽](guide:faire-musique) を見てね。"]]]],
+    "**2D でも**できます：オブジェクトをタッチし、インスペクターの **{N:Avancé (contour, écran)}** → **{N:Son en boucle}** をえらんで、**{N:S'entend jusqu'à (pixels)}** を決めよう。オブジェクトが画面のまん中に近いほど音が大きくなるよ。"]]]],
 
   ["h2", "オブジェクトを光らせるには？", "briller"],
   ["bloc", [["ul", [
@@ -121,13 +121,12 @@ T = {
 
   ["h2", "ゲーム中にオブジェクトのコピーを作るには？", "creer-copies"],
   ["bloc", [["ul", [
-    "**見本**のオブジェクトをおいて（よくかくしておくよ：**{N:Visible en jeu}** をオフ）、つぎの 4 つのノードから 1 つえらんでね：",
+    "**見本**のオブジェクトをおいて（よくかくしておくよ：**{N:Visible en jeu}** をオフ）、つぎの 3 つのノードから 1 つえらんでね：",
     "**{N:Créer un objet}**：**{N:Objet}** の行のオブジェクトをコピーして、X, Y の位置におくよ。**{N:L'objet impliqué (l'objet touché)}** をコピーするのにべんりだよ。",
-    "**{N:Créer une copie de l'objet}**：同じだけど、見本は **{N:Objet B}** でえらぶよ。たとえば：ばらばらの場所に落ちる石、X = `random(0, 800)`。",
     "**{N:Faire apparaître une copie sur un objet}**：X, Y はないよ。**{N:Objet B}**（見本）のコピーが、オブジェクト A（大ほう、ドア）の**まん中**にあらわれて、A と同じ向きになるよ。",
     "**{N:Placer une copie d'une scène}**：**シーン**（プレハブ）をまるごと、オブジェクトとノードといっしょに X, Y にコピーするよ。消すのは **{N:Détruire les copies d'une scène}**。"]],
    ["ul", [
-    "はじめの 3 つでは、コピーが **{N:L'objet impliqué (l'objet touché)}** になるよ：つぎのノードで設定できるよ（速さ、アニメーション…）。コピーは見えていて、ほかのものより前にあるよ。",
+    "はじめの 2 つでは、コピーが **{N:L'objet impliqué (l'objet touché)}** になるよ：つぎのノードで設定できるよ（速さ、アニメーション…）。コピーは見えていて、ほかのものより前にあるよ。",
     "コピーは見本と**ちがう名前**だけど、**タグ**はそのままだよ：さわったときなどに動かしたいなら、名前ではなくタグ（「# enemy」）をねらってね。",
     "たまをうつなら **{N:Tirer un objet}** もあるよ：[うつ](guide:faire-tirer) を見てね。どんどん出てくる敵なら：[敵を出す](guide:faire-apparitions)。"]]]],
 

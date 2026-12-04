@@ -57,7 +57,7 @@ T = {
    "**{N:Auto}** 跟着屏幕走：在很快的屏幕（90 或 120 Hz）上，游戏会跑得更快。30 会让它变慢；90 和 120 会让它变快。"]]]],
   ["h2", "“{N:Prévenir le joueur si son appareil a du mal}”是做什么用的？", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**：**{N:Prévenir le joueur si son appareil a du mal}** 这个框（一开始就是勾着的）。它对 2D 游戏也有用。",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：**{N:Prévenir le joueur si son appareil a du mal}** 这个框（一开始就是勾着的）。它对 2D 游戏也有用。",
    "在做好的游戏里，如果游戏在玩家的手机上一直太慢（8 秒），会出现一条礼貌的小消息，**只出现一次**，建议玩家关掉别的应用。",
    "如果你永远不想要这条消息，就把勾去掉。你用 **{N:Jouer}** 试玩游戏时，Yop2D 也会提醒你，还会给你建议（少一些对象、小一些的图片）。"]]]],
   ["tip", "做出你的游戏：[做出 APK](guide:faire-apk)、[做一个网页游戏](guide:faire-jeu-web)、[换图标和名字](guide:faire-icone)。"]

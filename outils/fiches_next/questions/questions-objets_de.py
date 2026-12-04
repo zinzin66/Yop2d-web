@@ -83,7 +83,7 @@ T = {
   ["bloc", [["ul", [
     "**In 3D**: Inspektor, Teil **{N:SON AUTOUR DE LUI}** → **{N:Son en boucle}**: Wähle ein Geräusch aus dem Projekt. Stell **{N:S'entend jusqu'à (mètres)}** und **{N:Volume (%)}** ein.",
     "Während des Spiels läuft das Geräusch in Schleife dort, wo das Objekt ist: lauter, wenn du näher kommst. Für ein Geräusch, das nur einmal an derselben Stelle spielt: **{N:Jouer un son à cet endroit (3D)}**.",
-    "**In 2D** gibt es diese Einstellung nicht: Benutze die Knoten **{N:Jouer un son}** und **{N:Jouer la musique}**. Siehe [Musik in Schleife](guide:faire-musique)."]]]],
+    "**In 2D** auch: Tippe auf das Objekt, dann im Inspektor, Teil **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, und stelle **{N:S'entend jusqu'à (pixels)}** ein. Der Ton ist lauter, wenn das Objekt nahe der Bildschirmmitte ist."]]]],
 
   ["h2", "Wie lasse ich ein Objekt leuchten?", "briller"],
   ["bloc", [["ul", [
@@ -120,13 +120,12 @@ T = {
 
   ["h2", "Wie erstelle ich während des Spiels Kopien eines Objekts?", "creer-copies"],
   ["bloc", [["ul", [
-    "Leg ein **Vorbild**-Objekt hin (oft versteckt: **{N:Visible en jeu}** aus) und wähle dann einen dieser 4 Knoten:",
+    "Leg ein **Vorbild**-Objekt hin (oft versteckt: **{N:Visible en jeu}** aus) und wähle dann einen dieser 3 Knoten:",
     "**{N:Créer un objet}**: kopiert das Objekt aus der Zeile **{N:Objet}** und legt es an die Position X, Y. Praktisch, um **{N:L'objet impliqué (l'objet touché)}** zu kopieren.",
-    "**{N:Créer une copie de l'objet}**: dasselbe, aber das Vorbild wird in **{N:Objet B}** gewählt. Beispiel: ein Stein, der an einer zufälligen Stelle herunterfällt, X = `random(0, 800)`.",
     "**{N:Faire apparaître une copie sur un objet}**: kein X, Y. Die Kopie von **{N:Objet B}** (dem Vorbild) erscheint in der **Mitte** von Objekt A (eine Kanone, eine Tür) und ist gedreht wie es.",
     "**{N:Placer une copie d'une scène}**: kopiert eine ganze **Szene** (ein Prefab) mit ihren Objekten und Knoten an X, Y. Entferne sie mit **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
-    "Bei den ersten 3 wird die Kopie zu **{N:L'objet impliqué (l'objet touché)}**: Der nächste Knoten kann sie einstellen (Geschwindigkeit, Animation…). Sie ist sichtbar und vor den anderen.",
+    "Bei den ersten 2 wird die Kopie zu **{N:L'objet impliqué (l'objet touché)}**: Der nächste Knoten kann sie einstellen (Geschwindigkeit, Animation…). Sie ist sichtbar und vor den anderen.",
     "Die Kopie hat **einen anderen Namen** als das Vorbild, behält aber sein **Tag**: Damit sie reagiert (Berührung, Antippen), sprich das Tag an („# gegner“), nicht den Namen.",
     "Um ein Geschoss abzufeuern, gibt es auch **{N:Tirer un objet}**: Siehe [Schießen](guide:faire-tirer). Für Gegner, die immer wieder kommen: [Gegner erscheinen lassen](guide:faire-apparitions)."]]]],
 

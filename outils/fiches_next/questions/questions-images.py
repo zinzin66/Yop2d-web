@@ -47,7 +47,7 @@ T["fr"] = {
    "Ce réglage vaut pour tout le projet : laisse-le décoché si tes images sont dessinées en haute définition."]]]],
   ["h2", "Comment peindre de l'herbe et des fleurs au doigt ?", "peindre-herbe"],
   ["bloc", [["ol", [
-   "Dans une scène 2D, touche **{N:Ajouter}** → **{N:Décors}** → **{N:Pinceau de décor}**.",
+   "Dans une scène 2D, touche **{N:Ajouter}** → **{N:Outils}** → **{N:Pinceau de décor}**.",
    "**{N:Ajouter des images…}** : herbe, fleurs, cailloux. Touche-en une ou plusieurs (elles sont mélangées).",
    "Un doigt = peindre, deux doigts = déplacer et zoomer. **{N:Gomme}** pour enlever. Choisis **{N:Devant}** ou **{N:Derrière}** les personnages.",
    "Touche **{N:Terminé}** : tout ce qui est peint devient un seul objet **{N:Décor peint}**. Il ne bloque rien, sauf si tu coches **{N:Bloque les personnages}**."]]]],
@@ -140,7 +140,7 @@ T["en"] = {
    "This setting applies to the whole project: leave it unticked if your images are drawn in high definition."]]]],
   ["h2", "How do I paint grass and flowers with my finger?", "peindre-herbe"],
   ["bloc", [["ol", [
-   "In a 2D scene, tap **{N:Ajouter}** → **{N:Décors}** → **{N:Pinceau de décor}**.",
+   "In a 2D scene, tap **{N:Ajouter}** → **{N:Outils}** → **{N:Pinceau de décor}**.",
    "**{N:Ajouter des images…}**: grass, flowers, pebbles. Tap one or several (they are mixed).",
    "One finger = paint, two fingers = move and zoom. **{N:Gomme}** to remove. Choose **{N:Devant}** or **{N:Derrière}** the characters.",
    "Tap **{N:Terminé}**: everything you painted becomes a single **{N:Décor peint}** object. It blocks nothing, unless you tick **{N:Bloque les personnages}**."]]]],

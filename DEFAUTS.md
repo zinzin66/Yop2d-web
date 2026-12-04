@@ -104,11 +104,11 @@ Rien n'est encore corrigé.
 - [ ] **D75** ★ « Traversable par dessous », « Emporte ce qui est posé dessus » : seulement avec « Sol / mur » ; « Peut grimper aux échelles » disparaît avec Commandes « Aucune ».
 - [x] **D76** ★ « Afficher un dialogue » n'écrit pas lettre par lettre (seul « Dire une phrase » le fait). — *Corrigé le 04/12/2026 : nouveau réglage « Lettre par lettre » (oui / non) dans Next.*
 - [x] **D77** ★ Décors aquarelle tout prêts : dans le choix d'image de la fiche personnage, pas dans la liste de « Changer le décor ». — *Corrigé le 04/12/2026 : la liste d'images de tous les nœuds (dont « Changer le décor ») a la ligne « + Décors tout prêts, Bibliothèque, importer… », même dans un projet sans image.*
-- [ ] **D78** ★ « Déplacer vers… » : seulement images, sons, polices (pas animations, mouvements…).
+- [x] **D78** ★ « Déplacer vers… » : seulement images, sons, polices (pas animations, mouvements…). — FAIT le 04/12/2026 : « Déplacer vers… » range aussi animations, mouvements, parcours et corps dans des dossiers (étiquettes de assets_ludexa/rangement.json).
 - [x] **D79** ★ Menu : même icône pour « Vérifier mon jeu » et « Journal ». — **Corrigé le 04/12/2026 : icône à part pour « Journal ».**
-- [ ] **D80** ★ « Créer un objet » / « Créer une copie de l'objet » : presque pareils (seule la ligne du modèle change).
-- [ ] **D81** ★ « Arrondir les angles… » : seulement pour les zones à plusieurs points.
-- [ ] **D82** ★ Son qui baisse avec la distance : seulement en 3D. Objet Vidéo absent des scènes 3D.
-- [ ] **D83** ★ « Pinceau de décor » rangé dans Décors alors que c'est un outil (fenêtre).
-- [ ] **D84** ★ « Prévenir le joueur si son appareil a du mal » rangé dans « Qualité de l'image 3D » alors qu'il sert aussi en 2D.
-- [ ] **D85** ★ Aucune épée ni arme dans la Bibliothèque 3D (exemple de « Accrocher à une main (3D) »).
+- [x] **D80** ★ « Créer un objet » / « Créer une copie de l'objet » : presque pareils (seule la ligne du modèle change). — FAIT le 04/12/2026 : « Créer une copie de l'objet » n'est plus proposé (même chose que « Créer un objet » ; les anciens projets le gardent) ; fiches et aide mises à jour.
+- [x] **D81** ★ « Arrondir les angles… » : seulement pour les zones à plusieurs points. — FAIT le 04/12/2026 : « Arrondir les angles… » aussi pour une zone simple (elle devient une zone à plusieurs points, sans changer ce qu'elle fait).
+- [x] **D82** ★ Son qui baisse avec la distance : seulement en 3D. Objet Vidéo absent des scènes 3D. — FAIT le 04/12/2026 : son autour d'un objet aussi en 2D (Inspecteur → Avancé, « S'entend jusqu'à (pixels) ») et « Écran vidéo » dans Ajouter → Effets d'une scène 3D.
+- [x] **D83** ★ « Pinceau de décor » rangé dans Décors alors que c'est un outil (fenêtre). — FAIT le 04/12/2026 : « Pinceau de décor » rangé dans Outils.
+- [x] **D84** ★ « Prévenir le joueur si son appareil a du mal » rangé dans « Qualité de l'image 3D » alors qu'il sert aussi en 2D. — FAIT le 04/12/2026 : « Prévenir le joueur si son appareil a du mal » dans « Cadence du jeu » (2D et 3D).
+- [x] **D85** ★ Aucune épée ni arme dans la Bibliothèque 3D (exemple de « Accrocher à une main (3D) »). — FAIT le 04/12/2026 : Bibliothèque 3D : onglet « Armes » (épée, grande épée, 4 boucliers, KayKit CC0).
