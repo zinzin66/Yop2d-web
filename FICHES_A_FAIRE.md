@@ -28,6 +28,16 @@ generer_comment_faire.py, generer_llms_full.py, generer_aide_next.py), en 10 lan
   Où l'écrire : fiche du menu pause / HUD (`questions-scenes` ou `questions-blueprint` : « Un bouton du HUD peut-il lancer quelque chose
   dans la scène ? ») + `aide/source/descriptions` du nœud « Appeler un événement » (10 langues).
 
+- [ ] **« Créer un parcours » marche aussi dans une scène 3D** (PR de Next du 04/12/2026, essai à venir). Même fenêtre qu'en 2D, sur la
+  scène 3D vue du dessus (étiquette « Scène 3D vue du dessus ») : on pose les points au doigt sur le sol, mêmes outils (Poser, Relier,
+  Déplacer, Gommer, ▶ Voir passer, carrefours, attente). Nouveau réglage du point : **« Hauteur au-dessus du sol »** (0 à 30 m ; 0 = sur
+  le sol, plus haut pour un oiseau, un drone, un vaisseau). Le nœud **« Suivre un parcours (3D) »** a un nouveau réglage **« Parcours
+  dessiné »** (« Aucun : les points d'un tag » = comme avant) ; l'objet roule en courbe douce, attend aux points « Attendre ici », choisit
+  aux carrefours (au hasard, chacun son tour, selon une variable), et repart du départ si « En boucle ».
+  Où l'écrire : `questions-3d.py` (« Comment faire suivre un chemin à un objet en 3D ? », « Comment faire voler un oiseau en rond ? »),
+  fiche « allers-retours » / « poursuite » si elles parlent du 3D, et `aide/source/descriptions` du nœud parcours_3d (10 langues, la
+  description de Next a changé : relancer `importer_noeuds_next.py`).
+
 ## Limites connues (à dire dans une fiche si quelqu'un le demande)
 
 - Pas de nœud pour **changer le modèle 3D d'un objet pendant le jeu** : on ne peut pas encore faire « choisir sa
