@@ -27,7 +27,7 @@ T = {
   ["bloc", [["ul", [
    "**{N:Changer le décor}** 节点：选好的图片会铺满整个屏幕，在角色后面。图片空着 = 不再有背景。",
    "**过渡** 设置：淡入淡出、立刻、圆形、星形、幕布……**背景缓慢移动** 设置：很慢很慢地放大或平移，像电影一样。",
-   "图片必须在你的项目里：**{N:Ajouter}** 按钮 → **{N:Fichiers}** → **{N:Importer des images}** 或 **{N:Bibliothèque Yop2D}**。"]]]],
+   "图片必须在你的项目里：**{N:Ajouter}** 按钮 → **{N:Fichiers}** → **{N:Importer des images}** 或 **{N:Bibliothèque Yop2D Next}**。"]]]],
   ["h2", "怎样做多个结局？", "plusieurs-fins"],
   ["bloc", [["ol", [
    "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}**（标题和一张图片）。你的第一句台词连到它的 **{N:Nouvelle partie}** 输出上。",

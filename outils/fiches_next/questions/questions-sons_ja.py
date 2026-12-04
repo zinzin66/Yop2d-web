@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "**{N:Créer une musique}** の中で：**{N:Ouvrir}** ボタン → **{N:Musiques toutes faites (à modifier)…}**。はじめての時はインターネットがいるよ。",
    "▶ で聞くか、音楽をタッチして開いてね。好きなところを変えて、**{N:Créer le son}** をタッチしてね。",
-   "インターネットがないなら：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**、**{N:Musiques}** のなかま。",
+   "インターネットがないなら：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D Next}**、**{N:Musiques}** のなかま。",
    "自分の音楽（.ogg、.mp3、.wav）：**{N:Sons et musiques}** → **{N:Importer des sons}**。"]]]],
   ["h2", "音楽を止める・変えるには？", "arreter-changer-musique"],
   ["bloc", [["ul", [

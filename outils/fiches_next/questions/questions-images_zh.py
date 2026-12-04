@@ -12,7 +12,7 @@ T = {
    "点 **{N:Ajouter}** → **{N:Outils}** → **{N:Animations}**。",
    "点 **+**，给动画起个名字（例如 **hero_walk**）。",
    "点 **{N:+ Ajouter des images (plusieurs d'un coup)}**：按顺序选图片（在 **{N:Projet}**、图库里，或者用 **{N:Importer depuis la tablette}**），然后点 **{N:Valider}**。",
-   "更快的办法：从 **{N:Bibliothèque Yop2D}** 里拿一个“带动画”放进来的角色、一张切分好的精灵图（看下一个问题），或者用 **{N:Atelier personnage}**。",
+   "更快的办法：从 **{N:Bibliothèque Yop2D Next}** 里拿一个“带动画”放进来的角色、一张切分好的精灵图（看下一个问题），或者用 **{N:Atelier personnage}**。",
    "让它播放：用一个行为（看“给动画起名字”那个问题），或者用 **{N:Jouer l'animation}** 节点。"]]]],
   ["h2", "怎样把一张精灵图变成动画？", "planche-animation"],
   ["bloc", [["ol", [

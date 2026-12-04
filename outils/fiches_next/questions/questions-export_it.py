@@ -54,7 +54,7 @@ T = {
   ["bloc", [["ul", [
    "Yop2D è gratis, senza pubblicità. I giochi che crei sono **tuoi**: puoi regalarli o venderli.",
    "Nei tuoi giochi **non c'è nessun logo né filigrana Yop2D**. Unica eccezione: se non scegli un'**{N:Icône du jeu}**, l'app usa l'icona di Yop2D; scegli la tua con **{N:Choisir l'icône du jeu…}**.",
-   "Le immagini, i suoni e le musiche della **{N:Bibliothèque Yop2D}** si possono usare nei tuoi giochi. Quelli che importi devono essere tuoi o liberi da usare."]]]],
+   "Le immagini, i suoni e le musiche della **{N:Bibliothèque Yop2D Next}** si possono usare nei tuoi giochi. Quelli che importi devono essere tuoi o liberi da usare."]]]],
   ["h2", "A cosa serve « {N:Cadence du jeu (pas par seconde)} »?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: quante volte al secondo il gioco fa avanzare gli oggetti.",

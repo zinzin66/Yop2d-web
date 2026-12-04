@@ -109,7 +109,7 @@ T = {
   ["h2", "Wie ändere ich den Startbildschirm des Spiels?", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**. Oder **{N:Menu}** → **{N:Créer le jeu}** → Teil **{N:Écran de démarrage du jeu}** → **{N:Créer ou modifier…}**.",
-   "Du wählst: **{N:Image}** (Hintergrund, Logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (Musik), **{N:Fait avec Yop2D (au choix)}**. Alles wird von selbst gespeichert.",
+   "Du wählst: **{N:Image}** (Hintergrund, Logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (Musik), **{N:Fait avec Yop2D Next (au choix)}**. Alles wird von selbst gespeichert.",
    "Er erscheint, wenn das **fertige Spiel** startet (APK, Google Play, Webspiel), vor der ersten Szene, aber nicht mit **{N:Jouer}**: Um ihn zu sehen, gibt es den Knopf **▶ {N:Voir}**. **{N:Ne pas en avoir}** entfernt ihn.",
    "Das ist nicht der Titelbildschirm mit einem Spielen-Knopf: Dafür siehe [Ein Titelbildschirm](guide:faire-ecran-titre)."]]]],
 

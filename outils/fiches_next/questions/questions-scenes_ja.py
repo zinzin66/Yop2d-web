@@ -110,7 +110,7 @@ T = {
   ["h2", "ゲームのスタート画面を変えるには？", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**。または **{N:Menu}** → **{N:Créer le jeu}** → **{N:Écran de démarrage du jeu}** の部分 → **{N:Créer ou modifier…}**。",
-   "えらべるのは：**{N:Image}**（背景、ロゴ）、**{N:Titre et texte}**、**{N:Entrée, sortie et filtre}**、**{N:Son et durée}**（音楽）、**{N:Fait avec Yop2D (au choix)}**。ぜんぶ自分で保存されるよ。",
+   "えらべるのは：**{N:Image}**（背景、ロゴ）、**{N:Titre et texte}**、**{N:Entrée, sortie et filtre}**、**{N:Son et durée}**（音楽）、**{N:Fait avec Yop2D Next (au choix)}**。ぜんぶ自分で保存されるよ。",
    "**作ったゲーム**（APK、Google Play、ウェブのゲーム）がはじまるとき、最初のシーンの前に出るよ。でも **{N:Jouer}** では出ないよ：見るには **▶ {N:Voir}** ボタン。**{N:Ne pas en avoir}** でなくせるよ。",
    "これは「プレイ」ボタンのあるタイトル画面ではないよ：そっちは [タイトル画面](guide:faire-ecran-titre) を見てね。"]]]],
 

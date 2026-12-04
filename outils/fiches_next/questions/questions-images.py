@@ -13,7 +13,7 @@ T["fr"] = {
    "Touche **{N:Ajouter}** → **{N:Outils}** → **{N:Animations}**.",
    "Touche **+** et donne un nom à l'animation (par exemple **heros_marche**).",
    "Touche **{N:+ Ajouter des images (plusieurs d'un coup)}** : choisis les images dans l'ordre (dans **{N:Projet}**, la Bibliothèque, ou **{N:Importer depuis la tablette}**), puis **{N:Valider}**.",
-   "Plus rapide : un personnage de la **{N:Bibliothèque Yop2D}** posé « avec ses animations », une planche découpée (question suivante) ou l'**{N:Atelier personnage}**.",
+   "Plus rapide : un personnage de la **{N:Bibliothèque Yop2D Next}** posé « avec ses animations », une planche découpée (question suivante) ou l'**{N:Atelier personnage}**.",
    "Pour qu'elle se joue : un comportement (question « nommer les animations ») ou le nœud **{N:Jouer l'animation}**."]]]],
   ["h2", "Comment transformer une planche d'images en animation ?", "planche-animation"],
   ["bloc", [["ol", [
@@ -106,7 +106,7 @@ T["en"] = {
    "Tap **{N:Ajouter}** → **{N:Outils}** → **{N:Animations}**.",
    "Tap **+** and give the animation a name (for example **hero_walk**).",
    "Tap **{N:+ Ajouter des images (plusieurs d'un coup)}**: choose the images in order (in **{N:Projet}**, the Library, or **{N:Importer depuis la tablette}**), then **{N:Valider}**.",
-   "Faster: a character from the **{N:Bibliothèque Yop2D}** placed \"with its animations\", a cut-up sprite sheet (next question) or the **{N:Atelier personnage}**.",
+   "Faster: a character from the **{N:Bibliothèque Yop2D Next}** placed \"with its animations\", a cut-up sprite sheet (next question) or the **{N:Atelier personnage}**.",
    "To make it play: a behavior (question \"name the animations\") or the **{N:Jouer l'animation}** node."]]]],
   ["h2", "How do I turn a sprite sheet into an animation?", "planche-animation"],
   ["bloc", [["ol", [

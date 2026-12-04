@@ -32,7 +32,7 @@ T8 = {
    ["h2", "工具（音乐、音效、表格、动画……）在哪里？"],
    ["bloc", [["ul", [
     "**{N:Ajouter}** 按钮 → **{N:Outils}** 类别：**{N:Animations}**、**{N:Créer une musique}**、**{N:Créer un bruitage}**、**{N:Tableaux de données}**、**{N:Retoucher une image}**、**{N:Découper une planche}**、**{N:Créer un mouvement}**、**{N:Créer un parcours}**、**{N:Créer un corps}**、**{N:Textes et dialogues}**、**{N:Journal}**……",
-    "要导入你自己的图片和声音：**{N:Fichiers}** 类别（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D}**）。"]]]],
+    "要导入你自己的图片和声音：**{N:Fichiers}** 类别（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D Next}**）。"]]]],
    ["h2", "游戏设置、“制作游戏”和“分享”在哪里？"],
    ["bloc", [["ul", [
     "编辑器最上面的 **{N:Menu}** 按钮：**{N:Réglages du jeu}**（竖屏或横屏、图标、画面质量……）、**{N:Vérifier mon jeu}**、**{N:Journal}**、**{N:Demander à une IA}**、**{N:Créer le jeu}**（APK、Google Play、网页游戏）、**{N:Partager le projet (.zip)}**、**{N:Mes projets}**。"]]]],
@@ -57,7 +57,7 @@ T8 = {
     "每次修改后，你的项目都会**自动**保存。你也可以随时点 **{N:Enregistrer}** 按钮保存。"]]]],
    ["h2", "在哪里找到现成的图片、声音和音乐？"],
    ["bloc", [["ul", [
-    "主页 → **{N:Bibliothèque}**，或者在编辑器里：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**。你可以在游戏里自由使用它们。"]]]],
+    "主页 → **{N:Bibliothèque}**，或者在编辑器里：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**。你可以在游戏里自由使用它们。"]]]],
    ["h2", "在哪里看节点的说明？"],
    ["bloc", [["ul", [
     "在 **{N:Blueprint}** 里：**{N:Aide}** 按钮 → **{N:Tous les nœuds expliqués}**。",

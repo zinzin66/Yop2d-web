@@ -28,7 +28,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "Nœud **{N:Changer le décor}** : l'image choisie remplit tout l'écran, derrière les personnages. Image vide = plus de décor.",
     "Réglage **Passage** : en fondu, d'un coup, en rond, en étoile, en rideau… Réglage **Mouvement lent du décor** : un zoom ou un glissement très lent, comme au cinéma.",
-    "L'image doit être dans ton projet : bouton **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** ou **{N:Bibliothèque Yop2D}**."]]]],
+    "L'image doit être dans ton projet : bouton **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** ou **{N:Bibliothèque Yop2D Next}**."]]]],
   ["h2", "Comment faire plusieurs fins ?", "plusieurs-fins"],
   ["bloc", [["ol", [
     "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}** (le titre et une image). Ta première phrase se branche sur sa sortie **{N:Nouvelle partie}**.",
@@ -93,7 +93,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "**{N:Changer le décor}** node: the chosen picture fills the whole screen, behind the characters. Empty picture = no more background.",
     "**Transition** setting: fade, at once, circle, star, curtain… **Slow background movement** setting: a very slow zoom or pan, like in a movie.",
-    "The picture must be in your project: **{N:Ajouter}** button → **{N:Fichiers}** → **{N:Importer des images}** or **{N:Bibliothèque Yop2D}**."]]]],
+    "The picture must be in your project: **{N:Ajouter}** button → **{N:Fichiers}** → **{N:Importer des images}** or **{N:Bibliothèque Yop2D Next}**."]]]],
   ["h2", "How do I make several endings?", "plusieurs-fins"],
   ["bloc", [["ol", [
     "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}** (the title and a picture). Your first line connects to its **{N:Nouvelle partie}** output.",

@@ -11,7 +11,7 @@ T = {
    "Toca **{N:Ajouter}** → **{N:Outils}** → **{N:Animations}**.",
    "Toca **+** y ponle un nombre a la animación (por ejemplo **hero_walk**).",
    "Toca **{N:+ Ajouter des images (plusieurs d'un coup)}**: elige las imágenes en orden (en **{N:Projet}**, la Biblioteca o **{N:Importer depuis la tablette}**) y luego **{N:Valider}**.",
-   "Más rápido: un personaje de la **{N:Bibliothèque Yop2D}** colocado «con sus animaciones», una hoja de sprites cortada (pregunta siguiente) o el **{N:Atelier personnage}**.",
+   "Más rápido: un personaje de la **{N:Bibliothèque Yop2D Next}** colocado «con sus animaciones», una hoja de sprites cortada (pregunta siguiente) o el **{N:Atelier personnage}**.",
    "Para que se reproduzca: un comportamiento (pregunta «poner nombre a las animaciones») o el nodo **{N:Jouer l'animation}**."]]]],
   ["h2", "¿Cómo convierto una hoja de sprites en una animación?", "planche-animation"],
   ["bloc", [["ol", [

@@ -109,7 +109,7 @@ T = {
   ["h2", "Come cambio la schermata di avvio del gioco?", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**. Oppure **{N:Menu}** → **{N:Créer le jeu}** → la parte **{N:Écran de démarrage du jeu}** → **{N:Créer ou modifier…}**.",
-   "Scegli tu: **{N:Image}** (sfondo, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (musica), **{N:Fait avec Yop2D (au choix)}**. Tutto si salva da solo.",
+   "Scegli tu: **{N:Image}** (sfondo, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (musica), **{N:Fait avec Yop2D Next (au choix)}**. Tutto si salva da solo.",
    "Si vede quando parte il **gioco creato** (APK, Google Play, gioco web), prima della prima scena, ma non con **{N:Jouer}**: per vederla, il pulsante **▶ {N:Voir}**. **{N:Ne pas en avoir}** la toglie.",
    "Non è la schermata del titolo con un pulsante Gioca: per quella, guarda [Una schermata del titolo](guide:faire-ecran-titre)."]]]],
 

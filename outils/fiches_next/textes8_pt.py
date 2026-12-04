@@ -32,7 +32,7 @@ T8 = {
    ["h2", "Onde ficam as ferramentas (música, efeitos sonoros, tabelas, animações…)?"],
    ["bloc", [["ul", [
     "O botão **{N:Ajouter}** → categoria **{N:Outils}**: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
-    "Para importar as suas próprias imagens e sons: a categoria **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
+    "Para importar as suas próprias imagens e sons: a categoria **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "Onde ficam os ajustes do jogo, “Criar o jogo” e “Compartilhar”?"],
    ["bloc", [["ul", [
     "O botão **{N:Menu}** no alto do editor: **{N:Réglages du jeu}** (retrato ou paisagem, ícone, qualidade da imagem…), **{N:Vérifier mon jeu}**, **{N:Journal}**, **{N:Demander à une IA}**, **{N:Créer le jeu}** (APK, Google Play, jogo web), **{N:Partager le projet (.zip)}**, **{N:Mes projets}**."]]]],
@@ -57,7 +57,7 @@ T8 = {
     "O seu projeto é salvo **sozinho** a cada mudança. O botão **{N:Enregistrer}** também salva quando você quiser."]]]],
    ["h2", "Onde encontro imagens, sons e músicas prontos?"],
    ["bloc", [["ul", [
-    "Tela inicial → **{N:Bibliothèque}**, ou no editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Você pode usá-los à vontade nos seus jogos."]]]],
+    "Tela inicial → **{N:Bibliothèque}**, ou no editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**. Você pode usá-los à vontade nos seus jogos."]]]],
    ["h2", "Onde encontro a explicação de um nó?"],
    ["bloc", [["ul", [
     "No **{N:Blueprint}**: botão **{N:Aide}** → **{N:Tous les nœuds expliqués}**.",

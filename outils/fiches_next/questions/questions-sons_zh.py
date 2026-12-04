@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "在 **{N:Créer une musique}** 里：**{N:Ouvrir}** 按钮 → **{N:Musiques toutes faites (à modifier)…}**。第一次需要上网。",
    "点 ▶ 试听，或者点一首音乐打开它。改改你喜欢的地方，然后点 **{N:Créer le son}**。",
-   "不能上网时：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**，**{N:Musiques}** 那一类。",
+   "不能上网时：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D Next}**，**{N:Musiques}** 那一类。",
    "你自己的音乐（.ogg、.mp3、.wav）：**{N:Sons et musiques}** → **{N:Importer des sons}**。"]]]],
   ["h2", "怎样停止或换音乐？", "arreter-changer-musique"],
   ["bloc", [["ul", [

@@ -27,7 +27,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Changer le décor}** ノード：選んだ画像が、キャラクターのうしろで画面ぜんぶに広がるよ。画像が空っぽ = 背景なし。",
     "**切りかえ** の設定：フェード、すぐに、丸、星、カーテン…。**背景のゆっくりした動き** の設定：映画みたいに、とてもゆっくりズームしたり横に動いたりするよ。",
-    "画像はプロジェクトに入っていないとだめだよ：**{N:Ajouter}** ボタン → **{N:Fichiers}** → **{N:Importer des images}** か **{N:Bibliothèque Yop2D}**。"]]]],
+    "画像はプロジェクトに入っていないとだめだよ：**{N:Ajouter}** ボタン → **{N:Fichiers}** → **{N:Importer des images}** か **{N:Bibliothèque Yop2D Next}**。"]]]],
   ["h2", "エンディングをいくつも作るには？", "plusieurs-fins"],
   ["bloc", [["ol", [
     "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}**（タイトルと画像）。最初のセリフは、その出口 **{N:Nouvelle partie}** につなごう。",

@@ -26,7 +26,7 @@ T = {
   ["bloc", [["ul", [
     "Knoten **{N:Changer le décor}**: Das gewählte Bild füllt den ganzen Bildschirm, hinter den Figuren. Leeres Bild = kein Hintergrund mehr.",
     "Einstellung **Übergang**: Überblendung, sofort, Kreis, Stern, Vorhang… Einstellung **Langsame Hintergrundbewegung**: ein ganz langsamer Zoom oder Schwenk, wie im Kino.",
-    "Das Bild muss in deinem Projekt sein: Knopf **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** oder **{N:Bibliothèque Yop2D}**."]]]],
+    "Das Bild muss in deinem Projekt sein: Knopf **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** oder **{N:Bibliothèque Yop2D Next}**."]]]],
   ["h2", "Wie mache ich mehrere Enden?", "plusieurs-fins"],
   ["bloc", [["ol", [
     "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}** (der Titel und ein Bild). Dein erster Satz wird mit seinem Ausgang **{N:Nouvelle partie}** verbunden.",

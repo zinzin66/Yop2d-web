@@ -32,7 +32,7 @@ T8 = {
    ["h2", "أين الأدوات (الموسيقى، المؤثرات الصوتية، الجداول، الرسوم المتحركة…)؟"],
    ["bloc", [["ul", [
     "زر **{N:Ajouter}** ← فئة **{N:Outils}**: **{N:Animations}**، **{N:Créer une musique}**، **{N:Créer un bruitage}**، **{N:Tableaux de données}**، **{N:Retoucher une image}**، **{N:Découper une planche}**، **{N:Créer un mouvement}**، **{N:Créer un parcours}**، **{N:Créer un corps}**، **{N:Textes et dialogues}**، **{N:Journal}**…",
-    "لاستيراد صورك وأصواتك: فئة **{N:Fichiers}** (**{N:Importer des images}**، **{N:Sons et musiques}**، **{N:Bibliothèque Yop2D}**)."]]]],
+    "لاستيراد صورك وأصواتك: فئة **{N:Fichiers}** (**{N:Importer des images}**، **{N:Sons et musiques}**، **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "أين إعدادات اللعبة و«إنشاء اللعبة» و«المشاركة»؟"],
    ["bloc", [["ul", [
     "زر **{N:Menu}** في أعلى المحرر: **{N:Réglages du jeu}** (عمودي أو أفقي، الأيقونة، جودة الصورة…)، **{N:Vérifier mon jeu}**، **{N:Journal}**، **{N:Demander à une IA}**، **{N:Créer le jeu}** (APK، Google Play، لعبة ويب)، **{N:Partager le projet (.zip)}**، **{N:Mes projets}**."]]]],
@@ -57,7 +57,7 @@ T8 = {
     "يُحفظ مشروعك **وحده** بعد كل تغيير. وزر **{N:Enregistrer}** يحفظه أيضًا متى شئت."]]]],
    ["h2", "أين أجد صورًا وأصواتًا وموسيقى جاهزة؟"],
    ["bloc", [["ul", [
-    "الشاشة الرئيسية ← **{N:Bibliothèque}**، أو في المحرر: **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Bibliothèque Yop2D}**. يمكنك استعمالها بحرية في ألعابك."]]]],
+    "الشاشة الرئيسية ← **{N:Bibliothèque}**، أو في المحرر: **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Bibliothèque Yop2D Next}**. يمكنك استعمالها بحرية في ألعابك."]]]],
    ["h2", "أين أجد شرح عقدة؟"],
    ["bloc", [["ul", [
     "في **{N:Blueprint}**: زر **{N:Aide}** ← **{N:Tous les nœuds expliqués}**.",
