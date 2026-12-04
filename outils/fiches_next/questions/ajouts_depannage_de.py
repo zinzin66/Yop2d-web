@@ -90,7 +90,7 @@ T = {
   ["h2", "Mein Spiel (APK) lässt sich nicht installieren", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
     "Android bittet dich, das **Installieren zu erlauben** aus der App, die die Datei öffnet (Dateien, Chrome…): Sag ja, das ist normal für ein Spiel, das nicht aus Google Play kommt. Play Protect kann dich auch warnen: Wähle „trotzdem installieren“.",
-    "Das Update wird abgelehnt? Das schon installierte Spiel wurde wohl auf **einem anderen Tablet** gemacht, oder bevor Yop2D neu installiert wurde: Jedes Gerät unterschreibt seine Spiele auf seine eigene Weise. Deinstalliere zuerst das alte Spiel (seine Spielstände gehen verloren).",
+    "Das Update wird abgelehnt? Das schon installierte Spiel wurde mit einem anderen Schlüssel unterschrieben (anderes Tablet, oder vor der Neuinstallation von Yop2D). Hol deinen gesicherten Schlüssel zurück (**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**) und erstelle das Spiel neu. Ohne Sicherung deinstalliere zuerst das alte Spiel (seine Spielstände gehen verloren).",
     "Für ein Update darf die **{N:Numéro de version du jeu}** nie kleiner sein als die des installierten Spiels: Erhöhe sie (1.1, 1.2…) bei jeder neuen Version.",
     "So geht's: [Die APK erstellen](guide:faire-apk)."]]]],
   ["h2", "Mein Web-Spiel hat keinen Ton", "jeu-web-sans-son"],

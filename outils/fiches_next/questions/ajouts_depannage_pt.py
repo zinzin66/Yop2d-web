@@ -91,7 +91,7 @@ T = {
   ["h2", "Meu jogo (APK) não instala", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
     "O Android pede para você **permitir a instalação** pelo aplicativo que abre o arquivo (Arquivos, Chrome…): aceite, é normal para um jogo que não vem do Google Play. O Play Protect também pode avisar: escolha instalar mesmo assim.",
-    "A atualização é recusada? O jogo já instalado provavelmente foi feito em **outro tablet**, ou antes de o Yop2D ser reinstalado: cada aparelho assina os seus jogos do seu jeito. Desinstale primeiro o jogo antigo (os salvamentos dele serão perdidos).",
+    "A atualização é recusada? O jogo já instalado foi assinado com outra chave (outro tablet, ou antes de reinstalar o Yop2D). Recupera a tua chave guardada (**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**) e volta a criar o jogo. Sem cópia da chave, desinstala primeiro o jogo antigo (os seus progressos guardados perdem-se).",
     "Para uma atualização, o **{N:Numéro de version du jeu}** nunca pode ser menor que o do jogo instalado: aumente ele (1.1, 1.2…) a cada nova versão.",
     "Como fazer: [Criar o APK](guide:faire-apk)."]]]],
   ["h2", "Meu jogo web não tem som", "jeu-web-sans-son"],
