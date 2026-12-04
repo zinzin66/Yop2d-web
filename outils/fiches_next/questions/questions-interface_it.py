@@ -28,7 +28,7 @@ T = {
     "Tocca un nome per **scegliere** l'oggetto: le sue impostazioni si aprono nell'Ispettore. Da 6 oggetti in su, **{N:Filtrer les objets}** trova un oggetto dal suo nome.",
     "A destra di ogni oggetto: l'**occhio** (**{N:Visible en jeu}**) e il **lucchetto** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Tieni premuto** un oggetto, poi trascinalo su un altro: diventa suo **figlio** (lo segue dappertutto). Lasciato nel vuoto: non ha più un genitore.",
-    "Il **+** della barra del titolo apre la finestra **{N:Objet}** per aggiungerne uno."]]]],
+    "Il **+** della barra del titolo apre la finestra **{N:Ajouter}** per aggiungerne uno."]]]],
 
   ["h2", "Come aggiungo, rinomino, copio o cancello una scena?", "scenes"],
   ["bloc", [["ul", [
@@ -78,7 +78,7 @@ T = {
 
   ["h2", "Come metto un post-it nella mia scena?", "post-it"],
   ["bloc", [["ul", [
-    "In una scena 2D: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Scrivi il tuo testo nell'Ispettore (**{N:Texte}**).",
+    "In una scena 2D: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Scrivi il tuo testo nell'Ispettore (**{N:Texte}**).",
     "La nota è **visibile solo nell'editor**: il giocatore non la vede mai. Perfetta per lasciarti un promemoria (« qui metti una porta »).",
     "Nel **{N:Blueprint}**, il pulsante **{N:Post-it}** mette una nota in mezzo ai nodi, e **{N:Cadre}** disegna una cornice intorno a un gruppo di nodi."]]]],
 

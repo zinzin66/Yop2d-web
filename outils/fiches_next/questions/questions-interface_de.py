@@ -28,7 +28,7 @@ T = {
     "Tippe auf einen Namen, um das Objekt zu **wählen**: Seine Einstellungen öffnen sich im Inspektor. Ab 6 Objekten findet **{N:Filtrer les objets}** ein Objekt über seinen Namen.",
     "Rechts neben jedem Objekt: das **Auge** (**{N:Visible en jeu}**) und das **Schloss** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Lange tippen** auf ein Objekt und es dann auf ein anderes ziehen: Es wird sein **Kind** (es folgt ihm überallhin). Ins Leere fallen lassen: Es hat keinen Elternteil mehr.",
-    "Das **+** in der Titelleiste öffnet das Fenster **{N:Objet}**, um eins hinzuzufügen."]]]],
+    "Das **+** in der Titelleiste öffnet das Fenster **{N:Ajouter}**, um eins hinzuzufügen."]]]],
 
   ["h2", "Wie füge ich eine Szene hinzu, benenne sie um, kopiere oder lösche sie?", "scenes"],
   ["bloc", [["ul", [
@@ -78,7 +78,7 @@ T = {
 
   ["h2", "Wie klebe ich einen Notizzettel in meine Szene?", "post-it"],
   ["bloc", [["ul", [
-    "In einer 2D-Szene: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Schreib deinen Text im Inspektor (**{N:Texte}**).",
+    "In einer 2D-Szene: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Schreib deinen Text im Inspektor (**{N:Texte}**).",
     "Die Notiz ist **nur im Editor sichtbar**: Der Spieler sieht sie nie. Super, um dir selbst etwas zu merken („hier eine Tür hinsetzen“).",
     "Im **{N:Blueprint}** setzt der Knopf **{N:Post-it}** eine Notiz zwischen die Knoten, und **{N:Cadre}** zeichnet einen Rahmen um eine Gruppe von Knoten."]]]],
 

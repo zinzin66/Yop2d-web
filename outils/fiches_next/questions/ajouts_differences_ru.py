@@ -1,11 +1,11 @@
 # Русский перевод ajouts_differences.py (та же форма, что T["en"] ; {N:...} оставлены как есть).
 T = {
  "blocs": [
-  ["h2", "{N:Au Démarrage}, {N:À chaque image} или {N:À chaque nouvelle scène}?", "demarrage-chaque-image"],
+  ["h2", "{N:Au démarrage}, {N:À chaque image} или {N:À chaque nouvelle scène}?", "demarrage-chaque-image"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}**: **один раз**, когда сцена начинается (и ещё раз после **{N:Recommencer la scène}**). Например: счёт на 0, музыка, расставить врагов.",
+    "**{N:Au démarrage}**: **один раз**, когда сцена начинается (и ещё раз после **{N:Recommencer la scène}**). Например: счёт на 0, музыка, расставить врагов.",
     "**{N:À chaque image}**: **без остановки**, примерно 60 раз в секунду. Например: текст, который идёт за пальцем, проверка `vies <= 0`. Никогда не ставь туда звук, музыку или создание объектов.",
-    "**{N:À chaque nouvelle scène}**: каждый раз, когда открывается сцена, и тоже в **HUD**, который остаётся открытым от сцены к сцене. Например: в HUD обнулять секундомер на каждом уровне. В обычной сцене хватит **{N:Au Démarrage}**.",
+    "**{N:À chaque nouvelle scène}**: каждый раз, когда открывается сцена, и тоже в **HUD**, который остаётся открытым от сцены к сцене. Например: в HUD обнулять секундомер на каждом уровне. В обычной сцене хватит **{N:Au démarrage}**.",
     "Чтобы делать что-то время от времени (каждые 2 секунды): **{N:Répéter}**."]]]],
   ["h2", "{N:Condition}, {N:Si une variable…} или {N:Si / Sinon}?", "condition-si-variable-si-sinon"],
   ["bloc", [["ul", [
@@ -13,11 +13,11 @@ T = {
     "**{N:Condition}**: ты **пишешь** сравнение сам, со всем, что умеет формула: `score >= 10`, `player.x > 500`, `prenom = \"Léa\"`. Выходы **Истина**, **Ложь** и **Затем** (потом, в обоих случаях).",
     "**{N:Si / Sinon}**: **два** условия подряд: **Если** первое верно, а иначе **Иначе если** второе верно, а иначе **Иначе**. Например: золотая, серебряная или бронзовая медаль по счёту.",
     "Один выход на каждое число (1, 2, 3…), до 6 вариантов: **{N:Selon la valeur}**."]]]],
-  ["h2", "{N:Déplacer Objet}, {N:Glisser vers}, {N:Pousser objet}, {N:Pousser selon un angle} или {N:Pousser (force physique)}?", "deplacer-glisser-pousser"],
+  ["h2", "{N:Déplacer un objet}, {N:Glisser vers}, {N:Pousser un objet}, {N:Pousser selon un angle} или {N:Pousser (force physique)}?", "deplacer-glisser-pousser"],
   ["bloc", [["ul", [
-    "**{N:Déplacer Objet}**: **сразу переносит** объект в X, Y. Например: вернуть игрока на старт.",
+    "**{N:Déplacer un objet}**: **сразу переносит** объект в X, Y. Например: вернуть игрока на старт.",
     "**{N:Glisser vers}**: ведёт его **плавно** в X, Y за выбранное время; следующие узлы не ждут. Например: меню, которое въезжает на экран. Эти два проходят сквозь стены.",
-    "**{N:Pousser objet}**: сдвигает его на **маленький шаг** (X и Y прибавляются к его месту); персонаж останавливается у стен. Повторяй его (**{N:Maintenu sur Objet}**, **{N:À chaque image}**), чтобы двигаться вперёд. Например: стрелка на экране, которая двигает героя.",
+    "**{N:Pousser un objet}**: сдвигает его на **маленький шаг** (X и Y прибавляются к его месту); персонаж останавливается у стен. Повторяй его (**{N:Doigt maintenu sur un objet}**, **{N:À chaque image}**), чтобы двигаться вперёд. Например: стрелка на экране, которая двигает героя.",
     "**{N:Pousser selon un angle}**: **отправляет** его в одну сторону (0 = вправо, 90 = вниз, 180 = влево, 270 = вверх): он скользит, замедляется и останавливается; стена тоже его останавливает. Объект, который не падал, не начинает падать. Например: пружина, которая подбрасывает игрока наискосок.",
     "**{N:Pousser (force physique)}**: только для объекта **{N:Physique réaliste}**: настоящая сила. «Удар» = мгновенный толчок (пинок); «Постоянная тяга» = повторять в каждом кадре (ракета, ветер)."]]]],
   ["h2", "{N:Arrêter l'objet}, {N:Stopper les mouvements} или {N:Arrêter le mouvement}?", "arreter-stopper"],
@@ -56,7 +56,7 @@ T = {
     "**Переменная объекта**: **у каждого объекта своя**, и у каждой копии тоже. Например: `vie` (жизнь) каждого врага. Её создают узлом: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (любое имя) или **{N:Donner les valeurs d'une ligne (tableau)}**.",
     "Чтобы прочитать её в формуле: имя объекта, точка, потом переменная: `=ennemi.vie`, или `=implique.vie` для объекта-участника (того, которого коснулись).",
     "Чтобы поменять её: **{N:Modifier une statistique}**; чтобы проверить: **{N:Si la statistique…}**. Смотри ещё [Создать и использовать переменную](guide:faire-variable).",
-    "**{N:Ajouter à Variable}** и **{N:Modifier Variable}** тоже её меняют: в списке **{N:Variable}** выбери её в группе **{N:Variables des objets (colonnes des tableaux…)}** и укажи объект в **{N:①  Sur quoi ?}**."]]]],
+    "**{N:Ajouter à une variable}** и **{N:Modifier une variable}** тоже её меняют: в списке **{N:Variable}** выбери её в группе **{N:Variables des objets (colonnes des tableaux…)}** и укажи объект в **{N:①  Sur quoi ?}**."]]]],
   ["h2", "{N:Sauvegarder l'état} или {N:Sauvegarder les variables dans un fichier}?", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**: **контрольная точка** во время игры. Запоминает объекты сцены и переменные игры; **{N:Restaurer l'état}** возвращает всё, как было в тот момент. Только одна точка за раз, и всё пропадает, когда игру закрывают. Например: флажок в середине уровня.",
@@ -66,6 +66,6 @@ T = {
   ["bloc", [["ul", [
     "**{N:Tombe et rebondit}** (в **{N:⚙ Comportement de l'objet}**): просто и легко. Объект падает прямо вниз, отскакивает сильнее или слабее (**{N:Rebond}**, **{N:Gravité}**) и останавливается на объектах **{N:Sol / mur}**. Он не крутится и не катится. Например: падающий фрукт, прыгающая монетка.",
     "**{N:Physique réaliste}**: как в жизни. Объект катится, крутится, складывается в кучу, толкает другие. Настройки: **{N:Type d'objet}**, **{N:Matière}** (дерево, лёд, резина…), **{N:Poids}**, **{N:Rebond}**… Например: гора ящиков, которая рушится.",
-    "Только объекты **{N:Physique réaliste}** работают с **{N:Relier deux objets}**, **{N:Pousser (force physique)}**, **{N:Explosion (souffle physique)}** и **{N:Au Choc (Physique)}**."]]]]
+    "Только объекты **{N:Physique réaliste}** работают с **{N:Relier deux objets}**, **{N:Pousser (force physique)}**, **{N:Explosion (souffle physique)}** и **{N:Au choc (physique)}**."]]]]
  ]
 }

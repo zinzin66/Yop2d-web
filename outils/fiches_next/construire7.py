@@ -11,10 +11,10 @@ SITE = os.path.join(os.path.dirname(__file__), "..", "..", "guides", "source")
 N = {
  "fr": dict(objet="Objet", outils="Outils", tabl="Tableaux de données", ouvrir="Ouvrir", nouveau="Nouveau tableau", ajligne="Ajouter une ligne",
             nom="Nom", sorte="Sorte : image", nombre="nombre", termine="Terminé", tag="Tag (famille d'objets)", carre="Carré",
-            texte_obj="**Objet** → **Textes** → **Texte**", start="Au Démarrage", clic="Au Clic sur Objet", pcl="Pour chaque ligne du tableau",
+            texte_obj="**Objet** → **Textes** → **Texte**", start="Au démarrage", clic="Au clic sur un objet", pcl="Pour chaque ligne du tableau",
             chacune="Pour chacune", dl="Donner les valeurs d'une ligne (tableau)", tabd="Tableau de données", ligne="Ligne (vide = le nom de l'objet)",
-            trouve="Trouvé", creer="Créer un objet", px="Position X", py="Position Y", mt="Modifier Texte", mtv="Nouveau texte",
-            av="Ajouter à Variable", avv="Valeur à ajouter", imp="l'objet impliqué", var="Variable", nv="Nouvelle variable…", entier="Nombre entier",
+            trouve="Trouvé", creer="Créer un objet", px="Position X", py="Position Y", mt="Modifier un texte", mtv="Nouveau texte",
+            av="Ajouter à une variable", avv="Valeur à ajouter", imp="l'objet impliqué", var="Variable", nv="Nouvelle variable…", entier="Nombre entier",
             jouer="Jouer", modele="Tableau de monstres", modeles="Modèles", nodes="Les nœuds", essaie="Essaie",
             P="Produits", Po="Pomme", Pa="Pain", La="Lait", Ba="Banane", Pr="Prix", Im="Image", St="Stock", C="Carte"),
  "en": dict(objet="Object", outils="Tools", tabl="Data tables", ouvrir="Open", nouveau="New table", ajligne="Add a row",

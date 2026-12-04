@@ -26,24 +26,24 @@ T = {
    "خطوة بخطوة: [منصة تتحرك](guide:faire-plateforme-mobile)."]]]],
   ["h2", "كيف أصنع شيئًا يمكن التقاطه؟", "ramassable"],
   ["bloc", [["ul", [
-   "أعطِ الكائن وسمًا (مثلًا **piece**)، ثم: **{N:Si objet touche Tag}** (بطلك، الوسم **piece**) ← **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) ← **{N:Ajouter à Variable}** (النقاط، ‎+1).",
+   "أعطِ الكائن وسمًا (مثلًا **piece**)، ثم: **{N:Quand un objet touche un tag}** (بطلك، الوسم **piece**) ← **{N:Détruire un objet}** (**{N:L'objet impliqué (l'objet touché)}**) ← **{N:Ajouter à une variable}** (النقاط، ‎+1).",
    "لصنع حقيبة أغراض: **{N:Ajouter à l'inventaire}** (متغير من نوع **{N:Liste d'inventaire}**)، ثم دمّر الكائن أو أخفِه بـ **{N:Visibilité}**: **{N:Si dans l'inventaire}** يجده في الحالتين.",
    "أمثلة كاملة: [عرض النقاط](guide:faire-score)، [باب ومفتاح](guide:faire-cle-porte)."]]]],
   ["h2", "كيف ألعب بإمالة الهاتف؟", "pencher-telephone"],
   ["bloc", [["ul", [
    "كرة تتدحرج: **{N:⚙ Comportement de l'objet}** ← **{N:Physique réaliste}**، و**{N:Type d'objet}** على **{N:Normal (tombe, est poussé)}**، ثم ضع علامة على **{N:Bille : roule quand on penche le téléphone}**. تتدحرج دون أن تسقط (منظر من الأعلى) وترتدّ عن كائنات **{N:Sol / mur}**.",
-   "شخصية: اجعلها **{N:Personnage vu de dessus}**، و**{N:Commandes}** على **{N:Aucune}**. ثم في **{N:Blueprint}**: **{N:À chaque image}** ← **{N:Pousser objet}** مع إضافة X ‏`=inclinaison.x * 6` وإضافة Y ‏`=inclinaison.y * 6`.",
+   "شخصية: اجعلها **{N:Personnage vu de dessus}**، و**{N:Commandes}** على **{N:Aucune}**. ثم في **{N:Blueprint}**: **{N:À chaque image}** ← **{N:Pousser un objet}** مع إضافة X ‏`=inclinaison.x * 6` وإضافة Y ‏`=inclinaison.y * 6`.",
    "‏`inclinaison.x` و‏`inclinaison.y` تتغيران من ‎-1 إلى 1. « الصفر » هو طريقة إمساك اللاعب للهاتف عند بدء اللعبة. **{N:Remettre l'inclinaison à zéro}** يضبطه من جديد (مثلًا بزر « إعادة التوسيط »).",
    "تحتاج إلى هاتف أو جهاز لوحي حقيقي: جرّب بـ **{N:Jouer}**."]]]],
   ["h2", "كيف أحرّك البطل بالأزرار بدل عصا التحكم؟", "commandes-boutons"],
   ["bloc", [["ol", [
-   "ضع أزرارك: **{N:Objet}** ← **{N:Interactifs}** ← **{N:Bouton d'action}** (أو أي صورة). أعطها أسماء واضحة: يسار، يمين، قفز…",
+   "ضع أزرارك: **{N:Ajouter}** ← **{N:Interactifs}** ← **{N:Bouton d'action}** (أو أي صورة). أعطها أسماء واضحة: يسار، يمين، قفز…",
    "المس البطل ← **{N:⚙ Comportement de l'objet}** ← **{N:Commandes}**: **{N:Boutons}**.",
    "اختر الكائن لكل سطر: **{N:Bouton gauche}**، **{N:Bouton droite}**؛ لبطل يُرى من الأعلى أو يتسلّق، أيضًا **{N:Bouton haut}** و**{N:Bouton bas}**؛ لبطل منصات، **{N:Bouton pour sauter}**.",
    "في اللعبة، يتحرك البطل ما دام الإصبع على الزر. عدة أصابع معًا تعمل."]]]],
   ["h2", "ما فائدة منطقة الاصطدام (« {N:Où il se cogne} »)؟", "zone-contact"],
   ["bloc", [["ul", [
-   "هي جزء الكائن الذي يصطدم بالجدران ويلمس الكائنات الأخرى (وأيضًا لـ **{N:Si objet touche Tag}**).",
+   "هي جزء الكائن الذي يصطدم بالجدران ويلمس الكائنات الأخرى (وأيضًا لـ **{N:Quand un objet touche un tag}**).",
    "**{N:Tout l'objet}**: الصورة كلها. **{N:Sur mesure}**: مستطيل تضبطه أنت، أصغر من الصورة.",
    "أين: جزء **{N:④ ZONE DE CONTACT}**، سطر **{N:Où il se cogne}** ← **{N:Sur mesure}**، ثم **{N:Largeur de la zone}** و**{N:Hauteur de la zone}** و**{N:Décalage X de la zone}** و**{N:Décalage Y de la zone}**. يمكنك أيضًا سحب المقابض على الكائن.",
    "مفيدة عندما يكون حول الصورة فراغ، أو شعر، أو سيف: يعلق البطل، أو يُصاب من بعيد جدًا."]]]],
@@ -57,7 +57,7 @@ T = {
   ["bloc", [["ul", [
    "سرعة الكائن تتبع متغيرًا، بالنسبة المئوية: 100 = السرعة التي ضبطتها، 50 = نصف السرعة، 0 = يتوقف عن الحركة، 200 = ضعف السرعة.",
    "أين: تحت **{N:Vitesse}**، سطر **{N:La vitesse suit une variable (en %)}** ← اختر متغيرك. أنشئه أولًا (مثلًا **energy**، قيمته في البداية 100).",
-   "ثم تغيّر عُقدك المتغير: في الوحل، **{N:Modifier Variable}** ‏energy = 50؛ مع مكافأة، 150. انظر [إنشاء متغير واستعماله](guide:faire-variable)."]]]],
+   "ثم تغيّر عُقدك المتغير: في الوحل، **{N:Modifier une variable}** ‏energy = 50؛ مع مكافأة، 150. انظر [إنشاء متغير واستعماله](guide:faire-variable)."]]]],
   ["h2", "ما فائدة « {N:Emporte ce qui est posé dessus} »؟", "emporte"],
   ["bloc", [["ul", [
    "لـ **{N:Sol / mur}** تحرّكه أنت: البطل الواقف عليه يتحرك معه، بدل أن يبقى في مكانه ويسقط.",

@@ -11,7 +11,7 @@ T = {
   ["bloc", [["ul", [
     "عندما يكون مفعّلًا، يستطيع **اللاعب** أن يمسك الكائن ويسحبه بإصبعه **أثناء اللعب** (قطعة أحجية، بطاقة، مغناطيس…).",
     "إنه نفس سلوك **{N:Glissé avec le doigt}** في **{N:⚙ Comportement de l'objet}**. يتوقف الكائن عند الجدران.",
-    "لتتفاعل عندما يمسكه اللاعب أو يتركه: الحدثان **{N:Début de Glisser}** و**{N:Fin de Glisser}**. انظر [اسحب كائنًا بإصبعك](guide:faire-glisser)."]]]],
+    "لتتفاعل عندما يمسكه اللاعب أو يتركه: الحدثان **{N:Début du glissement}** و**{N:Fin du glissement}**. انظر [اسحب كائنًا بإصبعك](guide:faire-glisser)."]]]],
 
   ["h2", "ما فائدة « {N:Verrouillé (ne bouge pas au doigt)} »؟", "verrouille"],
   ["bloc", [["ul", [
@@ -28,7 +28,7 @@ T = {
   ["h2", "ما هو الوسم (عائلة الكائنات)؟", "tag"],
   ["bloc", [["ul", [
     "**كلمة** تعطيها لعدة كائنات لتستهدفها **كلها دفعة واحدة**: « enemy »، « coin »، « wall ». اضبطه في المفتش، جزء **{N:Pour les nœuds (tag, parent)}**، سطر **{N:Tag (famille d'objets)}**.",
-    "في العقد، اختر « # enemy » بدلًا من كائن: **{N:Si objet touche Tag}**، **{N:Détruire par Tag}**، **{N:Pour chaque objet (d'un tag)}**…",
+    "في العقد، اختر « # enemy » بدلًا من كائن: **{N:Quand un objet touche un tag}**، **{N:Détruire par tag}**، **{N:Pour chaque objet (d'un tag)}**…",
     "يمكن أن يكون للكائن عدة وسوم، مفصولة بفواصل: « enemy, flying ». **النسخ** تحتفظ بوسم نموذجها.",
     "أثناء اللعب، **{N:Donner un tag (famille d'objets)}** يعطي وسمًا جديدًا. انظر [افهم « على ماذا؟ »](guide:faire-sur-quoi)."]]]],
 
@@ -56,7 +56,7 @@ T = {
   ["h2", "كيف أغيّر صورة كائن؟", "changer-image"],
   ["bloc", [["ul", [
     "في المحرر: المس كائن الصورة، ثم في المفتش، جزء **{N:Réglages de l'objet}**: **{N:Changer l'image…}**. **{N:Retoucher l'image…}** يفتح أداة التعديل (ممحاة، خلفية شفافة…).",
-    "أثناء اللعب: عقدة **{N:Changer Image}** (مثلًا باب مغلق يصبح مفتوحًا).",
+    "أثناء اللعب: عقدة **{N:Changer l'image}** (مثلًا باب مغلق يصبح مفتوحًا).",
     "لصورة تتحرك (مشي، قفز): الرسوم المتحركة. انظر [حرّك الرسوم مع الحركة](guide:faire-animations)."]]]],
 
   ["h2", "كيف أغيّر الحجم دون أن أمطّ الصورة؟", "taille-proportions"],
@@ -93,14 +93,14 @@ T = {
 
   ["h2", "ما فائدة « {N:Zone} »؟", "zone"],
   ["bloc", [["ul", [
-    "مستطيل **غير مرئي في اللعبة** يُستعمل **لاكتشاف تلامس**: خط الوصول، فخ، باب خروج. زر **{N:Objet}** ← **{N:Formes de base}** ← **{N:Zone}**.",
-    "عندما يدخلها كائن: الحدث **{N:Collision A/B}** (A = البطل، B = المنطقة). عندما يخرج: **{N:Sortie de zone}**.",
-    "أعطِ وسمًا لعدة مناطق (« trap ») لتراقبها كلها بـ **{N:Si objet touche Tag}**.",
+    "مستطيل **غير مرئي في اللعبة** يُستعمل **لاكتشاف تلامس**: خط الوصول، فخ، باب خروج. زر **{N:Ajouter}** ← **{N:Formes de base}** ← **{N:Zone}**.",
+    "عندما يدخلها كائن: الحدث **{N:Quand un objet en touche un autre}** (A = البطل، B = المنطقة). عندما يخرج: **{N:Sortie de zone}**.",
+    "أعطِ وسمًا لعدة مناطق (« trap ») لتراقبها كلها بـ **{N:Quand un objet touche un tag}**.",
     "لا تمنع أحدًا. لجدار بشكل حر، انظر السؤال التالي."]]]],
 
   ["h2", "ما فائدة « {N:Zone à plusieurs points} »؟", "zone-plusieurs-points"],
   ["bloc", [["ul", [
-    "**جدار** أو **سياج** بالشكل الذي تريده (تلّة، كهف، ضفة بحيرة). **{N:Objet}** ← **{N:Formes de base}** ← **{N:Zone à plusieurs points}**.",
+    "**جدار** أو **سياج** بالشكل الذي تريده (تلّة، كهف، ضفة بحيرة). **{N:Ajouter}** ← **{N:Formes de base}** ← **{N:Zone à plusieurs points}**.",
     "اسحب الدوائر لتغيّر الشكل؛ المس الدائرة الصغيرة بين نقطتين لتضيف نقطة. أطفئ **{N:Déplacer}** في الشريط العلوي لترى الدوائر.",
     "زر الوضع ينتقل بين **{N:Mode : interdit d'entrer (mur)}** و**{N:Mode : interdit de sortir (enclos)}**. البطل والأعداء يحترمون الحدّ. ويمكن أيضًا الوقوف والمشي عليها، كما على الأرض (تلّة)؛ و**{N:Patrouille (va-et-vient)}** تستدير عند حافتها بدل أن تسقط.",
     "إنها غير مرئية في اللعبة. لتجعلها أرضًا تُرى: **{N:Terrain : invisible en jeu  (touche pour le remplir)}**."]]]],
@@ -108,7 +108,7 @@ T = {
   ["h2", "ما هو القالب (prefab)؟", "prefab"],
   ["bloc", [["ul", [
     "**مشهد موضوع ككائن واحد** في مشهد آخر: عدو، زر، بيت… تصنعه **مرة واحدة**، وتضعه **في كل مكان**.",
-    "**{N:Objet}** ← **{N:Prefabs}** ← **{N:Prefab (une scène posée ici)}**: اختر المشهد الذي تضعه، أو **{N:Nouvelle scène vide pour ce prefab}**.",
+    "**{N:Ajouter}** ← **{N:Prefabs}** ← **{N:Prefab (une scène posée ici)}**: اختر المشهد الذي تضعه، أو **{N:Nouvelle scène vide pour ce prefab}**.",
     "**{N:Modifier sa scène}** (المفتش) يفتح مشهده: **{N:Ce que tu changes dans sa scène change tous ses exemplaires.}** عقده تعمل في كل نسخة.",
     "أثناء اللعب: **{N:Placer une copie d'une scène}** يضع نسخة جديدة، و**{N:Détruire les copies d'une scène}** يزيلها."]]]],
 
@@ -123,7 +123,7 @@ T = {
     "ضع كائنًا **نموذجًا** (غالبًا مخفيًا: **{N:Visible en jeu}** غير مفعّل)، ثم اختر واحدة من هذه العقد الأربع:",
     "**{N:Créer un objet}**: ينسخ كائن سطر **{N:Objet}** ويضعه في الموضع X، Y. مفيد لنسخ **{N:L'objet impliqué (l'objet touché)}**.",
     "**{N:Créer une copie de l'objet}**: الشيء نفسه، لكن النموذج يُختار في **{N:Objet B}**. مثال: حجر يسقط في مكان عشوائي، X = `random(0, 800)`.",
-    "**{N:Générer un clone (Spawner)}**: بلا X، Y. نسخة **{N:Objet B}** (النموذج) تظهر في **وسط** الكائن A (مدفع، باب)، ومتّجهة مثله.",
+    "**{N:Faire apparaître une copie sur un objet}**: بلا X، Y. نسخة **{N:Objet B}** (النموذج) تظهر في **وسط** الكائن A (مدفع، باب)، ومتّجهة مثله.",
     "**{N:Placer une copie d'une scène}**: ينسخ **مشهدًا** كاملًا (قالبًا) مع كائناته وعقده، في X، Y. أزلها بـ **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
     "مع العقد الثلاث الأولى، تصبح النسخة **{N:L'objet impliqué (l'objet touché)}**: العقدة التالية تستطيع ضبطها (السرعة، الرسم المتحرك…). تكون ظاهرة وأمام الكائنات الأخرى.",
@@ -132,8 +132,8 @@ T = {
 
   ["h2", "كيف أحذف كائنًا (أو كل الأعداء)؟", "detruire"],
   ["bloc", [["ul", [
-    "كائن واحد: **{N:Détruire Objet}**. بعد تلامس، اختر **{N:L'objet impliqué (l'objet touché)}** لتحذف العملة أو العدو الذي لُمس.",
-    "كل كائنات عائلة واحدة: **{N:Détruire par Tag}** (مثلًا الوسم « enemy » لقنبلة).",
+    "كائن واحد: **{N:Détruire un objet}**. بعد تلامس، اختر **{N:L'objet impliqué (l'objet touché)}** لتحذف العملة أو العدو الذي لُمس.",
+    "كل كائنات عائلة واحدة: **{N:Détruire par tag}** (مثلًا الوسم « enemy » لقنبلة).",
     "لاحقًا: **{N:Détruire l'objet après un délai (secondes)}** (انفجار يختفي بعد 0.5 ثانية).",
     "أبناؤه (**{N:Objet Parent}**) يختفون معه. نسخ القالب: **{N:Détruire les copies d'une scène}**."]]]],
 
@@ -145,8 +145,8 @@ T = {
 
   ["h2", "كيف أغيّر لون كائن في اللعبة؟", "changer-couleur"],
   ["bloc", [["ul", [
-    "**شكل** (مربع، دائرة)، أو **نص** أو زر: عقدة **{N:Modifier Couleur}**. اكتب اسمًا (red، green، blue، yellow، black، white…) أو رمزًا مثل `#FF8800`.",
-    "**صورة**: **{N:Modifier Couleur}** يصبغها باللون المختار (الأبيض = ألوانها الحقيقية). استعمل **{N:Filtre Couleur}** (أبيض وأسود، بنّي قديم، عكس الألوان؛ « None » للعودة)، أو **{N:Couleur d'équipe (remplace le rose du dessin)}** لتلوين جزء من الرسم.",
+    "**شكل** (مربع، دائرة)، أو **نص** أو زر: عقدة **{N:Modifier la couleur}**. اكتب اسمًا (red، green، blue، yellow، black، white…) أو رمزًا مثل `#FF8800`.",
+    "**صورة**: **{N:Modifier la couleur}** يصبغها باللون المختار (الأبيض = ألوانها الحقيقية). استعمل **{N:Filtre de couleur}** (أبيض وأسود، بنّي قديم، عكس الألوان؛ « None » للعودة)، أو **{N:Couleur d'équipe (remplace le rose du dessin)}** لتلوين جزء من الرسم.",
     "لتجعله شفافًا: **{N:Fondu}** أو **{N:Transparence}**."]]]],
 
   ["h2", "كيف أجعل كائنًا يومض (عندما يُضرب)؟", "clignoter"],
@@ -158,12 +158,12 @@ T = {
   ["h2", "كيف أقلب صورة (لتنظر إلى اليسار)؟", "retourner-image"],
   ["bloc", [["ul", [
     "**الشخصية** التي تتحرك بـ **{N:⚙ Comportement de l'objet}** (**{N:Personnage de plateforme}**، **{N:Patrouille (va-et-vient)}**، **{N:Personnage vu de dessus}**) تستدير **وحدها**. قل فقط إلى أين ينظر رسمك: **{N:Son image regarde}** **{N:à gauche}** أو **{N:à droite}**.",
-    "وإلا: عقدة **{N:Effet Miroir / Inverser}** (أفقي = يسار / يمين، عمودي = أعلى / أسفل). إعداد **{N:Sens}**: «اقلب (يتغير كل مرة)» يقلب الصورة في كل مرة تعمل (مرتان = العودة إلى البداية)؛ «مقلوب» يجعلها مقلوبة دائمًا؛ «في الوضع العادي» يعيدها كما كانت.",
+    "وإلا: عقدة **{N:Effet miroir (retourner)}** (أفقي = يسار / يمين، عمودي = أعلى / أسفل). إعداد **{N:Sens}**: «اقلب (يتغير كل مرة)» يقلب الصورة في كل مرة تعمل (مرتان = العودة إلى البداية)؛ «مقلوب» يجعلها مقلوبة دائمًا؛ «في الوضع العادي» يعيدها كما كانت.",
     "لتختار جهة محددة، **{N:Modifier une propriété}**: الحجم الأفقي على -1 (مقلوبة) أو على 1 (عادية)."]]]],
 
   ["h2", "كيف أجعل كائنًا يدور بلا توقف؟", "tourner-continu"],
   ["bloc", [["ul", [
-    "عقدة **{N:Faire tourner l'objet en continu}**، مثلًا في **{N:Au Démarrage}**: السرعة بالدرجات في الثانية (360 = دورة واحدة في الثانية، سالبة = الاتجاه الآخر، 0 = توقف). منشار، عجلة، مروحة.",
+    "عقدة **{N:Faire tourner l'objet en continu}**، مثلًا في **{N:Au démarrage}**: السرعة بالدرجات في الثانية (360 = دورة واحدة في الثانية، سالبة = الاتجاه الآخر، 0 = توقف). منشار، عجلة، مروحة.",
     "**في الأبعاد الثلاثة**، لعملة أو مكافأة: المفتش ← **{N:Tourne sur lui-même (degrés par seconde)}** (ديكور أو كائن يُعبر من خلاله). للدوران بزاوية محددة: **{N:Tourner (3D)}**.",
     "يتوقف الدوران عندما تتوقف اللعبة مؤقتًا."]]]],
 

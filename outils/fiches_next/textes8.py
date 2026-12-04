@@ -28,13 +28,13 @@ T8["fr"] = {
     "Pour revenir à la scène : bouton **{N:Scène}**."]]]],
    ["h2", "Comment ajouter un objet dans la scène ?"],
    ["bloc", [["ul", [
-    "Bouton **{N:Objet}** (icône **+**) en haut de l'éditeur.",
+    "Bouton **{N:Ajouter}** (icône **+**) en haut de l'éditeur.",
     "Choisis une catégorie : **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. Dans une scène 3D, il y a aussi **{N:Formes 3D}**, **{N:Modèles 3D}** et **{N:Lumières}** (terrain, eau, voiture, lampes…).",
     "Tu peux aussi écrire un mot dans la recherche (bouton, joystick, texte…). Touche l'objet, puis **{N:Ajouter}**.",
     "Les derniers objets ajoutés sont dans **{N:Récents}**. Touche ☆ pour mettre un objet dans **{N:Favoris}**."]]]],
    ["h2", "Où sont les outils (musique, bruitages, tableaux, animations…) ?"],
    ["bloc", [["ul", [
-    "Bouton **{N:Objet}** → catégorie **{N:Outils}** : **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
+    "Bouton **{N:Ajouter}** → catégorie **{N:Outils}** : **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
     "Pour importer tes images et tes sons : catégorie **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
    ["h2", "Où sont les réglages du jeu, « Créer le jeu » et « Partager » ?"],
    ["bloc", [["ul", [
@@ -52,7 +52,7 @@ T8["fr"] = {
    ["h2", "Où sont les variables du jeu ?"],
    ["bloc", [["ul", [
     "Dans le panneau **{N:RESSOURCES}** de l'éditeur, partie **{N:VARIABLES DU JEU}**. **{N:Nouvelle variable}** en crée une.",
-    "Tu peux aussi en créer une depuis le réglage d'un nœud (**{N:Ajouter à Variable}**, **{N:Modifier Variable}**…) : **{N:Nouvelle variable…}**.",
+    "Tu peux aussi en créer une depuis le réglage d'un nœud (**{N:Ajouter à une variable}**, **{N:Modifier une variable}**…) : **{N:Nouvelle variable…}**.",
     "Mode d'emploi : [Créer et utiliser une variable](guide:faire-variable)."]]]],
    ["h2", "Où retrouver mes projets ?"],
    ["bloc", [["ul", [
@@ -60,7 +60,7 @@ T8["fr"] = {
     "Ton projet s'enregistre **tout seul** à chaque changement. Le bouton **{N:Enregistrer}** le fait aussi quand tu veux."]]]],
    ["h2", "Où trouver des images, des sons et des musiques tout prêts ?"],
    ["bloc", [["ul", [
-    "Accueil → **{N:Bibliothèque}**, ou dans l'éditeur : **{N:Objet}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Tu peux les utiliser librement dans tes jeux."]]]],
+    "Accueil → **{N:Bibliothèque}**, ou dans l'éditeur : **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Tu peux les utiliser librement dans tes jeux."]]]],
    ["h2", "Où trouver l'explication d'un nœud ?"],
    ["bloc", [["ul", [
     "Dans le **{N:Blueprint}** : bouton **{N:Aide}** → **{N:Tous les nœuds expliqués}**.",
@@ -74,7 +74,7 @@ T8["fr"] = {
 
  "differences": {
   "titre_page": "Quelle différence entre… ? Les nœuds qui se ressemblent | Yop2D Next",
-  "description": "Changer de scène ou Scène suivante ? Collision A/B ou Si objet touche Tag ? Au Clic sur Objet ou Maintenu sur Objet ? Les nœuds de Yop2D Next qui se ressemblent, comparés simplement.",
+  "description": "Changer de scène ou Scène suivante ? Quand un objet en touche un autre ou Quand un objet touche un tag ? Au clic sur un objet ou Doigt maintenu sur un objet ? Les nœuds de Yop2D Next qui se ressemblent, comparés simplement.",
   "h1": "Quelle différence entre… ?",
   "carte": ["Quelle différence entre… ?", "Les nœuds qui se ressemblent, comparés."],
   "blocs": [
@@ -85,19 +85,19 @@ T8["fr"] = {
     "**{N:Aller à la scène (par son nom)}** : tu **écris** le nom de la scène, ou une formule qui donne ce nom (par exemple un nom gardé dans une variable).",
     "**{N:Scène suivante}** et **{N:Scène précédente}** : la scène juste après (ou juste avant) dans la liste des scènes. Pratique pour enchaîner des niveaux : range-les dans l'ordre.",
     "**{N:Changer de scène avec transition}** : comme **{N:Changer de scène}**, avec un effet (rond, étoile, rideau…).",
-    "Ces nœuds terminent la chaîne : ce qui doit se passer ensuite se règle dans **{N:Au Démarrage}** de la nouvelle scène."]]]],
-   ["h2", "Collision A/B, Si objet touche Tag ou Sortie de zone ?"],
+    "Ces nœuds terminent la chaîne : ce qui doit se passer ensuite se règle dans **{N:Au démarrage}** de la nouvelle scène."]]]],
+   ["h2", "Quand un objet en touche un autre, Quand un objet touche un tag ou Sortie de zone ?"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}** : deux objets précis. Se lance une fois, quand A commence à toucher B. C'est aussi l'événement pour « entrer dans une zone ».",
-    "**{N:Si objet touche Tag}** : un objet contre **toute une famille** d'objets (toutes les pièces, tous les ennemis). L'objet touché devient **{N:L'objet impliqué (l'objet touché)}** : le nœud suivant peut agir sur lui seul (le détruire, par exemple). Un réglage limite le contact à un côté (haut, bas, gauche, droite).",
+    "**{N:Quand un objet en touche un autre}** : deux objets précis. Se lance une fois, quand A commence à toucher B. C'est aussi l'événement pour « entrer dans une zone ».",
+    "**{N:Quand un objet touche un tag}** : un objet contre **toute une famille** d'objets (toutes les pièces, tous les ennemis). L'objet touché devient **{N:L'objet impliqué (l'objet touché)}** : le nœud suivant peut agir sur lui seul (le détruire, par exemple). Un réglage limite le contact à un côté (haut, bas, gauche, droite).",
     "**{N:Sortie de zone}** : l'inverse : se lance quand A **cesse** de toucher B.",
-    "Le plus utilisé : **{N:Si objet touche Tag}**, pour les pièces, les ennemis, les pics."]]]],
-   ["h2", "Au Clic sur Objet, Fin de Clic sur Objet, Maintenu sur Objet ou Doigt appuyé ?"],
+    "Le plus utilisé : **{N:Quand un objet touche un tag}**, pour les pièces, les ennemis, les pics."]]]],
+   ["h2", "Au clic sur un objet, Fin de clic sur un objet, Doigt maintenu sur un objet ou Doigt appuyé ?"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}** : dès que le doigt touche l'objet. Pour un bouton.",
-    "**{N:Fin de Clic sur Objet}** : quand le doigt se **lève** au-dessus de l'objet.",
-    "**{N:Maintenu sur Objet}** : se répète à chaque image **tant que** le doigt reste posé sur l'objet. Pour un bouton qu'on garde appuyé (accélérer, courir).",
-    "**{N:Doigt appuyé}** et **{N:Fin de Clic}** : pareil, mais **n'importe où** sur l'écran.",
+    "**{N:Au clic sur un objet}** : dès que le doigt touche l'objet. Pour un bouton.",
+    "**{N:Fin de clic sur un objet}** : quand le doigt se **lève** au-dessus de l'objet.",
+    "**{N:Doigt maintenu sur un objet}** : se répète à chaque image **tant que** le doigt reste posé sur l'objet. Pour un bouton qu'on garde appuyé (accélérer, courir).",
+    "**{N:Doigt appuyé}** et **{N:Fin de clic}** : pareil, mais **n'importe où** sur l'écran.",
     "Seul l'objet **le plus devant** sous le doigt reçoit le toucher : voir [Mon jeu ne marche pas](guide:depannage)."]]]],
    ["h2", "Petit message, fenêtre d'alerte, Afficher un dialogue ou Dire une phrase ?"],
    ["bloc", [["ul", [
@@ -137,7 +137,7 @@ T8["fr"] = {
   "description": "Dans Yop2D Next, sans code : créer une variable (score, vies, argent, prénom), la changer avec les nœuds, l'afficher à l'écran et la tester.",
   "h1": "Comment créer et utiliser une variable ?",
   "carte": ["Créer et utiliser une variable", "Score, vies, argent : créer, changer, afficher."],
-  "etapes": [["Créer", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Changer", "{N:Ajouter à Variable} ou {N:Modifier Variable}."], ["Afficher", "{N:Modifier Texte} avec =score."], ["Tester", "{N:Si une variable…}."]],
+  "etapes": [["Créer", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Changer", "{N:Ajouter à une variable} ou {N:Modifier une variable}."], ["Afficher", "{N:Modifier un texte} avec =score."], ["Tester", "{N:Si une variable…}."]],
   "blocs": [
    ["p", "Une **variable**, c'est une boîte avec un nom, qui garde un nombre ou un texte pendant la partie : le score, les vies, l'argent, le prénom du joueur."],
    ["besoin", ["un projet ouvert dans Yop2D Next."]],
@@ -150,20 +150,20 @@ T8["fr"] = {
    ["tip", "Tu peux aussi créer la variable au moment où tu règles un nœud : **{N:Nouvelle variable…}**, en bas de la liste des variables."],
    ["h2", "Étape 2 : la changer"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}** : ajoute un nombre (1 au score) ou en enlève un (−1 aux vies).",
-    "**{N:Modifier Variable}** : met une valeur exacte (vies = 3 au début d'un niveau)."]]]],
+    "**{N:Ajouter à une variable}** : ajoute un nombre (1 au score) ou en enlève un (−1 aux vies).",
+    "**{N:Modifier une variable}** : met une valeur exacte (vies = 3 au début d'un niveau)."]]]],
    ["h2", "Étape 3 : l'afficher"],
-   ["p", "Pose un objet texte, puis utilise **{N:Modifier Texte}** avec `=score`. Le signe **=** est obligatoire : sans lui, le texte affiche le mot « score »."],
+   ["p", "Pose un objet texte, puis utilise **{N:Modifier un texte}** avec `=score`. Le signe **=** est obligatoire : sans lui, le texte affiche le mot « score »."],
    ["h2", "Étape 4 : la tester"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}** : par exemple, si **vies** est plus petit ou égal à 0 → perdu.",
-    "**{N:Quand Variable Change}** : un événement qui se lance dès que la variable change."]]]],
+    "**{N:Quand une variable change}** : un événement qui se lance dès que la variable change."]]]],
    ["h2", "Les nœuds"],
    ["p", "Exemple : le héros ramasse une pièce, le score monte de 1 et s'affiche."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Héros · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "TexteScore · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Héros · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "TexteScore · =score"]]],
    ["h2", "Essaie"],
    ["p", "Touche **{N:Jouer}** et ramasse des pièces : le nombre monte."],
-   ["tip", "« {N:Recommencer la scène} » ne remet **pas** les variables à leur valeur de départ : mets « {N:Modifier Variable} » juste avant (voir [Mon jeu ne marche pas](guide:depannage))."]]},
+   ["tip", "« {N:Recommencer la scène} » ne remet **pas** les variables à leur valeur de départ : mets « {N:Modifier une variable} » juste avant (voir [Mon jeu ne marche pas](guide:depannage))."]]},
 
  "faire-sur-quoi": {
   "titre_page": "À quoi sert « Sur quoi ? » dans le réglage d'un nœud ? | Yop2D Next",
@@ -177,14 +177,14 @@ T8["fr"] = {
    ["bloc", [["ul", [
     "**Un objet par son nom** : le nœud agit sur cet objet-là, et lui seul.",
     "**{N:L'objet impliqué (l'objet touché)}** : l'objet que l'événement vient de toucher, ou que le joueur vient de toucher du doigt. Exemple : la pièce que le héros ramasse, l'ennemi touché par un tir.",
-    "**{N:L'objet de l'événement}** : l'objet choisi dans l'événement lui-même. Dans **{N:Si objet touche Tag}**, c'est celui qui touche (souvent le héros).",
+    "**{N:L'objet de l'événement}** : l'objet choisi dans l'événement lui-même. Dans **{N:Quand un objet touche un tag}**, c'est celui qui touche (souvent le héros).",
     "**{N:L'objet sélectionné (unité choisie)}** : dans un jeu au tour par tour, l'unité que le joueur a choisie.",
     "**{N:Tags (tous les objets de ce tag)}** : « # ennemi » = le nœud agit sur **tous** les objets qui portent ce tag.",
     "Les objets des **autres scènes** (le HUD, par exemple) sont rangés plus bas, par scène."]]]],
    ["p", "Dans un **événement**, la liste ne propose que les noms et les tags : l'objet impliqué n'existe pas encore."],
    ["h2", "Les nœuds"],
    ["p", "Exemple : un seul nœud pour **toutes** les pièces. Grâce à l'objet impliqué, seule la pièce touchée disparaît."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Héros · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Héros · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "Certains nœuds ont une deuxième ligne, **{N:Objet B}** : par exemple le modèle à copier, ou la cible à viser."],
    ["h2", "Essaie"],
    ["p", "Pose plusieurs pièces avec le tag **piece**, touche **{N:Jouer}** et ramasse-les : chacune disparaît à son tour."],
@@ -227,7 +227,7 @@ T8["fr"] = {
    "Seul l'objet **le plus devant** sous le doigt reçoit le toucher. Un texte, une image, une zone ou un panneau posé par-dessus le prend à sa place : mets ton objet devant (**{N:Mettre devant}**) ou déplace l'autre.",
    "Un objet du **HUD** passe toujours avant ceux de la scène.",
    "Un objet caché (**{N:Visible en jeu}** décoché, ou caché par **{N:Visibilité}**) ne reçoit pas le toucher.",
-   "Dans **{N:Au Clic sur Objet}**, vérifie l'objet choisi : le bon nom, ou le bon **# tag**.",
+   "Dans **{N:Au clic sur un objet}**, vérifie l'objet choisi : le bon nom, ou le bon **# tag**.",
    "Un doigt posé sur un joystick ne compte pas comme un clic."]],
   ["Mon personnage ne saute pas", [
    "Il doit avoir le comportement **{N:Personnage de plateforme}** (bouton **{N:⚙ Comportement de l'objet}**).",
@@ -279,13 +279,13 @@ T8["en"] = {
     "To go back to the scene: the **{N:Scène}** button."]]]],
    ["h2", "How do I add an object to the scene?"],
    ["bloc", [["ul", [
-    "The **{N:Objet}** button (**+** icon) at the top of the editor.",
+    "The **{N:Ajouter}** button (**+** icon) at the top of the editor.",
     "Pick a category: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. In a 3D scene there are also **{N:Formes 3D}**, **{N:Modèles 3D}** and **{N:Lumières}** (terrain, water, car, lamps…).",
     "You can also type a word in the search (button, joystick, text…). Tap the object, then **{N:Ajouter}**.",
     "The last objects you added are in **{N:Récents}**. Tap ☆ to put an object in **{N:Favoris}**."]]]],
    ["h2", "Where are the tools (music, sound effects, tables, animations…)?"],
    ["bloc", [["ul", [
-    "The **{N:Objet}** button → **{N:Outils}** category: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
+    "The **{N:Ajouter}** button → **{N:Outils}** category: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
     "To import your own images and sounds: the **{N:Fichiers}** category (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
    ["h2", "Where are the game settings, “Create the game” and “Share”?"],
    ["bloc", [["ul", [
@@ -303,7 +303,7 @@ T8["en"] = {
    ["h2", "Where are the game's variables?"],
    ["bloc", [["ul", [
     "In the editor's **{N:RESSOURCES}** panel, **{N:VARIABLES DU JEU}** part. **{N:Nouvelle variable}** creates one.",
-    "You can also create one from a node's settings (**{N:Ajouter à Variable}**, **{N:Modifier Variable}**…): **{N:Nouvelle variable…}**.",
+    "You can also create one from a node's settings (**{N:Ajouter à une variable}**, **{N:Modifier une variable}**…): **{N:Nouvelle variable…}**.",
     "How to: [Creating and using a variable](guide:faire-variable)."]]]],
    ["h2", "Where do I find my projects?"],
    ["bloc", [["ul", [
@@ -311,7 +311,7 @@ T8["en"] = {
     "Your project saves **by itself** after every change. The **{N:Enregistrer}** button also saves whenever you want."]]]],
    ["h2", "Where do I find ready-made images, sounds and music?"],
    ["bloc", [["ul", [
-    "Home → **{N:Bibliothèque}**, or in the editor: **{N:Objet}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. You can use them freely in your games."]]]],
+    "Home → **{N:Bibliothèque}**, or in the editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. You can use them freely in your games."]]]],
    ["h2", "Where do I find a node's explanation?"],
    ["bloc", [["ul", [
     "In the **{N:Blueprint}**: **{N:Aide}** button → **{N:Tous les nœuds expliqués}**.",
@@ -325,7 +325,7 @@ T8["en"] = {
 
  "differences": {
   "titre_page": "What's the difference between…? Nodes that look alike | Yop2D Next",
-  "description": "Change scene or Next scene? Collision A/B or If object touches Tag? On Object Click or Held on Object? Yop2D Next's look-alike nodes, compared simply.",
+  "description": "Change scene or Next scene? When one object touches another or If object touches Tag? On Object Click or Held on Object? Yop2D Next's look-alike nodes, compared simply.",
   "h1": "What's the difference between…?",
   "carte": ["What's the difference between…?", "Nodes that look alike, compared."],
   "blocs": [
@@ -336,19 +336,19 @@ T8["en"] = {
     "**{N:Aller à la scène (par son nom)}**: you **type** the scene's name, or a formula that gives that name (for example a name kept in a variable).",
     "**{N:Scène suivante}** and **{N:Scène précédente}**: the scene just after (or just before) in the list of scenes. Handy to chain levels: put them in order.",
     "**{N:Changer de scène avec transition}**: like **{N:Changer de scène}**, with an effect (circle, star, curtain…).",
-    "These nodes end the chain: what must happen next is set in **{N:Au Démarrage}** of the new scene."]]]],
-   ["h2", "Collision A/B, If object touches Tag or Zone exit?"],
+    "These nodes end the chain: what must happen next is set in **{N:Au démarrage}** of the new scene."]]]],
+   ["h2", "When one object touches another, If object touches Tag or Zone exit?"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}**: two specific objects. Fires once, when A starts touching B. It is also the event for “entering a zone”.",
-    "**{N:Si objet touche Tag}**: one object against **a whole family** of objects (all the coins, all the enemies). The touched object becomes **{N:L'objet impliqué (l'objet touché)}**: the next node can act on it alone (destroy it, for example). A setting limits the contact to one side (top, bottom, left, right).",
+    "**{N:Quand un objet en touche un autre}**: two specific objects. Fires once, when A starts touching B. It is also the event for “entering a zone”.",
+    "**{N:Quand un objet touche un tag}**: one object against **a whole family** of objects (all the coins, all the enemies). The touched object becomes **{N:L'objet impliqué (l'objet touché)}**: the next node can act on it alone (destroy it, for example). A setting limits the contact to one side (top, bottom, left, right).",
     "**{N:Sortie de zone}**: the opposite: fires when A **stops** touching B.",
-    "The most used: **{N:Si objet touche Tag}**, for coins, enemies, spikes."]]]],
+    "The most used: **{N:Quand un objet touche un tag}**, for coins, enemies, spikes."]]]],
    ["h2", "On Object Click, Object Click End, Held on Object or Finger down?"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}**: as soon as the finger touches the object. For a button.",
-    "**{N:Fin de Clic sur Objet}**: when the finger is **lifted** over the object.",
-    "**{N:Maintenu sur Objet}**: repeats every frame **as long as** the finger stays on the object. For a button you hold down (speed up, run).",
-    "**{N:Doigt appuyé}** and **{N:Fin de Clic}**: the same, but **anywhere** on the screen.",
+    "**{N:Au clic sur un objet}**: as soon as the finger touches the object. For a button.",
+    "**{N:Fin de clic sur un objet}**: when the finger is **lifted** over the object.",
+    "**{N:Doigt maintenu sur un objet}**: repeats every frame **as long as** the finger stays on the object. For a button you hold down (speed up, run).",
+    "**{N:Doigt appuyé}** and **{N:Fin de clic}**: the same, but **anywhere** on the screen.",
     "Only the **frontmost** object under the finger gets the touch: see [My game doesn't work](guide:depannage)."]]]],
    ["h2", "Small message, alert window, Show a dialogue or Say a line?"],
    ["bloc", [["ul", [
@@ -388,7 +388,7 @@ T8["en"] = {
   "description": "In Yop2D Next, without code: create a variable (score, lives, money, name), change it with nodes, show it on screen and test it.",
   "h1": "How do I create and use a variable?",
   "carte": ["Creating and using a variable", "Score, lives, money: create, change, show."],
-  "etapes": [["Create", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Change", "{N:Ajouter à Variable} or {N:Modifier Variable}."], ["Show", "{N:Modifier Texte} with =score."], ["Test", "{N:Si une variable…}."]],
+  "etapes": [["Create", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Change", "{N:Ajouter à une variable} or {N:Modifier une variable}."], ["Show", "{N:Modifier un texte} with =score."], ["Test", "{N:Si une variable…}."]],
   "blocs": [
    ["p", "A **variable** is a box with a name that keeps a number or a text during the game: the score, the lives, the money, the player's name."],
    ["besoin", ["a project open in Yop2D Next."]],
@@ -401,20 +401,20 @@ T8["en"] = {
    ["tip", "You can also create the variable while setting a node: **{N:Nouvelle variable…}**, at the bottom of the list of variables."],
    ["h2", "Step 2: change it"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}**: adds a number (1 to the score) or takes one away (−1 to the lives).",
-    "**{N:Modifier Variable}**: sets an exact value (lives = 3 at the start of a level)."]]]],
+    "**{N:Ajouter à une variable}**: adds a number (1 to the score) or takes one away (−1 to the lives).",
+    "**{N:Modifier une variable}**: sets an exact value (lives = 3 at the start of a level)."]]]],
    ["h2", "Step 3: show it"],
-   ["p", "Place a text object, then use **{N:Modifier Texte}** with `=score`. The **=** sign is required: without it, the text shows the word “score”."],
+   ["p", "Place a text object, then use **{N:Modifier un texte}** with `=score`. The **=** sign is required: without it, the text shows the word “score”."],
    ["h2", "Step 4: test it"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}**: for example, if **vies** (lives) is lower than or equal to 0 → game over.",
-    "**{N:Quand Variable Change}**: an event that fires as soon as the variable changes."]]]],
+    "**{N:Quand une variable change}**: an event that fires as soon as the variable changes."]]]],
    ["h2", "The nodes"],
    ["p", "Example: the hero picks up a coin, the score goes up by 1 and is shown."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Hero · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "ScoreText · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Hero · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "ScoreText · =score"]]],
    ["h2", "Try it"],
    ["p", "Tap **{N:Jouer}** and pick up coins: the number goes up."],
-   ["tip", "“{N:Recommencer la scène}” does **not** set the variables back to their starting value: add “{N:Modifier Variable}” just before it (see [My game doesn't work](guide:depannage))."]]},
+   ["tip", "“{N:Recommencer la scène}” does **not** set the variables back to their starting value: add “{N:Modifier une variable}” just before it (see [My game doesn't work](guide:depannage))."]]},
 
  "faire-sur-quoi": {
   "titre_page": "What is “On what?” for in a node's settings? | Yop2D Next",
@@ -428,14 +428,14 @@ T8["en"] = {
    ["bloc", [["ul", [
     "**An object by its name**: the node acts on that object, and that object only.",
     "**{N:L'objet impliqué (l'objet touché)}**: the object the event has just touched, or that the player has just touched with a finger. Example: the coin the hero picks up, the enemy hit by a shot.",
-    "**{N:L'objet de l'événement}**: the object chosen in the event itself. In **{N:Si objet touche Tag}**, it is the one doing the touching (often the hero).",
+    "**{N:L'objet de l'événement}**: the object chosen in the event itself. In **{N:Quand un objet touche un tag}**, it is the one doing the touching (often the hero).",
     "**{N:L'objet sélectionné (unité choisie)}**: in a turn-based game, the unit the player has chosen.",
     "**{N:Tags (tous les objets de ce tag)}**: “# ennemi” = the node acts on **all** the objects with that tag.",
     "Objects from **other scenes** (the HUD, for example) are listed further down, by scene."]]]],
    ["p", "In an **event**, the list only offers names and tags: the involved object doesn't exist yet."],
    ["h2", "The nodes"],
    ["p", "Example: a single node for **all** the coins. Thanks to the involved object, only the touched coin disappears."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Hero · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Hero · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "Some nodes have a second line, **{N:Objet B}**: for example the model to copy, or the target to aim at."],
    ["h2", "Try it"],
    ["p", "Place several coins with the **piece** tag, tap **{N:Jouer}** and pick them up: each one disappears in turn."],
@@ -478,7 +478,7 @@ T8["en"] = {
    "Only the **frontmost** object under the finger gets the touch. A text, an image, a zone or a panel placed over it takes it instead: put your object in front (**{N:Mettre devant}**) or move the other one.",
    "An object in the **HUD** always comes before the scene's objects.",
    "A hidden object (**{N:Visible en jeu}** unticked, or hidden by **{N:Visibilité}**) doesn't get the touch.",
-   "In **{N:Au Clic sur Objet}**, check the chosen object: the right name, or the right **# tag**.",
+   "In **{N:Au clic sur un objet}**, check the chosen object: the right name, or the right **# tag**.",
    "A finger on a joystick doesn't count as a tap."]],
   ["My character doesn't jump", [
    "It must have the **{N:Personnage de plateforme}** behaviour (**{N:⚙ Comportement de l'objet}** button).",

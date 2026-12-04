@@ -9,7 +9,7 @@ T = {
   ["tip", "有看不懂的词？请看 [Yop2D 词汇表](guide:glossaire)。"],
   ["h2", "怎样创建故事里的角色？", "creer-personnages"],
   ["bloc", [["ol", [
-   "**{N:Objet}** 按钮 → **{N:Outils}** → **{N:Personnages d'histoire}**，然后点 **{N:Nouveau personnage}**。",
+   "**{N:Ajouter}** 按钮 → **{N:Outils}** → **{N:Personnages d'histoire}**，然后点 **{N:Nouveau personnage}**。",
    "选 **Hana**，她已经准备好了，带着各种表情；或者点 **{N:Créer le mien}**：写名字，选颜色、声音（小小的哔哔声）和大小。",
    "点 **{N:Ajouter une émotion}**：每种表情一张图片（开心、难过、生气……）。没选表情时，就用第一张。",
    "小窍门：一张“happy_cligne”图片（闭着眼睛）和一张“happy_parle”图片（张着嘴），能让角色眨眼和说话。"]]]],
@@ -27,16 +27,16 @@ T = {
   ["bloc", [["ul", [
    "**{N:Changer le décor}** 节点：选好的图片会铺满整个屏幕，在角色后面。图片空着 = 不再有背景。",
    "**过渡** 设置：淡入淡出、立刻、圆形、星形、幕布……**背景缓慢移动** 设置：很慢很慢地放大或平移，像电影一样。",
-   "图片必须在你的项目里：**{N:Objet}** 按钮 → **{N:Fichiers}** → **{N:Importer des images}** 或 **{N:Bibliothèque Yop2D}**。"]]]],
+   "图片必须在你的项目里：**{N:Ajouter}** 按钮 → **{N:Fichiers}** → **{N:Importer des images}** 或 **{N:Bibliothèque Yop2D}**。"]]]],
   ["h2", "怎样做多个结局？", "plusieurs-fins"],
   ["bloc", [["ol", [
-   "**{N:Au Démarrage}** → **{N:Écran titre de l'histoire}**（标题和一张图片）。你的第一句台词连到它的 **{N:Nouvelle partie}** 输出上。",
+   "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}**（标题和一张图片）。你的第一句台词连到它的 **{N:Nouvelle partie}** 输出上。",
    "在故事每条分支的最后，放一个 **{N:Terminer l'histoire}**，给这个结局起个名字（“幸福的结局”、“伤心的结局”……）。",
    "结束时，游戏会自己回到标题画面。**{N:Fins et galerie}** 按钮会显示已经找到的结局（比如 1 / 3）；其他的结局继续藏着。",
    "额外的好处：故事会自己保存；**{N:Continuer}** 按钮会从玩家离开的地方接着玩。"]]]],
   ["h2", "怎样改变对话框的样子？", "style-dialogues"],
   ["bloc", [["ul", [
-   "**{N:Objet}** 按钮 → **{N:Outils}** → **{N:Style des dialogues}**。你也可以在节点的 **谁说话** 列表里打开它：**{N:Style des dialogues…}**。",
+   "**{N:Ajouter}** 按钮 → **{N:Outils}** → **{N:Style des dialogues}**。你也可以在节点的 **谁说话** 列表里打开它：**{N:Style des dialogues…}**。",
    "选一个做好的样式：**{N:Romance}**、**{N:Moderne}**、**{N:Hologramme}**、**{N:Manga}**、**{N:Horreur}**、**{N:Médiéval}** 或 **{N:Pixel}**。",
    "还可以设置 **{N:Place de la boîte}**（**{N:En bas}**、**{N:En haut}**、在一边，或者 **{N:Grand récit}**）、字出现的速度、小小的说话哔哔声……然后点 **{N:Valider}**。",
    "同一个窗口再往下：**{N:Mode SMS (téléphone)}**（大小、气泡颜色）、**{N:Bandeau « Succès débloqué ! »}**（位置、时长、颜色）和 **{N:Écran titre de l'histoire}**（标题的大小和颜色）。"]]]],
@@ -49,7 +49,7 @@ T = {
   ["h2", "怎样用多种语言写我的故事？", "histoire-langues"],
   ["bloc", [["ul", [
    "**最简单的方法**：在 **台词** 里，每种语言写一行，前面加上方括号里的语言代码（`[en] Hello!`）。请看 [用多种语言写文字](guide:faire-langues)。",
-   "**长故事的话**：**{N:Objet}** 按钮 → **{N:Outils}** → **{N:Textes et dialogues}**。点 **{N:Nouvelle phrase}**，给它起个名字，再用每种语言写出来（用 **{N:Langues}** 按钮添加更多语言）。",
+   "**长故事的话**：**{N:Ajouter}** 按钮 → **{N:Outils}** → **{N:Textes et dialogues}**。点 **{N:Nouvelle phrase}**，给它起个名字，再用每种语言写出来（用 **{N:Langues}** 按钮添加更多语言）。",
    "然后，在 **{N:Dire une phrase}** 或 **{N:Poser un choix}** 里，点 **{N:Prendre dans les textes du jeu}**，选择这句话：**{N:La phrase suivra la langue du joueur}**。"]]]],
   ["h2", "怎样计算和一个角色的友情？", "amitie"],
   ["bloc", [["ul", [

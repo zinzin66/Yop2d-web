@@ -35,7 +35,7 @@ Rien n'est encore corrigé.
 
 ## C. Next : textes et aides dans l'éditeur
 
-- [ ] **D15** ★★★ Menu « Accueil de l'essai » (bouton « Menu » de la scène) : le mot « essai » doit disparaître à la sortie.
+- [x] **D15** ★★★ Menu « Accueil de l'essai » (bouton « Menu » de la scène) : le mot « essai » doit disparaître à la sortie. — *Corrigé le 04/12/2026 : menu « Accueil », « Version N° » sur l'accueil de Next, fenêtre À propos et messages sans « essai ».*
 - [x] **D16** ★★ Sortie « Coup terminé » (Répéter, Compte à rebours) mal traduite : « Move finished », « Zug beendet », « Jugada terminada », « انتهت الحركة ». — **Corrigé le 04/12/2026.**
 - [x] **D17** ★★ Messages qui parlent encore de « Appeler une fonction », « aucune fonction choisie », « Fonction introuvable », alors que le nœud s'appelle « Lancer un de mes nœuds ». — **Corrigé le 04/12/2026 : messages au nom « Lancer un de mes nœuds » / « Mes nœuds ».**
 - [x] **D18** ★★ `textes/en.json` : « Pièce » traduit « Coin » : le bouton « ＋ Pièce » de « Créer un corps » affiche « ＋ Coin » (il faudrait « Part »). — **Corrigé le 04/12/2026.**
@@ -43,8 +43,8 @@ Rien n'est encore corrigé.
 - [x] **D20** ★★ Aides « règle sa Rotation Y » : la ligne s'appelle « Rotation (degrés) », avec 3 nombres. — **Corrigé le 04/12/2026.**
 - [x] **D21** ★★ Aides « Objets -> Formes -> Point de passage » : confusion avec le bouton « Objet ». — **Corrigé le 04/12/2026.**
 - [x] **D22** ★ `editeur_logique.gd` (ligne 314 environ) : « Annuler » écrit en dur, pas traduit. — **Vérifié le 04/12/2026 : ce fichier ne sert plus ; le vrai défaut (« Annuler » traduit « Cancel » dans la barre au lieu de « Undo ») est corrigé.**
-- [ ] **D23** ★ Noms anglais ou techniques dans les nœuds : « Cooldown », « Générer un clone (Spawner) », « Collision A/B », « Événement Local ».
-- [ ] **D24** ★ Majuscules irrégulières : « Modifier Variable », « Au Clic sur Objet », « Détruire Objet » à côté de « Modifier une propriété », « Détruire par Tag ».
+- [x] **D23** ★ Noms anglais ou techniques dans les nœuds : « Cooldown », « Générer un clone (Spawner) », « Collision A/B », « Événement Local ». — *Corrigé le 04/12/2026 : « Quand un objet en touche un autre », « Faire apparaître une copie sur un objet », « Quand un événement est appelé » ; aides et fiches à jour.*
+- [x] **D24** ★ Majuscules irrégulières : « Modifier Variable », « Au Clic sur Objet », « Détruire Objet » à côté de « Modifier une propriété », « Détruire par Tag ». — *Corrigé le 04/12/2026 : « Au démarrage », « Au clic sur un objet », « Modifier une variable », « Détruire un objet », « Changer l'image »… (27 noms) ; aides et fiches à jour.*
 - [x] **D25** ★ Noms trop proches : « Nombre aléatoire » / « Nombre au hasard », « Lier deux objets » / « Relier deux objets », « Arrêter l'objet » / « Stopper les mouvements » / « Arrêter le mouvement ». Dans certaines langues, ils sont même identiques : « Nombre aléatoire » / « Nombre au hasard » (en, de, pt, ru, zh, ja, ar), « Lier » / « Relier » (en, it, ar), « Arrêter le mouvement » / « Stopper les mouvements » (ru). — **En partie le 04/12/2026 : plus aucun nœud au nom identique dans une même langue (Nombre au hasard, Relier deux objets, Arrêter le mouvement, Arrêter le chemin, Modifier une statistique). Les noms français restent à décider (voir D23).**
 - [x] **D26** ★ Faute d'accent : le décor en tuiles s'appelle « Decor » (sans accent) dans le nom donné à l'objet (`nom_sorte` de projet.gd). — **Corrigé le 04/12/2026.**
 - [x] **D27** ★ Titre de la liste des objets : « OBJETS DE « nom » » au lieu de « OBJETS DE LA SCÈNE ». — **Vérifié le 04/12/2026 : gardé exprès (le nom de la scène ouverte est utile) ; les fiches disent « OBJETS DE « nom de la scène » ».**
@@ -81,7 +81,7 @@ Rien n'est encore corrigé.
 ## E. Next : choses qui manquent ou difficiles à trouver
 
 - [x] **D54** ★★★ Beaucoup d'objets 3D absents de la fenêtre Objet et de sa recherche (seulement dans RESSOURCES → onglet Objets) : Terrain, Rampe, Escalier, Eau, Point de passage, Caisse qui tombe, Ballon qui rebondit, Plateforme qui bouge, Ascenseur, Lampe, Torche, Projecteur, particules 3D, Voiture. — **Corrigé le 04/12/2026.**
-- [ ] **D55** ★★★ Le bouton d'ajout s'appelle « Objet », mais il ouvre aussi « Fichiers » et « Outils » (Créer une musique, Tableaux de données…) : un débutant qui cherche la musique ne pense pas à toucher « Objet ».
+- [x] **D55** ★★★ Le bouton d'ajout s'appelle « Objet », mais il ouvre aussi « Fichiers » et « Outils » (Créer une musique, Tableaux de données…) : un débutant qui cherche la musique ne pense pas à toucher « Objet ». — *Corrigé le 04/12/2026 : le bouton s'appelle « Ajouter » (12 langues) ; fiches d'aide à jour.*
 - [ ] **D56** ★★ « Nouveau jeu » : pas de choix 2D / 3D (la Scène 1 est en 2D ; pour la 3D, il faut créer une scène 3D, la mettre en scène de départ, supprimer la Scène 1).
 - [ ] **D57** ★★ Hauteur de saut à deux endroits : en 2D dans « ⚙ Comportement de l'objet », en 3D dans l'Inspecteur (« Force du saut »).
 - [ ] **D58** ★★ Aucun réglage pour relier un joystick à un héros précis (tous les héros « Joystick » suivent le premier).

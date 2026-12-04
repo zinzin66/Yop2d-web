@@ -25,13 +25,13 @@ T8 = {
     "シーンにもどるには：**{N:Scène}** ボタン。"]]]],
    ["h2", "シーンにオブジェクトを足すには？"],
    ["bloc", [["ul", [
-    "エディターのいちばん上の **{N:Objet}** ボタン（**+** のアイコン）。",
+    "エディターのいちばん上の **{N:Ajouter}** ボタン（**+** のアイコン）。",
     "グループを選ぼう：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。3D のシーンには **{N:Formes 3D}**、**{N:Modèles 3D}**、**{N:Lumières}** もあるよ（地面、水、車、ランプ…）。",
     "さがす欄に言葉を書いてもいいよ（ボタン、ジョイスティック、テキスト…）。オブジェクトをタッチして、**{N:Ajouter}**。",
     "さいきん足したオブジェクトは **{N:Récents}** にあるよ。☆ をタッチすると、オブジェクトが **{N:Favoris}** に入るよ。"]]]],
    ["h2", "ツール（音楽、効果音、表、アニメーション…）はどこ？"],
    ["bloc", [["ul", [
-    "**{N:Objet}** ボタン → **{N:Outils}** グループ：**{N:Animations}**、**{N:Créer une musique}**、**{N:Créer un bruitage}**、**{N:Tableaux de données}**、**{N:Retoucher une image}**、**{N:Découper une planche}**、**{N:Créer un mouvement}**、**{N:Créer un parcours}**、**{N:Créer un corps}**、**{N:Textes et dialogues}**、**{N:Journal}**…",
+    "**{N:Ajouter}** ボタン → **{N:Outils}** グループ：**{N:Animations}**、**{N:Créer une musique}**、**{N:Créer un bruitage}**、**{N:Tableaux de données}**、**{N:Retoucher une image}**、**{N:Découper une planche}**、**{N:Créer un mouvement}**、**{N:Créer un parcours}**、**{N:Créer un corps}**、**{N:Textes et dialogues}**、**{N:Journal}**…",
     "自分の画像や音を入れるには：**{N:Fichiers}** グループ（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D}**）。"]]]],
    ["h2", "ゲームの設定、「ゲームを作る」「シェア」はどこ？"],
    ["bloc", [["ul", [
@@ -49,7 +49,7 @@ T8 = {
    ["h2", "ゲームの変数はどこ？"],
    ["bloc", [["ul", [
     "エディターの **{N:RESSOURCES}** パネルの、**{N:VARIABLES DU JEU}** のところ。**{N:Nouvelle variable}** で 1 つ作れるよ。",
-    "ノードの設定から作ることもできるよ（**{N:Ajouter à Variable}**、**{N:Modifier Variable}**…）：**{N:Nouvelle variable…}**。",
+    "ノードの設定から作ることもできるよ（**{N:Ajouter à une variable}**、**{N:Modifier une variable}**…）：**{N:Nouvelle variable…}**。",
     "やり方：[変数を作って使う](guide:faire-variable)。"]]]],
    ["h2", "自分のプロジェクトはどこ？"],
    ["bloc", [["ul", [
@@ -57,7 +57,7 @@ T8 = {
     "プロジェクトは、何かを変えるたびに**自動で**保存されるよ。**{N:Enregistrer}** ボタンで、好きなときに保存することもできるよ。"]]]],
    ["h2", "できあいの画像、音、音楽はどこ？"],
    ["bloc", [["ul", [
-    "ホーム → **{N:Bibliothèque}**、またはエディターで：**{N:Objet}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**。きみのゲームで自由に使えるよ。"]]]],
+    "ホーム → **{N:Bibliothèque}**、またはエディターで：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**。きみのゲームで自由に使えるよ。"]]]],
    ["h2", "ノードの説明はどこ？"],
    ["bloc", [["ul", [
     "**{N:Blueprint}** で：**{N:Aide}** ボタン → **{N:Tous les nœuds expliqués}**。",
@@ -82,19 +82,19 @@ T8 = {
     "**{N:Aller à la scène (par son nom)}**：シーンの名前を**書く**よ。その名前になる式でもいいよ（たとえば変数にしまっておいた名前）。",
     "**{N:Scène suivante}** と **{N:Scène précédente}**：シーンのリストで、すぐ後（またはすぐ前）のシーン。ステージをつなげるのにべんり：シーンを順番にならべておこう。",
     "**{N:Changer de scène avec transition}**：**{N:Changer de scène}** と同じだけど、効果つき（丸、星、カーテン…）。",
-    "これらのノードでつながりは終わるよ：そのあとに起きることは、新しいシーンの **{N:Au Démarrage}** で決めよう。"]]]],
+    "これらのノードでつながりは終わるよ：そのあとに起きることは、新しいシーンの **{N:Au démarrage}** で決めよう。"]]]],
    ["h2", "衝突 A/B、タグにふれたら、ゾーンから出たら：どれ？"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}**：決まった 2 つのオブジェクト。A が B にふれはじめたとき、1 回だけ動くよ。「ゾーンに入る」ときのイベントもこれだよ。",
-    "**{N:Si objet touche Tag}**：1 つのオブジェクトと、オブジェクトの**グループ全体**（コインぜんぶ、敵ぜんぶ）。ふれたオブジェクトは **{N:L'objet impliqué (l'objet touché)}** になるよ：次のノードは、それだけに何かできるよ（たとえば消す）。設定で、ふれる向きを 1 つにしぼれるよ（上、下、左、右）。",
+    "**{N:Quand un objet en touche un autre}**：決まった 2 つのオブジェクト。A が B にふれはじめたとき、1 回だけ動くよ。「ゾーンに入る」ときのイベントもこれだよ。",
+    "**{N:Quand un objet touche un tag}**：1 つのオブジェクトと、オブジェクトの**グループ全体**（コインぜんぶ、敵ぜんぶ）。ふれたオブジェクトは **{N:L'objet impliqué (l'objet touché)}** になるよ：次のノードは、それだけに何かできるよ（たとえば消す）。設定で、ふれる向きを 1 つにしぼれるよ（上、下、左、右）。",
     "**{N:Sortie de zone}**：その反対：A が B に**ふれなくなった**ときに動くよ。",
-    "いちばんよく使うのは **{N:Si objet touche Tag}**：コイン、敵、トゲに使おう。"]]]],
+    "いちばんよく使うのは **{N:Quand un objet touche un tag}**：コイン、敵、トゲに使おう。"]]]],
    ["h2", "オブジェクトをクリック、クリックの終わり、長押し、指でおす：どれ？"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}**：指がオブジェクトにふれたらすぐ。ボタンに使おう。",
-    "**{N:Fin de Clic sur Objet}**：オブジェクトの上で指を**はなした**とき。",
-    "**{N:Maintenu sur Objet}**：指がオブジェクトにのっている**間ずっと**、毎フレームくり返すよ。おしたままにするボタン（スピードアップ、走る）に使おう。",
-    "**{N:Doigt appuyé}** と **{N:Fin de Clic}**：同じだけど、画面の**どこでも**いいよ。",
+    "**{N:Au clic sur un objet}**：指がオブジェクトにふれたらすぐ。ボタンに使おう。",
+    "**{N:Fin de clic sur un objet}**：オブジェクトの上で指を**はなした**とき。",
+    "**{N:Doigt maintenu sur un objet}**：指がオブジェクトにのっている**間ずっと**、毎フレームくり返すよ。おしたままにするボタン（スピードアップ、走る）に使おう。",
+    "**{N:Doigt appuyé}** と **{N:Fin de clic}**：同じだけど、画面の**どこでも**いいよ。",
     "指の下で**いちばん前**にあるオブジェクトだけがタッチを受けるよ：[ゲームが動かない](guide:depannage) を見てね。"]]]],
    ["h2", "小さなメッセージ、お知らせウィンドウ、会話を表示、セリフを言う：どれ？"],
    ["bloc", [["ul", [
@@ -134,7 +134,7 @@ T8 = {
   "description": "Yop2D Next で、コードなし：変数（スコア、ライフ、お金、名前）を作って、ノードで変えて、画面に出して、たしかめよう。",
   "h1": "変数を作って使うには？",
   "carte": ["変数を作って使う", "スコア、ライフ、お金：作る、変える、出す。"],
-  "etapes": [["作る", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}。"], ["変える", "{N:Ajouter à Variable} か {N:Modifier Variable}。"], ["出す", "{N:Modifier Texte} に =score。"], ["たしかめる", "{N:Si une variable…}。"]],
+  "etapes": [["作る", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}。"], ["変える", "{N:Ajouter à une variable} か {N:Modifier une variable}。"], ["出す", "{N:Modifier un texte} に =score。"], ["たしかめる", "{N:Si une variable…}。"]],
   "blocs": [
    ["p", "**変数**は名前のついた箱で、ゲームの間、数や文字をしまっておくよ：スコア、ライフ、お金、プレイヤーの名前。"],
    ["besoin", ["Yop2D Next で開いたプロジェクト。"]],
@@ -147,20 +147,20 @@ T8 = {
    ["tip", "ノードを設定するときに変数を作ることもできるよ：変数のリストのいちばん下の **{N:Nouvelle variable…}**。"],
    ["h2", "ステップ 2：変える"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}**：数を足すよ（スコアに 1）、または引くよ（ライフに −1）。",
-    "**{N:Modifier Variable}**：決まった値にするよ（ステージの始めにライフ = 3）。"]]]],
+    "**{N:Ajouter à une variable}**：数を足すよ（スコアに 1）、または引くよ（ライフに −1）。",
+    "**{N:Modifier une variable}**：決まった値にするよ（ステージの始めにライフ = 3）。"]]]],
    ["h2", "ステップ 3：画面に出す"],
-   ["p", "テキストのオブジェクトを置いて、**{N:Modifier Texte}** に `=score` と書こう。**=** はかならずつけてね：ないと、テキストに「score」という言葉がそのまま出るよ。"],
+   ["p", "テキストのオブジェクトを置いて、**{N:Modifier un texte}** に `=score` と書こう。**=** はかならずつけてね：ないと、テキストに「score」という言葉がそのまま出るよ。"],
    ["h2", "ステップ 4：たしかめる"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}**：たとえば、**vies**（ライフ）が 0 以下なら → ゲームオーバー。",
-    "**{N:Quand Variable Change}**：変数が変わったらすぐに動くイベント。"]]]],
+    "**{N:Quand une variable change}**：変数が変わったらすぐに動くイベント。"]]]],
    ["h2", "ノード"],
    ["p", "例：主人公がコインを拾うと、スコアが 1 上がって画面に出るよ。"],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "主人公 · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "スコアのテキスト · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "主人公 · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "スコアのテキスト · =score"]]],
    ["h2", "やってみよう"],
    ["p", "**{N:Jouer}** をタッチして、コインを拾おう：数が上がるよ。"],
-   ["tip", "「{N:Recommencer la scène}」は変数を最初の値に**もどさない**よ：そのすぐ前に「{N:Modifier Variable}」を足そう（[ゲームが動かない](guide:depannage) を見てね）。"]]},
+   ["tip", "「{N:Recommencer la scène}」は変数を最初の値に**もどさない**よ：そのすぐ前に「{N:Modifier une variable}」を足そう（[ゲームが動かない](guide:depannage) を見てね）。"]]},
 
  "faire-sur-quoi": {
   "titre_page": "ノードの設定の「何に？」は何のため？ | Yop2D Next",
@@ -174,14 +174,14 @@ T8 = {
    ["bloc", [["ul", [
     "**名前で選ぶオブジェクト**：ノードはそのオブジェクトだけに効くよ。",
     "**{N:L'objet impliqué (l'objet touché)}**：イベントがたったいまふれたオブジェクト、またはプレイヤーがたったいま指でタッチしたオブジェクト。例：主人公が拾うコイン、弾が当たった敵。",
-    "**{N:L'objet de l'événement}**：イベントそのもので選んだオブジェクト。**{N:Si objet touche Tag}** では、ふれた側のオブジェクトだよ（たいてい主人公）。",
+    "**{N:L'objet de l'événement}**：イベントそのもので選んだオブジェクト。**{N:Quand un objet touche un tag}** では、ふれた側のオブジェクトだよ（たいてい主人公）。",
     "**{N:L'objet sélectionné (unité choisie)}**：ターン制のゲームで、プレイヤーが選んだユニット。",
     "**{N:Tags (tous les objets de ce tag)}**：「# ennemi」＝そのタグのついたオブジェクト**ぜんぶ**にノードが効くよ。",
     "**ほかのシーン**のオブジェクト（たとえば HUD）は、下の方にシーンごとにならんでいるよ。"]]]],
    ["p", "**イベント**では、リストに名前とタグしか出ないよ：かかわったオブジェクトは、まだいないからね。"],
    ["h2", "ノード"],
    ["p", "例：1 つのノードで、コイン**ぜんぶ**に使えるよ。かかわったオブジェクトのおかげで、ふれたコインだけが消えるよ。"],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "主人公 · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "主人公 · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "2 つ目の行 **{N:Objet B}** があるノードもあるよ：たとえばコピーするお手本や、ねらう相手。"],
    ["h2", "やってみよう"],
    ["p", "**piece** タグのコインをいくつか置いて、**{N:Jouer}** をタッチして拾おう：1 枚ずつ順番に消えるよ。"],
@@ -224,7 +224,7 @@ T8 = {
    "指の下で**いちばん前**にあるオブジェクトだけがタッチを受けるよ。テキスト、画像、ゾーン、パネルが上にのっていると、そっちがタッチを取ってしまうよ：きみのオブジェクトを前に出すか（**{N:Mettre devant}**）、もう一方を動かそう。",
    "**HUD** のオブジェクトは、いつもシーンのオブジェクトより先だよ。",
    "かくれたオブジェクト（**{N:Visible en jeu}** のチェックを外した、または **{N:Visibilité}** でかくした）はタッチを受けないよ。",
-   "**{N:Au Clic sur Objet}** で選んだオブジェクトをたしかめよう：正しい名前か、正しい **# タグ**か。",
+   "**{N:Au clic sur un objet}** で選んだオブジェクトをたしかめよう：正しい名前か、正しい **# タグ**か。",
    "ジョイスティックにのせた指は、クリックにならないよ。"]],
   ["キャラクターがジャンプしない", [
    "**{N:Personnage de plateforme}** の動き方が必要だよ（**{N:⚙ Comportement de l'objet}** ボタン）。",

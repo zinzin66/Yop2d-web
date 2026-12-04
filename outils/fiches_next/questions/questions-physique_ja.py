@@ -11,7 +11,7 @@ T = {
   ["h2", "ロープやくさりを作るには？", "corde-chaine"],
   ["bloc", [["ol", [
     "ぶらさがるもの（ランタン、箱）：**{N:Physique réaliste}**、タイプ **{N:Normal (tombe, est poussé)}**。フック：上にある小さなオブジェクト。物理なしでいいよ、動かないから。",
-    "**{N:Au Démarrage}** → **{N:Relier deux objets}**：オブジェクト A = ランタン、**{N:Objet B}** = フック、**{N:Sorte de liaison}** 「ロープ」、ロープを見るなら「ロープを見せる」をはいにしてね。",
+    "**{N:Au démarrage}** → **{N:Relier deux objets}**：オブジェクト A = ランタン、**{N:Objet B}** = フック、**{N:Sorte de liaison}** 「ロープ」、ロープを見るなら「ロープを見せる」をはいにしてね。",
     "「指で切れる」をはいにすると：プレイヤーが指でロープの上をなぞると切れて、**{N:Quand une corde est coupée}** イベントが動くよ。ノードで切るなら：**{N:Couper une liaison}**。",
     "曲がるくさり：**{N:Physique réaliste}** の輪をいくつも用意して、それぞれを前の輪に「ちょうつがい」でつなげてね。",
     "3D では：**{N:Attacher deux objets (3D)}**、**{N:Rotule (pendule, chaîne)}** で。"]]]],
@@ -19,14 +19,14 @@ T = {
   ["h2", "ゆれるドアやはね橋を作るには？", "porte-pont-levis"],
   ["bloc", [["ol", [
     "ドア（または橋の板）：**{N:Physique réaliste}**、タイプ **{N:Normal (tombe, est poussé)}**。",
-    "**{N:Au Démarrage}** → **{N:Relier deux objets}**：オブジェクト A = ドア、**{N:Objet B}** は空のまま（景色にぶらさがるよ）、**{N:Sorte de liaison}** 「ちょうつがい」、オブジェクト A の点は**左**（ちょうつがいのがわ。はね橋なら**下**）。つなぎに名前をつけてね。たとえば **bridge**。",
+    "**{N:Au démarrage}** → **{N:Relier deux objets}**：オブジェクト A = ドア、**{N:Objet B}** は空のまま（景色にぶらさがるよ）、**{N:Sorte de liaison}** 「ちょうつがい」、オブジェクト A の点は**左**（ちょうつがいのがわ。はね橋なら**下**）。つなぎに名前をつけてね。たとえば **bridge**。",
     "下のげんかいと上のげんかい（角度）：どこまで回れるか（たとえば 0 と 90 で、4 分の 1 回り）。",
     "橋を上げるなら：**{N:Régler une liaison}**（つなぎ **bridge**、モーター：はやさ **45**。止めるなら **0**）。上から見たドアは落ちてはいけないよ：**{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**。",
     "3D では：**{N:Attacher deux objets (3D)}**、**{N:Charnière verticale (porte)}** か **{N:Charnière couchée (pont-levis, balançoire)}** で。オブジェクトには **{N:Objet physique (tombe, roule, rebondit)}** の動き方がいるよ。"]]]],
 
   ["h2", "車やあやつり人形を作るには？", "voiture-pantin"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Outils}** → **{N:Créer un corps}** をタッチして、名前をつけてね（たとえば **car**）。",
+    "**{N:Ajouter}** → **{N:Outils}** → **{N:Créer un corps}** をタッチして、名前をつけてね（たとえば **car**）。",
     "**＋** ボタンでパーツをふやして（画像か形）、絵みたいにならべてね：車体と 2 つのタイヤ、または人形の頭、むね、うで、足。",
     "**{N:Relier}** をえらんで、2 つのパーツをタッチして、右の **{N:Sorte de liaison}** を決めてね。車：**{N:Roue}**、**{N:Moteur}** とその **{N:Vitesse du moteur}** で。人形：ひじとひざに **{N:Charnière}**。",
     "**{N:Essayer}** をタッチすると、落ちてころがるのが見られるよ。それから **{N:Poser dans la scène}**。ゲーム中は、**{N:Poser un corps (pantin, voiture…)}** ノードでもう 1 つおけるよ。",
@@ -35,7 +35,7 @@ T = {
   ["h2", "オブジェクトを山なりに投げるには（アングリーバードみたいに）？", "lancer-en-cloche"],
   ["bloc", [["ol", [
     "鳥と箱：**{N:Physique réaliste}**、タイプ **{N:Normal (tombe, est poussé)}**。地面：**{N:Sol / mur}**。",
-    "**Throw** ボタン（**{N:Bouton avec texte}**）：**{N:Au Clic sur Objet}**（**Throw**）→ **{N:Lancer (angle et vitesse)}**（オブジェクト **bird**、角度 **-45**、さいしょのはやさ **1500**）。",
+    "**Throw** ボタン（**{N:Bouton avec texte}**）：**{N:Au clic sur un objet}**（**Throw**）→ **{N:Lancer (angle et vitesse)}**（オブジェクト **bird**、角度 **-45**、さいしょのはやさ **1500**）。",
     "あとは重力がやってくれるよ：鳥はカーブをえがいてとんで、箱をたおすよ。角度 0 = 右、-90 = 上。はやいほど遠くへとぶよ。",
     "プレイヤーが指でオブジェクトを動かせるようにするなら：**{N:Doigt appuyé}** → **{N:Saisir avec le doigt (physique)}**。",
     "3D では：**{N:Lancer en cloche (3D)}** で、オブジェクトがちょうど目当てに落ちるよ。"]]]],
@@ -43,20 +43,20 @@ T = {
   ["h2", "箱をふきとばすばくはつを作るには？", "explosion-caisses"],
   ["bloc", [["ul", [
     "箱には **{N:Physique réaliste}** の動き方をつけてね：ふきとぶのは、このオブジェクトだけだよ。",
-    "**{N:Au Clic sur Objet}**（**bomb**）→ **{N:Explosion (souffle physique)}**（オブジェクト **bomb**、半径 **400**、力 **1500**）→ **{N:Effet de particules}**（ばくはつの見本）→ **{N:Détruire Objet}**（**bomb**）。",
-    "まんなかに近い箱ほど強くとばされて、くるくる回りはじめるよ。このノードは何もこわさないよ：ばくだんを消すのは **{N:Détruire Objet}** だよ。",
+    "**{N:Au clic sur un objet}**（**bomb**）→ **{N:Explosion (souffle physique)}**（オブジェクト **bomb**、半径 **400**、力 **1500**）→ **{N:Effet de particules}**（ばくはつの見本）→ **{N:Détruire un objet}**（**bomb**）。",
+    "まんなかに近い箱ほど強くとばされて、くるくる回りはじめるよ。このノードは何もこわさないよ：ばくだんを消すのは **{N:Détruire un objet}** だよ。",
     "3D では：**{N:Souffle d'explosion (3D)}**。目に見えるばくはつ（つぶ、ゆれ）は：[ばくはつを作るには？](guide:faire-explosion)。"]]]],
 
   ["h2", "指でかいた線をオブジェクトにするには？", "dessin-objet"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}**（インク **2500**）。指をはなすと、線がほんものの物理オブジェクトになって、落ちてころがるよ。",
+    "**{N:Au démarrage}** → **{N:Dessiner au doigt}**（インク **2500**）。指をはなすと、線がほんものの物理オブジェクトになって、落ちてころがるよ。",
     "「絵は…」の設定を「その場にのこる（固定）」にすると：線は動かない橋やかべになるよ。",
     "線がかきおわったら：**{N:Quand un dessin est terminé}** イベント、オブジェクト「# dessin」（絵のタグ）。絵はかかわったオブジェクトだよ。リストに「# dessin」がまだないなら、**＋ {N:Écrire un tag…}**（いちばん下の行）をタッチして **dessin** と書いてね。",
-    "のこりのインク（%）は **encre** 変数に入っているよ：**{N:À chaque image}** → **{N:Modifier Texte}** `=encre`。えんぴつをしまうなら：**{N:Dessiner au doigt}** で「かくのをやめる」。"]]]],
+    "のこりのインク（%）は **encre** 変数に入っているよ：**{N:À chaque image}** → **{N:Modifier un texte}** `=encre`。えんぴつをしまうなら：**{N:Dessiner au doigt}** で「かくのをやめる」。"]]]],
 
   ["h2", "ステージぜんぶの重力を決めるには（月の上みたいに）？", "gravite-niveau"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**：下向きの重力を **20** % にすると月の上だよ（100 = ふつう、0 = 宇宙、マイナス = みんな上に落ちる）。右向きの重力にすると、ずっとふいている風になるよ。",
+    "**{N:Au démarrage}** → **{N:Régler le monde physique}**：下向きの重力を **20** % にすると月の上だよ（100 = ふつう、0 = 宇宙、マイナス = みんな上に落ちる）。右向きの重力にすると、ずっとふいている風になるよ。",
     "**{N:Physique réaliste}** のオブジェクトにきくよ。**{N:⚙ Comportement de l'objet}** の主人公や落ちるオブジェクト（**{N:Tombe et rebondit}**、**{N:Personnage de plateforme}**…）にもきくよ。こちらは自分の **{N:Gravité}** の設定（**{N:Légère}**…）ももっているよ。風（右むきの重力）と正確さは **{N:Physique réaliste}** だけだよ。",
     "ういているオブジェクトが 1 つだけ（ふうせん）なら：**{N:Physique réaliste}** の設定で **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**。",
     "3D では：**{N:Gravité (3D)}**（30 % = 月の上）。アクションゲームの主人公をもっと高くジャンプさせるなら：[ジャンプの高さを変えるには？](guide:faire-hauteur-saut)。"]]]],

@@ -1,11 +1,11 @@
 # Ajouts à la page « Quelle différence entre… ? » (differences) : português do Brasil (mesma forma que T["en"] em ajouts_differences.py ; os {N:...} ficam como estão).
 T = {
  "blocs": [
-  ["h2", "{N:Au Démarrage}, {N:À chaque image} ou {N:À chaque nouvelle scène}?", "demarrage-chaque-image"],
+  ["h2", "{N:Au démarrage}, {N:À chaque image} ou {N:À chaque nouvelle scène}?", "demarrage-chaque-image"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}**: **uma vez**, quando a cena começa (e de novo depois de **{N:Recommencer la scène}**). Por exemplo: pontuação em 0, música, posicionar os inimigos.",
+    "**{N:Au démarrage}**: **uma vez**, quando a cena começa (e de novo depois de **{N:Recommencer la scène}**). Por exemplo: pontuação em 0, música, posicionar os inimigos.",
     "**{N:À chaque image}**: **sem parar**, umas 60 vezes por segundo. Por exemplo: um texto que segue o dedo, verificar se `vies <= 0`. Nunca coloque ali um som, uma música ou a criação de objetos.",
-    "**{N:À chaque nouvelle scène}**: cada vez que uma cena abre, também no **HUD**, que fica aberto de uma cena para outra. Por exemplo: no HUD, zerar o cronômetro a cada fase. Numa cena comum, **{N:Au Démarrage}** basta.",
+    "**{N:À chaque nouvelle scène}**: cada vez que uma cena abre, também no **HUD**, que fica aberto de uma cena para outra. Por exemplo: no HUD, zerar o cronômetro a cada fase. Numa cena comum, **{N:Au démarrage}** basta.",
     "Para fazer algo de vez em quando (a cada 2 segundos): **{N:Répéter}**."]]]],
   ["h2", "{N:Condition}, {N:Si une variable…} ou {N:Si / Sinon}?", "condition-si-variable-si-sinon"],
   ["bloc", [["ul", [
@@ -13,11 +13,11 @@ T = {
     "**{N:Condition}**: você **escreve** a comparação, com tudo o que uma fórmula permite: `score >= 10`, `player.x > 500`, `prenom = \"Léa\"`. Saídas **Verdadeiro**, **Falso** e **Depois** (em seguida, nos dois casos).",
     "**{N:Si / Sinon}**: **duas** condições seguidas: **Se** a 1ª for verdadeira; senão, **Senão se** a 2ª for verdadeira; senão, **Senão**. Por exemplo: medalha de ouro, prata ou bronze conforme a pontuação.",
     "Uma saída para cada número (1, 2, 3…), até 6 casos: **{N:Selon la valeur}**."]]]],
-  ["h2", "{N:Déplacer Objet}, {N:Glisser vers}, {N:Pousser objet}, {N:Pousser selon un angle} ou {N:Pousser (force physique)}?", "deplacer-glisser-pousser"],
+  ["h2", "{N:Déplacer un objet}, {N:Glisser vers}, {N:Pousser un objet}, {N:Pousser selon un angle} ou {N:Pousser (force physique)}?", "deplacer-glisser-pousser"],
   ["bloc", [["ul", [
-    "**{N:Déplacer Objet}**: **teletransporta** o objeto na hora para X, Y. Por exemplo: colocar o jogador de volta no início.",
+    "**{N:Déplacer un objet}**: **teletransporta** o objeto na hora para X, Y. Por exemplo: colocar o jogador de volta no início.",
     "**{N:Glisser vers}**: leva ele **suavemente** até X, Y, durante o tempo escolhido; os próximos nós não esperam. Por exemplo: um menu que entra deslizando na tela. Esses dois atravessam as paredes.",
-    "**{N:Pousser objet}**: move ele **um passinho** (X e Y são somados à posição dele); um personagem para contra as paredes. Repita (**{N:Maintenu sur Objet}**, **{N:À chaque image}**) para avançar. Por exemplo: uma seta na tela que move o herói.",
+    "**{N:Pousser un objet}**: move ele **um passinho** (X e Y são somados à posição dele); um personagem para contra as paredes. Repita (**{N:Doigt maintenu sur un objet}**, **{N:À chaque image}**) para avançar. Por exemplo: uma seta na tela que move o herói.",
     "**{N:Pousser selon un angle}**: **manda** o objeto numa direção (0 = direita, 90 = baixo, 180 = esquerda, 270 = cima): ele desliza, vai mais devagar e depois para; uma parede também o para. Um objeto que não caía não começa a cair. Por exemplo: uma mola que joga o jogador na diagonal.",
     "**{N:Pousser (force physique)}**: só para um objeto **{N:Physique réaliste}**: uma força de verdade. “Uma pancada” = um empurrão na hora (um chute); “Empurrão contínuo” = para repetir a cada frame (foguete, vento)."]]]],
   ["h2", "{N:Arrêter l'objet}, {N:Stopper les mouvements} ou {N:Arrêter le mouvement}?", "arreter-stopper"],
@@ -56,7 +56,7 @@ T = {
     "**Variável do objeto**: **cada objeto tem a sua**, e cada cópia também. Por exemplo: a `vie` (vida) de cada inimigo. Ela é criada com um nó: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (o nome que você quiser) ou **{N:Donner les valeurs d'une ligne (tableau)}**.",
     "Para ler numa fórmula: o nome do objeto, um ponto e depois a variável: `=ennemi.vie`, ou `=implique.vie` para o objeto envolvido (o objeto tocado).",
     "Para mudar: **{N:Modifier une statistique}**; para testar: **{N:Si la statistique…}**. Veja também [Criar e usar uma variável](guide:faire-variable).",
-    "**{N:Ajouter à Variable}** e **{N:Modifier Variable}** também a mudam: na lista **{N:Variable}**, escolha-a no grupo **{N:Variables des objets (colonnes des tableaux…)}** e mire o objeto em **{N:①  Sur quoi ?}**."]]]],
+    "**{N:Ajouter à une variable}** e **{N:Modifier une variable}** também a mudam: na lista **{N:Variable}**, escolha-a no grupo **{N:Variables des objets (colonnes des tableaux…)}** e mire o objeto em **{N:①  Sur quoi ?}**."]]]],
   ["h2", "{N:Sauvegarder l'état} ou {N:Sauvegarder les variables dans un fichier}?", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**: um **ponto de controle** durante o jogo. Ele guarda na memória os objetos da cena e as variáveis do jogo; **{N:Restaurer l'état}** deixa tudo como estava naquele momento. Só um ponto de controle por vez, e tudo se perde quando o jogo é fechado. Por exemplo: uma bandeira no meio da fase.",
@@ -66,6 +66,6 @@ T = {
   ["bloc", [["ul", [
     "**{N:Tombe et rebondit}** (em **{N:⚙ Comportement de l'objet}**): simples e leve. O objeto cai reto para baixo, quica mais ou menos (**{N:Rebond}**, **{N:Gravité}**) e para nos objetos **{N:Sol / mur}**. Ele não gira nem rola. Por exemplo: uma fruta que cai, uma moeda que quica.",
     "**{N:Physique réaliste}**: como na vida real. O objeto rola, gira, se empilha, empurra os outros. Ajustes: **{N:Type d'objet}**, **{N:Matière}** (madeira, gelo, borracha…), **{N:Poids}**, **{N:Rebond}**… Por exemplo: uma pilha de caixas que desaba.",
-    "Só os objetos **{N:Physique réaliste}** funcionam com **{N:Relier deux objets}**, **{N:Pousser (force physique)}**, **{N:Explosion (souffle physique)}** e **{N:Au Choc (Physique)}**."]]]]
+    "Só os objetos **{N:Physique réaliste}** funcionam com **{N:Relier deux objets}**, **{N:Pousser (force physique)}**, **{N:Explosion (souffle physique)}** e **{N:Au choc (physique)}**."]]]]
  ]
 }

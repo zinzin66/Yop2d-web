@@ -10,8 +10,8 @@ T = {
     "読みこんだ 3D モデルなら：**{N:Jouer une animation du modèle (3D)}**。"]]]],
   ["h2", "音楽が止まらない、また最初から鳴る、2回鳴る", "musique-ne-s-arrete-pas"],
   ["bloc", [["ul", [
-    "音楽は**シーンを変えても鳴りつづける**よ：わざとそうなっているんだ。止めるには：**{N:Arrêter la musique}** を、シーンを変える直前か、次のシーンの **{N:Au Démarrage}** の中に置いてね。",
-    "**{N:Jouer la musique}** はいつも**最初から**はじまるよ。**{N:À chaque image}** の下だと、ずっと最初からやりなおしになるよ：**{N:Au Démarrage}** の下に置いてね。",
+    "音楽は**シーンを変えても鳴りつづける**よ：わざとそうなっているんだ。止めるには：**{N:Arrêter la musique}** を、シーンを変える直前か、次のシーンの **{N:Au démarrage}** の中に置いてね。",
+    "**{N:Jouer la musique}** はいつも**最初から**はじまるよ。**{N:À chaque image}** の下だと、ずっと最初からやりなおしになるよ：**{N:Au démarrage}** の下に置いてね。",
     "どのシーンも同じ音楽をはじめると（または **{N:Recommencer la scène}** のあと）、最初からになるよ：最初のシーンで1回だけはじめてね。",
     "音楽が2つ同時に鳴る？たぶん1つを **{N:Jouer un son}** ではじめたんだね：音は重なって鳴るよ。**{N:Jouer la musique}** なら、音楽は1つだけ：新しい音楽が古い音楽と入れかわるよ。",
     "[ループする BGM](guide:faire-musique) を見てね。"]]]],
@@ -24,7 +24,7 @@ T = {
     "**{N:Mettre le jeu en pause}** の間、音楽は **{N:Reprendre le jeu}** まで待っているよ。Web ゲームなら：下の「Web ゲームの音が出ない」を見てね。"]]]],
   ["h2", "変数の値がおかしい", "variable-valeur-bizarre"],
   ["bloc", [["ul", [
-    '値に**ことば**を書いた（**{N:Modifier Variable}** で）？そのことばが変数の名前やオブジェクトの名前、Yop2D が知っていることば（たとえば `jeu`）でもあると、Yop2D はことばのままにしないで**計算**してしまうよ。文字は引用符でかこんでね：`"fini"`。',
+    '値に**ことば**を書いた（**{N:Modifier une variable}** で）？そのことばが変数の名前やオブジェクトの名前、Yop2D が知っていることば（たとえば `jeu`）でもあると、Yop2D はことばのままにしないで**計算**してしまうよ。文字は引用符でかこんでね：`"fini"`。',
     "**{N:Nombre entier}** の変数は四捨五入するよ：2.5 は 3 になるよ。小数をのこすなら **{N:Nombre à virgule}** をえらんでね（**{N:VARIABLES DU JEU}** でその変数をタッチ）。",
     "ことばは数の変数に入らないよ：0 のままで、Yop2D が画面の下で教えてくれるよ。名前やメッセージなら **{N:Texte}** をえらんでね。",
     "ゲームの変数とオブジェクトの変数が同じ名前？オブジェクトをねらうノードは、オブジェクトのほうを変えるよ。[何がちがうの？](guide:differences) の「ゲームの変数？オブジェクトの変数？」を見てね。",
@@ -34,7 +34,7 @@ T = {
     "**{N:Patrouille (va-et-vient)}** のふるまいをあげてね（**{N:⚙ Comportement de l'objet}** ボタン）：地面のはしやかべで、自分でふりかえるよ。**{N:Zone à plusieurs points}** の上でも同じだよ。",
     "はしを見つけるのは **{N:Sol / mur}** のオブジェクトの上だよ：このふるまいをもつ足場の上に置いてね。",
     "最初から**地面の上に**置いてね：空中にいると、着地するまで歩かないよ。",
-    "ノードで動かす敵（**{N:Avancer en continu}**、**{N:Pousser objet}**、**{N:Glisser vers}**…）は穴を見ないよ：落ちてしまうよ。ノードはふるまいより先だよ。",
+    "ノードで動かす敵（**{N:Avancer en continu}**、**{N:Pousser un objet}**、**{N:Glisser vers}**…）は穴を見ないよ：落ちてしまうよ。ノードはふるまいより先だよ。",
     "作り方：[行ったり来たりする敵](guide:faire-patrouille)。"]]]],
   ["h2", "ほかのスマホだとオブジェクトの場所がちがう", "autre-telephone"],
   ["bloc", [["ul", [
@@ -60,10 +60,10 @@ T = {
     "メッセージのぜんぶ：**{N:Des nœuds tournent en rond sans « Attendre » : la chaîne a été arrêtée.}** 線が前のノードにもどっていて、あいだに **{N:Attendre}** がないよ：このつながりは終わらずに動きつづけて、画面が固まってしまう。Yop2D はそれを止めて、ゲームのほかの部分はつづくよ。",
     "ループの中に **{N:Attendre}** を入れてね。もっといいのは **{N:Répéter}** を使うこと（[タイマー](guide:faire-minuteur) を見てね）。ずっと何かしたいなら、**{N:À chaque image}** がもうあるよ。",
     "にたメッセージ：「ノードが一度に多くの処理をしすぎました…」。一度に回る回数が多すぎるよ（**{N:Pour chaque objet (d'un tag)}** を2つ入れ子にしている…）：回数をへらすか、**{N:Attendre}** を入れてね。",
-    "**{N:Trop d'événements qui s'appellent les uns les autres (boucle arrêtée).}**：2つの **{N:Événement Local}** が **{N:Appeler un événement}** でおたがいを呼んでいるよ。"]]]],
+    "**{N:Trop d'événements qui s'appellent les uns les autres (boucle arrêtée).}**：2つの **{N:Quand un événement est appelé}** が **{N:Appeler un événement}** でおたがいを呼んでいるよ。"]]]],
   ["h2", "読みこんだ 3D モデルが真っ白、または見えない", "modele-3d-blanc"],
   ["bloc", [["ul", [
-    "いちばん安心なのは **.glb** ファイル。モデル**と**その絵（テクスチャ）がいっしょに入っているよ。**{N:Objet}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}**。",
+    "いちばん安心なのは **.glb** ファイル。モデル**と**その絵（テクスチャ）がいっしょに入っているよ。**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}**。",
     "**.obj** や **.gltf** は、となりに置いてあるファイル（.mtl、絵）が必要だよ：モデルと絵がいっしょに入った **.zip** を読みこんでね。",
     "**{N:Fichier 3D illisible}** と出たら：ファイルがこわれているか、足りないよ。.glb でもう一度書き出してね（Blender、Sketchfab…）。40 MB より大きいモデルは開かないよ。",
     "見えない？とても小さいか、とても大きいのかも（次の質問を見てね）。**{N:Vue}** → **{N:Recentrer sur les objets}** で、シーンが見えるところにもどるよ。"]]]],
@@ -81,12 +81,12 @@ T = {
     "かべは止めるものじゃないとだめだよ：**{N:Sol / mur}** のふるまい、**{N:Zone à plusieurs points}**、かたいタイル、または **{N:Fixe (sol, mur, support)}** タイプの **{N:Physique réaliste}** オブジェクト。ただの景色は何も止めないよ。",
     "とても速いオブジェクト（たま、ほうだん）：**{N:⚙ Comportement de l'objet}** で **{N:Objet très rapide (ne traverse jamais un mur fin)}** にチェックしてね。",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** はチェックをはずしてね。",
-    "**{N:Déplacer Objet}** と **{N:Glisser vers}** は、オブジェクトをかべの中でも好きな場所に置いてしまうよ。かべを守って前に進めるなら：**{N:Pousser (force physique)}**。"]]]],
+    "**{N:Déplacer un objet}** と **{N:Glisser vers}** は、オブジェクトをかべの中でも好きな場所に置いてしまうよ。かべを守って前に進めるなら：**{N:Pousser (force physique)}**。"]]]],
   ["h2", "コピーをねらえない", "copies-meme-nom"],
   ["bloc", [["ul", [
     "コピーの名前は、もとのモデルの名前のあとに「_clone_」と番号がつくよ：コピーごとにちがう名前だけど、前もってはわからないよ。",
     "コピーを名前でねらわないでね。**タグ**でねらってね（コピーはもとのタグをもっているよ）：**{N:Tags (tous les objets de ce tag)}**。",
-    "**{N:Créer un objet}**、**{N:Créer une copie de l'objet}**、**{N:Générer un clone (Spawner)}** のすぐあとのノードは、**{N:L'objet impliqué (l'objet touché)}** をねらえるよ：それが今あらわれたコピーだよ。",
+    "**{N:Créer un objet}**、**{N:Créer une copie de l'objet}**、**{N:Faire apparaître une copie sur un objet}** のすぐあとのノードは、**{N:L'objet impliqué (l'objet touché)}** をねらえるよ：それが今あらわれたコピーだよ。",
     "コピーを1つずつ順番に動かすなら：**{N:Pour chaque objet (d'un tag)}**。"]]]],
   ["h2", "ゲーム（APK）がインストールできない", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
@@ -96,7 +96,7 @@ T = {
     "作り方：[APK を作る](guide:faire-apk)。"]]]],
   ["h2", "Web ゲームの音が出ない", "jeu-web-sans-son"],
   ["bloc", [["ul", [
-    "ブラウザは、**プレイヤーが画面をタッチするまで**音を鳴らさないよ。**{N:Au Démarrage}** ですぐはじめた音楽は、鳴らないままかも。",
+    "ブラウザは、**プレイヤーが画面をタッチするまで**音を鳴らさないよ。**{N:Au démarrage}** ですぐはじめた音楽は、鳴らないままかも。",
     "「スタート」ボタンのあるタイトル画面からはじめてね：そのタッチのあとにはじめた音楽は、すぐに聞こえるよ。[タイトル画面](guide:faire-ecran-titre) を見てね。",
     "**Chrome** でゲームを開いて、スマホの音量と、タブがミュートになっていないかを見てね。"]]]],
   ["h2", "シーンの中のオブジェクトが見つからない", "objet-introuvable"],

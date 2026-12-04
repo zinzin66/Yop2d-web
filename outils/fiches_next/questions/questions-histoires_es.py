@@ -8,7 +8,7 @@ T = {
   ["tip", "¿Una palabra que no entiendes? Mira [Las palabras de Yop2D](guide:glossaire)."],
   ["h2", "¿Cómo creo los personajes de una historia?", "creer-personnages"],
   ["bloc", [["ol", [
-    "Botón **{N:Objet}** → **{N:Outils}** → **{N:Personnages d'histoire}**, luego **{N:Nouveau personnage}**.",
+    "Botón **{N:Ajouter}** → **{N:Outils}** → **{N:Personnages d'histoire}**, luego **{N:Nouveau personnage}**.",
     "Elige a **Hana**, ya lista con sus emociones, o toca **{N:Créer le mien}**: escribe el nombre, elige el color, la voz (pitidos pequeños) y el tamaño.",
     "Toca **{N:Ajouter une émotion}**: una imagen por emoción (contenta, triste, enfadada…). La primera se usa cuando no se elige ninguna emoción.",
     "Truco: una imagen «contenta_cligne» (ojos cerrados) y una imagen «contenta_parle» (boca abierta) hacen que el personaje parpadee y hable."]]]],
@@ -26,16 +26,16 @@ T = {
   ["bloc", [["ul", [
     "Nodo **{N:Changer le décor}**: la imagen elegida llena toda la pantalla, detrás de los personajes. Imagen vacía = ya no hay decorado.",
     "Ajuste **Transición**: fundido, de golpe, en círculo, en estrella, en cortina… Ajuste **Movimiento lento del decorado**: un zoom o un deslizamiento muy lento, como en el cine.",
-    "La imagen tiene que estar en tu proyecto: botón **{N:Objet}** → **{N:Fichiers}** → **{N:Importer des images}** o **{N:Bibliothèque Yop2D}**."]]]],
+    "La imagen tiene que estar en tu proyecto: botón **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** o **{N:Bibliothèque Yop2D}**."]]]],
   ["h2", "¿Cómo hago varios finales?", "plusieurs-fins"],
   ["bloc", [["ol", [
-    "**{N:Au Démarrage}** → **{N:Écran titre de l'histoire}** (el título y una imagen). Tu primera frase se conecta a su salida **{N:Nouvelle partie}**.",
+    "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}** (el título y una imagen). Tu primera frase se conecta a su salida **{N:Nouvelle partie}**.",
     "Al final de cada rama de la historia, pon **{N:Terminer l'histoire}** y dale un nombre a ese final («El final feliz», «El final triste»…).",
     "Al terminar, el juego vuelve solo a la pantalla de título. El botón **{N:Fins et galerie}** muestra los finales ya encontrados (por ejemplo 1 / 3); los demás siguen escondidos.",
     "Extra: la historia se guarda sola; el botón **{N:Continuer}** retoma la partida donde la dejó el jugador."]]]],
   ["h2", "¿Cómo cambio el aspecto de los cuadros de diálogo?", "style-dialogues"],
   ["bloc", [["ul", [
-    "Botón **{N:Objet}** → **{N:Outils}** → **{N:Style des dialogues}**. También puedes abrirlo desde la lista **Quién habla** de un nodo: **{N:Style des dialogues…}**.",
+    "Botón **{N:Ajouter}** → **{N:Outils}** → **{N:Style des dialogues}**. También puedes abrirlo desde la lista **Quién habla** de un nodo: **{N:Style des dialogues…}**.",
     "Elige un estilo ya hecho: **{N:Romance}**, **{N:Moderne}**, **{N:Hologramme}**, **{N:Manga}**, **{N:Horreur}**, **{N:Médiéval}** o **{N:Pixel}**.",
     "Ajusta también la **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, a un lado o **{N:Grand récit}**), la velocidad de las letras, los pitidos de la voz… y luego toca **{N:Valider}**.",
     "Más abajo en la misma ventana: **{N:Mode SMS (téléphone)}** (tamaño, colores de las burbujas), **{N:Bandeau « Succès débloqué ! »}** (lugar, duración, color) y **{N:Écran titre de l'histoire}** (tamaño y color del título)."]]]],
@@ -48,7 +48,7 @@ T = {
   ["h2", "¿Cómo escribo mi historia en varios idiomas?", "histoire-langues"],
   ["bloc", [["ul", [
     "**Lo más fácil**: en **La frase**, añade una línea por idioma, con su código entre corchetes (`[en] Hello!`). Mira [Escribir un texto en varios idiomas](guide:faire-langues).",
-    "**Para una historia larga**: botón **{N:Objet}** → **{N:Outils}** → **{N:Textes et dialogues}**. Toca **{N:Nouvelle phrase}**, dale un nombre y escríbela en cada idioma (botón **{N:Langues}** para añadir más).",
+    "**Para una historia larga**: botón **{N:Ajouter}** → **{N:Outils}** → **{N:Textes et dialogues}**. Toca **{N:Nouvelle phrase}**, dale un nombre y escríbela en cada idioma (botón **{N:Langues}** para añadir más).",
     "Luego, en **{N:Dire une phrase}** o **{N:Poser un choix}**, toca **{N:Prendre dans les textes du jeu}** y elige la frase: **{N:La phrase suivra la langue du joueur}**."]]]],
   ["h2", "¿Cómo cuento la amistad con un personaje?", "amitie"],
   ["bloc", [["ul", [

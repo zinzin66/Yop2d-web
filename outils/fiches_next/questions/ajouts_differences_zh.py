@@ -1,11 +1,11 @@
 # ajouts_differences.py 的简体中文翻译（结构与 T["en"] 相同；{N:...} 保持原样）。
 T = {
  "blocs": [
-  ["h2", "{N:Au Démarrage}、{N:À chaque image} 还是 {N:À chaque nouvelle scène}？", "demarrage-chaque-image"],
+  ["h2", "{N:Au démarrage}、{N:À chaque image} 还是 {N:À chaque nouvelle scène}？", "demarrage-chaque-image"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}**：场景开始时运行**一次**（在 **{N:Recommencer la scène}** 之后会再运行一次）。例如：分数归 0、音乐、摆好敌人。",
+    "**{N:Au démarrage}**：场景开始时运行**一次**（在 **{N:Recommencer la scène}** 之后会再运行一次）。例如：分数归 0、音乐、摆好敌人。",
     "**{N:À chaque image}**：**不停地**运行，每秒大约 60 次。例如：跟着手指走的文字、检查是否 `vies <= 0`。千万不要在里面放声音、音乐或者创建对象。",
-    "**{N:À chaque nouvelle scène}**：每次打开一个场景时运行，在 **HUD** 里也会运行，HUD 从一个场景到下一个场景一直开着。例如：在 HUD 里，每一关都把秒表归零。在普通场景里，用 **{N:Au Démarrage}** 就够了。",
+    "**{N:À chaque nouvelle scène}**：每次打开一个场景时运行，在 **HUD** 里也会运行，HUD 从一个场景到下一个场景一直开着。例如：在 HUD 里，每一关都把秒表归零。在普通场景里，用 **{N:Au démarrage}** 就够了。",
     "要每隔一段时间做一次（每 2 秒）：用 **{N:Répéter}**。"]]]],
   ["h2", "{N:Condition}、{N:Si une variable…} 还是 {N:Si / Sinon}？", "condition-si-variable-si-sinon"],
   ["bloc", [["ul", [
@@ -13,11 +13,11 @@ T = {
     '**{N:Condition}**：你自己**写**比较，公式能写的都能用：`score >= 10`、`player.x > 500`、`prenom = "Léa"`。输出有 **真**、**假** 和 **然后**（之后，两种情况都会走）。',
     "**{N:Si / Sinon}**：连着**两个**条件：第 1 个为真走 **如果**，否则第 2 个为真走 **否则如果**，都不是就走 **否则**。例如：按分数给金牌、银牌或铜牌。",
     "每个数字一个输出（1、2、3……），最多 6 种情况：用 **{N:Selon la valeur}**。"]]]],
-  ["h2", "{N:Déplacer Objet}、{N:Glisser vers}、{N:Pousser objet}、{N:Pousser selon un angle} 还是 {N:Pousser (force physique)}？", "deplacer-glisser-pousser"],
+  ["h2", "{N:Déplacer un objet}、{N:Glisser vers}、{N:Pousser un objet}、{N:Pousser selon un angle} 还是 {N:Pousser (force physique)}？", "deplacer-glisser-pousser"],
   ["bloc", [["ul", [
-    "**{N:Déplacer Objet}**：把对象一下子**瞬移**到 X、Y。例如：把玩家放回起点。",
+    "**{N:Déplacer un objet}**：把对象一下子**瞬移**到 X、Y。例如：把玩家放回起点。",
     "**{N:Glisser vers}**：在选好的时间里，把它**平滑地**带到 X、Y；后面的节点不会等它。例如：滑进屏幕的菜单。这两个都会穿过墙。",
-    "**{N:Pousser objet}**：让它移动**一小步**（把 X 和 Y 加到它的位置上）；角色碰到墙会停下。重复它（**{N:Maintenu sur Objet}**、**{N:À chaque image}**）就能往前走。例如：屏幕上移动英雄的箭头按钮。",
+    "**{N:Pousser un objet}**：让它移动**一小步**（把 X 和 Y 加到它的位置上）；角色碰到墙会停下。重复它（**{N:Doigt maintenu sur un objet}**、**{N:À chaque image}**）就能往前走。例如：屏幕上移动英雄的箭头按钮。",
     "**{N:Pousser selon un angle}**：把它朝一个方向**送出去**（0 = 右，90 = 下，180 = 左，270 = 上）：它会滑动、变慢，然后停下；碰到墙也会停。原本不会掉落的对象不会开始掉落。例如：把玩家斜着弹出去的弹簧。",
     "**{N:Pousser (force physique)}**：只用于 **{N:Physique réaliste}** 对象：真正的力。“一击”= 一下子推一把（踢一脚）；“持续推力”= 每一帧都要重复（火箭、风）。"]]]],
   ["h2", "{N:Arrêter l'objet}、{N:Stopper les mouvements} 还是 {N:Arrêter le mouvement}？", "arreter-stopper"],
@@ -56,7 +56,7 @@ T = {
     "**对象的变量**：**每个对象都有自己的**，每个副本也有。例如：每个敌人的 `vie`（生命）。它要用节点来创建：**{N:Donner de la vie à l'objet}**（`vie`）、**{N:Modifier une statistique}**（名字随你取）或者 **{N:Donner les valeurs d'une ligne (tableau)}**。",
     "在公式里读取它：对象的名字、一个点，再加变量：`=ennemi.vie`，或者用 `=implique.vie` 表示相关对象（被碰到的对象）。",
     "要改它：用 **{N:Modifier une statistique}**；要检查它：用 **{N:Si la statistique…}**。也请看 [创建和使用变量](guide:faire-variable)。",
-    "**{N:Ajouter à Variable}** 和 **{N:Modifier Variable}** 也能改它：在 **{N:Variable}** 列表里，从 **{N:Variables des objets (colonnes des tableaux…)}** 这一组中选它，并在 **{N:①  Sur quoi ?}** 里对准这个对象。"]]]],
+    "**{N:Ajouter à une variable}** 和 **{N:Modifier une variable}** 也能改它：在 **{N:Variable}** 列表里，从 **{N:Variables des objets (colonnes des tableaux…)}** 这一组中选它，并在 **{N:①  Sur quoi ?}** 里对准这个对象。"]]]],
   ["h2", "{N:Sauvegarder l'état} 还是 {N:Sauvegarder les variables dans un fichier}？", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**：游戏中的一个**检查点**。它把场景里的对象和游戏变量记在内存里；**{N:Restaurer l'état}** 会把一切恢复成那一刻的样子。一次只有一个检查点，关掉游戏就全没了。例如：关卡中间的旗子。",
@@ -66,6 +66,6 @@ T = {
   ["bloc", [["ul", [
     "**{N:Tombe et rebondit}**（在 **{N:⚙ Comportement de l'objet}** 里）：简单又轻巧。对象直直地往下掉，弹得高一点或低一点（**{N:Rebond}**、**{N:Gravité}**），落在 **{N:Sol / mur}** 对象上停下。它不会转，也不会滚。例如：掉下来的水果、弹跳的金币。",
     "**{N:Physique réaliste}**：和真实世界一样。对象会滚、会转、能叠起来、会推别的对象。设置：**{N:Type d'objet}**、**{N:Matière}**（木头、冰、橡胶……）、**{N:Poids}**、**{N:Rebond}**……例如：一堆倒塌的箱子。",
-    "只有 **{N:Physique réaliste}** 对象能用 **{N:Relier deux objets}**、**{N:Pousser (force physique)}**、**{N:Explosion (souffle physique)}** 和 **{N:Au Choc (Physique)}**。"]]]],
+    "只有 **{N:Physique réaliste}** 对象能用 **{N:Relier deux objets}**、**{N:Pousser (force physique)}**、**{N:Explosion (souffle physique)}** 和 **{N:Au choc (physique)}**。"]]]],
  ]
 }

@@ -27,7 +27,7 @@
      "ol",
      [
       "Pose un objet qui sert de plateau (un **Carré** par exemple), et quelques objets modèles : les pièces (au moins 3, une par couleur), hors de l'écran.",
-      "**Au Démarrage** → **Remplir la grille** : Objet = le plateau, le nombre de colonnes et de lignes, et les noms des pièces séparés par des virgules. Il n'y a jamais d'alignement au départ.",
+      "**Au démarrage** → **Remplir la grille** : Objet = le plateau, le nombre de colonnes et de lignes, et les noms des pièces séparés par des virgules. Il n'y a jamais d'alignement au départ.",
       "**Doigt appuyé** → **Jouer sur la grille (aligner 3)** (Objet = le plateau). Le joueur échange deux pièces voisines ; les pièces alignées disparaissent, les autres tombent.",
       "Une sortie part pour chaque pièce alignée (pour ajouter des points), une autre quand le coup est fini (pour compter les coups). Bouton « Mélanger » : **Mélanger la grille**."
      ]
@@ -50,8 +50,8 @@
      "ul",
      [
       "Chaque carte = une image (la face) avec le tag « carte ». Pose dessus une image de dos, avec le tag « dos », et choisis la carte comme **Objet Parent** (Inspecteur, partie **Pour les nœuds (tag, parent)**).",
-      "**Au Démarrage** → **Mélanger les places** sur « # carte » : les cartes changent de place, leur dos les suit.",
-      "**Au Clic sur Objet** sur « # dos » → **Visibilité** (l'objet impliqué, non) : la carte se retourne. Ensuite, des variables retiennent la première carte pour la comparer à la deuxième.",
+      "**Au démarrage** → **Mélanger les places** sur « # carte » : les cartes changent de place, leur dos les suit.",
+      "**Au clic sur un objet** sur « # dos » → **Visibilité** (l'objet impliqué, non) : la carte se retourne. Ensuite, des variables retiennent la première carte pour la comparer à la deuxième.",
       "Le plus simple : ouvre l'exemple tout fait **Accueil** → **Exemples de jeux** → « Memory cards » et regarde son **Blueprint**."
      ]
     ]
@@ -111,8 +111,8 @@
      "ol",
      [
       "Crée une variable « dice » (**Nouvelle variable**).",
-      "Bouton « Lancer » : **Au Clic sur Objet** → **Modifier Variable** « dice » = `=random(1, 6)` : un nombre de 1 à 6, 6 compris.",
-      "**Modifier Texte** = `=dice` pour montrer le résultat.",
+      "Bouton « Lancer » : **Au clic sur un objet** → **Modifier une variable** « dice » = `=random(1, 6)` : un nombre de 1 à 6, 6 compris.",
+      "**Modifier un texte** = `=dice` pour montrer le résultat.",
       "Pour avancer un pion de ce nombre de cases : **Répéter** (nombre de fois `=dice`) → à chaque fois → **Déplacer le pion d'une case**."
      ]
     ]
@@ -134,10 +134,10 @@
      "ol",
      [
       "Pose un **Décor en tuiles** (la carte) et tes unités : tag « joueur » pour les tiennes, « ennemi » pour les autres.",
-      "**Au Démarrage** → **Donner une fiche d'unité** pour chaque unité (vie, attaque, mouvement…), puis **Passer au tour suivant** (équipes « joueur,ennemi »).",
+      "**Au démarrage** → **Donner une fiche d'unité** pour chaque unité (vie, attaque, mouvement…), puis **Passer au tour suivant** (équipes « joueur,ennemi »).",
       "Toucher une unité : **Si c'est le tour de…** « joueur » → **Sélectionner l'objet** → **Montrer les cases accessibles**.",
       "Toucher la carte : **Si la case est accessible** → **Aller à la case (chemin)**. Puis **Attaquer**, **Marquer comme ayant joué**, et **Passer au tour suivant**.",
-      "Au début de chaque tour, l'**Événement Local** « tour_joueur » ou « tour_ennemi » part tout seul : c'est là que tu fais jouer chaque équipe."
+      "Au début de chaque tour, l'**Quand un événement est appelé** « tour_joueur » ou « tour_ennemi » part tout seul : c'est là que tu fais jouer chaque équipe."
      ]
     ]
    ]
@@ -157,7 +157,7 @@
     [
      "ul",
      [
-      "Dans l'**Événement Local** « tour_ennemi » : **Jouer comme un ordinateur (IA)** sur l'unité ennemie, avec les tags des ennemis à viser (« joueur »).",
+      "Dans l'**Quand un événement est appelé** « tour_ennemi » : **Jouer comme un ordinateur (IA)** sur l'unité ennemie, avec les tags des ennemis à viser (« joueur »).",
       "L'unité choisit toute seule la meilleure case et va s'y placer. Choisis son style : agressif, prudent ou défensif.",
       "Quand elle est arrivée, la cible choisie devient l'objet impliqué : branche **Attaquer** (l'unité attaque l'objet impliqué), puis **Passer au tour suivant**.",
       "L'unité doit avoir une fiche (**Donner une fiche d'unité**) : l'ordinateur utilise son mouvement et sa portée."
@@ -195,7 +195,7 @@
     [
      "ul",
      [
-      "**Donner une fiche d'unité** (sous **Au Démarrage**) : vie, attaque, défense, mouvement et portée. Elles se lisent partout, par exemple `=archer.attaque`.",
+      "**Donner une fiche d'unité** (sous **Au démarrage**) : vie, attaque, défense, mouvement et portée. Elles se lisent partout, par exemple `=archer.attaque`.",
       "Une statistique à toi (munitions, mana, armure…) : **Modifier une statistique** l'ajoute, la retire ou la change. Elle est créée toute seule.",
       "Pour tester : **Si la statistique…** (par exemple « munitions plus grand que 0 » avant de tirer).",
       "**Attaquer** utilise ces fiches tout seul : dégâts = attaque de l'attaquant moins défense de la cible."
@@ -215,7 +215,7 @@
      "ul",
      [
       "Avec un **Décor en tuiles** : touche-le, puis dans l'Inspecteur **Configurer les tuiles** → **Forme des cases** : **Carrées**, **Hexagones (plat en haut)**, **Hexagones (pointe en haut)** ou **Losanges (vue iso)**.",
-      "Sans décor en tuiles : **Au Démarrage** → **Forme de la grille (hexagones, isométrique)**, et pose toi-même les images de tes cases.",
+      "Sans décor en tuiles : **Au démarrage** → **Forme de la grille (hexagones, isométrique)**, et pose toi-même les images de tes cases.",
       "Ensuite, tous les nœuds de grille suivent la forme choisie : **Montrer les cases accessibles**, **Aller à la case (chemin)**, **Déplacer le pion d'une case**, **Placer sur une case (colonne, ligne)**…"
      ]
     ]

@@ -28,24 +28,24 @@ T["fr"] = {
     "Pas à pas : [Une plateforme qui bouge](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Comment rendre un objet ramassable ?", "ramassable"],
   ["bloc", [["ul", [
-    "Donne un tag à l'objet (par exemple **piece**), puis : **{N:Si objet touche Tag}** (ton héros, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (le score, +1).",
+    "Donne un tag à l'objet (par exemple **piece**), puis : **{N:Quand un objet touche un tag}** (ton héros, tag **piece**) → **{N:Détruire un objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à une variable}** (le score, +1).",
     "Pour un inventaire : **{N:Ajouter à l'inventaire}** (une variable de type **{N:Liste d'inventaire}**), puis détruis l'objet ou cache-le avec **{N:Visibilité}** : **{N:Si dans l'inventaire}** le retrouve dans les deux cas.",
     "Exemples complets : [Afficher un score](guide:faire-score), [Une porte et une clé](guide:faire-cle-porte)."]]]],
   ["h2", "Comment jouer en penchant le téléphone ?", "pencher-telephone"],
   ["bloc", [["ul", [
     "Une bille qui roule : **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** sur **{N:Normal (tombe, est poussé)}**, puis coche **{N:Bille : roule quand on penche le téléphone}**. Elle roule sans tomber (vue de dessus) et rebondit sur les objets **{N:Sol / mur}**.",
-    "Un personnage : mets-le en **{N:Personnage vu de dessus}**, **{N:Commandes}** sur **{N:Aucune}**. Puis dans le **{N:Blueprint}** : **{N:À chaque image}** → **{N:Pousser objet}** avec Ajout X `=inclinaison.x * 6` et Ajout Y `=inclinaison.y * 6`.",
+    "Un personnage : mets-le en **{N:Personnage vu de dessus}**, **{N:Commandes}** sur **{N:Aucune}**. Puis dans le **{N:Blueprint}** : **{N:À chaque image}** → **{N:Pousser un objet}** avec Ajout X `=inclinaison.x * 6` et Ajout Y `=inclinaison.y * 6`.",
     "`inclinaison.x` et `inclinaison.y` vont de -1 à 1. Le « zéro », c'est la façon dont le joueur tient le téléphone au lancement du jeu. **{N:Remettre l'inclinaison à zéro}** le refait (par exemple avec un bouton « Recentrer »).",
     "Il faut un vrai téléphone ou une tablette : essaie avec **{N:Jouer}**."]]]],
   ["h2", "Comment déplacer le héros avec des boutons au lieu du joystick ?", "commandes-boutons"],
   ["bloc", [["ol", [
-    "Pose tes boutons : **{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}** (ou n'importe quelle image). Donne-leur des noms clairs : gauche, droite, saut…",
+    "Pose tes boutons : **{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}** (ou n'importe quelle image). Donne-leur des noms clairs : gauche, droite, saut…",
     "Touche le héros → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}** : **{N:Boutons}**.",
     "Choisis l'objet de chaque ligne : **{N:Bouton gauche}**, **{N:Bouton droite}** ; pour un héros vu de dessus ou qui grimpe, aussi **{N:Bouton haut}** et **{N:Bouton bas}** ; pour un héros de plateforme, **{N:Bouton pour sauter}**.",
     "En jeu, le héros avance tant que le doigt reste sur le bouton. Plusieurs doigts à la fois, ça marche."]]]],
   ["h2", "À quoi sert la zone de contact (« {N:Où il se cogne} ») ?", "zone-contact"],
   ["bloc", [["ul", [
-    "C'est la partie de l'objet qui se cogne aux murs et qui touche les autres objets (aussi pour **{N:Si objet touche Tag}**).",
+    "C'est la partie de l'objet qui se cogne aux murs et qui touche les autres objets (aussi pour **{N:Quand un objet touche un tag}**).",
     "**{N:Tout l'objet}** : toute l'image. **{N:Sur mesure}** : un rectangle que tu règles, plus petit que l'image.",
     "Où : partie **{N:④ ZONE DE CONTACT}**, ligne **{N:Où il se cogne}** → **{N:Sur mesure}**, puis **{N:Largeur de la zone}**, **{N:Hauteur de la zone}**, **{N:Décalage X de la zone}**, **{N:Décalage Y de la zone}**. Tu peux aussi tirer les poignées sur l'objet.",
     "Utile quand l'image a du vide autour, des cheveux ou une épée : le héros reste coincé, ou se fait toucher de trop loin."]]]],
@@ -59,7 +59,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "La vitesse de l'objet suit une variable, en pourcentage : 100 = la vitesse réglée, 50 = deux fois moins vite, 0 = il ne bouge plus, 200 = deux fois plus vite.",
     "Où : sous **{N:Vitesse}**, ligne **{N:La vitesse suit une variable (en %)}** → choisis ta variable. Crée-la avant (par exemple **energie**, valeur de départ 100).",
-    "Ensuite, tes nœuds changent la variable : dans la boue, **{N:Modifier Variable}** energie = 50 ; avec un bonus, 150. Voir [Créer et utiliser une variable](guide:faire-variable)."]]]],
+    "Ensuite, tes nœuds changent la variable : dans la boue, **{N:Modifier une variable}** energie = 50 ; avec un bonus, 150. Voir [Créer et utiliser une variable](guide:faire-variable)."]]]],
   ["h2", "À quoi sert « {N:Emporte ce qui est posé dessus} » ?", "emporte"],
   ["bloc", [["ul", [
     "Pour un **{N:Sol / mur}** que tu fais bouger toi-même : le héros posé dessus bouge avec lui, au lieu de rester sur place et de tomber.",
@@ -109,24 +109,24 @@ T["en"] = {
     "Step by step: [A moving platform](guide:faire-plateforme-mobile)."]]]],
   ["h2", "How do I make an object you can pick up?", "ramassable"],
   ["bloc", [["ul", [
-    "Give the object a tag (for example **piece**), then: **{N:Si objet touche Tag}** (your hero, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (the score, +1).",
+    "Give the object a tag (for example **piece**), then: **{N:Quand un objet touche un tag}** (your hero, tag **piece**) → **{N:Détruire un objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à une variable}** (the score, +1).",
     "For an inventory: **{N:Ajouter à l'inventaire}** (a variable of type **{N:Liste d'inventaire}**), then destroy the object or hide it with **{N:Visibilité}**: **{N:Si dans l'inventaire}** finds it either way.",
     "Full examples: [Show a score](guide:faire-score), [A door and a key](guide:faire-cle-porte)."]]]],
   ["h2", "How do I play by tilting the phone?", "pencher-telephone"],
   ["bloc", [["ul", [
     "A rolling ball: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** set to **{N:Normal (tombe, est poussé)}**, then tick **{N:Bille : roule quand on penche le téléphone}**. It rolls without falling (top-down view) and bounces off **{N:Sol / mur}** objects.",
-    "A character: make it a **{N:Personnage vu de dessus}**, **{N:Commandes}** set to **{N:Aucune}**. Then in the **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser objet}** with Add X `=inclinaison.x * 6` and Add Y `=inclinaison.y * 6`.",
+    "A character: make it a **{N:Personnage vu de dessus}**, **{N:Commandes}** set to **{N:Aucune}**. Then in the **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser un objet}** with Add X `=inclinaison.x * 6` and Add Y `=inclinaison.y * 6`.",
     "`inclinaison.x` and `inclinaison.y` go from -1 to 1. The « zero » is the way the player holds the phone when the game starts. **{N:Remettre l'inclinaison à zéro}** sets it again (for example with a « Recenter » button).",
     "You need a real phone or tablet: try it with **{N:Jouer}**."]]]],
   ["h2", "How do I move the hero with buttons instead of the joystick?", "commandes-boutons"],
   ["bloc", [["ol", [
-    "Place your buttons: **{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}** (or any image). Give them clear names: left, right, jump…",
+    "Place your buttons: **{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}** (or any image). Give them clear names: left, right, jump…",
     "Tap the hero → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}**: **{N:Boutons}**.",
     "Choose the object for each line: **{N:Bouton gauche}**, **{N:Bouton droite}**; for a top-down hero or one that climbs, also **{N:Bouton haut}** and **{N:Bouton bas}**; for a platform hero, **{N:Bouton pour sauter}**.",
     "In the game, the hero moves as long as the finger stays on the button. Several fingers at once work."]]]],
   ["h2", "What is the collision area (« {N:Où il se cogne} ») for?", "zone-contact"],
   ["bloc", [["ul", [
-    "It is the part of the object that bumps into walls and touches other objects (also for **{N:Si objet touche Tag}**).",
+    "It is the part of the object that bumps into walls and touches other objects (also for **{N:Quand un objet touche un tag}**).",
     "**{N:Tout l'objet}**: the whole image. **{N:Sur mesure}**: a rectangle you set, smaller than the image.",
     "Where: **{N:④ ZONE DE CONTACT}** part, **{N:Où il se cogne}** line → **{N:Sur mesure}**, then **{N:Largeur de la zone}**, **{N:Hauteur de la zone}**, **{N:Décalage X de la zone}**, **{N:Décalage Y de la zone}**. You can also drag the handles on the object.",
     "Useful when the image has empty space around it, hair or a sword: the hero gets stuck, or gets hit from too far away."]]]],
@@ -140,7 +140,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "The object's speed follows a variable, as a percentage: 100 = the speed you set, 50 = half as fast, 0 = it stops moving, 200 = twice as fast.",
     "Where: under **{N:Vitesse}**, line **{N:La vitesse suit une variable (en %)}** → choose your variable. Create it first (for example **energy**, starting value 100).",
-    "Then your nodes change the variable: in mud, **{N:Modifier Variable}** energy = 50; with a bonus, 150. See [Creating and using a variable](guide:faire-variable)."]]]],
+    "Then your nodes change the variable: in mud, **{N:Modifier une variable}** energy = 50; with a bonus, 150. See [Creating and using a variable](guide:faire-variable)."]]]],
   ["h2", "What is « {N:Emporte ce qui est posé dessus} » for?", "emporte"],
   ["bloc", [["ul", [
     "For a **{N:Sol / mur}** that you move yourself: the hero standing on it moves with it, instead of staying in place and falling off.",

@@ -14,7 +14,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "Allumé, le **joueur** peut attraper l'objet et le faire glisser au doigt **pendant la partie** (une pièce de puzzle, une carte, un aimant…).",
     "C'est la même chose que le comportement **{N:Glissé avec le doigt}** de **{N:⚙ Comportement de l'objet}**. L'objet s'arrête contre les murs.",
-    "Pour réagir quand le joueur le prend ou le lâche : événements **{N:Début de Glisser}** et **{N:Fin de Glisser}**. Voir [Faire glisser un objet au doigt](guide:faire-glisser)."]]]],
+    "Pour réagir quand le joueur le prend ou le lâche : événements **{N:Début du glissement}** et **{N:Fin du glissement}**. Voir [Faire glisser un objet au doigt](guide:faire-glisser)."]]]],
 
   ["h2", "À quoi sert « {N:Verrouillé (ne bouge pas au doigt)} » ?", "verrouille"],
   ["bloc", [["ul", [
@@ -31,7 +31,7 @@ T["fr"] = {
   ["h2", "C'est quoi un tag (famille d'objets) ?", "tag"],
   ["bloc", [["ul", [
     "Un **mot** que tu donnes à plusieurs objets pour les viser **tous d'un coup** : « ennemi », « piece », « mur ». Il se règle dans l'Inspecteur, partie **{N:Pour les nœuds (tag, parent)}**, ligne **{N:Tag (famille d'objets)}**.",
-    "Dans les nœuds, choisis « # ennemi » au lieu d'un objet : **{N:Si objet touche Tag}**, **{N:Détruire par Tag}**, **{N:Pour chaque objet (d'un tag)}**…",
+    "Dans les nœuds, choisis « # ennemi » au lieu d'un objet : **{N:Quand un objet touche un tag}**, **{N:Détruire par tag}**, **{N:Pour chaque objet (d'un tag)}**…",
     "Un objet peut avoir plusieurs tags, séparés par des virgules : « ennemi, volant ». Les **copies** gardent le tag de leur modèle.",
     "Pendant le jeu, **{N:Donner un tag (famille d'objets)}** en donne un nouveau. Voir [Comprendre « Sur quoi ? »](guide:faire-sur-quoi)."]]]],
 
@@ -59,7 +59,7 @@ T["fr"] = {
   ["h2", "Comment changer l'image d'un objet ?", "changer-image"],
   ["bloc", [["ul", [
     "Dans l'éditeur : touche l'objet image, puis dans l'Inspecteur, partie **{N:Réglages de l'objet}** : **{N:Changer l'image…}**. **{N:Retoucher l'image…}** ouvre l'outil de retouche (gomme, fond transparent…).",
-    "Pendant le jeu : nœud **{N:Changer Image}** (par exemple une porte fermée qui devient ouverte).",
+    "Pendant le jeu : nœud **{N:Changer l'image}** (par exemple une porte fermée qui devient ouverte).",
     "Pour une image qui bouge (marche, saut) : des animations. Voir [Animer selon le mouvement](guide:faire-animations)."]]]],
 
   ["h2", "Comment changer la taille sans déformer ?", "taille-proportions"],
@@ -96,14 +96,14 @@ T["fr"] = {
 
   ["h2", "À quoi sert une « {N:Zone} » ?", "zone"],
   ["bloc", [["ul", [
-    "Un rectangle **invisible dans le jeu** qui sert à **détecter un contact** : une ligne d'arrivée, un piège, une porte de sortie. Bouton **{N:Objet}** → **{N:Formes de base}** → **{N:Zone}**.",
-    "Quand un objet y entre : événement **{N:Collision A/B}** (A = le héros, B = la zone). Quand il en sort : **{N:Sortie de zone}**.",
-    "Donne un tag à plusieurs zones (« piege ») pour toutes les surveiller avec **{N:Si objet touche Tag}**.",
+    "Un rectangle **invisible dans le jeu** qui sert à **détecter un contact** : une ligne d'arrivée, un piège, une porte de sortie. Bouton **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone}**.",
+    "Quand un objet y entre : événement **{N:Quand un objet en touche un autre}** (A = le héros, B = la zone). Quand il en sort : **{N:Sortie de zone}**.",
+    "Donne un tag à plusieurs zones (« piege ») pour toutes les surveiller avec **{N:Quand un objet touche un tag}**.",
     "Elle ne bloque personne. Pour un mur de forme libre, voir la question suivante."]]]],
 
   ["h2", "À quoi sert « {N:Zone à plusieurs points} » ?", "zone-plusieurs-points"],
   ["bloc", [["ul", [
-    "Un **mur** ou un **enclos** de la forme que tu veux (une colline, une grotte, le bord d'un lac). **{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
+    "Un **mur** ou un **enclos** de la forme que tu veux (une colline, une grotte, le bord d'un lac). **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
     "Tire les ronds pour changer la forme ; touche le petit rond entre deux points pour en ajouter un. Éteins **{N:Déplacer}** dans la barre du haut pour voir les ronds.",
     "Le bouton du mode change de sorte : **{N:Mode : interdit d'entrer (mur)}** ou **{N:Mode : interdit de sortir (enclos)}**. Le héros et les ennemis respectent la limite. On peut aussi se poser et marcher dessus, comme sur un sol (une colline) ; la **{N:Patrouille (va-et-vient)}** fait demi-tour à son bord au lieu de tomber.",
     "Elle est invisible en jeu. Pour en faire un sol que l'on voit : **{N:Terrain : invisible en jeu  (touche pour le remplir)}**."]]]],
@@ -111,7 +111,7 @@ T["fr"] = {
   ["h2", "C'est quoi un prefab ?", "prefab"],
   ["bloc", [["ul", [
     "Une **scène posée comme un seul objet** dans une autre scène : un ennemi, un bouton, une maison… fait **une fois**, posé **partout**.",
-    "**{N:Objet}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}** : choisis la scène à poser, ou **{N:Nouvelle scène vide pour ce prefab}**.",
+    "**{N:Ajouter}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}** : choisis la scène à poser, ou **{N:Nouvelle scène vide pour ce prefab}**.",
     "**{N:Modifier sa scène}** (Inspecteur) ouvre sa scène : **{N:Ce que tu changes dans sa scène change tous ses exemplaires.}** Ses nœuds marchent dans chaque exemplaire.",
     "Pendant le jeu : **{N:Placer une copie d'une scène}** en pose un nouveau, **{N:Détruire les copies d'une scène}** les enlève."]]]],
 
@@ -126,7 +126,7 @@ T["fr"] = {
     "Pose un objet **modèle** (souvent caché : **{N:Visible en jeu}** éteint), puis choisis un de ces 4 nœuds :",
     "**{N:Créer un objet}** : copie l'objet de la ligne **{N:Objet}** et la pose à la position X, Y. Pratique pour copier **{N:L'objet impliqué (l'objet touché)}**.",
     "**{N:Créer une copie de l'objet}** : pareil, mais le modèle se choisit dans **{N:Objet B}**. Exemple : une pierre qui tombe à un endroit au hasard, X = `random(0, 800)`.",
-    "**{N:Générer un clone (Spawner)}** : pas de X, Y. La copie de **{N:Objet B}** (le modèle) apparaît au **milieu** de l'objet A (un canon, une porte), tournée comme lui.",
+    "**{N:Faire apparaître une copie sur un objet}** : pas de X, Y. La copie de **{N:Objet B}** (le modèle) apparaît au **milieu** de l'objet A (un canon, une porte), tournée comme lui.",
     "**{N:Placer une copie d'une scène}** : copie toute une **scène** (un prefab) avec ses objets et ses nœuds, à X, Y. On les enlève avec **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
     "Avec les 3 premiers, la copie devient **{N:L'objet impliqué (l'objet touché)}** : le nœud suivant peut la régler (vitesse, animation…). Elle est visible et devant les autres.",
@@ -135,8 +135,8 @@ T["fr"] = {
 
   ["h2", "Comment détruire un objet (ou tous les ennemis) ?", "detruire"],
   ["bloc", [["ul", [
-    "Un seul objet : **{N:Détruire Objet}**. Après un contact, choisis **{N:L'objet impliqué (l'objet touché)}** pour détruire la pièce ou l'ennemi touché.",
-    "Tous les objets d'une famille : **{N:Détruire par Tag}** (par exemple le tag « ennemi » pour une bombe).",
+    "Un seul objet : **{N:Détruire un objet}**. Après un contact, choisis **{N:L'objet impliqué (l'objet touché)}** pour détruire la pièce ou l'ennemi touché.",
+    "Tous les objets d'une famille : **{N:Détruire par tag}** (par exemple le tag « ennemi » pour une bombe).",
     "Plus tard : **{N:Détruire l'objet après un délai (secondes)}** (une explosion qui disparaît après 0,5 seconde).",
     "Ses enfants (**{N:Objet Parent}**) disparaissent avec lui. Les copies d'un prefab : **{N:Détruire les copies d'une scène}**."]]]],
 
@@ -148,8 +148,8 @@ T["fr"] = {
 
   ["h2", "Comment changer la couleur d'un objet en jeu ?", "changer-couleur"],
   ["bloc", [["ul", [
-    "Une **forme** (carré, rond), un **texte** ou un bouton : nœud **{N:Modifier Couleur}**. Écris un nom (rouge, vert, bleu, jaune, noir, blanc…) ou un code comme `#FF8800`.",
-    "Une **image** : **{N:Modifier Couleur}** la teinte de la couleur choisie (blanc = ses vraies couleurs). Utilise **{N:Filtre Couleur}** (noir et blanc, sépia, inversion ; « Aucun » pour revenir), ou **{N:Couleur d'équipe (remplace le rose du dessin)}** pour colorer une partie du dessin.",
+    "Une **forme** (carré, rond), un **texte** ou un bouton : nœud **{N:Modifier la couleur}**. Écris un nom (rouge, vert, bleu, jaune, noir, blanc…) ou un code comme `#FF8800`.",
+    "Une **image** : **{N:Modifier la couleur}** la teinte de la couleur choisie (blanc = ses vraies couleurs). Utilise **{N:Filtre de couleur}** (noir et blanc, sépia, inversion ; « Aucun » pour revenir), ou **{N:Couleur d'équipe (remplace le rose du dessin)}** pour colorer une partie du dessin.",
     "Pour qu'elle devienne transparente : **{N:Fondu}** ou **{N:Transparence}**."]]]],
 
   ["h2", "Comment faire clignoter un objet (quand il est touché) ?", "clignoter"],
@@ -161,12 +161,12 @@ T["fr"] = {
   ["h2", "Comment retourner une image (regarder à gauche) ?", "retourner-image"],
   ["bloc", [["ul", [
     "Un **personnage** qui bouge avec **{N:⚙ Comportement de l'objet}** (**{N:Personnage de plateforme}**, **{N:Patrouille (va-et-vient)}**, **{N:Personnage vu de dessus}**) se retourne **tout seul**. Dis seulement de quel côté regarde ton dessin : **{N:Son image regarde}** **{N:à gauche}** ou **{N:à droite}**.",
-    "Sinon : nœud **{N:Effet Miroir / Inverser}** (Horizontal = gauche / droite, Vertical = haut / bas). Réglage **{N:Sens}** : « Inverser (change à chaque fois) » retourne l'image à chaque passage (deux fois = retour au départ) ; « Retourné » la met toujours à l'envers ; « À l'endroit (normal) » la remet comme au départ.",
+    "Sinon : nœud **{N:Effet miroir (retourner)}** (Horizontal = gauche / droite, Vertical = haut / bas). Réglage **{N:Sens}** : « Inverser (change à chaque fois) » retourne l'image à chaque passage (deux fois = retour au départ) ; « Retourné » la met toujours à l'envers ; « À l'endroit (normal) » la remet comme au départ.",
     "Pour choisir un côté précis, **{N:Modifier une propriété}** : la taille horizontale à -1 (retournée) ou à 1 (normale)."]]]],
 
   ["h2", "Comment faire tourner un objet sans arrêt ?", "tourner-continu"],
   ["bloc", [["ul", [
-    "Nœud **{N:Faire tourner l'objet en continu}**, par exemple dans **{N:Au Démarrage}** : vitesse en degrés par seconde (360 = un tour par seconde, négatif = dans l'autre sens, 0 = arrêter). Une scie, une roue, une hélice.",
+    "Nœud **{N:Faire tourner l'objet en continu}**, par exemple dans **{N:Au démarrage}** : vitesse en degrés par seconde (360 = un tour par seconde, négatif = dans l'autre sens, 0 = arrêter). Une scie, une roue, une hélice.",
     "**En 3D**, pour une pièce ou un bonus : Inspecteur → **{N:Tourne sur lui-même (degrés par seconde)}** (objet décor ou traversable). Pour tourner d'un angle précis : **{N:Tourner (3D)}**.",
     "La rotation s'arrête quand le jeu est en pause."]]]],
 
@@ -191,7 +191,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "When on, the **player** can grab the object and drag it with a finger **during the game** (a puzzle piece, a card, a magnet…).",
     "It is the same as the **{N:Glissé avec le doigt}** behavior in **{N:⚙ Comportement de l'objet}**. The object stops against walls.",
-    "To react when the player picks it up or lets it go: events **{N:Début de Glisser}** and **{N:Fin de Glisser}**. See [Drag an object with a finger](guide:faire-glisser)."]]]],
+    "To react when the player picks it up or lets it go: events **{N:Début du glissement}** and **{N:Fin du glissement}**. See [Drag an object with a finger](guide:faire-glisser)."]]]],
 
   ["h2", "What is « {N:Verrouillé (ne bouge pas au doigt)} » for?", "verrouille"],
   ["bloc", [["ul", [
@@ -208,7 +208,7 @@ T["en"] = {
   ["h2", "What is a tag (object family)?", "tag"],
   ["bloc", [["ul", [
     "A **word** you give to several objects to target them **all at once**: « enemy », « coin », « wall ». Set it in the Inspector, part **{N:Pour les nœuds (tag, parent)}**, line **{N:Tag (famille d'objets)}**.",
-    "In the nodes, choose « # enemy » instead of an object: **{N:Si objet touche Tag}**, **{N:Détruire par Tag}**, **{N:Pour chaque objet (d'un tag)}**…",
+    "In the nodes, choose « # enemy » instead of an object: **{N:Quand un objet touche un tag}**, **{N:Détruire par tag}**, **{N:Pour chaque objet (d'un tag)}**…",
     "An object can have several tags, separated by commas: « enemy, flying ». **Copies** keep the tag of their model.",
     "During the game, **{N:Donner un tag (famille d'objets)}** gives a new one. See [Understand « On what? »](guide:faire-sur-quoi)."]]]],
 
@@ -236,7 +236,7 @@ T["en"] = {
   ["h2", "How do I change the image of an object?", "changer-image"],
   ["bloc", [["ul", [
     "In the editor: tap the image object, then in the Inspector, part **{N:Réglages de l'objet}**: **{N:Changer l'image…}**. **{N:Retoucher l'image…}** opens the retouch tool (eraser, transparent background…).",
-    "During the game: node **{N:Changer Image}** (for example a closed door that becomes open).",
+    "During the game: node **{N:Changer l'image}** (for example a closed door that becomes open).",
     "For an image that moves (walk, jump): animations. See [Animate with the movement](guide:faire-animations)."]]]],
 
   ["h2", "How do I change the size without stretching?", "taille-proportions"],
@@ -273,14 +273,14 @@ T["en"] = {
 
   ["h2", "What is a « {N:Zone} » for?", "zone"],
   ["bloc", [["ul", [
-    "A rectangle **invisible in the game** used to **detect a contact**: a finish line, a trap, an exit door. Button **{N:Objet}** → **{N:Formes de base}** → **{N:Zone}**.",
-    "When an object enters it: event **{N:Collision A/B}** (A = the hero, B = the zone). When it leaves: **{N:Sortie de zone}**.",
-    "Give a tag to several zones (« trap ») to watch them all with **{N:Si objet touche Tag}**.",
+    "A rectangle **invisible in the game** used to **detect a contact**: a finish line, a trap, an exit door. Button **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone}**.",
+    "When an object enters it: event **{N:Quand un objet en touche un autre}** (A = the hero, B = the zone). When it leaves: **{N:Sortie de zone}**.",
+    "Give a tag to several zones (« trap ») to watch them all with **{N:Quand un objet touche un tag}**.",
     "It doesn't block anyone. For a wall of free shape, see the next question."]]]],
 
   ["h2", "What is « {N:Zone à plusieurs points} » for?", "zone-plusieurs-points"],
   ["bloc", [["ul", [
-    "A **wall** or an **enclosure** of the shape you want (a hill, a cave, the edge of a lake). **{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
+    "A **wall** or an **enclosure** of the shape you want (a hill, a cave, the edge of a lake). **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
     "Drag the circles to change the shape; tap the small circle between two points to add one. Turn off **{N:Déplacer}** in the top bar to see the circles.",
     "The mode button switches between **{N:Mode : interdit d'entrer (mur)}** and **{N:Mode : interdit de sortir (enclos)}**. The hero and the enemies respect the limit. You can also land and walk on it, like on a ground (a hill); **{N:Patrouille (va-et-vient)}** turns around at its edge instead of falling.",
     "It is invisible in the game. To make it a ground you can see: **{N:Terrain : invisible en jeu  (touche pour le remplir)}**."]]]],
@@ -288,7 +288,7 @@ T["en"] = {
   ["h2", "What is a prefab?", "prefab"],
   ["bloc", [["ul", [
     "A **scene placed as a single object** in another scene: an enemy, a button, a house… made **once**, placed **everywhere**.",
-    "**{N:Objet}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**: choose the scene to place, or **{N:Nouvelle scène vide pour ce prefab}**.",
+    "**{N:Ajouter}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**: choose the scene to place, or **{N:Nouvelle scène vide pour ce prefab}**.",
     "**{N:Modifier sa scène}** (Inspector) opens its scene: **{N:Ce que tu changes dans sa scène change tous ses exemplaires.}** Its nodes work in every copy.",
     "During the game: **{N:Placer une copie d'une scène}** places a new one, **{N:Détruire les copies d'une scène}** removes them."]]]],
 
@@ -303,7 +303,7 @@ T["en"] = {
     "Place a **model** object (often hidden: **{N:Visible en jeu}** off), then choose one of these 4 nodes:",
     "**{N:Créer un objet}**: copies the object of the **{N:Objet}** line and places it at position X, Y. Handy to copy **{N:L'objet impliqué (l'objet touché)}**.",
     "**{N:Créer une copie de l'objet}**: the same, but the model is chosen in **{N:Objet B}**. Example: a stone that falls at a random place, X = `random(0, 800)`.",
-    "**{N:Générer un clone (Spawner)}**: no X, Y. The copy of **{N:Objet B}** (the model) appears in the **middle** of object A (a cannon, a door), turned like it.",
+    "**{N:Faire apparaître une copie sur un objet}**: no X, Y. The copy of **{N:Objet B}** (the model) appears in the **middle** of object A (a cannon, a door), turned like it.",
     "**{N:Placer une copie d'une scène}**: copies a whole **scene** (a prefab) with its objects and its nodes, at X, Y. Remove them with **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
     "With the first 3, the copy becomes **{N:L'objet impliqué (l'objet touché)}**: the next node can set it up (speed, animation…). It is visible and in front of the others.",
@@ -312,8 +312,8 @@ T["en"] = {
 
   ["h2", "How do I destroy an object (or all the enemies)?", "detruire"],
   ["bloc", [["ul", [
-    "One object: **{N:Détruire Objet}**. After a contact, choose **{N:L'objet impliqué (l'objet touché)}** to destroy the coin or the enemy that was touched.",
-    "All the objects of a family: **{N:Détruire par Tag}** (for example the tag « enemy » for a bomb).",
+    "One object: **{N:Détruire un objet}**. After a contact, choose **{N:L'objet impliqué (l'objet touché)}** to destroy the coin or the enemy that was touched.",
+    "All the objects of a family: **{N:Détruire par tag}** (for example the tag « enemy » for a bomb).",
     "Later: **{N:Détruire l'objet après un délai (secondes)}** (an explosion that disappears after 0.5 second).",
     "Its children (**{N:Objet Parent}**) disappear with it. The copies of a prefab: **{N:Détruire les copies d'une scène}**."]]]],
 
@@ -325,8 +325,8 @@ T["en"] = {
 
   ["h2", "How do I change the color of an object in the game?", "changer-couleur"],
   ["bloc", [["ul", [
-    "A **shape** (square, circle), a **text** or a button: node **{N:Modifier Couleur}**. Write a name (red, green, blue, yellow, black, white…) or a code like `#FF8800`.",
-    "An **image**: **{N:Modifier Couleur}** tints it with the chosen color (white = its real colors). Use **{N:Filtre Couleur}** (black and white, sepia, inversion; « None » to go back), or **{N:Couleur d'équipe (remplace le rose du dessin)}** to color a part of the drawing.",
+    "A **shape** (square, circle), a **text** or a button: node **{N:Modifier la couleur}**. Write a name (red, green, blue, yellow, black, white…) or a code like `#FF8800`.",
+    "An **image**: **{N:Modifier la couleur}** tints it with the chosen color (white = its real colors). Use **{N:Filtre de couleur}** (black and white, sepia, inversion; « None » to go back), or **{N:Couleur d'équipe (remplace le rose du dessin)}** to color a part of the drawing.",
     "To make it transparent: **{N:Fondu}** or **{N:Transparence}**."]]]],
 
   ["h2", "How do I make an object blink (when it is hit)?", "clignoter"],
@@ -338,12 +338,12 @@ T["en"] = {
   ["h2", "How do I flip an image (look to the left)?", "retourner-image"],
   ["bloc", [["ul", [
     "A **character** that moves with **{N:⚙ Comportement de l'objet}** (**{N:Personnage de plateforme}**, **{N:Patrouille (va-et-vient)}**, **{N:Personnage vu de dessus}**) turns around **by itself**. Just say which way your drawing looks: **{N:Son image regarde}** **{N:à gauche}** or **{N:à droite}**.",
-    "Otherwise: node **{N:Effet Miroir / Inverser}** (Horizontal = left / right, Vertical = up / down). **{N:Sens}** setting: “Flip (changes each time)” flips the image each time it runs (twice = back to the start); “Flipped” always turns it the other way; “Normal way” puts it back as it was.",
+    "Otherwise: node **{N:Effet miroir (retourner)}** (Horizontal = left / right, Vertical = up / down). **{N:Sens}** setting: “Flip (changes each time)” flips the image each time it runs (twice = back to the start); “Flipped” always turns it the other way; “Normal way” puts it back as it was.",
     "To choose a precise side, **{N:Modifier une propriété}**: the horizontal size at -1 (flipped) or at 1 (normal)."]]]],
 
   ["h2", "How do I make an object spin non-stop?", "tourner-continu"],
   ["bloc", [["ul", [
-    "Node **{N:Faire tourner l'objet en continu}**, for example in **{N:Au Démarrage}**: speed in degrees per second (360 = one turn per second, negative = the other way, 0 = stop). A saw, a wheel, a propeller.",
+    "Node **{N:Faire tourner l'objet en continu}**, for example in **{N:Au démarrage}**: speed in degrees per second (360 = one turn per second, negative = the other way, 0 = stop). A saw, a wheel, a propeller.",
     "**In 3D**, for a coin or a bonus: Inspector → **{N:Tourne sur lui-même (degrés par seconde)}** (scenery or pass-through object). To turn by a precise angle: **{N:Tourner (3D)}**.",
     "The spinning stops when the game is paused."]]]],
 

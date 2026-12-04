@@ -20,7 +20,7 @@ T = {
    "Arraste o dedo a partir do **círculo da direita** de um nó (a saída dele) até o círculo **{N:Entrer}**, à esquerda do próximo nó. Aparece um fio: o 2º nó vai rodar depois do 1º.",
    "Uma saída tem **um fio só**: se você ligar ela em outro lugar, o fio antigo some. Para fazer várias coisas, coloque os nós um depois do outro, ou use **{N:Séquence}**.",
    "Para cortar um fio: puxe a ponta dele para fora do círculo **{N:Entrer}** onde está ligado e solte em um espaço vazio. Aparece a mensagem **{N:Fil coupé}**.",
-   "Um nó que nenhum fio liga a um evento (como **{N:Au Démarrage}**) nunca roda."]]]],
+   "Um nó que nenhum fio liga a um evento (como **{N:Au démarrage}**) nunca roda."]]]],
 
   ["h2", "Por que alguns nós ficam em “{N:Nœuds 3D seulement}”?", "noeuds-3d"],
   ["bloc", [["ul", [
@@ -65,7 +65,7 @@ T = {
 
   ["h2", "Como faço algo a cada 2 segundos?", "toutes-les-2-secondes"],
   ["bloc", [["ol", [
-   "Ligue **{N:Au Démarrage}** → **{N:Répéter}**.",
+   "Ligue **{N:Au démarrage}** → **{N:Répéter}**.",
    "Ajuste o **{N:Répéter}**: 2 segundos entre cada vez, e o número de vezes (0 = sem fim). Dê um nome a ele (por exemplo “chuva”) se quiser pará-lo depois.",
    "Ligue a saída do meio dele (“A cada vez”) à sua ação: **{N:Créer un objet}**, **{N:Jouer un son}**…",
    "Para parar: **{N:Arrêter un minuteur}** com o mesmo nome (vazio = todos os temporizadores).",
@@ -74,7 +74,7 @@ T = {
   ["h2", "Para que serve o nó “{N:Séquence}”?", "sequence"],
   ["bloc", [["ul", [
    "Ele roda as saídas dele, **1, 2, 3, 4**, uma depois da outra, a partir de um único evento.",
-   "Exemplo: **{N:Au Démarrage}** → **{N:Séquence}**: 1 = posicionar o jogador, 2 = tocar a música, 3 = mostrar a pontuação.",
+   "Exemplo: **{N:Au démarrage}** → **{N:Séquence}**: 1 = posicionar o jogador, 2 = tocar a música, 3 = mostrar a pontuação.",
    "Prático porque uma saída só tem um fio: **{N:Séquence}** dá a você 4 pontos de partida bem organizados. Uma saída sem fio é pulada.",
    "Cuidado: um **{N:Attendre}** no ramo 1 não atrasa o ramo 2. Para esperar, coloque os nós um depois do outro."]]]],
 
@@ -88,7 +88,7 @@ T = {
   ["h2", "Para que serve “{N:Pas plus d'une fois toutes les…}” (impedir que algo se repita rápido demais)?", "cooldown"],
   ["bloc", [["ul", [
    "Ele deixa uma ação passar **no máximo uma vez** a cada intervalo, em segundos. Perfeito para um tiro ou um pulo que não dá para repetir sem parar.",
-   "Exemplo: **{N:Au Clic sur Objet}** (botão de tiro) → **{N:Pas plus d'une fois toutes les…}** 0.5 → saída **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Exemplo: **{N:Au clic sur un objet}** (botão de tiro) → **{N:Pas plus d'une fois toutes les…}** 0.5 → saída **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Cedo demais? O nó segue a outra saída (“Ainda não”): deixe vazia, ou toque um somzinho.",
    "Se você escolher um objeto em **{N:①  Sur quoi ?}**, cada objeto tem o seu próprio intervalo (cada inimigo atira no seu próprio ritmo). Veja também [Atirar](guide:faire-tirer)."]]]],
 
@@ -102,14 +102,14 @@ T = {
   ["h2", "Como envio uma “mensagem” para rodar os mesmos nós de vários lugares?", "message-evenement"],
   ["bloc", [["ul", [
    "No Yop2D, os objetos não têm cada um os seus próprios nós: cada cena tem **um Blueprint** para todos os objetos dela.",
-   "Coloque um evento **{N:Événement Local}** e dê um nome a ele (perdeu). Coloque debaixo dele os nós que devem rodar.",
+   "Coloque um evento **{N:Quand un événement est appelé}** e dê um nome a ele (perdeu). Coloque debaixo dele os nós que devem rodar.",
    "Em qualquer lugar do mesmo **{N:Blueprint}**, **{N:Appeler un événement}** com o mesmo nome roda esses nós. Os prefabs colocados na cena também escutam.",
-   "Entre a cena e o HUD (dois Blueprints): mude uma variável do jogo e pegue a mudança com **{N:Quand Variable Change}**. Para nós que dá para usar em **todas** as cenas: veja a próxima pergunta."]]]],
+   "Entre a cena e o HUD (dois Blueprints): mude uma variável do jogo e pegue a mudança com **{N:Quand une variable change}**. Para nós que dá para usar em **todas** as cenas: veja a próxima pergunta."]]]],
 
   ["h2", "Como crio o meu próprio nó?", "mon-noeud"],
   ["bloc", [["ol", [
    "No **{N:Blueprint}**, toque no botão que mostra o **nome da cena** (▾) e depois em **{N:Créer mon nœud…}**, e dê um nome a ele (PerderVida). Também fica no painel **{N:RESSOURCES}** do editor, parte **{N:MES NŒUDS}**.",
-   "Abre um novo Blueprint, com **{N:Au Démarrage}**: é ali que o seu nó começa. Coloque debaixo dele os nós que devem rodar.",
+   "Abre um novo Blueprint, com **{N:Au démarrage}**: é ali que o seu nó começa. Coloque debaixo dele os nós que devem rodar.",
    "Se quiser: **{N:Réglages de mon nœud}** → **{N:Ajouter une entrée}** (por exemplo “pontos”). No seu nó, escreva `=points`.",
    "Volte para a sua cena (mesmo botão ▾). Use **{N:Lancer un de mes nœuds}** e escolha o seu nó: ele funciona em todas as cenas do projeto."]]]],
 

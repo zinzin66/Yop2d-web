@@ -53,7 +53,7 @@
 </div>
 <h2 id="inventaire">How do I make an inventory?</h2>
 <div class="method">
-<ol><li>Create a game variable (<strong>GAME VARIABLES</strong> → <strong>New variable</strong>), for example <strong>sac</strong>, of type <strong>Inventory list</strong>.</li><li>When the hero touches an object: <strong>If object touches Tag</strong> → <strong>Add to inventory</strong> (Object <strong>The involved object (the touched object)</strong>, Variable <strong>sac</strong>). The object's name goes into the bag, only once.</li><li>To check: <strong>If in inventory</strong> (outputs <strong>True</strong> / <strong>False</strong>). To remove: <strong>Remove from inventory</strong>.</li><li>To show it: <strong>Object</strong> → <strong>Interface elements</strong> → <strong>Inventory grid</strong>, then <strong>Settings and style…</strong> → <strong>Or the choices of a list variable (inventory), read during the game</strong>: choose <strong>sac</strong>. Each slot shows the project image that has the object's name, otherwise its name.</li></ol>
+<ol><li>Create a game variable (<strong>GAME VARIABLES</strong> → <strong>New variable</strong>), for example <strong>sac</strong>, of type <strong>Inventory list</strong>.</li><li>When the hero touches an object: <strong>If object touches Tag</strong> → <strong>Add to inventory</strong> (Object <strong>The involved object (the touched object)</strong>, Variable <strong>sac</strong>). The object's name goes into the bag, only once.</li><li>To check: <strong>If in inventory</strong> (outputs <strong>True</strong> / <strong>False</strong>). To remove: <strong>Remove from inventory</strong>.</li><li>To show it: <strong>Add</strong> → <strong>Interface elements</strong> → <strong>Inventory grid</strong>, then <strong>Settings and style…</strong> → <strong>Or the choices of a list variable (inventory), read during the game</strong>: choose <strong>sac</strong>. Each slot shows the project image that has the object's name, otherwise its name.</li></ol>
 </div>
 <div class="tip">👉 These nodes read the <strong>name</strong> of the chosen object: it must still be in the scene. After picking it up, hide it (<strong>Visibility</strong>: no) instead of destroying it. A full example: <a href="../en/faire-cle-porte.html">A key that opens a door</a>.</div>
 <h2 id="combiner-objets">How do I combine two objects (stick + cloth = torch)?</h2>
@@ -66,7 +66,7 @@
 </div>
 <h2 id="boutique">How do I make a shop (buy with coins)?</h2>
 <div class="method">
-<ol><li>A game variable <strong>pieces</strong> (<strong>Whole number</strong>) and a <strong>Buy</strong> button (<strong>Object</strong> → <strong>Interactive</strong> → <strong>Button with text</strong>).</li><li><strong>On Object Click</strong> (the button) → <strong>If a variable…</strong>: <strong>pieces</strong>, <strong>is at least</strong>, Value <strong>10</strong> (the price).</li><li>Output <strong>True</strong> → <strong>Add to Variable</strong>: <strong>pieces</strong>, <strong>-10</strong> → <strong>Add to inventory</strong> (the sword, hidden in the scene) → <strong>Modify Text</strong> <code>=pieces</code>.</li><li>Output <strong>False</strong> → <strong>Small message at the bottom of the screen</strong> to say there are not enough coins.</li></ol>
+<ol><li>A game variable <strong>pieces</strong> (<strong>Whole number</strong>) and a <strong>Buy</strong> button (<strong>Add</strong> → <strong>Interactive</strong> → <strong>Button with text</strong>).</li><li><strong>On Object Click</strong> (the button) → <strong>If a variable…</strong>: <strong>pieces</strong>, <strong>is at least</strong>, Value <strong>10</strong> (the price).</li><li>Output <strong>True</strong> → <strong>Add to Variable</strong>: <strong>pieces</strong>, <strong>-10</strong> → <strong>Add to inventory</strong> (the sword, hidden in the scene) → <strong>Modify Text</strong> <code>=pieces</code>.</li><li>Output <strong>False</strong> → <strong>Small message at the bottom of the screen</strong> to say there are not enough coins.</li></ol>
 </div>
 <div class="tip">👉 Lots of items? Put the prices in a table: see <a href="../en/faire-tableau-produits.html">Make a list of products</a>.</div>
 <h2 id="tableau-formule">How do I use a data table in a formula?</h2>
@@ -75,12 +75,12 @@
 </div>
 <h2 id="ecrire-dialogues">How do I write the dialogues of my game?</h2>
 <div class="method">
-<ol><li><strong>Object</strong> → <strong>Tools</strong> → <strong>Texts and dialogues</strong>, then <strong>Open</strong>.</li><li><strong>New sentence</strong>, then give it a <strong>Sentence name (for the nodes)</strong>: <strong>intro.bonjour</strong> puts the sentence in the group <strong>intro</strong>.</li><li>Write the sentence in each language (button <strong>Languages</strong> to choose which ones are shown). <strong>Preview in the game</strong> shows the dialogue box.</li><li>In the <strong>Blueprint</strong>: <strong>Show dialogue</strong> writes the sentence in a text object; in <strong>Say a line</strong>, tap <strong>Take from the game texts</strong>.</li></ol>
+<ol><li><strong>Add</strong> → <strong>Tools</strong> → <strong>Texts and dialogues</strong>, then <strong>Open</strong>.</li><li><strong>New sentence</strong>, then give it a <strong>Sentence name (for the nodes)</strong>: <strong>intro.bonjour</strong> puts the sentence in the group <strong>intro</strong>.</li><li>Write the sentence in each language (button <strong>Languages</strong> to choose which ones are shown). <strong>Preview in the game</strong> shows the dialogue box.</li><li>In the <strong>Blueprint</strong>: <strong>Show dialogue</strong> writes the sentence in a text object; in <strong>Say a line</strong>, tap <strong>Take from the game texts</strong>.</li></ol>
 </div>
 <div class="tip">👉 See also <a href="../en/faire-langues.html">Write a text in several languages</a> and <a href="../en/faire-parler.html">Make a character talk</a>.</div>
 <h2 id="demander-prenom">How do I ask the player for their name?</h2>
 <div class="method">
-<ul><li>The easiest way: node <strong>Ask the player for a text (name…)</strong> (Variable <strong>prenom</strong>, of type <strong>Text</strong>). A window with the keyboard opens; the next nodes start when the player taps OK.</li><li>In <strong>Say a line</strong>, write <code>{prenom}</code> in the sentence to show the name. In a text: <strong>Modify Text</strong> <code>=prenom</code>.</li><li>Or a field in your scene: <strong>Object</strong> → <strong>Interface elements</strong> → <strong>Text field</strong>. In <strong>Settings and style…</strong>, choose the <strong>Variable that receives the text</strong>, then use the event <strong>When the player has finished writing</strong>.</li></ul>
+<ul><li>The easiest way: node <strong>Ask the player for a text (name…)</strong> (Variable <strong>prenom</strong>, of type <strong>Text</strong>). A window with the keyboard opens; the next nodes start when the player taps OK.</li><li>In <strong>Say a line</strong>, write <code>{prenom}</code> in the sentence to show the name. In a text: <strong>Modify Text</strong> <code>=prenom</code>.</li><li>Or a field in your scene: <strong>Add</strong> → <strong>Interface elements</strong> → <strong>Text field</strong>. In <strong>Settings and style…</strong>, choose the <strong>Variable that receives the text</strong>, then use the event <strong>When the player has finished writing</strong>.</li></ul>
 </div>
 <h2 id="changer-police">How do I change the font of a text?</h2>
 <div class="method">
@@ -88,7 +88,7 @@
 </div>
 <h2 id="joli-titre">How do I make a nice title?</h2>
 <div class="method">
-<ul><li><strong>Object</strong> → <strong>Texts</strong> → <strong>Styled title</strong>. In the Inspector, line <strong>Style</strong>: choose a ready-made style (with its font) or <strong>Create a new style…</strong>.</li><li>The small pencil next to it (<strong>Edit this style…</strong>) sets the outline, shadow, neon, relief, gradient, curve…</li><li>All the styles of the project: <strong>Object</strong> → <strong>Tools</strong> → <strong>Title styles</strong>.</li></ul>
+<ul><li><strong>Add</strong> → <strong>Texts</strong> → <strong>Styled title</strong>. In the Inspector, line <strong>Style</strong>: choose a ready-made style (with its font) or <strong>Create a new style…</strong>.</li><li>The small pencil next to it (<strong>Edit this style…</strong>) sets the outline, shadow, neon, relief, gradient, curve…</li><li>All the styles of the project: <strong>Add</strong> → <strong>Tools</strong> → <strong>Title styles</strong>.</li></ul>
 </div>
 <h2 id="petit-message">How do I show a small message at the bottom of the screen?</h2>
 <div class="method">
@@ -96,7 +96,7 @@
 </div>
 <h2 id="lettre-par-lettre">How do I make a text that writes itself letter by letter?</h2>
 <div class="method">
-<ul><li>Node <strong>Say a line</strong>: the sentence is written letter by letter in a dialogue box. Tapping the screen while it writes shows the whole sentence; tapping again goes on.</li><li>The speed of the letters is set in <strong>Object</strong> → <strong>Tools</strong> → <strong>Dialogue style</strong>.</li><li><strong>Show dialogue</strong> and <strong>Modify Text</strong> show the whole text at once. See <a href="../en/faire-parler.html">Make a character talk</a>.</li></ul>
+<ul><li>Node <strong>Say a line</strong>: the sentence is written letter by letter in a dialogue box. Tapping the screen while it writes shows the whole sentence; tapping again goes on.</li><li>The speed of the letters is set in <strong>Add</strong> → <strong>Tools</strong> → <strong>Dialogue style</strong>.</li><li><strong>Show dialogue</strong> and <strong>Modify Text</strong> show the whole text at once. See <a href="../en/faire-parler.html">Make a character talk</a>.</li></ul>
 </div>
 <h2 id="meilleur-score">How do I make a high score (record)?</h2>
 <div class="method">
