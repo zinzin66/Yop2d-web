@@ -47,9 +47,10 @@
 <div class="method">
 <ol><li>Metti la scala (un'immagine o un <strong>Quadrato</strong>). Toccala, poi <strong>⚙ Comportamento dell'oggetto</strong>: lascia <strong>Scenario</strong> e spunta <strong>Una scala</strong>, nella parte <strong>③ È ANCHE… (più scelte)</strong>.</li><li>Il tuo eroe deve essere un <strong>Personaggio platform</strong>, con <strong>Può salire le scale</strong> su <strong>sì</strong> (lo è già all'inizio).</li><li>Nel gioco: metti l'eroe davanti alla scala e spingi il joystick in alto o in basso. Con i pulsanti: <strong>Pulsante su</strong> e <strong>Pulsante giù</strong>.</li><li>Per lasciare la scala: salta, oppure spingi il joystick di lato. L'animazione <strong>Sulla scala</strong> parte da sola se il tuo personaggio ne ha una (un nome con «climb» o «grimpe»).</li></ol>
 </div>
+<div class="tip">👉 Un eroe guidato dai nodi (<strong>Comandi</strong> su <strong>Nessuna</strong>): metti <strong>Può salire le scale</strong> su <strong>sì</strong>. Quando i tuoi nodi lo fanno salire sulla scala, si aggrappa e non ricade.</div>
 <h2 id="traversable-par-dessous">Come faccio una piattaforma che si attraversa saltando da sotto?</h2>
 <div class="method">
-<ul><li>Tocca la piattaforma → <strong>⚙ Comportamento dell'oggetto</strong> → <strong>Suolo / muro</strong>, poi spunta <strong>Attraversabile da sotto</strong>.</li><li>L'eroe la attraversa saltando da sotto e atterra sopra, come in tanti giochi di piattaforme.</li><li>Questa casella appare solo per <strong>Suolo / muro</strong>.</li></ul>
+<ul><li>Tocca la piattaforma → <strong>⚙ Comportamento dell'oggetto</strong> → <strong>Suolo / muro</strong>, poi spunta <strong>Attraversabile da sotto</strong>.</li><li>L'eroe la attraversa saltando da sotto e atterra sopra, come in tanti giochi di piattaforme.</li><li>Questa casella esiste per <strong>Suolo / muro</strong> e per <strong>Ascensore (avanti e indietro)</strong>.</li></ul>
 </div>
 <h2 id="ascenseur">Come faccio un ascensore?</h2>
 <div class="method">
@@ -61,7 +62,7 @@
 </div>
 <h2 id="pencher-telephone">Come si gioca inclinando il telefono?</h2>
 <div class="method">
-<ul><li>Una pallina che rotola: <strong>⚙ Comportamento dell'oggetto</strong> → <strong>Fisica realistica</strong>, <strong>Tipo di oggetto</strong> su <strong>Normale (cade, si spinge)</strong>, poi spunta <strong>Biglia: rotola quando inclini il telefono</strong>. Rotola senza cadere (vista dall'alto) e rimbalza sugli oggetti <strong>Suolo / muro</strong>.</li><li>Un personaggio: fanne un <strong>Personaggio visto dall'alto</strong>, <strong>Comandi</strong> su <strong>Nessuna</strong>. Poi nel <strong>Blueprint</strong>: <strong>Ogni frame</strong> → <strong>Spingi l'oggetto</strong> con Aggiungi X <code>=inclinaison.x * 6</code> e Aggiungi Y <code>=inclinaison.y * 6</code>.</li><li><code>inclinaison.x</code> e <code>inclinaison.y</code> vanno da -1 a 1. Lo «zero» è il modo in cui il giocatore tiene il telefono quando il gioco parte. <strong>Azzerare l'inclinazione</strong> lo rimette a zero (per esempio con un pulsante «Ricentra»).</li><li>Serve un vero telefono o tablet: provalo con <strong>Gioca</strong>.</li></ul>
+<ul><li>Una pallina che rotola: <strong>⚙ Comportamento dell'oggetto</strong> → <strong>Fisica realistica</strong>, <strong>Tipo di oggetto</strong> su <strong>Normale (cade, si spinge)</strong>, poi spunta <strong>Biglia: rotola quando inclini il telefono</strong>. Rotola senza cadere (vista dall'alto) e rimbalza sugli oggetti <strong>Suolo / muro</strong>.</li><li>Un personaggio: <strong>⚙ Comportamento dell'oggetto</strong> → <strong>Personaggio visto dall'alto</strong> o <strong>Personaggio platform</strong>, poi <strong>Comandi</strong> su <strong>Inclinare</strong>. Perché un personaggio platform salti, scegli un <strong>Pulsante salto</strong>.</li><li>Per i tuoi nodi: <code>inclinaison.x</code> e <code>inclinaison.y</code> vanno da -1 a 1 (per esempio <strong>Ogni frame</strong> → <strong>Spingi l'oggetto</strong> con Aggiungi X <code>=inclinaison.x * 6</code>). Lo «zero» è il modo in cui il giocatore tiene il telefono all'avvio del gioco. <strong>Azzerare l'inclinazione</strong> lo rifà (per esempio con un pulsante «Ricentra»).</li><li>Serve un vero telefono o tablet: provalo con <strong>Gioca</strong>.</li></ul>
 </div>
 <h2 id="commandes-boutons">Come muovo l'eroe con i pulsanti invece del joystick?</h2>
 <div class="method">
@@ -90,6 +91,10 @@
 <h2 id="directions">A cosa servono le direzioni (4, vista iso, sinistra / destra)?</h2>
 <div class="method">
 <ul><li>È un'impostazione del <strong>Personaggio visto dall'alto</strong>, riga <strong>Direzioni</strong>. L'eroe si muove sempre in tutte le direzioni: questa scelta dice quali <strong>animazioni</strong> usa.</li><li><strong>4 (su giù sin. destra)</strong>: un'animazione per direzione, per esempio «walk_up», «walk_down», «walk_left», «walk_right» (e «idle_up»…).</li><li><strong>Vista iso</strong>: per una mappa a caselle a rombo. 4 direzioni in diagonale («walk_ne», «walk_nw», «walk_se», «walk_sw») e sale o scende più piano, come su un rombo.</li><li><strong>Sin. / destra</strong>: una sola animazione, girata quando va a sinistra. Passo dopo passo: <a href="../it/faire-vue-dessus.html">Un gioco visto dall'alto</a>.</li></ul>
+</div>
+<h2 id="deux-joysticks">Come faccio un gioco a 2 giocatori con 2 joystick?</h2>
+<div class="method">
+<ul><li>Metti <strong>2 Joystick</strong> (uno a sinistra, uno a destra) e <strong>2 eroi</strong>, per esempio 2 <strong>Personaggio visto dall'alto</strong>.</li><li>Tocca il 1° joystick → Ispettore → <strong>Oggetto guidato</strong>: scegli il 1° eroe. Fai lo stesso con il 2° joystick e il 2° eroe.</li><li>Nel gioco, ogni giocatore muove il suo eroe con il suo joystick. Un eroe che nessun joystick ha scelto segue il primo joystick libero.</li></ul>
 </div>
 <div class="tip">👉 Per la velocità e l'altezza del salto, guarda <a href="../it/faire-hauteur-saut.html">Cambiare l'altezza del salto</a> e <a href="../it/ou-trouver.html">Dove trovo…?</a>. Il personaggio e i suoi comandi: <a href="../it/questions-personnage.html">Domande sul personaggio</a>.</div>
 

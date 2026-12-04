@@ -35,6 +35,10 @@
    ]
   ],
   [
+   "tip",
+   "A hero driven by nodes (**Controls** set to **None**): set **Can climb ladders** to **yes**. When your nodes move it up the ladder, it holds on and doesn't fall."
+  ],
+  [
    "h2",
    "How do I make a platform you can jump through from below?",
    "traversable-par-dessous"
@@ -47,7 +51,7 @@
      [
       "Tap the platform → **⚙ Object behavior** → **Ground / wall**, then tick **Pass-through from below**.",
       "The hero jumps through it from below and lands on top, like in many platform games.",
-      "This box only appears for **Ground / wall**."
+      "This box exists for **Ground / wall** and for **Elevator (back and forth)**."
      ]
     ]
    ]
@@ -102,8 +106,8 @@
      "ul",
      [
       "A rolling ball: **⚙ Object behavior** → **Realistic physics**, **Object type** set to **Normal (falls, can be pushed)**, then tick **Marble: rolls when you tilt the phone**. It rolls without falling (top-down view) and bounces off **Ground / wall** objects.",
-      "A character: make it a **Top-down character**, **Controls** set to **None**. Then in the **Blueprint**: **Every frame** → **Push object** with Add X `=inclinaison.x * 6` and Add Y `=inclinaison.y * 6`.",
-      "`inclinaison.x` and `inclinaison.y` go from -1 to 1. The « zero » is the way the player holds the phone when the game starts. **Reset the tilt to zero** sets it again (for example with a « Recenter » button).",
+      "A character: **⚙ Object behavior** → **Top-down character** or **Platform character**, then **Controls** set to **Tilt**. For a platform character to jump, choose a **Jump button**.",
+      "For your own nodes: `inclinaison.x` and `inclinaison.y` go from -1 to 1 (for example **Every frame** → **Push object** with Add X `=inclinaison.x * 6`). The « zero » is the way the player holds the phone when the game starts. **Reset the tilt to zero** sets it again (for example with a « Recenter » button).",
       "You need a real phone or tablet: try it with **Play**."
      ]
     ]
@@ -237,6 +241,24 @@
       "**4 (up down left right)**: one animation per direction, for example « walk_up », « walk_down », « walk_left », « walk_right » (and « idle_up »…).",
       "**Iso view**: for a diamond-tile map. 4 diagonal directions (« walk_ne », « walk_nw », « walk_se », « walk_sw ») and it moves up or down more slowly, like on a diamond.",
       "**Left / right**: a single animation, flipped when it goes left. Step by step: [A top-down game](guide:faire-vue-dessus)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "How do I make a 2-player game with 2 joysticks?",
+   "deux-joysticks"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Place **2 Joystick** (one on the left, one on the right) and **2 heroes**, for example 2 **Top-down character**.",
+      "Tap the 1st joystick → Inspector → **Controlled object**: choose the 1st hero. Do the same with the 2nd joystick and the 2nd hero.",
+      "In the game, each player moves their hero with their joystick. A hero that no joystick has chosen follows the first free joystick."
      ]
     ]
    ]

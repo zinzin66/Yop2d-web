@@ -35,6 +35,10 @@
    ]
   ],
   [
+   "tip",
+   "Um herói movido por nós (**Controles** em **Nenhuma**): coloque **Pode subir escadas** em **sim**. Quando seus nós o fazem subir a escada, ele se segura e não cai."
+  ],
+  [
    "h2",
    "Como faço uma plataforma que dá para atravessar por baixo?",
    "traversable-par-dessous"
@@ -47,7 +51,7 @@
      [
       "Toque na plataforma → **⚙ Comportamento do objeto** → **Chão / parede** e marque **Atravessável por baixo**.",
       "O herói pula através dela por baixo e cai em cima, como em muitos jogos de plataforma.",
-      "Essa caixa só aparece para **Chão / parede**."
+      "Esta caixa existe para **Chão / parede** e para **Elevador (vai e volta)**."
      ]
     ]
    ]
@@ -102,8 +106,8 @@
      "ul",
      [
       "Uma bolinha que rola: **⚙ Comportamento do objeto** → **Física realista**, **Tipo de objeto** em **Normal (cai, pode ser empurrado)**, depois marque **Bola de gude: rola ao inclinar o telefone**. Ela rola sem cair (vista de cima) e quica nos objetos **Chão / parede**.",
-      "Um personagem: faça dele um **Personagem visto de cima**, **Controles** em **Nenhuma**. Depois, no **Blueprint**: **A cada frame** → **Empurrar objeto** com Add X `=inclinaison.x * 6` e Add Y `=inclinaison.y * 6`.",
-      "`inclinaison.x` e `inclinaison.y` vão de -1 a 1. O “zero” é o jeito que o jogador segura o celular quando o jogo começa. **Zerar a inclinação** define o zero de novo (por exemplo com um botão “Recentralizar”).",
+      "Um personagem: **⚙ Comportamento do objeto** → **Personagem visto de cima** ou **Personagem de plataforma**, depois **Controles** em **Inclinar**. Para um personagem de plataforma pular, escolha um **Botão de pular**.",
+      "Para os seus próprios nós: `inclinaison.x` e `inclinaison.y` vão de -1 a 1 (por exemplo **A cada frame** → **Empurrar objeto** com Adicionar X `=inclinaison.x * 6`). O «zero» é o jeito como o jogador segura o celular quando o jogo começa. **Zerar a inclinação** refaz isso (por exemplo com um botão «Recentralizar»).",
       "Você precisa de um celular ou tablet de verdade: teste com **Jogar**."
      ]
     ]
@@ -237,6 +241,24 @@
       "**4 (cima baixo esq. dir.)**: uma animação por direção, por exemplo “walk_up”, “walk_down”, “walk_left”, “walk_right” (e “idle_up”…).",
       "**Visão iso**: para um mapa de ladrilhos em losango. 4 direções na diagonal (“walk_ne”, “walk_nw”, “walk_se”, “walk_sw”) e ele sobe ou desce mais devagar, como em um losango.",
       "**Esq. / dir.**: uma única animação, virada quando ele vai para a esquerda. Passo a passo: [Um jogo visto de cima](guide:faire-vue-dessus)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Como faço um jogo de 2 jogadores com 2 joysticks?",
+   "deux-joysticks"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Coloque **2 Joystick** (um à esquerda, um à direita) e **2 heróis**, por exemplo 2 **Personagem visto de cima**.",
+      "Toque no 1º joystick → Inspetor → **Objeto controlado**: escolha o 1º herói. Faça o mesmo com o 2º joystick e o 2º herói.",
+      "No jogo, cada jogador move o seu herói com o seu joystick. Um herói que nenhum joystick escolheu segue o primeiro joystick livre."
      ]
     ]
    ]

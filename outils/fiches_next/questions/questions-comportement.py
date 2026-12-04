@@ -14,11 +14,12 @@ T["fr"] = {
     "Ton héros doit être un **{N:Personnage de plateforme}**, avec **{N:Peut grimper aux échelles}** sur **{N:oui}** (c'est déjà le cas au départ).",
     "En jeu : mets le héros devant l'échelle et pousse le joystick vers le haut ou vers le bas. Avec des boutons : **{N:Bouton haut}** et **{N:Bouton bas}**.",
     "Pour lâcher l'échelle : saute, ou pousse le joystick sur le côté. L'animation **{N:Sur l'échelle}** se joue toute seule si ton personnage en a une (un nom avec « grimpe » ou « climb »)."]]]],
+  ["tip", "Un héros piloté par les nœuds (**{N:Commandes}** sur **{N:Aucune}**) : mets **{N:Peut grimper aux échelles}** sur **{N:oui}**. Quand tes nœuds le font monter sur l'échelle, il s'y accroche et ne retombe pas."],
   ["h2", "Comment faire une plateforme qu'on traverse par dessous ?", "traversable-par-dessous"],
   ["bloc", [["ul", [
     "Touche la plateforme → **{N:⚙ Comportement de l'objet}** → **{N:Sol / mur}**, puis coche **{N:Traversable par dessous}**.",
     "Le héros saute à travers depuis le dessous et retombe dessus, comme dans beaucoup de jeux de plateforme.",
-    "Cette case n'apparaît que pour **{N:Sol / mur}**."]]]],
+    "Cette case existe pour **{N:Sol / mur}** et pour **{N:Ascenseur (va et vient)}**."]]]],
   ["h2", "Comment faire un ascenseur ?", "ascenseur"],
   ["bloc", [["ul", [
     "Choisis **{N:Ascenseur (va et vient)}** : la plateforme bouge toute seule et emporte ce qui est posé dessus. Elle part de sa place dans la scène.",
@@ -34,8 +35,8 @@ T["fr"] = {
   ["h2", "Comment jouer en penchant le téléphone ?", "pencher-telephone"],
   ["bloc", [["ul", [
     "Une bille qui roule : **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** sur **{N:Normal (tombe, est poussé)}**, puis coche **{N:Bille : roule quand on penche le téléphone}**. Elle roule sans tomber (vue de dessus) et rebondit sur les objets **{N:Sol / mur}**.",
-    "Un personnage : mets-le en **{N:Personnage vu de dessus}**, **{N:Commandes}** sur **{N:Aucune}**. Puis dans le **{N:Blueprint}** : **{N:À chaque image}** → **{N:Pousser un objet}** avec Ajout X `=inclinaison.x * 6` et Ajout Y `=inclinaison.y * 6`.",
-    "`inclinaison.x` et `inclinaison.y` vont de -1 à 1. Le « zéro », c'est la façon dont le joueur tient le téléphone au lancement du jeu. **{N:Remettre l'inclinaison à zéro}** le refait (par exemple avec un bouton « Recentrer »).",
+    "Un personnage : **{N:⚙ Comportement de l'objet}** → **{N:Personnage vu de dessus}** ou **{N:Personnage de plateforme}**, puis **{N:Commandes}** sur **{N:Incliner}**. Pour qu'un personnage de plateforme saute, choisis un **{N:Bouton pour sauter}**.",
+    "Pour tes propres nœuds : `inclinaison.x` et `inclinaison.y` vont de -1 à 1 (par exemple **{N:À chaque image}** → **{N:Pousser un objet}** avec Ajout X `=inclinaison.x * 6`). Le « zéro », c'est la façon dont le joueur tient le téléphone au lancement du jeu. **{N:Remettre l'inclinaison à zéro}** le refait (par exemple avec un bouton « Recentrer »).",
     "Il faut un vrai téléphone ou une tablette : essaie avec **{N:Jouer}**."]]]],
   ["h2", "Comment déplacer le héros avec des boutons au lieu du joystick ?", "commandes-boutons"],
   ["bloc", [["ol", [
@@ -78,6 +79,11 @@ T["fr"] = {
     "**{N:4 (haut bas gauche droite)}** : une animation par direction, par exemple « marche_haut », « marche_bas », « marche_gauche », « marche_droite » (et « repos_haut »…).",
     "**{N:Vue iso}** : pour un décor en losanges. 4 directions en biais (« marche_ne », « marche_no », « marche_se », « marche_so ») et il monte ou descend moins vite, comme sur un losange.",
     "**{N:Gauche / droite}** : une seule animation, retournée quand il va à gauche. Pas à pas : [Un jeu vu de dessus](guide:faire-vue-dessus)."]]]],
+  ["h2", "Comment faire un jeu à 2 joueurs avec 2 joysticks ?", "deux-joysticks"],
+  ["bloc", [["ul", [
+    "Pose **2 {N:Joystick}** (un à gauche, un à droite) et **2 héros**, par exemple 2 **{N:Personnage vu de dessus}**.",
+    "Touche le 1er joystick → Inspecteur → **{N:Objet piloté}** : choisis le 1er héros. Fais pareil avec le 2e joystick et le 2e héros.",
+    "En jeu, chaque joueur déplace son héros avec son joystick. Un héros qu'aucun joystick n'a choisi suit le premier joystick libre."]]]],
   ["tip", "Pour la vitesse et la hauteur de saut, voir [Changer la hauteur de saut](guide:faire-hauteur-saut) et [Où trouver… ?](guide:ou-trouver). Le personnage et ses commandes : [Questions sur le personnage](guide:questions-personnage)."]
  ]
 }
@@ -95,11 +101,12 @@ T["en"] = {
     "Your hero must be a **{N:Personnage de plateforme}**, with **{N:Peut grimper aux échelles}** set to **{N:oui}** (it already is at the start).",
     "In the game: put the hero in front of the ladder and push the joystick up or down. With buttons: **{N:Bouton haut}** and **{N:Bouton bas}**.",
     "To let go of the ladder: jump, or push the joystick sideways. The **{N:Sur l'échelle}** animation plays by itself if your character has one (a name with « climb » or « grimpe »)."]]]],
+  ["tip", "A hero driven by nodes (**{N:Commandes}** set to **{N:Aucune}**): set **{N:Peut grimper aux échelles}** to **{N:oui}**. When your nodes move it up the ladder, it holds on and doesn't fall."],
   ["h2", "How do I make a platform you can jump through from below?", "traversable-par-dessous"],
   ["bloc", [["ul", [
     "Tap the platform → **{N:⚙ Comportement de l'objet}** → **{N:Sol / mur}**, then tick **{N:Traversable par dessous}**.",
     "The hero jumps through it from below and lands on top, like in many platform games.",
-    "This box only appears for **{N:Sol / mur}**."]]]],
+    "This box exists for **{N:Sol / mur}** and for **{N:Ascenseur (va et vient)}**."]]]],
   ["h2", "How do I make an elevator?", "ascenseur"],
   ["bloc", [["ul", [
     "Choose **{N:Ascenseur (va et vient)}**: the platform moves by itself and carries what stands on it. It starts from its place in the scene.",
@@ -115,8 +122,8 @@ T["en"] = {
   ["h2", "How do I play by tilting the phone?", "pencher-telephone"],
   ["bloc", [["ul", [
     "A rolling ball: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** set to **{N:Normal (tombe, est poussé)}**, then tick **{N:Bille : roule quand on penche le téléphone}**. It rolls without falling (top-down view) and bounces off **{N:Sol / mur}** objects.",
-    "A character: make it a **{N:Personnage vu de dessus}**, **{N:Commandes}** set to **{N:Aucune}**. Then in the **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser un objet}** with Add X `=inclinaison.x * 6` and Add Y `=inclinaison.y * 6`.",
-    "`inclinaison.x` and `inclinaison.y` go from -1 to 1. The « zero » is the way the player holds the phone when the game starts. **{N:Remettre l'inclinaison à zéro}** sets it again (for example with a « Recenter » button).",
+    "A character: **{N:⚙ Comportement de l'objet}** → **{N:Personnage vu de dessus}** or **{N:Personnage de plateforme}**, then **{N:Commandes}** set to **{N:Incliner}**. For a platform character to jump, choose a **{N:Bouton pour sauter}**.",
+    "For your own nodes: `inclinaison.x` and `inclinaison.y` go from -1 to 1 (for example **{N:À chaque image}** → **{N:Pousser un objet}** with Add X `=inclinaison.x * 6`). The « zero » is the way the player holds the phone when the game starts. **{N:Remettre l'inclinaison à zéro}** sets it again (for example with a « Recenter » button).",
     "You need a real phone or tablet: try it with **{N:Jouer}**."]]]],
   ["h2", "How do I move the hero with buttons instead of the joystick?", "commandes-boutons"],
   ["bloc", [["ol", [
@@ -159,6 +166,11 @@ T["en"] = {
     "**{N:4 (haut bas gauche droite)}**: one animation per direction, for example « walk_up », « walk_down », « walk_left », « walk_right » (and « idle_up »…).",
     "**{N:Vue iso}**: for a diamond-tile map. 4 diagonal directions (« walk_ne », « walk_nw », « walk_se », « walk_sw ») and it moves up or down more slowly, like on a diamond.",
     "**{N:Gauche / droite}**: a single animation, flipped when it goes left. Step by step: [A top-down game](guide:faire-vue-dessus)."]]]],
+  ["h2", "How do I make a 2-player game with 2 joysticks?", "deux-joysticks"],
+  ["bloc", [["ul", [
+    "Place **2 {N:Joystick}** (one on the left, one on the right) and **2 heroes**, for example 2 **{N:Personnage vu de dessus}**.",
+    "Tap the 1st joystick → Inspector → **{N:Objet piloté}**: choose the 1st hero. Do the same with the 2nd joystick and the 2nd hero.",
+    "In the game, each player moves their hero with their joystick. A hero that no joystick has chosen follows the first free joystick."]]]],
   ["tip", "For speed and jump height, see [Change the jump height](guide:faire-hauteur-saut) and [Where is…?](guide:ou-trouver). The character and its controls: [Questions about the character](guide:questions-personnage)."]
  ]
 }
