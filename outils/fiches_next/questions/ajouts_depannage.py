@@ -93,7 +93,7 @@ T["fr"] = {
   ["h2", "Mon jeu (APK) ne s'installe pas", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
     "Android demande d'**autoriser l'installation** depuis l'application qui ouvre le fichier (Fichiers, Chrome…) : accepte, c'est normal pour un jeu qui ne vient pas de Google Play. Play Protect peut aussi prévenir : choisis d'installer quand même.",
-    "La mise à jour est refusée ? Le jeu déjà installé a été signé avec une autre clé (une autre tablette, ou avant de réinstaller Yop2D). Reprends ta clé sauvegardée (**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**), puis refais le jeu. Sans sauvegarde, désinstalle d'abord l'ancien jeu (ses sauvegardes seront perdues).",
+    "La mise à jour est refusée ? Le jeu déjà installé a été signé avec une autre clé (une autre tablette, ou avant de réinstaller Yop2D Next). Reprends ta clé sauvegardée (**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**), puis refais le jeu. Sans sauvegarde, désinstalle d'abord l'ancien jeu (ses sauvegardes seront perdues).",
     "Pour une mise à jour, le **{N:Numéro de version du jeu}** ne doit jamais être plus petit que celui du jeu installé : monte-le (1.1, 1.2…) à chaque nouvelle version.",
     "Mode d'emploi : [Créer l'APK](guide:faire-apk)."]]]],
   ["h2", "Mon jeu web ne fait pas de son", "jeu-web-sans-son"],
@@ -202,7 +202,7 @@ T["en"] = {
   ["h2", "My game (APK) won't install", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
     "Android asks you to **allow installing** from the app that opens the file (Files, Chrome…): accept, it is normal for a game that does not come from Google Play. Play Protect may warn you too: choose to install anyway.",
-    "The update is refused? The game already installed was signed with another key (another tablet, or before reinstalling Yop2D). Restore your saved key (**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**), then make the game again. Without a saved key, uninstall the old game first (its saves will be lost).",
+    "The update is refused? The game already installed was signed with another key (another tablet, or before reinstalling Yop2D Next). Restore your saved key (**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**), then make the game again. Without a saved key, uninstall the old game first (its saves will be lost).",
     "For an update, the **{N:Numéro de version du jeu}** must never be smaller than the installed game's: raise it (1.1, 1.2…) for each new version.",
     "How to: [Creating the APK](guide:faire-apk)."]]]],
   ["h2", "My web game has no sound", "jeu-web-sans-son"],

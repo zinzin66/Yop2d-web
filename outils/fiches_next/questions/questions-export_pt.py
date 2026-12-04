@@ -15,10 +15,10 @@ T = {
    "O ficheiro está assinado com **a tua chave de assinatura**: é a tua «chave de carregamento» para o Google Play. Cada atualização tem de ter a mesma: guarda-a (pergunta seguinte)."]]]],
   ["tip", "Para testar o jogo no seu celular primeiro, faça o APK: [Criar o APK do seu jogo](guide:faire-apk)."],
   ["h2", "Como guardo a minha chave de assinatura?", "cle-signature"],
-  ["p", "A tua chave de assinatura é o «cartão de identidade» dos teus jogos: cada atualização de um jogo (APK ou Google Play) tem de ter a mesma chave. É a **tua** chave, criada no teu tablet na tua primeira exportação: não é a do Yop2D."],
+  ["p", "A tua chave de assinatura é o «cartão de identidade» dos teus jogos: cada atualização de um jogo (APK ou Google Play) tem de ter a mesma chave. É a **tua** chave, criada no teu tablet na tua primeira exportação: não é a do Yop2D Next."],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. O ficheiro **ma-cle-yop2d.p12** vai para a pasta **Transferências**; **{N:Envoyer…}** põe-no em segurança (Google Drive, pen USB…).",
-   "Depois de reinstalar o Yop2D ou num tablet novo: o mesmo caminho, **{N:Reprendre ma clé}**, e escolhe esse ficheiro. Os teus jogos atualizam-se como antes."]]]],
+   "Depois de reinstalar o Yop2D Next ou num tablet novo: o mesmo caminho, **{N:Reprendre ma clé}**, e escolhe esse ficheiro. Os teus jogos atualizam-se como antes."]]]],
   ["attention", "Nunca dês este ficheiro a ninguém: com ele, alguém poderia publicar atualizações falsas dos teus jogos."],
   ["h2", "Como faço um jogo em modo retrato (em pé)?", "portrait"],
   ["bloc", [["ul", [

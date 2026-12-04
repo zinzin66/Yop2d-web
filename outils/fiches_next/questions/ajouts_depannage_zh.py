@@ -91,7 +91,7 @@ T = {
   ["h2", "我的游戏（APK）装不上", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
     "Android 会让你**允许**打开这个文件的应用（文件、Chrome……）**安装应用**：同意就好，不是从 Google Play 来的游戏都会这样。Play Protect 也可能提醒你：选择仍然安装。",
-    "更新被拒绝？已安装的游戏是用另一个密钥签名的（另一台平板，或重新安装 Yop2D 之前）。恢复你保存的密钥（**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**），然后重新生成游戏。如果没有保存密钥，请先卸载旧游戏（它的存档会丢失）。",
+    "更新被拒绝？已安装的游戏是用另一个密钥签名的（另一台平板，或重新安装 Yop2D Next 之前）。恢复你保存的密钥（**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Reprendre ma clé}**），然后重新生成游戏。如果没有保存密钥，请先卸载旧游戏（它的存档会丢失）。",
     "更新时，**{N:Numéro de version du jeu}** 绝不能比已安装的游戏小：每个新版本都把它调大（1.1、1.2……）。",
     "怎么做：[生成 APK](guide:faire-apk)。"]]]],
   ["h2", "我的网页游戏没有声音", "jeu-web-sans-son"],
