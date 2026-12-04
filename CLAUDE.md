@@ -111,6 +111,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   dans chaque langue (pas de {N:…} : le nom d'un exemple n'est pas dans les textes de Next).
   04/12/2026 (soir) : Grand Prix refait (`essai_min` 322) : rivales solides chacune dans sa file, scène allégée (192 000 triangles au lieu de
   344 000 : plantage « Cannot allocate descriptor sets » sur un Galaxy A25 à l'ouverture, jauge à 87 % ; en qualité Bas ça marchait).
+  04/12/2026 (nuit) : Grand Prix version 2 (`essai_min` 323) : écran « Choisis ta voiture » (Changer le modèle (3D)), rivales sur « Suivre un
+  parcours (3D) » ; Next : « Appeler un événement » passe du HUD à la scène (et l'inverse).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

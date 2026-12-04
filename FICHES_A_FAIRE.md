@@ -23,6 +23,11 @@ generer_comment_faire.py, generer_llms_full.py, generer_aide_next.py), en 10 lan
   Où l'écrire : `questions-3d.py`, question du type « Où trouver des modèles 3D tout faits ? » (Bibliothèque Yop2D Next
   → packs 3D → Télécharger), et une ligne dans `ou-trouver`. Citer l'exemple « Grand Prix du village » qui les utilise.
 
+- [ ] **HUD et scène : « Appeler un événement » passe de l'un à l'autre** (PR #82 de Next, essai 323, 04/12/2026). Un bouton du HUD peut
+  appeler un événement de la scène (ex. « Choisis ta voiture » du Grand Prix), et l'inverse, si l'événement n'existe pas de son côté.
+  Où l'écrire : fiche du menu pause / HUD (`questions-scenes` ou `questions-blueprint` : « Un bouton du HUD peut-il lancer quelque chose
+  dans la scène ? ») + `aide/source/descriptions` du nœud « Appeler un événement » (10 langues).
+
 ## Limites connues (à dire dans une fiche si quelqu'un le demande)
 
 - Pas de nœud pour **changer le modèle 3D d'un objet pendant le jeu** : on ne peut pas encore faire « choisir sa
