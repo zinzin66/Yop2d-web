@@ -50,10 +50,12 @@ T = {
     "**{N:Mettre le jeu en pause}**: a cena para (movimentos, cronômetros, música) até **{N:Reprendre le jeu}** (ou uma mudança de cena). Os botões de pausa ficam num HUD. Por exemplo: um menu de pausa, veja [Um menu de pausa](guide:faire-pause).",
     "**{N:Vitesse du jeu (ralenti)}**: o jogo todo fica mais lento ou mais rápido (1 = normal, 0.5 = câmera lenta, 2 = duas vezes mais rápido) e **fica assim** até você colocar 1 de novo, ou até mudar de cena. Por exemplo: câmera lenta quando o herói pula por cima do chefão.",
     "**{N:Arrêt sur image (impact)}**: congela (quase) o jogo todo por um **momento bem curto**, e depois o jogo continua **sozinho**. Por exemplo: 0.06 segundo quando um inimigo explode, para dar mais força ao golpe."]]]],
-  ["h2", "Variável do jogo ou variável do objeto?", "variable-jeu-objet"],
+  ["h2", "Variável do jogo, da cena ou do objeto?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Variável do jogo** (**{N:VARIABLES DU JEU}**, ou **{N:Nouvelle variable…}** nos ajustes de um nó): **um só valor** para o jogo todo, guardado de uma cena para outra. Por exemplo: `score`, `vies`.",
+    "**Variável da cena** (**{N:Nouvelle variable}** → **{N:De cette scène}**): só existe nesta cena e **volta ao seu valor inicial sempre que a cena abre**. Por exemplo: o número de inimigos a vencer neste nível.",
     "**Variável do objeto**: **cada objeto tem a sua**, e cada cópia também. Por exemplo: a `vie` (vida) de cada inimigo. Ela é criada com um nó: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (o nome que você quiser) ou **{N:Donner les valeurs d'une ligne (tableau)}**.",
+    "Para criá-la sem nó: toque no objeto e, no Inspetor, **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}** (nome, tipo, valor inicial).",
     "Para ler numa fórmula: o nome do objeto, um ponto e depois a variável: `=ennemi.vie`, ou `=implique.vie` para o objeto envolvido (o objeto tocado).",
     "Para mudar: **{N:Modifier une statistique}**; para testar: **{N:Si la statistique…}**. Veja também [Criar e usar uma variável](guide:faire-variable).",
     "**{N:Ajouter à une variable}** e **{N:Modifier une variable}** também a mudam: na lista **{N:Variable}**, escolha-a no grupo **{N:Variables des objets (colonnes des tableaux…)}** e mire o objeto em **{N:①  Sur quoi ?}**."]]]],

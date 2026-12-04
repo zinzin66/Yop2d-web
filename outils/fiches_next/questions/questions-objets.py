@@ -118,8 +118,8 @@ T["fr"] = {
   ["h2", "Comment donner des valeurs différentes à chaque exemplaire d'un prefab ?", "prefab-valeurs"],
   ["bloc", [["ul", [
     "Dans l'Inspecteur d'un prefab, la partie **{N:VALEURS DE CET EXEMPLAIRE}** permet de changer la valeur de départ des variables **propres à sa scène**.",
-    "Mais Yop2D Next ne sait pas encore **créer** ces variables de scène : cette partie n'apparaît que pour un projet importé de l'ancien Yop2D qui en avait.",
-    "En attendant : pour un exemplaire vraiment différent (plus rapide, autre couleur), copie sa scène avec **{N:Dupliquer la scène}**, change la copie, et pose ce nouveau prefab."]]]],
+    "Ces variables se créent dans sa scène : **{N:Modifier sa scène}**, puis **{N:Nouvelle variable}** → **{N:De cette scène}**. Elles apparaissent ensuite dans **{N:VALEURS DE CET EXEMPLAIRE}** de chaque exemplaire.",
+    "Pour un exemplaire encore plus différent (autre image, autres nœuds) : copie sa scène avec **{N:Dupliquer la scène}**, change la copie, et pose ce nouveau prefab."]]]],
 
   ["h2", "Comment créer des copies d'un objet pendant le jeu ?", "creer-copies"],
   ["bloc", [["ul", [
@@ -294,14 +294,13 @@ T["en"] = {
   ["h2", "How do I give different values to each copy of a prefab?", "prefab-valeurs"],
   ["bloc", [["ul", [
     "In a prefab's Inspector, the **{N:VALEURS DE CET EXEMPLAIRE}** part lets you change the starting value of the variables **of its own scene**.",
-    "But Yop2D Next can't **create** these scene variables yet: this part only appears for a project imported from the old Yop2D that had some.",
-    "Meanwhile: for a really different copy (faster, other color), copy its scene with **{N:Dupliquer la scène}**, change the copy, and place this new prefab."]]]],
+    "These variables are created in its scene: **{N:Modifier sa scène}**, then **{N:Nouvelle variable}** → **{N:De cette scène}**. They then appear in **{N:VALEURS DE CET EXEMPLAIRE}** of each copy.",
+    "For an even more different copy (other image, other nodes): copy its scene with **{N:Dupliquer la scène}**, change the copy, and place this new prefab."]]]],
 
   ["h2", "How do I create copies of an object during the game?", "creer-copies"],
   ["bloc", [["ul", [
     "Place a **model** object (often hidden: **{N:Visible en jeu}** off), then choose one of these 4 nodes:",
     "**{N:Créer un objet}**: copies the object of the **{N:Objet}** line and places it at position X, Y. Handy to copy **{N:L'objet impliqué (l'objet touché)}**.",
-    "**{N:Créer une copie de l'objet}**: the same, but the model is chosen in **{N:Objet B}**. Example: a stone that falls at a random place, X = `random(0, 800)`.",
     "**{N:Faire apparaître une copie sur un objet}**: no X, Y. The copy of **{N:Objet B}** (the model) appears in the **middle** of object A (a cannon, a door), turned like it.",
     "**{N:Placer une copie d'une scène}**: copies a whole **scene** (a prefab) with its objects and its nodes, at X, Y. Remove them with **{N:Détruire les copies d'une scène}**."]],
    ["ul", [

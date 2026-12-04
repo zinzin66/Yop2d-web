@@ -115,8 +115,8 @@ T = {
   ["h2", "¿Cómo doy valores distintos a cada copia de un prefab?", "prefab-valeurs"],
   ["bloc", [["ul", [
     "En el Inspector de un prefab, la parte **{N:VALEURS DE CET EXEMPLAIRE}** te deja cambiar el valor de inicio de las variables **de su propia escena**.",
-    "Pero Yop2D Next todavía no puede **crear** estas variables de escena: esta parte solo sale en un proyecto importado del antiguo Yop2D que las tenía.",
-    "Mientras tanto: para una copia muy distinta (más rápida, de otro color), copia su escena con **{N:Dupliquer la scène}**, cambia la copia y pon este nuevo prefab."]]]],
+    "Estas variables se crean en su escena: **{N:Modifier sa scène}** y luego **{N:Nouvelle variable}** → **{N:De cette scène}**. Después aparecen en **{N:VALEURS DE CET EXEMPLAIRE}** de cada copia.",
+    "Para una copia aún más distinta (otra imagen, otros nodos): copia su escena con **{N:Dupliquer la scène}**, cambia la copia y pon este nuevo prefab."]]]],
 
   ["h2", "¿Cómo creo copias de un objeto durante el juego?", "creer-copies"],
   ["bloc", [["ul", [

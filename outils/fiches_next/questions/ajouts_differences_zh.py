@@ -50,10 +50,12 @@ T = {
     "**{N:Mettre le jeu en pause}**：场景会停下（移动、计时器、音乐），直到 **{N:Reprendre le jeu}**（或者换场景）。暂停按钮要放在 HUD 里。例如：暂停菜单，请看 [暂停菜单](guide:faire-pause)。",
     "**{N:Vitesse du jeu (ralenti)}**：整个游戏变慢或变快（1 = 正常，0.5 = 慢动作，2 = 快一倍），并且**一直保持**，直到你再设回 1，或者换场景为止。例如：英雄跳过大魔王时的慢动作。",
     "**{N:Arrêt sur image (impact)}**：让（差不多）整个游戏定住**很短的一会儿**，然后游戏**自己**继续。例如：敌人爆炸时停 0.06 秒，让这一击更有力。"]]]],
-  ["h2", "游戏变量还是对象的变量？", "variable-jeu-objet"],
+  ["h2", "游戏变量、场景变量还是对象变量？", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**游戏变量**（**{N:VARIABLES DU JEU}**，或者节点设置里的 **{N:Nouvelle variable…}**）：整个游戏**只有一个值**，从一个场景到下一个场景都会保留。例如：`score`、`vies`。",
+    "**场景变量**（**{N:Nouvelle variable}** → **{N:De cette scène}**）：只存在于这个场景中，**每次打开场景时都会恢复为初始值**。例如：这一关要打败的敌人数量。",
     "**对象的变量**：**每个对象都有自己的**，每个副本也有。例如：每个敌人的 `vie`（生命）。它要用节点来创建：**{N:Donner de la vie à l'objet}**（`vie`）、**{N:Modifier une statistique}**（名字随你取）或者 **{N:Donner les valeurs d'une ligne (tableau)}**。",
+    "不用节点创建：点一下对象，然后在检查器的 **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}**（名称、类型、初始值）。",
     "在公式里读取它：对象的名字、一个点，再加变量：`=ennemi.vie`，或者用 `=implique.vie` 表示相关对象（被碰到的对象）。",
     "要改它：用 **{N:Modifier une statistique}**；要检查它：用 **{N:Si la statistique…}**。也请看 [创建和使用变量](guide:faire-variable)。",
     "**{N:Ajouter à une variable}** 和 **{N:Modifier une variable}** 也能改它：在 **{N:Variable}** 列表里，从 **{N:Variables des objets (colonnes des tableaux…)}** 这一组中选它，并在 **{N:①  Sur quoi ?}** 里对准这个对象。"]]]],

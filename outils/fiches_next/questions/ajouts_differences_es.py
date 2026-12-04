@@ -50,10 +50,12 @@ T = {
     "**{N:Mettre le jeu en pause}**: la escena se para (movimientos, temporizadores, música) hasta **{N:Reprendre le jeu}** (o un cambio de escena). Los botones de pausa van en un HUD. Por ejemplo: un menú de pausa, mira [Un menú de pausa](guide:faire-pause).",
     "**{N:Vitesse du jeu (ralenti)}**: todo el juego va más lento o más rápido (1 = normal, 0.5 = cámara lenta, 2 = el doble de rápido) y **se queda así** hasta que vuelvas a poner 1, o hasta un cambio de escena. Por ejemplo: cámara lenta cuando el héroe salta por encima del jefe.",
     "**{N:Arrêt sur image (impact)}**: congela (casi) todo el juego un **momento muy corto**, y luego el juego sigue **solo**. Por ejemplo: 0.06 segundos cuando explota un enemigo, para que el golpe tenga más fuerza."]]]],
-  ["h2", "¿Variable del juego o variable del objeto?", "variable-jeu-objet"],
+  ["h2", "¿Variable del juego, de la escena o del objeto?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Variable del juego** (**{N:VARIABLES DU JEU}**, o **{N:Nouvelle variable…}** en los ajustes de un nodo): **un solo valor** para todo el juego, que se guarda de una escena a otra. Por ejemplo: `score`, `vies`.",
+    "**Variable de la escena** (**{N:Nouvelle variable}** → **{N:De cette scène}**): solo existe en esta escena y **vuelve a su valor inicial cada vez que se abre la escena**. Por ejemplo: el número de enemigos que vencer en este nivel.",
     "**Variable del objeto**: **cada objeto tiene la suya**, y cada copia también. Por ejemplo: la `vie` (vida) de cada enemigo. Se crea con un nodo: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (el nombre que quieras) o **{N:Donner les valeurs d'une ligne (tableau)}**.",
+    "Para crearla sin nodo: toca el objeto y luego, en el Inspector, **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}** (nombre, tipo, valor inicial).",
     "Para leerla en una fórmula: el nombre del objeto, un punto y luego la variable: `=ennemi.vie`, o `=implique.vie` para el objeto implicado (el objeto tocado).",
     "Para cambiarla: **{N:Modifier une statistique}**; para comprobarla: **{N:Si la statistique…}**. Mira también [Crear y usar una variable](guide:faire-variable).",
     "**{N:Ajouter à une variable}** y **{N:Modifier une variable}** también la cambian: en la lista **{N:Variable}**, elígela en el grupo **{N:Variables des objets (colonnes des tableaux…)}** y apunta al objeto en **{N:①  Sur quoi ?}**."]]]],

@@ -49,10 +49,12 @@ T = {
     "**{N:Mettre le jeu en pause}**: la scena si ferma (movimenti, timer, musica) fino a **{N:Reprendre le jeu}** (o a un cambio di scena). I pulsanti di pausa vanno in un HUD. Per esempio: un menu di pausa, guarda [Un menu di pausa](guide:faire-pause).",
     "**{N:Vitesse du jeu (ralenti)}**: tutto il gioco va più piano o più veloce (1 = normale, 0.5 = rallentatore, 2 = due volte più veloce) e **resta così** finché non rimetti 1, o fino a un cambio di scena. Per esempio: il rallentatore quando l'eroe salta sopra il boss.",
     "**{N:Arrêt sur image (impact)}**: blocca (quasi) tutto il gioco per un **attimo brevissimo**, poi il gioco riparte **da solo**. Per esempio: 0.06 secondi quando un nemico esplode, per dare più forza al colpo."]]]],
-  ["h2", "Variabile del gioco o variabile dell'oggetto?", "variable-jeu-objet"],
+  ["h2", "Variabile del gioco, della scena o dell'oggetto?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Variabile del gioco** (**{N:VARIABLES DU JEU}**, o **{N:Nouvelle variable…}** nelle impostazioni di un nodo): **un solo valore** per tutto il gioco, che resta da una scena all'altra. Per esempio: `score`, `vies`.",
+    "**Variabile della scena** (**{N:Nouvelle variable}** → **{N:De cette scène}**): esiste solo in questa scena e **torna al suo valore iniziale ogni volta che la scena si apre**. Per esempio: il numero di nemici da battere in questo livello.",
     "**Variabile dell'oggetto**: **ogni oggetto ha la sua**, e anche ogni copia. Per esempio: la vita (`vie`) di ogni nemico. Si crea con un nodo: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (il nome che vuoi) o **{N:Donner les valeurs d'une ligne (tableau)}**.",
+    "Per crearla senza nodo: tocca l'oggetto, poi nell'Ispettore **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}** (nome, tipo, valore iniziale).",
     "Per leggerla in una formula: il nome dell'oggetto, un punto, poi la variabile: `=ennemi.vie`, o `=implique.vie` per l'oggetto coinvolto (l'oggetto toccato).",
     "Per cambiarla: **{N:Modifier une statistique}**; per controllarla: **{N:Si la statistique…}**. Guarda anche [Creare e usare una variabile](guide:faire-variable).",
     "Anche **{N:Ajouter à une variable}** e **{N:Modifier une variable}** la cambiano: nella lista **{N:Variable}**, sceglila nel gruppo **{N:Variables des objets (colonnes des tableaux…)}** e punta all'oggetto in **{N:①  Sur quoi ?}**."]]]],
