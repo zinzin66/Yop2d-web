@@ -38,12 +38,14 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** ボタン → **{N:Outils}** → **{N:Style des dialogues}**。ノードの **だれが話す** のリストからも開けるよ：**{N:Style des dialogues…}**。",
     "できあいのスタイルを選ぼう：**{N:Romance}**、**{N:Moderne}**、**{N:Hologramme}**、**{N:Manga}**、**{N:Horreur}**、**{N:Médiéval}**、**{N:Pixel}**。",
-    "**{N:Place de la boîte}**（**{N:En bas}**、**{N:En haut}**、横、**{N:Grand récit}**）、文字の速さ、小さな声のピッという音…も決めて、**{N:Valider}** をタッチしよう。"]]]],
+    "**{N:Place de la boîte}**（**{N:En bas}**、**{N:En haut}**、横、**{N:Grand récit}**）、文字の速さ、小さな声のピッという音…も決めて、**{N:Valider}** をタッチしよう。",
+    "同じウィンドウのもっと下には：**{N:Mode SMS (téléphone)}**（大きさ、ふきだしの色）、**{N:Bandeau « Succès débloqué ! »}**（場所、時間、色）、**{N:Écran titre de l'histoire}**（タイトルの大きさと色）もあるよ。"]]]],
   ["h2", "SMS みたいな会話を作るには？", "conversation-sms"],
   ["bloc", [["ul", [
     "**{N:Mode SMS (conversation sur téléphone)}** ノード：「SMSにする（チャット）」と、メッセージを送ってくる人を選ぼう（スマホの上に名前と写真が出るよ）。",
     "そのあとは、**{N:Dire une phrase}** がどれも SMS のふきだしになって、**{N:Poser un choix}** の答えはスマホの下で選ぶよ。**{N:Narrateur (personne ne parle)}** は、まん中に小さな説明を書くよ（「きのうの夜 22:14」）。",
-    "いつもの会話ボックスにもどすには：同じノードで「会話ボックスにもどる」を選ぼう。"]]]],
+    "いつもの会話ボックスにもどすには：同じノードで「会話ボックスにもどる」を選ぼう。",
+    "電話の見た目（文字の大きさ、ふきだしの色）は、**{N:Style des dialogues}** の **{N:Mode SMS (téléphone)}** のところで決めるよ。"]]]],
   ["h2", "物語をいくつもの言語で書くには？", "histoire-langues"],
   ["bloc", [["ul", [
     "**いちばんかんたんなのは**：**セリフ** の中に、言語ごとに 1 行ずつ、[ ] にかこんだ言語のコードをつけて書こう（`[en] Hello!`）。[いくつもの言語の文章](guide:faire-langues) を見てね。",
@@ -56,9 +58,9 @@ T = {
     "ハートはセーブといっしょにのこるよ。かくすには：**{N:Style des dialogues}** で **{N:Cœurs d'amitié en haut à gauche}** のチェックを外そう。"]]]],
   ["h2", "実績を解除するには？", "succes"],
   ["bloc", [["ul", [
-    "**{N:Débloquer un succès}** ノード：実績の名前を書いて、画像を選ぼう（空っぽ = 星）。画面の上に **{N:Succès débloqué !}** の帯がすべりこんでくるよ。",
-    "帯はノードが動くたびに出るよ：プレイヤーが 1 回しか通らない場所におこう（ひみつの分かれ道のおわり、**{N:Terminer l'histoire}** のあと…）。",
-    "Yop2D Next には、まだ手に入れた実績ぜんぶのリストはないよ：いまは、プレイヤーには帯が見えるよ。"]]]],
+    "**{N:Débloquer un succès}** ノード：実績の名前、説明、ヒント（書きたければ）を書いて、画像を選ぼう（空っぽ = 星）。画面の上に **{N:Succès débloqué !}** の帯がすべりこんでくるよ。",
+    "公開したゲームでは、帯は実績ごとに **1 回だけ** 出るよ。**{N:Jouer}** でためすときは、見られるように毎回出るよ。",
+    "実績ぜんぶのリストは **{N:Fins et galerie}**（タイトル画面）の **{N:Succès}** のところにあるよ（たとえば 1 / 4）：手に入れた実績は説明が、まだのものは「? ? ?」とヒントが出るよ。"]]]],
   ["tip", "このノードはぜんぶ **Blueprint** の **{N:Histoire et dialogues}** のグループにあるよ。できあいの物語をためすなら、Yop2D Next で「はじめてのストーリー」ガイドを開いてね。"]
  ]
 }

@@ -19,7 +19,7 @@ T = {
   ["bloc", [["ul", [
    "Arraste o dedo a partir do **círculo da direita** de um nó (a saída dele) até o círculo **{N:Entrer}**, à esquerda do próximo nó. Aparece um fio: o 2º nó vai rodar depois do 1º.",
    "Uma saída tem **um fio só**: se você ligar ela em outro lugar, o fio antigo some. Para fazer várias coisas, coloque os nós um depois do outro, ou use **{N:Séquence}**.",
-   "Para cortar um fio: pegue a ponta dele, do lado do **{N:Entrer}**, e solte em um espaço vazio. Se a lista **{N:Et ensuite ?}** abrir, feche-a com ✕.",
+   "Para cortar um fio: puxe a ponta dele para fora do círculo **{N:Entrer}** onde está ligado e solte em um espaço vazio. Aparece a mensagem **{N:Fil coupé}**.",
    "Um nó que nenhum fio liga a um evento (como **{N:Au Démarrage}**) nunca roda."]]]],
 
   ["h2", "Por que alguns nós ficam em “{N:Nœuds 3D seulement}”?", "noeuds-3d"],
@@ -85,10 +85,10 @@ T = {
    "O nó segue a saída do primeiro caso que combinar: 1 = espada, 2 = arco, 3 = varinha. Se nenhum caso combinar, ele segue **{N:Aucun}**.",
    "Depois, ele continua pela última saída (“Depois”), seja qual for o caso."]]]],
 
-  ["h2", "Para que serve “{N:Cooldown}” (impedir que algo se repita rápido demais)?", "cooldown"],
+  ["h2", "Para que serve “{N:Pas plus d'une fois toutes les…}” (impedir que algo se repita rápido demais)?", "cooldown"],
   ["bloc", [["ul", [
    "Ele deixa uma ação passar **no máximo uma vez** a cada intervalo, em segundos. Perfeito para um tiro ou um pulo que não dá para repetir sem parar.",
-   "Exemplo: **{N:Au Clic sur Objet}** (botão de tiro) → **{N:Cooldown}** 0.5 → saída **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Exemplo: **{N:Au Clic sur Objet}** (botão de tiro) → **{N:Pas plus d'une fois toutes les…}** 0.5 → saída **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Cedo demais? O nó segue a outra saída (“Ainda não”): deixe vazia, ou toque um somzinho.",
    "Se você escolher um objeto em **{N:①  Sur quoi ?}**, cada objeto tem o seu próprio intervalo (cada inimigo atira no seu próprio ritmo). Veja também [Atirar](guide:faire-tirer)."]]]],
 

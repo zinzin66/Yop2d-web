@@ -44,12 +44,12 @@ T = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}** (Inchiostro **2500**). Quando il dito si alza, la linea diventa un vero oggetto fisico che cade e rotola.",
    "Impostazione « Il disegno… » su « Resta al suo posto (fisso) »: la linea diventa un ponte o un muro che non si muove.",
-   "Quando una linea è finita: evento **{N:Quand un dessin est terminé}**, Oggetto « # dessin » (il tag dei disegni). Il disegno è l'oggetto coinvolto. Se « # dessin » non è nella lista, dai il tag **dessin** a un piccolo oggetto nascosto (riga **{N:Tag (famille d'objets)}**).",
+   "Quando una linea è finita: evento **{N:Quand un dessin est terminé}**, Oggetto « # dessin » (il tag dei disegni). Il disegno è l'oggetto coinvolto. Se « # dessin » non è ancora nella lista, tocca **＋ {N:Écrire un tag…}** (l'ultima riga) e scrivi **dessin**.",
    "L'inchiostro che resta (in %) è nella variabile **encre**: **{N:À chaque image}** → **{N:Modifier Texte}** `=encre`. Per mettere via la matita: **{N:Dessiner au doigt}** con « Smetti di disegnare »."]]]],
   ["h2", "Come imposto la gravità di tutto il livello (sulla Luna)?", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**: Gravità verso il basso **20** % per la Luna (100 = normale, 0 = spazio, negativo = tutto cade verso l'alto). Una gravità verso destra fa un vento che soffia sempre.",
-   "Questo nodo cambia solo gli oggetti **{N:Physique réaliste}**. Un oggetto **{N:Tombe et rebondit}** ha la sua impostazione **{N:Gravité}** (**{N:Légère}**…) in **{N:⚙ Comportement de l'objet}**.",
+   "Vale per gli oggetti **{N:Physique réaliste}**, e anche per gli eroi e gli oggetti che cadono di **{N:⚙ Comportement de l'objet}** (**{N:Tombe et rebondit}**, **{N:Personnage de plateforme}**…), che in più tengono la loro impostazione **{N:Gravité}** (**{N:Légère}**…). Il vento (gravità verso destra) e la precisione contano solo per **{N:Physique réaliste}**.",
    "Un solo oggetto che galleggia (un palloncino): **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**, nelle impostazioni di **{N:Physique réaliste}**.",
    "In 3D: **{N:Gravité (3D)}** (30 % = sulla Luna). Per far saltare più in alto l'eroe di piattaforme: [Come cambio l'altezza del salto?](guide:faire-hauteur-saut)."]]]],
   ["h2", "A cosa servono Materiale, Peso, Rimbalzo e Presa?", "matiere-poids-rebond"],

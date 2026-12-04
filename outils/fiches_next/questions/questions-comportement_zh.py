@@ -27,9 +27,8 @@ T = {
     "一步一步来：[会动的平台](guide:faire-plateforme-mobile)。"]]]],
   ["h2", "怎样做一个能捡起来的东西？", "ramassable"],
   ["bloc", [["ul", [
-    "只勾 **{N:Ramassable}** 是不够的：在 Yop2D Next 里，是节点来负责捡东西。",
     "给这个对象一个标签（比如 **piece**），然后：**{N:Si objet touche Tag}**（你的主角，标签 **piece**）→ **{N:Détruire Objet}**（**{N:L'objet impliqué (l'objet touché)}**）→ **{N:Ajouter à Variable}**（分数，+1）。",
-    "想做背包：用 **{N:Ajouter à l'inventaire}**（一个 **{N:Liste d'inventaire}** 类型的变量），然后用 **{N:Visibilité}** 把对象藏起来，不要销毁它：**{N:Si dans l'inventaire}** 需要找到它。",
+    "想做背包：用 **{N:Ajouter à l'inventaire}**（一个 **{N:Liste d'inventaire}** 类型的变量），然后销毁这个对象，或者用 **{N:Visibilité}** 把它藏起来：两种情况下 **{N:Si dans l'inventaire}** 都能找到它。",
     "完整的例子：[显示分数](guide:faire-score)、[门和钥匙](guide:faire-cle-porte)。"]]]],
   ["h2", "怎样靠倾斜手机来玩？", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -69,9 +68,9 @@ T = {
   ["h2", "怎样在游戏中改变行为？", "changer-en-jeu"],
   ["bloc", [["ul", [
     "用 **{N:Changer le comportement}** 节点（分类 **{N:Mouvements & IA}**）。",
-    "它可以改 **{N:Comment il bouge}**（从 **{N:Décor}** 改成 **{N:Glissé avec le doigt}**）、**{N:Vitesse}**、**{N:Hauteur de saut}**、梯子和 **{N:Ramassable}**。**{N:(ne pas changer)}** 会保持原来的值。",
+    "它可以改 **{N:Comment il bouge}**（从 **{N:Décor}** 到 **{N:Glissé avec le doigt}**，还有 **{N:Ascenseur (va et vient)}** 和 **{N:Physique réaliste}**）、**{N:Vitesse}**、**{N:Hauteur de saut}** 和梯子。**{N:(ne pas changer)}** 会保持原来的值。",
     "例子：玩家拉下一个拉杆 → 箱子变成 **{N:Tombe et rebondit}**，然后掉下来。",
-    "它不能改 **{N:Commandes}**，也没有 **{N:Ascenseur (va et vient)}** 和 **{N:Physique réaliste}**。想让速度慢慢变化：用 **{N:La vitesse suit une variable (en %)}**（见上面）。"]]]],
+    "它也能改主角的 **{N:Commandes}**：**{N:Joystick}**、**{N:Boutons}** 或 **{N:Aucune}**（这时由节点来控制主角）。想让速度慢慢变化：用 **{N:La vitesse suit une variable (en %)}**（见上面）。"]]]],
   ["h2", "方向（4 个、等距视角、左 / 右）是做什么用的？", "directions"],
   ["bloc", [["ul", [
     "这是 **{N:Personnage vu de dessus}** 的一个设置，在 **{N:Directions}** 那一行。主角总是可以往所有方向走：这个选择决定它用哪些**动画**。",

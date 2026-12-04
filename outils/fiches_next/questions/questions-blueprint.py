@@ -22,7 +22,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Glisse le doigt depuis le **rond de droite** d'un nœud (sa sortie) jusqu'au rond **{N:Entrer}**, à gauche du nœud suivant. Un fil apparaît : le 2e nœud se lancera après le 1er.",
    "Une sortie n'a qu'**un seul fil** : si tu la relies ailleurs, l'ancien fil disparaît. Pour faire plusieurs choses, mets les nœuds à la suite, ou utilise **{N:Séquence}**.",
-   "Pour couper un fil : prends son bout, côté **{N:Entrer}**, et lâche-le dans le vide. Si la liste **{N:Et ensuite ?}** s'ouvre, ferme-la avec ✕.",
+   "Pour couper un fil : tire son bout hors du rond **{N:Entrer}** où il est branché, et lâche-le dans un endroit vide. Le message **{N:Fil coupé}** apparaît.",
    "Un nœud qu'aucun fil ne relie à un événement (comme **{N:Au Démarrage}**) ne se lance jamais."]]]],
 
   ["h2", "Pourquoi certains nœuds sont dans « {N:Nœuds 3D seulement} » ?", "noeuds-3d"],
@@ -88,10 +88,10 @@ T["fr"] = {
    "Le nœud suit la sortie du premier cas égal : 1 = épée, 2 = arc, 3 = baguette. Si aucun cas n'est égal, il suit **{N:Aucun}**.",
    "Après, il continue par sa dernière sortie (« Ensuite »), quel que soit le cas."]]]],
 
-  ["h2", "À quoi sert « {N:Cooldown} » (empêcher de répéter trop vite) ?", "cooldown"],
+  ["h2", "À quoi sert « {N:Pas plus d'une fois toutes les…} » (empêcher de répéter trop vite) ?", "cooldown"],
   ["bloc", [["ul", [
    "Il laisse passer une action **au plus une fois** par délai, en secondes. Parfait pour un tir ou un saut qu'on ne peut pas enchaîner.",
-   "Exemple : **{N:Au Clic sur Objet}** (bouton de tir) → **{N:Cooldown}** 0.5 → sortie **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Exemple : **{N:Au Clic sur Objet}** (bouton de tir) → **{N:Pas plus d'une fois toutes les…}** 0.5 → sortie **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Trop tôt ? Le nœud suit l'autre sortie (« Pas encore ») : laisse-la vide, ou joue un petit son.",
    "Si tu choisis un objet dans **{N:①  Sur quoi ?}**, chaque objet a son propre délai (chaque ennemi tire à son rythme). Voir aussi [Tirer](guide:faire-tirer)."]]]],
 
@@ -140,7 +140,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "Drag your finger from a node's **right circle** (its output) to the **{N:Entrer}** circle on the left of the next node. A wire appears: the 2nd node will run after the 1st.",
    "An output has **only one wire**: if you connect it somewhere else, the old wire goes away. To do several things, put the nodes one after another, or use **{N:Séquence}**.",
-   "To cut a wire: grab its end, on the **{N:Entrer}** side, and let go in an empty spot. If the **{N:Et ensuite ?}** list opens, close it with ✕.",
+   "To cut a wire: drag its end out of the **{N:Entrer}** circle it is plugged into, and let go in an empty spot. The message **{N:Fil coupé}** appears.",
    "A node that no wire connects to an event (like **{N:Au Démarrage}**) never runs."]]]],
 
   ["h2", "Why are some nodes in \"{N:Nœuds 3D seulement}\"?", "noeuds-3d"],
@@ -206,10 +206,10 @@ T["en"] = {
    "The node follows the output of the first matching case: 1 = sword, 2 = bow, 3 = wand. If no case matches, it follows **{N:Aucun}**.",
    "Afterwards, it goes on through its last output (\"Then\"), whatever the case."]]]],
 
-  ["h2", "What is \"{N:Cooldown}\" for (stop something repeating too fast)?", "cooldown"],
+  ["h2", "What is \"{N:Pas plus d'une fois toutes les…}\" for (stop something repeating too fast)?", "cooldown"],
   ["bloc", [["ul", [
    "It lets an action through **at most once** per delay, in seconds. Perfect for a shot or a jump that can't be spammed.",
-   "Example: **{N:Au Clic sur Objet}** (fire button) → **{N:Cooldown}** 0.5 → **{N:Prêt}** output → **{N:Tirer un objet}**.",
+   "Example: **{N:Au Clic sur Objet}** (fire button) → **{N:Pas plus d'une fois toutes les…}** 0.5 → **{N:Prêt}** output → **{N:Tirer un objet}**.",
    "Too soon? The node follows the other output (\"Not yet\"): leave it empty, or play a small sound.",
    "If you pick an object in **{N:①  Sur quoi ?}**, each object has its own delay (each enemy shoots at its own pace). See also [Shoot](guide:faire-tirer)."]]]],
 

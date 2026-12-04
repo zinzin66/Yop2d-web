@@ -87,7 +87,7 @@
     {
       "nom": "Aplicar datos (unidad, arma)",
       "schema": "<b>Entradas:</b> Objeto, Nombre en donnees.txt (ej. Caballero) &nbsp;→&nbsp; <b>Salidas:</b> Encontrado / No encontrado",
-      "role": "Da al objeto A todos los valores de una unidad o arma escritos en el archivo donnees.txt (Assets → Diálogos, o assets_ludexa/Textes/donnees.txt): vida, ataque, defensa, movimiento, alcance, precio… y sus tags. Basta una línea: «unite Caballero: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=caballeria pesado». Se reequilibra el juego editando el archivo, sin tocar los nodos. Salidas «Encontrado» / «No encontrado». El archivo también puede contener «arme Espada: attaque=5», «etat Veneno: duree=3, degats=2», «regle: lanza > caballeria = 150» (un atacante con tag lanza hace 150 % a un objetivo con tag caballeria, aplicado automáticamente por «Atacar») y las alturas de las casillas.",
+      "role": "Da al objeto A todos los valores de una unidad o de un arma: una fila con el mismo nombre en una tabla de datos (Objeto → Herramientas → Tablas de datos; columnas Vie (vida), Attaque (ataque), Défense (defensa)… y una columna Tags), o el archivo donnees.txt de un proyecto del antiguo Yop2D («unite Caballero: vie=12, attaque=5, tags=caballeria pesado»). Se cambia el equilibrio del juego modificando la tabla, sin tocar los nodos. Salidas «Encontrado» / «No encontrado».",
       "exemple": "al empezar la partida, para cada héroe: Aplicar datos «Caballero»."
     },
     {
@@ -188,7 +188,7 @@
     {
       "nom": "Elegir un objetivo",
       "schema": "<b>Entradas:</b> Objeto, Etiquetas de los objetivos posibles (separadas por comas), ¿Qué objetivo elegir?, Alcance en casillas (0 = sin límite; p. ej. =monstruo.portee), Alcance mínimo (0 = ninguno), Forma del alcance, Mis posiciones (columna,fila; p. ej. 2,1 ; -2,1), Estadística (para las reglas «estadística», p. ej. defense), Alcance en píxeles, en círculo (0 = usar el alcance en casillas) &nbsp;→&nbsp; <b>Salidas:</b> Objetivo encontrado / Ningún objetivo",
-      "role": "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta.",
+      "role": "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta. Un objeto oculto (un modelo puesto fuera de la pantalla…) nunca se elige.",
       "exemple": "un monstruo: «Elegir un objetivo» (tag «heroe», la más cercana), luego «Atacar» en «Objetivo encontrado»."
     },
     {

@@ -39,12 +39,14 @@ T["fr"] = {
   ["bloc", [["ul", [
     "Bouton **{N:Objet}** → **{N:Outils}** → **{N:Style des dialogues}**. Tu peux aussi l'ouvrir depuis la liste **Qui parle** d'un nœud : **{N:Style des dialogues…}**.",
     "Choisis un style tout prêt : **{N:Romance}**, **{N:Moderne}**, **{N:Hologramme}**, **{N:Manga}**, **{N:Horreur}**, **{N:Médiéval}** ou **{N:Pixel}**.",
-    "Règle aussi la **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, sur un côté ou **{N:Grand récit}**), la vitesse des lettres, les petits bips de voix… puis touche **{N:Valider}**."]]]],
+    "Règle aussi la **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, sur un côté ou **{N:Grand récit}**), la vitesse des lettres, les petits bips de voix… puis touche **{N:Valider}**.",
+    "Plus bas dans la même fenêtre : **{N:Mode SMS (téléphone)}** (taille, couleurs des bulles), **{N:Bandeau « Succès débloqué ! »}** (place, durée, couleur) et **{N:Écran titre de l'histoire}** (taille et couleur du titre)."]]]],
   ["h2", "Comment faire une conversation façon SMS ?", "conversation-sms"],
   ["bloc", [["ul", [
     "Nœud **{N:Mode SMS (conversation sur téléphone)}** : choisis « Activer les SMS (conversation) » et la personne qui t'écrit (son nom et sa photo s'affichent en haut du téléphone).",
     "Ensuite, chaque **{N:Dire une phrase}** devient une bulle de SMS, et les réponses de **{N:Poser un choix}** se choisissent en bas du téléphone. Le **{N:Narrateur (personne ne parle)}** écrit une petite légende au milieu (« Hier soir, 22:14 »).",
-    "Pour revenir à la boîte de dialogue habituelle : le même nœud avec « Revenir à la boîte de dialogue »."]]]],
+    "Pour revenir à la boîte de dialogue habituelle : le même nœud avec « Revenir à la boîte de dialogue ».",
+    "L'allure du téléphone (taille du texte, couleurs des bulles) se règle dans **{N:Style des dialogues}**, partie **{N:Mode SMS (téléphone)}**."]]]],
   ["h2", "Comment écrire mon histoire en plusieurs langues ?", "histoire-langues"],
   ["bloc", [["ul", [
     "**Le plus simple** : dans **La phrase**, ajoute une ligne par langue, avec son code entre crochets (`[en] Hello!`). Voir [Écrire un texte en plusieurs langues](guide:faire-langues).",
@@ -57,9 +59,9 @@ T["fr"] = {
     "Les cœurs sont gardés avec la partie sauvegardée. Pour les cacher : décoche **{N:Cœurs d'amitié en haut à gauche}** dans **{N:Style des dialogues}**."]]]],
   ["h2", "Comment débloquer un succès ?", "succes"],
   ["bloc", [["ul", [
-    "Nœud **{N:Débloquer un succès}** : écris le nom du succès et choisis une image (vide = une étoile). Un bandeau **{N:Succès débloqué !}** glisse en haut de l'écran.",
-    "Le bandeau s'affiche chaque fois que le nœud est joué : place-le là où le joueur ne passe qu'une fois (la fin d'une branche secrète, après **{N:Terminer l'histoire}**…).",
-    "Yop2D Next ne montre pas encore la liste de tous les succès gagnés : pour l'instant, le joueur voit le bandeau."]]]],
+    "Nœud **{N:Débloquer un succès}** : écris le nom du succès, une description et un indice (si tu veux), et choisis une image (vide = une étoile). Un bandeau **{N:Succès débloqué !}** glisse en haut de l'écran.",
+    "Dans le jeu publié, le bandeau ne s'affiche qu'**une seule fois** par succès. Quand tu essaies avec **{N:Jouer}**, il s'affiche à chaque fois, pour que tu le voies.",
+    "La liste de tous les succès est dans **{N:Fins et galerie}** (écran titre), partie **{N:Succès}** (par exemple 1 / 4) : un succès gagné montre sa description, un succès pas encore gagné montre « ? ? ? » et son indice."]]]],
   ["tip", "Tous ces nœuds sont dans le **Blueprint**, catégorie **{N:Histoire et dialogues}**. Pour essayer une histoire toute faite, ouvre le guide « Ma première histoire » dans Yop2D Next."]
  ]
 }
@@ -102,12 +104,14 @@ T["en"] = {
   ["bloc", [["ul", [
     "**{N:Objet}** button → **{N:Outils}** → **{N:Style des dialogues}**. You can also open it from the **Who speaks** list of a node: **{N:Style des dialogues…}**.",
     "Choose a ready-made style: **{N:Romance}**, **{N:Moderne}**, **{N:Hologramme}**, **{N:Manga}**, **{N:Horreur}**, **{N:Médiéval}** or **{N:Pixel}**.",
-    "Also set the **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, on one side or **{N:Grand récit}**), the speed of the letters, the little voice beeps… then tap **{N:Valider}**."]]]],
+    "Also set the **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, on one side or **{N:Grand récit}**), the speed of the letters, the little voice beeps… then tap **{N:Valider}**.",
+    "Further down in the same window: **{N:Mode SMS (téléphone)}** (size, bubble colors), **{N:Bandeau « Succès débloqué ! »}** (place, duration, color) and **{N:Écran titre de l'histoire}** (title size and color)."]]]],
   ["h2", "How do I make a conversation that looks like text messages?", "conversation-sms"],
   ["bloc", [["ul", [
     "**{N:Mode SMS (conversation sur téléphone)}** node: choose \"Turn text messages on (chat)\" and the person who writes to you (their name and photo appear at the top of the phone).",
     "After that, each **{N:Dire une phrase}** becomes a text bubble, and the answers of **{N:Poser un choix}** are picked at the bottom of the phone. The **{N:Narrateur (personne ne parle)}** writes a small caption in the middle (\"Last night, 22:14\").",
-    "To go back to the usual dialogue box: the same node with \"Back to the dialogue box\"."]]]],
+    "To go back to the usual dialogue box: the same node with \"Back to the dialogue box\".",
+    "The look of the phone (text size, bubble colors) is set in **{N:Style des dialogues}**, **{N:Mode SMS (téléphone)}** part."]]]],
   ["h2", "How do I write my story in several languages?", "histoire-langues"],
   ["bloc", [["ul", [
     "**The easiest way**: in **The line**, add one line per language, with its code in square brackets (`[en] Hello!`). See [Write a text in several languages](guide:faire-langues).",
@@ -120,9 +124,9 @@ T["en"] = {
     "The hearts are kept with the saved game. To hide them: untick **{N:Cœurs d'amitié en haut à gauche}** in **{N:Style des dialogues}**."]]]],
   ["h2", "How do I unlock an achievement?", "succes"],
   ["bloc", [["ul", [
-    "**{N:Débloquer un succès}** node: write the name of the achievement and choose a picture (empty = a star). A **{N:Succès débloqué !}** banner slides in at the top of the screen.",
-    "The banner shows every time the node runs: put it where the player goes only once (the end of a secret branch, after **{N:Terminer l'histoire}**…).",
-    "Yop2D Next does not show the list of all the achievements won yet: for now, the player sees the banner."]]]],
+    "**{N:Débloquer un succès}** node: write the name of the achievement, a description and a hint (if you want), and choose a picture (empty = a star). A **{N:Succès débloqué !}** banner slides in at the top of the screen.",
+    "In the published game, the banner shows **only once** per achievement. When you try it with **{N:Jouer}**, it shows every time, so you can see it.",
+    "The list of all the achievements is in **{N:Fins et galerie}** (title screen), **{N:Succès}** part (for example 1 / 4): an achievement won shows its description, one not won yet shows “? ? ?” and its hint."]]]],
   ["tip", "All these nodes are in the **Blueprint**, category **{N:Histoire et dialogues}**. To try a ready-made story, open the \"My first story\" guide in Yop2D Next."]
  ]
 }

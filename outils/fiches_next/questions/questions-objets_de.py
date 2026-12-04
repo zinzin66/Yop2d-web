@@ -76,7 +76,7 @@ T = {
   ["h2", "Wie gebe ich einem Objekt Lebenspunkte?", "points-de-vie"],
   ["bloc", [["ul", [
     "**In 3D**: Inspektor, Teil **{N:Vie}** → **{N:Points de vie (0 = aucun)}**. **{N:Au-dessus de lui (pendant le jeu)}** kann seine **{N:Barre de vie}**, **{N:Son nom}** oder **{N:Son nom et sa barre de vie}** zeigen. Der Knoten **{N:Enlever des points de vie}** zieht welche ab; bei null startet **{N:Quand un objet n'a plus de vie}** und das Objekt verschwindet.",
-    "**In 2D**: Diese Zeile gibt es im Inspektor nicht. Benutze am Anfang **{N:Donner de la vie à l'objet}**, dann bei jedem Treffer **{N:Infliger des dégâts}** (Ausgänge „noch am Leben“ und „kein Leben mehr“) und **{N:Soigner}** für einen Heiltrank.",
+    "**In 2D**: Diese Zeile gibt es im Inspektor nicht. Benutze am Anfang **{N:Donner de la vie à l'objet}**, dann bei jedem Treffer **{N:Infliger des dégâts}** (Ausgänge „noch am Leben“ und „kein Leben mehr“) und **{N:Soigner}** für einen Heiltrank. **{N:Enlever des points de vie}** funktioniert auch mit diesem Leben. Es gibt nur ein Leben: Fällt es auf null, startet auch **{N:Quand un objet n'a plus de vie}** (auch mit **{N:Infliger des dégâts}** oder **{N:Zone de coup (combat)}**).",
     "Für das Leben des **Helden** mit einer Leiste auf dem Bildschirm: [Eine Lebensleiste machen](guide:faire-barre-vie) oder [3 Leben](guide:faire-vies)."]]]],
 
   ["h2", "Wie gebe ich einem Objekt ein Geräusch (Wasserfall, Feuer)?", "son-objet"],
@@ -102,7 +102,7 @@ T = {
   ["bloc", [["ul", [
     "Eine **Wand** oder ein **Gehege** in der Form, die du willst (ein Hügel, eine Höhle, das Ufer eines Sees). **{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
     "Zieh die Kreise, um die Form zu ändern; tippe auf den kleinen Kreis zwischen zwei Punkten, um einen hinzuzufügen. Schalte **{N:Déplacer}** in der oberen Leiste aus, um die Kreise zu sehen.",
-    "Der Modus-Knopf wechselt zwischen **{N:Mode : interdit d'entrer (mur)}** und **{N:Mode : interdit de sortir (enclos)}**. Der Held und die Gegner halten sich an die Grenze.",
+    "Der Modus-Knopf wechselt zwischen **{N:Mode : interdit d'entrer (mur)}** und **{N:Mode : interdit de sortir (enclos)}**. Der Held und die Gegner halten sich an die Grenze. Man kann auch darauf landen und laufen, wie auf einem Boden (ein Hügel); **{N:Patrouille (va-et-vient)}** kehrt an ihrem Rand um, statt herunterzufallen.",
     "Sie ist im Spiel unsichtbar. Um daraus einen Boden zu machen, den man sieht: **{N:Terrain : invisible en jeu  (touche pour le remplir)}**."]]]],
 
   ["h2", "Was ist ein Prefab?", "prefab"],
@@ -146,7 +146,7 @@ T = {
   ["h2", "Wie ändere ich die Farbe eines Objekts im Spiel?", "changer-couleur"],
   ["bloc", [["ul", [
     "Eine **Form** (Quadrat, Kreis), ein **Text** oder ein Knopf: Knoten **{N:Modifier Couleur}**. Schreib einen Namen (red, green, blue, yellow, black, white…) oder einen Code wie `#FF8800`.",
-    "Ein **Bild**: **{N:Modifier Couleur}** ändert seine Farben nicht. Benutze **{N:Filtre Couleur}** (schwarz-weiß, Sepia, umgekehrt; „None“, um zurückzugehen) oder **{N:Couleur d'équipe (remplace le rose du dessin)}**, um einen Teil der Zeichnung einzufärben.",
+    "Ein **Bild**: **{N:Modifier Couleur}** tönt es in der gewählten Farbe (weiß = seine echten Farben). Benutze **{N:Filtre Couleur}** (schwarz-weiß, Sepia, umgekehrt; „None“, um zurückzugehen) oder **{N:Couleur d'équipe (remplace le rose du dessin)}**, um einen Teil der Zeichnung einzufärben.",
     "Um es durchsichtig zu machen: **{N:Fondu}** oder **{N:Transparence}**."]]]],
 
   ["h2", "Wie lasse ich ein Objekt blinken (wenn es getroffen wird)?", "clignoter"],
@@ -158,7 +158,7 @@ T = {
   ["h2", "Wie spiegle ich ein Bild (nach links schauen)?", "retourner-image"],
   ["bloc", [["ul", [
     "Eine **Figur**, die sich mit **{N:⚙ Comportement de l'objet}** bewegt (**{N:Personnage de plateforme}**, **{N:Patrouille (va-et-vient)}**, **{N:Personnage vu de dessus}**), dreht sich **von selbst** um. Sag nur, wohin deine Zeichnung schaut: **{N:Son image regarde}** **{N:à gauche}** oder **{N:à droite}**.",
-    "Sonst: Knoten **{N:Effet Miroir / Inverser}** (Waagerecht = links / rechts, Senkrecht = oben / unten). Achtung: **Jedes Mal**, wenn er läuft, wird das Bild gespiegelt; zweimal = zurück zum Anfang.",
+    "Sonst: Knoten **{N:Effet Miroir / Inverser}** (Waagerecht = links / rechts, Senkrecht = oben / unten). Einstellung **{N:Sens}**: „Umkehren (wechselt jedes Mal)“ spiegelt das Bild bei jedem Durchlauf (zweimal = zurück zum Anfang); „Gespiegelt“ dreht es immer andersherum; „Normal herum“ stellt es wieder wie am Anfang.",
     "Um eine genaue Seite zu wählen, **{N:Modifier une propriété}**: die waagerechte Größe auf -1 (gespiegelt) oder auf 1 (normal)."]]]],
 
   ["h2", "Wie lasse ich ein Objekt ohne Pause drehen?", "tourner-continu"],
@@ -169,7 +169,7 @@ T = {
 
   ["h2", "Wie hänge ich im Spiel ein Objekt an ein anderes?", "accrocher"],
   ["bloc", [["ul", [
-    "Damit ein Objekt einem anderen **folgt**: **{N:Lier deux objets}** (A = das, das folgt, B = das, dem es folgt). Das ist das **{N:Objet Parent}** aus dem Inspektor, aber während des Spiels.",
+    "Damit ein Objekt einem anderen **folgt**: **{N:Lier deux objets}** (A = das, das folgt, B = das, dem es folgt). Das ist das **{N:Objet Parent}** aus dem Inspektor, aber während des Spiels. A folgt B, wenn B sich bewegt **und wenn es sich dreht**. Zum Loslassen: derselbe Knoten, Einstellung **Aktion** = „Lösen: A folgt niemandem mehr“.",
     "Mit **Physik** (Pendel, Brücke, Seil, Auto): **{N:Relier deux objets}** in 2D (beide Objekte haben das Physik-Verhalten), **{N:Attacher deux objets (3D)}** in 3D; **{N:Couper une liaison}** oder **{N:Détacher (3D)}** zum Lösen.",
     "**In 3D**, ein Schwert oder eine Fackel in der Hand einer animierten Figur: **{N:Accrocher à une main (3D)}**."]]]],
 

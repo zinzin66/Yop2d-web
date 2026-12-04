@@ -30,7 +30,7 @@ T = {
     "Um ihren Wert während des Spiels zu beobachten: **{N:Noter dans le journal (pour déboguer)}**, dann **{N:Menu}** → **{N:Journal}**."]]]],
   ["h2", "Mein Gegner fällt ins Leere", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "Gib ihm das Verhalten **{N:Patrouille (va-et-vient)}** (Knopf **{N:⚙ Comportement de l'objet}**): Er kehrt am Rand seines Bodens und an einer Wand von selbst um.",
+    "Gib ihm das Verhalten **{N:Patrouille (va-et-vient)}** (Knopf **{N:⚙ Comportement de l'objet}**): Er kehrt am Rand seines Bodens und an einer Wand von selbst um. Das klappt auch auf einer **{N:Zone à plusieurs points}**.",
     "Er findet den Rand auf Objekten mit **{N:Sol / mur}**: Stell ihn auf eine Plattform, die dieses Verhalten hat.",
     "Stell ihn von Anfang an **auf seinen Boden**: In der Luft läuft er erst los, wenn er gelandet ist.",
     "Ein Gegner, der von Knoten bewegt wird (**{N:Avancer en continu}**, **{N:Pousser objet}**, **{N:Glisser vers}**…), achtet nicht auf das Leere: Er fällt. Knoten haben Vorrang vor dem Verhalten.",
@@ -81,9 +81,9 @@ T = {
     "Sehr schnelles Objekt (Kugel, Kanonenkugel): Hake in **{N:⚙ Comportement de l'objet}** das Feld **{N:Objet très rapide (ne traverse jamais un mur fin)}** an.",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** darf nicht angehakt sein.",
     "**{N:Déplacer Objet}** und **{N:Glisser vers}** setzen das Objekt hin, wo sie wollen, sogar in eine Wand. Um es vorwärts zu bewegen und dabei Wände zu beachten: **{N:Pousser (force physique)}**."]]]],
-  ["h2", "Meine Kopien haben alle denselben Namen", "copies-meme-nom"],
+  ["h2", "Ich kann eine Kopie nicht anvisieren", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "Eine Kopie bekommt den Namen ihrer Vorlage, danach „_clone_“ und eine Zahl, die von der Uhrzeit abhängt: Zwei Kopien, die im selben Moment entstehen (in derselben Schleife), können **genau denselben Namen** haben.",
+    "Eine Kopie bekommt den Namen ihrer Vorlage, danach „_clone_“ und eine Nummer: Jede Kopie hat einen anderen Namen, aber du kennst ihn vorher nicht.",
     "Ziele nicht mit ihrem Namen auf eine Kopie. Ziele über ihren **Tag** (Kopien behalten den Tag der Vorlage): **{N:Tags (tous les objets de ce tag)}**.",
     "Gleich nach **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** oder **{N:Générer un clone (Spawner)}** kann der nächste Knoten **{N:L'objet impliqué (l'objet touché)}** treffen: Das ist die Kopie, die gerade erschienen ist.",
     "Um nacheinander auf jede Kopie zu wirken: **{N:Pour chaque objet (d'un tag)}**."]]]],

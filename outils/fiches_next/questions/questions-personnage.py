@@ -18,7 +18,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}** : un bouton rond, comme sur une manette. Nomme-le, par exemple **tir**.",
     "Dans le **{N:Blueprint}** : **{N:Au Clic sur Objet}** (Objet **tir**) → ce que tu veux : **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "Pour tirer tant que le doigt reste dessus : **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0.3 seconde) → **{N:Tirer un objet}**.",
+    "Pour tirer tant que le doigt reste dessus : **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0.3 seconde) → **{N:Tirer un objet}**.",
     "Pour sauter, pas besoin de nœud : [Sauter avec un bouton](guide:faire-sauter-bouton). Pour tirer : [Tirer un projectile](guide:faire-tirer)."]]]],
   ["h2", "Comment faire courir le héros quand on garde le doigt sur un bouton ?", "courir"],
   ["bloc", [["ol", [
@@ -74,7 +74,7 @@ T["fr"] = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Un drapeau avec le tag **drapeau** : **{N:Si objet touche Tag}** (heros, drapeau) → les deux mêmes **{N:Modifier Variable}**.",
     "Une **{N:Zone}** tout en bas du niveau, avec le tag **vide** : **{N:Si objet touche Tag}** (heros, vide) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "En 3D, c'est tout prêt : pose un **{N:Point de passage}** (panneau **{N:Objets}** → **{N:Formes}**) et choisis **{N:Vide autour des sols}** dans **{N:Réglages de la scène 3D}**. Le héros qui tombe y revient tout seul, et **{N:Quand le héros tombe}** se lance."]]]],
+    "En 3D, c'est tout prêt : pose un **{N:Point de passage}** (**{N:Objet}** → **{N:Formes 3D}**) et choisis **{N:Vide autour des sols}** dans **{N:Réglages de la scène 3D}**. Le héros qui tombe y revient tout seul, et **{N:Quand le héros tombe}** se lance."]]]],
   ["h2", "Comment faire un trampoline qui fait sauter très haut ?", "trampoline"],
   ["bloc", [["ul", [
     "Pose le trampoline, donne-lui le tag **trampoline** et le comportement **{N:Sol / mur}** : le héros se pose dessus.",
@@ -102,7 +102,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**: a round button, like on a gamepad. Name it, for example **shoot**.",
     "In the **{N:Blueprint}**: **{N:Au Clic sur Objet}** (Object **shoot**) → whatever you want: **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "To keep shooting while the finger stays on it: **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0.3 second) → **{N:Tirer un objet}**.",
+    "To keep shooting while the finger stays on it: **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0.3 second) → **{N:Tirer un objet}**.",
     "To jump, no node needed: [Jumping with a button](guide:faire-sauter-bouton). To shoot: [Shooting a projectile](guide:faire-tirer)."]]]],
   ["h2", "How do I make the hero run while a button is held?", "courir"],
   ["bloc", [["ol", [
@@ -158,7 +158,7 @@ T["en"] = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "A flag with the tag **flag**: **{N:Si objet touche Tag}** (heros, flag) → the same two **{N:Modifier Variable}**.",
     "A **{N:Zone}** at the very bottom of the level, with the tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "In 3D, it is ready-made: place a **{N:Point de passage}** (**{N:Objets}** panel → **{N:Formes}**) and choose **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. A hero who falls comes back there by itself, and **{N:Quand le héros tombe}** starts."]]]],
+    "In 3D, it is ready-made: place a **{N:Point de passage}** (**{N:Objet}** → **{N:Formes 3D}**) and choose **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. A hero who falls comes back there by itself, and **{N:Quand le héros tombe}** starts."]]]],
   ["h2", "How do I make a trampoline that sends the hero very high?", "trampoline"],
   ["bloc", [["ul", [
     "Place the trampoline, give it the tag **trampoline** and the **{N:Sol / mur}** behaviour: the hero lands on it.",

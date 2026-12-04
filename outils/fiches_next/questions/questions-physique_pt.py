@@ -45,12 +45,12 @@ T = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}** (Tinta **2500**). Quando o dedo sai, a linha vira um objeto de física de verdade, que cai e rola.",
    "O ajuste “O desenho…” em “Fica no lugar (fixo)”: a linha vira uma ponte ou uma parede que não se mexe.",
-   "Quando uma linha termina: evento **{N:Quand un dessin est terminé}**, Objeto “# dessin” (a tag dos desenhos). O desenho é o objeto envolvido. Se “# dessin” não estiver na lista, dê a tag **dessin** a um objeto pequeno escondido (linha **{N:Tag (famille d'objets)}**).",
+   "Quando uma linha termina: evento **{N:Quand un dessin est terminé}**, Objeto “# dessin” (a tag dos desenhos). O desenho é o objeto envolvido. Se “# dessin” ainda não estiver na lista, toque em **＋ {N:Écrire un tag…}** (a última linha) e escreva **dessin**.",
    "A tinta que sobra (em %) fica na variável **encre**: **{N:À chaque image}** → **{N:Modifier Texte}** `=encre`. Para guardar o lápis: **{N:Dessiner au doigt}** com “Parar de desenhar”."]]]],
   ["h2", "Como ajusto a gravidade da fase inteira (na Lua)?", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**: Gravidade para baixo **20** % para a Lua (100 = normal, 0 = espaço, negativo = tudo cai para cima). Uma gravidade para a direita faz um vento que sopra o tempo todo.",
-   "Esse nó só muda os objetos **{N:Physique réaliste}**. Um objeto **{N:Tombe et rebondit}** tem o seu próprio ajuste **{N:Gravité}** (**{N:Légère}**…) em **{N:⚙ Comportement de l'objet}**.",
+   "Vale para os objetos **{N:Physique réaliste}**, e também para os heróis e os objetos que caem de **{N:⚙ Comportement de l'objet}** (**{N:Tombe et rebondit}**, **{N:Personnage de plateforme}**…), que ainda guardam o seu próprio ajuste **{N:Gravité}** (**{N:Légère}**…). O vento (gravidade para a direita) e a precisão só contam para **{N:Physique réaliste}**.",
    "Só um objeto que flutua (um balão): **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**, nos ajustes de **{N:Physique réaliste}**.",
    "Em 3D: **{N:Gravité (3D)}** (30 % = na Lua). Para o herói de plataforma pular mais alto: [Como mudo a altura do pulo?](guide:faire-hauteur-saut)."]]]],
   ["h2", "Para que servem Material, Peso, Quique e Aderência?", "matiere-poids-rebond"],

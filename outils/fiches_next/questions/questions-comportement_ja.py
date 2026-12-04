@@ -31,9 +31,8 @@ T = {
 
   ["h2", "ひろえるものを作るには？", "ramassable"],
   ["bloc", [["ul", [
-    "**{N:Ramassable}** のチェックだけではたりないよ：Yop2D Next では、ひろうのはノードの仕事だよ。",
     "オブジェクトにタグをつけて（たとえば **piece**）、それから：**{N:Si objet touche Tag}**（主人公、タグ **piece**）→ **{N:Détruire Objet}**（**{N:L'objet impliqué (l'objet touché)}**）→ **{N:Ajouter à Variable}**（スコア、+1）。",
-    "持ちもの（インベントリ）にするなら：**{N:Ajouter à l'inventaire}**（タイプが **{N:Liste d'inventaire}** の変数）、それからオブジェクトを消さずに **{N:Visibilité}** でかくしてね：**{N:Si dans l'inventaire}** がそれを見つけられるようにするためだよ。",
+    "持ちもの（インベントリ）にするなら：**{N:Ajouter à l'inventaire}**（タイプが **{N:Liste d'inventaire}** の変数）、それからオブジェクトを消すか、**{N:Visibilité}** でかくしてね：どちらでも **{N:Si dans l'inventaire}** はちゃんと見つけるよ。",
     "ぜんぶ入ったれい：[スコアを見せる](guide:faire-score)、[ドアとカギ](guide:faire-cle-porte)。"]]]],
 
   ["h2", "スマホをかたむけてあそぶには？", "pencher-telephone"],
@@ -80,9 +79,9 @@ T = {
   ["h2", "ゲームのとちゅうで動き方を変えるには？", "changer-en-jeu"],
   ["bloc", [["ul", [
     "**{N:Changer le comportement}** ノード（なかま **{N:Mouvements & IA}**）だよ。",
-    "**{N:Comment il bouge}**（**{N:Décor}** から **{N:Glissé avec le doigt}** まで）、**{N:Vitesse}**、**{N:Hauteur de saut}**、はしご、**{N:Ramassable}** を変えられるよ。**{N:(ne pas changer)}** はそのままにするよ。",
+    "**{N:Comment il bouge}**（**{N:Décor}** から **{N:Glissé avec le doigt}** まで、それに **{N:Ascenseur (va et vient)}** と **{N:Physique réaliste}** も）、**{N:Vitesse}**、**{N:Hauteur de saut}**、はしごを変えられるよ。**{N:(ne pas changer)}** はそのままにするよ。",
     "れい：プレイヤーがレバーを引く → 箱が **{N:Tombe et rebondit}** になって落ちる。",
-    "**{N:Commandes}** は変えられないし、**{N:Ascenseur (va et vient)}** も **{N:Physique réaliste}** もえらべないよ。はやさをなめらかに変えるなら：**{N:La vitesse suit une variable (en %)}**（上を見てね）。"]]]],
+    "主人公の **{N:Commandes}** も変えられるよ：**{N:Joystick}**、**{N:Boutons}**、**{N:Aucune}**（このときはノードが主人公を動かすよ）。はやさをなめらかに変えるなら：**{N:La vitesse suit une variable (en %)}**（上を見てね）。"]]]],
 
   ["h2", "向き（4、ななめから見た画面、左 / 右）は何のため？", "directions"],
   ["bloc", [["ul", [

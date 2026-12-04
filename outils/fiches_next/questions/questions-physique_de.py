@@ -44,12 +44,12 @@ T = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}** (Tinte **2500**). Wenn der Finger loslässt, wird die Linie ein echtes Physik-Objekt, das fällt und rollt.",
    "Einstellung „Die Zeichnung…“ auf „Bleibt an Ort und Stelle (fest)“: Die Linie wird eine Brücke oder eine Wand, die sich nicht bewegt.",
-   "Wenn eine Linie fertig ist: Ereignis **{N:Quand un dessin est terminé}**, Objekt „# dessin“ (der Tag der Zeichnungen). Die Zeichnung ist das beteiligte Objekt. Wenn „# dessin“ nicht in der Liste ist, gib einem kleinen versteckten Objekt den Tag **dessin** (Zeile **{N:Tag (famille d'objets)}**).",
+   "Wenn eine Linie fertig ist: Ereignis **{N:Quand un dessin est terminé}**, Objekt „# dessin“ (der Tag der Zeichnungen). Die Zeichnung ist das beteiligte Objekt. Wenn „# dessin“ noch nicht in der Liste ist, tippe auf **＋ {N:Écrire un tag…}** (die letzte Zeile) und schreib **dessin**.",
    "Die übrige Tinte (in %) steht in der Variable **encre**: **{N:À chaque image}** → **{N:Modifier Texte}** `=encre`. Um den Stift wegzulegen: **{N:Dessiner au doigt}** mit „Zeichnen beenden“."]]]],
   ["h2", "Wie stelle ich die Schwerkraft des ganzen Levels ein (auf dem Mond)?", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**: Schwerkraft nach unten **20** % für den Mond (100 = normal, 0 = Weltraum, negativ = alles fällt nach oben). Schwerkraft nach rechts macht einen Wind, der die ganze Zeit weht.",
-   "Dieser Knoten ändert nur Objekte mit **{N:Physique réaliste}**. Ein Objekt mit **{N:Tombe et rebondit}** hat seine eigene Einstellung **{N:Gravité}** (**{N:Légère}**…) in **{N:⚙ Comportement de l'objet}**.",
+   "Er gilt für Objekte mit **{N:Physique réaliste}** und auch für Helden und fallende Objekte aus **{N:⚙ Comportement de l'objet}** (**{N:Tombe et rebondit}**, **{N:Personnage de plateforme}**…), die zusätzlich ihre eigene Einstellung **{N:Gravité}** (**{N:Légère}**…) behalten. Der Wind (Schwerkraft nach rechts) und die Genauigkeit zählen nur für **{N:Physique réaliste}**.",
    "Nur ein einziges Objekt soll schweben (ein Luftballon): **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**, in den Einstellungen von **{N:Physique réaliste}**.",
    "In 3D: **{N:Gravité (3D)}** (30 % = auf dem Mond). Damit der Plattform-Held höher springt: [Wie ändere ich die Sprunghöhe?](guide:faire-hauteur-saut)."]]]],
   ["h2", "Wofür sind Material, Gewicht, Abprall und Haftung da?", "matiere-poids-rebond"],

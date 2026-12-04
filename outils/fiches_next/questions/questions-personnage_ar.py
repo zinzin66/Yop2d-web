@@ -16,7 +16,7 @@ T = {
   ["bloc", [["ul", [
    "**{N:Objet}** ← **{N:Interactifs}** ← **{N:Bouton d'action}**: زر مستدير، مثل زر يد التحكم. سمّه، مثلًا **shoot**.",
    "في **{N:Blueprint}**: **{N:Au Clic sur Objet}** (الكائن **shoot**) ← ما تريد: **{N:Tirer un objet}**، **{N:Jouer un son}**…",
-   "لتستمر في الإطلاق ما دام الإصبع عليه: **{N:Maintenu sur Objet}** ← **{N:Cooldown}** (‏0.3 ثانية) ← **{N:Tirer un objet}**.",
+   "لتستمر في الإطلاق ما دام الإصبع عليه: **{N:Maintenu sur Objet}** ← **{N:Pas plus d'une fois toutes les…}** (‏0.3 ثانية) ← **{N:Tirer un objet}**.",
    "للقفز، لا حاجة إلى عقدة: [القفز بزر](guide:faire-sauter-bouton). للإطلاق: [إطلاق قذيفة](guide:faire-tirer)."]]]],
   ["h2", "كيف أجعل البطل يركض ما دام الزر مضغوطًا؟", "courir"],
   ["bloc", [["ol", [
@@ -72,7 +72,7 @@ T = {
    "**{N:Au Démarrage}** ← **{N:Modifier Variable}** (posx، ‏`=heros.x`) ← **{N:Modifier Variable}** (posy، ‏`=heros.y`).",
    "علم بالوسم **flag**: **{N:Si objet touche Tag}** (heros، flag) ← نفس عقدتي **{N:Modifier Variable}**.",
    "**{N:Zone}** في أسفل المرحلة تمامًا، بالوسم **void**: **{N:Si objet touche Tag}** (heros، void) ← **{N:Déplacer Objet}** (heros، X ‏`=posx`، Y ‏`=posy`).",
-   "في الثلاثي الأبعاد، الأمر جاهز: ضع **{N:Point de passage}** (لوحة **{N:Objets}** ← **{N:Formes}**) واختر **{N:Vide autour des sols}** في **{N:Réglages de la scène 3D}**. البطل الذي يسقط يعود إلى هناك وحده، ويبدأ **{N:Quand le héros tombe}**."]]]],
+   "في الثلاثي الأبعاد، الأمر جاهز: ضع **{N:Point de passage}** (**{N:Objet}** ← **{N:Formes 3D}**) واختر **{N:Vide autour des sols}** في **{N:Réglages de la scène 3D}**. البطل الذي يسقط يعود إلى هناك وحده، ويبدأ **{N:Quand le héros tombe}**."]]]],
   ["h2", "كيف أصنع منصة قفز ترسل البطل عاليًا جدًا؟", "trampoline"],
   ["bloc", [["ul", [
    "ضع منصة القفز، وأعطها الوسم **trampoline** وسلوك **{N:Sol / mur}**: يهبط البطل عليها.",

@@ -52,9 +52,9 @@ T = {
     "Primeiro **{N:Limites de la caméra}** (o tamanho do seu mapa) e depois **{N:Faire défiler la caméra au doigt}**: deslizando o dedo na cena, o jogador move a câmera.",
     "Um toque simples continua sendo um toque: dá para tocar em uma torre ou em um botão. Os botões do HUD nunca rolam.",
     "Você pode escolher rolar só para os lados, ou só para cima e para baixo. O dedo substitui o **{N:Fixer la caméra}**."]]]],
-  ["h2", "Para que serve “Suavização da câmera”?", "elasticite-camera"],
+  ["h2", "Para que serve “{N:Douceur de la caméra}”?", "elasticite-camera"],
   ["bloc", [["ul", [
-    "O nó **{N:Élasticité de la caméra}** ajusta a rapidez com que a câmera alcança o objeto que ela segue (com **{N:Fixer la caméra}**).",
+    "O nó **{N:Douceur de la caméra}** ajusta a rapidez com que a câmera alcança o objeto que ela segue (com **{N:Fixer la caméra}**).",
     "**Velocidade de seguimento**: 1 = a câmera fica grudada no herói; 0.1 = ela segue suave, um pouquinho atrás (é o ajuste do começo); 0.03 = bem macia.",
     "Use para um jogo mais tranquilo de olhar, ou, ao contrário, para uma câmera que nunca larga o herói."]]]],
   ["h2", "Como dou um choque elétrico em um objeto?", "decharge-electrique"],

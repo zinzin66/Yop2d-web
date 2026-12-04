@@ -16,7 +16,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**: un botón redondo, como en un mando. Ponle un nombre, por ejemplo **shoot**.",
     "En el **{N:Blueprint}**: **{N:Au Clic sur Objet}** (Objeto **shoot**) → lo que quieras: **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "Para disparar sin parar mientras el dedo se queda encima: **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0,3 segundos) → **{N:Tirer un objet}**.",
+    "Para disparar sin parar mientras el dedo se queda encima: **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0,3 segundos) → **{N:Tirer un objet}**.",
     "Para saltar, no hace falta ningún nodo: [Saltar con un botón](guide:faire-sauter-bouton). Para disparar: [Disparar un proyectil](guide:faire-tirer)."]]]],
   ["h2", "¿Cómo hago que el héroe corra mientras se mantiene un botón?", "courir"],
   ["bloc", [["ol", [
@@ -72,7 +72,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Una bandera con el tag **flag**: **{N:Si objet touche Tag}** (heros, flag) → los mismos dos **{N:Modifier Variable}**.",
     "Una **{N:Zone}** abajo del todo del nivel, con el tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "En 3D, ya está hecho: coloca un **{N:Point de passage}** (panel **{N:Objets}** → **{N:Formes}**) y elige **{N:Vide autour des sols}** en **{N:Réglages de la scène 3D}**. Un héroe que cae vuelve allí solo, y **{N:Quand le héros tombe}** se pone en marcha."]]]],
+    "En 3D, ya está hecho: coloca un **{N:Point de passage}** (**{N:Objet}** → **{N:Formes 3D}**) y elige **{N:Vide autour des sols}** en **{N:Réglages de la scène 3D}**. Un héroe que cae vuelve allí solo, y **{N:Quand le héros tombe}** se pone en marcha."]]]],
   ["h2", "¿Cómo hago un trampolín que lanza al héroe muy alto?", "trampoline"],
   ["bloc", [["ul", [
     "Coloca el trampolín, ponle el tag **trampoline** y el comportamiento **{N:Sol / mur}**: el héroe aterriza encima.",

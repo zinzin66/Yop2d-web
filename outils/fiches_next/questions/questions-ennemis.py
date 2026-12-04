@@ -78,7 +78,7 @@ T["fr"] = {
    "Le chemin des ennemis : **{N:Objet}** → **{N:Outils}** → **{N:Créer un parcours}**, nommé **route** (voir plus haut « suivre un chemin »).",
    "Deux modèles posés hors de l'écran, **{N:Visible en jeu}** décoché : **ennemi** (tag **ennemi**) et **balle** (tag **balle**).",
    "Les vagues : **{N:Au Démarrage}** → **{N:Répéter}** (toutes les 2 s) → **{N:Générer un clone (Spawner)}** (Objet A et **{N:Objet B}** = **ennemi**) → **{N:Suivre le parcours}** (l'objet impliqué = la copie, **route**). Sortie « Arrivé au bout » → **{N:Ajouter à Variable}** (**vies**, **-1**) → **{N:Détruire Objet}** (l'objet impliqué).",
-   "Une tour : **{N:Au Démarrage}** → **{N:Répéter}** (toutes les 1 s) → **{N:Choisir une cible}** (Objet **tour**, tag **ennemi**, la plus proche, portée en pixels **300**) → « Cible trouvée » → **{N:Tirer un objet}** (Objet A **tour**, **{N:Objet B}** = l'objet impliqué, modèle **balle**, direction « Vers un objet »).",
+   "Une tour : **{N:Au Démarrage}** → **{N:Répéter}** (toutes les 1 s) → **{N:Choisir une cible}** (Objet **tour**, tag **ennemi**, la plus proche, portée en pixels **300**) → « Cible trouvée » → **{N:Tirer un objet}** (Objet A **tour**, **{N:Objet B}** = l'objet impliqué, modèle **balle**, direction « Vers un objet »). La tour ne vise jamais un objet caché : le modèle **ennemi** hors de l'écran n'est pas visé.",
    "La balle touche : **{N:Si objet touche Tag}** (Objet « # ennemi », Tag **balle**) → **{N:Détruire Objet}** (l'objet impliqué : la balle) → **{N:Détruire Objet}** (**{N:L'objet de l'événement}** : l'ennemi)."]]]],
   ["tip", "Pour des ennemis qui apparaissent tout seuls, voir [Des ennemis qui apparaissent](guide:faire-apparitions) ; pour une barre de vie du héros, [Une barre de vie](guide:faire-barre-vie)."]
  ]
@@ -161,7 +161,7 @@ T["en"] = {
    "The enemies' route: **{N:Objet}** → **{N:Outils}** → **{N:Créer un parcours}**, named **road** (see “follow a path” above).",
    "Two models outside the screen, **{N:Visible en jeu}** unticked: **enemy** (tag **enemy**) and **bullet** (tag **bullet**).",
    "The waves: **{N:Au Démarrage}** → **{N:Répéter}** (every 2 s) → **{N:Générer un clone (Spawner)}** (Object A and **{N:Objet B}** = **enemy**) → **{N:Suivre le parcours}** (the involved object = the copy, **road**). “Reached the end” output → **{N:Ajouter à Variable}** (**lives**, **-1**) → **{N:Détruire Objet}** (the involved object).",
-   "A tower: **{N:Au Démarrage}** → **{N:Répéter}** (every 1 s) → **{N:Choisir une cible}** (Object **tower**, tag **enemy**, the closest, range in pixels **300**) → “Target found” → **{N:Tirer un objet}** (Object A **tower**, **{N:Objet B}** = the involved object, model **bullet**, direction “Toward an object”).",
+   "A tower: **{N:Au Démarrage}** → **{N:Répéter}** (every 1 s) → **{N:Choisir une cible}** (Object **tower**, tag **enemy**, the closest, range in pixels **300**) → “Target found” → **{N:Tirer un objet}** (Object A **tower**, **{N:Objet B}** = the involved object, model **bullet**, direction “Toward an object”). The tower never aims at a hidden object: the **enemy** model off screen is not targeted.",
    "The bullet hits: **{N:Si objet touche Tag}** (Object “# enemy”, Tag **bullet**) → **{N:Détruire Objet}** (the involved object: the bullet) → **{N:Détruire Objet}** (**{N:L'objet de l'événement}**: the enemy)."]]]],
   ["tip", "For enemies that appear by themselves, see [Enemies that appear](guide:faire-apparitions); for the hero's health bar, [A health bar](guide:faire-barre-vie)."]
  ]

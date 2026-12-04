@@ -37,12 +37,14 @@ T = {
   ["bloc", [["ul", [
     "Botón **{N:Objet}** → **{N:Outils}** → **{N:Style des dialogues}**. También puedes abrirlo desde la lista **Quién habla** de un nodo: **{N:Style des dialogues…}**.",
     "Elige un estilo ya hecho: **{N:Romance}**, **{N:Moderne}**, **{N:Hologramme}**, **{N:Manga}**, **{N:Horreur}**, **{N:Médiéval}** o **{N:Pixel}**.",
-    "Ajusta también la **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, a un lado o **{N:Grand récit}**), la velocidad de las letras, los pitidos de la voz… y luego toca **{N:Valider}**."]]]],
+    "Ajusta también la **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, a un lado o **{N:Grand récit}**), la velocidad de las letras, los pitidos de la voz… y luego toca **{N:Valider}**.",
+    "Más abajo en la misma ventana: **{N:Mode SMS (téléphone)}** (tamaño, colores de las burbujas), **{N:Bandeau « Succès débloqué ! »}** (lugar, duración, color) y **{N:Écran titre de l'histoire}** (tamaño y color del título)."]]]],
   ["h2", "¿Cómo hago una conversación como de SMS?", "conversation-sms"],
   ["bloc", [["ul", [
     "Nodo **{N:Mode SMS (conversation sur téléphone)}**: elige «Activar los SMS (conversación)» y la persona que te escribe (su nombre y su foto salen arriba del teléfono).",
     "Después, cada **{N:Dire une phrase}** se convierte en una burbuja de SMS, y las respuestas de **{N:Poser un choix}** se eligen abajo del teléfono. El **{N:Narrateur (personne ne parle)}** escribe un pequeño texto en el centro («Anoche, 22:14»).",
-    "Para volver al cuadro de diálogo de siempre: el mismo nodo con «Volver al cuadro de diálogo»."]]]],
+    "Para volver al cuadro de diálogo de siempre: el mismo nodo con «Volver al cuadro de diálogo».",
+    "El aspecto del teléfono (tamaño del texto, colores de las burbujas) se ajusta en **{N:Style des dialogues}**, parte **{N:Mode SMS (téléphone)}**."]]]],
   ["h2", "¿Cómo escribo mi historia en varios idiomas?", "histoire-langues"],
   ["bloc", [["ul", [
     "**Lo más fácil**: en **La frase**, añade una línea por idioma, con su código entre corchetes (`[en] Hello!`). Mira [Escribir un texto en varios idiomas](guide:faire-langues).",
@@ -55,9 +57,9 @@ T = {
     "Los corazones se guardan con la partida guardada. Para esconderlos: desmarca **{N:Cœurs d'amitié en haut à gauche}** en **{N:Style des dialogues}**."]]]],
   ["h2", "¿Cómo desbloqueo un logro?", "succes"],
   ["bloc", [["ul", [
-    "Nodo **{N:Débloquer un succès}**: escribe el nombre del logro y elige una imagen (vacía = una estrella). Un cartel **{N:Succès débloqué !}** se desliza arriba de la pantalla.",
-    "El cartel sale cada vez que se ejecuta el nodo: ponlo donde el jugador pasa una sola vez (el final de una rama secreta, después de **{N:Terminer l'histoire}**…).",
-    "Yop2D Next todavía no muestra la lista de todos los logros conseguidos: por ahora, el jugador ve el cartel."]]]],
+    "Nodo **{N:Débloquer un succès}**: escribe el nombre del logro, una descripción y una pista (si quieres), y elige una imagen (vacía = una estrella). Un cartel **{N:Succès débloqué !}** se desliza arriba de la pantalla.",
+    "En el juego publicado, el cartel sale **una sola vez** por logro. Cuando lo pruebas con **{N:Jouer}**, sale cada vez, para que lo veas.",
+    "La lista de todos los logros está en **{N:Fins et galerie}** (pantalla de título), parte **{N:Succès}** (por ejemplo 1 / 4): un logro conseguido muestra su descripción, uno que aún no se ha conseguido muestra «? ? ?» y su pista."]]]],
   ["tip", "Todos estos nodos están en el **Blueprint**, categoría **{N:Histoire et dialogues}**. Para probar una historia ya hecha, abre la guía «Mi primera historia» en Yop2D Next."]
  ]
 }

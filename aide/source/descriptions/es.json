@@ -228,7 +228,7 @@
   "el personaje mira a la izquierda o a la derecha según el botón."
  ],
  "modifier_couleur": [
-  "Cambia el color del objeto.",
+  "Cambia el color del objeto. Una imagen se tiñe de ese color (Blanco = su imagen original); la transparencia del objeto se conserva.",
   "un botón se vuelve verde cuando la respuesta es correcta."
  ],
  "generer_clone": [
@@ -256,7 +256,7 @@
   "montañas al fondo que se desplazan despacio."
  ],
  "lier_objets": [
-  "Une el objeto A (el hijo) al objeto B (el padre): A sigue a B cuando se mueve.",
+  "Une el objeto A (el hijo) al objeto B (el padre): A sigue a B cuando se mueve y gira a su alrededor cuando B gira. Ajuste «Separar»: A ya no sigue a nadie (una espada que cae de la mano…).",
   "una espada que sigue la mano del personaje."
  ],
  "surbrillance": [
@@ -304,7 +304,7 @@
   "puntuación + 1 por cada moneda; una cifra de candado: + 1 en cada toque, volver a 0 después de 9."
  ],
  "limiter_valeur": [
-  "Mantiene la variable (un número) entre un mínimo y un máximo.",
+  "Mantiene la variable (un número) entre un mínimo y un máximo. Atención: el límite solo se aplica en el momento en que pasa el nodo; para un límite todo el tiempo, ponlo justo después de cada nodo que cambia la variable.",
   "la vida nunca pasa de 100."
  ],
  "nombre_aleatoire": [
@@ -312,7 +312,7 @@
   "tirar un dado."
  ],
  "ajouter_inventaire": [
-  "Mete el objeto en el inventario (una variable de tipo Lista de inventario). Solo se añade una vez.",
+  "Mete el objeto en el inventario (una variable de tipo Lista de Inventario). Solo se añade una vez: para contar objetos iguales (3 manzanas), usa mejor una variable de número y «Añadir a Variable».",
   "recoger una llave."
  ],
  "retirer_inventaire": [
@@ -320,7 +320,7 @@
   "usar la llave para abrir la puerta."
  ],
  "si_dans_inventaire": [
-  "Sigue la salida [[lang:port_vrai]] si el objeto está en el inventario, [[lang:port_faux]] si no.",
+  "Sigue la salida Verdadero si el objeto está en el inventario, Falso si no. También funciona cuando el objeto recogido ha desaparecido o está en otra escena: basta con su nombre.",
   "la puerta solo se abre si la llave está en el inventario."
  ],
  "combinaison": [
@@ -408,7 +408,7 @@
   "0.8 para una pelota que bota."
  ],
  "force_angle": [
-  "Empuja el objeto en una dirección (en grados: 0 = derecha, 90 = abajo, 180 = izquierda, 270 = arriba) con la fuerza elegida.",
+  "Empuja el objeto en una dirección (en grados: 0 = derecha, 90 = abajo, 180 = izquierda, 270 = arriba) con la fuerza elegida: se desliza, frena poco a poco y se detiene contra las paredes. Un objeto que no caía no empieza a caer.",
   "un muelle que lanza al jugador en diagonal."
  ],
  "impulsion": [
@@ -532,7 +532,7 @@
   "un botón «Mezclar» cuando el jugador está atascado."
  ],
  "changer_comportement": [
-  "Cambia lo que hace el objeto durante el juego, con las mismas opciones que la ventana «Comportamiento del objeto» del Inspector: Decorado, Suelo / pared, Cae y rebota, Personaje de plataformas, Patrulla (ida y vuelta), Personaje visto desde arriba, Arrastrado con el dedo. También se puede cambiar la velocidad, la altura del salto y «es una escalera». Cada ajuste en «(no cambiar)» conserva su valor.",
+  "Cambia lo que hace el objeto durante el juego, con las mismas opciones que la ventana «Comportamiento del objeto» del Inspector: Decorado, Suelo / pared, Cae y rebota, Personaje de plataformas, Patrulla (ida y vuelta), Personaje visto desde arriba, Arrastrado con el dedo, Ascensor (ida y vuelta), Física realista. También se puede cambiar la velocidad, la altura del salto, «es una escalera» y los controles del héroe (Joystick, Botones, Ninguna). Cada ajuste que se deja en «(no cambiar)» conserva su valor.",
   "una caja quieta (Suelo / pared) empieza a caer al tirar de una palanca: Cambiar el comportamiento → Cae y rebota."
  ],
  "melanger_places": [
@@ -796,7 +796,7 @@
   "una sombra bajo el héroe: fuerza 50, anchura 70."
  ],
  "choisir_cible": [
-  "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta.",
+  "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta. Un objeto oculto (un modelo puesto fuera de la pantalla…) nunca se elige.",
   "un monstruo: [[choisir_cible]] (tag « heroe », la más cercana), luego [[attaquer]] en « Objetivo encontrado »."
  ],
  "NoeudEventNouvelleScene": [
@@ -808,7 +808,7 @@
   "un mundo vivo: al empezar, [[lumiere_cycle]] con 90 segundos, inicio « Pleno día », en bucle."
  ],
  "physique_monde": [
-  "Ajusta el mundo físico de la escena: la gravedad hacia abajo (100 % = normal, 0 = espacio, negativo = los objetos caen hacia arriba), una gravedad lateral (un viento constante), la precisión del cálculo y si los objetos quietos se duermen. Úsalo una vez, bajo «Al empezar». Solo afecta a los objetos con el comportamiento «Física realista» (⚙ Comportamiento).",
+  "Ajusta el mundo físico de la escena: la gravedad hacia abajo (100 % = normal, 0 = espacio), una gravedad lateral (un viento que sopla todo el tiempo), la precisión del cálculo y si los objetos quietos se duermen. Úsalo una vez, bajo «Al Iniciar». La gravedad hacia abajo también vale para los héroes y los objetos que caen (⚙ Comportamiento); lo demás solo afecta a «Física realista».",
   "un nivel en la Luna: gravedad 20 %."
  ],
  "physique_changer": [
@@ -872,7 +872,7 @@
   "Al empezar: Límites de la cámara (0, 3840, 0, 1080) y luego Desplazar la cámara con el dedo: el jugador arrastra un mapa de dos pantallas de ancho."
  ],
  "appliquer_donnees": [
-  "Da al objeto A todos los valores de una unidad o arma escritos en el archivo donnees.txt (Assets → Diálogos, o assets_ludexa/Textes/donnees.txt): vida, ataque, defensa, movimiento, alcance, precio… y sus tags. Basta una línea: «unite Caballero: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=caballeria pesado». Se reequilibra el juego editando el archivo, sin tocar los nodos. Salidas «Encontrado» / «No encontrado». El archivo también puede contener «arme Espada: attaque=5», «etat Veneno: duree=3, degats=2», «regle: lanza > caballeria = 150» (un atacante con tag lanza hace 150 % a un objetivo con tag caballeria, aplicado automáticamente por «Atacar») y las alturas de las casillas.",
+  "Da al objeto A todos los valores de una unidad o de un arma: una fila con el mismo nombre en una tabla de datos (Objeto → Herramientas → Tablas de datos; columnas Vie (vida), Attaque (ataque), Défense (defensa)… y una columna Tags), o el archivo donnees.txt de un proyecto del antiguo Yop2D («unite Caballero: vie=12, attaque=5, tags=caballeria pesado»). Se cambia el equilibrio del juego modificando la tabla, sin tocar los nodos. Salidas «Encontrado» / «No encontrado».",
   "al empezar la partida, para cada héroe: Aplicar datos «Caballero»."
  ],
  "definir_hauteur": [
@@ -1261,6 +1261,10 @@
  ],
  "valeur_angle_3d": [
   "Cable verde: el ángulo (en grados) que debe tomar el objeto para mirar al objeto B, sobre el suelo. Conéctalo en la casilla «Girar sobre sí mismo» de «Girar (3D)» (Poner en); o para compararlo con la rotación del objeto. En una fórmula: angle3d(Garde, Heros).",
+  null
+ ],
+ "volume_general": [
+  "Ajusta de una vez el volumen de TODO lo que suena en el juego: música, efectos, voces, vídeos, sonidos 3D. 0 = silencio, 100 = normal. Ejemplo: un botón 🔇 «Silenciar» pone 0, un botón 🔊 vuelve a poner 100.",
   null
  ]
 }

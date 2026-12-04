@@ -46,12 +46,12 @@ T["fr"] = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}** (Encre **2500**). Quand le doigt se lève, le trait devient un vrai objet physique qui tombe et roule.",
    "Réglage « Le dessin… » sur « Reste en place (fixe) » : le trait devient un pont ou un mur qui ne bouge pas.",
-   "Quand un trait est fini : événement **{N:Quand un dessin est terminé}**, Objet « # dessin » (le tag des dessins). Le dessin est l'objet impliqué. Si « # dessin » n'est pas dans la liste, donne le tag **dessin** à un petit objet caché (ligne **{N:Tag (famille d'objets)}**).",
+   "Quand un trait est fini : événement **{N:Quand un dessin est terminé}**, Objet « # dessin » (le tag des dessins). Le dessin est l'objet impliqué. Si « # dessin » n'est pas encore dans la liste, touche **＋ {N:Écrire un tag…}** (la dernière ligne) et écris **dessin**.",
    "L'encre qui reste (en %) est dans la variable **encre** : **{N:À chaque image}** → **{N:Modifier Texte}** `=encre`. Pour ranger le crayon : **{N:Dessiner au doigt}** avec « Arrêter de dessiner »."]]]],
   ["h2", "Comment régler la gravité de tout le niveau (sur la Lune) ?", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}** : Gravité vers le bas **20** % pour la Lune (100 = normale, 0 = espace, négatif = tout tombe vers le haut). La gravité vers la droite fait un vent qui souffle tout le temps.",
-   "Ce nœud ne change que les objets **{N:Physique réaliste}**. Un objet **{N:Tombe et rebondit}** a son propre réglage **{N:Gravité}** (**{N:Légère}**…) dans **{N:⚙ Comportement de l'objet}**.",
+   "Il vaut pour les objets **{N:Physique réaliste}**, et aussi pour les héros et les objets qui tombent de **{N:⚙ Comportement de l'objet}** (**{N:Tombe et rebondit}**, **{N:Personnage de plateforme}**…), qui gardent en plus leur propre réglage **{N:Gravité}** (**{N:Légère}**…). Le vent (gravité vers la droite) et la précision ne comptent que pour **{N:Physique réaliste}**.",
    "Un seul objet qui flotte (un ballon) : **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**, dans les réglages de **{N:Physique réaliste}**.",
    "En 3D : **{N:Gravité (3D)}** (30 % = sur la Lune). Pour que le héros de plateforme saute plus haut : [Comment changer la hauteur de saut ?](guide:faire-hauteur-saut)."]]]],
   ["h2", "À quoi servent Matière, Poids, Rebond et Accroche au sol ?", "matiere-poids-rebond"],
@@ -116,12 +116,12 @@ T["en"] = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}** (Ink **2500**). When the finger lifts, the line becomes a real physics object that falls and rolls.",
    "“The drawing…” setting on “Stays in place (fixed)”: the line becomes a bridge or a wall that doesn't move.",
-   "When a line is finished: **{N:Quand un dessin est terminé}** event, Object “# dessin” (the drawings' tag). The drawing is the involved object. If “# dessin” isn't in the list, give the tag **dessin** to a small hidden object (**{N:Tag (famille d'objets)}** line).",
+   "When a line is finished: **{N:Quand un dessin est terminé}** event, Object “# dessin” (the drawings' tag). The drawing is the involved object. If “# dessin” is not in the list yet, tap **＋ {N:Écrire un tag…}** (the last line) and type **dessin**.",
    "The ink left (in %) is in the **encre** variable: **{N:À chaque image}** → **{N:Modifier Texte}** `=encre`. To put the pencil away: **{N:Dessiner au doigt}** with “Stop drawing”."]]]],
   ["h2", "How do I set the gravity of the whole level (on the Moon)?", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**: Gravity downwards **20** % for the Moon (100 = normal, 0 = space, negative = everything falls upwards). Gravity to the right makes a wind that blows all the time.",
-   "This node only changes **{N:Physique réaliste}** objects. A **{N:Tombe et rebondit}** object has its own **{N:Gravité}** setting (**{N:Légère}**…) in **{N:⚙ Comportement de l'objet}**.",
+   "It works for **{N:Physique réaliste}** objects, and also for heroes and falling objects of **{N:⚙ Comportement de l'objet}** (**{N:Tombe et rebondit}**, **{N:Personnage de plateforme}**…), which also keep their own **{N:Gravité}** setting (**{N:Légère}**…). The wind (gravity to the right) and the precision only count for **{N:Physique réaliste}**.",
    "Just one floating object (a balloon): **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**, in the **{N:Physique réaliste}** settings.",
    "In 3D: **{N:Gravité (3D)}** (30 % = on the Moon). To make the platform hero jump higher: [How do I change the jump height?](guide:faire-hauteur-saut)."]]]],
   ["h2", "What are Material, Weight, Bounce and Grip for?", "matiere-poids-rebond"],

@@ -28,9 +28,9 @@ T = {
    "**{N:Mettre le jeu en pause}** 也会暂停音乐；**{N:Reprendre le jeu}** 会让它从同一个地方继续放。"]]]],
   ["h2", "怎样做一个“关掉声音”按钮？", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "放一个 **{N:Interrupteur}**（**{N:Objet}** → **{N:Éléments d'interface}**），把它的值存到一个变量里，例如 **sound**。",
-   "节点：**{N:Quand un élément d'interface change}** → **{N:Si une variable…}**（sound 至少是 1）→ **{N:Jouer la musique}**；否则 → **{N:Arrêter la musique}**。",
-   "也想关掉音效：在每个 **{N:Jouer un son}** 前面放一个 **{N:Si une variable…}**（sound 至少是 1）。",
+   "**{N:Volume général}** 节点（**{N:Audio}** 类别）：**0** = 游戏里所有声音都静音，**100** = 正常音量。放一个 **{N:Interrupteur}**（**{N:Objet}** → **{N:Éléments d'interface}**），把它的值存到一个变量里，例如 **sound**。",
+   "节点：**{N:Quand un élément d'interface change}** → **{N:Si une variable…}**（sound 至少是 1）→ **{N:Volume général}** **100**；否则 → **{N:Volume général}** **0**。",
+   "**{N:Volume général}** 一下子关掉所有声音：音乐、音效、语音和视频。不用开关也行：做两个按钮 🔇 / 🔊，用 **{N:Au Clic sur Objet}** → **{N:Volume général}** **0**（或 **100**）。",
    "一步一步的做法：[ON / OFF 开关](guide:faire-interrupteur)。做一个选项画面：[设置画面](guide:faire-reglages)。"]]]],
   ["h2", "怎样做一个音效（激光、跳跃、爆炸）？", "creer-bruitage"],
   ["bloc", [["ol", [

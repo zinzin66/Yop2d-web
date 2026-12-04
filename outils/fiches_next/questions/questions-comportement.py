@@ -28,9 +28,8 @@ T["fr"] = {
     "Pas à pas : [Une plateforme qui bouge](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Comment rendre un objet ramassable ?", "ramassable"],
   ["bloc", [["ul", [
-    "La case **{N:Ramassable}** ne suffit pas : dans Yop2D Next, ce sont les nœuds qui ramassent.",
     "Donne un tag à l'objet (par exemple **piece**), puis : **{N:Si objet touche Tag}** (ton héros, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (le score, +1).",
-    "Pour un inventaire : **{N:Ajouter à l'inventaire}** (une variable de type **{N:Liste d'inventaire}**), puis cache l'objet avec **{N:Visibilité}** au lieu de le détruire : **{N:Si dans l'inventaire}** a besoin de le retrouver.",
+    "Pour un inventaire : **{N:Ajouter à l'inventaire}** (une variable de type **{N:Liste d'inventaire}**), puis détruis l'objet ou cache-le avec **{N:Visibilité}** : **{N:Si dans l'inventaire}** le retrouve dans les deux cas.",
     "Exemples complets : [Afficher un score](guide:faire-score), [Une porte et une clé](guide:faire-cle-porte)."]]]],
   ["h2", "Comment jouer en penchant le téléphone ?", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -70,9 +69,9 @@ T["fr"] = {
   ["h2", "Comment changer le comportement pendant le jeu ?", "changer-en-jeu"],
   ["bloc", [["ul", [
     "Nœud **{N:Changer le comportement}** (catégorie **{N:Mouvements & IA}**).",
-    "Il change **{N:Comment il bouge}** (de **{N:Décor}** à **{N:Glissé avec le doigt}**), la **{N:Vitesse}**, la **{N:Hauteur de saut}**, l'échelle et **{N:Ramassable}**. **{N:(ne pas changer)}** garde la valeur.",
+    "Il change **{N:Comment il bouge}** (de **{N:Décor}** à **{N:Glissé avec le doigt}**, et aussi **{N:Ascenseur (va et vient)}** et **{N:Physique réaliste}**), la **{N:Vitesse}**, la **{N:Hauteur de saut}** et l'échelle. **{N:(ne pas changer)}** garde la valeur.",
     "Exemple : on tire un levier → la caisse passe en **{N:Tombe et rebondit}** et tombe.",
-    "Il ne change pas les **{N:Commandes}**, et ne propose ni **{N:Ascenseur (va et vient)}** ni **{N:Physique réaliste}**. Pour une vitesse qui varie finement : **{N:La vitesse suit une variable (en %)}** (plus haut)."]]]],
+    "Il change aussi les **{N:Commandes}** du héros : **{N:Joystick}**, **{N:Boutons}** ou **{N:Aucune}** (ce sont alors les nœuds qui le pilotent). Pour une vitesse qui varie finement : **{N:La vitesse suit une variable (en %)}** (plus haut)."]]]],
   ["h2", "À quoi servent les directions (4, vue iso, gauche / droite) ?", "directions"],
   ["bloc", [["ul", [
     "C'est un réglage du **{N:Personnage vu de dessus}**, ligne **{N:Directions}**. Le héros va toujours dans tous les sens : ce choix dit quelles **animations** il utilise.",
@@ -110,9 +109,8 @@ T["en"] = {
     "Step by step: [A moving platform](guide:faire-plateforme-mobile)."]]]],
   ["h2", "How do I make an object you can pick up?", "ramassable"],
   ["bloc", [["ul", [
-    "The **{N:Ramassable}** box is not enough: in Yop2D Next, nodes do the picking up.",
     "Give the object a tag (for example **piece**), then: **{N:Si objet touche Tag}** (your hero, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (the score, +1).",
-    "For an inventory: **{N:Ajouter à l'inventaire}** (a variable of type **{N:Liste d'inventaire}**), then hide the object with **{N:Visibilité}** instead of destroying it: **{N:Si dans l'inventaire}** needs to find it.",
+    "For an inventory: **{N:Ajouter à l'inventaire}** (a variable of type **{N:Liste d'inventaire}**), then destroy the object or hide it with **{N:Visibilité}**: **{N:Si dans l'inventaire}** finds it either way.",
     "Full examples: [Show a score](guide:faire-score), [A door and a key](guide:faire-cle-porte)."]]]],
   ["h2", "How do I play by tilting the phone?", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -152,9 +150,9 @@ T["en"] = {
   ["h2", "How do I change the behaviour during the game?", "changer-en-jeu"],
   ["bloc", [["ul", [
     "The **{N:Changer le comportement}** node (category **{N:Mouvements & IA}**).",
-    "It changes **{N:Comment il bouge}** (from **{N:Décor}** to **{N:Glissé avec le doigt}**), the **{N:Vitesse}**, the **{N:Hauteur de saut}**, the ladder and **{N:Ramassable}**. **{N:(ne pas changer)}** keeps the value.",
+    "It changes **{N:Comment il bouge}** (from **{N:Décor}** to **{N:Glissé avec le doigt}**, and also **{N:Ascenseur (va et vient)}** and **{N:Physique réaliste}**), the **{N:Vitesse}**, the **{N:Hauteur de saut}** and the ladder. **{N:(ne pas changer)}** keeps the value.",
     "Example: the player pulls a lever → the crate switches to **{N:Tombe et rebondit}** and falls.",
-    "It does not change the **{N:Commandes}**, and offers neither **{N:Ascenseur (va et vient)}** nor **{N:Physique réaliste}**. For a speed that changes smoothly: **{N:La vitesse suit une variable (en %)}** (above)."]]]],
+    "It also changes the hero's **{N:Commandes}**: **{N:Joystick}**, **{N:Boutons}** or **{N:Aucune}** (then nodes drive the hero). For a speed that changes smoothly: **{N:La vitesse suit une variable (en %)}** (above)."]]]],
   ["h2", "What are the directions (4, iso view, left / right) for?", "directions"],
   ["bloc", [["ul", [
     "It is a setting of the **{N:Personnage vu de dessus}**, **{N:Directions}** line. The hero always moves in every direction: this choice says which **animations** it uses.",

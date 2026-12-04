@@ -77,7 +77,7 @@ T = {
   ["h2", "Como dou pontos de vida a um objeto?", "points-de-vie"],
   ["bloc", [["ul", [
     "**Em 3D**: Inspetor, parte **{N:Vie}** → **{N:Points de vie (0 = aucun)}**. **{N:Au-dessus de lui (pendant le jeu)}** pode mostrar a **{N:Barre de vie}**, **{N:Son nom}** ou **{N:Son nom et sa barre de vie}**. O nó **{N:Enlever des points de vie}** tira pontos; no zero, **{N:Quand un objet n'a plus de vie}** começa e o objeto some.",
-    "**Em 2D**: essa linha não está no Inspetor. No começo, use **{N:Donner de la vie à l'objet}**, depois **{N:Infliger des dégâts}** a cada golpe (saídas “Ainda vivo” e “Sem vida”) e **{N:Soigner}** para uma poção.",
+    "**Em 2D**: essa linha não está no Inspetor. No começo, use **{N:Donner de la vie à l'objet}**, depois **{N:Infliger des dégâts}** a cada golpe (saídas “Ainda vivo” e “Sem vida”) e **{N:Soigner}** para uma poção. **{N:Enlever des points de vie}** também funciona com essa vida. Só existe uma vida: quando ela chega a zero, **{N:Quand un objet n'a plus de vie}** também começa (também com **{N:Infliger des dégâts}** ou **{N:Zone de coup (combat)}**).",
     "Para a vida do **herói** com uma barra na tela: [Fazer uma barra de vida](guide:faire-barre-vie) ou [3 vidas](guide:faire-vies)."]]]],
 
   ["h2", "Como dou um som a um objeto (cachoeira, fogo)?", "son-objet"],
@@ -103,7 +103,7 @@ T = {
   ["bloc", [["ul", [
     "Uma **parede** ou um **cercado** com a forma que você quiser (um morro, uma caverna, a beira de um lago). **{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
     "Arraste os círculos para mudar a forma; toque no círculo pequeno entre dois pontos para colocar mais um. Desligue **{N:Déplacer}** na barra de cima para ver os círculos.",
-    "O botão de modo troca entre **{N:Mode : interdit d'entrer (mur)}** e **{N:Mode : interdit de sortir (enclos)}**. O herói e os inimigos respeitam o limite.",
+    "O botão de modo troca entre **{N:Mode : interdit d'entrer (mur)}** e **{N:Mode : interdit de sortir (enclos)}**. O herói e os inimigos respeitam o limite. Também dá para pousar e andar em cima, como num chão (um morro); a **{N:Patrouille (va-et-vient)}** dá meia-volta na beirada em vez de cair.",
     "Ela é invisível no jogo. Para virar um chão que dá para ver: **{N:Terrain : invisible en jeu  (touche pour le remplir)}**."]]]],
 
   ["h2", "O que é um prefab?", "prefab"],
@@ -147,7 +147,7 @@ T = {
   ["h2", "Como mudo a cor de um objeto no jogo?", "changer-couleur"],
   ["bloc", [["ul", [
     "Uma **forma** (quadrado, círculo), um **texto** ou um botão: nó **{N:Modifier Couleur}**. Escreva um nome (vermelho, verde, azul, amarelo, preto, branco…) ou um código como `#FF8800`.",
-    "Uma **imagem**: **{N:Modifier Couleur}** não muda as cores dela. Use **{N:Filtre Couleur}** (preto e branco, sépia, inversão; “Nenhum” para voltar), ou **{N:Couleur d'équipe (remplace le rose du dessin)}** para colorir uma parte do desenho.",
+    "Uma **imagem**: **{N:Modifier Couleur}** tinge a imagem com a cor escolhida (branco = as cores de verdade dela). Use **{N:Filtre Couleur}** (preto e branco, sépia, inversão; “Nenhum” para voltar), ou **{N:Couleur d'équipe (remplace le rose du dessin)}** para colorir uma parte do desenho.",
     "Para deixar transparente: **{N:Fondu}** ou **{N:Transparence}**."]]]],
 
   ["h2", "Como faço um objeto piscar (quando ele leva um golpe)?", "clignoter"],
@@ -159,7 +159,7 @@ T = {
   ["h2", "Como viro uma imagem (olhar para a esquerda)?", "retourner-image"],
   ["bloc", [["ul", [
     "Um **personagem** que se move com **{N:⚙ Comportement de l'objet}** (**{N:Personnage de plateforme}**, **{N:Patrouille (va-et-vient)}**, **{N:Personnage vu de dessus}**) se vira **sozinho**. É só dizer para que lado o seu desenho olha: **{N:Son image regarde}** **{N:à gauche}** ou **{N:à droite}**.",
-    "Senão: nó **{N:Effet Miroir / Inverser}** (Horizontal = esquerda / direita, Vertical = cima / baixo). Cuidado: **cada vez** que ele roda, a imagem vira; duas vezes = volta ao começo.",
+    "Senão: nó **{N:Effet Miroir / Inverser}** (Horizontal = esquerda / direita, Vertical = cima / baixo). Ajuste **{N:Sens}**: “Inverter (muda a cada vez)” vira a imagem cada vez que roda (duas vezes = volta ao começo); “Virado” deixa sempre ao contrário; “Do lado certo (normal)” volta ao jeito do começo.",
     "Para escolher um lado certinho, **{N:Modifier une propriété}**: o tamanho na horizontal em -1 (virado) ou em 1 (normal)."]]]],
 
   ["h2", "Como faço um objeto girar sem parar?", "tourner-continu"],
@@ -170,7 +170,7 @@ T = {
 
   ["h2", "Como prendo um objeto em outro no jogo?", "accrocher"],
   ["bloc", [["ul", [
-    "Para um objeto **seguir** outro: **{N:Lier deux objets}** (A = o que segue, B = o que é seguido). É o **{N:Objet Parent}** do Inspetor, mas durante o jogo.",
+    "Para um objeto **seguir** outro: **{N:Lier deux objets}** (A = o que segue, B = o que é seguido). É o **{N:Objet Parent}** do Inspetor, mas durante o jogo. A segue B quando ele se move **e quando gira**. Para soltar: o mesmo nó, ajuste **Ação** = “Soltar: A não segue mais ninguém”.",
     "Com **física** (pêndulo, ponte, corda, carro): **{N:Relier deux objets}** em 2D (os dois objetos têm o comportamento de física), **{N:Attacher deux objets (3D)}** em 3D; **{N:Couper une liaison}** ou **{N:Détacher (3D)}** para soltar.",
     "**Em 3D**, uma espada ou uma tocha na mão de um personagem animado: **{N:Accrocher à une main (3D)}**."]]]],
 

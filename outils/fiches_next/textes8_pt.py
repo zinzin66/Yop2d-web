@@ -26,7 +26,7 @@ T8 = {
    ["h2", "Como adiciono um objeto na cena?"],
    ["bloc", [["ul", [
     "O botão **{N:Objet}** (ícone **+**) no alto do editor.",
-    "Escolha uma categoria: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. Em uma cena 3D, também tem **{N:Formes 3D}** e **{N:Modèles 3D}**.",
+    "Escolha uma categoria: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. Em uma cena 3D, também tem **{N:Formes 3D}**, **{N:Modèles 3D}** e **{N:Lumières}** (terreno, água, carro, lâmpadas…).",
     "Você também pode escrever uma palavra na busca (botão, joystick, texto…). Toque no objeto e depois em **{N:Ajouter}**.",
     "Os últimos objetos que você adicionou ficam em **{N:Récents}**. Toque em ☆ para colocar um objeto em **{N:Favoris}**."]]]],
    ["h2", "Onde ficam as ferramentas (música, efeitos sonoros, tabelas, animações…)?"],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "Os ajustes e as caixas extras"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: dependendo da escolha, **{N:Commandes}** (joystick ou botões), **{N:Vitesse}**, **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**, **{N:Ramassable}**; para um chão, também **{N:Traversable par dessous}** e **{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**; para um chão, também **{N:Traversable par dessous}** e **{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: a parte do objeto que bate nas coisas (útil se o seu herói fica preso)."]]]],
    ["h2", "Em 3D"],
    ["p", "Toque no objeto. No Inspetor, parte **{N:Comportement}**, linha **{N:Comment il bouge}**: **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],

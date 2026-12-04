@@ -76,7 +76,7 @@ T = {
    "طريق الأعداء: **{N:Objet}** ← **{N:Outils}** ← **{N:Créer un parcours}**، اسمه **road** (انظر «يتبع طريقًا» في الأعلى).",
    "نموذجان خارج الشاشة، بلا علامة على **{N:Visible en jeu}**: ‏**enemy** (الوسم **enemy**) و**bullet** (الوسم **bullet**).",
    "الموجات: **{N:Au Démarrage}** ← **{N:Répéter}** (كل 2 ث) ← **{N:Générer un clone (Spawner)}** (الكائن A و**{N:Objet B}** = **enemy**) ← **{N:Suivre le parcours}** (الكائن المعني = النسخة، **road**). مخرج «وصل إلى النهاية» ← **{N:Ajouter à Variable}** (**lives**، **‎-1**) ← **{N:Détruire Objet}** (الكائن المعني).",
-   "برج: **{N:Au Démarrage}** ← **{N:Répéter}** (كل 1 ث) ← **{N:Choisir une cible}** (الكائن **tower**، الوسم **enemy**، الأقرب، المدى بالبكسل **300**) ← «وُجد هدف» ← **{N:Tirer un objet}** (الكائن A ‏**tower**، **{N:Objet B}** = الكائن المعني، النموذج **bullet**، الاتجاه «نحو كائن»).",
+   "برج: **{N:Au Démarrage}** ← **{N:Répéter}** (كل 1 ث) ← **{N:Choisir une cible}** (الكائن **tower**، الوسم **enemy**، الأقرب، المدى بالبكسل **300**) ← «وُجد هدف» ← **{N:Tirer un objet}** (الكائن A ‏**tower**، **{N:Objet B}** = الكائن المعني، النموذج **bullet**، الاتجاه «نحو كائن»). البرج لا يصوّب أبدًا نحو كائن مخفي: النموذج **enemy** خارج الشاشة لا يُستهدف.",
    "تصيب الرصاصة: **{N:Si objet touche Tag}** (الكائن «‎# enemy»، الوسم **bullet**) ← **{N:Détruire Objet}** (الكائن المعني: الرصاصة) ← **{N:Détruire Objet}** (**{N:L'objet de l'événement}**: العدو)."]]]],
   ["tip", "لأعداء يظهرون وحدهم، انظر [أعداء يظهرون](guide:faire-apparitions)؛ ولشريط صحة البطل، [شريط صحة](guide:faire-barre-vie)."],
  ]

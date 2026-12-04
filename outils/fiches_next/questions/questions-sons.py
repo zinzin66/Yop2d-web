@@ -29,9 +29,9 @@ T["fr"] = {
    "**{N:Mettre le jeu en pause}** met aussi la musique en pause ; **{N:Reprendre le jeu}** la fait repartir au même endroit."]]]],
   ["h2", "Comment mettre un bouton « Son coupé » ?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Pose un **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) et range sa valeur dans une variable, par exemple **son**.",
-   "Nœuds : **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (son vaut au moins 1) → **{N:Jouer la musique}** ; sinon → **{N:Arrêter la musique}**.",
-   "Pour couper aussi les bruitages : mets **{N:Si une variable…}** (son vaut au moins 1) avant chaque **{N:Jouer un son}**.",
+   "Nœud **{N:Volume général}** (catégorie **{N:Audio}**) : **0** = tous les sons du jeu se taisent, **100** = volume normal. Pose un **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) et range sa valeur dans une variable, par exemple **son**.",
+   "Nœuds : **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (son vaut au moins 1) → **{N:Volume général}** **100** ; sinon → **{N:Volume général}** **0**.",
+   "**{N:Volume général}** coupe tout d'un coup : musique, bruitages, voix et vidéos. Sans interrupteur : deux boutons 🔇 / 🔊 avec **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (ou **100**).",
    "Recette pas à pas : [Un interrupteur ON / OFF](guide:faire-interrupteur). Pour un écran d'options : [Un écran de réglages](guide:faire-reglages)."]]]],
   ["h2", "Comment créer un bruitage (laser, saut, explosion) ?", "creer-bruitage"],
   ["bloc", [["ol", [
@@ -82,9 +82,9 @@ T["en"] = {
    "**{N:Mettre le jeu en pause}** also pauses the music; **{N:Reprendre le jeu}** starts it again from the same place."]]]],
   ["h2", "How do I make a \"Sound off\" button?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Place a **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) and store its value in a variable, for example **sound**.",
-   "Nodes: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sound is at least 1) → **{N:Jouer la musique}**; otherwise → **{N:Arrêter la musique}**.",
-   "To mute the sound effects too: put **{N:Si une variable…}** (sound is at least 1) before each **{N:Jouer un son}**.",
+   "**{N:Volume général}** node (**{N:Audio}** category): **0** = all the game's sounds go quiet, **100** = normal volume. Place a **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) and store its value in a variable, for example **sound**.",
+   "Nodes: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sound is at least 1) → **{N:Volume général}** **100**; otherwise → **{N:Volume général}** **0**.",
+   "**{N:Volume général}** mutes everything at once: music, sound effects, voices and videos. Without a switch: two buttons 🔇 / 🔊 with **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (or **100**).",
    "Step-by-step recipe: [An ON / OFF switch](guide:faire-interrupteur). For an options screen: [A settings screen](guide:faire-reglages)."]]]],
   ["h2", "How do I make a sound effect (laser, jump, explosion)?", "creer-bruitage"],
   ["bloc", [["ol", [

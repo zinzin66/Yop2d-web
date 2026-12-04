@@ -27,9 +27,9 @@ T = {
    "**{N:Mettre le jeu en pause}** también pausa la música; **{N:Reprendre le jeu}** la vuelve a poner desde el mismo sitio."]]]],
   ["h2", "¿Cómo hago un botón «Sin sonido»?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Pon un **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) y guarda su valor en una variable, por ejemplo **sonido**.",
-   "Nodos: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sonido vale al menos 1) → **{N:Jouer la musique}**; si no → **{N:Arrêter la musique}**.",
-   "Para quitar también los efectos de sonido: pon **{N:Si une variable…}** (sonido vale al menos 1) antes de cada **{N:Jouer un son}**.",
+   "Nodo **{N:Volume général}** (categoría **{N:Audio}**): **0** = todos los sonidos del juego se callan, **100** = volumen normal. Pon un **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) y guarda su valor en una variable, por ejemplo **sonido**.",
+   "Nodos: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sonido vale al menos 1) → **{N:Volume général}** **100**; si no → **{N:Volume général}** **0**.",
+   "**{N:Volume général}** lo calla todo de una vez: música, efectos de sonido, voces y vídeos. Sin interruptor: dos botones 🔇 / 🔊 con **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (o **100**).",
    "Receta paso a paso: [Un interruptor ON / OFF](guide:faire-interrupteur). Para una pantalla de opciones: [Una pantalla de ajustes](guide:faire-reglages)."]]]],
   ["h2", "¿Cómo hago un efecto de sonido (láser, salto, explosión)?", "creer-bruitage"],
   ["bloc", [["ol", [

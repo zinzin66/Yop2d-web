@@ -77,7 +77,7 @@ T = {
   ["h2", "怎样给对象加生命值？", "points-de-vie"],
   ["bloc", [["ul", [
     "**3D 里**：检查器的 **{N:Vie}** 部分 → **{N:Points de vie (0 = aucun)}**。**{N:Au-dessus de lui (pendant le jeu)}** 可以显示它的 **{N:Barre de vie}**、**{N:Son nom}** 或 **{N:Son nom et sa barre de vie}**。**{N:Enlever des points de vie}** 节点会减少生命值；到零时，**{N:Quand un objet n'a plus de vie}** 会开始，对象会消失。",
-    "**2D 里**：检查器里没有这一行。开始时用 **{N:Donner de la vie à l'objet}**，每次被打中用 **{N:Infliger des dégâts}**（出口有“还活着”和“没有生命了”），喝药水用 **{N:Soigner}**。",
+    "**2D 里**：检查器里没有这一行。开始时用 **{N:Donner de la vie à l'objet}**，每次被打中用 **{N:Infliger des dégâts}**（出口有“还活着”和“没有生命了”），喝药水用 **{N:Soigner}**。**{N:Enlever des points de vie}** 也能用在这个生命值上。生命值只有一个：降到零时，**{N:Quand un objet n'a plus de vie}** 也会启动（用 **{N:Infliger des dégâts}** 或 **{N:Zone de coup (combat)}** 也一样）。",
     "想给**主角**加生命并在屏幕上显示血条：请看 [做一个血条](guide:faire-barre-vie) 或 [3 条命](guide:faire-vies)。"]]]],
 
   ["h2", "怎样给对象加声音（瀑布、火）？", "son-objet"],
@@ -103,7 +103,7 @@ T = {
   ["bloc", [["ul", [
     "一面**墙**或一个**围栏**，形状随你定（小山、山洞、湖边）。**{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**。",
     "拖动圆点来改变形状；点两个点之间的小圆点就能加一个点。在上面的工具栏里关掉 **{N:Déplacer}**，就能看到圆点。",
-    "模式按钮可以在 **{N:Mode : interdit d'entrer (mur)}** 和 **{N:Mode : interdit de sortir (enclos)}** 之间切换。主角和敌人都会遵守这条边界。",
+    "模式按钮可以在 **{N:Mode : interdit d'entrer (mur)}** 和 **{N:Mode : interdit de sortir (enclos)}** 之间切换。主角和敌人都会遵守这条边界。也可以落在上面、在上面走，就像在地面上一样（一座小山）；**{N:Patrouille (va-et-vient)}** 走到它的边缘会掉头，不会掉下去。",
     "它在游戏中是看不见的。想把它变成看得见的地面：**{N:Terrain : invisible en jeu  (touche pour le remplir)}**。"]]]],
 
   ["h2", "prefab 是什么？", "prefab"],
@@ -147,7 +147,7 @@ T = {
   ["h2", "怎样在游戏中改变对象的颜色？", "changer-couleur"],
   ["bloc", [["ul", [
     "**形状**（方块、圆）、**文字**或按钮：用 **{N:Modifier Couleur}** 节点。写一个颜色名（red、green、blue、yellow、black、white……）或者像 `#FF8800` 这样的代码。",
-    "**图片**：**{N:Modifier Couleur}** 不会改变它的颜色。用 **{N:Filtre Couleur}**（黑白、怀旧、反色；选“None”就恢复），或者用 **{N:Couleur d'équipe (remplace le rose du dessin)}** 给图画的一部分上色。",
+    "**图片**：**{N:Modifier Couleur}** 会给它染上选的颜色（白色 = 它本来的颜色）。用 **{N:Filtre Couleur}**（黑白、怀旧、反色；选“None”就恢复），或者用 **{N:Couleur d'équipe (remplace le rose du dessin)}** 给图画的一部分上色。",
     "想让它变透明：**{N:Fondu}** 或 **{N:Transparence}**。"]]]],
 
   ["h2", "怎样让对象闪烁（被打中的时候）？", "clignoter"],
@@ -159,7 +159,7 @@ T = {
   ["h2", "怎样把图片翻过来（朝左看）？", "retourner-image"],
   ["bloc", [["ul", [
     "用 **{N:⚙ Comportement de l'objet}** 移动的**角色**（**{N:Personnage de plateforme}**、**{N:Patrouille (va-et-vient)}**、**{N:Personnage vu de dessus}**）会**自己**转身。只要告诉它你的图画朝哪边看：**{N:Son image regarde}** **{N:à gauche}** 或 **{N:à droite}**。",
-    "其他情况：用 **{N:Effet Miroir / Inverser}** 节点（Horizontal = 左 / 右，Vertical = 上 / 下）。小心：它**每**运行一次，图片就翻一次；翻两次 = 回到原样。",
+    "其他情况：用 **{N:Effet Miroir / Inverser}** 节点（Horizontal = 左 / 右，Vertical = 上 / 下）。**{N:Sens}** 设置：“翻转（每次都切换）”每运行一次就翻一次（翻两次 = 回到原样）；“已翻转”总是翻过来；“正常方向”恢复原样。",
     "想指定朝哪一边，用 **{N:Modifier une propriété}**：横向大小设为 -1（翻过来）或 1（正常）。"]]]],
 
   ["h2", "怎样让对象一直转个不停？", "tourner-continu"],
@@ -170,7 +170,7 @@ T = {
 
   ["h2", "怎样在游戏中把一个对象挂到另一个对象上？", "accrocher"],
   ["bloc", [["ul", [
-    "让一个对象**跟着**另一个对象：用 **{N:Lier deux objets}**（A = 跟着走的那个，B = 被跟着的那个）。它就是检查器里的 **{N:Objet Parent}**，只不过是在游戏中用。",
+    "让一个对象**跟着**另一个对象：用 **{N:Lier deux objets}**（A = 跟着走的那个，B = 被跟着的那个）。它就是检查器里的 **{N:Objet Parent}**，只不过是在游戏中用。B 移动**和转动**时，A 都会跟着。要放开：用同一个节点，**操作**设置选“分离：A 不再跟随任何对象”。",
     "用**物理**（钟摆、桥、绳子、汽车）：2D 里用 **{N:Relier deux objets}**（两个对象都要有物理行为），3D 里用 **{N:Attacher deux objets (3D)}**；想解开就用 **{N:Couper une liaison}** 或 **{N:Détacher (3D)}**。",
     "**3D 里**，让会动的角色手里拿着剑或火把：用 **{N:Accrocher à une main (3D)}**。"]]]],
 

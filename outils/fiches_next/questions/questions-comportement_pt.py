@@ -27,9 +27,8 @@ T = {
     "Passo a passo: [Uma plataforma que se mexe](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Como faço um objeto que dá para pegar?", "ramassable"],
   ["bloc", [["ul", [
-    "A caixa **{N:Ramassable}** não basta: no Yop2D Next, quem pega o objeto são os nós.",
     "Dê uma tag ao objeto (por exemplo **piece**) e depois: **{N:Si objet touche Tag}** (o seu herói, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (a pontuação, +1).",
-    "Para um inventário: **{N:Ajouter à l'inventaire}** (uma variável do tipo **{N:Liste d'inventaire}**), depois esconda o objeto com **{N:Visibilité}** em vez de destruí-lo: o **{N:Si dans l'inventaire}** precisa encontrá-lo.",
+    "Para um inventário: **{N:Ajouter à l'inventaire}** (uma variável do tipo **{N:Liste d'inventaire}**), depois destrua o objeto ou esconda-o com **{N:Visibilité}**: o **{N:Si dans l'inventaire}** o encontra nos dois casos.",
     "Exemplos completos: [Mostrar uma pontuação](guide:faire-score), [Uma porta e uma chave](guide:faire-cle-porte)."]]]],
   ["h2", "Como jogo inclinando o celular?", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -69,9 +68,9 @@ T = {
   ["h2", "Como mudo o comportamento durante o jogo?", "changer-en-jeu"],
   ["bloc", [["ul", [
     "O nó **{N:Changer le comportement}** (categoria **{N:Mouvements & IA}**).",
-    "Ele muda **{N:Comment il bouge}** (de **{N:Décor}** até **{N:Glissé avec le doigt}**), a **{N:Vitesse}**, a **{N:Hauteur de saut}**, a escada e o **{N:Ramassable}**. **{N:(ne pas changer)}** mantém o valor.",
+    "Ele muda **{N:Comment il bouge}** (de **{N:Décor}** até **{N:Glissé avec le doigt}**, e também **{N:Ascenseur (va et vient)}** e **{N:Physique réaliste}**), a **{N:Vitesse}**, a **{N:Hauteur de saut}** e a escada. **{N:(ne pas changer)}** mantém o valor.",
     "Exemplo: o jogador puxa uma alavanca → a caixa passa para **{N:Tombe et rebondit}** e cai.",
-    "Ele não muda os **{N:Commandes}** e não oferece nem **{N:Ascenseur (va et vient)}** nem **{N:Physique réaliste}**. Para uma velocidade que muda aos poucos: **{N:La vitesse suit une variable (en %)}** (acima)."]]]],
+    "Ele também muda os **{N:Commandes}** do herói: **{N:Joystick}**, **{N:Boutons}** ou **{N:Aucune}** (aí são os nós que o controlam). Para uma velocidade que muda aos poucos: **{N:La vitesse suit une variable (en %)}** (acima)."]]]],
   ["h2", "Para que servem as direções (4, vista iso, esquerda / direita)?", "directions"],
   ["bloc", [["ul", [
     "É um ajuste do **{N:Personnage vu de dessus}**, linha **{N:Directions}**. O herói sempre anda para todos os lados: essa escolha diz quais **animações** ele usa.",

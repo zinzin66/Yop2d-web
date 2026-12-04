@@ -27,9 +27,9 @@ T = {
    "**{N:Mettre le jeu en pause}** يوقف الموسيقى مؤقتًا أيضًا؛ و**{N:Reprendre le jeu}** يكملها من المكان نفسه."]]]],
   ["h2", "كيف أصنع زر «إسكات الصوت»؟", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "ضع **{N:Interrupteur}** (**{N:Objet}** ← **{N:Éléments d'interface}**) واحفظ قيمته في متغيّر، مثلًا **sound**.",
-   "العقد: **{N:Quand un élément d'interface change}** ← **{N:Si une variable…}** (sound يساوي 1 على الأقل) ← **{N:Jouer la musique}**؛ وإلا ← **{N:Arrêter la musique}**.",
-   "لإسكات المؤثرات الصوتية أيضًا: ضع **{N:Si une variable…}** (sound يساوي 1 على الأقل) قبل كل **{N:Jouer un son}**.",
+   "عقدة **{N:Volume général}** (فئة **{N:Audio}**): **0** = تصمت كل أصوات اللعبة، **100** = مستوى صوت عادي. ضع **{N:Interrupteur}** (**{N:Objet}** ← **{N:Éléments d'interface}**) واحفظ قيمته في متغيّر، مثلًا **sound**.",
+   "العقد: **{N:Quand un élément d'interface change}** ← **{N:Si une variable…}** (sound يساوي 1 على الأقل) ← **{N:Volume général}** **100**؛ وإلا ← **{N:Volume général}** **0**.",
+   "**{N:Volume général}** يُسكت كل شيء دفعة واحدة: الموسيقى، والمؤثرات الصوتية، والأصوات، والفيديوهات. من دون مفتاح: زرّان 🔇 / 🔊 مع **{N:Au Clic sur Objet}** ← **{N:Volume général}** **0** (أو **100**).",
    "الطريقة خطوة بخطوة: [مفتاح تشغيل / إيقاف](guide:faire-interrupteur). لشاشة خيارات: [شاشة إعدادات](guide:faire-reglages)."]]]],
   ["h2", "كيف أصنع مؤثرًا صوتيًا (ليزر، قفزة، انفجار)؟", "creer-bruitage"],
   ["bloc", [["ol", [

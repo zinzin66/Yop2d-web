@@ -26,9 +26,8 @@ T = {
    "خطوة بخطوة: [منصة تتحرك](guide:faire-plateforme-mobile)."]]]],
   ["h2", "كيف أصنع شيئًا يمكن التقاطه؟", "ramassable"],
   ["bloc", [["ul", [
-   "مربع **{N:Ramassable}** وحده لا يكفي: في Yop2D Next، العُقد هي التي تلتقط.",
    "أعطِ الكائن وسمًا (مثلًا **piece**)، ثم: **{N:Si objet touche Tag}** (بطلك، الوسم **piece**) ← **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) ← **{N:Ajouter à Variable}** (النقاط، ‎+1).",
-   "لصنع حقيبة أغراض: **{N:Ajouter à l'inventaire}** (متغير من نوع **{N:Liste d'inventaire}**)، ثم أخفِ الكائن بـ **{N:Visibilité}** بدل أن تدمّره: **{N:Si dans l'inventaire}** يحتاج إلى أن يجده.",
+   "لصنع حقيبة أغراض: **{N:Ajouter à l'inventaire}** (متغير من نوع **{N:Liste d'inventaire}**)، ثم دمّر الكائن أو أخفِه بـ **{N:Visibilité}**: **{N:Si dans l'inventaire}** يجده في الحالتين.",
    "أمثلة كاملة: [عرض النقاط](guide:faire-score)، [باب ومفتاح](guide:faire-cle-porte)."]]]],
   ["h2", "كيف ألعب بإمالة الهاتف؟", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -68,9 +67,9 @@ T = {
   ["h2", "كيف أغيّر السلوك أثناء اللعب؟", "changer-en-jeu"],
   ["bloc", [["ul", [
    "عقدة **{N:Changer le comportement}** (فئة **{N:Mouvements & IA}**).",
-   "تغيّر **{N:Comment il bouge}** (من **{N:Décor}** إلى **{N:Glissé avec le doigt}**)، و**{N:Vitesse}**، و**{N:Hauteur de saut}**، والسلّم و**{N:Ramassable}**. **{N:(ne pas changer)}** يُبقي القيمة.",
+   "تغيّر **{N:Comment il bouge}** (من **{N:Décor}** إلى **{N:Glissé avec le doigt}**، وأيضًا **{N:Ascenseur (va et vient)}** و**{N:Physique réaliste}**)، و**{N:Vitesse}**، و**{N:Hauteur de saut}**، والسلّم. **{N:(ne pas changer)}** يُبقي القيمة.",
    "مثال: يسحب اللاعب ذراعًا ← يصبح الصندوق **{N:Tombe et rebondit}** ويسقط.",
-   "لا تغيّر **{N:Commandes}**، ولا تقدّم **{N:Ascenseur (va et vient)}** ولا **{N:Physique réaliste}**. لسرعة تتغيّر بهدوء: **{N:La vitesse suit une variable (en %)}** (في الأعلى)."]]]],
+   "وتغيّر أيضًا **{N:Commandes}** البطل: **{N:Joystick}** أو **{N:Boutons}** أو **{N:Aucune}** (عندها تقود العُقد البطل). لسرعة تتغيّر بهدوء: **{N:La vitesse suit une variable (en %)}** (في الأعلى)."]]]],
   ["h2", "ما فائدة الاتجاهات (4، منظر iso، يسار / يمين)؟", "directions"],
   ["bloc", [["ul", [
    "هو إعداد لـ **{N:Personnage vu de dessus}**، سطر **{N:Directions}**. البطل يتحرك دائمًا في كل الاتجاهات: هذا الاختيار يحدد أي **حركات** يستعمل.",

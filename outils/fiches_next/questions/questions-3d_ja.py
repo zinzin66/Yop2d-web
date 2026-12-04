@@ -35,7 +35,7 @@ T = {
 
   ["h2", "丘のある地面を作るには？", "terrain-collines"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** パネル、**{N:Objets}** タブ、**{N:Formes}** のなかま → **{N:Terrain}**：丘のある 40 m の草の地面だよ。（**{N:Objet}** ウィンドウにはないよ。）",
+    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Terrain}**：丘のある 40 m の草の地面だよ。（**{N:RESSOURCES}** の **{N:Objets}** タブにもあるよ。）",
     "インスペクターの **{N:RELIEF}** の部分：**{N:Hauteur des collines (mètres)}**（0 = まったく平ら）、**{N:Taille des collines}**（**{N:Petites}**、**{N:Moyennes}**、**{N:Grandes}**）、**{N:Taille du terrain (mètres)}**。**{N:Nouvelle forme au hasard}** でべつの丘ができるよ。",
     "**{N:MATIÈRE}** の部分：**{N:Herbe}**、**{N:Sable}**、**{N:Neige}**、**{N:Terre}**… 主人公、てき、車は丘をのぼったりおりたりするよ。",
     "同じなかまに：**{N:Rampe}**、**{N:Escalier}**、**{N:Eau}**。"]]]],
@@ -100,7 +100,7 @@ T = {
   ["bloc", [["ul", [
     "さいしょ、3D シーンにはどこにでも見えないゆかがあるよ：地面がなくても、ぜったいに落ちないよ。",
     "あなのあるゲームなら：⚙ **{N:Scène}** → **{N:SOL}** の部分 → **{N:Vide autour des sols}**。地面から出た主人公は落ちるよ。**{N:Sol invisible partout}** で見えないゆかがもどるよ。",
-    "主人公は、さいごにさわった **{N:Point de passage}**（**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**）にもどるよ。なければスタートの場所にもどるよ。",
+    "主人公は、さいごにさわった **{N:Point de passage}**（**{N:Objet}** → **{N:Formes 3D}** → **{N:Point de passage}**）にもどるよ。なければスタートの場所にもどるよ。",
     "落ちるたびに、**{N:Quand le héros tombe}** イベントがはじまるよ：**{N:Ajouter à Variable}**（ライフ、-1）につなげてね。"]]]],
 
   ["h2", "3D ゲームにスコアやライフ（HUD）を見せるには？", "hud-3d"],
@@ -113,7 +113,7 @@ T = {
 
   ["h2", "ランプ、たいまつ、スポットライトを入れるには？", "lumieres-3d"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** パネル、**{N:Objets}** タブ、**{N:Lumières}** のなかま：**{N:Lampe}**（丸い光）、**{N:Torche}**（ほのお）、**{N:Projecteur}**（光のコーン）。",
+    "**{N:Objet}** → **{N:Lumières}**：**{N:Lampe}**（丸い光）、**{N:Torche}**（ほのお）、**{N:Projecteur}**（光のコーン）。**{N:RESSOURCES}** の **{N:Objets}** タブにもあるよ。",
     "インスペクターの **{N:LUMIÈRE}** の部分：**{N:Sorte}**、**{N:Force (%)}**、**{N:Portée (m)}**、**{N:Vacille comme une flamme}**。もっと上に、その **{N:Couleur}**。",
     "光は夜のほうがよく見えるよ：⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**。スポットライトは下をてらすよ：回してね（**{N:Rotation (degrés)}**、X か Z）。近くにおく光は 8 つまでにしてね。",
     "ゲーム中に：**{N:Régler une lumière (3D)}** ノード：**{N:Allumer}**、**{N:Éteindre}**、色、強さ、とどく長さ。時間をつけるとなめらかに変わるよ。"]]]],
@@ -122,7 +122,7 @@ T = {
   ["bloc", [["ul", [
     "形（立方体、ボール、ゆか、坂、地面…）をタッチ：インスペクターの **{N:MATIÈRE}** の部分：**{N:Couleur unie}**、**{N:Herbe}**、**{N:Pierre}**、**{N:Sable}**、**{N:Bois}**、**{N:Briques}**、**{N:Terre}**、**{N:Neige}**、**{N:Métal}**。**{N:Taille du motif (mètres)}** でもようを大きくしたり、こまかくしたりできるよ。",
     "**{N:Brille (éclaire autour de lui)}**：まほうの玉、クリスタル、ランプに。",
-    "水はべつのオブジェクトだよ：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}**（すきとおって、なみがある面。中では主人公がゆっくり動くよ）。",
+    "水はべつのオブジェクトだよ：**{N:Objet}** → **{N:Formes 3D}** → **{N:Eau}**（すきとおって、なみがある面。中では主人公がゆっくり動くよ）。",
     "ゲーム中や、とりこんだモデルには：**{N:Matière d'un objet (3D)}** ノード（ぴかぴか、つやなし、金属、自分で光る）。"]]]],
 
   ["h2", "キャラクターの手に剣を持たせるには？", "epee-dans-la-main"],
@@ -148,7 +148,7 @@ T = {
 
   ["h2", "3D の車のゲームを作るには？", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "いちばんかんたんなのは：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**。まだ主人公がいなければ、主人公になるよ：ジョイスティック上 = はやくなる、下 = ブレーキ、それからバック、左 / 右 = 曲がる。カメラは車のうしろにさがるよ。",
+    "いちばんかんたんなのは：**{N:Objet}** → **{N:Modèles 3D}** → **{N:Voiture}**。まだ主人公がいなければ、主人公になるよ：ジョイスティック上 = はやくなる、下 = ブレーキ、それからバック、左 / 右 = 曲がる。カメラは車のうしろにさがるよ。",
     "インスペクター：**{N:Vitesse maxi (mètres par seconde)}** と **{N:Maniabilité (%)}**。自分の車のモデルなら：**{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**。",
     "丘のある **{N:Terrain}**、**{N:Caisse qui tombe}** と **{N:Ballon qui rebondit}** をいくつか入れてね：車がおしていくよ。",
     "開いてみるれい：さいしょの画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**{N:Course dans les collines}**。",

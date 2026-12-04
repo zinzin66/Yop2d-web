@@ -27,9 +27,9 @@ T = {
    "**{N:Mettre le jeu en pause}** pausiert auch die Musik; **{N:Reprendre le jeu}** lässt sie an derselben Stelle weiterspielen."]]]],
   ["h2", "Wie mache ich einen „Ton aus“-Knopf?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Leg einen **{N:Interrupteur}** hin (**{N:Objet}** → **{N:Éléments d'interface}**) und speichere seinen Wert in einer Variablen, zum Beispiel **ton**.",
-   "Knoten: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (ton ist mindestens 1) → **{N:Jouer la musique}**; sonst → **{N:Arrêter la musique}**.",
-   "Um auch die Geräusche stumm zu schalten: Setz **{N:Si une variable…}** (ton ist mindestens 1) vor jedes **{N:Jouer un son}**.",
+   "Knoten **{N:Volume général}** (Kategorie **{N:Audio}**): **0** = alle Töne des Spiels verstummen, **100** = normale Lautstärke. Leg einen **{N:Interrupteur}** hin (**{N:Objet}** → **{N:Éléments d'interface}**) und speichere seinen Wert in einer Variablen, zum Beispiel **ton**.",
+   "Knoten: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (ton ist mindestens 1) → **{N:Volume général}** **100**; sonst → **{N:Volume général}** **0**.",
+   "**{N:Volume général}** schaltet alles auf einmal stumm: Musik, Geräusche, Stimmen und Videos. Ohne Schalter: zwei Knöpfe 🔇 / 🔊 mit **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (oder **100**).",
    "Anleitung Schritt für Schritt: [Ein EIN / AUS-Schalter](guide:faire-interrupteur). Für einen Optionsbildschirm: [Ein Einstellungsbildschirm](guide:faire-reglages)."]]]],
   ["h2", "Wie mache ich ein Geräusch (Laser, Sprung, Explosion)?", "creer-bruitage"],
   ["bloc", [["ol", [

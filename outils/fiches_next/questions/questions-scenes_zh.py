@@ -19,7 +19,7 @@ T = {
   ["bloc", [["ul", [
    "加一个按钮（**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**），叫做 **replay**。Blueprint：**{N:Au Clic sur Objet}**（对象 **replay**）→ **{N:Modifier Variable}**（变量 **score**，值 **0**）→ **{N:Recommencer la scène}**。",
    "**{N:Recommencer la scène}** 会把对象放回原处，但**不会**重置**游戏的变量**（分数、生命……）：要像上面那样，先自己把它们重置。",
-   "如果按钮在暂停菜单里，先放 **{N:Reprendre le jeu}**：不然场景重新开始了……却还是暂停着。",
+   "在暂停菜单里，不用先放 **{N:Reprendre le jeu}**：**{N:Recommencer la scène}** 和 **{N:Changer de scène}** 会自己取消暂停，并把游戏速度恢复正常。",
    "想从第一关重新玩：用 **{N:Changer de scène}**（场景 **Level1**），不用 **{N:Recommencer la scène}**。"]]]],
 
   ["h2", "怎样做一个“退出”按钮？", "bouton-quitter"],
@@ -86,7 +86,7 @@ T = {
    "用 **{N:Activer / désactiver un élément}** 节点：对象 **buy**，元素变成 **{N:Désactiver (grisé)}**。**{N:Activer}** 让它重新能用，**{N:L'inverse de maintenant}** 来回切换。",
    "例如：**{N:Quand Variable Change}**（**coins**）→ **{N:Si une variable…}**（**coins** 小于 **10**）→ 是：变灰；否：能用。",
    "一开始就是灰的：**{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**。**{N:Bouton avec texte}** 还可以有一张 **{N:Image quand il est désactivé}**。",
-   "小心：变灰以后，它不会再播放声音或振动，但 **{N:Au Clic sur Objet}** 还是会开始。在点击的那条链里要保留检查金币的节点。"]]]],
+   "变灰以后，它完全不会反应：没有声音，没有振动，**{N:Au Clic sur Objet}**（和其他触摸事件一样）也不会开始。"]]]],
 
   ["h2", "怎样显示一个消息窗口（提示）？想要“是 / 否”呢？", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -104,7 +104,7 @@ T = {
   ["bloc", [["ul", [
    "用 **{N:Vitesse du jeu (ralenti)}** 节点：**0.5** = 慢一半，**1** = 正常，**2** = 快一倍。",
    "例如：**{N:Vitesse du jeu (ralenti)}**（**0.3**）→ **{N:Attendre}**（**1**）→ **{N:Vitesse du jeu (ralenti)}**（**1**）。",
-   "之后一定要把它设回 **1**：这个速度会一直保持到游戏结束，换场景也不变。",
+   "之后把它设回 **1**：速度会一直保持，直到你改它。**{N:Changer de scène}** 和 **{N:Recommencer la scène}** 也会把它设回 **1**。",
    "想要很短的一下停顿（一击、爆炸）：用 **{N:Arrêt sur image (impact)}**，例如 **0.06** 秒。游戏会自己恢复速度。"]]]],
 
   ["h2", "怎样改变游戏的启动画面？", "ecran-demarrage"],

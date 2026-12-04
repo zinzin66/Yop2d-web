@@ -28,9 +28,9 @@ T = {
    "**{N:Mettre le jeu en pause}** で音楽も一時停止するよ；**{N:Reprendre le jeu}** で同じところからまた鳴るよ。"]]]],
   ["h2", "「音を消す」ボタンを作るには？", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "**{N:Interrupteur}**（**{N:Objet}** → **{N:Éléments d'interface}**）をおいて、その値を変数に入れてね。たとえば **sound**。",
-   "ノード：**{N:Quand un élément d'interface change}** → **{N:Si une variable…}**（sound が 1 以上）→ **{N:Jouer la musique}**；そうでなければ → **{N:Arrêter la musique}**。",
-   "効果音も消すなら：**{N:Jouer un son}** のそれぞれの前に、**{N:Si une variable…}**（sound が 1 以上）を入れてね。",
+   "**{N:Volume général}** ノード（**{N:Audio}** のなかま）：**0** = ゲームの音がぜんぶ消える、**100** = ふつうの音量。**{N:Interrupteur}**（**{N:Objet}** → **{N:Éléments d'interface}**）をおいて、その値を変数に入れてね。たとえば **sound**。",
+   "ノード：**{N:Quand un élément d'interface change}** → **{N:Si une variable…}**（sound が 1 以上）→ **{N:Volume général}** **100**；そうでなければ → **{N:Volume général}** **0**。",
+   "**{N:Volume général}** は、音楽、効果音、声、動画をいっぺんに消すよ。スイッチなしなら：2 つのボタン 🔇 / 🔊 に **{N:Au Clic sur Objet}** → **{N:Volume général}** **0**（または **100**）。",
    "一歩ずつのやり方：[オン / オフのスイッチ](guide:faire-interrupteur)。オプション画面なら：[設定画面](guide:faire-reglages)。"]]]],
   ["h2", "効果音（レーザー、ジャンプ、ばくはつ）を作るには？", "creer-bruitage"],
   ["bloc", [["ol", [

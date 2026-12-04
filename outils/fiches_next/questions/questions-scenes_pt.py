@@ -19,7 +19,7 @@ T = {
   ["bloc", [["ul", [
    "Coloque um botão (**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**) chamado **de_novo**. Blueprint: **{N:Au Clic sur Objet}** (Objeto **de_novo**) → **{N:Modifier Variable}** (Variável **score**, Valor **0**) → **{N:Recommencer la scène}**.",
    "**{N:Recommencer la scène}** coloca os objetos de volta no lugar, mas **não as variáveis do jogo** (pontuação, vidas…): zere elas antes, como acima.",
-   "Se o botão estiver em um menu de pausa, coloque **{N:Reprendre le jeu}** primeiro: senão a cena recomeça… ainda pausada.",
+   "Num menu de pausa, não precisa de **{N:Reprendre le jeu}** antes: **{N:Recommencer la scène}** e **{N:Changer de scène}** tiram a pausa sozinhos e voltam a velocidade do jogo ao normal.",
    "Para jogar de novo desde o primeiro nível: **{N:Changer de scène}** (Cena **Nivel1**) no lugar de **{N:Recommencer la scène}**."]]]],
 
   ["h2", "Como faço um botão “Sair”?", "bouton-quitter"],
@@ -86,7 +86,7 @@ T = {
    "O nó **{N:Activer / désactiver un élément}**: Objeto **comprar**, O elemento fica **{N:Désactiver (grisé)}**. **{N:Activer}** deixa ele usável de novo, **{N:L'inverse de maintenant}** inverte.",
    "Exemplo: **{N:Quand Variable Change}** (**moedas**) → **{N:Si une variable…}** (**moedas** é menor que **10**) → Verdadeiro: desativar; Falso: ativar.",
    "Cinza desde o começo: **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. Um **{N:Bouton avec texte}** também pode ter uma **{N:Image quand il est désactivé}**.",
-   "Cuidado: cinza, ele não toca mais o som nem a vibração dele, mas **{N:Au Clic sur Objet}** continua funcionando. Deixe o teste das moedas na corrente do clique."]]]],
+   "Cinza, ele não reage mais a nada: sem som, sem vibração, e **{N:Au Clic sur Objet}** (como os outros eventos de toque) não começa."]]]],
 
   ["h2", "Como mostro uma janela de mensagem (alerta)? E para Sim / Não?", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -104,7 +104,7 @@ T = {
   ["bloc", [["ul", [
    "O nó **{N:Vitesse du jeu (ralenti)}**: **0.5** = duas vezes mais lento, **1** = normal, **2** = duas vezes mais rápido.",
    "Exemplo: **{N:Vitesse du jeu (ralenti)}** (**0.3**) → **{N:Attendre}** (**1**) → **{N:Vitesse du jeu (ralenti)}** (**1**).",
-   "Sempre volte para **1** depois: a velocidade fica até o fim do jogo, mesmo depois de mudar de cena.",
+   "Volte para **1** depois: a velocidade fica até você mudá-la. **{N:Changer de scène}** e **{N:Recommencer la scène}** também a voltam para **1**.",
    "Para um impacto bem curtinho (um golpe, uma explosão): **{N:Arrêt sur image (impact)}**, por exemplo **0.06** segundo. O jogo volta à velocidade normal sozinho."]]]],
 
   ["h2", "Como mudo a tela de abertura do jogo?", "ecran-demarrage"],

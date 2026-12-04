@@ -26,7 +26,7 @@ T8 = {
    ["h2", "シーンにオブジェクトを足すには？"],
    ["bloc", [["ul", [
     "エディターのいちばん上の **{N:Objet}** ボタン（**+** のアイコン）。",
-    "グループを選ぼう：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。3D のシーンには **{N:Formes 3D}** と **{N:Modèles 3D}** もあるよ。",
+    "グループを選ぼう：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。3D のシーンには **{N:Formes 3D}**、**{N:Modèles 3D}**、**{N:Lumières}** もあるよ（地面、水、車、ランプ…）。",
     "さがす欄に言葉を書いてもいいよ（ボタン、ジョイスティック、テキスト…）。オブジェクトをタッチして、**{N:Ajouter}**。",
     "さいきん足したオブジェクトは **{N:Récents}** にあるよ。☆ をタッチすると、オブジェクトが **{N:Favoris}** に入るよ。"]]]],
    ["h2", "ツール（音楽、効果音、表、アニメーション…）はどこ？"],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "設定と、ほかのチェック"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**：選んだものによって、**{N:Commandes}**（ジョイスティックかボタン）、**{N:Vitesse}**、**{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**：**{N:Une échelle}**、**{N:Ramassable}**。地面なら **{N:Traversable par dessous}** と **{N:Emporte ce qui est posé dessus}** もあるよ。",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**：**{N:Une échelle}**。地面なら **{N:Traversable par dessous}** と **{N:Emporte ce qui est posé dessus}** もあるよ。",
     "**{N:④ ZONE DE CONTACT}**：オブジェクトの、ぶつかる部分（主人公が引っかかるときに役立つよ）。"]]]],
    ["h2", "3D では"],
    ["p", "オブジェクトをタッチ。インスペクターの **{N:Comportement}** のところ、**{N:Comment il bouge}** の行：**{N:Décor (solide)}**、**{N:Traversable (pièce à ramasser, zone…)}**、**{N:Personnage à la 3e personne}**、**{N:Ennemi qui patrouille (va-et-vient)}**、**{N:Ennemi qui poursuit le héros}**、**{N:Véhicule (voiture, kart… conduit au joystick)}**、**{N:Objet physique (tombe, roule, rebondit)}**、**{N:Plateforme qui bouge (va-et-vient, ascenseur)}**。"],

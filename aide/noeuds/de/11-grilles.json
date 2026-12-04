@@ -87,7 +87,7 @@
     {
       "nom": "Daten anwenden (Einheit, Waffe)",
       "schema": "<b>Eingänge:</b> Objekt, Name in donnees.txt (z. B. Ritter) &nbsp;→&nbsp; <b>Ausgänge:</b> Gefunden / Nicht gefunden",
-      "role": "Gibt Objekt A alle Werte einer Einheit oder Waffe aus der Datei donnees.txt (Assets → Dialoge, oder assets_ludexa/Textes/donnees.txt): Leben, Angriff, Verteidigung, Bewegung, Reichweite, Preis… und ihre Tags. Eine Zeile genügt: „unite Ritter: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=reiterei schwer“. Das Spiel wird durch Bearbeiten der Datei ausbalanciert, ohne die Nodes anzufassen. Ausgänge „Gefunden“ / „Nicht gefunden“. Die Datei kann auch „arme Schwert: attaque=5“, „etat Gift: duree=3, degats=2“, „regle: speer > reiterei = 150“ (ein Angreifer mit Tag speer verursacht 150 % bei einem Ziel mit Tag reiterei, automatisch von „Angreifen“ angewendet) und die Höhen der Felder enthalten.",
+      "role": "Gibt Objekt A alle Werte einer Einheit oder einer Waffe: eine Zeile mit demselben Namen in einer Datentabelle (Objekt → Werkzeuge → Datentabellen; Spalten Vie (Leben), Attaque (Angriff), Défense (Verteidigung)… und eine Spalte Tags) oder die Datei donnees.txt eines Projekts aus dem alten Yop2D („unite Ritter: vie=12, attaque=5, tags=reiterei schwer“). Das Spiel wird durch Ändern der Tabelle ausbalanciert, ohne die Knoten anzufassen. Ausgänge „Gefunden“ / „Nicht gefunden“.",
       "exemple": "zu Spielbeginn für jeden Helden: Daten anwenden „Ritter“."
     },
     {
@@ -188,7 +188,7 @@
     {
       "nom": "Ziel wählen",
       "schema": "<b>Eingänge:</b> Objekt, Tags möglicher Ziele (durch Komma getrennt), Welches Ziel wählen?, Reichweite in Feldern (0 = unbegrenzt; z. B. =monster.portee), Mindestreichweite (0 = keine), Form der Reichweite, Meine Positionen (Spalte,Zeile; z. B. 2,1 ; -2,1), Statistik (für die Statistik-Regeln, z. B. defense), Reichweite in Pixeln als Kreis (0 = Reichweite in Feldern nutzen) &nbsp;→&nbsp; <b>Ausgänge:</b> Ziel gefunden / Kein Ziel",
-      "role": "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei „Erreichbare Felder zeigen“) und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder den niedrigsten / höchsten Wert einer Statistik. Ausgang „Ziel gefunden“: es wird zum „beteiligten Objekt“ (für Angreifen, Gehe zu…). Ausgang „Kein Ziel“: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms.",
+      "role": "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei „Erreichbare Felder zeigen“) und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder das mit dem niedrigsten / höchsten Wert einer Statistik. Ausgang „Ziel gefunden“: Es wird zum „beteiligten Objekt“ (für Angreifen, Zu einem Objekt gehen…). Ausgang „Kein Ziel“: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms. Ein verstecktes Objekt (eine Vorlage außerhalb des Bildschirms…) wird nie gewählt.",
       "exemple": "ein Monster: „Ziel wählen“ (Tag „held“, der nächste), dann „Angreifen“ bei „Ziel gefunden“."
     },
     {

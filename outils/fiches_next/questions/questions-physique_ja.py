@@ -51,13 +51,13 @@ T = {
   ["bloc", [["ul", [
     "**{N:Au Démarrage}** → **{N:Dessiner au doigt}**（インク **2500**）。指をはなすと、線がほんものの物理オブジェクトになって、落ちてころがるよ。",
     "「絵は…」の設定を「その場にのこる（固定）」にすると：線は動かない橋やかべになるよ。",
-    "線がかきおわったら：**{N:Quand un dessin est terminé}** イベント、オブジェクト「# dessin」（絵のタグ）。絵はかかわったオブジェクトだよ。リストに「# dessin」がないなら、かくした小さなオブジェクトにタグ **dessin** をつけてね（**{N:Tag (famille d'objets)}** の行）。",
+    "線がかきおわったら：**{N:Quand un dessin est terminé}** イベント、オブジェクト「# dessin」（絵のタグ）。絵はかかわったオブジェクトだよ。リストに「# dessin」がまだないなら、**＋ {N:Écrire un tag…}**（いちばん下の行）をタッチして **dessin** と書いてね。",
     "のこりのインク（%）は **encre** 変数に入っているよ：**{N:À chaque image}** → **{N:Modifier Texte}** `=encre`。えんぴつをしまうなら：**{N:Dessiner au doigt}** で「かくのをやめる」。"]]]],
 
   ["h2", "ステージぜんぶの重力を決めるには（月の上みたいに）？", "gravite-niveau"],
   ["bloc", [["ul", [
     "**{N:Au Démarrage}** → **{N:Régler le monde physique}**：下向きの重力を **20** % にすると月の上だよ（100 = ふつう、0 = 宇宙、マイナス = みんな上に落ちる）。右向きの重力にすると、ずっとふいている風になるよ。",
-    "このノードが変えるのは **{N:Physique réaliste}** のオブジェクトだけだよ。**{N:Tombe et rebondit}** のオブジェクトには、**{N:⚙ Comportement de l'objet}** に自分の **{N:Gravité}** の設定（**{N:Légère}**…）があるよ。",
+    "**{N:Physique réaliste}** のオブジェクトにきくよ。**{N:⚙ Comportement de l'objet}** の主人公や落ちるオブジェクト（**{N:Tombe et rebondit}**、**{N:Personnage de plateforme}**…）にもきくよ。こちらは自分の **{N:Gravité}** の設定（**{N:Légère}**…）ももっているよ。風（右むきの重力）と正確さは **{N:Physique réaliste}** だけだよ。",
     "ういているオブジェクトが 1 つだけ（ふうせん）なら：**{N:Physique réaliste}** の設定で **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**。",
     "3D では：**{N:Gravité (3D)}**（30 % = 月の上）。アクションゲームの主人公をもっと高くジャンプさせるなら：[ジャンプの高さを変えるには？](guide:faire-hauteur-saut)。"]]]],
 

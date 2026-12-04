@@ -16,7 +16,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**: un pulsante rotondo, come su un controller. Dagli un nome, per esempio **shoot**.",
     "Nel **{N:Blueprint}**: **{N:Au Clic sur Objet}** (Oggetto **shoot**) → quello che vuoi: **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "Per sparare di continuo finché il dito resta sopra: **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0,3 secondi) → **{N:Tirer un objet}**.",
+    "Per sparare di continuo finché il dito resta sopra: **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0,3 secondi) → **{N:Tirer un objet}**.",
     "Per saltare, non serve nessun nodo: [Saltare con un pulsante](guide:faire-sauter-bouton). Per sparare: [Sparare un proiettile](guide:faire-tirer)."]]]],
   ["h2", "Come faccio correre l'eroe mentre tengo premuto un pulsante?", "courir"],
   ["bloc", [["ol", [
@@ -72,7 +72,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Una bandiera con il tag **flag**: **{N:Si objet touche Tag}** (heros, flag) → gli stessi due **{N:Modifier Variable}**.",
     "Una **{N:Zone}** proprio in fondo al livello, con il tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "In 3D è già pronto: metti un **{N:Point de passage}** (pannello **{N:Objets}** → **{N:Formes}**) e scegli **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. Un eroe che cade ci torna da solo, e parte **{N:Quand le héros tombe}**."]]]],
+    "In 3D è già pronto: metti un **{N:Point de passage}** (**{N:Objet}** → **{N:Formes 3D}**) e scegli **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. Un eroe che cade ci torna da solo, e parte **{N:Quand le héros tombe}**."]]]],
   ["h2", "Come faccio un trampolino che manda l'eroe molto in alto?", "trampoline"],
   ["bloc", [["ul", [
     "Metti il trampolino, dagli il tag **trampoline** e il comportamento **{N:Sol / mur}**: l'eroe ci atterra sopra.",

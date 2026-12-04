@@ -51,7 +51,8 @@ T = {
   ["bloc", [["ul", [
    "اكتب `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: اسم الجدول، ثم الصف، ثم العمود، بين علامتي تنصيص. الأحرف الكبيرة وعلامات التشكيل لا تهم؛ وإذا لم تكن الخانة موجودة، تكون النتيجة 0.",
    "تعمل في كل إعداد يقبل صيغة (**{N:Modifier Variable}**، **{N:Modifier Texte}**، **{N:Condition}**…). ويمكن أن يأتي الصف من متغير، دون علامتي تنصيص: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "لإعطاء كل الأعمدة لكائن دفعة واحدة: **{N:Donner les valeurs d'une ligne (tableau)}**. الطريقة: [صنع قائمة منتجات](guide:faire-tableau-produits)."]]]],
+   "لإعطاء كل الأعمدة لكائن دفعة واحدة: **{N:Donner les valeurs d'une ligne (tableau)}**. الطريقة: [صنع قائمة منتجات](guide:faire-tableau-produits).",
+   "بعد ذلك، كل عمود هو متغير للكائن: لتغييره، يعرضه **{N:Ajouter à Variable}** أو **{N:Modifier Variable}** في مجموعة **{N:Variables des objets (colonnes des tableaux…)}**. لا حاجة إلى إنشاء متغير للعبة بالاسم نفسه."]]]],
 
   ["h2", "كيف أكتب حوارات لعبتي؟", "ecrire-dialogues"],
   ["bloc", [["ol", [

@@ -19,7 +19,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**：ゲームパッドのような丸いボタンだよ。名前をつけてね。たとえば **shoot**。",
     "**{N:Blueprint}** で：**{N:Au Clic sur Objet}**（オブジェクト **shoot**）→ したいこと：**{N:Tirer un objet}**、**{N:Jouer un son}**…",
-    "指をのせているあいだ、うちつづけるなら：**{N:Maintenu sur Objet}** → **{N:Cooldown}**（0.3 秒）→ **{N:Tirer un objet}**。",
+    "指をのせているあいだ、うちつづけるなら：**{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}**（0.3 秒）→ **{N:Tirer un objet}**。",
     "ジャンプならノードはいらないよ：[ボタンでジャンプ](guide:faire-sauter-bouton)。うつなら：[たまをうつ](guide:faire-tirer)。"]]]],
 
   ["h2", "ボタンをおしているあいだ主人公を走らせるには？", "courir"],
@@ -84,7 +84,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}**（posx、`=heros.x`）→ **{N:Modifier Variable}**（posy、`=heros.y`）。",
     "タグ **flag** のはた：**{N:Si objet touche Tag}**（heros、flag）→ 同じ 2 つの **{N:Modifier Variable}**。",
     "ステージのいちばん下に、タグ **void** の **{N:Zone}** をおいてね：**{N:Si objet touche Tag}**（heros、void）→ **{N:Déplacer Objet}**（heros、X `=posx`、Y `=posy`）。",
-    "3D では、もうできあがっているよ：**{N:Point de passage}** をおいて（**{N:Objets}** パネル → **{N:Formes}**）、**{N:Réglages de la scène 3D}** で **{N:Vide autour des sols}** をえらんでね。落ちた主人公はひとりでそこにもどって、**{N:Quand le héros tombe}** がはじまるよ。"]]]],
+    "3D では、もうできあがっているよ：**{N:Point de passage}** をおいて（**{N:Objet}** → **{N:Formes 3D}**）、**{N:Réglages de la scène 3D}** で **{N:Vide autour des sols}** をえらんでね。落ちた主人公はひとりでそこにもどって、**{N:Quand le héros tombe}** がはじまるよ。"]]]],
 
   ["h2", "主人公をすごく高くとばすトランポリンを作るには？", "trampoline"],
   ["bloc", [["ul", [

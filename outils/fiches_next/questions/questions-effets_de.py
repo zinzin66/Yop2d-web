@@ -51,9 +51,9 @@ T = {
     "Zuerst **{N:Limites de la caméra}** (die Größe deiner Karte), dann **{N:Faire défiler la caméra au doigt}**: Wenn der Spieler mit dem Finger über die Szene wischt, bewegt er die Kamera.",
     "Ein einfaches Antippen bleibt ein Antippen: Man kann immer noch einen Turm oder einen Knopf antippen. Knöpfe des HUD scrollen nie mit.",
     "Du kannst wählen, nur seitwärts oder nur nach oben und unten zu scrollen. Der Finger ersetzt **{N:Fixer la caméra}**."]]]],
-  ["h2", "Wofür ist die „Kamera-Glättung“?", "elasticite-camera"],
+  ["h2", "Wofür ist „{N:Douceur de la caméra}“?", "elasticite-camera"],
   ["bloc", [["ul", [
-    "Der Knoten **{N:Élasticité de la caméra}** stellt ein, wie schnell die Kamera das Objekt einholt, dem sie folgt (mit **{N:Fixer la caméra}**).",
+    "Der Knoten **{N:Douceur de la caméra}** stellt ein, wie schnell die Kamera das Objekt einholt, dem sie folgt (mit **{N:Fixer la caméra}**).",
     "**Folgegeschwindigkeit**: 1 = die Kamera klebt am Helden; 0.1 = sie folgt sanft, ein bisschen dahinter (das ist die Anfangseinstellung); 0.03 = sehr weich.",
     "Nimm ihn für ein Spiel, das sich ruhiger ansieht, oder im Gegenteil für eine Kamera, die den Helden nie loslässt."]]]],
   ["h2", "Wie gebe ich einem Objekt einen Stromschlag?", "decharge-electrique"],

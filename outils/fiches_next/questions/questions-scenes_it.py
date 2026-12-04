@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "Aggiungi un pulsante (**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**) chiamato **rigioca**. Blueprint: **{N:Au Clic sur Objet}** (Oggetto **rigioca**) → **{N:Modifier Variable}** (Variabile **score**, Valore **0**) → **{N:Recommencer la scène}**.",
    "**{N:Recommencer la scène}** rimette a posto gli oggetti, ma **non le variabili del gioco** (punteggio, vite…): rimettile a zero tu prima, come sopra.",
-   "Se il pulsante è in un menu di pausa, metti prima **{N:Reprendre le jeu}**: altrimenti la scena ricomincia… ancora in pausa.",
+   "In un menu di pausa non serve **{N:Reprendre le jeu}** prima: **{N:Recommencer la scène}** e **{N:Changer de scène}** tolgono la pausa da soli e rimettono normale la velocità del gioco.",
    "Per rigiocare dal primo livello: **{N:Changer de scène}** (Scena **Livello1**) invece di **{N:Recommencer la scène}**."]]]],
 
   ["h2", "Come faccio un pulsante « Esci »?", "bouton-quitter"],
@@ -85,7 +85,7 @@ T = {
    "Il nodo **{N:Activer / désactiver un élément}**: Oggetto **compra**, L'elemento diventa **{N:Désactiver (grisé)}**. **{N:Activer}** lo rende di nuovo usabile, **{N:L'inverse de maintenant}** lo cambia.",
    "Esempio: **{N:Quand Variable Change}** (**monete**) → **{N:Si une variable…}** (**monete** è minore di **10**) → Vero: disattiva; Falso: attiva.",
    "Grigio fin dall'inizio: **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. Un **{N:Bouton avec texte}** può anche avere un'**{N:Image quand il est désactivé}**.",
-   "Attenzione: quando è grigio, non fa più il suo suono né la sua vibrazione, ma **{N:Au Clic sur Objet}** parte lo stesso. Tieni il controllo delle monete nella catena del clic."]]]],
+   "Quando è grigio, non reagisce più per niente: niente suono, niente vibrazione, e **{N:Au Clic sur Objet}** (come gli altri eventi del tocco) non parte."]]]],
 
   ["h2", "Come mostro una finestra di messaggio (avviso)? E per Sì / No?", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -103,7 +103,7 @@ T = {
   ["bloc", [["ul", [
    "Il nodo **{N:Vitesse du jeu (ralenti)}**: **0.5** = due volte più lento, **1** = normale, **2** = due volte più veloce.",
    "Esempio: **{N:Vitesse du jeu (ralenti)}** (**0.3**) → **{N:Attendre}** (**1**) → **{N:Vitesse du jeu (ralenti)}** (**1**).",
-   "Rimettilo sempre a **1** dopo: la velocità resta fino alla fine del gioco, anche dopo un cambio di scena.",
+   "Rimetti **1** dopo: la velocità resta finché non la cambi. Anche **{N:Changer de scène}** e **{N:Recommencer la scène}** la rimettono a **1**.",
    "Per un colpo cortissimo (un pugno, un'esplosione): **{N:Arrêt sur image (impact)}**, per esempio **0.06** secondi. Il gioco riprende la sua velocità da solo."]]]],
 
   ["h2", "Come cambio la schermata di avvio del gioco?", "ecran-demarrage"],

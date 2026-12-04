@@ -213,7 +213,7 @@
      "ul",
      [
       "**In 3D**: Inspector, part **Health** → **Health points (0 = none)**. **Above it (during the game)** can show its **Health bar**, **Its name**, or **Its name and health bar**. The **Remove health points** node lowers them; at zero, **When an object has no health left** starts and the object disappears.",
-      "**In 2D**: this line is not in the Inspector. At start, use **Give health to the object**, then **Deal damage** at each hit (outputs « still alive » and « no more life ») and **Heal** for a potion.",
+      "**In 2D**: this line is not in the Inspector. At start, use **Give health to the object**, then **Deal damage** at each hit (outputs « still alive » and « no more life ») and **Heal** for a potion. **Remove health points** also works on this life. There is only one life: when it drops to zero, **When an object has no health left** starts too (also with **Deal damage** or **Hit zone (fighting)**).",
       "For the **hero**'s life with a bar on the screen: [Make a health bar](guide:faire-barre-vie) or [3 lives](guide:faire-vies)."
      ]
     ]
@@ -287,7 +287,7 @@
      [
       "A **wall** or an **enclosure** of the shape you want (a hill, a cave, the edge of a lake). **Object** → **Basic shapes** → **Multi-point zone**.",
       "Drag the circles to change the shape; tap the small circle between two points to add one. Turn off **Move** in the top bar to see the circles.",
-      "The mode button switches between **Mode: no entry (wall)** and **Mode: no exit (pen)**. The hero and the enemies respect the limit.",
+      "The mode button switches between **Mode: no entry (wall)** and **Mode: no exit (pen)**. The hero and the enemies respect the limit. You can also land and walk on it, like on a ground (a hill); **Patrol (back and forth)** turns around at its edge instead of falling.",
       "It is invisible in the game. To make it a ground you can see: **Ground: invisible in the game  (tap to fill it)**."
      ]
     ]
@@ -407,7 +407,7 @@
      "ul",
      [
       "A **shape** (square, circle), a **text** or a button: node **Modify Color**. Write a name (red, green, blue, yellow, black, white…) or a code like `#FF8800`.",
-      "An **image**: **Modify Color** doesn't change its colors. Use **Color Filter** (black and white, sepia, inversion; « None » to go back), or **Team colour (replaces the pink in the drawing)** to color a part of the drawing.",
+      "An **image**: **Modify Color** tints it with the chosen color (white = its real colors). Use **Color Filter** (black and white, sepia, inversion; « None » to go back), or **Team colour (replaces the pink in the drawing)** to color a part of the drawing.",
       "To make it transparent: **Fade** or **Transparency**."
      ]
     ]
@@ -443,7 +443,7 @@
      "ul",
      [
       "A **character** that moves with **⚙ Object behavior** (**Platform character**, **Patrol (back and forth)**, **Top-down character**) turns around **by itself**. Just say which way your drawing looks: **Its picture faces** **left** or **right**.",
-      "Otherwise: node **Mirror Effect / Invert** (Horizontal = left / right, Vertical = up / down). Careful: **each time** it runs, the image flips; twice = back to the start.",
+      "Otherwise: node **Mirror Effect / Invert** (Horizontal = left / right, Vertical = up / down). **Direction** setting: “Flip (changes each time)” flips the image each time it runs (twice = back to the start); “Flipped” always turns it the other way; “Normal way” puts it back as it was.",
       "To choose a precise side, **Set a property**: the horizontal size at -1 (flipped) or at 1 (normal)."
      ]
     ]
@@ -478,8 +478,8 @@
     [
      "ul",
      [
-      "So that an object **follows** another one: **Link two objects** (A = the one that follows, B = the one it follows). It is the **Parent Object** of the Inspector, but during the game.",
-      "With **physics** (pendulum, bridge, rope, car): **Link two objects** in 2D (both objects have the physics behavior), **Attach two objects (3D)** in 3D; **Cut a link** or **Detach (3D)** to unhook.",
+      "So that an object **follows** another one: **Link two objects** (A = the one that follows, B = the one it follows). It is the **Parent Object** of the Inspector, but during the game. A follows B when B moves **and when it turns**. To let go: the same node, **Action** setting = “Detach: A no longer follows anything”.",
+      "With **physics** (pendulum, bridge, rope, car): **Join two objects (physics)** in 2D (both objects have the physics behavior), **Attach two objects (3D)** in 3D; **Cut a link** or **Detach (3D)** to unhook.",
       "**In 3D**, a sword or a torch in the hand of an animated character: **Attach to a hand (3D)**."
      ]
     ]

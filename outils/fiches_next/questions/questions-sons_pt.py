@@ -28,9 +28,9 @@ T = {
    "**{N:Mettre le jeu en pause}** também pausa a música; **{N:Reprendre le jeu}** faz ela voltar do mesmo ponto."]]]],
   ["h2", "Como faço um botão \"Sem som\"?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Coloque um **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) e guarde o valor dele em uma variável, por exemplo **som**.",
-   "Nós: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (som é pelo menos 1) → **{N:Jouer la musique}**; senão → **{N:Arrêter la musique}**.",
-   "Para tirar também o som dos efeitos sonoros: coloque **{N:Si une variable…}** (som é pelo menos 1) antes de cada **{N:Jouer un son}**.",
+   "Nó **{N:Volume général}** (categoria **{N:Audio}**): **0** = todos os sons do jogo ficam mudos, **100** = volume normal. Coloque um **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) e guarde o valor dele em uma variável, por exemplo **som**.",
+   "Nós: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (som é pelo menos 1) → **{N:Volume général}** **100**; senão → **{N:Volume général}** **0**.",
+   "**{N:Volume général}** silencia tudo de uma vez: música, efeitos sonoros, vozes e vídeos. Sem interruptor: dois botões 🔇 / 🔊 com **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (ou **100**).",
    "Receita passo a passo: [Um interruptor LIGA / DESLIGA](guide:faire-interrupteur). Para uma tela de opções: [Uma tela de ajustes](guide:faire-reglages)."]]]],
   ["h2", "Como faço um efeito sonoro (laser, pulo, explosão)?", "creer-bruitage"],
   ["bloc", [["ol", [

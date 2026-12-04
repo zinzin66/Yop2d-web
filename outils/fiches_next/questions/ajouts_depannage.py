@@ -33,7 +33,7 @@ T["fr"] = {
     "Pour suivre sa valeur pendant le jeu : **{N:Noter dans le journal (pour déboguer)}**, puis **{N:Menu}** → **{N:Journal}**."]]]],
   ["h2", "Mon ennemi tombe dans le vide", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "Donne-lui le comportement **{N:Patrouille (va-et-vient)}** (bouton **{N:⚙ Comportement de l'objet}**) : il fait demi-tour tout seul au bord de son sol et contre un mur.",
+    "Donne-lui le comportement **{N:Patrouille (va-et-vient)}** (bouton **{N:⚙ Comportement de l'objet}**) : il fait demi-tour tout seul au bord de son sol et contre un mur. Ça marche aussi sur une **{N:Zone à plusieurs points}**.",
     "Il repère le bord sur les objets **{N:Sol / mur}** : pose-le sur une plateforme qui a ce comportement.",
     "Pose-le **sur son sol** dès le départ : en l'air, il ne marche pas avant d'avoir atterri.",
     "Un ennemi déplacé par des nœuds (**{N:Avancer en continu}**, **{N:Pousser objet}**, **{N:Glisser vers}**…) ne regarde pas le vide : il tombe. Les nœuds passent avant le comportement.",
@@ -84,9 +84,9 @@ T["fr"] = {
     "Objet très rapide (balle, boulet) : dans **{N:⚙ Comportement de l'objet}**, coche **{N:Objet très rapide (ne traverse jamais un mur fin)}**.",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** doit être décoché.",
     "**{N:Déplacer Objet}** et **{N:Glisser vers}** posent l'objet où ils veulent, même dans un mur. Pour le faire avancer en respectant les murs : **{N:Pousser (force physique)}**."]]]],
-  ["h2", "Mes copies ont toutes le même nom", "copies-meme-nom"],
+  ["h2", "Je n'arrive pas à viser une copie", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "Une copie prend le nom de son modèle, suivi de « _clone_ » et d'un nombre qui dépend de l'heure : deux copies faites au même moment (dans la même boucle) peuvent avoir **exactement le même nom**.",
+    "Une copie prend le nom de son modèle, suivi de « _clone_ » et d'un numéro : chaque copie a un nom différent, mais tu ne le connais pas à l'avance.",
     "Ne vise pas une copie par son nom. Vise-les par leur **tag** (les copies gardent celui du modèle) : **{N:Tags (tous les objets de ce tag)}**.",
     "Juste après **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** ou **{N:Générer un clone (Spawner)}**, le nœud suivant peut viser **{N:L'objet impliqué (l'objet touché)}** : c'est la copie qui vient d'apparaître.",
     "Pour agir sur chaque copie, l'une après l'autre : **{N:Pour chaque objet (d'un tag)}**."]]]],
@@ -142,7 +142,7 @@ T["en"] = {
     "To watch its value during the game: **{N:Noter dans le journal (pour déboguer)}**, then **{N:Menu}** → **{N:Journal}**."]]]],
   ["h2", "My enemy falls into the void", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "Give it the **{N:Patrouille (va-et-vient)}** behaviour (button **{N:⚙ Comportement de l'objet}**): it turns around by itself at the edge of its ground and against a wall.",
+    "Give it the **{N:Patrouille (va-et-vient)}** behaviour (button **{N:⚙ Comportement de l'objet}**): it turns around by itself at the edge of its ground and against a wall. It also works on a **{N:Zone à plusieurs points}**.",
     "It finds the edge on **{N:Sol / mur}** objects: put it on a platform that has this behaviour.",
     "Put it **on its ground** from the start: in the air, it does not walk until it has landed.",
     "An enemy moved by nodes (**{N:Avancer en continu}**, **{N:Pousser objet}**, **{N:Glisser vers}**…) does not look at the void: it falls. Nodes come before the behaviour.",
@@ -193,9 +193,9 @@ T["en"] = {
     "Very fast object (bullet, cannonball): in **{N:⚙ Comportement de l'objet}**, tick **{N:Objet très rapide (ne traverse jamais un mur fin)}**.",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** must be unticked.",
     "**{N:Déplacer Objet}** and **{N:Glisser vers}** put the object wherever they want, even inside a wall. To move it forward while respecting walls: **{N:Pousser (force physique)}**."]]]],
-  ["h2", "My copies all have the same name", "copies-meme-nom"],
+  ["h2", "I can't target a copy", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "A copy takes the name of its model, followed by \"_clone_\" and a number that depends on the time: two copies made at the same moment (in the same loop) can have **exactly the same name**.",
+    "A copy takes the name of its model, followed by \"_clone_\" and a number: each copy has a different name, but you don't know it in advance.",
     "Do not target a copy by its name. Target them by their **tag** (copies keep the model's tag): **{N:Tags (tous les objets de ce tag)}**.",
     "Right after **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** or **{N:Générer un clone (Spawner)}**, the next node can target **{N:L'objet impliqué (l'objet touché)}**: it is the copy that just appeared.",
     "To act on each copy, one after the other: **{N:Pour chaque objet (d'un tag)}**."]]]],

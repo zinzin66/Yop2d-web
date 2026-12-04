@@ -19,7 +19,7 @@ T = {
   ["bloc", [["ul", [
    "ボタンをおいて（**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**）、名前を **replay** にしてね。Blueprint：**{N:Au Clic sur Objet}**（オブジェクト **replay**）→ **{N:Modifier Variable}**（変数 **score**、値 **0**）→ **{N:Recommencer la scène}**。",
    "**{N:Recommencer la scène}** はオブジェクトをもとの場所にもどすけど、**ゲームの変数**（スコア、ライフ…）は**もどさない**よ：上みたいに、先に自分でもどしてね。",
-   "ボタンが一時停止メニューの中にあるなら、先に **{N:Reprendre le jeu}** を入れてね：そうしないと、シーンがまたはじまっても…一時停止したままだよ。",
+   "ポーズメニューの中でも、先に **{N:Reprendre le jeu}** を入れなくていいよ：**{N:Recommencer la scène}** と **{N:Changer de scène}** は、ひとりでポーズをとき、ゲームの速さもふつうにもどすよ。",
    "最初のステージからやりなおすなら：**{N:Recommencer la scène}** のかわりに **{N:Changer de scène}**（シーン **Level1**）。"]]]],
 
   ["h2", "「やめる」ボタンを作るには？", "bouton-quitter"],
@@ -86,7 +86,7 @@ T = {
    "ノード **{N:Activer / désactiver un élément}**：オブジェクト **buy**、パーツは **{N:Désactiver (grisé)}** になるよ。**{N:Activer}** でまた使えるようになって、**{N:L'inverse de maintenant}** で切りかわるよ。",
    "たとえば：**{N:Quand Variable Change}**（**coins**）→ **{N:Si une variable…}**（**coins** が **10** より小さい）→ はい：使えなくする；いいえ：使えるようにする。",
    "はじめから灰色なら：**{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**。**{N:Bouton avec texte}** には **{N:Image quand il est désactivé}** もつけられるよ。",
-   "気をつけて：灰色のときは音もふるえも出ないけど、**{N:Au Clic sur Objet}** ははじまるよ。クリックのつながりの中で、コインのチェックはのこしておいてね。"]]]],
+   "灰色のときは、まったく反応しないよ：音もふるえもなし、**{N:Au Clic sur Objet}**（ほかのタッチのイベントも）もはじまらないよ。"]]]],
 
   ["h2", "メッセージのまど（おしらせ）を出すには？はい / いいえなら？", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -104,7 +104,7 @@ T = {
   ["bloc", [["ul", [
    "ノード **{N:Vitesse du jeu (ralenti)}**：**0.5** = 2 ばいおそい、**1** = ふつう、**2** = 2 ばい速い。",
    "たとえば：**{N:Vitesse du jeu (ralenti)}**（**0.3**）→ **{N:Attendre}**（**1**）→ **{N:Vitesse du jeu (ralenti)}**（**1**）。",
-   "あとでかならず **1** にもどしてね：速さはゲームがおわるまでそのままだよ。シーンを変えてもだよ。",
+   "あとで **1** にもどしてね：速さは、変えるまでそのままだよ。**{N:Changer de scène}** と **{N:Recommencer la scène}** でも **1** にもどるよ。",
    "とてもみじかい当たり（パンチ、ばくはつ）なら：**{N:Arrêt sur image (impact)}**、たとえば **0.06** 秒。ゲームは自分で速さをとりもどすよ。"]]]],
 
   ["h2", "ゲームのスタート画面を変えるには？", "ecran-demarrage"],

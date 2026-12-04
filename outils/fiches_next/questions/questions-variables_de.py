@@ -51,7 +51,8 @@ T = {
   ["bloc", [["ul", [
    "Schreib `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: den Namen der Tabelle, dann die Zeile, dann die Spalte, in Anführungszeichen. Groß- und Kleinschreibung und Akzente sind egal; wenn das Feld nicht existiert, ist das Ergebnis 0.",
    "Das geht in jeder Einstellung, die eine Formel annimmt (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). Die Zeile kann aus einer Variable kommen, ohne Anführungszeichen: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "Um einem Objekt alle Spalten auf einmal zu geben: **{N:Donner les valeurs d'une ligne (tableau)}**. Anleitung: [Eine Produktliste machen](guide:faire-tableau-produits)."]]]],
+   "Um einem Objekt alle Spalten auf einmal zu geben: **{N:Donner les valeurs d'une ligne (tableau)}**. Anleitung: [Eine Produktliste machen](guide:faire-tableau-produits).",
+   "Danach ist jede Spalte eine Variable des Objekts: Um sie zu ändern, bieten **{N:Ajouter à Variable}** oder **{N:Modifier Variable}** sie in der Gruppe **{N:Variables des objets (colonnes des tableaux…)}** an. Du musst keine Spielvariable mit demselben Namen erstellen."]]]],
 
   ["h2", "Wie schreibe ich die Dialoge meines Spiels?", "ecrire-dialogues"],
   ["bloc", [["ol", [
