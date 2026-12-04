@@ -1,0 +1,215 @@
+{
+ "next": true,
+ "titre_page": "Como fazer uma lista de produtos (tabela de dados)? | Yop2D Next",
+ "description": "No Yop2D Next, sem código: uma tabela de dados com uma linha por produto (preço, imagem, estoque), um cartão por produto criado sozinho e a fórmula tableau().",
+ "h1": "Como fazer uma lista de produtos (tabela de dados)?",
+ "carte": [
+  "Uma lista de produtos (tabela)",
+  "Uma linha por produto, um cartão por produto, sem uma variável por produto."
+ ],
+ "etapes": [
+  [
+   "A tabela",
+   "Objeto → Ferramentas → Tabelas de dados: uma linha por produto, colunas Preço, Imagem, Estoque."
+  ],
+  [
+   "Os modelos",
+   "Uma imagem Cartão (tag produit) e um texto Preço, fora da tela."
+  ],
+  [
+   "Um cartão por produto",
+   "Ao Iniciar → Para cada linha da tabela → Criar objeto → Dar os valores de uma linha (tabela)."
+  ],
+  [
+   "O estoque",
+   "Ao Clicar no Objeto → Adicionar à Variável: Estoque − 1 no cartão tocado."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Para uma loja, um inventário ou um jogo de simulação: em vez de criar uma variável por produto, escreva todos os produtos numa **tabela de dados**: uma **linha** por produto, uma **coluna** por informação (preço, imagem, estoque). Depois o jogo cria um cartão por produto."
+  ],
+  [
+   "besoin",
+   [
+    "um projeto 2D aberto no Yop2D Next e uma imagem por produto."
+   ]
+  ],
+  [
+   "h2",
+   "Passo 1: a tabela"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Toque em **Objeto** → **Ferramentas** → **Tabelas de dados** e depois em **Abrir**.",
+      "Toque em **+ Nova tabela** e chame-a de **Produtos**.",
+      "Toque em **+ Adicionar uma linha** para cada produto: **Maçã**, **Pão**, **Leite**. A 1ª coluna, **Nome**, tem o nome do produto.",
+      "Toque em **+** (no fim das colunas) para adicionar **Preço**, **Imagem** e **Estoque**.",
+      "Toque no nome da coluna **Imagem** e escolha **Tipo: imagem**. **Preço** e **Estoque** ficam como **número**.",
+      "Toque em cada célula para preenchê-la (Preço 2, 3, 1,5; uma imagem por produto; Estoque 10, 5, 8). Depois **Pronto**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 2: os modelos"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Coloque um objeto na cena (uma imagem ou um **Quadrado**) e chame-o de **Cartão**. No Inspetor, linha **Tag (família de objetos)**, escreva **produit**.",
+      "Toque em **Objeto** → **Textos** → **Texto** e chame-o de **Preço**.",
+      "Coloque esses dois objetos **fora da tela**: são os modelos, o jogo faz uma cópia por produto."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 3: um cartão por produto"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Abra o **Blueprint**.",
+      "**Ao Iniciar** → **Para cada linha da tabela**: Tabela de dados **Produtos**.",
+      "Saída **Para cada uma** → **Criar objeto**: Objeto **Cartão**, Posição X `=numero_ligne * 300`, Posição Y **300**.",
+      "→ **Dar os valores de uma linha (tabela)**: Objeto **o objeto envolvido** (o cartão que acabou de ser criado), Tabela de dados **Produtos**, Linha `=ligne_tableau`.",
+      "Saída **Encontrado** → **Criar objeto**: Objeto **Preço**, Posição X `=numero_ligne * 300`, Posição Y **450**.",
+      "→ **Modificar Texto**: Objeto **o objeto envolvido**, Novo texto `=tableau(\"Produtos\", ligne_tableau, \"Preço\")`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "p",
+   "**Para cada linha da tabela** passa por cada produto, um depois do outro: a variável **ligne_tableau** contém o nome dele (Maçã, depois Pão, depois Leite) e **numero_ligne** o número (1, 2, 3). **Dar os valores de uma linha (tabela)** copia a linha no cartão: cada coluna vira uma **variável do cartão** (Preço → **preco**, Estoque → **estoque**) e a coluna **imagem** troca a imagem dele."
+  ],
+  [
+   "h2",
+   "Passo 4: mudar o estoque"
+  ],
+  [
+   "p",
+   "A tabela guarda os **valores iniciais**. Durante o jogo, você muda a variável **estoque** do cartão:"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Ao Clicar no Objeto**: Objeto **# produit** → **Adicionar à Variável**: Objeto **o objeto envolvido**, Valor a adicionar **-1**.",
+      "Linha **Variável**: toque em **Nova variável…** e crie **estoque** (Número inteiro). Como o nó visa o cartão, é o estoque **do cartão tocado** que diminui."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ler um valor numa fórmula"
+  ],
+  [
+   "p",
+   "Em qualquer fórmula: `=tableau(\"Produtos\", \"Maçã\", \"Preço\")` dá **2** (a tabela, a linha e depois a coluna). Por exemplo **Modificar Texto** de um texto, Novo texto `=tableau(\"Produtos\", \"Maçã\", \"Preço\")`."
+  ],
+  [
+   "h2",
+   "Os nós"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Ao Iniciar",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Para cada linha da tabela",
+     "Produtos"
+    ],
+    [
+     "→",
+     "Para cada uma"
+    ],
+    [
+     "n",
+     "Criar objeto",
+     "Cartão · X =numero_ligne * 300 · Y 300"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Dar os valores de uma linha (tabela)",
+     "o objeto envolvido · Produtos · =ligne_tableau"
+    ],
+    [
+     "→",
+     "Encontrado"
+    ],
+    [
+     "n",
+     "Criar objeto",
+     "Preço · X =numero_ligne * 300 · Y 450"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modificar Texto",
+     "o objeto envolvido · =tableau(\"Produtos\", ligne_tableau, \"Preço\")"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Ao Clicar no Objeto",
+     "# produit"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Adicionar à Variável",
+     "o objeto envolvido · estoque · -1"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Experimente"
+  ],
+  [
+   "p",
+   "Toque em **Jogar**: aparecem três cartões, cada um com sua imagem e seu preço. Adicione uma linha **Banana** à tabela: aparece um 4º cartão, sem mexer nos nós."
+  ],
+  [
+   "tip",
+   "Cartões colocados à mão? Chame-os de **Maçã**, **Pão**, **Leite** e deixe **Linha** vazia: cada cartão pega a linha com o seu nome. O modelo **Tabela de monstros** (aba **Modelos**) faz assim."
+  ]
+ ]
+}

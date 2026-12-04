@@ -1,0 +1,215 @@
+{
+ "next": true,
+ "titre_page": "Wie mache ich eine Produktliste (Datentabelle)? | Yop2D Next",
+ "description": "In Yop2D Next, ohne Code: eine Datentabelle mit einer Zeile pro Produkt (Preis, Bild, Bestand), eine Karte pro Produkt, automatisch erstellt, und die Formel tableau().",
+ "h1": "Wie mache ich eine Produktliste (Datentabelle)?",
+ "carte": [
+  "Eine Produktliste (Tabelle)",
+  "Eine Zeile pro Produkt, eine Karte pro Produkt, keine Variable pro Produkt."
+ ],
+ "etapes": [
+  [
+   "Die Tabelle",
+   "Objekt → Werkzeuge → Datentabellen: eine Zeile pro Produkt, Spalten Preis, Bild, Bestand."
+  ],
+  [
+   "Die Vorlagen",
+   "Ein Bild Karte (Tag produit) und ein Text Preis, außerhalb des Bildschirms."
+  ],
+  [
+   "Eine Karte pro Produkt",
+   "Beim Start → Für jede Tabellenzeile → Objekt erstellen → Werte einer Zeile geben (Tabelle)."
+  ],
+  [
+   "Der Bestand",
+   "Bei Objektklick → Zu Variable hinzufügen: Bestand − 1 auf der angetippten Karte."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Für einen Laden, ein Inventar oder ein Simulationsspiel: Statt für jedes Produkt eine Variable anzulegen, schreib alle Produkte in eine **Datentabelle**: eine **Zeile** pro Produkt, eine **Spalte** pro Angabe (Preis, Bild, Bestand). Das Spiel baut dann eine Karte pro Produkt."
+  ],
+  [
+   "besoin",
+   [
+    "ein 2D-Projekt, geöffnet in Yop2D Next, und ein Bild pro Produkt."
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 1: die Tabelle"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tippe auf **Objekt** → **Werkzeuge** → **Datentabellen**, dann auf **Öffnen**.",
+      "Tippe auf **+ Neue Tabelle** und nenne sie **Produkte**.",
+      "Tippe für jedes Produkt auf **+ Zeile hinzufügen**: **Apfel**, **Brot**, **Milch**. Die erste Spalte, **Name**, trägt den Namen des Produkts.",
+      "Tippe auf **+** (am Ende der Spalten), um **Preis**, **Bild** und **Bestand** hinzuzufügen.",
+      "Tippe auf den Namen der Spalte **Bild** und wähle **Art: Bild**. **Preis** und **Bestand** bleiben **Zahl**.",
+      "Tippe auf jedes Feld, um es auszufüllen (Preis 2, 3, 1,5; ein Bild pro Produkt; Bestand 10, 5, 8). Dann **Fertig**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 2: die Vorlagen"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Setze ein Objekt in die Szene (ein Bild oder ein **Quadrat**) und nenne es **Karte**. Schreib im Inspektor, Zeile **Tag (Objektfamilie)**, **produit**.",
+      "Tippe auf **Objekt** → **Texte** → **Text** und nenne ihn **Preis**.",
+      "Lege diese beiden Objekte **außerhalb des Bildschirms** ab: Sie sind die Vorlagen, das Spiel macht pro Produkt eine Kopie."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Schritt 3: eine Karte pro Produkt"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Öffne den **Blueprint**.",
+      "**Beim Start** → **Für jede Tabellenzeile**: Datentabelle **Produkte**.",
+      "Ausgang **Für jede** → **Objekt erstellen**: Objekt **Karte**, X-Position `=numero_ligne * 300`, Y-Position **300**.",
+      "→ **Werte einer Zeile geben (Tabelle)**: Objekt **das beteiligte Objekt** (die gerade erstellte Karte), Datentabelle **Produkte**, Zeile `=ligne_tableau`.",
+      "Ausgang **Gefunden** → **Objekt erstellen**: Objekt **Preis**, X-Position `=numero_ligne * 300`, Y-Position **450**.",
+      "→ **Text ändern**: Objekt **das beteiligte Objekt**, Neuer Text `=tableau(\"Produkte\", ligne_tableau, \"Preis\")`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "p",
+   "**Für jede Tabellenzeile** geht jedes Produkt nacheinander durch: Die Variable **ligne_tableau** enthält seinen Namen (Apfel, dann Brot, dann Milch) und **numero_ligne** seine Nummer (1, 2, 3). **Werte einer Zeile geben (Tabelle)** kopiert die Zeile in die Karte: Jede Spalte wird eine **Variable der Karte** (Preis → **preis**, Bestand → **bestand**), und die Spalte **Bild** ändert ihr Bild."
+  ],
+  [
+   "h2",
+   "Schritt 4: den Bestand ändern"
+  ],
+  [
+   "p",
+   "Die Tabelle behält die **Startwerte**. Während des Spiels änderst du die Variable **bestand** der Karte:"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Bei Objektklick**: Objekt **# produit** → **Zu Variable hinzufügen**: Objekt **das beteiligte Objekt**, Hinzuzufügender Wert **-1**.",
+      "Zeile **Variable**: Tippe auf **Neue Variable…** und erstelle **bestand** (Ganze Zahl). Da der Knoten die Karte betrifft, sinkt der Bestand **der angetippten Karte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Einen Wert in einer Formel lesen"
+  ],
+  [
+   "p",
+   "Überall, wo du eine Formel schreibst: `=tableau(\"Produkte\", \"Apfel\", \"Preis\")` ergibt **2** (die Tabelle, die Zeile, dann die Spalte). Zum Beispiel **Text ändern** eines Textes, Neuer Text `=tableau(\"Produkte\", \"Apfel\", \"Preis\")`."
+  ],
+  [
+   "h2",
+   "Die Knoten"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Beim Start",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Für jede Tabellenzeile",
+     "Produkte"
+    ],
+    [
+     "→",
+     "Für jede"
+    ],
+    [
+     "n",
+     "Objekt erstellen",
+     "Karte · X =numero_ligne * 300 · Y 300"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Werte einer Zeile geben (Tabelle)",
+     "das beteiligte Objekt · Produkte · =ligne_tableau"
+    ],
+    [
+     "→",
+     "Gefunden"
+    ],
+    [
+     "n",
+     "Objekt erstellen",
+     "Preis · X =numero_ligne * 300 · Y 450"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Text ändern",
+     "das beteiligte Objekt · =tableau(\"Produkte\", ligne_tableau, \"Preis\")"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Bei Objektklick",
+     "# produit"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Zu Variable hinzufügen",
+     "das beteiligte Objekt · bestand · -1"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ausprobieren"
+  ],
+  [
+   "p",
+   "Tippe auf **Spielen**: Drei Karten erscheinen, jede mit ihrem Bild und Preis. Füge der Tabelle eine Zeile **Banane** hinzu: Eine 4. Karte erscheint, ohne die Knoten anzufassen."
+  ],
+  [
+   "tip",
+   "Karten von Hand platziert? Nenne sie **Apfel**, **Brot**, **Milch** und lass **Zeile** leer: Jede Karte nimmt die Zeile mit ihrem Namen. Die Vorlage **Monstertabelle** (Reiter **Vorlagen**) macht es so."
+  ]
+ ]
+}

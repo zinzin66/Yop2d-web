@@ -1,0 +1,215 @@
+{
+ "next": true,
+ "titre_page": "Comment faire une liste de produits (tableau de données) ? | Yop2D Next",
+ "description": "Dans Yop2D Next, sans code : un tableau de données avec une ligne par produit (prix, image, stock), une carte par produit créée toute seule, et la formule tableau().",
+ "h1": "Comment faire une liste de produits (tableau de données) ?",
+ "carte": [
+  "Une liste de produits (tableau)",
+  "Une ligne par produit, une carte par produit, sans une variable par produit."
+ ],
+ "etapes": [
+  [
+   "Le tableau",
+   "Objet → Outils → Tableaux de données : une ligne par produit, colonnes Prix, Image, Stock."
+  ],
+  [
+   "Les modèles",
+   "Une image Carte (tag produit) et un texte Prix, hors de l'écran."
+  ],
+  [
+   "Une carte par produit",
+   "Au Démarrage → Pour chaque ligne du tableau → Créer un objet → Donner les valeurs d'une ligne (tableau)."
+  ],
+  [
+   "Le stock",
+   "Au Clic sur Objet → Ajouter à Variable : Stock − 1 sur la carte touchée."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Pour un magasin, un inventaire ou un jeu de simulation : au lieu de créer une variable par produit, écris tous tes produits dans un **tableau de données** : une **ligne** par produit, une **colonne** par information (prix, image, stock). Le jeu fabrique ensuite une carte par produit."
+  ],
+  [
+   "besoin",
+   [
+    "un projet 2D ouvert dans Yop2D Next et une image par produit."
+   ]
+  ],
+  [
+   "h2",
+   "Étape 1 : le tableau"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Touche **Objet** → **Outils** → **Tableaux de données**, puis **Ouvrir**.",
+      "Touche **+ Nouveau tableau** et nomme-le **Produits**.",
+      "Touche **+ Ajouter une ligne** pour chaque produit : **Pomme**, **Pain**, **Lait**. La 1re colonne, **Nom**, porte le nom du produit.",
+      "Touche **+** (au bout des colonnes) pour ajouter **Prix**, **Image** et **Stock**.",
+      "Touche le nom de la colonne **Image** et choisis **Sorte : image**. **Prix** et **Stock** restent en **nombre**.",
+      "Touche chaque case pour la remplir (Prix 2, 3, 1,5 ; une image par produit ; Stock 10, 5, 8). Puis **Terminé**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 2 : les modèles"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet dans la scène (une image ou un **Carré**) et nomme-le **Carte**. Dans l'Inspecteur, ligne **Tag (famille d'objets)**, écris **produit**.",
+      "Touche **Objet** → **Textes** → **Texte** et nomme-le **Prix**.",
+      "Place ces deux objets **hors de l'écran** : ce sont les modèles, le jeu en fait une copie par produit."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Étape 3 : une carte par produit"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ouvre le **Blueprint**.",
+      "**Au Démarrage** → **Pour chaque ligne du tableau** : Tableau de données **Produits**.",
+      "Sortie **Pour chacune** → **Créer un objet** : Objet **Carte**, Position X `=numero_ligne * 300`, Position Y **300**.",
+      "→ **Donner les valeurs d'une ligne (tableau)** : Objet **l'objet impliqué** (la carte qui vient d'être créée), Tableau de données **Produits**, Ligne `=ligne_tableau`.",
+      "Sortie **Trouvé** → **Créer un objet** : Objet **Prix**, Position X `=numero_ligne * 300`, Position Y **450**.",
+      "→ **Modifier Texte** : Objet **l'objet impliqué**, Nouveau texte `=tableau(\"Produits\", ligne_tableau, \"Prix\")`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "p",
+   "**Pour chaque ligne du tableau** passe sur chaque produit, l'un après l'autre : la variable **ligne_tableau** contient son nom (Pomme, puis Pain, puis Lait) et **numero_ligne** son numéro (1, 2, 3). **Donner les valeurs d'une ligne (tableau)** copie la ligne dans la carte : chaque colonne devient une **variable de la carte** (Prix → **prix**, Stock → **stock**) et la colonne **image** change son image."
+  ],
+  [
+   "h2",
+   "Étape 4 : changer le stock"
+  ],
+  [
+   "p",
+   "Le tableau garde les **valeurs de départ**. Pendant le jeu, on change la variable **stock** de la carte :"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Au Clic sur Objet** : Objet **# produit** → **Ajouter à Variable** : Objet **l'objet impliqué**, Valeur à ajouter **-1**.",
+      "Ligne **Variable** : touche **Nouvelle variable…** et crée **stock** (Nombre entier). Comme le nœud vise la carte, c'est le stock **de la carte touchée** qui baisse."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Lire une valeur dans une formule"
+  ],
+  [
+   "p",
+   "Partout où l'on écrit une formule : `=tableau(\"Produits\", \"Pomme\", \"Prix\")` donne **2** (le tableau, la ligne, puis la colonne). Par exemple **Modifier Texte** d'un texte, Nouveau texte `=tableau(\"Produits\", \"Pomme\", \"Prix\")`."
+  ],
+  [
+   "h2",
+   "Les nœuds"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Au Démarrage",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Pour chaque ligne du tableau",
+     "Produits"
+    ],
+    [
+     "→",
+     "Pour chacune"
+    ],
+    [
+     "n",
+     "Créer un objet",
+     "Carte · X =numero_ligne * 300 · Y 300"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Donner les valeurs d'une ligne (tableau)",
+     "l'objet impliqué · Produits · =ligne_tableau"
+    ],
+    [
+     "→",
+     "Trouvé"
+    ],
+    [
+     "n",
+     "Créer un objet",
+     "Prix · X =numero_ligne * 300 · Y 450"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifier Texte",
+     "l'objet impliqué · =tableau(\"Produits\", ligne_tableau, \"Prix\")"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Au Clic sur Objet",
+     "# produit"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Ajouter à Variable",
+     "l'objet impliqué · stock · -1"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Essaie"
+  ],
+  [
+   "p",
+   "Touche **Jouer** : trois cartes apparaissent, chacune avec son image et son prix. Ajoute une ligne **Banane** au tableau : une 4e carte apparaît, sans toucher aux nœuds."
+  ],
+  [
+   "tip",
+   "Cartes posées à la main ? Nomme-les **Pomme**, **Pain**, **Lait** et laisse **Ligne** vide : chaque carte prend la ligne qui porte son nom. Le modèle **Tableau de monstres** (onglet **Modèles**) fait ainsi."
+  ]
+ ]
+}

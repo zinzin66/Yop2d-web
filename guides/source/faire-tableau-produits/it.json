@@ -1,0 +1,215 @@
+{
+ "next": true,
+ "titre_page": "Come fare una lista di prodotti (tabella dati)? | Yop2D Next",
+ "description": "In Yop2D Next, senza codice: una tabella dati con una riga per prodotto (prezzo, immagine, scorta), una carta per prodotto creata da sola e la formula tableau().",
+ "h1": "Come fare una lista di prodotti (tabella dati)?",
+ "carte": [
+  "Una lista di prodotti (tabella)",
+  "Una riga per prodotto, una carta per prodotto, senza una variabile per prodotto."
+ ],
+ "etapes": [
+  [
+   "La tabella",
+   "Oggetto → Strumenti → Tabelle dati: una riga per prodotto, colonne Prezzo, Immagine, Scorta."
+  ],
+  [
+   "I modelli",
+   "Un'immagine Carta (tag produit) e un testo Prezzo, fuori dallo schermo."
+  ],
+  [
+   "Una carta per prodotto",
+   "All'Avvio → Per ogni riga della tabella → Crea oggetto → Dare i valori di una riga (tabella)."
+  ],
+  [
+   "La scorta",
+   "Al Clic sull'Oggetto → Aggiungi alla Variabile: Scorta − 1 sulla carta toccata."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Per un negozio, un inventario o un gioco di simulazione: invece di creare una variabile per prodotto, scrivi tutti i prodotti in una **tabella dati**: una **riga** per prodotto, una **colonna** per informazione (prezzo, immagine, scorta). Poi il gioco crea una carta per prodotto."
+  ],
+  [
+   "besoin",
+   [
+    "un progetto 2D aperto in Yop2D Next e un'immagine per prodotto."
+   ]
+  ],
+  [
+   "h2",
+   "Passo 1: la tabella"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tocca **Oggetto** → **Strumenti** → **Tabelle dati**, poi **Apri**.",
+      "Tocca **+ Nuova tabella** e chiamala **Prodotti**.",
+      "Tocca **+ Aggiungi una riga** per ogni prodotto: **Mela**, **Pane**, **Latte**. La 1ª colonna, **Nome**, porta il nome del prodotto.",
+      "Tocca **+** (in fondo alle colonne) per aggiungere **Prezzo**, **Immagine** e **Scorta**.",
+      "Tocca il nome della colonna **Immagine** e scegli **Tipo: immagine**. **Prezzo** e **Scorta** restano **numero**.",
+      "Tocca ogni casella per riempirla (Prezzo 2, 3, 1,5; un'immagine per prodotto; Scorta 10, 5, 8). Poi **Fatto**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 2: i modelli"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Metti un oggetto nella scena (un'immagine o un **Quadrato**) e chiamalo **Carta**. Nell'Ispettore, riga **Tag (famiglia di oggetti)**, scrivi **produit**.",
+      "Tocca **Oggetto** → **Testi** → **Testo** e chiamalo **Prezzo**.",
+      "Metti questi due oggetti **fuori dallo schermo**: sono i modelli, il gioco ne fa una copia per prodotto."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Passo 3: una carta per prodotto"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Apri il **Blueprint**.",
+      "**All'Avvio** → **Per ogni riga della tabella**: Tabella dati **Prodotti**.",
+      "Uscita **Per ognuna** → **Crea oggetto**: Oggetto **Carta**, Posizione X `=numero_ligne * 300`, Posizione Y **300**.",
+      "→ **Dare i valori di una riga (tabella)**: Oggetto **l'oggetto coinvolto** (la carta appena creata), Tabella dati **Prodotti**, Riga `=ligne_tableau`.",
+      "Uscita **Trovato** → **Crea oggetto**: Oggetto **Prezzo**, Posizione X `=numero_ligne * 300`, Posizione Y **450**.",
+      "→ **Modifica Testo**: Oggetto **l'oggetto coinvolto**, Nuovo testo `=tableau(\"Prodotti\", ligne_tableau, \"Prezzo\")`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "p",
+   "**Per ogni riga della tabella** passa su ogni prodotto, uno dopo l'altro: la variabile **ligne_tableau** contiene il suo nome (Mela, poi Pane, poi Latte) e **numero_ligne** il suo numero (1, 2, 3). **Dare i valori di una riga (tabella)** copia la riga nella carta: ogni colonna diventa una **variabile della carta** (Prezzo → **prezzo**, Scorta → **scorta**) e la colonna **immagine** cambia la sua immagine."
+  ],
+  [
+   "h2",
+   "Passo 4: cambiare la scorta"
+  ],
+  [
+   "p",
+   "La tabella tiene i **valori di partenza**. Durante il gioco, cambi la variabile **scorta** della carta:"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Al Clic sull'Oggetto**: Oggetto **# produit** → **Aggiungi alla Variabile**: Oggetto **l'oggetto coinvolto**, Valore da aggiungere **-1**.",
+      "Riga **Variabile**: tocca **Nuova variabile…** e crea **scorta** (Numero intero). Dato che il nodo punta alla carta, scende la scorta **della carta toccata**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Leggere un valore in una formula"
+  ],
+  [
+   "p",
+   "Ovunque si scrive una formula: `=tableau(\"Prodotti\", \"Mela\", \"Prezzo\")` dà **2** (la tabella, la riga, poi la colonna). Per esempio **Modifica Testo** di un testo, Nuovo testo `=tableau(\"Prodotti\", \"Mela\", \"Prezzo\")`."
+  ],
+  [
+   "h2",
+   "I nodi"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "All'Avvio",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Per ogni riga della tabella",
+     "Prodotti"
+    ],
+    [
+     "→",
+     "Per ognuna"
+    ],
+    [
+     "n",
+     "Crea oggetto",
+     "Carta · X =numero_ligne * 300 · Y 300"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Dare i valori di una riga (tabella)",
+     "l'oggetto coinvolto · Prodotti · =ligne_tableau"
+    ],
+    [
+     "→",
+     "Trovato"
+    ],
+    [
+     "n",
+     "Crea oggetto",
+     "Prezzo · X =numero_ligne * 300 · Y 450"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modifica Testo",
+     "l'oggetto coinvolto · =tableau(\"Prodotti\", ligne_tableau, \"Prezzo\")"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Al Clic sull'Oggetto",
+     "# produit"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Aggiungi alla Variabile",
+     "l'oggetto coinvolto · scorta · -1"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Provalo"
+  ],
+  [
+   "p",
+   "Tocca **Gioca**: compaiono tre carte, ognuna con la sua immagine e il suo prezzo. Aggiungi una riga **Banana** alla tabella: compare una 4ª carta, senza toccare i nodi."
+  ],
+  [
+   "tip",
+   "Carte messe a mano? Chiamale **Mela**, **Pane**, **Latte** e lascia **Riga** vuota: ogni carta prende la riga con il suo nome. Il modello **Tabella dei mostri** (scheda **Modelli**) fa così."
+  ]
+ ]
+}

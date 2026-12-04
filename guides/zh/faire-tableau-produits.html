@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何做一个商品列表（数据表）？ | Yop2D Next</title>
+<meta name="description" content="在 Yop2D Next 中，无需代码：数据表里每个商品一行（价格、图片、库存），每个商品自动生成一张卡片，还有公式 tableau()。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-tableau-produits.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-tableau-produits.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-tableau-produits.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-tableau-produits.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-tableau-produits.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-tableau-produits.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-tableau-produits.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "如何做一个商品列表（数据表）？",
+ "description": "在 Yop2D Next 中，无需代码：数据表里每个商品一行（价格、图片、库存），每个商品自动生成一张卡片，还有公式 tableau()。",
+ "inLanguage": "zh",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D（无需代码的 Android 2D 游戏引擎）"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "数据表",
+   "text": "对象 → 工具 → 数据表：每个商品一行，列为 价格、图片、库存。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "模型",
+   "text": "一张图片 卡片（标签 produit）和一个文字 价格，放在屏幕外。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "每个商品一张卡片",
+   "text": "启动时 → 对数据表的每一行 → 创建对象 → 赋予一行的数值（数据表）。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "库存",
+   "text": "点击对象时 → 增加变量值：被点的卡片 库存 − 1。"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../zh/index.html">← Yop2D</a>
+<h1>如何做一个商品列表（数据表）？</h1>
+<p>新手教程 · 无需代码</p>
+<p class="langues"><a href="../faire-tableau-produits.html" hreflang="fr">Français</a> · <a href="../en/faire-tableau-produits.html" hreflang="en">English</a> · <a href="../es/faire-tableau-produits.html" hreflang="es">Español</a> · <a href="../de/faire-tableau-produits.html" hreflang="de">Deutsch</a> · <a href="../it/faire-tableau-produits.html" hreflang="it">Italiano</a> · <a href="../pt/faire-tableau-produits.html" hreflang="pt">Português</a> · <a href="../ru/faire-tableau-produits.html" hreflang="ru">Русский</a> · <strong>中文</strong> · <a href="../ja/faire-tableau-produits.html" hreflang="ja">日本語</a> · <a href="../ar/faire-tableau-produits.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 Yop2D Next，即 Yop2D 新的 2D + 3D 版本（即将推出）。按钮和节点的名称以 Yop2D Next 为准。</p>
+<p>🔍 <a href="comment-faire.html">怎么做？所有简短教程，可搜索</a></p>
+<p>做商店、背包或模拟经营游戏时：不用为每个商品建一个变量，把所有商品写进一张<strong>数据表</strong>：每个商品一<strong>行</strong>，每种信息一<strong>列</strong>（价格、图片、库存）。然后游戏会为每个商品生成一张卡片。</p>
+<div class="besoin">
+<b>你需要：</b>
+<ul><li>在 Yop2D Next 中打开的 2D 项目，每个商品一张图片。</li></ul>
+</div>
+<h2>第 1 步：数据表</h2>
+<div class="method">
+<ol><li>点 <strong>对象</strong> → <strong>工具</strong> → <strong>数据表</strong>，再点 <strong>打开</strong>。</li><li>点 <strong>+ 新建表</strong>，命名为 <strong>商品</strong>。</li><li>为每个商品点一次 <strong>+ 添加一行</strong>：<strong>苹果</strong>、<strong>面包</strong>、<strong>牛奶</strong>。第一列 <strong>名称</strong> 是商品的名字。</li><li>点 <strong>+</strong>（在各列的最后）添加 <strong>价格</strong>、<strong>图片</strong> 和 <strong>库存</strong>。</li><li>点 <strong>图片</strong> 列的名字，选择 <strong>类型：图片</strong>。<strong>价格</strong> 和 <strong>库存</strong> 保持 <strong>数字</strong>。</li><li>点每个格子填写（价格 2、3、1.5；每个商品一张图片；库存 10、5、8）。然后点 <strong>完成</strong>。</li></ol>
+</div>
+<h2>第 2 步：模型</h2>
+<div class="method">
+<ol><li>在场景里放一个对象（图片或<strong>方块</strong>），命名为 <strong>卡片</strong>。在检查器的 <strong>标签（对象类别）</strong> 一行，写 <strong>produit</strong>。</li><li>点 <strong>对象</strong> → <strong>文字</strong> → <strong>文字</strong>，命名为 <strong>价格</strong>。</li><li>把这两个对象放到<strong>屏幕外</strong>：它们是模型，游戏会为每个商品复制一份。</li></ol>
+</div>
+<h2>第 3 步：每个商品一张卡片</h2>
+<div class="method">
+<ol><li>打开 <strong>Blueprint</strong>。</li><li><strong>启动时</strong> → <strong>对数据表的每一行</strong>：数据表 <strong>商品</strong>。</li><li>输出 <strong>每一行</strong> → <strong>创建对象</strong>：对象 <strong>卡片</strong>，X 位置 <code>=numero_ligne * 300</code>，Y 位置 <strong>300</strong>。</li><li>→ <strong>赋予一行的数值（数据表）</strong>：对象 <strong>相关对象</strong>（刚创建的卡片），数据表 <strong>商品</strong>，行 <code>=ligne_tableau</code>。</li><li>输出 <strong>已找到</strong> → <strong>创建对象</strong>：对象 <strong>价格</strong>，X 位置 <code>=numero_ligne * 300</code>，Y 位置 <strong>450</strong>。</li><li>→ <strong>修改文本</strong>：对象 <strong>相关对象</strong>，新文本 <code>=tableau("商品", ligne_tableau, "价格")</code>。</li></ol>
+</div>
+<p><strong>对数据表的每一行</strong> 依次经过每个商品：变量 <strong>ligne_tableau</strong> 是它的名字（苹果，然后 面包，然后 牛奶），<strong>numero_ligne</strong> 是它的序号（1、2、3）。<strong>赋予一行的数值（数据表）</strong> 把这一行复制到卡片里：每一列变成<strong>卡片的变量</strong>（价格 → <strong>价格</strong>，库存 → <strong>库存</strong>），<strong>图片</strong>列会更换卡片的图片。</p>
+<h2>第 4 步：改变库存</h2>
+<p>数据表保存的是<strong>初始值</strong>。游戏中改变的是卡片的变量 <strong>库存</strong>：</p>
+<div class="method">
+<ol><li><strong>点击对象时</strong>：对象 <strong># produit</strong> → <strong>增加变量值</strong>：对象 <strong>相关对象</strong>，要增加的值 <strong>-1</strong>。</li><li><strong>变量</strong> 一行：点 <strong>新变量…</strong>，创建 <strong>库存</strong>（整数）。因为节点作用于卡片，减少的是<strong>被点的那张卡片</strong>的库存。</li></ol>
+</div>
+<h2>在公式中读取一个值</h2>
+<p>任何能写公式的地方：<code>=tableau("商品", "苹果", "价格")</code> 得到 <strong>2</strong>（先是表，然后是行，最后是列）。例如某个文字的 <strong>修改文本</strong>，新文本 <code>=tableau("商品", "苹果", "价格")</code>。</p>
+<h2>节点</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>启动时</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>对数据表的每一行</b><span>商品</span></div>
+<div class="fleche"><em>每一行</em> →</div>
+<div class="noeud"><b>创建对象</b><span>卡片 · X =numero_ligne * 300 · Y 300</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>赋予一行的数值（数据表）</b><span>相关对象 · 商品 · =ligne_tableau</span></div>
+<div class="fleche"><em>已找到</em> →</div>
+<div class="noeud"><b>创建对象</b><span>价格 · X =numero_ligne * 300 · Y 450</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>修改文本</b><span>相关对象 · =tableau("商品", ligne_tableau, "价格")</span></div>
+</div>
+<div class="chaine">
+<div class="noeud evenement"><b>点击对象时</b><span># produit</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>增加变量值</b><span>相关对象 · 库存 · -1</span></div>
+</div>
+<h2>试一试</h2>
+<p>点 <strong>开始</strong>：出现三张卡片，各有自己的图片和价格。在表里添加一行 <strong>香蕉</strong>：不用改节点，就会出现第 4 张卡片。</p>
+<div class="tip">👉 卡片是手动摆放的？把它们命名为 <strong>苹果</strong>、<strong>面包</strong>、<strong>牛奶</strong>，<strong>行</strong> 留空：每张卡片会取同名的那一行。模板 <strong>怪物数据表</strong>（<strong>模板</strong> 标签页）就是这样做的。</div>
+
+<div class="nav">
+<a href="../zh/faire-hauteur-saut.html">← 改变跳跃高度</a>
+<a href="index.html">全部教程 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D，免费、无需代码的 Android 2D 游戏引擎 · <a href="../../zh/index.html">官方网站</a> · <a href="../../noeuds/zh.html">节点参考</a></p>
+</footer>
+</body>
+</html>

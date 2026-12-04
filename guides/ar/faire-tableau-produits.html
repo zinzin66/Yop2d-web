@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كيف أصنع قائمة منتجات (جدول بيانات)؟ | Yop2D Next</title>
+<meta name="description" content="في Yop2D Next، بدون برمجة: جدول بيانات بصف لكل منتج (السعر، الصورة، المخزون)، وبطاقة لكل منتج تُنشأ تلقائيًا، والصيغة tableau().">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-tableau-produits.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-tableau-produits.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-tableau-produits.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-tableau-produits.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-tableau-produits.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-tableau-produits.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-tableau-produits.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "كيف أصنع قائمة منتجات (جدول بيانات)؟",
+ "description": "في Yop2D Next، بدون برمجة: جدول بيانات بصف لكل منتج (السعر، الصورة، المخزون)، وبطاقة لكل منتج تُنشأ تلقائيًا، والصيغة tableau().",
+ "inLanguage": "ar",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (محرك ألعاب ثنائية الأبعاد بلا برمجة لأندرويد)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "الجدول",
+   "text": "كائن ← الأدوات ← جداول البيانات: صف لكل منتج، والأعمدة Prix وImage وStock."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "النماذج",
+   "text": "صورة Carte (الوسم produit) ونص Prix، خارج الشاشة."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "بطاقة لكل منتج",
+   "text": "عند البدء ← لكل صف في الجدول ← إنشاء كائن ← إعطاء قيم صف (جدول)."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "المخزون",
+   "text": "عند النقر على كائن ← إضافة إلى متغير: Stock − 1 في البطاقة الملموسة."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ar/index.html">← Yop2D</a>
+<h1>كيف أصنع قائمة منتجات (جدول بيانات)؟</h1>
+<p>دليل للمبتدئين · بلا برمجة</p>
+<p class="langues"><a href="../faire-tableau-produits.html" hreflang="fr">Français</a> · <a href="../en/faire-tableau-produits.html" hreflang="en">English</a> · <a href="../es/faire-tableau-produits.html" hreflang="es">Español</a> · <a href="../de/faire-tableau-produits.html" hreflang="de">Deutsch</a> · <a href="../it/faire-tableau-produits.html" hreflang="it">Italiano</a> · <a href="../pt/faire-tableau-produits.html" hreflang="pt">Português</a> · <a href="../ru/faire-tableau-produits.html" hreflang="ru">Русский</a> · <a href="../zh/faire-tableau-produits.html" hreflang="zh">中文</a> · <a href="../ja/faire-tableau-produits.html" hreflang="ja">日本語</a> · <strong>العربية</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ خاص بـ Yop2D Next، الإصدار الجديد ثنائي وثلاثي الأبعاد من Yop2D (قريبًا). أسماء الأزرار والعقد هي أسماء Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">كيف أفعل؟ كل البطاقات القصيرة، مع بحث</a></p>
+<p>لمتجر أو مخزون أو لعبة محاكاة: بدل إنشاء متغير لكل منتج، اكتب كل منتجاتك في <strong>جدول بيانات</strong>: <strong>صف</strong> لكل منتج، و<strong>عمود</strong> لكل معلومة (السعر، الصورة، المخزون). بعد ذلك تصنع اللعبة بطاقة لكل منتج.</p>
+<div class="besoin">
+<b>ما تحتاجه:</b>
+<ul><li>مشروع ثنائي الأبعاد مفتوح في Yop2D Next، وصورة لكل منتج.</li></ul>
+</div>
+<h2>الخطوة 1: الجدول</h2>
+<div class="method">
+<ol><li>المس <strong>كائن</strong> ← <strong>الأدوات</strong> ← <strong>جداول البيانات</strong>، ثم <strong>فتح</strong>.</li><li>المس <strong>+ جدول جديد</strong> وسمّه <strong>Produits</strong>.</li><li>المس <strong>+ إضافة صف</strong> لكل منتج: <strong>Pomme</strong> و<strong>Pain</strong> و<strong>Lait</strong>. العمود الأول، <strong>الاسم</strong>، يحمل اسم المنتج.</li><li>المس <strong>+</strong> (في آخر الأعمدة) لإضافة <strong>Prix</strong> و<strong>Image</strong> و<strong>Stock</strong>.</li><li>المس اسم العمود <strong>Image</strong> واختر <strong>النوع: صورة</strong>. يبقى <strong>Prix</strong> و<strong>Stock</strong> من نوع <strong>رقم</strong>.</li><li>المس كل خانة لملئها (Prix 2 و3 و1.5؛ صورة لكل منتج؛ Stock 10 و5 و8). ثم <strong>تم</strong>.</li></ol>
+</div>
+<h2>الخطوة 2: النماذج</h2>
+<div class="method">
+<ol><li>ضع كائنًا في المشهد (صورة أو <strong>مربع</strong>) وسمّه <strong>Carte</strong>. في المفتش، سطر <strong>وسم (عائلة كائنات)</strong>، اكتب <strong>produit</strong>.</li><li>المس <strong>كائن</strong> ← <strong>نصوص</strong> ← <strong>نص</strong> وسمّه <strong>Prix</strong>.</li><li>ضع هذين الكائنين <strong>خارج الشاشة</strong>: إنهما النموذجان، وتصنع اللعبة نسخة منهما لكل منتج.</li></ol>
+</div>
+<h2>الخطوة 3: بطاقة لكل منتج</h2>
+<div class="method">
+<ol><li>افتح <strong>Blueprint</strong>.</li><li><strong>عند البدء</strong> ← <strong>لكل صف في الجدول</strong>: جدول البيانات <strong>Produits</strong>.</li><li>المخرج <strong>لكل واحد</strong> ← <strong>إنشاء كائن</strong>: الكائن <strong>Carte</strong>، الموضع س <code>=numero_ligne * 300</code>، الموضع ص <strong>300</strong>.</li><li>← <strong>إعطاء قيم صف (جدول)</strong>: الكائن <strong>الكائن المعني</strong> (البطاقة التي أُنشئت للتو)، جدول البيانات <strong>Produits</strong>، الصف <code>=ligne_tableau</code>.</li><li>المخرج <strong>تم العثور عليه</strong> ← <strong>إنشاء كائن</strong>: الكائن <strong>Prix</strong>، الموضع س <code>=numero_ligne * 300</code>، الموضع ص <strong>450</strong>.</li><li>← <strong>تعديل النص</strong>: الكائن <strong>الكائن المعني</strong>، نص جديد <code>=tableau("Produits", ligne_tableau, "Prix")</code>.</li></ol>
+</div>
+<p><strong>لكل صف في الجدول</strong> يمرّ على كل منتج، واحدًا بعد الآخر: المتغير <strong>ligne_tableau</strong> يحمل اسمه (Pomme، ثم Pain، ثم Lait) و<strong>numero_ligne</strong> رقمه (1، 2، 3). <strong>إعطاء قيم صف (جدول)</strong> ينسخ الصف إلى البطاقة: يصبح كل عمود <strong>متغيرًا للبطاقة</strong> (Prix ← <strong>prix</strong>، Stock ← <strong>stock</strong>) ويغيّر عمود <strong>الصورة</strong> صورتها.</p>
+<h2>الخطوة 4: تغيير المخزون</h2>
+<p>يحفظ الجدول <strong>القيم الأولية</strong>. أثناء اللعب، تغيّر متغير البطاقة <strong>stock</strong>:</p>
+<div class="method">
+<ol><li><strong>عند النقر على كائن</strong>: الكائن <strong># produit</strong> ← <strong>إضافة إلى متغير</strong>: الكائن <strong>الكائن المعني</strong>، القيمة المراد إضافتها <strong>-1</strong>.</li><li>سطر <strong>المتغير</strong>: المس <strong>متغير جديد…</strong> وأنشئ <strong>stock</strong> (عدد صحيح). لأن العقدة تستهدف البطاقة، ينقص مخزون <strong>البطاقة الملموسة</strong>.</li></ol>
+</div>
+<h2>قراءة قيمة في صيغة</h2>
+<p>في أي مكان تُكتب فيه صيغة: <code>=tableau("Produits", "Pomme", "Prix")</code> تعطي <strong>2</strong> (الجدول، ثم الصف، ثم العمود). مثلًا <strong>تعديل النص</strong> لنص، نص جديد <code>=tableau("Produits", "Pomme", "Prix")</code>.</p>
+<h2>العقد</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>عند البدء</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>لكل صف في الجدول</b><span>Produits</span></div>
+<div class="fleche"><em>لكل واحد</em> →</div>
+<div class="noeud"><b>إنشاء كائن</b><span>Carte · X =numero_ligne * 300 · Y 300</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>إعطاء قيم صف (جدول)</b><span>الكائن المعني · Produits · =ligne_tableau</span></div>
+<div class="fleche"><em>تم العثور عليه</em> →</div>
+<div class="noeud"><b>إنشاء كائن</b><span>Prix · X =numero_ligne * 300 · Y 450</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>تعديل النص</b><span>الكائن المعني · =tableau("Produits", ligne_tableau, "Prix")</span></div>
+</div>
+<div class="chaine">
+<div class="noeud evenement"><b>عند النقر على كائن</b><span># produit</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>إضافة إلى متغير</b><span>الكائن المعني · stock · -1</span></div>
+</div>
+<h2>جرّب</h2>
+<p>المس <strong>تشغيل</strong>: تظهر ثلاث بطاقات، لكل منها صورتها وسعرها. أضف صف <strong>Banane</strong> إلى الجدول: تظهر بطاقة رابعة دون لمس العقد.</p>
+<div class="tip">👉 بطاقات موضوعة باليد؟ سمّها <strong>Pomme</strong> و<strong>Pain</strong> و<strong>Lait</strong> واترك <strong>الصف</strong> فارغًا: تأخذ كل بطاقة الصف الذي يحمل اسمها. القالب <strong>جدول الوحوش</strong> (تبويب <strong>قوالب</strong>) يعمل هكذا.</div>
+
+<div class="nav">
+<a href="../ar/faire-hauteur-saut.html">→ تغيير ارتفاع القفزة</a>
+<a href="index.html">كل الأدلة →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D، محرك ألعاب ثنائية الأبعاد مجاني وبلا برمجة لأندرويد · <a href="../../ar/index.html">الموقع الرسمي</a> · <a href="../../noeuds/ar.html">مرجع العقد</a></p>
+</footer>
+</body>
+</html>
