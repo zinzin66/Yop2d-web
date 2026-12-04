@@ -1,7 +1,7 @@
 # Perguntas sobre quebra-cabeças, cartas e jogos por turnos : português do Brasil (mesma forma que T["en"] em questions-puzzles.py ; os {N:...} ficam como estão).
 T = {
  "titre_page": "Perguntas sobre quebra-cabeças, cartas e jogos por turnos | Yop2D Next",
- "description": "Combinar 3, jogo da memória, cartas, ligar pontos, jogar um dado, jogos por turnos, o computador que joga, névoa de guerra, hexágonos: os nós prontos do Yop2D Next.",
+ "description": "Combinar 3, memória, cartas, ligar pontos, jogar um dado, jogos por turnos, o computador que joga, névoa de guerra, hexágonos: os nós prontos do Yop2D Next.",
  "h1": "Perguntas sobre quebra-cabeças, cartas e jogos por turnos",
  "carte": ["Quebra-cabeças, cartas e jogos por turnos", "Combinar 3, memória, cartas, dados, estratégia…"],
  "blocs": [
