@@ -10,18 +10,18 @@ T["fr"] = {
   ["tip", "Un mot que tu ne comprends pas ? Voir [Les mots de Yop2D](guide:glossaire)."],
   ["h2", "Comment ajouter de la fumée, des étincelles ou du feu ?", "particules-fumee"],
   ["bloc", [["ul", [
-    "**Un effet qui dure** (cheminée qui fume, feu de camp) : bouton **{N:Objet}** → **{N:Effets}** → **{N:Particules}**. Dans l'Inspecteur, touche la ligne **{N:Effet}** et choisis **{N:Fumée}**, **{N:Étincelles}**, **{N:Feu}**… L'objet en lance sans arrêt pendant le jeu.",
+    "**Un effet qui dure** (cheminée qui fume, feu de camp) : bouton **{N:Ajouter}** → **{N:Effets}** → **{N:Particules}**. Dans l'Inspecteur, touche la ligne **{N:Effet}** et choisis **{N:Fumée}**, **{N:Étincelles}**, **{N:Feu}**… L'objet en lance sans arrêt pendant le jeu.",
     "Pour l'allumer ou l'éteindre pendant le jeu : nœud **{N:Allumer / éteindre les particules}**. Pour en lancer beaucoup d'un coup : **{N:Salve de particules}**.",
     "**Un effet d'un instant** sur n'importe quel objet (explosion, étincelles quand on touche) : nœud **{N:Effet de particules}**, avec le modèle de ton choix. Voir [Faire une explosion](guide:faire-explosion)."]]]],
   ["h2", "Comment faire pleuvoir ou neiger sur tout l'écran ?", "pluie-neige"],
   ["bloc", [["ul", [
-    "Nœud **{N:Ambiance (pluie, neige, nuit…)}**, par exemple après **{N:Au Démarrage}**. Réglage **Ce qui tombe ou vole** : pluie, orage (avec des éclairs), neige, pétales, feuilles, lucioles, bulles, brume…",
+    "Nœud **{N:Ambiance (pluie, neige, nuit…)}**, par exemple après **{N:Au démarrage}**. Réglage **Ce qui tombe ou vole** : pluie, orage (avec des éclairs), neige, pétales, feuilles, lucioles, bulles, brume…",
     "Le même nœud peut aussi changer la **Lumière** (nuit, coucher de soleil, rêve…) et jouer les sons qui vont avec (pluie, vent, tonnerre).",
     "L'ambiance reste jusqu'au prochain nœud **{N:Ambiance (pluie, neige, nuit…)}**. Pour l'enlever : choisis « aucune (arrêter) »."]]]],
   ["h2", "Comment faire un flash quand le héros est touché ?", "flash-touche"],
   ["bloc", [["ul", [
     "Nœud **{N:Flash de l'écran}** : tout l'écran devient d'une couleur (blanc, rouge…) puis s'efface tout seul. Règle la couleur et la durée en secondes (0,3 = un éclair rapide).",
-    "Exemple : **{N:Si objet touche Tag}** (le héros touche un ennemi) → **{N:Flash de l'écran}** en rouge.",
+    "Exemple : **{N:Quand un objet touche un tag}** (le héros touche un ennemi) → **{N:Flash de l'écran}** en rouge.",
     "Pour encore plus d'effet : **{N:Clignoter}** sur le héros, ou **{N:Tremblement de la caméra}** (voir [Faire trembler l'écran](guide:faire-trembler))."]]]],
   ["h2", "Comment mettre un filtre (rétro, noir et blanc…) sur le jeu ?", "filtre-ecran"],
   ["bloc", [["ul", [
@@ -30,7 +30,7 @@ T["fr"] = {
     "Pour l'enlever en douceur : nœud **{N:Arrêter le filtre}**."]]]],
   ["h2", "Comment faire un cycle jour et nuit ?", "jour-nuit"],
   ["bloc", [["ul", [
-    "Nœud **{N:Cycle jour et nuit}** après **{N:Au Démarrage}** : le jeu passe tout seul du jour au soir, à la nuit, à l'aube, puis au jour.",
+    "Nœud **{N:Cycle jour et nuit}** après **{N:Au démarrage}** : le jeu passe tout seul du jour au soir, à la nuit, à l'aube, puis au jour.",
     "Tu choisis la durée d'une journée complète en secondes (60 à 120, c'est bien), le moment du départ et si le cycle recommence sans fin. Durée 0 = arrêter le cycle.",
     "Ajoute des lampes avec **{N:Source de lumière (torche, lanterne…)}** ; réglage **Allumage** sur « Seulement quand il fait sombre » : elles s'allument toutes seules la nuit. Voir aussi [Faire la nuit avec une lampe](guide:faire-nuit-lampe)."]]]],
   ["h2", "Comment faire une traînée derrière un objet ?", "trainee"],
@@ -76,18 +76,18 @@ T["en"] = {
   ["tip", "A word you don't understand? See [Yop2D words](guide:glossaire)."],
   ["h2", "How do I add smoke, sparks or fire?", "particules-fumee"],
   ["bloc", [["ul", [
-    "**An effect that lasts** (a smoking chimney, a campfire): **{N:Objet}** button → **{N:Effets}** → **{N:Particules}**. In the Inspector, tap the **{N:Effet}** line and choose **{N:Fumée}**, **{N:Étincelles}**, **{N:Feu}**… The object keeps sending them out during the game.",
+    "**An effect that lasts** (a smoking chimney, a campfire): **{N:Ajouter}** button → **{N:Effets}** → **{N:Particules}**. In the Inspector, tap the **{N:Effet}** line and choose **{N:Fumée}**, **{N:Étincelles}**, **{N:Feu}**… The object keeps sending them out during the game.",
     "To turn it on or off during the game: **{N:Allumer / éteindre les particules}** node. To send a lot at once: **{N:Salve de particules}**.",
     "**A one-off effect** on any object (an explosion, sparks when you tap): **{N:Effet de particules}** node, with the preset of your choice. See [Make an explosion](guide:faire-explosion)."]]]],
   ["h2", "How do I make it rain or snow on the whole screen?", "pluie-neige"],
   ["bloc", [["ul", [
-    "**{N:Ambiance (pluie, neige, nuit…)}** node, for example after **{N:Au Démarrage}**. Setting **What falls or floats**: rain, storm (with lightning), snow, petals, leaves, fireflies, bubbles, mist…",
+    "**{N:Ambiance (pluie, neige, nuit…)}** node, for example after **{N:Au démarrage}**. Setting **What falls or floats**: rain, storm (with lightning), snow, petals, leaves, fireflies, bubbles, mist…",
     "The same node can also change the **Light** (night, sunset, dream…) and play the matching sounds (rain, wind, thunder).",
     "The atmosphere stays until the next **{N:Ambiance (pluie, neige, nuit…)}** node. To remove it: choose \"none (stop)\"."]]]],
   ["h2", "How do I make a flash when the hero is hit?", "flash-touche"],
   ["bloc", [["ul", [
     "**{N:Flash de l'écran}** node: the whole screen turns one color (white, red…) then fades by itself. Set the color and the duration in seconds (0.3 = a quick flash).",
-    "Example: **{N:Si objet touche Tag}** (the hero touches an enemy) → **{N:Flash de l'écran}** in red.",
+    "Example: **{N:Quand un objet touche un tag}** (the hero touches an enemy) → **{N:Flash de l'écran}** in red.",
     "For even more effect: **{N:Clignoter}** on the hero, or **{N:Tremblement de la caméra}** (see [Make the screen shake](guide:faire-trembler))."]]]],
   ["h2", "How do I put a filter (retro, black and white…) on the game?", "filtre-ecran"],
   ["bloc", [["ul", [
@@ -96,7 +96,7 @@ T["en"] = {
     "To remove it smoothly: **{N:Arrêter le filtre}** node."]]]],
   ["h2", "How do I make a day and night cycle?", "jour-nuit"],
   ["bloc", [["ul", [
-    "**{N:Cycle jour et nuit}** node after **{N:Au Démarrage}**: the game goes by itself from day to evening, to night, to dawn, then back to day.",
+    "**{N:Cycle jour et nuit}** node after **{N:Au démarrage}**: the game goes by itself from day to evening, to night, to dawn, then back to day.",
     "You choose the length of a full day in seconds (60 to 120 works well), the starting moment, and whether the cycle repeats forever. Length 0 = stop the cycle.",
     "Add lamps with **{N:Source de lumière (torche, lanterne…)}**; set **Switching on** to \"Only when it is dark\": they turn on by themselves at night. See also [Make night with a lamp](guide:faire-nuit-lampe)."]]]],
   ["h2", "How do I make a trail behind an object?", "trainee"],

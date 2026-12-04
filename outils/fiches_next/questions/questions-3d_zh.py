@@ -11,9 +11,9 @@ T = {
   ["h2", "怎样做我的第一个 3D 游戏？", "premier-jeu-3d"],
   ["bloc", [["ol", [
     "**{N:RESSOURCES}** 面板，**{N:SCÈNES}** 部分：**{N:Nouvelle scène}** → **{N:Scène 3D}**，起个名字，然后点 **{N:Créer}**。",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**：这是地面。",
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**：你放的第一个角色会成为**主角**（摇杆、跳跃、跟着他的摄像机）。",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**，多放几次。在 **{N:Blueprint}** 里：**{N:Si objet touche Tag}**（对象 **{N:Chevalier}**，标签 **piece**）→ **{N:Détruire Objet}**（对象 **{N:L'objet impliqué (l'objet touché)}**）。",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**：这是地面。",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**：你放的第一个角色会成为**主角**（摇杆、跳跃、跟着他的摄像机）。",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**，多放几次。在 **{N:Blueprint}** 里：**{N:Quand un objet touche un tag}**（对象 **{N:Chevalier}**，标签 **piece**）→ **{N:Détruire un objet}**（对象 **{N:L'objet impliqué (l'objet touché)}**）。",
     "**{N:Jouer}**：左边是摇杆，右边是跳跃按钮，手指放在别的地方就能转动摄像机。"]],
    ["tip", "想让做好的游戏从这个场景开始：在场景列表里再点一下它 → **{N:Scène de départ du jeu}**。"]]],
 
@@ -26,7 +26,7 @@ T = {
 
   ["h2", "怎样用方块一块一块地搭场景？", "decor-en-blocs"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Décor en blocs}**：已经有一块 16 × 16 的草地了。",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Décor en blocs}**：已经有一块 16 × 16 的草地了。",
     "在检查器里点 **{N:Construire…}**：**{N:Construire le décor en blocs}** 窗口会显示从上面看的地面和一个 3D 预览。",
     "在 **{N:Blocs}** 里选一种方块（草、泥土、石头、木头、斜坡、台阶），再选一个工具：**{N:Poser}**、**{N:Rectangle}**、**{N:Remplir}**、**{N:Gomme}**、**{N:Pipette}**。然后点格子。",
     "**−** 和 **+** 用来换层：往上一层，就能搭墙、塔或桥。",
@@ -35,14 +35,14 @@ T = {
 
   ["h2", "怎样做有小山的地形？", "terrain-collines"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Terrain}**：一块 40 米、有小山的草地。（在 **{N:RESSOURCES}** 的 **{N:Objets}** 标签页里也有。）",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Terrain}**：一块 40 米、有小山的草地。（在 **{N:RESSOURCES}** 的 **{N:Objets}** 标签页里也有。）",
     "检查器，**{N:RELIEF}** 部分：**{N:Hauteur des collines (mètres)}**（0 = 完全平的）、**{N:Taille des collines}**（**{N:Petites}**、**{N:Moyennes}**、**{N:Grandes}**）、**{N:Taille du terrain (mètres)}**。**{N:Nouvelle forme au hasard}** 会画出别的小山。",
     "**{N:MATIÈRE}** 部分：**{N:Herbe}**、**{N:Sable}**、**{N:Neige}**、**{N:Terre}**……主角、敌人和小车都能在小山上爬上爬下。",
     "同一类里还有：**{N:Rampe}**、**{N:Escalier}**、**{N:Eau}**。"]]]],
 
   ["h2", "怎样导入 3D 模型（.glb、.fbx、.obj）？", "importer-modele-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**：**{N:Modèles 3D}** 窗口会打开在 **{N:Mes modèles}**。点 **{N:Importer}**，在你的平板上选文件。",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**：**{N:Modèles 3D}** 窗口会打开在 **{N:Mes modèles}**。点 **{N:Importer}**，在你的平板上选文件。",
     "**.glb** 最好（一个文件就带着它的贴图）。这些也可以：.gltf、.fbx、.obj，或者一个装着模型和贴图的 **.zip**。",
     "模型会进到 **{N:Mes modèles}** 里：点它就能把它放进场景。在 **{N:RESSOURCES}** → **{N:Objets}** → **{N:Mes modèles}** 里也能找到它。",
     "最大 40 MB。如果模型太精细，Yop2D 会提醒你：一个角色最好在 5,000 到 30,000 个三角形之间。",
@@ -84,36 +84,36 @@ T = {
 
   ["h2", "在 3D 里怎样捡金币？", "ramasser-3d"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**：一枚会转的金币，可以穿过去，带 **piece** 标签。多放几枚（用下面工具栏的 **{N:Copier}**）。",
-    "Blueprint：**{N:Si objet touche Tag}**：对象 = 你的主角（比如 **{N:Chevalier}**），**{N:Tag (famille d'objets touchée)}** **piece**。",
-    "→ **{N:Détruire Objet}**：对象 **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à Variable}**：变量 **score**，1。"]],
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**：一枚会转的金币，可以穿过去，带 **piece** 标签。多放几枚（用下面工具栏的 **{N:Copier}**）。",
+    "Blueprint：**{N:Quand un objet touche un tag}**：对象 = 你的主角（比如 **{N:Chevalier}**），**{N:Tag (famille d'objets touchée)}** **piece**。",
+    "→ **{N:Détruire un objet}**：对象 **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à une variable}**：变量 **score**，1。"]],
    ["tip", "**score** 变量在 **{N:VARIABLES DU JEU}** 里创建：请看 [创建和使用变量](guide:faire-variable)。想把它显示出来，请看下面关于 HUD 的问题。"]]],
 
   ["h2", "怎样做一个会巡逻、会攻击的 3D 敌人？", "ennemi-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**：它会走自己的巡逻路线，看到主角就朝他跑过去，靠近了就攻击。它已经有 **ennemi** 标签了。",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**：它会走自己的巡逻路线，看到主角就朝他跑过去，靠近了就攻击。它已经有 **ennemi** 标签了。",
     "检查器，**{N:Comportement}** 部分：**{N:Vitesse (mètres par seconde)}**、**{N:Il voit le héros à (mètres, 0 = toujours)}**、**{N:Il attaque à (mètres, 0 = jamais)}**、**{N:Une attaque toutes les (secondes)}**、**{N:Longueur de sa ronde (mètres, 0 = reste à sa place)}**。它会朝着它面对的方向走：改 **{N:Rotation (degrés)}** 的第 2 个数字（Y）。",
-    "它攻击时，会启动 **{N:Quand un ennemi attaque}** 事件：把它连到 **{N:Ajouter à Variable}**（lives，-1）。",
+    "它攻击时，会启动 **{N:Quand un ennemi attaque}** 事件：把它连到 **{N:Ajouter à une variable}**（lives，-1）。",
     "任何模型都可以变成敌人：**{N:Comment il bouge}** → **{N:Ennemi qui poursuit le héros}**，或者 **{N:Ennemi qui patrouille (va-et-vient)}**（直直地来回走，不追人）。"]]]],
 
   ["h2", "怎样不让主角掉进空中（或者让他掉下去）？", "tomber-dans-le-vide"],
   ["bloc", [["ul", [
     "一开始，3D 场景到处都有一块看不见的地面：就算没有地面，你也永远不会掉下去。",
     "想做有坑的游戏：⚙ **{N:Scène}** → **{N:SOL}** 部分 → **{N:Vide autour des sols}**。主角走出地面就会掉下去。**{N:Sol invisible partout}** 会把看不见的地面放回来。",
-    "他会回到他碰到的最后一个 **{N:Point de passage}**（**{N:Objet}** → **{N:Formes 3D}** → **{N:Point de passage}**），没有的话就回到起点。",
-    "每次掉下去，都会启动 **{N:Quand le héros tombe}** 事件：把它连到 **{N:Ajouter à Variable}**（lives，-1）。"]]]],
+    "他会回到他碰到的最后一个 **{N:Point de passage}**（**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Point de passage}**），没有的话就回到起点。",
+    "每次掉下去，都会启动 **{N:Quand le héros tombe}** 事件：把它连到 **{N:Ajouter à une variable}**（lives，-1）。"]]]],
 
   ["h2", "怎样在 3D 游戏上显示分数或命数（HUD）？", "hud-3d"],
   ["bloc", [["ol", [
-    "**{N:RESSOURCES}** 面板，**{N:SCÈNES}** 部分：**{N:Nouvelle scène}** → **{N:Scène 2D}**，起名叫 **HUD**。加一个文字（**{N:Objet}** → **{N:Textes}** → **{N:Texte}**），名叫 **score_label**。",
-    "HUD 的 Blueprint：**{N:Quand Variable Change}**（变量 **score**）→ **{N:Modifier Texte}**：对象 **score_label**，`=score`。",
-    "3D 场景的 Blueprint：**{N:Au Démarrage}** → **{N:Ouvrir un HUD}**：场景 **HUD**。",
+    "**{N:RESSOURCES}** 面板，**{N:SCÈNES}** 部分：**{N:Nouvelle scène}** → **{N:Scène 2D}**，起名叫 **HUD**。加一个文字（**{N:Ajouter}** → **{N:Textes}** → **{N:Texte}**），名叫 **score_label**。",
+    "HUD 的 Blueprint：**{N:Quand une variable change}**（变量 **score**）→ **{N:Modifier un texte}**：对象 **score_label**，`=score`。",
+    "3D 场景的 Blueprint：**{N:Au démarrage}** → **{N:Ouvrir un HUD}**：场景 **HUD**。",
     "**{N:Jouer}**：HUD 会显示在 3D 上面，每得一分，文字就会变。"]],
    ["tip", "想在 3D 角色头上显示血条，不用 HUD：检查器，**{N:Vie}** 部分，**{N:Au-dessus de lui (pendant le jeu)}** → **{N:Barre de vie}**。"]]],
 
   ["h2", "怎样加一盏灯、一个火把或一个聚光灯？", "lumieres-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Lumières}**：**{N:Lampe}**（圆形的光）、**{N:Torche}**（火焰）、**{N:Projecteur}**（锥形的光）。在 **{N:RESSOURCES}** 的 **{N:Objets}** 标签页里也有。",
+    "**{N:Ajouter}** → **{N:Lumières}**：**{N:Lampe}**（圆形的光）、**{N:Torche}**（火焰）、**{N:Projecteur}**（锥形的光）。在 **{N:RESSOURCES}** 的 **{N:Objets}** 标签页里也有。",
     "检查器，**{N:LUMIÈRE}** 部分：**{N:Sorte}**、**{N:Force (%)}**、**{N:Portée (m)}**、**{N:Vacille comme une flamme}**；再往上是它的 **{N:Couleur}**。",
     "灯光在晚上最明显：⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**。聚光灯是往下照的：把它转一下（**{N:Rotation (degrés)}**，X 或 Z）。靠得很近的灯不要超过 8 盏。",
     "在游戏中：用 **{N:Régler une lumière (3D)}** 节点：**{N:Allumer}**、**{N:Éteindre}**、颜色、亮度、照多远，还可以设一个时长让它慢慢变。"]]]],
@@ -122,13 +122,13 @@ T = {
   ["bloc", [["ul", [
     "点一个形状（方块、球、地面、斜坡、地形……）：检查器，**{N:MATIÈRE}** 部分：**{N:Couleur unie}**、**{N:Herbe}**、**{N:Pierre}**、**{N:Sable}**、**{N:Bois}**、**{N:Briques}**、**{N:Terre}**、**{N:Neige}**、**{N:Métal}**。**{N:Taille du motif (mètres)}** 让花纹变大或变密。",
     "**{N:Brille (éclaire autour de lui)}**：给魔法球、水晶、灯用。",
-    "水是一个单独的对象：**{N:Objet}** → **{N:Formes 3D}** → **{N:Eau}**（一个透明、有波纹的水面；主角在水里会走得慢一些）。",
+    "水是一个单独的对象：**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Eau}**（一个透明、有波纹的水面；主角在水里会走得慢一些）。",
     "在游戏中，或者给导入的模型用：**{N:Matière d'un objet (3D)}** 节点（亮的或不亮的、金属、自己发光）。"]]]],
 
   ["h2", "怎样把一把剑放到角色手里？", "epee-dans-la-main"],
   ["bloc", [["ol", [
     "把剑放进场景（一个导入的模型，或者一个简单的形状，比如拉长的 **{N:Cylindre}**）。在编辑器里把它转到拿在手里的样子。",
-    "Blueprint：**{N:Au Démarrage}** → **{N:Accrocher à une main (3D)}**：对象 = 剑，**{N:Objet B}** = 角色（一个会动的 3D 模型），**{N:Comment}**：**{N:Accrocher}**，**{N:Où}**：**{N:Main droite}**。",
+    "Blueprint：**{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**：对象 = 剑，**{N:Objet B}** = 角色（一个会动的 3D 模型），**{N:Comment}**：**{N:Accrocher}**，**{N:Où}**：**{N:Main droite}**。",
     "剑会跟着角色的每一个动作。别的位置：**{N:Main gauche}**、**{N:Tête}**（一顶帽子）、**{N:Dos}**（一个包）、**{N:Pied droit}**、**{N:Pied gauche}**。",
     "想放下：用同一个节点，**{N:Comment}** 选 **{N:Décrocher}**。如果找不到手：在 **{N:Nom exact de l'os (facultatif)}** 里写上骨骼的名字。"]]]],
 
@@ -148,7 +148,7 @@ T = {
 
   ["h2", "怎样做一个 3D 赛车游戏？", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "最简单的办法：**{N:Objet}** → **{N:Modèles 3D}** → **{N:Voiture}**。如果还没有主角，它就会成为主角：摇杆往上 = 加速，往下 = 刹车然后倒车，左 / 右 = 转弯。摄像机会移到它后面。",
+    "最简单的办法：**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**。如果还没有主角，它就会成为主角：摇杆往上 = 加速，往下 = 刹车然后倒车，左 / 右 = 转弯。摄像机会移到它后面。",
     "检查器：**{N:Vitesse maxi (mètres par seconde)}** 和 **{N:Maniabilité (%)}**。用你自己的小车模型：**{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**。",
     "加一块有小山的 **{N:Terrain}**，再放一些 **{N:Caisse qui tombe}** 和 **{N:Ballon qui rebondit}**：小车会推动它们。",
     "可以打开看的例子：开始画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**{N:Course dans les collines}**。",

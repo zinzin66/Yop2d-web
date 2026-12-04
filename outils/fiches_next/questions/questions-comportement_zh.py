@@ -27,24 +27,24 @@ T = {
     "一步一步来：[会动的平台](guide:faire-plateforme-mobile)。"]]]],
   ["h2", "怎样做一个能捡起来的东西？", "ramassable"],
   ["bloc", [["ul", [
-    "给这个对象一个标签（比如 **piece**），然后：**{N:Si objet touche Tag}**（你的主角，标签 **piece**）→ **{N:Détruire Objet}**（**{N:L'objet impliqué (l'objet touché)}**）→ **{N:Ajouter à Variable}**（分数，+1）。",
+    "给这个对象一个标签（比如 **piece**），然后：**{N:Quand un objet touche un tag}**（你的主角，标签 **piece**）→ **{N:Détruire un objet}**（**{N:L'objet impliqué (l'objet touché)}**）→ **{N:Ajouter à une variable}**（分数，+1）。",
     "想做背包：用 **{N:Ajouter à l'inventaire}**（一个 **{N:Liste d'inventaire}** 类型的变量），然后销毁这个对象，或者用 **{N:Visibilité}** 把它藏起来：两种情况下 **{N:Si dans l'inventaire}** 都能找到它。",
     "完整的例子：[显示分数](guide:faire-score)、[门和钥匙](guide:faire-cle-porte)。"]]]],
   ["h2", "怎样靠倾斜手机来玩？", "pencher-telephone"],
   ["bloc", [["ul", [
     "滚动的小球：**{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**，**{N:Type d'objet}** 设为 **{N:Normal (tombe, est poussé)}**，然后勾选 **{N:Bille : roule quand on penche le téléphone}**。它会滚动但不会掉下去（俯视视角），碰到 **{N:Sol / mur}** 对象会弹回来。",
-    "一个角色：把它设成 **{N:Personnage vu de dessus}**，**{N:Commandes}** 设为 **{N:Aucune}**。然后在 **{N:Blueprint}** 里：**{N:À chaque image}** → **{N:Pousser objet}**，加 X 填 `=inclinaison.x * 6`，加 Y 填 `=inclinaison.y * 6`。",
+    "一个角色：把它设成 **{N:Personnage vu de dessus}**，**{N:Commandes}** 设为 **{N:Aucune}**。然后在 **{N:Blueprint}** 里：**{N:À chaque image}** → **{N:Pousser un objet}**，加 X 填 `=inclinaison.x * 6`，加 Y 填 `=inclinaison.y * 6`。",
     "`inclinaison.x` 和 `inclinaison.y` 的值在 -1 到 1 之间。“零”就是游戏开始时玩家拿手机的样子。**{N:Remettre l'inclinaison à zéro}** 会重新设置它（比如用一个“回到中间”按钮）。",
     "你需要一台真正的手机或平板：用 **{N:Jouer}** 来试。"]]]],
   ["h2", "怎样用按钮代替摇杆来移动主角？", "commandes-boutons"],
   ["bloc", [["ol", [
-    "放好你的按钮：**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**（或者任何一张图片）。给它们起清楚的名字：左、右、跳……",
+    "放好你的按钮：**{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}**（或者任何一张图片）。给它们起清楚的名字：左、右、跳……",
     "点主角 → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}**：**{N:Boutons}**。",
     "每一行选一个对象：**{N:Bouton gauche}**、**{N:Bouton droite}**；俯视的主角或会爬的主角，还要选 **{N:Bouton haut}** 和 **{N:Bouton bas}**；平台游戏的主角，还要选 **{N:Bouton pour sauter}**。",
     "在游戏里，只要手指按在按钮上，主角就会一直走。同时用好几根手指也可以。"]]]],
   ["h2", "碰撞区域（“{N:Où il se cogne}”）是做什么用的？", "zone-contact"],
   ["bloc", [["ul", [
-    "它是对象会撞到墙、会碰到别的对象的那一部分（**{N:Si objet touche Tag}** 也用它）。",
+    "它是对象会撞到墙、会碰到别的对象的那一部分（**{N:Quand un objet touche un tag}** 也用它）。",
     "**{N:Tout l'objet}**：整张图片。**{N:Sur mesure}**：你自己设的一个长方形，比图片小。",
     "在哪里：**{N:④ ZONE DE CONTACT}** 部分，**{N:Où il se cogne}** 那一行 → **{N:Sur mesure}**，然后是 **{N:Largeur de la zone}**、**{N:Hauteur de la zone}**、**{N:Décalage X de la zone}**、**{N:Décalage Y de la zone}**。你也可以直接拖动对象上的小把手。",
     "当图片周围有空白、头发或一把剑时很有用：不然主角会卡住，或者离得很远就被打到。"]]]],
@@ -58,7 +58,7 @@ T = {
   ["bloc", [["ul", [
     "对象的速度跟着一个变量走，用百分比表示：100 = 你设的速度，50 = 慢一半，0 = 不动了，200 = 快一倍。",
     "在哪里：在 **{N:Vitesse}** 下面，**{N:La vitesse suit une variable (en %)}** 那一行 → 选你的变量。要先创建它（比如 **energy**，初始值 100）。",
-    "然后让你的节点去改这个变量：在泥里，**{N:Modifier Variable}** energy = 50；拿到奖励时，150。请看 [创建和使用变量](guide:faire-variable)。"]]]],
+    "然后让你的节点去改这个变量：在泥里，**{N:Modifier une variable}** energy = 50；拿到奖励时，150。请看 [创建和使用变量](guide:faire-variable)。"]]]],
   ["h2", "“{N:Emporte ce qui est posé dessus}”是做什么用的？", "emporte"],
   ["bloc", [["ul", [
     "给你自己去移动的 **{N:Sol / mur}** 用：站在上面的主角会跟着它一起动，而不是留在原地掉下去。",

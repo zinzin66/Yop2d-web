@@ -1,11 +1,11 @@
 # الترجمة العربية لـ ajouts_differences.py (نفس شكل T["en"] ؛ {N:...} كما هي).
 T = {
  "blocs": [
-  ["h2", "{N:Au Démarrage} أم {N:À chaque image} أم {N:À chaque nouvelle scène}؟", "demarrage-chaque-image"],
+  ["h2", "{N:Au démarrage} أم {N:À chaque image} أم {N:À chaque nouvelle scène}؟", "demarrage-chaque-image"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}**: **مرة واحدة**، عندما يبدأ المشهد (ومرة أخرى بعد **{N:Recommencer la scène}**). مثال: النقاط على 0، الموسيقى، وضع الأعداء في أماكنهم.",
+    "**{N:Au démarrage}**: **مرة واحدة**، عندما يبدأ المشهد (ومرة أخرى بعد **{N:Recommencer la scène}**). مثال: النقاط على 0، الموسيقى، وضع الأعداء في أماكنهم.",
     "**{N:À chaque image}**: **بلا توقف**، نحو 60 مرة في الثانية. مثال: نص يتبع الإصبع، التحقق من `vies <= 0`. لا تضع فيه أبدًا صوتًا أو موسيقى أو صنع كائنات.",
-    "**{N:À chaque nouvelle scène}**: في كل مرة يُفتح فيها مشهد، وأيضًا في واجهة **HUD** التي تبقى مفتوحة من مشهد إلى آخر. مثال: في واجهة HUD، إعادة ساعة الإيقاف إلى الصفر في كل مستوى. في مشهد عادي يكفي **{N:Au Démarrage}**.",
+    "**{N:À chaque nouvelle scène}**: في كل مرة يُفتح فيها مشهد، وأيضًا في واجهة **HUD** التي تبقى مفتوحة من مشهد إلى آخر. مثال: في واجهة HUD، إعادة ساعة الإيقاف إلى الصفر في كل مستوى. في مشهد عادي يكفي **{N:Au démarrage}**.",
     "لتفعل شيئًا من وقت لآخر (كل ثانيتين): **{N:Répéter}**."]]]],
   ["h2", "{N:Condition} أم {N:Si une variable…} أم {N:Si / Sinon}؟", "condition-si-variable-si-sinon"],
   ["bloc", [["ul", [
@@ -13,11 +13,11 @@ T = {
     "**{N:Condition}**: **تكتب** المقارنة بنفسك، مع كل ما تسمح به الصيغة: `score >= 10`، `player.x > 500`، `prenom = \"Léa\"`. المخرجات **صحيح** و**خطأ** و**بعد ذلك** (بعدها، في الحالتين).",
     "**{N:Si / Sinon}**: **شرطان** متتاليان: **إذا** كان الأول صحيحًا، وإلا **وإلا إذا** كان الثاني صحيحًا، وإلا **وإلا**. مثال: ميدالية ذهبية أو فضية أو برونزية حسب النقاط.",
     "مخرج لكل رقم (1، 2، 3…)، حتى 6 حالات: **{N:Selon la valeur}**."]]]],
-  ["h2", "{N:Déplacer Objet} أم {N:Glisser vers} أم {N:Pousser objet} أم {N:Pousser selon un angle} أم {N:Pousser (force physique)}؟", "deplacer-glisser-pousser"],
+  ["h2", "{N:Déplacer un objet} أم {N:Glisser vers} أم {N:Pousser un objet} أم {N:Pousser selon un angle} أم {N:Pousser (force physique)}؟", "deplacer-glisser-pousser"],
   ["bloc", [["ul", [
-    "**{N:Déplacer Objet}**: **ينقل** الكائن فورًا إلى X وY. مثال: إعادة اللاعب إلى نقطة البداية.",
+    "**{N:Déplacer un objet}**: **ينقل** الكائن فورًا إلى X وY. مثال: إعادة اللاعب إلى نقطة البداية.",
     "**{N:Glisser vers}**: يأخذه **بنعومة** إلى X وY، خلال الوقت المختار؛ والعقد التالية لا تنتظر. مثال: قائمة تنزلق إلى داخل الشاشة. هاتان العقدتان تعبران الجدران.",
-    "**{N:Pousser objet}**: يحرّكه **خطوة صغيرة** (تُضاف X وY إلى موقعه)؛ والشخصية تتوقف أمام الجدران. كرّرها (**{N:Maintenu sur Objet}**، **{N:À chaque image}**) ليتقدم. مثال: سهم على الشاشة يحرّك البطل.",
+    "**{N:Pousser un objet}**: يحرّكه **خطوة صغيرة** (تُضاف X وY إلى موقعه)؛ والشخصية تتوقف أمام الجدران. كرّرها (**{N:Doigt maintenu sur un objet}**، **{N:À chaque image}**) ليتقدم. مثال: سهم على الشاشة يحرّك البطل.",
     "**{N:Pousser selon un angle}**: **يرسله** في اتجاه (0 = اليمين، 90 = الأسفل، 180 = اليسار، 270 = الأعلى): ينزلق ويتباطأ ثم يتوقف؛ والجدار يوقفه أيضًا. الكائن الذي لم يكن يسقط لا يبدأ بالسقوط. مثال: نابض يرمي اللاعب بشكل مائل.",
     "**{N:Pousser (force physique)}**: فقط لكائن **{N:Physique réaliste}**: قوة حقيقية. «ضربة» = دفعة فورية (ركلة)؛ «دفع مستمر» = تُكرَّر في كل إطار (صاروخ، رياح)."]]]],
   ["h2", "{N:Arrêter l'objet} أم {N:Stopper les mouvements} أم {N:Arrêter le mouvement}؟", "arreter-stopper"],
@@ -56,7 +56,7 @@ T = {
     "**متغير الكائن**: **لكل كائن متغيره**، ولكل نسخة أيضًا. مثال: `vie` (الصحة) لكل عدو. يُصنع بعقدة: **{N:Donner de la vie à l'objet}** (`vie`)، أو **{N:Modifier une statistique}** (أي اسم تريده) أو **{N:Donner les valeurs d'une ligne (tableau)}**.",
     "لتقرأه في صيغة: اسم الكائن، ثم نقطة، ثم المتغير: `=ennemi.vie`، أو `=implique.vie` للكائن المعني (الكائن الملموس).",
     "لتغييره: **{N:Modifier une statistique}**؛ ولاختباره: **{N:Si la statistique…}**. انظر أيضًا [صنع متغير واستعماله](guide:faire-variable).",
-    "**{N:Ajouter à Variable}** و**{N:Modifier Variable}** يغيّرانه أيضًا: في قائمة **{N:Variable}**، اختره من مجموعة **{N:Variables des objets (colonnes des tableaux…)}**، واستهدف الكائن في **{N:①  Sur quoi ?}**."]]]],
+    "**{N:Ajouter à une variable}** و**{N:Modifier une variable}** يغيّرانه أيضًا: في قائمة **{N:Variable}**، اختره من مجموعة **{N:Variables des objets (colonnes des tableaux…)}**، واستهدف الكائن في **{N:①  Sur quoi ?}**."]]]],
   ["h2", "{N:Sauvegarder l'état} أم {N:Sauvegarder les variables dans un fichier}؟", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**: **نقطة حفظ** أثناء اللعب. تحتفظ في الذاكرة بكائنات المشهد ومتغيرات اللعبة؛ و**{N:Restaurer l'état}** يعيد كل شيء كما كان في تلك اللحظة. نقطة حفظ واحدة فقط في كل مرة، ويضيع كل شيء عند إغلاق اللعبة. مثال: علم في منتصف المستوى.",
@@ -66,6 +66,6 @@ T = {
   ["bloc", [["ul", [
     "**{N:Tombe et rebondit}** (في **{N:⚙ Comportement de l'objet}**): بسيط وخفيف. يسقط الكائن إلى الأسفل مباشرة، ويرتد قليلًا أو كثيرًا (**{N:Rebond}**، **{N:Gravité}**) ويتوقف على كائنات **{N:Sol / mur}**. لا يدور ولا يتدحرج. مثال: فاكهة تسقط، قطعة نقدية ترتد.",
     "**{N:Physique réaliste}**: كما في الحياة الحقيقية. الكائن يتدحرج، يدور، يتكدس، يدفع الآخرين. الإعدادات: **{N:Type d'objet}**، **{N:Matière}** (خشب، جليد، مطاط…)، **{N:Poids}**، **{N:Rebond}**… مثال: كومة صناديق تنهار.",
-    "كائنات **{N:Physique réaliste}** فقط تعمل مع **{N:Relier deux objets}** و**{N:Pousser (force physique)}** و**{N:Explosion (souffle physique)}** و**{N:Au Choc (Physique)}**."]]]]
+    "كائنات **{N:Physique réaliste}** فقط تعمل مع **{N:Relier deux objets}** و**{N:Pousser (force physique)}** و**{N:Explosion (souffle physique)}** و**{N:Au choc (physique)}**."]]]]
  ]
 }

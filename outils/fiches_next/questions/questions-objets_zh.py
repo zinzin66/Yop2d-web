@@ -12,7 +12,7 @@ T = {
   ["bloc", [["ul", [
     "打开以后，**玩家**在**游戏中**可以用手指抓住这个对象并拖动它（拼图块、卡片、磁铁……）。",
     "它和 **{N:⚙ Comportement de l'objet}** 里的 **{N:Glissé avec le doigt}** 行为是一样的。对象碰到墙会停下。",
-    "想在玩家拿起或放下它时做点什么：用 **{N:Début de Glisser}** 和 **{N:Fin de Glisser}** 事件。请看 [用手指拖动对象](guide:faire-glisser)。"]]]],
+    "想在玩家拿起或放下它时做点什么：用 **{N:Début du glissement}** 和 **{N:Fin du glissement}** 事件。请看 [用手指拖动对象](guide:faire-glisser)。"]]]],
 
   ["h2", "“{N:Verrouillé (ne bouge pas au doigt)}”是做什么用的？", "verrouille"],
   ["bloc", [["ul", [
@@ -29,7 +29,7 @@ T = {
   ["h2", "标签（一类对象）是什么？", "tag"],
   ["bloc", [["ul", [
     "你给好几个对象起的同一个**词**，用来**一次**指定它们**全部**：“enemy”、“coin”、“wall”。在检查器的 **{N:Pour les nœuds (tag, parent)}** 部分，**{N:Tag (famille d'objets)}** 这一行设置。",
-    "在节点里，不选某个对象，而是选“# enemy”：**{N:Si objet touche Tag}**、**{N:Détruire par Tag}**、**{N:Pour chaque objet (d'un tag)}**……",
+    "在节点里，不选某个对象，而是选“# enemy”：**{N:Quand un objet touche un tag}**、**{N:Détruire par tag}**、**{N:Pour chaque objet (d'un tag)}**……",
     "一个对象可以有好几个标签，用逗号隔开：“enemy, flying”。**复制品**会保留模型的标签。",
     "游戏中，**{N:Donner un tag (famille d'objets)}** 可以给它一个新标签。请看 [弄懂“作用于什么？”](guide:faire-sur-quoi)。"]]]],
 
@@ -57,7 +57,7 @@ T = {
   ["h2", "怎样换掉对象的图片？", "changer-image"],
   ["bloc", [["ul", [
     "在编辑器里：点一下图片对象，然后在检查器的 **{N:Réglages de l'objet}** 部分：**{N:Changer l'image…}**。**{N:Retoucher l'image…}** 会打开修图工具（橡皮擦、透明背景……）。",
-    "游戏中：用 **{N:Changer Image}** 节点（例如关着的门变成开着的门）。",
+    "游戏中：用 **{N:Changer l'image}** 节点（例如关着的门变成开着的门）。",
     "会动的图片（走路、跳跃）要用动画。请看 [随着移动播放动画](guide:faire-animations)。"]]]],
 
   ["h2", "怎样改变大小又不把图片拉变形？", "taille-proportions"],
@@ -94,14 +94,14 @@ T = {
 
   ["h2", "“{N:Zone}”是做什么用的？", "zone"],
   ["bloc", [["ul", [
-    "一个在**游戏中看不见**的长方形，用来**发现碰触**：终点线、陷阱、出口的门。按钮 **{N:Objet}** → **{N:Formes de base}** → **{N:Zone}**。",
-    "有对象进入时：**{N:Collision A/B}** 事件（A = 主角，B = 区域）。离开时：**{N:Sortie de zone}**。",
-    "给好几个区域同一个标签（“trap”），就能用 **{N:Si objet touche Tag}** 一起看着它们。",
+    "一个在**游戏中看不见**的长方形，用来**发现碰触**：终点线、陷阱、出口的门。按钮 **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone}**。",
+    "有对象进入时：**{N:Quand un objet en touche un autre}** 事件（A = 主角，B = 区域）。离开时：**{N:Sortie de zone}**。",
+    "给好几个区域同一个标签（“trap”），就能用 **{N:Quand un objet touche un tag}** 一起看着它们。",
     "它不会挡住任何人。想要形状随意的墙，请看下一个问题。"]]]],
 
   ["h2", "“{N:Zone à plusieurs points}”是做什么用的？", "zone-plusieurs-points"],
   ["bloc", [["ul", [
-    "一面**墙**或一个**围栏**，形状随你定（小山、山洞、湖边）。**{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**。",
+    "一面**墙**或一个**围栏**，形状随你定（小山、山洞、湖边）。**{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**。",
     "拖动圆点来改变形状；点两个点之间的小圆点就能加一个点。在上面的工具栏里关掉 **{N:Déplacer}**，就能看到圆点。",
     "模式按钮可以在 **{N:Mode : interdit d'entrer (mur)}** 和 **{N:Mode : interdit de sortir (enclos)}** 之间切换。主角和敌人都会遵守这条边界。也可以落在上面、在上面走，就像在地面上一样（一座小山）；**{N:Patrouille (va-et-vient)}** 走到它的边缘会掉头，不会掉下去。",
     "它在游戏中是看不见的。想把它变成看得见的地面：**{N:Terrain : invisible en jeu  (touche pour le remplir)}**。"]]]],
@@ -109,7 +109,7 @@ T = {
   ["h2", "prefab 是什么？", "prefab"],
   ["bloc", [["ul", [
     "一个**场景**，像**一个对象**一样放进另一个场景里：敌人、按钮、房子……做**一次**，放到**到处**。",
-    "**{N:Objet}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**：选择要放的场景，或者 **{N:Nouvelle scène vide pour ce prefab}**。",
+    "**{N:Ajouter}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**：选择要放的场景，或者 **{N:Nouvelle scène vide pour ce prefab}**。",
     "**{N:Modifier sa scène}**（检查器）会打开它的场景：**{N:Ce que tu changes dans sa scène change tous ses exemplaires.}** 它的节点在每个复制品里都有效。",
     "游戏中：**{N:Placer une copie d'une scène}** 放一个新的，**{N:Détruire les copies d'une scène}** 把它们删掉。"]]]],
 
@@ -124,7 +124,7 @@ T = {
     "先放一个**模型**对象（常常是藏起来的：关掉 **{N:Visible en jeu}**），再从这 4 个节点里选一个：",
     "**{N:Créer un objet}**：复制 **{N:Objet}** 这一行里的对象，放在位置 X、Y。用来复制 **{N:L'objet impliqué (l'objet touché)}** 很方便。",
     "**{N:Créer une copie de l'objet}**：一样，但模型在 **{N:Objet B}** 里选。例如：一块石头在随机的地方掉下来，X = `random(0, 800)`。",
-    "**{N:Générer un clone (Spawner)}**：没有 X、Y。**{N:Objet B}**（模型）的复制品出现在对象 A（大炮、门）的**正中间**，朝向和它一样。",
+    "**{N:Faire apparaître une copie sur un objet}**：没有 X、Y。**{N:Objet B}**（模型）的复制品出现在对象 A（大炮、门）的**正中间**，朝向和它一样。",
     "**{N:Placer une copie d'une scène}**：复制一整个**场景**（一个 prefab），连同它的对象和节点，放在 X、Y。用 **{N:Détruire les copies d'une scène}** 删掉它们。"]],
    ["ul", [
     "用前 3 个节点时，复制品会变成 **{N:L'objet impliqué (l'objet touché)}**：下一个节点可以设置它（速度、动画……）。它是看得见的，并且在其他对象前面。",
@@ -133,8 +133,8 @@ T = {
 
   ["h2", "怎样销毁一个对象（或者所有敌人）？", "detruire"],
   ["bloc", [["ul", [
-    "一个对象：**{N:Détruire Objet}**。碰触之后，选 **{N:L'objet impliqué (l'objet touché)}**，就能销毁被碰到的金币或敌人。",
-    "同一类的所有对象：**{N:Détruire par Tag}**（例如炸弹用“enemy”标签）。",
+    "一个对象：**{N:Détruire un objet}**。碰触之后，选 **{N:L'objet impliqué (l'objet touché)}**，就能销毁被碰到的金币或敌人。",
+    "同一类的所有对象：**{N:Détruire par tag}**（例如炸弹用“enemy”标签）。",
     "过一会儿再销毁：**{N:Détruire l'objet après un délai (secondes)}**（爆炸效果 0.5 秒后消失）。",
     "它的子对象（**{N:Objet Parent}**）会和它一起消失。prefab 的复制品：用 **{N:Détruire les copies d'une scène}**。"]]]],
 
@@ -146,8 +146,8 @@ T = {
 
   ["h2", "怎样在游戏中改变对象的颜色？", "changer-couleur"],
   ["bloc", [["ul", [
-    "**形状**（方块、圆）、**文字**或按钮：用 **{N:Modifier Couleur}** 节点。写一个颜色名（red、green、blue、yellow、black、white……）或者像 `#FF8800` 这样的代码。",
-    "**图片**：**{N:Modifier Couleur}** 会给它染上选的颜色（白色 = 它本来的颜色）。用 **{N:Filtre Couleur}**（黑白、怀旧、反色；选“None”就恢复），或者用 **{N:Couleur d'équipe (remplace le rose du dessin)}** 给图画的一部分上色。",
+    "**形状**（方块、圆）、**文字**或按钮：用 **{N:Modifier la couleur}** 节点。写一个颜色名（red、green、blue、yellow、black、white……）或者像 `#FF8800` 这样的代码。",
+    "**图片**：**{N:Modifier la couleur}** 会给它染上选的颜色（白色 = 它本来的颜色）。用 **{N:Filtre de couleur}**（黑白、怀旧、反色；选“None”就恢复），或者用 **{N:Couleur d'équipe (remplace le rose du dessin)}** 给图画的一部分上色。",
     "想让它变透明：**{N:Fondu}** 或 **{N:Transparence}**。"]]]],
 
   ["h2", "怎样让对象闪烁（被打中的时候）？", "clignoter"],
@@ -159,12 +159,12 @@ T = {
   ["h2", "怎样把图片翻过来（朝左看）？", "retourner-image"],
   ["bloc", [["ul", [
     "用 **{N:⚙ Comportement de l'objet}** 移动的**角色**（**{N:Personnage de plateforme}**、**{N:Patrouille (va-et-vient)}**、**{N:Personnage vu de dessus}**）会**自己**转身。只要告诉它你的图画朝哪边看：**{N:Son image regarde}** **{N:à gauche}** 或 **{N:à droite}**。",
-    "其他情况：用 **{N:Effet Miroir / Inverser}** 节点（Horizontal = 左 / 右，Vertical = 上 / 下）。**{N:Sens}** 设置：“翻转（每次都切换）”每运行一次就翻一次（翻两次 = 回到原样）；“已翻转”总是翻过来；“正常方向”恢复原样。",
+    "其他情况：用 **{N:Effet miroir (retourner)}** 节点（Horizontal = 左 / 右，Vertical = 上 / 下）。**{N:Sens}** 设置：“翻转（每次都切换）”每运行一次就翻一次（翻两次 = 回到原样）；“已翻转”总是翻过来；“正常方向”恢复原样。",
     "想指定朝哪一边，用 **{N:Modifier une propriété}**：横向大小设为 -1（翻过来）或 1（正常）。"]]]],
 
   ["h2", "怎样让对象一直转个不停？", "tourner-continu"],
   ["bloc", [["ul", [
-    "用 **{N:Faire tourner l'objet en continu}** 节点，例如放在 **{N:Au Démarrage}** 里：速度是每秒多少度（360 = 每秒转一圈，负数 = 反方向转，0 = 停下）。锯子、轮子、螺旋桨都可以用。",
+    "用 **{N:Faire tourner l'objet en continu}** 节点，例如放在 **{N:Au démarrage}** 里：速度是每秒多少度（360 = 每秒转一圈，负数 = 反方向转，0 = 停下）。锯子、轮子、螺旋桨都可以用。",
     "**3D 里**，金币或奖励物品：检查器 → **{N:Tourne sur lui-même (degrés par seconde)}**（布景或可穿过的对象）。想转一个精确的角度：用 **{N:Tourner (3D)}**。",
     "游戏暂停时，转动会停下。"]]]],
 

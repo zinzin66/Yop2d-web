@@ -19,7 +19,7 @@ T = {
    "Trascina il dito dal **cerchio di destra** di un nodo (la sua uscita) fino al cerchio **{N:Entrer}** a sinistra del nodo dopo. Appare un filo: il 2º nodo partirà dopo il 1º.",
    "Un'uscita ha **un solo filo**: se la colleghi da un'altra parte, il vecchio filo sparisce. Per fare più cose, metti i nodi uno dopo l'altro, oppure usa **{N:Séquence}**.",
    "Per tagliare un filo: tira la sua punta fuori dal cerchio **{N:Entrer}** dove è collegato e lasciala in un posto vuoto. Compare il messaggio **{N:Fil coupé}**.",
-   "Un nodo che nessun filo collega a un evento (come **{N:Au Démarrage}**) non parte mai."]]]],
+   "Un nodo che nessun filo collega a un evento (come **{N:Au démarrage}**) non parte mai."]]]],
 
   ["h2", "Perché alcuni nodi sono in \"{N:Nœuds 3D seulement}\"?", "noeuds-3d"],
   ["bloc", [["ul", [
@@ -64,7 +64,7 @@ T = {
 
   ["h2", "Come faccio qualcosa ogni 2 secondi?", "toutes-les-2-secondes"],
   ["bloc", [["ol", [
-   "Collega **{N:Au Démarrage}** → **{N:Répéter}**.",
+   "Collega **{N:Au démarrage}** → **{N:Répéter}**.",
    "Regola **{N:Répéter}**: 2 secondi tra una volta e l'altra, e il numero di volte (0 = senza fine). Dagli un nome (per esempio \"pioggia\") se vuoi fermarlo più tardi.",
    "Collega la sua uscita in mezzo (\"Ogni volta\") alla tua azione: **{N:Créer un objet}**, **{N:Jouer un son}**…",
    "Per fermarlo: **{N:Arrêter un minuteur}** con lo stesso nome (vuoto = tutti i timer).",
@@ -73,7 +73,7 @@ T = {
   ["h2", "A cosa serve il nodo \"{N:Séquence}\"?", "sequence"],
   ["bloc", [["ul", [
    "Fa partire le sue uscite **1, 2, 3, 4** una dopo l'altra, da un solo evento.",
-   "Esempio: **{N:Au Démarrage}** → **{N:Séquence}**: 1 = metti il giocatore, 2 = fai partire la musica, 3 = mostra il punteggio.",
+   "Esempio: **{N:Au démarrage}** → **{N:Séquence}**: 1 = metti il giocatore, 2 = fai partire la musica, 3 = mostra il punteggio.",
    "Comodo perché un'uscita ha un solo filo: **{N:Séquence}** ti dà 4 punti di partenza ordinati. Un'uscita senza filo viene saltata.",
    "Attenzione: un **{N:Attendre}** nel ramo 1 non fa aspettare il ramo 2. Per aspettare, metti i nodi uno dopo l'altro."]]]],
 
@@ -87,7 +87,7 @@ T = {
   ["h2", "A cosa serve \"{N:Pas plus d'une fois toutes les…}\" (impedire che qualcosa si ripeta troppo in fretta)?", "cooldown"],
   ["bloc", [["ul", [
    "Lascia passare un'azione **al massimo una volta** per ogni attesa, in secondi. Perfetto per uno sparo o un salto che non si può ripetere a raffica.",
-   "Esempio: **{N:Au Clic sur Objet}** (pulsante di fuoco) → **{N:Pas plus d'une fois toutes les…}** 0.5 → uscita **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Esempio: **{N:Au clic sur un objet}** (pulsante di fuoco) → **{N:Pas plus d'une fois toutes les…}** 0.5 → uscita **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Troppo presto? Il nodo segue l'altra uscita (\"Non ancora\"): lasciala vuota, oppure fai suonare un piccolo suono.",
    "Se scegli un oggetto in **{N:①  Sur quoi ?}**, ogni oggetto ha la sua attesa (ogni nemico spara al suo ritmo). Guarda anche [Sparare un proiettile](guide:faire-tirer)."]]]],
 
@@ -101,14 +101,14 @@ T = {
   ["h2", "Come mando un \"messaggio\" per far partire gli stessi nodi da più posti?", "message-evenement"],
   ["bloc", [["ul", [
    "In Yop2D, gli oggetti non hanno ognuno i propri nodi: ogni scena ha **un solo Blueprint** per tutti i suoi oggetti.",
-   "Metti un evento **{N:Événement Local}** e dagli un nome (perso). Metti sotto i nodi da far partire.",
+   "Metti un evento **{N:Quand un événement est appelé}** e dagli un nome (perso). Metti sotto i nodi da far partire.",
    "In qualsiasi punto dello stesso **{N:Blueprint}**, **{N:Appeler un événement}** con lo stesso nome fa partire questi nodi. Anche i prefab messi nella scena lo sentono.",
-   "Tra la scena e l'HUD (due Blueprint): cambia una variabile del gioco, e prendila con **{N:Quand Variable Change}**. Per dei nodi da usare in **tutte** le scene: guarda la domanda dopo."]]]],
+   "Tra la scena e l'HUD (due Blueprint): cambia una variabile del gioco, e prendila con **{N:Quand une variable change}**. Per dei nodi da usare in **tutte** le scene: guarda la domanda dopo."]]]],
 
   ["h2", "Come creo un mio nodo?", "mon-noeud"],
   ["bloc", [["ol", [
    "Nel **{N:Blueprint}**, tocca il pulsante che mostra il **nome della scena** (▾), poi **{N:Créer mon nœud…}** e dagli un nome (PerdiVita). Si trova anche nel pannello **{N:RESSOURCES}** dell'editor, parte **{N:MES NŒUDS}**.",
-   "Si apre un nuovo Blueprint, con **{N:Au Démarrage}**: è lì che comincia il tuo nodo. Metti sotto i nodi da far partire.",
+   "Si apre un nuovo Blueprint, con **{N:Au démarrage}**: è lì che comincia il tuo nodo. Metti sotto i nodi da far partire.",
    "Se vuoi: **{N:Réglages de mon nœud}** → **{N:Ajouter une entrée}** (per esempio \"points\"). Nel tuo nodo, scrivi `=points`.",
    "Torna alla tua scena (stesso pulsante ▾). Usa **{N:Lancer un de mes nœuds}** e scegli il tuo nodo: funziona in tutte le scene del progetto."]]]],
 

@@ -10,15 +10,15 @@ T = {
   ["h2", "Как сделать игру «три в ряд» (как Candy Crush)?", "aligner-3"],
   ["bloc", [["ol", [
    "Поставь объект, который будет игровым полем (например, **{N:Carré}**), и несколько объектов-образцов: фишки (хотя бы 3, по одной на каждый цвет), за пределами экрана.",
-   "**{N:Au Démarrage}** → **{N:Remplir la grille}**: Объект = поле, число столбцов и строк и имена фишек через запятую. В начале трёх в ряд никогда не бывает.",
+   "**{N:Au démarrage}** → **{N:Remplir la grille}**: Объект = поле, число столбцов и строк и имена фишек через запятую. В начале трёх в ряд никогда не бывает.",
    "**{N:Doigt appuyé}** → **{N:Jouer sur la grille (aligner 3)}** (Объект = поле). Игрок меняет местами две соседние фишки; фишки в ряд исчезают, остальные падают вниз.",
    "Один выход срабатывает для каждой убранной фишки (чтобы добавить очки), другой — когда ход закончен (чтобы считать ходы). Кнопка «Перемешать»: **{N:Mélanger la grille}**."]]]],
   ["tip", "Чтобы посмотреть готовую игру: **{N:Accueil}** → **{N:Exemples de jeux}** → «Candy match»."],
   ["h2", "Как сделать игру мемори (найди пары)?", "memory"],
   ["bloc", [["ul", [
    "Каждая карта = картинка (её лицо) с тегом «carte». Положи сверху картинку её рубашки с тегом «dos» и выбери карту как её **{N:Objet Parent}** (Инспектор, часть **{N:Pour les nœuds (tag, parent)}**).",
-   "**{N:Au Démarrage}** → **{N:Mélanger les places}** на «# carte»: карты меняются местами, рубашки едут за ними.",
-   "**{N:Au Clic sur Objet}** на «# dos» → **{N:Visibilité}** (задействованный объект, нет): карта переворачивается. Потом переменные запоминают первую карту, чтобы сравнить её со второй.",
+   "**{N:Au démarrage}** → **{N:Mélanger les places}** на «# carte»: карты меняются местами, рубашки едут за ними.",
+   "**{N:Au clic sur un objet}** на «# dos» → **{N:Visibilité}** (задействованный объект, нет): карта переворачивается. Потом переменные запоминают первую карту, чтобы сравнить её со второй.",
    "Проще всего: открой готовый пример **{N:Accueil}** → **{N:Exemples de jeux}** → «Memory cards» и посмотри его **{N:Blueprint}**."]]]],
   ["h2", "Как сделать карточную игру (покер, взять карты, выбрать карты)?", "jeu-cartes"],
   ["bloc", [["ul", [
@@ -36,21 +36,21 @@ T = {
   ["h2", "Как бросить кубик?", "lancer-de"],
   ["bloc", [["ol", [
    "Создай переменную «dice» (**{N:Nouvelle variable}**).",
-   "Кнопка «Бросить»: **{N:Au Clic sur Objet}** → **{N:Modifier Variable}** «dice» = `=random(1, 6)`: число от 1 до 6, и 6 тоже может выпасть.",
-   "**{N:Modifier Texte}** = `=dice`, чтобы показать результат.",
+   "Кнопка «Бросить»: **{N:Au clic sur un objet}** → **{N:Modifier une variable}** «dice» = `=random(1, 6)`: число от 1 до 6, и 6 тоже может выпасть.",
+   "**{N:Modifier un texte}** = `=dice`, чтобы показать результат.",
    "Чтобы сдвинуть фишку на это число клеток: **{N:Répéter}** (сколько раз: `=dice`) → каждый раз → **{N:Déplacer le pion d'une case}**."]]]],
   ["tip", "Готовый образец: **{N:Accueil}** → **{N:Comment faire ?}** → «Если / Иначе: бросить кубик»."],
   ["h2", "Как сделать пошаговую игру (стратегию)?", "tour-par-tour"],
   ["bloc", [["ol", [
    "Поставь **{N:Décor en tuiles}** (карта) и свои отряды: тег «joueur» для твоих, «ennemi» для остальных.",
-   "**{N:Au Démarrage}** → **{N:Donner une fiche d'unité}** каждому отряду (жизнь, атака, движение…), потом **{N:Passer au tour suivant}** (команды «joueur,ennemi»).",
+   "**{N:Au démarrage}** → **{N:Donner une fiche d'unité}** каждому отряду (жизнь, атака, движение…), потом **{N:Passer au tour suivant}** (команды «joueur,ennemi»).",
    "Нажатие на отряд: **{N:Si c'est le tour de…}** «joueur» → **{N:Sélectionner l'objet}** → **{N:Montrer les cases accessibles}**.",
    "Нажатие на карту: **{N:Si la case est accessible}** → **{N:Aller à la case (chemin)}**. Потом **{N:Attaquer}**, **{N:Marquer comme ayant joué}** и **{N:Passer au tour suivant}**.",
-   "В начале каждого хода сам срабатывает **{N:Événement Local}** «tour_joueur» или «tour_ennemi»: там ты и заставляешь каждую команду ходить."]]]],
+   "В начале каждого хода сам срабатывает **{N:Quand un événement est appelé}** «tour_joueur» или «tour_ennemi»: там ты и заставляешь каждую команду ходить."]]]],
   ["tip", "Все эти узлы в категории **{N:Tour par tour (stratégie)}**. Пример шаг за шагом: **{N:Exemples de jeux}** → «Tactics tutorial»."],
   ["h2", "Как сделать, чтобы в пошаговой игре ходил компьютер?", "ordinateur-joue"],
   ["bloc", [["ul", [
-   "В **{N:Événement Local}** «tour_ennemi»: **{N:Jouer comme un ordinateur (IA)}** на отряде врага, с тегами врагов, в которых он целится («joueur»).",
+   "В **{N:Quand un événement est appelé}** «tour_ennemi»: **{N:Jouer comme un ordinateur (IA)}** на отряде врага, с тегами врагов, в которых он целится («joueur»).",
    "Отряд сам выбирает лучшую клетку и идёт туда. Выбери его стиль: агрессивный, осторожный или оборонительный.",
    "Когда он пришёл, выбранная цель становится задействованным объектом: подключи **{N:Attaquer}** (отряд атакует задействованный объект), потом **{N:Passer au tour suivant}**.",
    "Отряду нужна карточка (**{N:Donner une fiche d'unité}**): компьютер использует его движение и дальность."]]]],
@@ -62,14 +62,14 @@ T = {
    "**{N:Enlever le brouillard de guerre}** показывает всю карту (например, в конце игры)."]]]],
   ["h2", "Как дать отрядам характеристики (атака, защита, патроны)?", "statistiques"],
   ["bloc", [["ul", [
-   "**{N:Donner une fiche d'unité}** (под **{N:Au Démarrage}**): жизнь, атака, защита, движение и дальность. Их можно читать где угодно, например `=archer.attaque`.",
+   "**{N:Donner une fiche d'unité}** (под **{N:Au démarrage}**): жизнь, атака, защита, движение и дальность. Их можно читать где угодно, например `=archer.attaque`.",
    "Своя характеристика (патроны, мана, броня…): **{N:Modifier une statistique}** прибавляет, отнимает или задаёт её. Она создаётся сама.",
    "Чтобы её проверить: **{N:Si la statistique…}** (например, «патроны больше 0» перед выстрелом).",
    "**{N:Attaquer}** сам использует эти карточки: урон = атака нападающего минус защита цели."]]]],
   ["h2", "Как сделать клетки-шестиугольники или изометрические (ромбы)?", "hexagones"],
   ["bloc", [["ul", [
    "С **{N:Décor en tuiles}**: нажми на него, потом в Инспекторе **{N:Configurer les tuiles}** → **{N:Forme des cases}**: **{N:Carrées}**, **{N:Hexagones (plat en haut)}**, **{N:Hexagones (pointe en haut)}** или **{N:Losanges (vue iso)}**.",
-   "Без декора из плиток: **{N:Au Démarrage}** → **{N:Forme de la grille (hexagones, isométrique)}**, а картинки клеток ставь сам.",
+   "Без декора из плиток: **{N:Au démarrage}** → **{N:Forme de la grille (hexagones, isométrique)}**, а картинки клеток ставь сам.",
    "Потом все узлы сетки следуют выбранной форме: **{N:Montrer les cases accessibles}**, **{N:Aller à la case (chemin)}**, **{N:Déplacer le pion d'une case}**, **{N:Placer sur une case (colonne, ligne)}**…"]]]],
   ["tip", "Не находишь узел? В **{N:Blueprint}** посмотри категории **{N:Puzzles et cartes}** и **{N:Tour par tour (stratégie)}** или прочитай [Моя игра не работает](guide:depannage)."]
  ]

@@ -8,18 +8,18 @@ T = {
   ["tip", "Ein Wort, das du nicht verstehst? Sieh dir [Die Wörter von Yop2D](guide:glossaire) an."],
   ["h2", "Wie füge ich Rauch, Funken oder Feuer hinzu?", "particules-fumee"],
   ["bloc", [["ul", [
-    "**Ein Effekt, der bleibt** (ein rauchender Schornstein, ein Lagerfeuer): Knopf **{N:Objet}** → **{N:Effets}** → **{N:Particules}**. Tippe im Inspektor auf die Zeile **{N:Effet}** und wähle **{N:Fumée}**, **{N:Étincelles}**, **{N:Feu}**… Das Objekt sprüht sie das ganze Spiel über.",
+    "**Ein Effekt, der bleibt** (ein rauchender Schornstein, ein Lagerfeuer): Knopf **{N:Ajouter}** → **{N:Effets}** → **{N:Particules}**. Tippe im Inspektor auf die Zeile **{N:Effet}** und wähle **{N:Fumée}**, **{N:Étincelles}**, **{N:Feu}**… Das Objekt sprüht sie das ganze Spiel über.",
     "Um ihn während des Spiels an- oder auszuschalten: Knoten **{N:Allumer / éteindre les particules}**. Um viele auf einmal zu sprühen: **{N:Salve de particules}**.",
     "**Ein Effekt nur einmal** an irgendeinem Objekt (eine Explosion, Funken beim Antippen): Knoten **{N:Effet de particules}**, mit der Vorlage deiner Wahl. Sieh dir [Eine Explosion machen](guide:faire-explosion) an."]]]],
   ["h2", "Wie lasse ich es auf dem ganzen Bildschirm regnen oder schneien?", "pluie-neige"],
   ["bloc", [["ul", [
-    "Knoten **{N:Ambiance (pluie, neige, nuit…)}**, zum Beispiel nach **{N:Au Démarrage}**. Einstellung **Was fällt oder schwebt**: Regen, Gewitter (mit Blitzen), Schnee, Blütenblätter, Blätter, Glühwürmchen, Blasen, Nebel…",
+    "Knoten **{N:Ambiance (pluie, neige, nuit…)}**, zum Beispiel nach **{N:Au démarrage}**. Einstellung **Was fällt oder schwebt**: Regen, Gewitter (mit Blitzen), Schnee, Blütenblätter, Blätter, Glühwürmchen, Blasen, Nebel…",
     "Derselbe Knoten kann auch das **Licht** ändern (Nacht, Sonnenuntergang, Traum…) und die passenden Geräusche abspielen (Regen, Wind, Donner).",
     "Die Stimmung bleibt bis zum nächsten Knoten **{N:Ambiance (pluie, neige, nuit…)}**. Um sie zu entfernen: Wähle „keine (stoppen)“."]]]],
   ["h2", "Wie lasse ich den Bildschirm aufblitzen, wenn der Held getroffen wird?", "flash-touche"],
   ["bloc", [["ul", [
     "Knoten **{N:Flash de l'écran}**: Der ganze Bildschirm wird einfarbig (weiß, rot…) und verblasst dann von selbst. Stell die Farbe und die Dauer in Sekunden ein (0.3 = ein kurzer Blitz).",
-    "Beispiel: **{N:Si objet touche Tag}** (der Held berührt einen Gegner) → **{N:Flash de l'écran}** in Rot.",
+    "Beispiel: **{N:Quand un objet touche un tag}** (der Held berührt einen Gegner) → **{N:Flash de l'écran}** in Rot.",
     "Für noch mehr Wirkung: **{N:Clignoter}** auf dem Helden oder **{N:Tremblement de la caméra}** (sieh dir [Den Bildschirm wackeln lassen](guide:faire-trembler) an)."]]]],
   ["h2", "Wie lege ich einen Filter (Retro, Schwarzweiß…) über das Spiel?", "filtre-ecran"],
   ["bloc", [["ul", [
@@ -28,7 +28,7 @@ T = {
     "Um ihn sanft zu entfernen: Knoten **{N:Arrêter le filtre}**."]]]],
   ["h2", "Wie mache ich einen Tag-und-Nacht-Wechsel?", "jour-nuit"],
   ["bloc", [["ul", [
-    "Knoten **{N:Cycle jour et nuit}** nach **{N:Au Démarrage}**: Das Spiel geht von selbst vom Tag zum Abend, zur Nacht, zum Morgengrauen und wieder zum Tag.",
+    "Knoten **{N:Cycle jour et nuit}** nach **{N:Au démarrage}**: Das Spiel geht von selbst vom Tag zum Abend, zur Nacht, zum Morgengrauen und wieder zum Tag.",
     "Du wählst die Länge eines ganzen Tages in Sekunden (60 bis 120 passt gut), den Anfangszeitpunkt und ob sich der Wechsel immer wiederholt. Länge 0 = den Wechsel stoppen.",
     "Füge Lampen mit **{N:Source de lumière (torche, lanterne…)}** hinzu; stell **Einschalten** auf „Nur wenn es dunkel ist“: Dann gehen sie nachts von selbst an. Sieh dir auch [Nacht mit einer Lampe machen](guide:faire-nuit-lampe) an."]]]],
   ["h2", "Wie mache ich eine Spur hinter einem Objekt?", "trainee"],

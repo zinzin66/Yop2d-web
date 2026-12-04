@@ -9,7 +9,7 @@ T = {
   ["tip", "有看不懂的词？请看 [Yop2D 词汇表](guide:glossaire)。"],
   ["h2", "怎样做我自己的音乐？", "creer-musique"],
   ["bloc", [["ol", [
-   "点 **{N:Objet}** → **{N:Outils}** → **{N:Créer une musique}**。",
+   "点 **{N:Ajouter}** → **{N:Outils}** → **{N:Créer une musique}**。",
    "点 **{N:Bloc}**（**+** 图标）：有做好的小段（安静、动作、神秘……），给 **{N:Mélodie}**、**{N:Accords}**、**{N:Ligne de basse}** 和 **{N:Batterie}** 用。点 ▶ 试听，然后点小段的名字就能拿走它：它会进到 **{N:Mes blocs}** 里，已经选好了。",
    "在它的音轨上点一个格子：小段就放在那里了。想再放一个，就在 **{N:Mes blocs}** 里点它。点 **{N:Écouter}** 听听效果。",
    "想自己写音符？用 **{N:Créer mon propre bloc…}**，或者用 **{N:Modifier le bloc}** 修改一个小段（**{N:Propose-moi une idée}** 按钮会帮你）。",
@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "在 **{N:Créer une musique}** 里：**{N:Ouvrir}** 按钮 → **{N:Musiques toutes faites (à modifier)…}**。第一次需要上网。",
    "点 ▶ 试听，或者点一首音乐打开它。改改你喜欢的地方，然后点 **{N:Créer le son}**。",
-   "不能上网时：**{N:Objet}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**，**{N:Musiques}** 那一类。",
+   "不能上网时：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**，**{N:Musiques}** 那一类。",
    "你自己的音乐（.ogg、.mp3、.wav）：**{N:Sons et musiques}** → **{N:Importer des sons}**。"]]]],
   ["h2", "怎样停止或换音乐？", "arreter-changer-musique"],
   ["bloc", [["ul", [
@@ -28,13 +28,13 @@ T = {
    "**{N:Mettre le jeu en pause}** 也会暂停音乐；**{N:Reprendre le jeu}** 会让它从同一个地方继续放。"]]]],
   ["h2", "怎样做一个“关掉声音”按钮？", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "**{N:Volume général}** 节点（**{N:Audio}** 类别）：**0** = 游戏里所有声音都静音，**100** = 正常音量。放一个 **{N:Interrupteur}**（**{N:Objet}** → **{N:Éléments d'interface}**），把它的值存到一个变量里，例如 **sound**。",
+   "**{N:Volume général}** 节点（**{N:Audio}** 类别）：**0** = 游戏里所有声音都静音，**100** = 正常音量。放一个 **{N:Interrupteur}**（**{N:Ajouter}** → **{N:Éléments d'interface}**），把它的值存到一个变量里，例如 **sound**。",
    "节点：**{N:Quand un élément d'interface change}** → **{N:Si une variable…}**（sound 至少是 1）→ **{N:Volume général}** **100**；否则 → **{N:Volume général}** **0**。",
-   "**{N:Volume général}** 一下子关掉所有声音：音乐、音效、语音和视频。不用开关也行：做两个按钮 🔇 / 🔊，用 **{N:Au Clic sur Objet}** → **{N:Volume général}** **0**（或 **100**）。",
+   "**{N:Volume général}** 一下子关掉所有声音：音乐、音效、语音和视频。不用开关也行：做两个按钮 🔇 / 🔊，用 **{N:Au clic sur un objet}** → **{N:Volume général}** **0**（或 **100**）。",
    "一步一步的做法：[ON / OFF 开关](guide:faire-interrupteur)。做一个选项画面：[设置画面](guide:faire-reglages)。"]]]],
   ["h2", "怎样做一个音效（激光、跳跃、爆炸）？", "creer-bruitage"],
   ["bloc", [["ol", [
-   "点 **{N:Objet}** → **{N:Outils}** → **{N:Créer un bruitage}**。",
+   "点 **{N:Ajouter}** → **{N:Outils}** → **{N:Créer un bruitage}**。",
    "左边是 **{N:Tout prêts (réglables à fond)}**：**{N:Laser}**、**{N:Saut}**、**{N:Pièce}**、**{N:Explosion}**……点一个声音：马上就能听到。**{N:Au hasard}** 会随便编一个。",
    "右边可以改设置（音高、长度、回声……）：每改一次，声音会再放一遍。",
    "点 **{N:Enregistrer}** 并起个名字：音效就会进到项目的声音里。用 **{N:Jouer un son}** 播放它（请看 [碰到时的音效](guide:faire-bruitage)）。"]]]],
@@ -45,7 +45,7 @@ T = {
    "**2D 里**，Yop2D Next 现在还不能自动做到：只要设置 **{N:Jouer un son}** 节点的音量就行（远处的声音就小一点）。"]]]],
   ["h2", "怎样在我的游戏里放视频？", "mettre-video"],
   ["bloc", [["ol", [
-   "在 2D 场景里，点 **{N:Objet}** → **{N:Décors}** → **{N:Vidéo}**。",
+   "在 2D 场景里，点 **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**。",
    "在检查器里，点 **{N:Vidéo}** 这一行 → **{N:Importer une vidéo de la tablette…}**（最好用 .mp4）。Yop2D 会准备它：可能要等一会儿。",
    "**{N:Commence toute seule au début de la scène}** 这个框已经勾好了。你也可以勾上 **{N:En boucle}** 或 **{N:Sans le son}**。想放一段过场动画，就把对象拉大，盖满整个游戏画面。",
    "节点：**{N:Jouer la vidéo}**、**{N:Mettre la vidéo en pause}**、**{N:Arrêter la vidéo}**。开场视频放完后：**{N:Quand la vidéo est finie}** → **{N:Changer de scène}**。"]]]],

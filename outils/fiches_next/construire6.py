@@ -9,7 +9,7 @@ SITE = os.path.join(os.path.dirname(__file__), "..", "..", "guides", "source")
 N = {
  "fr": dict(comp="⚙ Comportement de l'objet", plat="Personnage de plateforme", saut="Hauteur de saut", p="Petit", m="Moyen", g="Grand",
             exact="Valeur exacte (curseur ou nombre)", force="Force du saut", noeud="Changer le comportement", inch="(ne pas changer)",
-            ev="Si objet touche Tag", jouer="Jouer", nodes="Les nœuds", essaie="Essaie"),
+            ev="Quand un objet touche un tag", jouer="Jouer", nodes="Les nœuds", essaie="Essaie"),
  "en": dict(comp="⚙ Object behavior", plat="Platform character", saut="Jump height", p="Small", m="Medium", g="High",
             exact="Exact value (slider or number)", force="Jump strength", noeud="Change the behavior", inch="(don't change)",
             ev="If object touches Tag", jouer="Play", nodes="The nodes", essaie="Try it"),

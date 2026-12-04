@@ -9,7 +9,7 @@ T = {
   ["tip", "わからない言葉がある？[Yop2D の用語集](guide:glossaire) を見てね。"],
   ["h2", "物語のキャラクターを作るには？", "creer-personnages"],
   ["bloc", [["ol", [
-    "**{N:Objet}** ボタン → **{N:Outils}** → **{N:Personnages d'histoire}**、それから **{N:Nouveau personnage}**。",
+    "**{N:Ajouter}** ボタン → **{N:Outils}** → **{N:Personnages d'histoire}**、それから **{N:Nouveau personnage}**。",
     "表情つきですぐに使える **Hana** を選ぶか、**{N:Créer le mien}** をタッチしよう：名前を書いて、色、声（小さなピッという音）、大きさを選ぼう。",
     "**{N:Ajouter une émotion}** をタッチ：表情ごとに画像を 1 まい（うれしい、かなしい、おこってる…）。表情を選ばないときは、最初の画像が使われるよ。",
     "コツ：「happy_cligne」という画像（目をとじている）と「happy_parle」という画像（口があいている）があると、キャラクターがまばたきして、しゃべるよ。"]]]],
@@ -27,16 +27,16 @@ T = {
   ["bloc", [["ul", [
     "**{N:Changer le décor}** ノード：選んだ画像が、キャラクターのうしろで画面ぜんぶに広がるよ。画像が空っぽ = 背景なし。",
     "**切りかえ** の設定：フェード、すぐに、丸、星、カーテン…。**背景のゆっくりした動き** の設定：映画みたいに、とてもゆっくりズームしたり横に動いたりするよ。",
-    "画像はプロジェクトに入っていないとだめだよ：**{N:Objet}** ボタン → **{N:Fichiers}** → **{N:Importer des images}** か **{N:Bibliothèque Yop2D}**。"]]]],
+    "画像はプロジェクトに入っていないとだめだよ：**{N:Ajouter}** ボタン → **{N:Fichiers}** → **{N:Importer des images}** か **{N:Bibliothèque Yop2D}**。"]]]],
   ["h2", "エンディングをいくつも作るには？", "plusieurs-fins"],
   ["bloc", [["ol", [
-    "**{N:Au Démarrage}** → **{N:Écran titre de l'histoire}**（タイトルと画像）。最初のセリフは、その出口 **{N:Nouvelle partie}** につなごう。",
+    "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}**（タイトルと画像）。最初のセリフは、その出口 **{N:Nouvelle partie}** につなごう。",
     "物語のそれぞれの分かれ道のおわりに **{N:Terminer l'histoire}** をおいて、そのエンディングに名前をつけよう（「しあわせなエンディング」、「かなしいエンディング」…）。",
     "おわると、ゲームはひとりでにタイトル画面にもどるよ。**{N:Fins et galerie}** ボタンで、もう見つけたエンディングが見られるよ（たとえば 1 / 3）。ほかのはかくれたままだよ。",
     "おまけ：物語はひとりでにセーブされるよ。**{N:Continuer}** ボタンで、プレイヤーがやめたところからつづけられるよ。"]]]],
   ["h2", "会話のふきだしの見た目を変えるには？", "style-dialogues"],
   ["bloc", [["ul", [
-    "**{N:Objet}** ボタン → **{N:Outils}** → **{N:Style des dialogues}**。ノードの **だれが話す** のリストからも開けるよ：**{N:Style des dialogues…}**。",
+    "**{N:Ajouter}** ボタン → **{N:Outils}** → **{N:Style des dialogues}**。ノードの **だれが話す** のリストからも開けるよ：**{N:Style des dialogues…}**。",
     "できあいのスタイルを選ぼう：**{N:Romance}**、**{N:Moderne}**、**{N:Hologramme}**、**{N:Manga}**、**{N:Horreur}**、**{N:Médiéval}**、**{N:Pixel}**。",
     "**{N:Place de la boîte}**（**{N:En bas}**、**{N:En haut}**、横、**{N:Grand récit}**）、文字の速さ、小さな声のピッという音…も決めて、**{N:Valider}** をタッチしよう。",
     "同じウィンドウのもっと下には：**{N:Mode SMS (téléphone)}**（大きさ、ふきだしの色）、**{N:Bandeau « Succès débloqué ! »}**（場所、時間、色）、**{N:Écran titre de l'histoire}**（タイトルの大きさと色）もあるよ。"]]]],
@@ -49,7 +49,7 @@ T = {
   ["h2", "物語をいくつもの言語で書くには？", "histoire-langues"],
   ["bloc", [["ul", [
     "**いちばんかんたんなのは**：**セリフ** の中に、言語ごとに 1 行ずつ、[ ] にかこんだ言語のコードをつけて書こう（`[en] Hello!`）。[いくつもの言語の文章](guide:faire-langues) を見てね。",
-    "**長い物語なら**：**{N:Objet}** ボタン → **{N:Outils}** → **{N:Textes et dialogues}**。**{N:Nouvelle phrase}** をタッチして、名前をつけて、それぞれの言語で書こう（**{N:Langues}** ボタンで言語を足せるよ）。",
+    "**長い物語なら**：**{N:Ajouter}** ボタン → **{N:Outils}** → **{N:Textes et dialogues}**。**{N:Nouvelle phrase}** をタッチして、名前をつけて、それぞれの言語で書こう（**{N:Langues}** ボタンで言語を足せるよ）。",
     "それから、**{N:Dire une phrase}** か **{N:Poser un choix}** で **{N:Prendre dans les textes du jeu}** をタッチして、文を選ぼう：**{N:La phrase suivra la langue du joueur}**。"]]]],
   ["h2", "キャラクターとの友情を数えるには？", "amitie"],
   ["bloc", [["ul", [

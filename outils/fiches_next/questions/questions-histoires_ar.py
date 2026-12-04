@@ -8,7 +8,7 @@ T = {
   ["tip", "كلمة لا تفهمها؟ انظر [كلمات Yop2D](guide:glossaire)."],
   ["h2", "كيف أصنع شخصيات القصة؟", "creer-personnages"],
   ["bloc", [["ol", [
-    "زر **{N:Objet}** ← **{N:Outils}** ← **{N:Personnages d'histoire}**، ثم **{N:Nouveau personnage}**.",
+    "زر **{N:Ajouter}** ← **{N:Outils}** ← **{N:Personnages d'histoire}**، ثم **{N:Nouveau personnage}**.",
     "خذ **Hana**، الجاهزة للاستعمال مع انفعالاتها، أو المس **{N:Créer le mien}**: اكتب الاسم، واختر اللون، والصوت (صفارات صغيرة) والحجم.",
     "المس **{N:Ajouter une émotion}**: صورة لكل انفعال (سعيد، حزين، غاضب…). تُستعمل الأولى عندما لا يُختار أي انفعال.",
     "نصيحة: صورة «happy_cligne» (العينان مغمضتان) وصورة «happy_parle» (الفم مفتوح) تجعلان الشخصية ترمش وتتكلم."]]]],
@@ -26,16 +26,16 @@ T = {
   ["bloc", [["ul", [
     "عقدة **{N:Changer le décor}**: الصورة المختارة تملأ الشاشة كلها، خلف الشخصيات. صورة فارغة = لا خلفية بعد الآن.",
     "إعداد **الانتقال**: تلاشٍ، فورًا، دائرة، نجمة، ستارة… إعداد **حركة بطيئة للخلفية**: تقريب أو تحريك بطيء جدًا، كما في فيلم.",
-    "يجب أن تكون الصورة في مشروعك: زر **{N:Objet}** ← **{N:Fichiers}** ← **{N:Importer des images}** أو **{N:Bibliothèque Yop2D}**."]]]],
+    "يجب أن تكون الصورة في مشروعك: زر **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Importer des images}** أو **{N:Bibliothèque Yop2D}**."]]]],
   ["h2", "كيف أصنع عدة نهايات؟", "plusieurs-fins"],
   ["bloc", [["ol", [
-    "**{N:Au Démarrage}** ← **{N:Écran titre de l'histoire}** (العنوان وصورة). جملتك الأولى تتصل بمخرجها **{N:Nouvelle partie}**.",
+    "**{N:Au démarrage}** ← **{N:Écran titre de l'histoire}** (العنوان وصورة). جملتك الأولى تتصل بمخرجها **{N:Nouvelle partie}**.",
     "في نهاية كل فرع من القصة، ضع **{N:Terminer l'histoire}** وأعطِ هذه النهاية اسمًا («النهاية السعيدة»، «النهاية الحزينة»…).",
     "في النهاية، تعود اللعبة وحدها إلى شاشة العنوان. زر **{N:Fins et galerie}** يعرض النهايات التي وُجدت (مثلًا 1 / 3)؛ والأخرى تبقى مخفية.",
     "إضافة: القصة تحفظ نفسها؛ وزر **{N:Continuer}** يستأنف اللعب من حيث تركه اللاعب."]]]],
   ["h2", "كيف أغيّر شكل فقاعات الحوار؟", "style-dialogues"],
   ["bloc", [["ul", [
-    "زر **{N:Objet}** ← **{N:Outils}** ← **{N:Style des dialogues}**. يمكنك أيضًا فتحه من قائمة **من يتكلم** في عقدة: **{N:Style des dialogues…}**.",
+    "زر **{N:Ajouter}** ← **{N:Outils}** ← **{N:Style des dialogues}**. يمكنك أيضًا فتحه من قائمة **من يتكلم** في عقدة: **{N:Style des dialogues…}**.",
     "اختر نمطًا جاهزًا: **{N:Romance}**، **{N:Moderne}**، **{N:Hologramme}**، **{N:Manga}**، **{N:Horreur}**، **{N:Médiéval}** أو **{N:Pixel}**.",
     "اضبط أيضًا **{N:Place de la boîte}** (**{N:En bas}**، **{N:En haut}**، على أحد الجانبين أو **{N:Grand récit}**)، وسرعة الحروف، وصفارات الصوت الصغيرة… ثم المس **{N:Valider}**.",
     "وفي أسفل النافذة نفسها: **{N:Mode SMS (téléphone)}** (الحجم، ألوان الفقاعات)، و**{N:Bandeau « Succès débloqué ! »}** (المكان، المدة، اللون)، و**{N:Écran titre de l'histoire}** (حجم العنوان ولونه)."]]]],
@@ -48,7 +48,7 @@ T = {
   ["h2", "كيف أكتب قصتي بعدة لغات؟", "histoire-langues"],
   ["bloc", [["ul", [
     "**الطريقة الأسهل**: في **الجملة**، أضف سطرًا لكل لغة، مع رمزها بين قوسين مربعين (`[en] Hello!`). انظر [كتابة نص بعدة لغات](guide:faire-langues).",
-    "**لقصة طويلة**: زر **{N:Objet}** ← **{N:Outils}** ← **{N:Textes et dialogues}**. المس **{N:Nouvelle phrase}**، وأعطها اسمًا واكتبها بكل لغة (زر **{N:Langues}** لإضافة المزيد).",
+    "**لقصة طويلة**: زر **{N:Ajouter}** ← **{N:Outils}** ← **{N:Textes et dialogues}**. المس **{N:Nouvelle phrase}**، وأعطها اسمًا واكتبها بكل لغة (زر **{N:Langues}** لإضافة المزيد).",
     "ثم، في **{N:Dire une phrase}** أو **{N:Poser un choix}**، المس **{N:Prendre dans les textes du jeu}** واختر الجملة: **{N:La phrase suivra la langue du joueur}**."]]]],
   ["h2", "كيف أحسب الصداقة مع شخصية؟", "amitie"],
   ["bloc", [["ul", [

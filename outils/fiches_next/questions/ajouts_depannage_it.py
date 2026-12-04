@@ -9,8 +9,8 @@ T = {
     "Per un modello 3D importato: **{N:Jouer une animation du modèle (3D)}**."]]]],
   ["h2", "La mia musica non si ferma, ricomincia o suona due volte", "musique-ne-s-arrete-pas"],
   ["bloc", [["ul", [
-    "La musica **continua quando cambi scena**: è fatto apposta. Per fermarla: **{N:Arrêter la musique}**, subito prima di cambiare scena oppure in **{N:Au Démarrage}** della scena successiva.",
-    "**{N:Jouer la musique}** parte sempre **dall'inizio**. Sotto **{N:À chaque image}** ricomincia di continuo: mettila sotto **{N:Au Démarrage}**.",
+    "La musica **continua quando cambi scena**: è fatto apposta. Per fermarla: **{N:Arrêter la musique}**, subito prima di cambiare scena oppure in **{N:Au démarrage}** della scena successiva.",
+    "**{N:Jouer la musique}** parte sempre **dall'inizio**. Sotto **{N:À chaque image}** ricomincia di continuo: mettila sotto **{N:Au démarrage}**.",
     "Se ogni scena fa partire la stessa musica (o dopo **{N:Recommencer la scène}**), ricomincia: falla partire una volta sola, nella prima scena.",
     "Due musiche insieme? Probabilmente una è stata avviata con **{N:Jouer un son}**: i suoni si sovrappongono. Con **{N:Jouer la musique}** suona una musica sola: la nuova sostituisce la vecchia.",
     "Guarda [Una musica di sottofondo in loop](guide:faire-musique)."]]]],
@@ -23,7 +23,7 @@ T = {
     "Durante **{N:Mettre le jeu en pause}**, la musica aspetta **{N:Reprendre le jeu}**. Gioco web: guarda «Il mio gioco web non ha suono», più in basso."]]]],
   ["h2", "La mia variabile ha un valore strano", "variable-valeur-bizarre"],
   ["bloc", [["ul", [
-    "Hai scritto una **parola** come valore (in **{N:Modifier Variable}**)? Se quella parola è anche il nome di una variabile, di un oggetto o una parola che Yop2D conosce (come `jeu`), Yop2D la **calcola** invece di tenere la parola. Metti il testo tra virgolette: `\"fini\"`.",
+    "Hai scritto una **parola** come valore (in **{N:Modifier une variable}**)? Se quella parola è anche il nome di una variabile, di un oggetto o una parola che Yop2D conosce (come `jeu`), Yop2D la **calcola** invece di tenere la parola. Metti il testo tra virgolette: `\"fini\"`.",
     "Una variabile **{N:Nombre entier}** arrotonda: 2,5 diventa 3. Per tenere i decimali, scegli **{N:Nombre à virgule}** (tocca la variabile in **{N:VARIABLES DU JEU}**).",
     "Una parola non entra in una variabile numerica: resta a 0, e Yop2D lo dice in basso sullo schermo. Per un nome o un messaggio, scegli **{N:Texte}**.",
     "Una variabile del gioco e una variabile di un oggetto hanno lo stesso nome? Il nodo che punta all'oggetto cambia quella dell'oggetto. Guarda «Variabile del gioco o variabile dell'oggetto?» in [Che differenza c'è tra…?](guide:differences).",
@@ -33,7 +33,7 @@ T = {
     "Dagli il comportamento **{N:Patrouille (va-et-vient)}** (pulsante **{N:⚙ Comportement de l'objet}**): si gira da solo al bordo del suo terreno e contro un muro. Funziona anche su una **{N:Zone à plusieurs points}**.",
     "Trova il bordo sugli oggetti **{N:Sol / mur}**: mettilo su una piattaforma che ha questo comportamento.",
     "Mettilo **sul suo terreno** fin dall'inizio: in aria non cammina finché non è atterrato.",
-    "Un nemico mosso dai nodi (**{N:Avancer en continu}**, **{N:Pousser objet}**, **{N:Glisser vers}**…) non guarda il vuoto: cade. I nodi hanno la precedenza sul comportamento.",
+    "Un nemico mosso dai nodi (**{N:Avancer en continu}**, **{N:Pousser un objet}**, **{N:Glisser vers}**…) non guarda il vuoto: cade. I nodi hanno la precedenza sul comportamento.",
     "Come fare: [Un nemico che va avanti e indietro](guide:faire-patrouille)."]]]],
   ["h2", "Su un altro telefono i miei oggetti non sono allo stesso posto", "autre-telephone"],
   ["bloc", [["ul", [
@@ -59,10 +59,10 @@ T = {
     "Il messaggio completo: **{N:Des nœuds tournent en rond sans « Attendre » : la chaîne a été arrêtée.}** Un filo torna a un nodo precedente, senza nessun **{N:Attendre}** in mezzo: questa catena andrebbe avanti per sempre e bloccherebbe lo schermo. Yop2D la ferma, il resto del gioco continua.",
     "Aggiungi un **{N:Attendre}** nel giro, o meglio: usa **{N:Répéter}** (guarda [Un timer](guide:faire-minuteur)). Per fare qualcosa di continuo esiste già **{N:À chaque image}**.",
     "Un messaggio simile: «I nodi facevano troppo lavoro tutto insieme…». Troppi giri in una volta (due **{N:Pour chaque objet (d'un tag)}** uno dentro l'altro…): fai meno giri, o aggiungi un **{N:Attendre}**.",
-    "**{N:Trop d'événements qui s'appellent les uns les autres (boucle arrêtée).}**: due **{N:Événement Local}** si fanno partire a vicenda con **{N:Appeler un événement}**."]]]],
+    "**{N:Trop d'événements qui s'appellent les uns les autres (boucle arrêtée).}**: due **{N:Quand un événement est appelé}** si fanno partire a vicenda con **{N:Appeler un événement}**."]]]],
   ["h2", "Il mio modello 3D importato è tutto bianco o invisibile", "modele-3d-blanc"],
   ["bloc", [["ul", [
-    "La scelta più sicura: un file **.glb**, che contiene il modello **e** le sue immagini (texture). **{N:Objet}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}**.",
+    "La scelta più sicura: un file **.glb**, che contiene il modello **e** le sue immagini (texture). **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}**.",
     "Un **.obj** o un **.gltf** ha bisogno dei file che stanno accanto (.mtl, immagini): importa un **.zip** che contiene il modello E le sue immagini.",
     "Messaggio **{N:Fichier 3D illisible}**: il file è rovinato o incompleto. Esportalo di nuovo in .glb (Blender, Sketchfab…). Un modello di più di 40 MB non viene aperto.",
     "Invisibile? Forse è minuscolo o enorme (guarda la domanda seguente). **{N:Vue}** → **{N:Recentrer sur les objets}** riporta la vista sulla scena."]]]],
@@ -80,12 +80,12 @@ T = {
     "Il muro deve bloccare: comportamento **{N:Sol / mur}**, una **{N:Zone à plusieurs points}**, delle tessere solide, o un oggetto **{N:Physique réaliste}** di tipo **{N:Fixe (sol, mur, support)}**. Un semplice scenario non blocca niente.",
     "Oggetto molto veloce (proiettile, palla di cannone): in **{N:⚙ Comportement de l'objet}**, spunta **{N:Objet très rapide (ne traverse jamais un mur fin)}**.",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** deve essere senza spunta.",
-    "**{N:Déplacer Objet}** e **{N:Glisser vers}** mettono l'oggetto dove vogliono, anche dentro un muro. Per farlo avanzare rispettando i muri: **{N:Pousser (force physique)}**."]]]],
+    "**{N:Déplacer un objet}** e **{N:Glisser vers}** mettono l'oggetto dove vogliono, anche dentro un muro. Per farlo avanzare rispettando i muri: **{N:Pousser (force physique)}**."]]]],
   ["h2", "Non riesco a puntare a una copia", "copies-meme-nom"],
   ["bloc", [["ul", [
     "Una copia prende il nome del suo modello, seguito da «_clone_» e da un numero: ogni copia ha un nome diverso, ma non lo conosci in anticipo.",
     "Non puntare a una copia con il suo nome. Puntale con il loro **tag** (le copie tengono il tag del modello): **{N:Tags (tous les objets de ce tag)}**.",
-    "Subito dopo **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** o **{N:Générer un clone (Spawner)}**, il nodo seguente può puntare a **{N:L'objet impliqué (l'objet touché)}**: è la copia appena apparsa.",
+    "Subito dopo **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** o **{N:Faire apparaître une copie sur un objet}**, il nodo seguente può puntare a **{N:L'objet impliqué (l'objet touché)}**: è la copia appena apparsa.",
     "Per agire su ogni copia, una dopo l'altra: **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "Il mio gioco (APK) non si installa", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
@@ -95,7 +95,7 @@ T = {
     "Come fare: [Creare l'APK](guide:faire-apk)."]]]],
   ["h2", "Il mio gioco web non ha suono", "jeu-web-sans-son"],
   ["bloc", [["ul", [
-    "I browser **aspettano che il giocatore tocchi lo schermo** prima di far sentire un suono. Una musica avviata subito in **{N:Au Démarrage}** può restare muta.",
+    "I browser **aspettano che il giocatore tocchi lo schermo** prima di far sentire un suono. Una musica avviata subito in **{N:Au démarrage}** può restare muta.",
     "Comincia con una schermata del titolo con un pulsante «Gioca»: una musica avviata dopo quel tocco si sente subito. Guarda [Una schermata del titolo](guide:faire-ecran-titre).",
     "Apri il gioco con **Chrome**, controlla il volume del telefono e che la scheda non sia silenziata."]]]],
   ["h2", "Non trovo più un oggetto nella scena", "objet-introuvable"],

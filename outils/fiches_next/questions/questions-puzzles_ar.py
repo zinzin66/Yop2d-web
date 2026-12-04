@@ -9,15 +9,15 @@ T = {
   ["h2", "كيف أصنع لعبة طابق 3 (مثل Candy Crush)؟", "aligner-3"],
   ["bloc", [["ol", [
    "ضع كائنًا ليكون اللوحة (**{N:Carré}** مثلًا)، وبعض الكائنات النموذجية: القطع (3 على الأقل، واحدة لكل لون)، خارج الشاشة.",
-   "**{N:Au Démarrage}** ← **{N:Remplir la grille}**: الكائن = اللوحة، وعدد الأعمدة والصفوف، وأسماء القطع مفصولة بفواصل. لا يوجد أبدًا تطابق في البداية.",
+   "**{N:Au démarrage}** ← **{N:Remplir la grille}**: الكائن = اللوحة، وعدد الأعمدة والصفوف، وأسماء القطع مفصولة بفواصل. لا يوجد أبدًا تطابق في البداية.",
    "**{N:Doigt appuyé}** ← **{N:Jouer sur la grille (aligner 3)}** (الكائن = اللوحة). يبدّل اللاعب قطعتين متجاورتين؛ القطع المتطابقة تختفي، والأخرى تسقط إلى الأسفل.",
    "مخرج يعمل مع كل قطعة متطابقة (لإضافة نقاط)، ومخرج آخر عندما تنتهي الحركة (لعدّ الحركات). زر «خلط»: **{N:Mélanger la grille}**."]]]],
   ["tip", "لترى لعبة كاملة: **{N:Accueil}** ← **{N:Exemples de jeux}** ← «Candy match»."],
   ["h2", "كيف أصنع لعبة ذاكرة (اعثر على الأزواج)؟", "memory"],
   ["bloc", [["ul", [
    "كل بطاقة = صورة (وجهها) بالوسم «carte». ضع فوقها صورة ظهرها، بالوسم «dos»، واختر البطاقة لتكون **{N:Objet Parent}** لها (المفتش، جزء **{N:Pour les nœuds (tag, parent)}**).",
-   "**{N:Au Démarrage}** ← **{N:Mélanger les places}** على «# carte»: تغيّر البطاقات أماكنها، وظهورها تتبعها.",
-   "**{N:Au Clic sur Objet}** على «# dos» ← **{N:Visibilité}** (الكائن المعني، لا): تنقلب البطاقة. ثم تتذكّر متغيّرات البطاقة الأولى لتقارنها بالثانية.",
+   "**{N:Au démarrage}** ← **{N:Mélanger les places}** على «# carte»: تغيّر البطاقات أماكنها، وظهورها تتبعها.",
+   "**{N:Au clic sur un objet}** على «# dos» ← **{N:Visibilité}** (الكائن المعني، لا): تنقلب البطاقة. ثم تتذكّر متغيّرات البطاقة الأولى لتقارنها بالثانية.",
    "الطريقة الأسهل: افتح المثال الجاهز **{N:Accueil}** ← **{N:Exemples de jeux}** ← «Memory cards» وانظر إلى **{N:Blueprint}** الخاص به."]]]],
   ["h2", "كيف أصنع لعبة بطاقات (بوكر، سحب بطاقات، اختيار بطاقات)؟", "jeu-cartes"],
   ["bloc", [["ul", [
@@ -35,21 +35,21 @@ T = {
   ["h2", "كيف أرمي نردًا؟", "lancer-de"],
   ["bloc", [["ol", [
    "اصنع متغيّرًا «dice» (**{N:Nouvelle variable}**).",
-   "زر «ارمِ»: **{N:Au Clic sur Objet}** ← **{N:Modifier Variable}** «dice» = `=random(1, 6)`: رقم من 1 إلى 6، و6 داخل فيه.",
-   "**{N:Modifier Texte}** = `=dice` لتعرض النتيجة.",
+   "زر «ارمِ»: **{N:Au clic sur un objet}** ← **{N:Modifier une variable}** «dice» = `=random(1, 6)`: رقم من 1 إلى 6، و6 داخل فيه.",
+   "**{N:Modifier un texte}** = `=dice` لتعرض النتيجة.",
    "لتحريك بيدق بهذا العدد من المربعات: **{N:Répéter}** (عدد المرات `=dice`) ← في كل مرة ← **{N:Déplacer le pion d'une case}**."]]]],
   ["tip", "نموذج جاهز: **{N:Accueil}** ← **{N:Comment faire ?}** ← «If / Else: roll a die»."],
   ["h2", "كيف أصنع لعبة بالأدوار (استراتيجية)؟", "tour-par-tour"],
   ["bloc", [["ol", [
    "ضع **{N:Décor en tuiles}** (الخريطة) ووحداتك: الوسم «joueur» لوحداتك، و«ennemi» للآخرين.",
-   "**{N:Au Démarrage}** ← **{N:Donner une fiche d'unité}** لكل وحدة (الحياة، الهجوم، الحركة…)، ثم **{N:Passer au tour suivant}** (الفريقان «joueur,ennemi»).",
+   "**{N:Au démarrage}** ← **{N:Donner une fiche d'unité}** لكل وحدة (الحياة، الهجوم، الحركة…)، ثم **{N:Passer au tour suivant}** (الفريقان «joueur,ennemi»).",
    "لمس وحدة: **{N:Si c'est le tour de…}** «joueur» ← **{N:Sélectionner l'objet}** ← **{N:Montrer les cases accessibles}**.",
    "لمس الخريطة: **{N:Si la case est accessible}** ← **{N:Aller à la case (chemin)}**. ثم **{N:Attaquer}**، **{N:Marquer comme ayant joué}**، و**{N:Passer au tour suivant}**.",
-   "في بداية كل دور، يعمل **{N:Événement Local}** «tour_joueur» أو «tour_ennemi» وحده: هناك تجعل كل فريق يلعب."]]]],
+   "في بداية كل دور، يعمل **{N:Quand un événement est appelé}** «tour_joueur» أو «tour_ennemi» وحده: هناك تجعل كل فريق يلعب."]]]],
   ["tip", "كل هذه العقد موجودة في فئة **{N:Tour par tour (stratégie)}**. مثال خطوة بخطوة: **{N:Exemples de jeux}** ← «Tactics tutorial»."],
   ["h2", "كيف أجعل الحاسوب يلعب في لعبة بالأدوار؟", "ordinateur-joue"],
   ["bloc", [["ul", [
-   "في **{N:Événement Local}** «tour_ennemi»: **{N:Jouer comme un ordinateur (IA)}** على وحدة العدو، مع وسوم الأعداء الذين تستهدفهم («joueur»).",
+   "في **{N:Quand un événement est appelé}** «tour_ennemi»: **{N:Jouer comme un ordinateur (IA)}** على وحدة العدو، مع وسوم الأعداء الذين تستهدفهم («joueur»).",
    "تختار الوحدة وحدها أفضل مربع وتذهب إليه. اختر أسلوبها: هجومي، حذر أو دفاعي.",
    "عندما تصل، يصبح الهدف المختار هو الكائن المعني: صِل **{N:Attaquer}** (تهاجم الوحدة الكائن المعني)، ثم **{N:Passer au tour suivant}**.",
    "تحتاج الوحدة إلى بطاقة (**{N:Donner une fiche d'unité}**): يستعمل الحاسوب حركتها ومداها."]]]],
@@ -61,14 +61,14 @@ T = {
    "**{N:Enlever le brouillard de guerre}** يُظهر الخريطة كلها (في نهاية اللعبة مثلًا)."]]]],
   ["h2", "كيف أعطي الوحدات إحصاءات (هجوم، دفاع، ذخيرة)؟", "statistiques"],
   ["bloc", [["ul", [
-   "**{N:Donner une fiche d'unité}** (تحت **{N:Au Démarrage}**): الحياة، الهجوم، الدفاع، الحركة والمدى. يمكنك قراءتها في أي مكان، مثلًا `=archer.attaque`.",
+   "**{N:Donner une fiche d'unité}** (تحت **{N:Au démarrage}**): الحياة، الهجوم، الدفاع، الحركة والمدى. يمكنك قراءتها في أي مكان، مثلًا `=archer.attaque`.",
    "إحصاء خاص بك (ذخيرة، طاقة سحرية، درع…): **{N:Modifier une statistique}** يضيف إليه أو ينقص منه أو يحدّده. يُنشأ وحده.",
    "لاختباره: **{N:Si la statistique…}** (مثلًا «الذخيرة أكبر من 0» قبل الإطلاق).",
    "**{N:Attaquer}** يستعمل هذه البطاقات وحده: الضرر = هجوم المهاجم ناقص دفاع الهدف."]]]],
   ["h2", "كيف أصنع بلاطات سداسية أو متساوية القياس (معيّنات)؟", "hexagones"],
   ["bloc", [["ul", [
    "مع **{N:Décor en tuiles}**: المسه، ثم في المفتش **{N:Configurer les tuiles}** ← **{N:Forme des cases}**: **{N:Carrées}**، **{N:Hexagones (plat en haut)}**، **{N:Hexagones (pointe en haut)}** أو **{N:Losanges (vue iso)}**.",
-   "بدون ديكور بلاطات: **{N:Au Démarrage}** ← **{N:Forme de la grille (hexagones, isométrique)}**، وضع صور مربعاتك بنفسك.",
+   "بدون ديكور بلاطات: **{N:Au démarrage}** ← **{N:Forme de la grille (hexagones, isométrique)}**، وضع صور مربعاتك بنفسك.",
    "بعد ذلك تتبع كل عقد الشبكة الشكل المختار: **{N:Montrer les cases accessibles}**، **{N:Aller à la case (chemin)}**، **{N:Déplacer le pion d'une case}**، **{N:Placer sur une case (colonne, ligne)}**…"]]]],
   ["tip", "لا تجد عقدة؟ في **{N:Blueprint}**، انظر في فئتي **{N:Puzzles et cartes}** و**{N:Tour par tour (stratégie)}**، أو اقرأ [لعبتي لا تعمل](guide:depannage)."]
  ]

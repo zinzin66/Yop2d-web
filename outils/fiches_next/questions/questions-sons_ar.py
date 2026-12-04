@@ -8,7 +8,7 @@ T = {
   ["tip", "كلمة لا تفهمها؟ انظر [كلمات Yop2D](guide:glossaire)."],
   ["h2", "كيف أصنع موسيقاي الخاصة؟", "creer-musique"],
   ["bloc", [["ol", [
-   "المس **{N:Objet}** ← **{N:Outils}** ← **{N:Créer une musique}**.",
+   "المس **{N:Ajouter}** ← **{N:Outils}** ← **{N:Créer une musique}**.",
    "المس **{N:Bloc}** (أيقونة **+**): قطع جاهزة (هادئة، حماسية، غامضة…) لـ **{N:Mélodie}** و**{N:Accords}** و**{N:Ligne de basse}** و**{N:Batterie}**. المس ▶ لتسمع، ثم المس اسم القطعة لتأخذها: تذهب إلى **{N:Mes blocs}**، مختارة من قبل.",
    "المس مربعًا على مسارها: توضع القطعة هناك. لتضع قطعة أخرى، المسها في **{N:Mes blocs}**. المس **{N:Écouter}** لتسمع النتيجة.",
    "تريد أن تكتب نغماتك بنفسك؟ **{N:Créer mon propre bloc…}**، أو **{N:Modifier le bloc}** لتغيير قطعة (زر **{N:Propose-moi une idée}** يساعدك).",
@@ -17,7 +17,7 @@ T = {
   ["bloc", [["ul", [
    "في **{N:Créer une musique}**: زر **{N:Ouvrir}** ← **{N:Musiques toutes faites (à modifier)…}**. تحتاج إلى الإنترنت في المرة الأولى.",
    "المس ▶ لتسمع، أو المس موسيقى لتفتحها. غيّر ما تحب، ثم المس **{N:Créer le son}**.",
-   "بدون إنترنت: **{N:Objet}** ← **{N:Fichiers}** ← **{N:Sons et musiques}** ← **{N:Bibliothèque Yop2D}**، عائلة **{N:Musiques}**.",
+   "بدون إنترنت: **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Sons et musiques}** ← **{N:Bibliothèque Yop2D}**، عائلة **{N:Musiques}**.",
    "موسيقاك الخاصة (.ogg، .mp3، .wav): **{N:Sons et musiques}** ← **{N:Importer des sons}**."]]]],
   ["h2", "كيف أوقف الموسيقى أو أغيّرها؟", "arreter-changer-musique"],
   ["bloc", [["ul", [
@@ -27,13 +27,13 @@ T = {
    "**{N:Mettre le jeu en pause}** يوقف الموسيقى مؤقتًا أيضًا؛ و**{N:Reprendre le jeu}** يكملها من المكان نفسه."]]]],
   ["h2", "كيف أصنع زر «إسكات الصوت»؟", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "عقدة **{N:Volume général}** (فئة **{N:Audio}**): **0** = تصمت كل أصوات اللعبة، **100** = مستوى صوت عادي. ضع **{N:Interrupteur}** (**{N:Objet}** ← **{N:Éléments d'interface}**) واحفظ قيمته في متغيّر، مثلًا **sound**.",
+   "عقدة **{N:Volume général}** (فئة **{N:Audio}**): **0** = تصمت كل أصوات اللعبة، **100** = مستوى صوت عادي. ضع **{N:Interrupteur}** (**{N:Ajouter}** ← **{N:Éléments d'interface}**) واحفظ قيمته في متغيّر، مثلًا **sound**.",
    "العقد: **{N:Quand un élément d'interface change}** ← **{N:Si une variable…}** (sound يساوي 1 على الأقل) ← **{N:Volume général}** **100**؛ وإلا ← **{N:Volume général}** **0**.",
-   "**{N:Volume général}** يُسكت كل شيء دفعة واحدة: الموسيقى، والمؤثرات الصوتية، والأصوات، والفيديوهات. من دون مفتاح: زرّان 🔇 / 🔊 مع **{N:Au Clic sur Objet}** ← **{N:Volume général}** **0** (أو **100**).",
+   "**{N:Volume général}** يُسكت كل شيء دفعة واحدة: الموسيقى، والمؤثرات الصوتية، والأصوات، والفيديوهات. من دون مفتاح: زرّان 🔇 / 🔊 مع **{N:Au clic sur un objet}** ← **{N:Volume général}** **0** (أو **100**).",
    "الطريقة خطوة بخطوة: [مفتاح تشغيل / إيقاف](guide:faire-interrupteur). لشاشة خيارات: [شاشة إعدادات](guide:faire-reglages)."]]]],
   ["h2", "كيف أصنع مؤثرًا صوتيًا (ليزر، قفزة، انفجار)؟", "creer-bruitage"],
   ["bloc", [["ol", [
-   "المس **{N:Objet}** ← **{N:Outils}** ← **{N:Créer un bruitage}**.",
+   "المس **{N:Ajouter}** ← **{N:Outils}** ← **{N:Créer un bruitage}**.",
    "على اليسار، **{N:Tout prêts (réglables à fond)}**: **{N:Laser}**، **{N:Saut}**، **{N:Pièce}**، **{N:Explosion}**… المس صوتًا: تسمعه فورًا. **{N:Au hasard}** يخترع لك صوتًا.",
    "على اليمين، غيّر الإعدادات (حدّة الصوت، المدة، الصدى…): يُعاد الصوت بعد كل تغيير.",
    "المس **{N:Enregistrer}** وأعطه اسمًا: يذهب المؤثر الصوتي إلى أصوات المشروع. شغّله بعقدة **{N:Jouer un son}** (انظر [مؤثر صوتي عند اللمس](guide:faire-bruitage))."]]]],
@@ -44,7 +44,7 @@ T = {
    "**في البعدين**، لا يستطيع Yop2D Next فعل ذلك وحده بعد: اضبط فقط مستوى صوت عقدة **{N:Jouer un son}** (أخفض لصوت بعيد)."]]]],
   ["h2", "كيف أضع فيديو في لعبتي؟", "mettre-video"],
   ["bloc", [["ol", [
-   "في مشهد ثنائي الأبعاد، المس **{N:Objet}** ← **{N:Décors}** ← **{N:Vidéo}**.",
+   "في مشهد ثنائي الأبعاد، المس **{N:Ajouter}** ← **{N:Décors}** ← **{N:Vidéo}**.",
    "في المفتش، المس سطر **{N:Vidéo}** ← **{N:Importer une vidéo de la tablette…}** (يُنصح بـ .mp4). يجهّزه Yop2D: قد يأخذ ذلك قليلًا من الوقت.",
    "خانة **{N:Commence toute seule au début de la scène}** مؤشَّر عليها من قبل. يمكنك أيضًا التأشير على **{N:En boucle}** أو **{N:Sans le son}**. لمشهد سينمائي، مدّد الكائن على شاشة اللعبة كلها.",
    "العقد: **{N:Jouer la vidéo}**، **{N:Mettre la vidéo en pause}**، **{N:Arrêter la vidéo}**. بعد المقدمة: **{N:Quand la vidéo est finie}** ← **{N:Changer de scène}**."]]]],

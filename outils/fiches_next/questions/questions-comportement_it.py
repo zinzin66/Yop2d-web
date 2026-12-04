@@ -26,24 +26,24 @@ T = {
     "Passo dopo passo: [Una piattaforma che si muove](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Come faccio un oggetto da raccogliere?", "ramassable"],
   ["bloc", [["ul", [
-    "Dai un tag all'oggetto (per esempio **piece**), poi: **{N:Si objet touche Tag}** (il tuo eroe, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (il punteggio, +1).",
+    "Dai un tag all'oggetto (per esempio **piece**), poi: **{N:Quand un objet touche un tag}** (il tuo eroe, tag **piece**) → **{N:Détruire un objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à une variable}** (il punteggio, +1).",
     "Per un inventario: **{N:Ajouter à l'inventaire}** (una variabile di tipo **{N:Liste d'inventaire}**), poi distruggi l'oggetto o nascondilo con **{N:Visibilité}**: **{N:Si dans l'inventaire}** lo ritrova in tutti e due i casi.",
     "Esempi completi: [Mostrare un punteggio](guide:faire-score), [Una chiave che apre una porta](guide:faire-cle-porte)."]]]],
   ["h2", "Come si gioca inclinando il telefono?", "pencher-telephone"],
   ["bloc", [["ul", [
     "Una pallina che rotola: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** su **{N:Normal (tombe, est poussé)}**, poi spunta **{N:Bille : roule quand on penche le téléphone}**. Rotola senza cadere (vista dall'alto) e rimbalza sugli oggetti **{N:Sol / mur}**.",
-    "Un personaggio: fanne un **{N:Personnage vu de dessus}**, **{N:Commandes}** su **{N:Aucune}**. Poi nel **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser objet}** con Aggiungi X `=inclinaison.x * 6` e Aggiungi Y `=inclinaison.y * 6`.",
+    "Un personaggio: fanne un **{N:Personnage vu de dessus}**, **{N:Commandes}** su **{N:Aucune}**. Poi nel **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser un objet}** con Aggiungi X `=inclinaison.x * 6` e Aggiungi Y `=inclinaison.y * 6`.",
     "`inclinaison.x` e `inclinaison.y` vanno da -1 a 1. Lo « zero » è il modo in cui il giocatore tiene il telefono quando il gioco parte. **{N:Remettre l'inclinaison à zéro}** lo rimette a zero (per esempio con un pulsante « Ricentra »).",
     "Serve un vero telefono o tablet: provalo con **{N:Jouer}**."]]]],
   ["h2", "Come muovo l'eroe con i pulsanti invece del joystick?", "commandes-boutons"],
   ["bloc", [["ol", [
-    "Metti i tuoi pulsanti: **{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}** (o un'immagine qualsiasi). Dai loro nomi chiari: sinistra, destra, salto…",
+    "Metti i tuoi pulsanti: **{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}** (o un'immagine qualsiasi). Dai loro nomi chiari: sinistra, destra, salto…",
     "Tocca l'eroe → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}**: **{N:Boutons}**.",
     "Scegli l'oggetto per ogni riga: **{N:Bouton gauche}**, **{N:Bouton droite}**; per un eroe visto dall'alto o che si arrampica, anche **{N:Bouton haut}** e **{N:Bouton bas}**; per un eroe di piattaforme, **{N:Bouton pour sauter}**.",
     "Nel gioco, l'eroe si muove finché il dito resta sul pulsante. Funziona anche con più dita insieme."]]]],
   ["h2", "A cosa serve la zona di contatto (« {N:Où il se cogne} »)?", "zone-contact"],
   ["bloc", [["ul", [
-    "È la parte dell'oggetto che sbatte contro i muri e tocca gli altri oggetti (anche per **{N:Si objet touche Tag}**).",
+    "È la parte dell'oggetto che sbatte contro i muri e tocca gli altri oggetti (anche per **{N:Quand un objet touche un tag}**).",
     "**{N:Tout l'objet}**: tutta l'immagine. **{N:Sur mesure}**: un rettangolo che scegli tu, più piccolo dell'immagine.",
     "Dove: parte **{N:④ ZONE DE CONTACT}**, riga **{N:Où il se cogne}** → **{N:Sur mesure}**, poi **{N:Largeur de la zone}**, **{N:Hauteur de la zone}**, **{N:Décalage X de la zone}**, **{N:Décalage Y de la zone}**. Puoi anche trascinare le maniglie sull'oggetto.",
     "Utile quando l'immagine ha spazio vuoto intorno, capelli o una spada: l'eroe resta bloccato, o viene colpito da troppo lontano."]]]],
@@ -57,7 +57,7 @@ T = {
   ["bloc", [["ul", [
     "La velocità dell'oggetto segue una variabile, in percentuale: 100 = la velocità che hai scelto, 50 = metà, 0 = non si muove più, 200 = il doppio.",
     "Dove: sotto **{N:Vitesse}**, riga **{N:La vitesse suit une variable (en %)}** → scegli la tua variabile. Creala prima (per esempio **energy**, valore iniziale 100).",
-    "Poi i tuoi nodi cambiano la variabile: nel fango, **{N:Modifier Variable}** energy = 50; con un bonus, 150. Guarda [Creare e usare una variabile](guide:faire-variable)."]]]],
+    "Poi i tuoi nodi cambiano la variabile: nel fango, **{N:Modifier une variable}** energy = 50; con un bonus, 150. Guarda [Creare e usare una variabile](guide:faire-variable)."]]]],
   ["h2", "A cosa serve « {N:Emporte ce qui est posé dessus} »?", "emporte"],
   ["bloc", [["ul", [
     "Per un **{N:Sol / mur}** che muovi tu: l'eroe che ci sta sopra si muove con lui, invece di restare fermo e cadere.",

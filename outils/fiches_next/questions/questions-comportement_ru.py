@@ -27,24 +27,24 @@ T = {
     "Шаг за шагом: [Движущаяся платформа](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Как сделать предмет, который можно подобрать?", "ramassable"],
   ["bloc", [["ul", [
-    "Дай предмету тег (например **piece**), потом: **{N:Si objet touche Tag}** (твой герой, тег **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (счёт, +1).",
+    "Дай предмету тег (например **piece**), потом: **{N:Quand un objet touche un tag}** (твой герой, тег **piece**) → **{N:Détruire un objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à une variable}** (счёт, +1).",
     "Для инвентаря: **{N:Ajouter à l'inventaire}** (переменная типа **{N:Liste d'inventaire}**), потом уничтожь предмет или спрячь его узлом **{N:Visibilité}**: **{N:Si dans l'inventaire}** найдёт его в обоих случаях.",
     "Полные примеры: [Показать счёт](guide:faire-score), [Дверь и ключ](guide:faire-cle-porte)."]]]],
   ["h2", "Как играть, наклоняя телефон?", "pencher-telephone"],
   ["bloc", [["ul", [
     "Катящийся шарик: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** на **{N:Normal (tombe, est poussé)}**, потом отметь **{N:Bille : roule quand on penche le téléphone}**. Он катится и не падает (вид сверху) и отскакивает от объектов **{N:Sol / mur}**.",
-    "Персонаж: сделай его **{N:Personnage vu de dessus}**, **{N:Commandes}** на **{N:Aucune}**. Потом в **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser objet}** с Add X `=inclinaison.x * 6` и Add Y `=inclinaison.y * 6`.",
+    "Персонаж: сделай его **{N:Personnage vu de dessus}**, **{N:Commandes}** на **{N:Aucune}**. Потом в **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser un objet}** с Add X `=inclinaison.x * 6` и Add Y `=inclinaison.y * 6`.",
     "`inclinaison.x` и `inclinaison.y` идут от -1 до 1. « Ноль » — это то, как игрок держит телефон, когда игра начинается. **{N:Remettre l'inclinaison à zéro}** ставит его заново (например, кнопкой « По центру »).",
     "Нужен настоящий телефон или планшет: попробуй через **{N:Jouer}**."]]]],
   ["h2", "Как двигать героя кнопками, а не джойстиком?", "commandes-boutons"],
   ["bloc", [["ol", [
-    "Поставь свои кнопки: **{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}** (или любую картинку). Дай им понятные имена: влево, вправо, прыжок…",
+    "Поставь свои кнопки: **{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}** (или любую картинку). Дай им понятные имена: влево, вправо, прыжок…",
     "Нажми на героя → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}**: **{N:Boutons}**.",
     "Выбери объект для каждой строки: **{N:Bouton gauche}**, **{N:Bouton droite}**; для героя с видом сверху или того, кто лазает, ещё **{N:Bouton haut}** и **{N:Bouton bas}**; для героя платформера — **{N:Bouton pour sauter}**.",
     "В игре герой двигается, пока палец лежит на кнопке. Можно нажимать несколькими пальцами сразу."]]]],
   ["h2", "Зачем нужна зона касания (« {N:Où il se cogne} »)?", "zone-contact"],
   ["bloc", [["ul", [
-    "Это часть объекта, которая упирается в стены и касается других объектов (и для **{N:Si objet touche Tag}** тоже).",
+    "Это часть объекта, которая упирается в стены и касается других объектов (и для **{N:Quand un objet touche un tag}** тоже).",
     "**{N:Tout l'objet}**: вся картинка. **{N:Sur mesure}**: прямоугольник, который ты задаёшь сам, меньше картинки.",
     "Где: часть **{N:④ ZONE DE CONTACT}**, строка **{N:Où il se cogne}** → **{N:Sur mesure}**, потом **{N:Largeur de la zone}**, **{N:Hauteur de la zone}**, **{N:Décalage X de la zone}**, **{N:Décalage Y de la zone}**. Можно ещё тянуть за ручки на самом объекте.",
     "Это полезно, когда вокруг картинки пустое место, волосы или меч: герой застревает или его задевают слишком издалека."]]]],
@@ -58,7 +58,7 @@ T = {
   ["bloc", [["ul", [
     "Скорость объекта следует за переменной, в процентах: 100 = скорость, которую ты задал, 50 = вдвое медленнее, 0 = он не двигается, 200 = вдвое быстрее.",
     "Где: под **{N:Vitesse}**, строка **{N:La vitesse suit une variable (en %)}** → выбери свою переменную. Сначала создай её (например **energy**, начальное значение 100).",
-    "Потом твои узлы меняют переменную: в грязи **{N:Modifier Variable}** energy = 50; с бонусом — 150. Смотри [Создать и использовать переменную](guide:faire-variable)."]]]],
+    "Потом твои узлы меняют переменную: в грязи **{N:Modifier une variable}** energy = 50; с бонусом — 150. Смотри [Создать и использовать переменную](guide:faire-variable)."]]]],
   ["h2", "Зачем нужно « {N:Emporte ce qui est posé dessus} »?", "emporte"],
   ["bloc", [["ul", [
     "Для **{N:Sol / mur}**, который ты двигаешь сам: герой, стоящий на нём, едет вместе с ним, а не остаётся на месте и не падает.",

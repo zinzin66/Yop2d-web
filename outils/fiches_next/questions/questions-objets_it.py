@@ -11,7 +11,7 @@ T = {
   ["bloc", [["ul", [
     "Quando è acceso, il **giocatore** può prendere l'oggetto e trascinarlo con il dito **durante il gioco** (un pezzo di puzzle, una carta, una calamita…).",
     "È la stessa cosa del comportamento **{N:Glissé avec le doigt}** in **{N:⚙ Comportement de l'objet}**. L'oggetto si ferma contro i muri.",
-    "Per reagire quando il giocatore lo prende o lo lascia: eventi **{N:Début de Glisser}** e **{N:Fin de Glisser}**. Guarda [Spostare un oggetto con il dito](guide:faire-glisser)."]]]],
+    "Per reagire quando il giocatore lo prende o lo lascia: eventi **{N:Début du glissement}** e **{N:Fin du glissement}**. Guarda [Spostare un oggetto con il dito](guide:faire-glisser)."]]]],
 
   ["h2", "A cosa serve « {N:Verrouillé (ne bouge pas au doigt)} »?", "verrouille"],
   ["bloc", [["ul", [
@@ -28,7 +28,7 @@ T = {
   ["h2", "Che cos'è un tag (famiglia di oggetti)?", "tag"],
   ["bloc", [["ul", [
     "Una **parola** che dai a più oggetti per sceglierli **tutti insieme**: « nemico », « moneta », « muro ». Si mette nell'Ispettore, parte **{N:Pour les nœuds (tag, parent)}**, riga **{N:Tag (famille d'objets)}**.",
-    "Nei nodi, scegli « # nemico » invece di un oggetto: **{N:Si objet touche Tag}**, **{N:Détruire par Tag}**, **{N:Pour chaque objet (d'un tag)}**…",
+    "Nei nodi, scegli « # nemico » invece di un oggetto: **{N:Quand un objet touche un tag}**, **{N:Détruire par tag}**, **{N:Pour chaque objet (d'un tag)}**…",
     "Un oggetto può avere più tag, separati da virgole: « nemico, volante ». Le **copie** tengono il tag del loro modello.",
     "Durante il gioco, **{N:Donner un tag (famille d'objets)}** ne dà uno nuovo. Guarda [Capire « Su cosa? »](guide:faire-sur-quoi)."]]]],
 
@@ -56,7 +56,7 @@ T = {
   ["h2", "Come cambio l'immagine di un oggetto?", "changer-image"],
   ["bloc", [["ul", [
     "Nell'editor: tocca l'oggetto immagine, poi nell'Ispettore, parte **{N:Réglages de l'objet}**: **{N:Changer l'image…}**. **{N:Retoucher l'image…}** apre lo strumento per ritoccare (gomma, sfondo trasparente…).",
-    "Durante il gioco: nodo **{N:Changer Image}** (per esempio una porta chiusa che diventa aperta).",
+    "Durante il gioco: nodo **{N:Changer l'image}** (per esempio una porta chiusa che diventa aperta).",
     "Per un'immagine che si muove (camminare, saltare): le animazioni. Guarda [Animare con il movimento](guide:faire-animations)."]]]],
 
   ["h2", "Come cambio la dimensione senza deformare?", "taille-proportions"],
@@ -93,14 +93,14 @@ T = {
 
   ["h2", "A cosa serve una « {N:Zone} »?", "zone"],
   ["bloc", [["ul", [
-    "Un rettangolo **invisibile nel gioco** che serve a **sentire un contatto**: un traguardo, una trappola, una porta d'uscita. Pulsante **{N:Objet}** → **{N:Formes de base}** → **{N:Zone}**.",
-    "Quando un oggetto ci entra: evento **{N:Collision A/B}** (A = l'eroe, B = la zona). Quando esce: **{N:Sortie de zone}**.",
-    "Dai un tag a più zone (« trappola ») per controllarle tutte con **{N:Si objet touche Tag}**.",
+    "Un rettangolo **invisibile nel gioco** che serve a **sentire un contatto**: un traguardo, una trappola, una porta d'uscita. Pulsante **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone}**.",
+    "Quando un oggetto ci entra: evento **{N:Quand un objet en touche un autre}** (A = l'eroe, B = la zona). Quando esce: **{N:Sortie de zone}**.",
+    "Dai un tag a più zone (« trappola ») per controllarle tutte con **{N:Quand un objet touche un tag}**.",
     "Non blocca nessuno. Per un muro di forma libera, guarda la domanda seguente."]]]],
 
   ["h2", "A cosa serve « {N:Zone à plusieurs points} »?", "zone-plusieurs-points"],
   ["bloc", [["ul", [
-    "Un **muro** o un **recinto** della forma che vuoi (una collina, una grotta, la riva di un lago). **{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
+    "Un **muro** o un **recinto** della forma che vuoi (una collina, una grotta, la riva di un lago). **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**.",
     "Trascina i cerchietti per cambiare la forma; tocca il cerchietto piccolo tra due punti per aggiungerne uno. Spegni **{N:Déplacer}** nella barra in alto per vedere i cerchietti.",
     "Il pulsante della modalità passa da **{N:Mode : interdit d'entrer (mur)}** a **{N:Mode : interdit de sortir (enclos)}**. L'eroe e i nemici rispettano il limite. Ci si può anche appoggiare e camminare sopra, come su un terreno (una collina); la **{N:Patrouille (va-et-vient)}** si gira al suo bordo invece di cadere.",
     "Nel gioco è invisibile. Per farne un terreno che si vede: **{N:Terrain : invisible en jeu  (touche pour le remplir)}**."]]]],
@@ -108,7 +108,7 @@ T = {
   ["h2", "Che cos'è un prefab?", "prefab"],
   ["bloc", [["ul", [
     "Una **scena messa come un solo oggetto** in un'altra scena: un nemico, un pulsante, una casa… fatto **una volta**, messo **dappertutto**.",
-    "**{N:Objet}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**: scegli la scena da mettere, oppure **{N:Nouvelle scène vide pour ce prefab}**.",
+    "**{N:Ajouter}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**: scegli la scena da mettere, oppure **{N:Nouvelle scène vide pour ce prefab}**.",
     "**{N:Modifier sa scène}** (Ispettore) apre la sua scena: **{N:Ce que tu changes dans sa scène change tous ses exemplaires.}** I suoi nodi funzionano in ogni copia.",
     "Durante il gioco: **{N:Placer une copie d'une scène}** ne mette una nuova, **{N:Détruire les copies d'une scène}** le toglie."]]]],
 
@@ -123,7 +123,7 @@ T = {
     "Metti un oggetto **modello** (spesso nascosto: **{N:Visible en jeu}** spento), poi scegli uno di questi 4 nodi:",
     "**{N:Créer un objet}**: copia l'oggetto della riga **{N:Objet}** e lo mette alla posizione X, Y. Comodo per copiare **{N:L'objet impliqué (l'objet touché)}**.",
     "**{N:Créer une copie de l'objet}**: la stessa cosa, ma il modello si sceglie in **{N:Objet B}**. Esempio: un sasso che cade in un posto a caso, X = `random(0, 800)`.",
-    "**{N:Générer un clone (Spawner)}**: niente X, Y. La copia dell'**{N:Objet B}** (il modello) appare in **mezzo** all'oggetto A (un cannone, una porta), girata come lui.",
+    "**{N:Faire apparaître une copie sur un objet}**: niente X, Y. La copia dell'**{N:Objet B}** (il modello) appare in **mezzo** all'oggetto A (un cannone, una porta), girata come lui.",
     "**{N:Placer une copie d'une scène}**: copia tutta una **scena** (un prefab) con i suoi oggetti e i suoi nodi, in X, Y. Toglile con **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
     "Con i primi 3, la copia diventa **{N:L'objet impliqué (l'objet touché)}**: il nodo dopo può regolarla (velocità, animazione…). È visibile e davanti agli altri.",
@@ -132,8 +132,8 @@ T = {
 
   ["h2", "Come distruggo un oggetto (o tutti i nemici)?", "detruire"],
   ["bloc", [["ul", [
-    "Un oggetto: **{N:Détruire Objet}**. Dopo un contatto, scegli **{N:L'objet impliqué (l'objet touché)}** per distruggere la moneta o il nemico che è stato toccato.",
-    "Tutti gli oggetti di una famiglia: **{N:Détruire par Tag}** (per esempio il tag « nemico » per una bomba).",
+    "Un oggetto: **{N:Détruire un objet}**. Dopo un contatto, scegli **{N:L'objet impliqué (l'objet touché)}** per distruggere la moneta o il nemico che è stato toccato.",
+    "Tutti gli oggetti di una famiglia: **{N:Détruire par tag}** (per esempio il tag « nemico » per una bomba).",
     "Più tardi: **{N:Détruire l'objet après un délai (secondes)}** (un'esplosione che sparisce dopo 0,5 secondi).",
     "I suoi figli (**{N:Objet Parent}**) spariscono con lui. Le copie di un prefab: **{N:Détruire les copies d'une scène}**."]]]],
 
@@ -145,8 +145,8 @@ T = {
 
   ["h2", "Come cambio il colore di un oggetto nel gioco?", "changer-couleur"],
   ["bloc", [["ul", [
-    "Una **forma** (quadrato, cerchio), un **testo** o un pulsante: nodo **{N:Modifier Couleur}**. Scrivi un nome (rosso, verde, blu, giallo, nero, bianco…) o un codice come `#FF8800`.",
-    "Un'**immagine**: **{N:Modifier Couleur}** la tinge del colore scelto (bianco = i suoi veri colori). Usa **{N:Filtre Couleur}** (bianco e nero, seppia, inversione; « Nessuno » per tornare indietro), oppure **{N:Couleur d'équipe (remplace le rose du dessin)}** per colorare una parte del disegno.",
+    "Una **forma** (quadrato, cerchio), un **testo** o un pulsante: nodo **{N:Modifier la couleur}**. Scrivi un nome (rosso, verde, blu, giallo, nero, bianco…) o un codice come `#FF8800`.",
+    "Un'**immagine**: **{N:Modifier la couleur}** la tinge del colore scelto (bianco = i suoi veri colori). Usa **{N:Filtre de couleur}** (bianco e nero, seppia, inversione; « Nessuno » per tornare indietro), oppure **{N:Couleur d'équipe (remplace le rose du dessin)}** per colorare una parte del disegno.",
     "Per renderlo trasparente: **{N:Fondu}** o **{N:Transparence}**."]]]],
 
   ["h2", "Come faccio lampeggiare un oggetto (quando viene colpito)?", "clignoter"],
@@ -158,12 +158,12 @@ T = {
   ["h2", "Come giro un'immagine (guardare a sinistra)?", "retourner-image"],
   ["bloc", [["ul", [
     "Un **personaggio** che si muove con **{N:⚙ Comportement de l'objet}** (**{N:Personnage de plateforme}**, **{N:Patrouille (va-et-vient)}**, **{N:Personnage vu de dessus}**) si gira **da solo**. Devi solo dire da che parte guarda il tuo disegno: **{N:Son image regarde}** **{N:à gauche}** o **{N:à droite}**.",
-    "Altrimenti: nodo **{N:Effet Miroir / Inverser}** (Orizzontale = sinistra / destra, Verticale = su / giù). Impostazione **{N:Sens}**: « Inverti (cambia ogni volta) » gira l'immagine ogni volta (due volte = torna com'era); « Capovolto » la mette sempre al contrario; « Al dritto (normale) » la rimette com'era.",
+    "Altrimenti: nodo **{N:Effet miroir (retourner)}** (Orizzontale = sinistra / destra, Verticale = su / giù). Impostazione **{N:Sens}**: « Inverti (cambia ogni volta) » gira l'immagine ogni volta (due volte = torna com'era); « Capovolto » la mette sempre al contrario; « Al dritto (normale) » la rimette com'era.",
     "Per scegliere un lato preciso, **{N:Modifier une propriété}**: la dimensione orizzontale a -1 (girata) o a 1 (normale)."]]]],
 
   ["h2", "Come faccio girare un oggetto senza fermarsi?", "tourner-continu"],
   ["bloc", [["ul", [
-    "Nodo **{N:Faire tourner l'objet en continu}**, per esempio in **{N:Au Démarrage}**: velocità in gradi al secondo (360 = un giro al secondo, negativo = nell'altro senso, 0 = fermo). Una sega, una ruota, un'elica.",
+    "Nodo **{N:Faire tourner l'objet en continu}**, per esempio in **{N:Au démarrage}**: velocità in gradi al secondo (360 = un giro al secondo, negativo = nell'altro senso, 0 = fermo). Una sega, una ruota, un'elica.",
     "**In 3D**, per una moneta o un bonus: Ispettore → **{N:Tourne sur lui-même (degrés par seconde)}** (oggetto di scenario o che si attraversa). Per girare di un angolo preciso: **{N:Tourner (3D)}**.",
     "La rotazione si ferma quando il gioco è in pausa."]]]],
 

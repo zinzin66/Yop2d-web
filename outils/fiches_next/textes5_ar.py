@@ -66,7 +66,7 @@ F5 = dict(
    ["يجب أن يكون للأرض السلوك **{N:comp_sol}** (في **{N:comp_bouton}**).",
     "يجب أن يكون للشخصية سلوك يعرف الأرض: **{N:comp_plateforme}**."]],
   ["شخصيتي لا تتحرك بعصا التحكم",
-   ["يجب وجود كائن **{N:fa_joystick}** في المشهد (**{N:Objet}** ← **{N:Interactifs}** ← **{N:fa_joystick}**).",
+   ["يجب وجود كائن **{N:fa_joystick}** في المشهد (**{N:Ajouter}** ← **{N:Interactifs}** ← **{N:fa_joystick}**).",
     "يجب أن يكون للشخصية السلوك **{N:comp_plateforme}** أو **{N:comp_dessus}**، مع ضبط سطر **{N:comp_commandes}** على **{N:comp_joystick}**."]],
   ["نسخي لا تظهر",
    ["في «{N:generer_clone}»، **{N:Objet}** هو مكان ظهور النسخة، و**{N:Objet B}** هو النموذج الذي يُنسخ.",

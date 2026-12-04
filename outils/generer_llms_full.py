@@ -77,7 +77,7 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - Moving platform / lift: behavior **Elevator (back and forth)** (Behavior window) or a movement (steps) on a Ground object with "Carries what stands on it".
 - Edit an image (from version 1293): Assets → **Retouch** (in the Tools window): crop, flip, rotate, resize, transparent background, colors, eraser, brush, eyedropper, magic wand, clone stamp, **Cut out** (extract one object from a sprite sheet). A copy is saved by default; the original is replaced only if you choose it.
 - Share a game: on the start screen, select the project, tap **Build APK**, then choose **Android app (APK)** or **Web game (HTML)**. The web game (from version 1300) is one self-contained .html file: open it with Chrome on a phone, tablet or computer, nothing to install. For itch.io: rename it index.html, put it in a .zip, upload, tick "This file will be played in the browser". Saves of a web game stay in that browser.
-- Bouncing ball without gravity: no ready behavior; use variables `vx` / `vy` with "Push object" and "Collision A/B" (see the guide "Breakout").
+- Bouncing ball without gravity: no ready behavior; use variables `vx` / `vy` with "Push object" and "Quand un objet en touche un autre" (see the guide "Breakout").
 - Camera: **Follow with camera**, **Camera limits** (enlarge them when the level is longer!), **Scroll the camera with a finger**.
 
 **Fighting and lives**
@@ -188,7 +188,7 @@ def noms_langues():
 
 
 FREQUENTS = [
-    "On Start", "Every frame", "On Object Click", "If object touches Tag", "Collision A/B", "Back button pressed",
+    "On Start", "Every frame", "On Object Click", "If object touches Tag", "Quand un objet en touche un autre", "Back button pressed",
     "Move Object", "Push object", "Set a property", "Destroy Object", "Give a tag (object family)", "Create a copy of the object",
     "Shoot an object", "Add to Variable", "Modify Variable", "Condition", "If / Else", "Wait", "Repeat", "Modify Text",
     "Play sound", "Play music", "Go to scene", "Restart the scene", "Follow with camera", "Glide to", "Chase an object",
@@ -225,7 +225,7 @@ def noms_frequents():
     lignes = ["## The most used node names, in every language (about 140 nodes)",
               "",
               "Copy these names exactly. Do NOT add or change small words (for example the French name is "
-              "\"Sauvegarder les variables dans un fichier\", not \"Sauvegarder des variables…\"; \"Ajouter à Variable\", not "
+              "\"Sauvegarder les variables dans un fichier\", not \"Sauvegarder des variables…\"; \"Ajouter à une variable\", not "
               "\"Ajouter à la variable\"). In French the word is \"nœud\" (not \"node\"). The full table is at the end of this file.",
               ""]
     for en in FREQUENTS:

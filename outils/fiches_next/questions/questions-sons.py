@@ -10,7 +10,7 @@ T["fr"] = {
   ["tip", "Un mot que tu ne comprends pas ? Voir [Les mots de Yop2D](guide:glossaire)."],
   ["h2", "Comment créer ma propre musique ?", "creer-musique"],
   ["bloc", [["ol", [
-   "Touche **{N:Objet}** → **{N:Outils}** → **{N:Créer une musique}**.",
+   "Touche **{N:Ajouter}** → **{N:Outils}** → **{N:Créer une musique}**.",
    "Touche **{N:Bloc}** (icône **+**) : des blocs tout prêts (calme, action, mystère…) pour la **{N:Mélodie}**, les **{N:Accords}**, la **{N:Ligne de basse}** et la **{N:Batterie}**. Touche ▶ pour les écouter, puis touche le nom d'un bloc pour le prendre : il va dans **{N:Mes blocs}**, déjà choisi.",
    "Touche une case de sa piste : le bloc s'y pose. Pour en poser un autre, touche-le dans **{N:Mes blocs}**. Touche **{N:Écouter}** pour entendre le résultat.",
    "Tu veux écrire tes notes ? **{N:Créer mon propre bloc…}**, ou **{N:Modifier le bloc}** pour changer un bloc (le bouton **{N:Propose-moi une idée}** aide).",
@@ -19,7 +19,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Dans **{N:Créer une musique}** : bouton **{N:Ouvrir}** → **{N:Musiques toutes faites (à modifier)…}**. Il faut internet la première fois.",
    "Touche ▶ pour écouter, ou touche une musique pour l'ouvrir. Change ce que tu veux, puis touche **{N:Créer le son}**.",
-   "Sans internet : **{N:Objet}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, famille **{N:Musiques}**.",
+   "Sans internet : **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, famille **{N:Musiques}**.",
    "Tes propres musiques (.ogg, .mp3, .wav) : **{N:Sons et musiques}** → **{N:Importer des sons}**."]]]],
   ["h2", "Comment arrêter ou changer la musique ?", "arreter-changer-musique"],
   ["bloc", [["ul", [
@@ -29,13 +29,13 @@ T["fr"] = {
    "**{N:Mettre le jeu en pause}** met aussi la musique en pause ; **{N:Reprendre le jeu}** la fait repartir au même endroit."]]]],
   ["h2", "Comment mettre un bouton « Son coupé » ?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Nœud **{N:Volume général}** (catégorie **{N:Audio}**) : **0** = tous les sons du jeu se taisent, **100** = volume normal. Pose un **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) et range sa valeur dans une variable, par exemple **son**.",
+   "Nœud **{N:Volume général}** (catégorie **{N:Audio}**) : **0** = tous les sons du jeu se taisent, **100** = volume normal. Pose un **{N:Interrupteur}** (**{N:Ajouter}** → **{N:Éléments d'interface}**) et range sa valeur dans une variable, par exemple **son**.",
    "Nœuds : **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (son vaut au moins 1) → **{N:Volume général}** **100** ; sinon → **{N:Volume général}** **0**.",
-   "**{N:Volume général}** coupe tout d'un coup : musique, bruitages, voix et vidéos. Sans interrupteur : deux boutons 🔇 / 🔊 avec **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (ou **100**).",
+   "**{N:Volume général}** coupe tout d'un coup : musique, bruitages, voix et vidéos. Sans interrupteur : deux boutons 🔇 / 🔊 avec **{N:Au clic sur un objet}** → **{N:Volume général}** **0** (ou **100**).",
    "Recette pas à pas : [Un interrupteur ON / OFF](guide:faire-interrupteur). Pour un écran d'options : [Un écran de réglages](guide:faire-reglages)."]]]],
   ["h2", "Comment créer un bruitage (laser, saut, explosion) ?", "creer-bruitage"],
   ["bloc", [["ol", [
-   "Touche **{N:Objet}** → **{N:Outils}** → **{N:Créer un bruitage}**.",
+   "Touche **{N:Ajouter}** → **{N:Outils}** → **{N:Créer un bruitage}**.",
    "À gauche, **{N:Tout prêts (réglables à fond)}** : **{N:Laser}**, **{N:Saut}**, **{N:Pièce}**, **{N:Explosion}**… Touche un son : tu l'entends tout de suite. **{N:Au hasard}** en invente un.",
    "À droite, change les réglages (hauteur, durée, écho…) : le son est rejoué à chaque changement.",
    "Touche **{N:Enregistrer}**, donne un nom : le bruitage arrive dans les sons du projet. Joue-le avec **{N:Jouer un son}** (voir [Un bruitage au contact](guide:faire-bruitage))."]]]],
@@ -46,7 +46,7 @@ T["fr"] = {
    "**En 2D**, Yop2D Next ne sait pas encore le faire tout seul : règle seulement le volume du nœud **{N:Jouer un son}** (plus bas pour un son lointain)."]]]],
   ["h2", "Comment mettre une vidéo dans mon jeu ?", "mettre-video"],
   ["bloc", [["ol", [
-   "Dans une scène 2D, touche **{N:Objet}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "Dans une scène 2D, touche **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
    "Dans l'Inspecteur, touche la ligne **{N:Vidéo}** → **{N:Importer une vidéo de la tablette…}** (.mp4 conseillé). Yop2D la prépare : cela peut prendre un moment.",
    "La case **{N:Commence toute seule au début de la scène}** est déjà cochée. Tu peux aussi cocher **{N:En boucle}** ou **{N:Sans le son}**. Pour une cinématique, agrandis l'objet à tout l'écran du jeu.",
    "Nœuds : **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. Après l'intro : **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],
@@ -63,7 +63,7 @@ T["en"] = {
   ["tip", "A word you don't understand? See [Yop2D words](guide:glossaire)."],
   ["h2", "How do I make my own music?", "creer-musique"],
   ["bloc", [["ol", [
-   "Tap **{N:Objet}** → **{N:Outils}** → **{N:Créer une musique}**.",
+   "Tap **{N:Ajouter}** → **{N:Outils}** → **{N:Créer une musique}**.",
    "Tap **{N:Bloc}** (**+** icon): ready-made blocks (calm, action, mystery…) for the **{N:Mélodie}**, the **{N:Accords}**, the **{N:Ligne de basse}** and the **{N:Batterie}**. Tap ▶ to listen, then tap a block's name to take it: it goes into **{N:Mes blocs}**, already chosen.",
    "Tap a square on its track: the block is placed there. To place another one, tap it in **{N:Mes blocs}**. Tap **{N:Écouter}** to hear the result.",
    "Want to write your own notes? **{N:Créer mon propre bloc…}**, or **{N:Modifier le bloc}** to change a block (the **{N:Propose-moi une idée}** button helps).",
@@ -72,7 +72,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "In **{N:Créer une musique}**: **{N:Ouvrir}** button → **{N:Musiques toutes faites (à modifier)…}**. You need internet the first time.",
    "Tap ▶ to listen, or tap a piece of music to open it. Change what you like, then tap **{N:Créer le son}**.",
-   "Without internet: **{N:Objet}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, **{N:Musiques}** family.",
+   "Without internet: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, **{N:Musiques}** family.",
    "Your own music (.ogg, .mp3, .wav): **{N:Sons et musiques}** → **{N:Importer des sons}**."]]]],
   ["h2", "How do I stop or change the music?", "arreter-changer-musique"],
   ["bloc", [["ul", [
@@ -82,13 +82,13 @@ T["en"] = {
    "**{N:Mettre le jeu en pause}** also pauses the music; **{N:Reprendre le jeu}** starts it again from the same place."]]]],
   ["h2", "How do I make a \"Sound off\" button?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "**{N:Volume général}** node (**{N:Audio}** category): **0** = all the game's sounds go quiet, **100** = normal volume. Place a **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) and store its value in a variable, for example **sound**.",
+   "**{N:Volume général}** node (**{N:Audio}** category): **0** = all the game's sounds go quiet, **100** = normal volume. Place a **{N:Interrupteur}** (**{N:Ajouter}** → **{N:Éléments d'interface}**) and store its value in a variable, for example **sound**.",
    "Nodes: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sound is at least 1) → **{N:Volume général}** **100**; otherwise → **{N:Volume général}** **0**.",
-   "**{N:Volume général}** mutes everything at once: music, sound effects, voices and videos. Without a switch: two buttons 🔇 / 🔊 with **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (or **100**).",
+   "**{N:Volume général}** mutes everything at once: music, sound effects, voices and videos. Without a switch: two buttons 🔇 / 🔊 with **{N:Au clic sur un objet}** → **{N:Volume général}** **0** (or **100**).",
    "Step-by-step recipe: [An ON / OFF switch](guide:faire-interrupteur). For an options screen: [A settings screen](guide:faire-reglages)."]]]],
   ["h2", "How do I make a sound effect (laser, jump, explosion)?", "creer-bruitage"],
   ["bloc", [["ol", [
-   "Tap **{N:Objet}** → **{N:Outils}** → **{N:Créer un bruitage}**.",
+   "Tap **{N:Ajouter}** → **{N:Outils}** → **{N:Créer un bruitage}**.",
    "On the left, **{N:Tout prêts (réglables à fond)}**: **{N:Laser}**, **{N:Saut}**, **{N:Pièce}**, **{N:Explosion}**… Tap a sound: you hear it right away. **{N:Au hasard}** makes one up.",
    "On the right, change the settings (pitch, length, echo…): the sound plays again after each change.",
    "Tap **{N:Enregistrer}** and give it a name: the sound effect goes into the project's sounds. Play it with **{N:Jouer un son}** (see [A sound effect on contact](guide:faire-bruitage))."]]]],
@@ -99,7 +99,7 @@ T["en"] = {
    "**In 2D**, Yop2D Next can't do it on its own yet: just set the volume of the **{N:Jouer un son}** node (lower for a faraway sound)."]]]],
   ["h2", "How do I put a video in my game?", "mettre-video"],
   ["bloc", [["ol", [
-   "In a 2D scene, tap **{N:Objet}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "In a 2D scene, tap **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
    "In the Inspector, tap the **{N:Vidéo}** line → **{N:Importer une vidéo de la tablette…}** (.mp4 recommended). Yop2D prepares it: this can take a moment.",
    "The **{N:Commence toute seule au début de la scène}** box is already ticked. You can also tick **{N:En boucle}** or **{N:Sans le son}**. For a cutscene, stretch the object over the whole game screen.",
    "Nodes: **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. After the intro: **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],

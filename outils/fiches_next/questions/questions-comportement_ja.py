@@ -31,27 +31,27 @@ T = {
 
   ["h2", "ひろえるものを作るには？", "ramassable"],
   ["bloc", [["ul", [
-    "オブジェクトにタグをつけて（たとえば **piece**）、それから：**{N:Si objet touche Tag}**（主人公、タグ **piece**）→ **{N:Détruire Objet}**（**{N:L'objet impliqué (l'objet touché)}**）→ **{N:Ajouter à Variable}**（スコア、+1）。",
+    "オブジェクトにタグをつけて（たとえば **piece**）、それから：**{N:Quand un objet touche un tag}**（主人公、タグ **piece**）→ **{N:Détruire un objet}**（**{N:L'objet impliqué (l'objet touché)}**）→ **{N:Ajouter à une variable}**（スコア、+1）。",
     "持ちもの（インベントリ）にするなら：**{N:Ajouter à l'inventaire}**（タイプが **{N:Liste d'inventaire}** の変数）、それからオブジェクトを消すか、**{N:Visibilité}** でかくしてね：どちらでも **{N:Si dans l'inventaire}** はちゃんと見つけるよ。",
     "ぜんぶ入ったれい：[スコアを見せる](guide:faire-score)、[ドアとカギ](guide:faire-cle-porte)。"]]]],
 
   ["h2", "スマホをかたむけてあそぶには？", "pencher-telephone"],
   ["bloc", [["ul", [
     "ころがるボール：**{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**、**{N:Type d'objet}** を **{N:Normal (tombe, est poussé)}** にして、**{N:Bille : roule quand on penche le téléphone}** にチェックしてね。落ちずにころがって（上から見た画面）、**{N:Sol / mur}** のオブジェクトではねかえるよ。",
-    "キャラクター：**{N:Personnage vu de dessus}** にして、**{N:Commandes}** を **{N:Aucune}** にしてね。それから **{N:Blueprint}** で：**{N:À chaque image}** → **{N:Pousser objet}**、X に足す `=inclinaison.x * 6`、Y に足す `=inclinaison.y * 6`。",
+    "キャラクター：**{N:Personnage vu de dessus}** にして、**{N:Commandes}** を **{N:Aucune}** にしてね。それから **{N:Blueprint}** で：**{N:À chaque image}** → **{N:Pousser un objet}**、X に足す `=inclinaison.x * 6`、Y に足す `=inclinaison.y * 6`。",
     "`inclinaison.x` と `inclinaison.y` は -1 から 1 まで動くよ。「0」は、ゲームがはじまったときのスマホの持ち方だよ。**{N:Remettre l'inclinaison à zéro}** で、もう一度 0 にできるよ（たとえば「まんなかにもどす」ボタンで）。",
     "ほんもののスマホかタブレットがいるよ：**{N:Jouer}** でためしてね。"]]]],
 
   ["h2", "ジョイスティックのかわりにボタンで主人公を動かすには？", "commandes-boutons"],
   ["bloc", [["ol", [
-    "ボタンをおいてね：**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**（どんな画像でもいいよ）。わかりやすい名前をつけてね：left、right、jump…",
+    "ボタンをおいてね：**{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}**（どんな画像でもいいよ）。わかりやすい名前をつけてね：left、right、jump…",
     "主人公をタッチ → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}**：**{N:Boutons}**。",
     "行ごとにオブジェクトをえらんでね：**{N:Bouton gauche}**、**{N:Bouton droite}**。上から見た主人公や、のぼる主人公なら **{N:Bouton haut}** と **{N:Bouton bas}** も。アクションゲームの主人公なら **{N:Bouton pour sauter}**。",
     "ゲームの中では、指がボタンにのっているあいだ、主人公が動くよ。何本の指でも同時に使えるよ。"]]]],
 
   ["h2", "ぶつかる場所（「{N:Où il se cogne}」）は何のため？", "zone-contact"],
   ["bloc", [["ul", [
-    "オブジェクトの中で、かべにぶつかったり、ほかのオブジェクトにさわったりする部分だよ（**{N:Si objet touche Tag}** でも使うよ）。",
+    "オブジェクトの中で、かべにぶつかったり、ほかのオブジェクトにさわったりする部分だよ（**{N:Quand un objet touche un tag}** でも使うよ）。",
     "**{N:Tout l'objet}**：画像ぜんぶ。**{N:Sur mesure}**：自分で決める四角で、画像より小さくできるよ。",
     "どこにある？：**{N:④ ZONE DE CONTACT}** の部分、**{N:Où il se cogne}** の行 → **{N:Sur mesure}**、それから **{N:Largeur de la zone}**、**{N:Hauteur de la zone}**、**{N:Décalage X de la zone}**、**{N:Décalage Y de la zone}**。オブジェクトの上のつまみを動かしてもいいよ。",
     "画像のまわりにすきまがあるとき、かみの毛や剣があるときにべんりだよ：主人公がひっかかったり、遠くからあたったりしなくなるよ。"]]]],
@@ -67,7 +67,7 @@ T = {
   ["bloc", [["ul", [
     "オブジェクトのはやさが、変数のパーセントにしたがうよ：100 = 決めたはやさ、50 = 半分のはやさ、0 = 動かない、200 = 2 ばいのはやさ。",
     "どこにある？：**{N:Vitesse}** の下、**{N:La vitesse suit une variable (en %)}** の行 → 変数をえらんでね。先に変数を作っておいてね（たとえば **energy**、さいしょの数は 100）。",
-    "あとはノードで変数を変えるよ：どろの中なら **{N:Modifier Variable}** energy = 50、ボーナスなら 150。[変数を作って使う](guide:faire-variable) を見てね。"]]]],
+    "あとはノードで変数を変えるよ：どろの中なら **{N:Modifier une variable}** energy = 50、ボーナスなら 150。[変数を作って使う](guide:faire-variable) を見てね。"]]]],
 
   ["h2", "「{N:Emporte ce qui est posé dessus}」は何のため？", "emporte"],
   ["bloc", [["ul", [

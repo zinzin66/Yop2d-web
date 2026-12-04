@@ -9,7 +9,7 @@ T = {
   ["tip", "Непонятное слово? Смотри [Слова Yop2D](guide:glossaire)."],
   ["h2", "Как сделать свою музыку?", "creer-musique"],
   ["bloc", [["ol", [
-   "Нажми **{N:Objet}** → **{N:Outils}** → **{N:Créer une musique}**.",
+   "Нажми **{N:Ajouter}** → **{N:Outils}** → **{N:Créer une musique}**.",
    "Нажми **{N:Bloc}** (значок **+**): готовые блоки (спокойные, боевые, загадочные…) для **{N:Mélodie}**, **{N:Accords}**, **{N:Ligne de basse}** и **{N:Batterie}**. Нажми ▶, чтобы послушать, потом нажми на название блока, чтобы взять его: он попадёт в **{N:Mes blocs}** и уже будет выбран.",
    "Нажми на клеточку на его дорожке: блок встанет туда. Чтобы поставить другой, нажми на него в **{N:Mes blocs}**. Нажми **{N:Écouter}**, чтобы услышать результат.",
    "Хочешь написать свои ноты? **{N:Créer mon propre bloc…}**, или **{N:Modifier le bloc}**, чтобы изменить блок (поможет кнопка **{N:Propose-moi une idée}**).",
@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "В **{N:Créer une musique}**: кнопка **{N:Ouvrir}** → **{N:Musiques toutes faites (à modifier)…}**. В первый раз нужен интернет.",
    "Нажми ▶, чтобы послушать, или нажми на музыку, чтобы открыть её. Измени, что хочешь, потом нажми **{N:Créer le son}**.",
-   "Без интернета: **{N:Objet}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, семейство **{N:Musiques}**.",
+   "Без интернета: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, семейство **{N:Musiques}**.",
    "Твоя собственная музыка (.ogg, .mp3, .wav): **{N:Sons et musiques}** → **{N:Importer des sons}**."]]]],
   ["h2", "Как остановить или сменить музыку?", "arreter-changer-musique"],
   ["bloc", [["ul", [
@@ -28,13 +28,13 @@ T = {
    "**{N:Mettre le jeu en pause}** ставит на паузу и музыку; **{N:Reprendre le jeu}** включает её снова с того же места."]]]],
   ["h2", "Как сделать кнопку «Звук выкл.»?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Узел **{N:Volume général}** (категория **{N:Audio}**): **0** = все звуки игры замолкают, **100** = обычная громкость. Поставь **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) и сохрани его значение в переменную, например **sound**.",
+   "Узел **{N:Volume général}** (категория **{N:Audio}**): **0** = все звуки игры замолкают, **100** = обычная громкость. Поставь **{N:Interrupteur}** (**{N:Ajouter}** → **{N:Éléments d'interface}**) и сохрани его значение в переменную, например **sound**.",
    "Узлы: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sound не меньше 1) → **{N:Volume général}** **100**; иначе → **{N:Volume général}** **0**.",
-   "**{N:Volume général}** выключает всё сразу: музыку, звуковые эффекты, голоса и видео. Без переключателя: две кнопки 🔇 / 🔊 с **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (или **100**).",
+   "**{N:Volume général}** выключает всё сразу: музыку, звуковые эффекты, голоса и видео. Без переключателя: две кнопки 🔇 / 🔊 с **{N:Au clic sur un objet}** → **{N:Volume général}** **0** (или **100**).",
    "Рецепт шаг за шагом: [Переключатель ВКЛ / ВЫКЛ](guide:faire-interrupteur). Для экрана настроек: [Экран настроек](guide:faire-reglages)."]]]],
   ["h2", "Как сделать звуковой эффект (лазер, прыжок, взрыв)?", "creer-bruitage"],
   ["bloc", [["ol", [
-   "Нажми **{N:Objet}** → **{N:Outils}** → **{N:Créer un bruitage}**.",
+   "Нажми **{N:Ajouter}** → **{N:Outils}** → **{N:Créer un bruitage}**.",
    "Слева **{N:Tout prêts (réglables à fond)}**: **{N:Laser}**, **{N:Saut}**, **{N:Pièce}**, **{N:Explosion}**… Нажми на звук: ты сразу его услышишь. **{N:Au hasard}** придумывает звук сам.",
    "Справа меняй настройки (высота, длина, эхо…): после каждого изменения звук играет снова.",
    "Нажми **{N:Enregistrer}** и дай имя: звуковой эффект попадёт в звуки проекта. Включай его узлом **{N:Jouer un son}** (смотри [Звук при касании](guide:faire-bruitage))."]]]],
@@ -45,7 +45,7 @@ T = {
    "**В 2D** Yop2D Next пока не умеет делать это сам: просто настрой громкость узла **{N:Jouer un son}** (потише для далёкого звука)."]]]],
   ["h2", "Как добавить видео в игру?", "mettre-video"],
   ["bloc", [["ol", [
-   "В 2D-сцене нажми **{N:Objet}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "В 2D-сцене нажми **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
    "В Инспекторе нажми на строку **{N:Vidéo}** → **{N:Importer une vidéo de la tablette…}** (лучше .mp4). Yop2D её подготовит: это может занять немного времени.",
    "Галочка **{N:Commence toute seule au début de la scène}** уже стоит. Можно ещё отметить **{N:En boucle}** или **{N:Sans le son}**. Для заставки-ролика растяни объект на весь экран игры.",
    "Узлы: **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. После вступления: **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],

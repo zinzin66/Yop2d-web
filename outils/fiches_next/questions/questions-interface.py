@@ -31,7 +31,7 @@ T["fr"] = {
     "Touche un nom pour **choisir** l'objet : ses réglages s'ouvrent dans l'Inspecteur. À partir de 6 objets, **{N:Filtrer les objets}** retrouve un objet par son nom.",
     "À droite de chaque objet : l'**œil** (**{N:Visible en jeu}**) et le **cadenas** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Appui long** sur un objet, puis glisse-le sur un autre : il devient son **enfant** (il le suit partout). Lâché dans le vide : il n'a plus de parent.",
-    "Le **+** du bandeau ouvre la fenêtre **{N:Objet}** pour en ajouter un."]]]],
+    "Le **+** du bandeau ouvre la fenêtre **{N:Ajouter}** pour en ajouter un."]]]],
 
   ["h2", "Comment ajouter, renommer, copier ou supprimer une scène ?", "scenes"],
   ["bloc", [["ul", [
@@ -81,7 +81,7 @@ T["fr"] = {
 
   ["h2", "Comment poser un post-it dans ma scène ?", "post-it"],
   ["bloc", [["ul", [
-    "Dans une scène 2D : **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Écris ton texte dans l'Inspecteur (**{N:Texte}**).",
+    "Dans une scène 2D : **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Écris ton texte dans l'Inspecteur (**{N:Texte}**).",
     "La note est **visible seulement dans l'éditeur** : le joueur ne la voit jamais. Idéal pour te laisser un rappel (« ici, mettre une porte »).",
     "Dans le **{N:Blueprint}**, le bouton **{N:Post-it}** pose une note au milieu des nœuds, et **{N:Cadre}** entoure un groupe de nœuds."]]]],
 
@@ -141,7 +141,7 @@ T["en"] = {
     "Tap a name to **choose** the object: its settings open in the Inspector. From 6 objects on, **{N:Filtrer les objets}** finds an object by its name.",
     "On the right of each object: the **eye** (**{N:Visible en jeu}**) and the **padlock** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Long press** an object, then drag it onto another one: it becomes its **child** (it follows it everywhere). Dropped on empty space: it has no parent any more.",
-    "The **+** of the title bar opens the **{N:Objet}** window to add one."]]]],
+    "The **+** of the title bar opens the **{N:Ajouter}** window to add one."]]]],
 
   ["h2", "How do I add, rename, copy or delete a scene?", "scenes"],
   ["bloc", [["ul", [
@@ -191,7 +191,7 @@ T["en"] = {
 
   ["h2", "How do I put a sticky note in my scene?", "post-it"],
   ["bloc", [["ul", [
-    "In a 2D scene: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Type your text in the Inspector (**{N:Texte}**).",
+    "In a 2D scene: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Type your text in the Inspector (**{N:Texte}**).",
     "The note is **only visible in the editor**: the player never sees it. Great to leave yourself a reminder (« put a door here »).",
     "In the **{N:Blueprint}**, the **{N:Post-it}** button puts a note among the nodes, and **{N:Cadre}** draws a frame around a group of nodes."]]]],
 

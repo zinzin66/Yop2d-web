@@ -45,7 +45,7 @@
     [
      "ul",
      [
-      "Add a button (**Object** → **Interactive** → **Button with text**) named **replay**. Blueprint: **On Object Click** (Object **replay**) → **Modify Variable** (Variable **score**, Value **0**) → **Restart the scene**.",
+      "Add a button (**Add** → **Interactive** → **Button with text**) named **replay**. Blueprint: **On Object Click** (Object **replay**) → **Modify Variable** (Variable **score**, Value **0**) → **Restart the scene**.",
       "**Restart the scene** puts the objects back in place, but **not the game variables** (score, lives…): reset them yourself first, as above.",
       "In a pause menu, no need for **Resume the game** first: **Restart the scene** and **Go to scene** lift the pause by themselves and put the game speed back to normal.",
       "To replay from the first level: **Go to scene** (Scene **Level1**) instead of **Restart the scene**."
@@ -102,7 +102,7 @@
      "ol",
      [
       "One scene per level: **Level1**, **Level2**, **Level3**. Create a game variable **level_max** that is **1** at the start ([Create a variable](guide:faire-variable)).",
-      "In the menu scene: **Object** → **Interface elements** → **Scrolling list**, named **menu**. **Settings and style…** → **The choices (one per line)**: Level1, Level2, Level3 (the exact names of the scenes).",
+      "In the menu scene: **Add** → **Interface elements** → **Scrolling list**, named **menu**. **Settings and style…** → **The choices (one per line)**: Level1, Level2, Level3 (the exact names of the scenes).",
       "Blueprint of the menu: **On Start** → **Load variables from a file**.",
       "**When an interface element changes** (Object **menu**) → **If a variable…** (Variable **level_max**, Comparison **is greater than**, Value `=menu.progression`) → True: **Go to scene (by name)** (Scene name `=menu.texte`). False: **Show an alert window** (“Not unlocked yet!”).",
       "At the end of level 1: **If a variable…** (**level_max** is less than **2**) → True: **Modify Variable** (**level_max**, **2**) → **Save variables to a file**. Same with **3** at the end of level 2."
@@ -125,7 +125,7 @@
     [
      "ol",
      [
-      "In the end scene: **Object** → **Interface elements** → **Stars**, named **stars**.",
+      "In the end scene: **Add** → **Interface elements** → **Stars**, named **stars**.",
       "**Settings and style…**: **Number of stars** **3**, **Stars lit at the start** **0**, and untick **The player can tap the stars (to rate)**.",
       "Blueprint: **On Start** → **Set Progress** (Object **stars**, New progress `=score / 10`).",
       "Here, 10 points = 1 star, 30 points = 3 stars (never more than the number of stars). Change the 10 for your game."
@@ -144,7 +144,7 @@
     [
      "ul",
      [
-      "**Object** → **Interface elements** → **Drop-down list**. In the game, the player taps it: the list opens big, they pick one.",
+      "**Add** → **Interface elements** → **Drop-down list**. In the game, the player taps it: the list opens big, they pick one.",
       "**Settings and style…** → **The choices (one per line)**: Easy, Normal, Hard. **Choice at the start (0 = the 1st, -1 = none)**: the one shown at the start.",
       "The simplest: **Variable that receives the value (optional)** → **New variable…** (e.g. **mode**). It receives the chosen text. To react: **By value** (Value to test `=mode`, Case 1 **Easy**, Case 2 **Normal**, Case 3 **Hard**).",
       "For the game's language: choices **fr**, **en**, **es**… and the variable **langue**: sentences written in several languages follow this choice ([Write a text in several languages](guide:faire-langues)).",
@@ -164,7 +164,7 @@
     [
      "ol",
      [
-      "**Object** → **Interface elements** → **Tabs**. **Settings and style…** → **The choices (one per line)**: Options, Sound, Controls.",
+      "**Add** → **Interface elements** → **Tabs**. **Settings and style…** → **The choices (one per line)**: Options, Sound, Controls.",
       "Place one **Panel** per tab (same category), named **p_options**, **p_sound**, **p_controls**.",
       "Put your buttons and texts in their panel: in the object list of the left panel, long-press the object, then drag it onto the panel (it becomes its child).",
       "In the tabs' **Settings and style…** → **The panel of each tab (one object name per line, in the same order)**: p_options, p_sound, p_controls.",
@@ -184,7 +184,7 @@
     [
      "ul",
      [
-      "**Checkbox**: yes / no (e.g. “Music”). **Single choice**: several choices, only one lit (Easy / Normal / Hard). Both are in **Object** → **Interface elements**.",
+      "**Checkbox**: yes / no (e.g. “Music”). **Single choice**: several choices, only one lit (Easy / Normal / Hard). Both are in **Add** → **Interface elements**.",
       "In **Settings and style…**: **Variable that receives the value (optional)**. The checkbox puts **1** (ticked) or **0** in it; the single choice puts the text of the choice (written in **The choices (one per line)**).",
       "To react: **If a variable…** (checkbox: equals **1**), **By value** (single choice), or the **When an interface element changes** event.",
       "The variable changes when the player taps the element: give it the same starting value as the element. Same with a switch: [An ON / OFF switch](guide:faire-interrupteur)."
@@ -203,7 +203,7 @@
     [
      "ol",
      [
-      "**Object** → **Interface elements** → **Round gauge**, named **cooldown**. **Settings and style…**: **Minimum value** **0**, **Maximum value** **100**.",
+      "**Add** → **Interface elements** → **Round gauge**, named **cooldown**. **Settings and style…**: **Minimum value** **0**, **Maximum value** **100**.",
       "Blueprint: **Every frame** → **Add to Variable** (Variable **charge**, Value to add **1**) → **Set Progress** (Object **cooldown**, New progress `=charge`).",
       "When shooting: **On Object Click** (your button) → **If a variable…** (**charge** is at least **100**) → True: shoot, then **Modify Variable** (**charge**, **0**).",
       "The gauge never goes above its maximum value. For a faster cooldown, add **2** instead of **1**."
@@ -296,7 +296,7 @@
     [
      "ul",
      [
-      "**Object** → **Tools** → **Game start screen**. Or **Menu** → **Create the game** → the **Game start screen** part → **Create or edit…**.",
+      "**Add** → **Tools** → **Game start screen**. Or **Menu** → **Create the game** → the **Game start screen** part → **Create or edit…**.",
       "You choose: **Image** (background, logo), **Title and text**, **Entry, exit and filter**, **Sound and duration** (music), **Made with Yop2D (optional)**. Everything saves by itself.",
       "It shows when the **created game** starts (APK, Google Play, web game), before the first scene, but not with **Play**: to see it, the **▶ Play** button. **None** removes it.",
       "It is not the title screen with a Play button: for that one, see [A title screen](guide:faire-ecran-titre)."
