@@ -58,6 +58,50 @@
 <div class="method">
 <ul><li><strong>画面下の小さなメッセージ</strong>：画面の下に数秒だけ出るよ（「ライフ +1」）。タッチするものはないよ。</li><li><strong>おしらせウィンドウを出す</strong>：タイトル、メッセージ、ボタンのあるウィンドウ。ゲームを止めることもできるよ。プレイヤーがボタンをタッチすると、続きが動くよ。</li><li><strong>ダイアログを表示</strong>：ゲームのテキストから 1 文を、プレイヤーの言語でテキストオブジェクトに書くよ。</li><li><strong>セリフを言う</strong>：お話用。キャラクターが会話のボックスで、1 文字ずつ、気持ちといっしょに話すよ。プレイヤーが画面をタッチすると続くよ。</li></ul>
 </div>
+<h2 id="demarrage-chaque-image">起動時、毎フレーム、新しいシーンが始まるたび のどれ？</h2>
+<div class="method">
+<ul><li><strong>起動時</strong>：シーンがはじまるときに<strong>1回だけ</strong>（<strong>シーンをやり直す</strong> のあとにもう1回）。たとえば：スコアを 0 に、音楽、敵を置く。</li><li><strong>毎フレーム</strong>：<strong>ずっと</strong>、1秒に約 60 回。たとえば：指についていく文字、<code>vies &lt;= 0</code> かどうかのチェック。音、音楽、オブジェクトを作ることは、ぜったいここに入れないでね。</li><li><strong>新しいシーンが始まるたび</strong>：シーンが開くたびに。シーンからシーンへずっと開いている <strong>HUD</strong> の中でも動くよ。たとえば：HUD で、ステージごとにストップウォッチを 0 にもどす。ふつうのシーンなら <strong>起動時</strong> で十分だよ。</li><li>ときどき（2秒ごとに）何かするなら：<strong>くり返す</strong>。</li></ul>
+</div>
+<h2 id="condition-si-variable-si-sinon">条件、もし変数が…、もし / それ以外 のどれ？</h2>
+<div class="method">
+<ul><li><strong>もし変数が…</strong>：いちばんかんたん。変数をえらんで、リストからくらべ方（以上、以下、等しい…）と数をえらぶだけ：何も書かなくていいよ。たとえば：<code>vies</code> が 0 以下なら → <strong>真</strong> → 負け。くらべられるのは数だけだよ。</li><li><strong>条件</strong>：くらべる式を<strong>自分で書く</strong>よ。式でできることはぜんぶ使えるよ：<code>score &gt;= 10</code>、<code>player.x &gt; 500</code>、<code>prenom = "Léa"</code>。出口は <strong>真</strong>、<strong>偽</strong>、<strong>つぎに</strong>（そのあと、どちらの場合も）。</li><li><strong>もし / それ以外</strong>：<strong>2つ</strong>の条件を順番に：1つ目が真なら <strong>もし</strong>、ちがえば2つ目が真なら <strong>そうでなければもし</strong>、どちらでもなければ <strong>それ以外</strong>。たとえば：スコアによって金、銀、銅メダル。</li><li>数ごとに出口が1つ（1、2、3…）、6 通りまで：<strong>値によって</strong>。</li></ul>
+</div>
+<h2 id="deplacer-glisser-pousser">オブジェクトを移動、スライド移動、オブジェクトを押す、角度を付けて押す、押す（物理の力） のどれ？</h2>
+<div class="method">
+<ul><li><strong>オブジェクトを移動</strong>：オブジェクトを X、Y へ一気に<strong>ワープ</strong>させるよ。たとえば：プレイヤーをスタートにもどす。</li><li><strong>スライド移動</strong>：きめた時間で、X、Y まで<strong>なめらかに</strong>運ぶよ。つぎのノードは待たないよ。たとえば：画面にすべりこむメニュー。この2つはかべをすりぬけるよ。</li><li><strong>オブジェクトを押す</strong>：<strong>少しだけ</strong>動かすよ（X と Y を今の位置にたす）。キャラクターはかべで止まるよ。くり返すと（<strong>オブジェクトを押している間</strong>、<strong>毎フレーム</strong>）前に進むよ。たとえば：主人公を動かす画面の矢印。</li><li><strong>角度を付けて押す</strong>：ある方向に<strong>ひと押し</strong>するよ（0 = 右、90 = 下、180 = 左、270 = 上）。あとは自分で進みつづけるよ。たとえば：プレイヤーをななめに飛ばすバネ。</li><li><strong>押す（物理の力）</strong>：<strong>リアルな物理</strong> のオブジェクトだけ：本物の力だよ。「ひと押し」= 一回でぐっと押す（キック）。「ずっと押す」= 毎フレームくり返す（ロケット、風）。</li></ul>
+</div>
+<h2 id="arreter-stopper">オブジェクトを停止、移動を停止、動きを止める のどれ？</h2>
+<div class="method">
+<ul><li><strong>オブジェクトを停止</strong>：速さと押す力をすぐに0にして、<strong>継続的に前進</strong>、<strong>オブジェクトを追跡</strong>、<strong>オブジェクトから逃げる</strong> も止めるよ。たとえば：氷のまほうで固まった敵。</li><li><strong>移動を停止</strong>：それぜんぶ<strong>にくわえて</strong>、<strong>オブジェクトへ行く（道さがし）</strong>、<strong>オブジェクトをずっと回す</strong>、<strong>動きを再生（ステップ）</strong> も止めるよ。いちばんしっかり止まるよ。たとえば：負けたときにぜんぶ固める。</li><li><strong>動きを止める</strong>：<strong>動きを再生（ステップ）</strong>（<strong>動きをつくる</strong> で作った動き）<strong>だけ</strong>を止めるよ。たとえば：ボタンをタッチしたら、動く橋を止める。</li><li>3つとも <strong>ルートをたどる</strong>（<strong>ルートをやめる</strong> を使ってね）と <strong>スライド移動</strong> は止めないよ。ふるまい（ジョイスティック、<strong>パトロール（行ったり来たり）</strong>…）はつづくよ：変えるなら <strong>ふるまいを変える</strong>。</li></ul>
+</div>
+<h2 id="nombre-aleatoire-hasard">ランダムな数（ノード）、ランダムな数（緑の線）、random() のどれ？</h2>
+<div class="method">
+<ul><li><strong>ランダムな数</strong>（<strong>変数とインベントリ</strong> の分類）：ランダムな数を<strong>変数に入れる</strong>ノード。たとえば：サイコロ、<code>random(1, 6)</code> を変数 <code>de</code> に。</li><li><code>random(1, 6)</code>：<strong>どの式にも</strong>書けるよ。= をつけてね：<code>=random(1, 6)</code>。たとえば：コインの X、<code>=random(0, 800)</code>。</li><li><strong>ランダムな数</strong>（<strong>値（緑の線）</strong> の分類）：緑のノード（値）で、<strong>値をつなぐ</strong> で設定につなぐよ。何も書かなくていいよ。毎回えらびなおすよ。</li><li>3つとも<strong>整数</strong>を出すよ。両はしの数もふくむよ：<code>random(1, 6)</code> は 1、2、3、4、5、6 のどれかだよ。</li></ul>
+</div>
+<h2 id="transparence-fondu">透明度、フェード、画面フェード のどれ？</h2>
+<div class="method">
+<ul><li><strong>透明度</strong>：オブジェクトの透明度を<strong>すぐに</strong>変えるよ（0 = 見えない、1 = ふつう）。たとえば：0.5 のおばけ。</li><li><strong>フェード</strong>：同じことを、きめた時間で<strong>ゆっくり</strong>。つぎのノードは待たないよ。たとえば：1秒で消えるタイトル。</li><li><strong>画面フェード</strong>：<strong>画面ぜんたい</strong>がある色になる、またはもどるよ。シーンからシーンへつづくよ。たとえば：ステージの間で真っ暗にする。</li><li><strong>透明度</strong> や <strong>フェード</strong> で見えなくしたオブジェクトも、<strong>タッチはとどく</strong>よ：本当にかくすなら <strong>可視性</strong>。</li><li>形つき（まる、星…）なら：<strong>画面の切りかえ（まる、星…）</strong> か <strong>切りかえ効果つきでシーンへ</strong>。</li></ul>
+</div>
+<h2 id="parent-lier-relier-attacher">親オブジェクト、2つのオブジェクトをリンク、2つのオブジェクトをつなぐ（物理）、2 つのオブジェクトをつなぐ（3D） のどれ？</h2>
+<div class="method">
+<ul><li><strong>親オブジェクト</strong>（インスペクターの <strong>ノード用（タグ、親）</strong> のところ）：オブジェクトがべつのオブジェクトの<strong>子ども</strong>になって、エディターでもゲームでも、どこへでもついていくよ。親といっしょにかくれるよ。オブジェクトのリストで名前を長押しして、親の上に引っぱってもいいよ。たとえば：キャラクターのぼうし。</li><li><strong>2つのオブジェクトをリンク</strong>（<strong>オブジェクト（作る・消す・撃つ）</strong> の分類）：同じことを<strong>ゲーム中に</strong>：オブジェクト A が B の子どもになるよ。たとえば：主人公が剣をひろうと、剣がついてくる。</li><li><strong>2つのオブジェクトをつなぐ</strong>（<strong>物理</strong> の分類）：2D の本物の<strong>物理</strong>のつなぎ（ちょうつがい、棒、バネ、ロープ、車輪…）で、<strong>リアルな物理</strong> のオブジェクトどうしをつなぐよ：ゆれたり、引っぱったり、はねたりするよ。たとえば：ふりこ、板の橋。<strong>つなぎを切る</strong> ではずせるよ。</li><li><strong>2 つのオブジェクトをつなぐ（3D）</strong>：同じことを <strong>3D</strong> で（ちょうつがい、ボールのつなぎ目、バネ、くっつける）、3D の物理オブジェクトで。<strong>はずす（3D）</strong> ではなすよ。たとえば：ゆれるドア。物を手に持たせるなら：<strong>手に持たせる（3D）</strong>。</li></ul>
+</div>
+<h2 id="pause-ralenti-arret">ゲームを一時停止、ゲーム速度（スロー）、ヒットストップ のどれ？</h2>
+<div class="method">
+<ul><li><strong>ゲームを一時停止</strong>：シーンが止まるよ（動き、タイマー、音楽）。<strong>ゲームを再開</strong> までずっと。ポーズのボタンは HUD に置いてね。たとえば：ポーズメニュー。<a href="../ja/faire-pause.html">ポーズメニュー</a> を見てね。</li><li><strong>ゲーム速度（スロー）</strong>：ゲームぜんたいがおそく、または速くなるよ（1 = ふつう、0.5 = スローモーション、2 = 2倍の速さ）。もう一度 1 にするまで<strong>そのまま</strong>だよ。たとえば：主人公がボスの上をとびこえるときのスローモーション。</li><li><strong>ヒットストップ</strong>：ゲームを（ほぼ）ぜんぶ<strong>ほんの一瞬</strong>止めて、そのあとゲームは<strong>自分で</strong>つづくよ。たとえば：敵がばくはつしたとき 0.06 秒止めて、一撃を強く見せる。</li></ul>
+</div>
+<h2 id="variable-jeu-objet">ゲームの変数？オブジェクトの変数？</h2>
+<div class="method">
+<ul><li><strong>ゲームの変数</strong>（<strong>ゲームの変数</strong>、またはノードの設定の <strong>新しい変数…</strong>）：ゲームぜんたいで<strong>値は1つだけ</strong>。シーンからシーンへのこるよ。たとえば：<code>score</code>、<code>vies</code>。</li><li><strong>オブジェクトの変数</strong>：<strong>オブジェクトごとに1つずつ</strong>あって、コピーにもそれぞれあるよ。たとえば：敵それぞれの <code>vie</code>（ライフ）。ノードで作るよ：<strong>オブジェクトにHPをあたえる</strong>（<code>vie</code>）、<strong>ステータスを変える</strong>（好きな名前）、<strong>行の値をあたえる（表）</strong>。</li><li>式で読むには：オブジェクトの名前、点、それから変数：<code>=ennemi.vie</code>。かかわったオブジェクト（さわったオブジェクト）なら <code>=implique.vie</code>。</li><li>変えるには：<strong>ステータスを変える</strong>。たしかめるには：<strong>もしステータスが…</strong>。<a href="../ja/faire-variable.html">変数を作って使う</a> も見てね。</li></ul>
+</div>
+<h2 id="sauvegarder-etat-fichier">状態を保存？変数をファイルに保存？</h2>
+<div class="method">
+<ul><li><strong>状態を保存</strong>：ゲーム中の<strong>チェックポイント</strong>。シーンのオブジェクトとゲームの変数をおぼえておくよ。<strong>状態を復元</strong> で、ぜんぶそのときのままにもどるよ。チェックポイントは一度に1つだけで、ゲームをとじるとぜんぶ消えるよ。たとえば：ステージのまん中の旗。</li><li><strong>変数をファイルに保存</strong>：変数を<strong>スマホに</strong>書きこむよ：プレイヤーがゲームをまた開いても、のこっているよ。<strong>ファイルから変数を読み込む</strong> でとりもどすよ。オブジェクトの場所はのこらないよ。たとえば：ハイスコア、たどりついたステージ。</li><li>作り方：<a href="../ja/faire-sauvegarde.html">スコアを残す（セーブ）</a>。</li></ul>
+</div>
+<h2 id="tombe-physique-realiste">落ちてはずむ？リアルな物理？</h2>
+<div class="method">
+<ul><li><strong>落ちてはずむ</strong>（<strong>⚙ オブジェクトのふるまい</strong> の中）：かんたんで軽いよ。オブジェクトはまっすぐ落ちて、はねて（<strong>はね返り</strong>、<strong>重力</strong>）、<strong>地面 / かべ</strong> のオブジェクトの上で止まるよ。回ったり、ころがったりはしないよ。たとえば：落ちてくるくだもの、はねるコイン。</li><li><strong>リアルな物理</strong>：本物みたい。オブジェクトがころがって、回って、つみかさなって、ほかのものを押すよ。設定：<strong>オブジェクトの種類</strong>、<strong>素材</strong>（木、氷、ゴム…）、<strong>重さ</strong>、<strong>はね返り</strong>…。たとえば：くずれる木箱の山。</li><li><strong>2つのオブジェクトをつなぐ</strong>、<strong>押す（物理の力）</strong>、<strong>爆発（ふきとばし）</strong>、<strong>物理的な衝突時</strong> が使えるのは <strong>リアルな物理</strong> のオブジェクトだけだよ。</li></ul>
+</div>
 <div class="tip">👉 ノードを 1 つずつくわしく知るには：<strong>Blueprint</strong> の <strong>ヘルプ</strong> ボタン → <strong>すべてのノードの説明</strong>。</div>
 
 <div class="nav">

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于对象和检查器的问题 | Yop2D Next</title>
+<meta name="description" content="游戏中可见、锁定、标签、父对象、前面 / 后面、大小、出现动画、复制、prefab、区域、销毁：Yop2D Next 的对象设置。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-objets.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-objets.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-objets.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-objets.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-objets.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-objets.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-objets.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-objets.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-objets.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-objets.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-objets.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "关于对象和检查器的问题",
+ "description": "游戏中可见、锁定、标签、父对象、前面 / 后面、大小、出现动画、复制、prefab、区域、销毁：Yop2D Next 的对象设置。",
+ "inLanguage": "zh",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../zh/index.html">← Yop2D</a>
+<h1>关于对象和检查器的问题</h1>
+<p>新手教程 · 无需代码</p>
+<p class="langues"><a href="../questions-objets.html" hreflang="fr">Français</a> · <a href="../en/questions-objets.html" hreflang="en">English</a> · <a href="../es/questions-objets.html" hreflang="es">Español</a> · <a href="../de/questions-objets.html" hreflang="de">Deutsch</a> · <a href="../it/questions-objets.html" hreflang="it">Italiano</a> · <a href="../pt/questions-objets.html" hreflang="pt">Português</a> · <a href="../ru/questions-objets.html" hreflang="ru">Русский</a> · <strong>中文</strong> · <a href="../ja/questions-objets.html" hreflang="ja">日本語</a> · <a href="../ar/questions-objets.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 Yop2D Next，即 Yop2D 新的 2D + 3D 版本（即将推出）。按钮和节点的名称以 Yop2D Next 为准。</p>
+<p>🔍 <a href="comment-faire.html">怎么做？所有简短教程，可搜索</a></p>
+<p>你放了一个对象，想知道它的设置是做什么用的？这里是大家最常问的问题，每个都有简短的回答。对象的设置在<strong>检查器</strong>里：点一下对象，再打开 <strong>检查器</strong> 面板（右上角的箭头）。<strong>粗体</strong>的名字就是你在屏幕上看到的名字。</p>
+<div class="tip">👉 有看不懂的词？请看 <a href="../zh/glossaire.html">Yop2D 词汇表</a>。在找某个按钮？请看 <a href="../zh/ou-trouver.html">在哪里找到……？</a>。</div>
+<h2 id="deplacable-doigt">“可用手指拖动（游戏中）”是做什么用的？</h2>
+<div class="method">
+<ul><li>打开以后，<strong>玩家</strong>在<strong>游戏中</strong>可以用手指抓住这个对象并拖动它（拼图块、卡片、磁铁……）。</li><li>它和 <strong>⚙ 物体行为</strong> 里的 <strong>用手指拖动</strong> 行为是一样的。对象碰到墙会停下。</li><li>想在玩家拿起或放下它时做点什么：用 <strong>开始拖拽</strong> 和 <strong>结束拖拽</strong> 事件。请看 <a href="../zh/faire-glisser.html">用手指拖动对象</a>。</li></ul>
+</div>
+<h2 id="verrouille">“已锁定（手指拖不动）”是做什么用的？</h2>
+<div class="method">
+<ul><li>就是那把<strong>锁</strong>：在 <strong>资源</strong> 面板的对象列表里，对象名字的右边，还有检查器的最上面。</li><li>锁上以后，对象在<strong>编辑器里</strong>就不会动了：你不会不小心用手指移动它或改变它的大小。用在背景或大块布景上很方便。</li><li>选中它时，它会有一个橙色的框。它在<strong>游戏里什么都不改变</strong>。再点一下锁就能解锁。</li></ul>
+</div>
+<h2 id="visible-en-jeu">“游戏中可见”是做什么用的？</h2>
+<div class="method">
+<ul><li>关掉以后，对象还在，但游戏开始时它是<strong>藏起来</strong>的。在编辑器里，它只是颜色淡一些。它也是对象列表里对象右边的那只<strong>眼睛</strong>。</li><li>想在游戏中让它出现：用 <strong>可见性</strong> 节点（Visible = 是）。想同时加动画，请看下面的“怎样让对象慢慢出现？”。</li><li>藏起来的模型常常用来做<strong>复制品</strong>：复制出来的对象是看得见的。请看 <a href="../zh/faire-cacher-montrer.html">隐藏和显示对象</a>。</li></ul>
+</div>
+<h2 id="tag">标签（一类对象）是什么？</h2>
+<div class="method">
+<ul><li>你给好几个对象起的同一个<strong>词</strong>，用来<strong>一次</strong>指定它们<strong>全部</strong>：“enemy”、“coin”、“wall”。在检查器的 <strong>用于节点（标签、父对象）</strong> 部分，<strong>标签（对象类别）</strong> 这一行设置。</li><li>在节点里，不选某个对象，而是选“# enemy”：<strong>如果对象碰到标签</strong>、<strong>按标签销毁</strong>、<strong>对每个对象（某个标签）</strong>……</li><li>一个对象可以有好几个标签，用逗号隔开：“enemy, flying”。<strong>复制品</strong>会保留模型的标签。</li><li>游戏中，<strong>设置标签（对象分组）</strong> 可以给它一个新标签。请看 <a href="../zh/faire-sur-quoi.html">弄懂“作用于什么？”</a>。</li></ul>
+</div>
+<h2 id="objet-parent">“父对象”是做什么用的？</h2>
+<div class="method">
+<ul><li>这个对象会变成另一个对象的<strong>子对象</strong>：父对象动的时候，子对象会<strong>跟着</strong>动，在编辑器里和游戏里都一样。例如：角色头顶的名字或血条，角色手里的剑。</li><li>检查器的 <strong>用于节点（标签、父对象）</strong> 部分，<strong>父对象</strong> 这一行：选择父对象（选 <strong>无</strong> 就能分开）。</li><li>更快的办法：在对象列表里，<strong>长按</strong>这个对象，再把它拖到父对象上。</li><li>父对象被销毁时，它的子对象也会一起消失。子对象跟着父对象的<strong>位置</strong>走（不跟着旋转）。</li></ul>
+</div>
+<h2 id="devant-derriere">怎样把一个对象放到另一个对象前面？</h2>
+<div class="method">
+<ul><li>检查器的 <strong>位置和大小</strong> 部分，<strong>前 / 后（Z）</strong> 这一行：<strong>前面</strong> 把它放到所有对象前面，<strong>后面</strong> 放到所有对象后面。</li><li>中间的数字是它的位置：<strong>数字越大，对象越靠前</strong>。</li><li>游戏中：用 <strong>移到前面 / 后面</strong> 节点（越大 = 越靠前）。</li><li><strong>界面（HUD）</strong> 里的对象（按钮、分数）永远在场景前面。</li></ul>
+</div>
+<h2 id="coller-bord">怎样让按钮贴在屏幕边上？</h2>
+<div class="method">
+<ol><li>打开 <strong>菜单</strong> → <strong>游戏设置</strong> → <strong>适配玩家的屏幕</strong>，选择 <strong>填充</strong>（游戏用满整个屏幕，没有黑边）。</li><li>点一下按钮，然后在检查器里打开 <strong>高级（轮廓、屏幕）</strong> → <strong>贴住屏幕边缘</strong>。</li><li>点你想要的边或角的箭头（↖ ↑ ↗ ← → ↙ ↓ ↘）。“·” = 不移动。</li><li>在比你的游戏更长的手机上，按钮会一直贴在那条边上。它的子对象也会跟着它。</li></ol>
+</div>
+<h2 id="changer-image">怎样换掉对象的图片？</h2>
+<div class="method">
+<ul><li>在编辑器里：点一下图片对象，然后在检查器的 <strong>对象设置</strong> 部分：<strong>更换图片…</strong>。<strong>修改图片…</strong> 会打开修图工具（橡皮擦、透明背景……）。</li><li>游戏中：用 <strong>更换图像</strong> 节点（例如关着的门变成开着的门）。</li><li>会动的图片（走路、跳跃）要用动画。请看 <a href="../zh/faire-animations.html">随着移动播放动画</a>。</li></ul>
+</div>
+<h2 id="taille-proportions">怎样改变大小又不把图片拉变形？</h2>
+<div class="method">
+<ul><li>检查器的 <strong>位置和大小</strong> 部分：点 <strong>大小</strong> 这一行末尾的小<strong>链条</strong>（<strong>保持比例</strong>）。会出现 <strong>保持比例</strong> 的提示。</li><li>改宽度：高度会自己跟着变，图片不会被压扁。</li><li>用 <strong>选择</strong> 选了好几个对象：<strong>大小 %</strong> 这一行会把它们一起放大（200 = 大一倍）。</li><li>游戏中：用 <strong>放大 / 缩小</strong> 节点，横向大小和纵向大小填<strong>同一个</strong>数字。</li></ul>
+</div>
+<h2 id="apparition-douce">怎样让对象慢慢出现？</h2>
+<div class="method">
+<ul><li>检查器 → <strong>高级（轮廓、屏幕）</strong> → <strong>出现 / 消失动画</strong>：<strong>淡入淡出</strong>、<strong>从上方滑入</strong>（或者从下面、左边、右边）、<strong>放大</strong>、<strong>弹跳放大</strong>。还要设置 <strong>时长（秒）</strong>。</li><li>当某个节点<strong>显示或隐藏</strong>这个对象时（例如 <strong>可见性</strong>），动画就会播放。选了 <strong>场景开始时也播放</strong>，开始时也会播放。</li><li>另一个办法：<strong>淡入淡出</strong> 节点会慢慢改变透明度（0 = 看不见，1 = 正常）。</li><li>这个设置只有 <strong>2D</strong> 对象才有。</li></ul>
+</div>
+<h2 id="points-de-vie">怎样给对象加生命值？</h2>
+<div class="method">
+<ul><li><strong>3D 里</strong>：检查器的 <strong>生命值</strong> 部分 → <strong>生命值（0 = 无）</strong>。<strong>头顶上（游戏中）</strong> 可以显示它的 <strong>生命条</strong>、<strong>它的名字</strong> 或 <strong>名字和生命条</strong>。<strong>扣除生命值</strong> 节点会减少生命值；到零时，<strong>物体没有生命时</strong> 会开始，对象会消失。</li><li><strong>2D 里</strong>：检查器里没有这一行。开始时用 <strong>给物体生命值</strong>，每次被打中用 <strong>造成伤害</strong>（出口有“还活着”和“没有生命了”），喝药水用 <strong>治疗</strong>。</li><li>想给<strong>主角</strong>加生命并在屏幕上显示血条：请看 <a href="../zh/faire-barre-vie.html">做一个血条</a> 或 <a href="../zh/faire-vies.html">3 条命</a>。</li></ul>
+</div>
+<h2 id="son-objet">怎样给对象加声音（瀑布、火）？</h2>
+<div class="method">
+<ul><li><strong>3D 里</strong>：检查器的 <strong>周围的声音</strong> 部分 → <strong>循环声音</strong>：选一个项目里的声音。设置 <strong>可听距离（米）</strong> 和 <strong>音量（%）</strong>。</li><li>游戏中，声音会在对象所在的地方循环播放：走近时声音更大。只想在同一个地方播放一次声音：用 <strong>在此处播放声音（3D）</strong>。</li><li><strong>2D 里</strong>没有这个设置：用 <strong>播放音效</strong> 和 <strong>播放音乐</strong> 节点。请看 <a href="../zh/faire-musique.html">循环播放音乐</a>。</li></ul>
+</div>
+<h2 id="briller">怎样让对象发光？</h2>
+<div class="method">
+<ul><li><strong>2D 里</strong>：用 <strong>发光光晕</strong> 节点（光晕的颜色和大小），例如放在奖励物品上。想要真正照亮周围的光（火把、灯笼）：用 <strong>光源（火把、灯笼……）</strong>。</li><li><strong>3D 里</strong>，对于形状（方块、球……）：检查器的 <strong>材质</strong> 部分 → <strong>发光（照亮周围）</strong>：它会发出自己颜色的光（水晶、魔法球）。</li><li><strong>颜色混合（发光效果）</strong> 节点设为“Additive”，也能让火焰有发光的效果。请看 <a href="../zh/faire-nuit-lampe.html">夜晚和灯</a>。</li></ul>
+</div>
+<h2 id="zone">“区域”是做什么用的？</h2>
+<div class="method">
+<ul><li>一个在<strong>游戏中看不见</strong>的长方形，用来<strong>发现碰触</strong>：终点线、陷阱、出口的门。按钮 <strong>对象</strong> → <strong>基本形状</strong> → <strong>区域</strong>。</li><li>有对象进入时：<strong>碰撞 A/B</strong> 事件（A = 主角，B = 区域）。离开时：<strong>离开区域</strong>。</li><li>给好几个区域同一个标签（“trap”），就能用 <strong>如果对象碰到标签</strong> 一起看着它们。</li><li>它不会挡住任何人。想要形状随意的墙，请看下一个问题。</li></ul>
+</div>
+<h2 id="zone-plusieurs-points">“多点区域”是做什么用的？</h2>
+<div class="method">
+<ul><li>一面<strong>墙</strong>或一个<strong>围栏</strong>，形状随你定（小山、山洞、湖边）。<strong>对象</strong> → <strong>基本形状</strong> → <strong>多点区域</strong>。</li><li>拖动圆点来改变形状；点两个点之间的小圆点就能加一个点。在上面的工具栏里关掉 <strong>移动</strong>，就能看到圆点。</li><li>模式按钮可以在 <strong>模式：禁止进入（墙）</strong> 和 <strong>模式：禁止离开（围栏）</strong> 之间切换。主角和敌人都会遵守这条边界。</li><li>它在游戏中是看不见的。想把它变成看得见的地面：<strong>地形：游戏中不可见（点按以填充）</strong>。</li></ul>
+</div>
+<h2 id="prefab">prefab 是什么？</h2>
+<div class="method">
+<ul><li>一个<strong>场景</strong>，像<strong>一个对象</strong>一样放进另一个场景里：敌人、按钮、房子……做<strong>一次</strong>，放到<strong>到处</strong>。</li><li><strong>对象</strong> → <strong>预制体</strong> → <strong>预制体（放在这里的场景）</strong>：选择要放的场景，或者 <strong>为这个预制体新建空场景</strong>。</li><li><strong>编辑它的场景</strong>（检查器）会打开它的场景：<strong>在它的场景里改的内容，会改变它的所有副本。</strong> 它的节点在每个复制品里都有效。</li><li>游戏中：<strong>放置场景副本</strong> 放一个新的，<strong>销毁场景副本</strong> 把它们删掉。</li></ul>
+</div>
+<h2 id="prefab-valeurs">怎样让 prefab 的每个复制品有不同的数值？</h2>
+<div class="method">
+<ul><li>在 prefab 的检查器里，<strong>此副本的数值</strong> 部分可以改变<strong>它自己场景里</strong>变量的起始值。</li><li>但是 Yop2D Next 现在还不能<strong>创建</strong>这种场景变量：只有从旧版 Yop2D 导入、本来就有这种变量的项目，才会出现这个部分。</li><li>在那之前：想要一个真正不一样的复制品（更快、别的颜色），用 <strong>复制场景</strong> 复制它的场景，修改复制出来的场景，再放这个新的 prefab。</li></ul>
+</div>
+<h2 id="creer-copies">怎样在游戏中创建对象的复制品？</h2>
+<div class="method">
+<ul><li>先放一个<strong>模型</strong>对象（常常是藏起来的：关掉 <strong>游戏中可见</strong>），再从这 4 个节点里选一个：</li><li><strong>创建对象</strong>：复制 <strong>对象</strong> 这一行里的对象，放在位置 X、Y。用来复制 <strong>相关对象（被点击的对象）</strong> 很方便。</li><li><strong>创建对象的副本</strong>：一样，但模型在 <strong>对象 B</strong> 里选。例如：一块石头在随机的地方掉下来，X = <code>random(0, 800)</code>。</li><li><strong>生成克隆 (生成器)</strong>：没有 X、Y。<strong>对象 B</strong>（模型）的复制品出现在对象 A（大炮、门）的<strong>正中间</strong>，朝向和它一样。</li><li><strong>放置场景副本</strong>：复制一整个<strong>场景</strong>（一个 prefab），连同它的对象和节点，放在 X、Y。用 <strong>销毁场景副本</strong> 删掉它们。</li></ul>
+<ul><li>用前 3 个节点时，复制品会变成 <strong>相关对象（被点击的对象）</strong>：下一个节点可以设置它（速度、动画……）。它是看得见的，并且在其他对象前面。</li><li>复制品的<strong>名字</strong>和模型不一样，但会保留它的<strong>标签</strong>：想让它有反应（碰触、点击），要指定标签（“# enemy”），不要用名字。</li><li>想发射子弹，还有 <strong>发射对象</strong>：请看 <a href="../zh/faire-tirer.html">射击</a>。想让敌人不停地出现：<a href="../zh/faire-apparitions.html">让敌人出现</a>。</li></ul>
+</div>
+<h2 id="detruire">怎样销毁一个对象（或者所有敌人）？</h2>
+<div class="method">
+<ul><li>一个对象：<strong>销毁对象</strong>。碰触之后，选 <strong>相关对象（被点击的对象）</strong>，就能销毁被碰到的金币或敌人。</li><li>同一类的所有对象：<strong>按标签销毁</strong>（例如炸弹用“enemy”标签）。</li><li>过一会儿再销毁：<strong>延迟后销毁对象（秒）</strong>（爆炸效果 0.5 秒后消失）。</li><li>它的子对象（<strong>父对象</strong>）会和它一起消失。prefab 的复制品：用 <strong>销毁场景副本</strong>。</li></ul>
+</div>
+<h2 id="arrondir-angles">怎样把角变圆？</h2>
+<div class="method">
+<ul><li><strong>界面元素</strong>（按钮、面板、列表……）：检查器 → <strong>设置和样式…</strong> → <strong>形状</strong>：<strong>圆角</strong>，然后 <strong>圆角大小</strong>。还有 <strong>胶囊</strong> 和 <strong>圆形</strong>。</li><li><strong>多点区域</strong>（小山、斜坡）：检查器 → <strong>圆滑拐角…</strong>：<strong>稍微（小弧度）</strong>、<strong>中</strong> 或 <strong>很多（大弧度，坡道）</strong>。</li><li>普通的<strong>图片</strong>在 Yop2D Next 里不能变圆：导入之前先把它做成圆角的（角是透明的）。</li></ul>
+</div>
+<h2 id="changer-couleur">怎样在游戏中改变对象的颜色？</h2>
+<div class="method">
+<ul><li><strong>形状</strong>（方块、圆）、<strong>文字</strong>或按钮：用 <strong>修改颜色</strong> 节点。写一个颜色名（red、green、blue、yellow、black、white……）或者像 <code>#FF8800</code> 这样的代码。</li><li><strong>图片</strong>：<strong>修改颜色</strong> 不会改变它的颜色。用 <strong>颜色滤镜</strong>（黑白、怀旧、反色；选“None”就恢复），或者用 <strong>队伍颜色（替换图中的粉色）</strong> 给图画的一部分上色。</li><li>想让它变透明：<strong>淡入淡出</strong> 或 <strong>透明度</strong>。</li></ul>
+</div>
+<h2 id="clignoter">怎样让对象闪烁（被打中的时候）？</h2>
+<div class="method">
+<ul><li>用 <strong>闪烁</strong> 节点：选对象、速度和时长，时长用<strong>毫秒</strong>（1000 = 1 秒；0 = 一直闪）。再用一个设为停止的 <strong>闪烁</strong> 就能让它停下。</li><li>闪烁本身<strong>不会</strong>让它无敌。要无敌：被打中时把变量“invincible”设为 1，<strong>等待</strong> 1 秒，再设回 0。</li><li>扣一条命之前，用 <strong>如果变量…</strong> 检查“invincible”是不是 0。请看 <a href="../zh/faire-vies.html">3 条命</a>。</li></ul>
+</div>
+<h2 id="retourner-image">怎样把图片翻过来（朝左看）？</h2>
+<div class="method">
+<ul><li>用 <strong>⚙ 物体行为</strong> 移动的<strong>角色</strong>（<strong>平台角色</strong>、<strong>巡逻（来回走）</strong>、<strong>俯视角色</strong>）会<strong>自己</strong>转身。只要告诉它你的图画朝哪边看：<strong>图片朝向</strong> <strong>左边</strong> 或 <strong>右边</strong>。</li><li>其他情况：用 <strong>镜像效果 / 翻转</strong> 节点（Horizontal = 左 / 右，Vertical = 上 / 下）。小心：它<strong>每</strong>运行一次，图片就翻一次；翻两次 = 回到原样。</li><li>想指定朝哪一边，用 <strong>修改属性</strong>：横向大小设为 -1（翻过来）或 1（正常）。</li></ul>
+</div>
+<h2 id="tourner-continu">怎样让对象一直转个不停？</h2>
+<div class="method">
+<ul><li>用 <strong>让对象持续旋转</strong> 节点，例如放在 <strong>启动时</strong> 里：速度是每秒多少度（360 = 每秒转一圈，负数 = 反方向转，0 = 停下）。锯子、轮子、螺旋桨都可以用。</li><li><strong>3D 里</strong>，金币或奖励物品：检查器 → <strong>自转（度/秒）</strong>（布景或可穿过的对象）。想转一个精确的角度：用 <strong>旋转（3D）</strong>。</li><li>游戏暂停时，转动会停下。</li></ul>
+</div>
+<h2 id="accrocher">怎样在游戏中把一个对象挂到另一个对象上？</h2>
+<div class="method">
+<ul><li>让一个对象<strong>跟着</strong>另一个对象：用 <strong>链接两个对象</strong>（A = 跟着走的那个，B = 被跟着的那个）。它就是检查器里的 <strong>父对象</strong>，只不过是在游戏中用。</li><li>用<strong>物理</strong>（钟摆、桥、绳子、汽车）：2D 里用 <strong>连接两个物体</strong>（两个对象都要有物理行为），3D 里用 <strong>连接两个对象（3D）</strong>；想解开就用 <strong>切断连接</strong> 或 <strong>分离（3D）</strong>。</li><li><strong>3D 里</strong>，让会动的角色手里拿着剑或火把：用 <strong>挂到手上（3D）</strong>。</li></ul>
+</div>
+<div class="tip">👉 还是找不到？看看 <a href="comment-faire.html">“怎么做？”小卡片</a> 和 <a href="../zh/depannage.html">我的游戏不能用</a>。</div>
+
+<div class="nav">
+<a href="../zh/questions-blueprint.html">← Blueprint 和节点</a>
+<a href="../zh/questions-comportement.html">下一篇： 关于行为（⚙）的问题 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D，免费、无需代码的 Android 2D 游戏引擎 · <a href="../../zh/index.html">官方网站</a> · <a href="../../noeuds/zh.html">节点参考</a></p>
+</footer>
+</body>
+</html>

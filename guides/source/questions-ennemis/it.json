@@ -1,0 +1,239 @@
+{
+ "titre_page": "Domande su nemici e combattimenti | Yop2D Next",
+ "description": "Perdere una vita, saltare su un nemico, nemici che sparano, scappano o seguono un percorso, missili guidati, un boss, combattimento, tower defense: Yop2D Next.",
+ "h1": "Domande su nemici e combattimenti",
+ "carte": [
+  "Nemici e combattimenti",
+  "Perdere una vita, nemici che sparano, un boss, combattere, tower defense…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Risposte brevi alle domande su **nemici**, **spari** e **combattimenti** in Yop2D Next. I nomi in **grassetto** sono quelli che vedi sullo schermo."
+  ],
+  [
+   "tip",
+   "Una parola che non capisci? Guarda [Le parole di Yop2D](guide:glossaire)."
+  ],
+  [
+   "h2",
+   "Come perdo una vita quando un nemico tocca l'eroe?",
+   "perdre-vie-ennemi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Crea una variabile del gioco **lives** (pulsante **Nuova variabile**, valore iniziale 3) e dai il tag **enemy** ai tuoi nemici (riga **Tag (famiglia di oggetti)** nell'Ispettore).",
+      "Nodi: **Se l'oggetto tocca il Tag** (Oggetto **hero**, Tag **enemy**) → **Aggiungi alla Variabile** (**lives**, **-1**) → **Lampeggiare** (Oggetto **hero**, Durata **1500**).",
+      "Questo evento parte una sola volta per ogni contatto: l'eroe perde una vita, non tutte, anche se resta attaccato al nemico.",
+      "In 3D, un nemico che insegue l'eroe attacca da solo quando è vicino: usa l'evento **Quando un nemico attacca**.",
+      "La ricetta completa, con il testo delle vite e la fine del gioco: [Come avere 3 vite?](guide:faire-vies)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come elimino un nemico saltandoci sopra?",
+   "sauter-sur-ennemi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "L'eroe ha il comportamento **Personaggio platform**. Il nemico ha il tag **enemy** (per esempio un nemico **Pattuglia (avanti e indietro)**).",
+      "**Se l'oggetto tocca il Tag**: Oggetto **hero**, Tag **enemy**, **Lato toccato** = « Il basso dell'oggetto (appoggiato su qualcosa) ». L'evento parte solo quando il basso dell'eroe tocca il nemico.",
+      "Poi: **Distruggi Oggetto** (Oggetto = **L'oggetto coinvolto (l'oggetto toccato)**, il nemico schiacciato) → **Impulso (salto)** (Oggetto **hero**, Forza **-12**): l'eroe rimbalza.",
+      "Per perdere una vita quando il nemico ti tocca di lato: altri due **Se l'oggetto tocca il Tag**, uno sul lato sinistro, uno sul lato destro. Non « Ovunque »: altrimenti anche saltargli sulla testa costerebbe una vita."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio sparare un nemico da solo?",
+   "ennemi-qui-tire"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Il modello del colpo: un piccolo oggetto chiamato **enemy_shot**, con il tag **enemy_shot**. Mettilo fuori dallo schermo e togli la spunta a **Visibile nel gioco**: Yop2D ne fa una copia per ogni colpo.",
+      "**All'Avvio** → **Ripeti** (ogni **2** secondi, numero di volte **0** = senza fine).",
+      "Uscita « Ogni volta » → **Spara un oggetto**: Oggetto A **enemy**, **Oggetto B** **hero**, Nome del modello **enemy_shot**, **Direzione** « Verso un oggetto (scelto in Oggetto B) ». Il colpo vola verso l'eroe.",
+      "Quando il colpo tocca l'eroe: **Se l'oggetto tocca il Tag** (**hero**, **enemy_shot**) → **Distruggi Oggetto** (l'oggetto coinvolto: il colpo) → **Aggiungi alla Variabile** (**lives**, **-1**).",
+      "Più nemici? In **Spara un oggetto**, scegli Oggetto A « # enemy »: ogni oggetto con questo tag spara. Più dettagli: [Come sparare un proiettile?](guide:faire-tirer)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un nemico che scappa?",
+   "ennemi-qui-fuit"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**All'Avvio** → **Fuggi da un oggetto**: Oggetto A = quello che scappa (una gallina), **Oggetto B** = l'eroe, Velocità **3**.",
+      "Si allontana dall'eroe da solo, senza fine, e si ferma contro i muri.",
+      "Perché non esca dallo schermo: **Mantieni nello schermo**. Per fermarlo (è stato preso): **Ferma l'oggetto**.",
+      "Il contrario, un nemico che ti corre dietro: **Insegui un oggetto** (guarda [Un nemico che insegue l'eroe](guide:faire-poursuite))."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un nemico che trova la strada in un labirinto?",
+   "ennemi-labyrinthe"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**All'Avvio** → **Andare verso un oggetto (percorso)**: Oggetto A = il fantasma, **Oggetto B** = l'eroe. Una volta basta: la strada viene ricalcolata quando l'eroe si muove.",
+      "Trova da solo la strada più corta, casella per casella, e gira intorno ai muri: gli oggetti **Suolo / muro** e le **Tessere solide** di uno scenario a tessere.",
+      "L'uscita « Arrivato » parte quando tocca l'eroe. Diagonali = sì: si muove anche in diagonale. Per fermarlo: **Fermare il percorso**.",
+      "Per andare in un punto preciso (non verso un oggetto): **Andare a un punto (percorso)**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio seguire un percorso a un nemico?",
+   "ennemi-suit-chemin"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tocca **Oggetto** → **Strumenti** → **Crea un percorso**. Dai un **Nome del percorso** (per esempio **road**).",
+      "Con **Metti punti**, tocca la scena punto dopo punto, dall'inizio alla fine. ▶ **Guarda passare** mostra il tragitto. Un punto con più uscite è un incrocio.",
+      "Nel Blueprint: **All'Avvio** → **Seguire il percorso** (Oggetto = il nemico, percorso **road**, velocità **150**). Viene messo all'inizio, poi va da un punto all'altro.",
+      "L'uscita « Arrivato alla fine » parte alla fine del percorso. Per fermarlo prima: **Fermare il percorso**. In 3D: **Segui un percorso (3D)**.",
+      "Basta un semplice avanti e indietro? Guarda [Un nemico che va avanti e indietro](guide:faire-patrouille)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un missile che segue il suo bersaglio?",
+   "missile-guide"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Il modello: un oggetto nascosto chiamato **missile**, fuori dallo schermo, con l'immagine girata verso **destra**. Dagli il tag **missile**.",
+      "**Lanciare un missile guidato (curva)**: Oggetto A = quello che spara, **Oggetto B** = il bersaglio, Nome del modello **missile**. Il missile parte dritto, poi gira piano piano verso il bersaglio: una vera curva.",
+      "Virata piccola (2) = curva larga; virata grande (8) = gira di colpo. Alla fine della sua durata, se non ha colpito niente, esplode da solo.",
+      "Il missile non fa niente quando tocca: aggiungi **Se l'oggetto tocca il Tag** (il bersaglio, tag **missile**) → **Distruggi Oggetto** (l'oggetto coinvolto) → perdere una vita."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un boss con una barra della vita?",
+   "boss-barre-vie"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Il boss si chiama **boss**. La barra: **Oggetto** → **Interfaccia (HUD)** → **Barra di avanzamento**, chiamata **boss_bar**, con **Valore massimo** 20 e **Valore iniziale** 20.",
+      "**All'Avvio** → **Dai vita all'oggetto** (Oggetto **boss**, Punti vita **20**).",
+      "**Se l'oggetto tocca il Tag** (Oggetto **boss**, Tag **bullet**) → **Distruggi Oggetto** (l'oggetto coinvolto: il proiettile) → **Infliggi danni** (Oggetto **boss**, Danni **1**).",
+      "Uscita « Ancora vivo » → **Imposta Progresso** (Oggetto **boss_bar**, Nuovo progresso `=boss.vie`). Uscita « Senza vita »: il boss sparisce → **Vai alla scena** verso la tua schermata di vittoria.",
+      "In 3D è più corto: nell'Ispettore del boss, parte **Vita**, imposta **Punti vita (0 = nessuno)** e **Sopra di lui (durante il gioco)** = **Barra della vita**. Poi **Togli punti vita** e l'evento **Quando un oggetto non ha più vita**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come sparo verso il punto che tocco sullo schermo?",
+   "tirer-vers-doigt"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Fine del Clic** → **Spara un oggetto**: Oggetto A **hero**, Nome del modello **bullet**, **Direzione** « Verso il dito (dove si tocca lo schermo) ».",
+      "Il proiettile parte dall'eroe verso l'ultimo punto toccato. Un dito sul joystick non conta: puoi muoverti e mirare insieme.",
+      "Funziona anche in 3D: il colpo vola in piano, verso il punto toccato sul terreno.",
+      "Il modello del proiettile, la velocità, le altre direzioni: [Come sparare un proiettile?](guide:faire-tirer)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un gioco di combattimento (pugni, zone di colpo)?",
+   "jeu-de-combat"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "L'avversario ha il tag **enemy**. **All'Avvio** → **Dai vita all'oggetto** (Oggetto **opponent**, Punti vita **100**).",
+      "Un pulsante **Punch** (**Pulsante con testo**): **Al Clic sull'Oggetto** (**Punch**) → **Riproduci animazione** (l'eroe, la sua animazione di attacco) → **Zona di colpo (combattimento)** (Oggetto **hero**).",
+      "Impostazioni della zona: Chi viene colpito **enemy**, Danni **0** (è il nodo dopo a togliere la vita). Metti « Mostra la zona nel gioco » su Sì per vedere la sua grandezza e sistemarla. La zona appare davanti all'eroe, solo per il tempo del colpo.",
+      "Uscita « Colpito » → **Infliggi danni** (Oggetto = l'oggetto coinvolto, l'avversario colpito; Danni **10**). « Ancora vivo » → **Pausa d'impatto** e **Riproduci suono**. « Senza vita » → il KO: **Vai alla scena**, per esempio.",
+      "L'avversario risponde? La stessa cosa su di lui, fatta partire da un **Ripeti**, con Chi viene colpito = il tag dell'eroe (e la vita data all'eroe)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un gioco tower defense?",
+   "tower-defense"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "La strada dei nemici: **Oggetto** → **Strumenti** → **Crea un percorso**, chiamato **road** (guarda « seguire un percorso » qui sopra).",
+      "Due modelli fuori dallo schermo, **Visibile nel gioco** senza spunta: **enemy** (tag **enemy**) e **bullet** (tag **bullet**).",
+      "Le ondate: **All'Avvio** → **Ripeti** (ogni 2 s) → **Genera clone (Spawner)** (Oggetto A e **Oggetto B** = **enemy**) → **Seguire il percorso** (l'oggetto coinvolto = la copia, **road**). Uscita « Arrivato alla fine » → **Aggiungi alla Variabile** (**lives**, **-1**) → **Distruggi Oggetto** (l'oggetto coinvolto).",
+      "Una torre: **All'Avvio** → **Ripeti** (ogni 1 s) → **Scegli un bersaglio** (Oggetto **tower**, tag **enemy**, il più vicino, portata in pixel **300**) → « Bersaglio trovato » → **Spara un oggetto** (Oggetto A **tower**, **Oggetto B** = l'oggetto coinvolto, modello **bullet**, direzione « Verso un oggetto »).",
+      "Il proiettile colpisce: **Se l'oggetto tocca il Tag** (Oggetto « # enemy », Tag **bullet**) → **Distruggi Oggetto** (l'oggetto coinvolto: il proiettile) → **Distruggi Oggetto** (**L'oggetto dell'evento**: il nemico)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Per i nemici che appaiono da soli, guarda [Nemici che appaiono](guide:faire-apparitions); per la barra della vita dell'eroe, [Una barra della vita](guide:faire-barre-vie)."
+  ]
+ ],
+ "next": true
+}

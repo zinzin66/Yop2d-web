@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопросы о сценах, HUD и меню игры | Yop2D Next</title>
+<meta name="description" content="HUD, кнопки «Ещё раз» и «Выход», кнопка «назад», меню уровней, списки, вкладки, звёзды, шкалы, замедление, вибрация: ответы для Yop2D Next по шагам.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-scenes.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-scenes.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-scenes.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-scenes.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-scenes.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-scenes.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-scenes.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-scenes.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-scenes.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-scenes.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Вопросы о сценах, HUD и меню игры",
+ "description": "HUD, кнопки «Ещё раз» и «Выход», кнопка «назад», меню уровней, списки, вкладки, звёзды, шкалы, замедление, вибрация: ответы для Yop2D Next по шагам.",
+ "inLanguage": "ru",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ru/index.html">← Yop2D</a>
+<h1>Вопросы о сценах, HUD и меню игры</h1>
+<p>Руководство для новичков · без кода</p>
+<p class="langues"><a href="../questions-scenes.html" hreflang="fr">Français</a> · <a href="../en/questions-scenes.html" hreflang="en">English</a> · <a href="../es/questions-scenes.html" hreflang="es">Español</a> · <a href="../de/questions-scenes.html" hreflang="de">Deutsch</a> · <a href="../it/questions-scenes.html" hreflang="it">Italiano</a> · <a href="../pt/questions-scenes.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../zh/questions-scenes.html" hreflang="zh">中文</a> · <a href="../ja/questions-scenes.html" hreflang="ja">日本語</a> · <a href="../ar/questions-scenes.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для Yop2D Next — новой 2D + 3D версии Yop2D (скоро). Названия кнопок и узлов — как в Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Как сделать? Все короткие инструкции, с поиском</a></p>
+<p>Экраны твоей игры (меню, уровни, конец) и элементы интерфейса: HUD, кнопки «Ещё раз» и «Выход», списки, вкладки, звёзды, шкалы… Названия <strong>жирным</strong> — это те, что ты видишь в Yop2D Next.</p>
+<div class="tip">👉 Непонятное слово? Смотри <a href="../ru/glossaire.html">Слова Yop2D</a>.</div>
+<h2 id="c-est-quoi-hud">Что такое HUD?</h2>
+<div class="method">
+<ul><li><strong>HUD</strong> — это <strong>сцена поверх игры</strong>, как стекло в окне: счёт, жизни, кнопка паузы, джойстик… У неё свой <strong>Blueprint</strong>.</li><li>Она не двигается вместе с камерой, остаётся открытой, когда меняется сцена, и работает даже на паузе. Она работает и поверх 3D-сцены.</li><li>Как сделать: <strong>Новая сцена</strong> → <strong>2D-сцена</strong>, назови её <strong>HUD</strong>. В Blueprint игровой сцены: <strong>При старте</strong> → <strong>Открыть HUD</strong> (Сцена <strong>HUD</strong>). <strong>Закрыть HUD</strong> закрывает его.</li><li>Один HUD за раз: если открыть другой, первый закроется. Полный пример: <a href="../ru/faire-pause.html">Меню паузы</a>.</li></ul>
+</div>
+<h2 id="bouton-rejouer">Как сделать кнопку «Ещё раз»?</h2>
+<div class="method">
+<ul><li>Добавь кнопку (<strong>Объект</strong> → <strong>Интерактивные</strong> → <strong>Кнопка с текстом</strong>) с именем <strong>replay</strong>. Blueprint: <strong>Клик по объекту</strong> (Объект <strong>replay</strong>) → <strong>Изменить переменную</strong> (Переменная <strong>score</strong>, Значение <strong>0</strong>) → <strong>Перезапустить сцену</strong>.</li><li><strong>Перезапустить сцену</strong> ставит объекты на места, но <strong>не сбрасывает переменные игры</strong> (счёт, жизни…): сначала верни их сам, как выше.</li><li>Если кнопка в меню паузы, сначала поставь <strong>Продолжить игру</strong>: иначе сцена начнётся заново… и всё ещё на паузе.</li><li>Чтобы играть снова с первого уровня: <strong>Перейти к сцене</strong> (Сцена <strong>Level1</strong>) вместо <strong>Перезапустить сцену</strong>.</li></ul>
+</div>
+<h2 id="bouton-quitter">Как сделать кнопку «Выход»?</h2>
+<div class="method">
+<ul><li><strong>Клик по объекту</strong> (Объект <strong>quit</strong>) → <strong>Выйти из игры</strong>. Готовая игра (APK, Google Play) закрывается.</li><li>Когда ты пробуешь игру кнопкой <strong>Играть</strong>, это только останавливает игру, как кнопка <strong>■</strong>: Yop2D остаётся открытым.</li><li>В <strong>веб-игре</strong> страница не может закрыть сама себя: игра начинается сначала. Там кнопка «Выход» не нужна.</li></ul>
+</div>
+<h2 id="bouton-retour-telephone">Как отвечать на кнопку «назад» телефона?</h2>
+<div class="method">
+<ul><li>Если ничего не делать: кнопка «назад» <strong>останавливает игру</strong> (готовая игра закрывается).</li><li>Чтобы выбрать, что будет: событие <strong>Нажата кнопка «Назад»</strong>, в Blueprint сцены или HUD. Пример: <strong>Нажата кнопка «Назад»</strong> → <strong>Поставить игру на паузу</strong>, потом покажи своё меню паузы (<a href="../ru/faire-pause.html">Меню паузы</a>).</li><li>Как только это событие есть, кнопка «назад» <strong>больше не закрывает</strong> игру: добавь в меню кнопку <strong>Выйти из игры</strong>.</li><li>Если открыто окно истории (журнал, сохранения…), сначала закрывается оно. В веб-игре клавиша <strong>Esc</strong> на клавиатуре делает то же самое.</li></ul>
+</div>
+<h2 id="menu-niveaux">Как сделать меню уровней (с уровнями, которые надо открыть)?</h2>
+<div class="method">
+<ol><li>Одна сцена на уровень: <strong>Level1</strong>, <strong>Level2</strong>, <strong>Level3</strong>. Создай переменную игры <strong>level_max</strong>, которая в начале равна <strong>1</strong> (<a href="../ru/faire-variable.html">Создать переменную</a>).</li><li>В сцене меню: <strong>Объект</strong> → <strong>Элементы интерфейса</strong> → <strong>Прокручиваемый список</strong>, с именем <strong>menu</strong>. <strong>Настройки и стиль…</strong> → <strong>Варианты (по одному в строке)</strong>: Level1, Level2, Level3 (точные имена сцен).</li><li>Blueprint меню: <strong>При старте</strong> → <strong>Загрузить переменные из файла</strong>.</li><li><strong>Когда меняется элемент интерфейса</strong> (Объект <strong>menu</strong>) → <strong>Если переменная…</strong> (Переменная <strong>level_max</strong>, Сравнение <strong>больше чем</strong>, Значение <code>=menu.progression</code>) → Истина: <strong>Перейти к сцене (по имени)</strong> (Имя сцены <code>=menu.texte</code>). Ложь: <strong>Показать окно предупреждения</strong> («Ещё не открыто!»).</li><li>В конце уровня 1: <strong>Если переменная…</strong> (<strong>level_max</strong> меньше чем <strong>2</strong>) → Истина: <strong>Изменить переменную</strong> (<strong>level_max</strong>, <strong>2</strong>) → <strong>Сохранить переменные в файл</strong>. То же самое с <strong>3</strong> в конце уровня 2.</li></ol>
+</div>
+<div class="tip">👉 <code>=menu.progression</code> — это номер нажатой строки (0 для первой), <code>=menu.texte</code> — её текст. Смотри ещё <a href="../ru/faire-sauvegarde.html">Сохранить счёт после закрытия игры</a>.</div>
+<h2 id="etoiles-fin-niveau">Как сделать звёзды в конце уровня (★★★)?</h2>
+<div class="method">
+<ol><li>В сцене конца: <strong>Объект</strong> → <strong>Элементы интерфейса</strong> → <strong>Звёзды</strong>, с именем <strong>stars</strong>.</li><li><strong>Настройки и стиль…</strong>: <strong>Количество звёзд</strong> <strong>3</strong>, <strong>Горящих звёзд в начале</strong> <strong>0</strong>, и сними галочку <strong>Игрок может касаться звёзд (чтобы оценить)</strong>.</li><li>Blueprint: <strong>При старте</strong> → <strong>Задать прогресс</strong> (Объект <strong>stars</strong>, Новый прогресс <code>=score / 10</code>).</li><li>Здесь 10 очков = 1 звезда, 30 очков = 3 звезды (никогда не больше числа звёзд). Поменяй 10 под свою игру.</li></ol>
+</div>
+<h2 id="liste-deroulante">Как сделать выпадающий список (сложность, язык)?</h2>
+<div class="method">
+<ul><li><strong>Объект</strong> → <strong>Элементы интерфейса</strong> → <strong>Выпадающий список</strong>. В игре игрок нажимает на неё: список открывается крупно, он выбирает.</li><li><strong>Настройки и стиль…</strong> → <strong>Варианты (по одному в строке)</strong>: Легко, Нормально, Сложно. <strong>Вариант в начале (0 = первый, -1 = нет)</strong>: тот, что виден в начале.</li><li>Проще всего: <strong>Переменная, получающая значение (необязательно)</strong> → <strong>Новая переменная…</strong> (например, <strong>mode</strong>). Она получает выбранный текст. Чтобы ответить: <strong>По значению</strong> (Проверяемое значение <code>=mode</code>, Случай 1 <strong>Легко</strong>, Случай 2 <strong>Нормально</strong>, Случай 3 <strong>Сложно</strong>).</li><li>Для языка игры: варианты <strong>fr</strong>, <strong>en</strong>, <strong>es</strong>… и переменная <strong>langue</strong>: фразы, написанные на нескольких языках, следуют этому выбору (<a href="../ru/faire-langues.html">Текст на нескольких языках</a>).</li><li>Чтобы изменить список во время игры: <strong>Изменить варианты списка</strong> (варианты через запятую).</li></ul>
+</div>
+<h2 id="onglets">Как сделать вкладки (Настройки / Звук / Управление)?</h2>
+<div class="method">
+<ol><li><strong>Объект</strong> → <strong>Элементы интерфейса</strong> → <strong>Вкладки</strong>. <strong>Настройки и стиль…</strong> → <strong>Варианты (по одному в строке)</strong>: Настройки, Звук, Управление.</li><li>Поставь по <strong>Панель</strong> на каждую вкладку (та же категория), с именами <strong>p_options</strong>, <strong>p_sound</strong>, <strong>p_controls</strong>.</li><li>Положи кнопки и тексты в их панель: в списке объектов левой панели нажми на объект и держи, потом перетащи его на панель (он станет её ребёнком).</li><li>В <strong>Настройки и стиль…</strong> вкладок → <strong>Панель каждой вкладки (одно имя объекта в строке, в том же порядке)</strong>: p_options, p_sound, p_controls.</li><li>В игре нажатие на вкладку показывает её панель и прячет остальные. Узлы добавлять не нужно.</li></ol>
+</div>
+<h2 id="case-a-cocher-choix-unique">Как сделать флажок или выбор одного варианта?</h2>
+<div class="method">
+<ul><li><strong>Флажок</strong>: да / нет (например, «Музыка»). <strong>Один вариант</strong>: несколько вариантов, горит только один (Легко / Нормально / Сложно). Оба есть в <strong>Объект</strong> → <strong>Элементы интерфейса</strong>.</li><li>В <strong>Настройки и стиль…</strong>: <strong>Переменная, получающая значение (необязательно)</strong>. Флажок кладёт туда <strong>1</strong> (отмечен) или <strong>0</strong>; выбор одного варианта кладёт текст варианта (написанный в <strong>Варианты (по одному в строке)</strong>).</li><li>Чтобы ответить: <strong>Если переменная…</strong> (флажок: равно <strong>1</strong>), <strong>По значению</strong> (выбор одного варианта) или событие <strong>Когда меняется элемент интерфейса</strong>.</li><li>Переменная меняется, когда игрок нажимает на элемент: дай ей то же начальное значение, что у элемента. С переключателем так же: <a href="../ru/faire-interrupteur.html">Переключатель ВКЛ / ВЫКЛ</a>.</li></ul>
+</div>
+<h2 id="jauge-ronde">Как сделать круглую шкалу (перезарядка)?</h2>
+<div class="method">
+<ol><li><strong>Объект</strong> → <strong>Элементы интерфейса</strong> → <strong>Круглая шкала</strong>, с именем <strong>cooldown</strong>. <strong>Настройки и стиль…</strong>: <strong>Минимум</strong> <strong>0</strong>, <strong>Максимум</strong> <strong>100</strong>.</li><li>Blueprint: <strong>Каждый кадр</strong> → <strong>Добавить к переменной</strong> (Переменная <strong>charge</strong>, Добавляемое значение <strong>1</strong>) → <strong>Задать прогресс</strong> (Объект <strong>cooldown</strong>, Новый прогресс <code>=charge</code>).</li><li>При выстреле: <strong>Клик по объекту</strong> (твоя кнопка) → <strong>Если переменная…</strong> (<strong>charge</strong> не меньше <strong>100</strong>) → Истина: выстрел, потом <strong>Изменить переменную</strong> (<strong>charge</strong>, <strong>0</strong>).</li><li>Шкала никогда не поднимается выше своего максимума. Для быстрой перезарядки добавляй <strong>2</strong> вместо <strong>1</strong>.</li></ol>
+</div>
+<h2 id="griser-bouton">Как сделать кнопку серой (пока недоступна)?</h2>
+<div class="method">
+<ul><li>Узел <strong>Включить / отключить элемент</strong>: Объект <strong>buy</strong>, Элемент становится <strong>Отключить (серый)</strong>. <strong>Включить</strong> снова делает его рабочим, <strong>Противоположное текущему</strong> переключает его.</li><li>Пример: <strong>Переменная изменена</strong> (<strong>coins</strong>) → <strong>Если переменная…</strong> (<strong>coins</strong> меньше чем <strong>10</strong>) → Истина: отключить; Ложь: включить.</li><li>Серая с самого начала: <strong>Настройки и стиль…</strong> → <strong>Отключён (серый, не реагирует)</strong>. У <strong>Кнопка с текстом</strong> может быть ещё <strong>Картинка, когда отключён</strong>.</li><li>Осторожно: серая кнопка больше не играет звук и не вибрирует, но <strong>Клик по объекту</strong> всё равно срабатывает. Оставь проверку монет в цепочке клика.</li></ul>
+</div>
+<h2 id="fenetre-alerte">Как показать окно с сообщением (предупреждение)? А для Да / Нет?</h2>
+<div class="method">
+<ul><li>Узел <strong>Показать окно предупреждения</strong>: заголовок, сообщение и <strong>только одна кнопка</strong> (сначала OK, её текст можно изменить).</li><li>Пока окно открыто, игра на паузе (это настройка узла). Остальная цепочка запускается, когда игрок нажимает кнопку.</li><li>Для <strong>Да / Нет</strong>: <strong>Предложить выбор</strong> (два ответа, у каждого свой путь), смотри <a href="../ru/faire-question.html">Вопрос с 2 ответами</a>. Или своё окно с двумя <strong>Кнопка с текстом</strong> в HUD, как <a href="../ru/faire-pause.html">меню паузы</a>.</li></ul>
+</div>
+<h2 id="vibrer">Как заставить телефон вибрировать?</h2>
+<div class="method">
+<ul><li>Узел <strong>Вибрация</strong>: длительность в миллисекундах (<strong>100</strong> = лёгкий толчок, <strong>1000</strong> = 1 секунда). Пример: <strong>Если объект касается тега</strong> (<strong>hero</strong>, <strong>enemy</strong>) → <strong>Вибрация</strong> (<strong>200</strong>).</li><li>Для элемента интерфейса: <strong>Настройки и стиль…</strong> → <strong>Вибрация при касании</strong>.</li><li>В <strong>Меню</strong> → <strong>Создать игру</strong> галочка <strong>Разрешить вибрацию в игре</strong> должна оставаться (сначала она стоит). Телефон без вибромотора ничего не делает.</li></ul>
+</div>
+<h2 id="ralenti">Как замедлить время (замедленная съёмка)?</h2>
+<div class="method">
+<ul><li>Узел <strong>Скорость игры (замедление)</strong>: <strong>0.5</strong> = в два раза медленнее, <strong>1</strong> = обычно, <strong>2</strong> = в два раза быстрее.</li><li>Пример: <strong>Скорость игры (замедление)</strong> (<strong>0.3</strong>) → <strong>Ждать</strong> (<strong>1</strong>) → <strong>Скорость игры (замедление)</strong> (<strong>1</strong>).</li><li>Потом всегда возвращай <strong>1</strong>: скорость остаётся до конца игры, даже после смены сцены.</li><li>Для очень короткого удара (удар, взрыв): <strong>Стоп-кадр при ударе</strong>, например <strong>0.06</strong> секунды. Игра сама возвращает свою скорость.</li></ul>
+</div>
+<h2 id="ecran-demarrage">Как изменить экран запуска игры?</h2>
+<div class="method">
+<ul><li><strong>Объект</strong> → <strong>Инструменты</strong> → <strong>Заставка игры</strong>. Или <strong>Меню</strong> → <strong>Создать игру</strong> → часть <strong>Заставка игры</strong> → <strong>Создать или изменить…</strong>.</li><li>Ты выбираешь: <strong>Изображение</strong> (фон, логотип), <strong>Заголовок и текст</strong>, <strong>Вход, выход и фильтр</strong>, <strong>Звук и длительность</strong> (музыка), <strong>Сделано на Yop2D (по желанию)</strong>. Всё сохраняется само.</li><li>Он показывается, когда запускается <strong>готовая игра</strong> (APK, Google Play, веб-игра), перед первой сценой, но не при <strong>Играть</strong>: чтобы его увидеть, есть кнопка <strong>▶ Смотреть</strong>. <strong>Без заставки</strong> убирает его.</li><li>Это не заставка с кнопкой «Играть»: для неё смотри <a href="../ru/faire-ecran-titre.html">Заставка игры</a>.</li></ul>
+</div>
+<div class="tip">👉 Чтобы переходить с экрана на экран: <a href="../ru/faire-changer-scene.html">Сменить сцену</a>, <a href="../ru/faire-transition.html">Переход между двумя сценами</a>, <a href="../ru/faire-niveau-suivant.html">Следующий уровень</a>, <a href="../ru/faire-reglages.html">Экран настроек</a>, <a href="../ru/faire-curseur.html">Ползунок и его значение</a>.</div>
+
+<div class="nav">
+<a href="../ru/questions-variables.html">← Переменные, тексты и данные</a>
+<a href="../ru/questions-sons.html">Следующее руководство: Звуки, музыка и видео →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D — бесплатный 2D-движок без кода для Android · <a href="../../ru/index.html">Официальный сайт</a> · <a href="../../noeuds/ru.html">Справочник узлов</a></p>
+</footer>
+</body>
+</html>

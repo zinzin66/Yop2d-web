@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions about physics (objects that fall, roll, break) | Yop2D Next</title>
+<meta name="description" content="Rope, chain, swinging door, car, ragdoll, throwing in an arc, explosion, drawings that fall, gravity, material, weight, bounce: answers for Yop2D Next.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-physique.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-physique.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-physique.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-physique.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-physique.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-physique.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-physique.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-physique.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-physique.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-physique.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-physique.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Questions about physics",
+ "description": "Rope, chain, swinging door, car, ragdoll, throwing in an arc, explosion, drawings that fall, gravity, material, weight, bounce: answers for Yop2D Next.",
+ "inLanguage": "en",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>Questions about physics</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../questions-physique.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/questions-physique.html" hreflang="es">Español</a> · <a href="../de/questions-physique.html" hreflang="de">Deutsch</a> · <a href="../it/questions-physique.html" hreflang="it">Italiano</a> · <a href="../pt/questions-physique.html" hreflang="pt">Português</a> · <a href="../ru/questions-physique.html" hreflang="ru">Русский</a> · <a href="../zh/questions-physique.html" hreflang="zh">中文</a> · <a href="../ja/questions-physique.html" hreflang="ja">日本語</a> · <a href="../ar/questions-physique.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>Short answers to questions about <strong>realistic physics</strong> in Yop2D Next: objects that fall, roll, bounce and hold on to each other. The names in <strong>bold</strong> are the ones you see on the screen.</p>
+<div class="tip">👉 Almost everything here needs the <strong>Realistic physics</strong> behaviour (<strong>⚙ Object behavior</strong> button in the Inspector). To choose the right behaviour: <a href="../en/faire-choisir-comportement.html">Which behaviour to choose?</a>.</div>
+<h2 id="corde-chaine">How do I make a rope or a chain?</h2>
+<div class="method">
+<ol><li>The hanging object (a lantern, a crate): <strong>Realistic physics</strong>, type <strong>Normal (falls, can be pushed)</strong>. The hook: a small object at the top; it can stay without physics, it won't move.</li><li><strong>On Start</strong> → <strong>Link two objects</strong>: Object A = the lantern, <strong>Object B</strong> = the hook, <strong>Kind of link</strong> “Rope”, and “Show the rope” set to Yes to see it.</li><li>“The finger can cut it” set to Yes: the player cuts the rope by sliding a finger across it, and the <strong>When a rope is cut</strong> event fires. To cut it with a node: <strong>Cut a link</strong>.</li><li>A chain that bends: several <strong>Realistic physics</strong> links, each one joined to the one before by a “Hinge” link.</li><li>In 3D: <strong>Attach two objects (3D)</strong>, with <strong>Ball joint (pendulum, chain)</strong>.</li></ol>
+</div>
+<h2 id="porte-pont-levis">How do I make a swinging door or a drawbridge?</h2>
+<div class="method">
+<ol><li>The door (or the bridge plank): <strong>Realistic physics</strong>, type <strong>Normal (falls, can be pushed)</strong>.</li><li><strong>On Start</strong> → <strong>Link two objects</strong>: Object A = the door, <strong>Object B</strong> left empty (it hangs on the scenery), <strong>Kind of link</strong> “Hinge”, point of object A <strong>Left</strong> (the hinge side; <strong>Bottom</strong> for a drawbridge). Give the link a name, for example <strong>bridge</strong>.</li><li>Lower limit and Upper limit, in degrees: how far it can turn (for example 0 and 90, a quarter turn).</li><li>To raise the bridge: <strong>Adjust a link</strong> (link <strong>bridge</strong>, Motor: speed <strong>45</strong>; <strong>0</strong> to stop it). A door seen from above must not fall: <strong>Gravity for this object</strong> = <strong>None (floats)</strong>.</li><li>In 3D: <strong>Attach two objects (3D)</strong>, with <strong>Vertical hinge (door)</strong> or <strong>Lying hinge (drawbridge, swing)</strong>. The object needs the <strong>Physics object (falls, rolls, bounces)</strong> behaviour.</li></ol>
+</div>
+<h2 id="voiture-pantin">How do I make a car or a ragdoll?</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Tools</strong> → <strong>Create a body</strong>, and give it a name (for example <strong>car</strong>).</li><li>Add the parts with the <strong>＋</strong> button (an image or a shape) and place them like on a drawing: the body and two wheels, or the head, chest, arms and legs of a ragdoll.</li><li>Choose <strong>Link</strong>, tap two parts, then set the <strong>Kind of link</strong> on the right. Car: <strong>Wheel</strong>, with <strong>Motor</strong> and its <strong>Motor speed</strong>. Ragdoll: a <strong>Hinge</strong> at each elbow and each knee.</li><li>Tap <strong>Try it</strong> to watch it fall and roll, then <strong>Place in the scene</strong>. During the game, the <strong>Place a body (ragdoll, car…)</strong> node places another one.</li><li>To start or stop the motor in the game: <strong>Adjust a link</strong>, with the name written on the <strong>Name for the nodes:</strong> line. The player builds the vehicle? <strong>Assemble the parts</strong> node.</li></ol>
+</div>
+<h2 id="lancer-en-cloche">How do I throw an object in an arc (like Angry Birds)?</h2>
+<div class="method">
+<ol><li>The bird and the crates: <strong>Realistic physics</strong>, type <strong>Normal (falls, can be pushed)</strong>. The ground: <strong>Ground / wall</strong>.</li><li>A <strong>Throw</strong> button (<strong>Button with text</strong>): <strong>On Object Click</strong> (<strong>Throw</strong>) → <strong>Launch (angle and speed)</strong> (Object <strong>bird</strong>, Angle <strong>-45</strong>, Starting speed <strong>1500</strong>).</li><li>Gravity does the rest: the bird flies in a curve and knocks the crates over. Angle 0 = to the right, -90 = up. More speed = farther.</li><li>So that the player can move objects with a finger: <strong>Finger held down</strong> → <strong>Grab with the finger (physics)</strong>.</li><li>In 3D: <strong>Throw in an arc (3D)</strong> makes the object land right on a target.</li></ol>
+</div>
+<h2 id="explosion-caisses">How do I make an explosion that pushes the crates?</h2>
+<div class="method">
+<ul><li>The crates have the <strong>Realistic physics</strong> behaviour: only these objects are blown away.</li><li><strong>On Object Click</strong> (<strong>bomb</strong>) → <strong>Explosion (physics blast)</strong> (Object <strong>bomb</strong>, radius <strong>400</strong>, force <strong>1500</strong>) → <strong>Particle effect</strong> (Explosion model) → <strong>Destroy Object</strong> (<strong>bomb</strong>).</li><li>The closer a crate is to the center, the harder it is thrown, and it starts spinning. The node destroys nothing: <strong>Destroy Object</strong> is what makes the bomb disappear.</li><li>In 3D: <strong>Explosion blast (3D)</strong>. The explosion you can see (particles, shaking): <a href="../en/faire-explosion.html">How to make an explosion?</a>.</li></ul>
+</div>
+<h2 id="dessin-objet">How do I draw a line with my finger that becomes an object?</h2>
+<div class="method">
+<ul><li><strong>On Start</strong> → <strong>Draw with your finger</strong> (Ink <strong>2500</strong>). When the finger lifts, the line becomes a real physics object that falls and rolls.</li><li>“The drawing…” setting on “Stays in place (fixed)”: the line becomes a bridge or a wall that doesn't move.</li><li>When a line is finished: <strong>When a drawing is finished</strong> event, Object “# dessin” (the drawings' tag). The drawing is the involved object. If “# dessin” isn't in the list, give the tag <strong>dessin</strong> to a small hidden object (<strong>Tag (family of objects)</strong> line).</li><li>The ink left (in %) is in the <strong>encre</strong> variable: <strong>Every frame</strong> → <strong>Modify Text</strong> <code>=encre</code>. To put the pencil away: <strong>Draw with your finger</strong> with “Stop drawing”.</li></ul>
+</div>
+<h2 id="gravite-niveau">How do I set the gravity of the whole level (on the Moon)?</h2>
+<div class="method">
+<ul><li><strong>On Start</strong> → <strong>Set the physics world</strong>: Gravity downwards <strong>20</strong> % for the Moon (100 = normal, 0 = space, negative = everything falls upwards). Gravity to the right makes a wind that blows all the time.</li><li>This node only changes <strong>Realistic physics</strong> objects. A <strong>Falls and bounces</strong> object has its own <strong>Gravity</strong> setting (<strong>Light</strong>…) in <strong>⚙ Object behavior</strong>.</li><li>Just one floating object (a balloon): <strong>Gravity for this object</strong> = <strong>None (floats)</strong>, in the <strong>Realistic physics</strong> settings.</li><li>In 3D: <strong>Gravity (3D)</strong> (30 % = on the Moon). To make the platform hero jump higher: <a href="../en/faire-hauteur-saut.html">How do I change the jump height?</a>.</li></ul>
+</div>
+<h2 id="matiere-poids-rebond">What are Material, Weight, Bounce and Grip for?</h2>
+<div class="method">
+<ul><li>They are the <strong>Realistic physics</strong> settings, in <strong>⚙ Object behavior</strong> → <strong>② ITS SETTINGS</strong>.</li><li><strong>Material</strong> sets everything at once: <strong>Wood</strong>, <strong>Stone</strong>, <strong>Metal</strong> (very heavy), <strong>Rubber</strong> (bounces a lot), <strong>Ball</strong> (light and bouncy), <strong>Ice</strong> (slides), <strong>Feather</strong> (very light, slowed down by the air).</li><li><strong>Weight</strong>: a heavy object pushes light ones and can hardly be pushed. <strong>Bounce</strong>: from nothing at all to a lot (a ball).</li><li><strong>Grip</strong>: <strong>Slippery</strong> = like on ice (a hockey puck); <strong>Grippy</strong> = it stops quickly (a tyre). <strong>Air drag</strong> slows the object down in the air.</li><li>To change them during the game: <strong>Adjust a physics object</strong> node (in 3D: <strong>Set a physics object (3D)</strong>).</li></ul>
+</div>
+<h2 id="objet-tres-rapide">What is “Very fast object (never goes through a thin wall)” for?</h2>
+<div class="method">
+<ul><li>A very fast object (a bullet, an arrow) can jump over a thin wall between two frames of the game: it goes through it.</li><li>Tick <strong>Very fast object (never goes through a thin wall)</strong> in the <strong>Realistic physics</strong> settings: Yop2D checks the whole way, and the wall stops it.</li><li>Only tick it for fast objects: it gives the phone a little more work. The box only exists for the <strong>Normal (falls, can be pushed)</strong> type.</li><li>For all objects at once: <strong>Set the physics world</strong>, Precision “High”.</li></ul>
+</div>
+<div class="tip">👉 Nothing moves? Check the type: <strong>Fixed (ground, wall, support)</strong> never moves, <strong>Normal (falls, can be pushed)</strong> falls and can be pushed. See also <a href="../en/depannage.html">My game doesn't work</a>.</div>
+
+<div class="nav">
+<a href="../en/questions-effets.html">← Effects, lights and camera</a>
+<a href="../en/questions-3d.html">Next guide: Questions about 3D →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>

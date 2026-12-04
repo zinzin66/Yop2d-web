@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D についての質問 | Yop2D Next</title>
+<meta name="description" content="Yop2D Next で 3D ゲームを作ろう：はじめてのゲーム、カメラ、空、ブロックの景色、とりこんだ・動くモデル、てき、ライト、車、スマホでなめらかに動かすコツ。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-3d.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-3d.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-3d.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-3d.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-3d.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-3d.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-3d.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-3d.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-3d.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-3d.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-3d.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "3D についての質問",
+ "description": "Yop2D Next で 3D ゲームを作ろう：はじめてのゲーム、カメラ、空、ブロックの景色、とりこんだ・動くモデル、てき、ライト、車、スマホでなめらかに動かすコツ。",
+ "inLanguage": "ja",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ja/index.html">← Yop2D</a>
+<h1>3D についての質問</h1>
+<p>初心者ガイド · コード不要</p>
+<p class="langues"><a href="../questions-3d.html" hreflang="fr">Français</a> · <a href="../en/questions-3d.html" hreflang="en">English</a> · <a href="../es/questions-3d.html" hreflang="es">Español</a> · <a href="../de/questions-3d.html" hreflang="de">Deutsch</a> · <a href="../it/questions-3d.html" hreflang="it">Italiano</a> · <a href="../pt/questions-3d.html" hreflang="pt">Português</a> · <a href="../ru/questions-3d.html" hreflang="ru">Русский</a> · <a href="../zh/questions-3d.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/questions-3d.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Yop2D Next（Yop2D の新しい 2D + 3D 版、もうすぐ公開）向けです。ボタンやノードの名前は Yop2D Next のものです。</p>
+<p>🔍 <a href="comment-faire.html">どうやるの？かんたんレシピ全部（検索つき）</a></p>
+<p>3D は Yop2D Next の大きな新しいきのうだよ。3D シーンは <strong>新しいシーン</strong> → <strong>3D シーン</strong> で作るよ。シーンぜんたいの設定（カメラ、空、そうさ、ミニマップ、画質…）は、<strong>インスペクター</strong> のいちばん上にある ⚙ <strong>シーン</strong> ボタンの中にあるよ：<strong>3Dシーンの設定</strong> ウィンドウだよ。</p>
+<div class="tip">👉 <strong>主人公</strong>は、プレイヤーが動かすオブジェクトだよ：<strong>三人称キャラクター</strong> か <strong>乗り物（車、カート… ジョイスティックで運転）</strong> の動き方のオブジェクトだよ。わからない言葉がある？<a href="../ja/glossaire.html">Yop2D の用語集</a> を見てね。</div>
+<h2 id="premier-jeu-3d">はじめての 3D ゲームを作るには？</h2>
+<div class="method">
+<ol><li><strong>リソース</strong> パネルの <strong>シーン</strong> の部分：<strong>新しいシーン</strong> → <strong>3D シーン</strong>、名前をつけて、<strong>作成</strong>。</li><li><strong>オブジェクト</strong> → <strong>3D 図形</strong> → <strong>地面（板）</strong> → <strong>追加</strong>：これが地面だよ。</li><li><strong>オブジェクト</strong> → <strong>3D モデル</strong> → <strong>動く騎士</strong>：さいしょにおいたキャラクターが<strong>主人公</strong>になるよ（ジョイスティック、ジャンプ、ついていくカメラ）。</li><li><strong>オブジェクト</strong> → <strong>3D 図形</strong> → <strong>拾うコイン</strong> を何回か。<strong>Blueprint</strong> で：<strong>オブジェクトがタグに触れた場合</strong>（オブジェクト <strong>騎士</strong>、タグ <strong>piece</strong>）→ <strong>オブジェクトを破壊</strong>（オブジェクト <strong>関係するオブジェクト（タッチしたオブジェクト）</strong>）。</li><li><strong>プレイ</strong>：左にジョイスティック、右にジャンプボタン。ほかの場所に指をおくとカメラが回るよ。</li></ol>
+<div class="tip">👉 できあがったゲームをこのシーンからはじめるなら：シーンのリストでもう一度タッチ → <strong>ゲームの最初のシーン</strong>。</div>
+</div>
+<h2 id="deplacer-objet-3d">エディターで 3D のオブジェクトを動かす・回す・大きさを変えるには？</h2>
+<div class="method">
+<ul><li>オブジェクトをタッチすると、画面の下にバーが出るよ：<strong>ドラッグ</strong>（地面にそって）、<strong>高さ</strong>（上、下）、<strong>回転</strong>、<strong>サイズ</strong>、<strong>地面へ</strong>（地面にもどす）、<strong>コピー</strong>。</li><li>どうぐをオンにして、画面のどこでもいいから指をすべらせてね：オブジェクトがついてくるよ。<strong>回転</strong> なら、<strong>15° 刻み</strong> ボタンで少しずつ回るよ。</li><li>ぴったりの数はインスペクターにあるよ：<strong>位置（cm）</strong>、<strong>回転（度）</strong>、<strong>サイズ</strong>。100 cm = 1 メートル。Y = 高さ。</li><li>どうぐなしなら：何もない場所に指 1 本でシーンのまわりを回る、指 2 本でズームと画面の移動。いくつものオブジェクトをいっぺんに：<strong>選ぶ</strong> ボタン。</li></ul>
+</div>
+<h2 id="decor-en-blocs">ブロックで景色を作るには？</h2>
+<div class="method">
+<ol><li><strong>オブジェクト</strong> → <strong>3D 図形</strong> → <strong>ブロックの背景</strong>：16 × 16 の草のゆかが、もうあるよ。</li><li>インスペクターで <strong>組み立てる…</strong> をタッチしてね：<strong>ブロックの背景を組み立てる</strong> ウィンドウに、上から見たゆかと 3D の見本が出るよ。</li><li><strong>ブロック</strong> でブロックをえらんで（草、土、石、木、坂、階段）、どうぐをえらんでね：<strong>置く</strong>、<strong>四角形</strong>、<strong>ぬりつぶし</strong>、<strong>消しゴム</strong>、<strong>スポイト</strong>。マスをタッチしてね。</li><li><strong>−</strong> と <strong>+</strong> でゆかの高さを変えるよ：1 だん上がると、かべ、とう、橋が作れるよ。</li><li><strong>新しいブロック…</strong>：自分の形（<strong>立方体</strong>、<strong>ハーフブロック</strong>、<strong>坂</strong>、<strong>階段</strong>）とその <strong>素材</strong>、または <strong>または 3D ライブラリのモデル</strong>。<strong>背景の大きさ</strong>：たての列、よこの列、だんの数。</li></ol>
+<div class="tip">👉 ぜんぶかたいよ：主人公はその上を歩いて、坂や階段をのぼれるよ。</div>
+</div>
+<h2 id="terrain-collines">丘のある地面を作るには？</h2>
+<div class="method">
+<ul><li><strong>リソース</strong> パネル、<strong>オブジェクト</strong> タブ、<strong>図形</strong> のなかま → <strong>地形</strong>：丘のある 40 m の草の地面だよ。（<strong>オブジェクト</strong> ウィンドウにはないよ。）</li><li>インスペクターの <strong>起伏</strong> の部分：<strong>丘の高さ（m）</strong>（0 = まったく平ら）、<strong>丘の大きさ</strong>（<strong>小さい</strong>、<strong>中くらい</strong>、<strong>大きい</strong>）、<strong>地形の大きさ（m）</strong>。<strong>ランダムな新しい形</strong> でべつの丘ができるよ。</li><li><strong>素材</strong> の部分：<strong>草</strong>、<strong>砂</strong>、<strong>雪</strong>、<strong>土</strong>… 主人公、てき、車は丘をのぼったりおりたりするよ。</li><li>同じなかまに：<strong>坂</strong>、<strong>階段</strong>、<strong>水</strong>。</li></ul>
+</div>
+<h2 id="importer-modele-3d">3D モデル（.glb、.fbx、.obj）をとりこむには？</h2>
+<div class="method">
+<ul><li><strong>オブジェクト</strong> → <strong>3D モデル</strong> → <strong>3Dモデルをインポート</strong> → <strong>追加</strong>：<strong>3D モデル</strong> ウィンドウが <strong>マイモデル</strong> で開くよ。<strong>読み込む</strong> をタッチして、タブレットのファイルをえらんでね。</li><li>いちばんいいのは <strong>.glb</strong> だよ（テクスチャも入った 1 つのファイル）。これも使えるよ：.gltf、.fbx、.obj、またはモデルとテクスチャが入った <strong>.zip</strong>。</li><li>モデルは <strong>マイモデル</strong> に入るよ：タッチするとシーンにおけるよ。<strong>リソース</strong> → <strong>オブジェクト</strong> → <strong>マイモデル</strong> にもあるよ。</li><li>いちばん大きくて 40 MB。モデルがとてもこまかいと、Yop2D が教えてくれるよ：キャラクターなら、三角形 5,000 から 30,000 くらいがいいよ。</li><li>キャラクターが横向きやうしろ向きに歩く？インスペクターの <strong>モデルの正面</strong> の行：<strong>左</strong>、<strong>右</strong>、<strong>うしろへ</strong> をためしてね。</li></ul>
+</div>
+<h2 id="animer-modele-importe">とりこんだ 3D キャラクターを動かすには？</h2>
+<div class="method">
+<ol><li>モデルをとりこんでおいてね（上の質問）。タッチすると：インスペクターの <strong>アニメーション</strong> の行に、アニメーションがいくつあるか出るよ。アニメーションのないモデルは動かないよ。</li><li><strong>アニメーション</strong> をタッチすると、<strong>モデルのアニメーション</strong> ウィンドウが開くよ。それぞれのとき（<strong>待機（止まっている）</strong>、<strong>歩く</strong>、<strong>走る</strong>、<strong>ジャンプ（踏み切り）</strong>、<strong>空中</strong>、<strong>着地</strong>、<strong>攻撃</strong>）に、モデルのアニメーションを 1 つ、または <strong>なし</strong> か <strong>自動</strong> をえらんでね（Yop2D が英語の名前から見つけるよ：idle、walk、run、jump…）。</li><li>動き方をつけてね（<strong>ふるまい</strong> の部分、<strong>動き方</strong> の行）：<strong>三人称キャラクター</strong>、<strong>主人公を追いかける敵</strong>… そうすると、歩く、走る、ジャンプするときに、ひとりでちょうどいいアニメーションになるよ。</li><li>決まったときのアニメーション（手をふる、おどる、こうげき）：<strong>モデルのアニメーションを再生（3D）</strong> ノード。先に <strong>オブジェクト</strong> をえらんで、それからリストの <strong>アニメーション</strong>。くりかえすなら <strong>くり返し</strong>。くりかえさないなら、おわったらいつものアニメーションにもどるよ。</li></ol>
+</div>
+<h2 id="choisir-camera">カメラをえらぶには：主人公のうしろ、主人公の目、上から？</h2>
+<div class="method">
+<ul><li>⚙ <strong>シーン</strong>（インスペクターのいちばん上）→ <strong>主人公のカメラ</strong> の部分：<strong>主人公の後ろ</strong>（うしろから）、<strong>主人公の目線</strong>（主人公の目で）、<strong>見下ろし</strong>。<strong>きょり</strong>：0 = 主人公の大きさに合わせる。</li><li>これは、シーンに<strong>主人公</strong>（<strong>三人称キャラクター</strong> か <strong>乗り物（車、カート… ジョイスティックで運転）</strong>）がいるときだけ使えるよ。主人公がいないと、ゲームはエディターの見え方のままだよ：<strong>表示</strong> → <strong>このビューをゲームで使う</strong>。</li><li>ゲーム中に：<strong>主人公の 3D カメラ</strong> ノード（たとえば、家に入ったら主人公の目で）。ほかのカメラ：<strong>オブジェクトを追うカメラ（3D）</strong>、<strong>自由なカメラ（3D）</strong>。</li></ul>
+</div>
+<h2 id="boutons-sauter-courir-action">3D でジャンプ、走る、アクションのボタンを入れるには？</h2>
+<div class="method">
+<ul><li>⚙ <strong>シーン</strong> → <strong>主人公の操作</strong> の部分、<strong>おまかせ</strong> をえらんでね：ゲーム中に Yop2D がジョイスティックとボタンをおいてくれるよ。</li><li><strong>ジャンプボタン</strong>（もうチェックしてあるよ）、<strong>アクションボタン（攻撃・会話・開ける…）</strong>、<strong>ダッシュボタン（長押し）</strong> にチェックしてね。<strong>ジョイスティックの大きさ</strong>、<strong>ボタンの大きさ</strong>、<strong>ジョイスティック右（左利き）</strong>、<strong>透明度</strong> も決めてね。</li><li>アクションボタンは Blueprint の <strong>アクションボタンを押したとき</strong> イベントをはじめるよ。アニメーションもえらべるよ：<strong>攻撃（剣、パンチ）</strong>、<strong>呪文を唱える</strong>、<strong>アニメーションなし</strong>。</li><li>自分のボタンなら：<strong>自分の HUD</strong> をえらんでね。HUD シーンに <strong>ジョイスティック</strong> とボタンをおいて、ボタンに Jump、Run、Action という名前をつけてね。</li></ul>
+</div>
+<h2 id="ciel-heure-brouillard">空、時間、きりを変えるには？</h2>
+<div class="method">
+<ul><li>⚙ <strong>シーン</strong> → <strong>3Dシーンの設定</strong>：となりのシーンがその場で変わるよ。</li><li><strong>時間帯</strong>：<strong>朝</strong>、<strong>昼</strong>、<strong>夕方</strong>、<strong>夜</strong> で、太陽、光、空がいっぺんに決まるよ。好きなら、そのあと <strong>太陽</strong> と <strong>環境光</strong> を変えてね。</li><li><strong>空</strong>：<strong>グラデーションの空</strong>、<strong>単色</strong>、<strong>画像</strong>（はばが高さの 2 ばいの画像。パノラマ写真みたいなもの）。</li><li><strong>霧</strong>：<strong>太さ</strong>（0 % = なし）と <strong>霧の色</strong>。</li><li>ゲーム中に：<strong>3D の雰囲気</strong> ノード（主人公が森に入ると夜になる）。</li></ul>
+</div>
+<h2 id="mini-carte">ミニマップを入れるには？</h2>
+<div class="method">
+<ul><li>⚙ <strong>シーン</strong> → <strong>ミニマップ</strong> の部分：<strong>左上</strong> か <strong>右上</strong>（なくすなら <strong>なし</strong>）。</li><li>ゲーム中、上から見た小さな丸い地図に、主人公のまわり 25 m が出るよ：景色ははい色、てきは赤、コインは黄色、チェックポイントは青。</li><li>出るのはゲーム中だけで、エディターでは出ないよ。</li></ul>
+</div>
+<h2 id="ramasser-3d">3D でコインをひろうには？</h2>
+<div class="method">
+<ol><li><strong>オブジェクト</strong> → <strong>3D 図形</strong> → <strong>拾うコイン</strong>：回る金のコインで、すりぬけられて、タグ <strong>piece</strong> がついているよ。いくつかおいてね（下のバーの <strong>コピー</strong>）。</li><li>Blueprint：<strong>オブジェクトがタグに触れた場合</strong>：オブジェクト = 主人公（たとえば <strong>騎士</strong>）、<strong>タグ（触れるオブジェクトの種類）</strong> <strong>piece</strong>。</li><li>→ <strong>オブジェクトを破壊</strong>：オブジェクト <strong>関係するオブジェクト（タッチしたオブジェクト）</strong> → <strong>変数に加算</strong>：変数 <strong>score</strong>、1。</li></ol>
+<div class="tip">👉 <strong>score</strong> 変数は <strong>ゲームの変数</strong> で作るよ：<a href="../ja/faire-variable.html">変数を作って使う</a> を見てね。見せるなら、下の HUD の質問を見てね。</div>
+</div>
+<h2 id="ennemi-3d">見回りしてこうげきする 3D のてきを作るには？</h2>
+<div class="method">
+<ul><li><strong>オブジェクト</strong> → <strong>3D モデル</strong> → <strong>スケルトンの敵</strong>：見回りをして、主人公を見つけると走ってきて、近くでこうげきするよ。タグ <strong>ennemi</strong> はもうついているよ。</li><li>インスペクターの <strong>ふるまい</strong> の部分：<strong>速さ（メートル毎秒）</strong>、<strong>主人公が見える距離（メートル、0 = 常に）</strong>、<strong>攻撃する距離（m、0 = しない）</strong>、<strong>攻撃の間隔（秒）</strong>、<strong>見回りの長さ（メートル、0 = その場にいる）</strong>。てきは向いている方向に歩くよ：<strong>回転（度）</strong> の 2 つ目の数（Y）を変えてね。</li><li>こうげきすると、<strong>敵が攻撃したとき</strong> イベントがはじまるよ：<strong>変数に加算</strong>（ライフ、-1）につなげてね。</li><li>どのモデルでもてきにできるよ：<strong>動き方</strong> → <strong>主人公を追いかける敵</strong>、または <strong>見回りする敵（行ったり来たり）</strong>（まっすぐ行ったり来たりで、追いかけない）。</li></ul>
+</div>
+<h2 id="tomber-dans-le-vide">主人公があなに落ちないようにするには（落ちるようにするには）？</h2>
+<div class="method">
+<ul><li>さいしょ、3D シーンにはどこにでも見えないゆかがあるよ：地面がなくても、ぜったいに落ちないよ。</li><li>あなのあるゲームなら：⚙ <strong>シーン</strong> → <strong>地面</strong> の部分 → <strong>地面の外は空中</strong>。地面から出た主人公は落ちるよ。<strong>どこでも見えない地面</strong> で見えないゆかがもどるよ。</li><li>主人公は、さいごにさわった <strong>チェックポイント</strong>（<strong>リソース</strong> → <strong>オブジェクト</strong> → <strong>図形</strong> → <strong>チェックポイント</strong>）にもどるよ。なければスタートの場所にもどるよ。</li><li>落ちるたびに、<strong>主人公が落ちたとき</strong> イベントがはじまるよ：<strong>変数に加算</strong>（ライフ、-1）につなげてね。</li></ul>
+</div>
+<h2 id="hud-3d">3D ゲームにスコアやライフ（HUD）を見せるには？</h2>
+<div class="method">
+<ol><li><strong>リソース</strong> パネルの <strong>シーン</strong> の部分：<strong>新しいシーン</strong> → <strong>2D シーン</strong>、名前は <strong>HUD</strong>。文字（<strong>オブジェクト</strong> → <strong>テキスト</strong> → <strong>テキスト</strong>）を入れて、名前を <strong>score_label</strong> にしてね。</li><li>HUD の Blueprint：<strong>変数が変更された時</strong>（変数 <strong>score</strong>）→ <strong>テキストを変更</strong>：オブジェクト <strong>score_label</strong>、<code>=score</code>。</li><li>3D シーンの Blueprint：<strong>起動時</strong> → <strong>HUDを開く</strong>：シーン <strong>HUD</strong>。</li><li><strong>プレイ</strong>：HUD が 3D の上に出て、点をとるたびに文字が変わるよ。</li></ol>
+<div class="tip">👉 HUD なしで、3D キャラクターの上に体力バーを出すなら：インスペクターの <strong>体力</strong> の部分、<strong>頭上（ゲーム中）</strong> → <strong>体力バー</strong>。</div>
+</div>
+<h2 id="lumieres-3d">ランプ、たいまつ、スポットライトを入れるには？</h2>
+<div class="method">
+<ul><li><strong>リソース</strong> パネル、<strong>オブジェクト</strong> タブ、<strong>ライト</strong> のなかま：<strong>ランプ</strong>（丸い光）、<strong>たいまつ</strong>（ほのお）、<strong>スポットライト</strong>（光のコーン）。</li><li>インスペクターの <strong>ライト</strong> の部分：<strong>種類</strong>、<strong>強さ（%）</strong>、<strong>届く距離（m）</strong>、<strong>炎のようにゆらめく</strong>。もっと上に、その <strong>色</strong>。</li><li>光は夜のほうがよく見えるよ：⚙ <strong>シーン</strong> → <strong>時間帯</strong> → <strong>夜</strong>。スポットライトは下をてらすよ：回してね（<strong>回転（度）</strong>、X か Z）。近くにおく光は 8 つまでにしてね。</li><li>ゲーム中に：<strong>ライトを調整（3D）</strong> ノード：<strong>つける</strong>、<strong>消す</strong>、色、強さ、とどく長さ。時間をつけるとなめらかに変わるよ。</li></ul>
+</div>
+<h2 id="matiere-3d">オブジェクトのそざい（草、木、金属、水）を変えるには？</h2>
+<div class="method">
+<ul><li>形（立方体、ボール、ゆか、坂、地面…）をタッチ：インスペクターの <strong>素材</strong> の部分：<strong>単色</strong>、<strong>草</strong>、<strong>石</strong>、<strong>砂</strong>、<strong>木</strong>、<strong>レンガ</strong>、<strong>土</strong>、<strong>雪</strong>、<strong>金属</strong>。<strong>模様の大きさ（m）</strong> でもようを大きくしたり、こまかくしたりできるよ。</li><li><strong>光る（まわりを照らす）</strong>：まほうの玉、クリスタル、ランプに。</li><li>水はべつのオブジェクトだよ：<strong>リソース</strong> → <strong>オブジェクト</strong> → <strong>図形</strong> → <strong>水</strong>（すきとおって、なみがある面。中では主人公がゆっくり動くよ）。</li><li>ゲーム中や、とりこんだモデルには：<strong>オブジェクトの材質（3D）</strong> ノード（ぴかぴか、つやなし、金属、自分で光る）。</li></ul>
+</div>
+<h2 id="epee-dans-la-main">キャラクターの手に剣を持たせるには？</h2>
+<div class="method">
+<ol><li>剣をシーンにおいてね（とりこんだモデル、またはのばした <strong>円柱</strong> みたいなかんたんな形）。持つ向きになるように、エディターで回してね。</li><li>Blueprint：<strong>起動時</strong> → <strong>手に持たせる（3D）</strong>：オブジェクト = 剣、<strong>オブジェクト B</strong> = キャラクター（動く 3D モデル）、<strong>やり方</strong>：<strong>持たせる</strong>、<strong>どこ</strong>：<strong>右手</strong>。</li><li>剣はキャラクターの動きにぜんぶついていくよ。ほかの場所：<strong>左手</strong>、<strong>頭</strong>（ぼうし）、<strong>せなか</strong>（かばん）、<strong>右足</strong>、<strong>左足</strong>。</li><li>はなすなら：同じノードで <strong>やり方</strong>：<strong>はなす</strong>。手が見つからないなら：<strong>骨の正しい名前（なくてもよい）</strong> にほねの名前を書いてね。</li></ol>
+</div>
+<h2 id="camera-cinema">映画みたいなカメラ（みじかいムービー）を作るには？</h2>
+<div class="method">
+<ul><li><strong>シネマカメラ（3D）</strong> ノード：<strong>オブジェクト</strong> = 見せたいもの（開くドア、やってくるボス）、<strong>時間（秒）</strong>、<strong>距離（m）</strong>、<strong>高さ（m）</strong>。そのあと、カメラはひとりで主人公にもどるよ。</li><li><strong>主人公は待つ</strong> = はい：そのあいだ、プレイヤーは動けないよ。つぎのノードは、そのあとにはじまるよ。</li><li>れい：主人公がレバーにさわる → <strong>なめらかに動かす（3D）</strong>（ドアが上がる）→ ドアに <strong>シネマカメラ（3D）</strong>。</li><li>いくつものカット：<strong>オブジェクトの場所にカメラ（3D）</strong>（かくした小さなオブジェクトがカメラになる）か <strong>自由なカメラ（3D）</strong>。そのあと <strong>主人公の 3D カメラ</strong> で、カメラを主人公にもどすよ。</li></ul>
+</div>
+<h2 id="devant-un-objet">オブジェクトの前に何があるか（主人公が見えているか）を知るには？</h2>
+<div class="method">
+<ul><li><strong>光線：前に何がある？（3D）</strong>：見えない光線がオブジェクトから出て（<strong>方向</strong>：<strong>前へ</strong>、<strong>うしろへ</strong>、<strong>左</strong>、<strong>右</strong>、<strong>上</strong>、<strong>下</strong>）、<strong>とどく距離（メートル）</strong> までとどくよ。<strong>何かに当たる</strong> の出口：あたったオブジェクトが、かかわったオブジェクトになるよ。あたらなければ <strong>なし</strong>。</li><li><strong>このタグのオブジェクトだけ（空 = すべて）</strong>：ほかのオブジェクトは気にしないよ（前にかべがある？レーザーのたま？）。</li><li><strong>オブジェクトがべつのものを見たら（3D）</strong>：オブジェクトに <strong>オブジェクト B</strong> が見えている？じゅうぶん近くて、<strong>見える範囲（度、360 = まわりぜんぶ）</strong> の中で、かべのうしろにかくれていない（<strong>かべで見えなくなる</strong>）。出口は <strong>見える</strong> / <strong>見えない</strong>。</li><li>ずっとしらべるなら <strong>毎フレーム</strong> のあとにおいてね（けいほうを鳴らす見はり）。まわりのオブジェクトぜんぶなら：<strong>近くのオブジェクトそれぞれに（3D）</strong>。</li></ul>
+</div>
+<h2 id="jeu-de-voiture">3D の車のゲームを作るには？</h2>
+<div class="method">
+<ul><li>いちばんかんたんなのは：<strong>リソース</strong> → <strong>オブジェクト</strong> → <strong>キャラクター</strong> → <strong>車</strong>。まだ主人公がいなければ、主人公になるよ：ジョイスティック上 = はやくなる、下 = ブレーキ、それからバック、左 / 右 = 曲がる。カメラは車のうしろにさがるよ。</li><li>インスペクター：<strong>最高速度（m/秒）</strong> と <strong>ハンドリング（%）</strong>。自分の車のモデルなら：<strong>動き方</strong> → <strong>乗り物（車、カート… ジョイスティックで運転）</strong>。</li><li>丘のある <strong>地形</strong>、<strong>落ちる箱</strong> と <strong>はずむボール</strong> をいくつか入れてね：車がおしていくよ。</li><li>開いてみるれい：さいしょの画面 → <strong>ゲームのサンプル</strong> → <strong>車でスラローム</strong>、<strong>丘でレース</strong>。</li><li>ほかのものを動かすなら（ビー玉、うちゅうせん）：<strong>ジョイスティックで動かす（3D）</strong> と <strong>オブジェクトを追うカメラ（3D）</strong>、HUD に <strong>ジョイスティック</strong> をおいてね。</li></ul>
+</div>
+<h2 id="jeu-3d-fluide">小さなスマホで 3D ゲームをなめらかにするには？</h2>
+<div class="method">
+<ul><li>⚙ <strong>シーン</strong> → <strong>画質レベル</strong>：<strong>低</strong>（新しい 3D シーンはみんなさいしょはこれ）。それと：<strong>影</strong> <strong>なし</strong>、<strong>描画距離</strong> <strong>近い</strong>、<strong>ライト</strong> <strong>シンプル（速い）</strong>。</li><li><strong>画質</strong> の部分：<strong>毎秒 30 フレームに制限</strong> にチェックして（もっと安定して、スマホがあつくなりにくい）、<strong>画像の細かさ</strong> を下げてね。</li><li><strong>メニュー</strong> → <strong>ゲームの設定</strong> → <strong>3D 画質</strong>：<strong>自動</strong> は、プレイヤーのきかいがついていけないときだけ、くっきりさを下げるよ。<strong>プレイヤーの ⚙ ボタン（3D シーン）</strong>：プレイヤーが自分で <strong>低</strong>、<strong>ふつう</strong>、<strong>高</strong> をえらぶよ。</li><li>オブジェクトや動くキャラクターを少なく、モデルをかんたんにしてね。3D エディターの <strong>負荷</strong> メーターで、シーンがきかいに重すぎないかわかるよ（緑、オレンジ、赤）：タッチするとアドバイスが出るよ。</li></ul>
+</div>
+<div class="tip">👉 思ったとおりに動かない？<a href="../ja/depannage.html">ゲームが動かない</a> と <a href="../ja/ou-trouver.html">どこにあるの？</a> を見てね。</div>
+
+<div class="nav">
+<a href="../ja/questions-physique.html">← 物理</a>
+<a href="../ja/questions-histoires.html">次のガイド： 物語と会話 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D、Android 向けの無料・コード不要の 2D ゲームエンジン · <a href="../../ja/index.html">公式サイト</a> · <a href="../../noeuds/ja.html">ノードリファレンス</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于角色和操作的问题 | Yop2D Next</title>
+<meta name="description" content="摇杆、动作按钮、奔跑、二段跳、两个玩家、手柄、分块的角色、会说话的头像、存档点、蹦床：Yop2D Next 的回答。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-personnage.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-personnage.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-personnage.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-personnage.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-personnage.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-personnage.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-personnage.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-personnage.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-personnage.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-personnage.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-personnage.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "关于角色和操作的问题",
+ "description": "摇杆、动作按钮、奔跑、二段跳、两个玩家、手柄、分块的角色、会说话的头像、存档点、蹦床：Yop2D Next 的回答。",
+ "inLanguage": "zh",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../zh/index.html">← Yop2D</a>
+<h1>关于角色和操作的问题</h1>
+<p>新手教程 · 无需代码</p>
+<p class="langues"><a href="../questions-personnage.html" hreflang="fr">Français</a> · <a href="../en/questions-personnage.html" hreflang="en">English</a> · <a href="../es/questions-personnage.html" hreflang="es">Español</a> · <a href="../de/questions-personnage.html" hreflang="de">Deutsch</a> · <a href="../it/questions-personnage.html" hreflang="it">Italiano</a> · <a href="../pt/questions-personnage.html" hreflang="pt">Português</a> · <a href="../ru/questions-personnage.html" hreflang="ru">Русский</a> · <strong>中文</strong> · <a href="../ja/questions-personnage.html" hreflang="ja">日本語</a> · <a href="../ar/questions-personnage.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 Yop2D Next，即 Yop2D 新的 2D + 3D 版本（即将推出）。按钮和节点的名称以 Yop2D Next 为准。</p>
+<p>🔍 <a href="comment-faire.html">怎么做？所有简短教程，可搜索</a></p>
+<p>你的主角、屏幕上的操作按钮和它的动作：这里是大家最常问的问题。主角的设置在 <strong>⚙ 物体行为</strong> 里（请看 <a href="../zh/questions-comportement.html">关于行为的问题</a>）。</p>
+<div class="tip">👉 有看不懂的词？请看 <a href="../zh/glossaire.html">Yop2D 词汇表</a>。</div>
+<h2 id="ajouter-joystick">怎样加一个摇杆？</h2>
+<div class="method">
+<ul><li><strong>对象</strong> 按钮（+）→ <strong>交互</strong> → <strong>摇杆</strong>，然后点 <strong>添加</strong>。把它放在屏幕左下角。</li><li>你的主角必须是 <strong>平台角色</strong> 或 <strong>俯视角色</strong>，并且 <strong>操控</strong> 设为 <strong>摇杆</strong>：它会自己跟着摇杆走，不需要节点。</li><li>在 3D 里，<strong>第三人称角色</strong> 屏幕上已经有自己的摇杆了。别的 3D 对象：用 <strong>用摇杆移动（3D）</strong> 节点。</li><li>给你自己的节点用：<strong>如果摇杆</strong>，或者公式 <code>=joystick.x</code> 和 <code>=joystick.y</code>（在 -1 到 1 之间）。</li></ul>
+</div>
+<h2 id="bouton-action">怎样加一个动作按钮（射击、跳跃）？</h2>
+<div class="method">
+<ul><li><strong>对象</strong> → <strong>交互</strong> → <strong>动作按钮</strong>：一个圆按钮，就像手柄上的一样。给它起个名字，比如 <strong>shoot</strong>。</li><li>在 <strong>Blueprint</strong> 里：<strong>点击对象时</strong>（对象 <strong>shoot</strong>）→ 你想做的事：<strong>发射对象</strong>、<strong>播放音效</strong>……</li><li>想让手指按着就一直射击：<strong>按住物体</strong> → <strong>冷却</strong>（0.3 秒）→ <strong>发射对象</strong>。</li><li>跳跃不需要节点：<a href="../zh/faire-sauter-bouton.html">用按钮跳跃</a>。射击：<a href="../zh/faire-tirer.html">发射子弹</a>。</li></ul>
+</div>
+<h2 id="courir">怎样让主角在按住按钮时奔跑？</h2>
+<div class="method">
+<ol><li>放一个 <strong>动作按钮</strong>，起名叫 <strong>run</strong>。</li><li><strong>按住物体</strong>（run）→ <strong>改变行为</strong>（你的主角，<strong>速度</strong>：<strong>快</strong>）。</li><li><strong>点击结束</strong> → <strong>改变行为</strong>（你的主角，<strong>速度</strong>：<strong>普通</strong>）：手指一松开，它就又开始走路。</li><li>想要更细的速度（泥地、奖励）：用 <strong>⚙ 物体行为</strong> 里的 <strong>速度跟随变量（百分比）</strong>。</li></ol>
+</div>
+<h2 id="double-saut">怎样做二段跳？</h2>
+<div class="method">
+<ol><li>主角（<strong>hero</strong>）：<strong>平台角色</strong>，在 <strong>跳跃按钮</strong> 里放一个 <strong>jump</strong> 按钮（请看 <a href="../zh/faire-sauter-bouton.html">用按钮跳跃</a>）。这个设置负责第一次跳。</li><li>创建一个 <strong>jumps</strong> 变量：<strong>整数</strong>，初始值 0。</li><li><strong>点击对象时</strong>（jump）→ <strong>如果在地面</strong>（hero）→ 假的出口 → <strong>如果变量…</strong>（jumps 等于 0）→ 真的出口 → <strong>冲力（跳跃）</strong>（hero，-15）→ <strong>修改变量</strong>（jumps = 1）。</li><li><strong>每帧</strong> → <strong>如果在地面</strong>（hero）→ 真的出口 → <strong>修改变量</strong>（jumps = 0）：回到地面后，它又可以跳两次了。</li></ol>
+</div>
+<h2 id="deux-joueurs">两个玩家怎样在同一台平板上玩？</h2>
+<div class="method">
+<ul><li>主角 1：<strong>操控</strong> 设为 <strong>摇杆</strong>，屏幕左边放一个 <strong>摇杆</strong>。</li><li>主角 2：<strong>操控</strong> 设为 <strong>按钮</strong>，按钮放在右边：<strong>左按钮</strong>、<strong>右按钮</strong>、<strong>跳跃按钮</strong>……</li><li>每个玩家把手指放在自己那一边：同时用好几根手指也可以。</li><li>Yop2D Next 现在还不能把第二个摇杆连到第二个主角上：设为 <strong>摇杆</strong> 的主角都会跟着第一个摇杆走。</li></ul>
+</div>
+<h2 id="manette">怎样用手柄玩？</h2>
+<div class="method">
+<ul><li>连上手柄（USB 线或蓝牙）：什么都不用设置，马上就能用，2D 和 3D 都可以。</li><li>左摇杆或方向键的作用和屏幕上的摇杆一样：设为 <strong>摇杆</strong> 的主角会跟着它们走。</li><li>A 键 = 跳，B 键 = 动作，X 键 = 跑：它们就像手指按在你游戏里名字以 <strong>jump</strong>（或 saut）、<strong>action</strong>、<strong>run</strong>（或 courir）开头的按钮上。B 键也会启动 <strong>按动作按钮时</strong> 事件。</li><li>在 3D 里，右摇杆用来转动摄像机。</li></ul>
+</div>
+<h2 id="personnage-morceaux">怎样做一个分块的、会走路的角色？</h2>
+<div class="method">
+<ol><li><strong>对象</strong> → <strong>工具</strong> → <strong>角色工坊</strong>。</li><li><strong>新建：裁切我的图片（只有一张图）</strong>（一个从侧面看的角色），或者 <strong>新建：我已有部件（每个部件一张图）</strong>。</li><li>用手指把各个部分剪出来（头、身体、手臂、腿），然后把圆圈放在关节上：<strong>帮我放好</strong> 会帮你放好。</li><li><strong>3 动画</strong>：勾选你想要的 <strong>现成动作</strong>（走路、跳跃、攻击……）。</li><li><strong>4 游戏中</strong>：<strong>放到场景中</strong>（它会实时动起来），或者 <strong>生成动画</strong>：做出 <strong>平台角色</strong> 能自己认出来的动画。</li></ol>
+</div>
+<h2 id="portrait">怎样做一个会说话、会眨眼的头像？</h2>
+<div class="method">
+<ol><li><strong>对象</strong> → <strong>工具</strong> → <strong>动态肖像</strong> → <strong>新肖像（一张正面角色的图片）</strong>。</li><li><strong>1 面部</strong>：沿着头、眼睛和嘴巴画一圈（或者点 <strong>帮我找</strong>）。<strong>2 表情</strong>：用 <strong>新表情</strong> 加上开心、难过……</li><li><strong>4 游戏中</strong> → <strong>放到场景中</strong>：它会自己眨眼、歪头和呼吸。</li><li>节点：<strong>让它说话（肖像）</strong>（嘴巴在你选的时间里动），<strong>更换表情（肖像）</strong>，<strong>歪头（肖像）</strong>。用 <strong>说一句话</strong> 时，嘴巴已经会自己动了。</li></ol>
+</div>
+<h2 id="regarder-viser">怎样让角色看着或瞄准某个东西？</h2>
+<div class="method">
+<ul><li>给用 <strong>角色工坊</strong> 做的、放在场景里的角色用（不是普通图片）。</li><li><strong>看向（角色）</strong>：它会把头转向手指或某个对象（<strong>对象 B</strong>），一边走一边转。</li><li><strong>用手臂瞄准（角色）</strong>：它会把前面的手臂指向手指或那个对象，用来射击或指东西。把“开”设为否就停下来。</li><li>普通图片的话，会整个对象一起转：用 <strong>朝向</strong>（一个瞄准玩家的炮塔）。</li></ul>
+</div>
+<h2 id="au-sol-en-mouvement">怎样知道主角是在地上还是在动？</h2>
+<div class="method">
+<ul><li><strong>如果在地面</strong>：对象站在地面上（<strong>地面 / 墙</strong>、平台）时走真的出口，在空中时走假的出口。3D 里也能用。</li><li><strong>如果在移动</strong>：如果对象从上一帧以来动过了，就是真。</li><li>把它们放在 <strong>每帧</strong> 后面，或者点击之后：只在地上才能跳，只在走路时才有脚步声……</li></ul>
+</div>
+<h2 id="checkpoint">怎样让主角回到最后一面旗子那里（存档点）？</h2>
+<div class="method">
+<ol><li>你的主角名叫 <strong>heros</strong>。创建 2 个变量 <strong>posx</strong> 和 <strong>posy</strong>（<strong>小数</strong>）。</li><li><strong>启动时</strong> → <strong>修改变量</strong>（posx，<code>=heros.x</code>）→ <strong>修改变量</strong>（posy，<code>=heros.y</code>）。</li><li>一面带 <strong>flag</strong> 标签的旗子：<strong>如果对象碰到标签</strong>（heros，flag）→ 同样的两个 <strong>修改变量</strong>。</li><li>在关卡最下面放一个 <strong>区域</strong>，带 <strong>void</strong> 标签：<strong>如果对象碰到标签</strong>（heros，void）→ <strong>移动对象</strong>（heros，X <code>=posx</code>，Y <code>=posy</code>）。</li><li>在 3D 里已经做好了：放一个 <strong>检查点</strong>（<strong>物体</strong> 面板 → <strong>形状</strong>），然后在 <strong>3D 场景设置</strong> 里选 <strong>地面外是虚空</strong>。主角掉下去会自己回到那里，并且会启动 <strong>主角掉落时</strong>。</li></ol>
+</div>
+<h2 id="trampoline">怎样做一个把主角弹得很高的蹦床？</h2>
+<div class="method">
+<ul><li>放好蹦床，给它 <strong>trampoline</strong> 标签和 <strong>地面 / 墙</strong> 行为：主角会落在上面。</li><li><strong>如果对象碰到标签</strong>（hero，trampoline）→ <strong>冲力（跳跃）</strong>（hero，-28）。</li><li>负数是往上：数字越大，跳得越高（<strong>中</strong> 的跳跃大约是 -18）。</li><li>想只在主角掉到上面时才弹：把同一个节点的 <strong>被碰到的一侧</strong> 设置设为下面。</li></ul>
+</div>
+<div class="tip">👉 已经一步一步讲过的：<a href="../zh/faire-sauter-bouton.html">用按钮跳跃</a>、<a href="../zh/faire-hauteur-saut.html">改变跳跃高度</a>、<a href="../zh/faire-animations.html">跟着动作变的动画</a>、<a href="../zh/faire-camera.html">跟着主角的摄像机</a>、<a href="../zh/faire-vue-dessus.html">俯视视角的游戏</a>、<a href="../zh/faire-chute.html">会掉下来的对象</a>。</div>
+
+<div class="nav">
+<a href="../zh/questions-comportement.html">← 关于行为（⚙）的问题</a>
+<a href="../zh/questions-ennemis.html">下一篇： 敌人和战斗 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D，免费、无需代码的 Android 2D 游戏引擎 · <a href="../../zh/index.html">官方网站</a> · <a href="../../noeuds/zh.html">节点参考</a></p>
+</footer>
+</body>
+</html>

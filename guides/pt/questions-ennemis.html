@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perguntas sobre inimigos e lutas | Yop2D Next</title>
+<meta name="description" content="Perder uma vida, pular em um inimigo, inimigos que atiram, fogem ou seguem um caminho, mísseis guiados, um chefão, luta, tower defense: respostas no Yop2D Next.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-ennemis.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-ennemis.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-ennemis.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-ennemis.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-ennemis.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-ennemis.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-ennemis.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-ennemis.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-ennemis.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-ennemis.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-ennemis.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Perguntas sobre inimigos e lutas",
+ "description": "Perder uma vida, pular em um inimigo, inimigos que atiram, fogem ou seguem um caminho, mísseis guiados, um chefão, luta, tower defense: respostas no Yop2D Next.",
+ "inLanguage": "pt",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../pt/index.html">← Yop2D</a>
+<h1>Perguntas sobre inimigos e lutas</h1>
+<p>Guia para iniciantes · sem código</p>
+<p class="langues"><a href="../questions-ennemis.html" hreflang="fr">Français</a> · <a href="../en/questions-ennemis.html" hreflang="en">English</a> · <a href="../es/questions-ennemis.html" hreflang="es">Español</a> · <a href="../de/questions-ennemis.html" hreflang="de">Deutsch</a> · <a href="../it/questions-ennemis.html" hreflang="it">Italiano</a> · <strong>Português</strong> · <a href="../ru/questions-ennemis.html" hreflang="ru">Русский</a> · <a href="../zh/questions-ennemis.html" hreflang="zh">中文</a> · <a href="../ja/questions-ennemis.html" hreflang="ja">日本語</a> · <a href="../ar/questions-ennemis.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para o Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve). Os nomes dos botões e dos nós são os do Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Como fazer? Todas as fichas curtas, com busca</a></p>
+<p>Respostas curtas para as perguntas sobre <strong>inimigos</strong>, <strong>tiros</strong> e <strong>lutas</strong> no Yop2D Next. Os nomes em <strong>negrito</strong> são os que você vê na tela.</p>
+<div class="tip">👉 Uma palavra que você não entende? Veja <a href="../pt/glossaire.html">As palavras do Yop2D</a>.</div>
+<h2 id="perdre-vie-ennemi">Como perco uma vida quando um inimigo toca no herói?</h2>
+<div class="method">
+<ul><li>Crie uma variável do jogo <strong>lives</strong> (botão <strong>Nova variável</strong>, valor inicial 3) e dê a tag <strong>enemy</strong> aos seus inimigos (linha <strong>Tag (família de objetos)</strong> no Inspetor).</li><li>Nós: <strong>Se o objeto tocar no Tag</strong> (Objeto <strong>hero</strong>, Tag <strong>enemy</strong>) → <strong>Adicionar à Variável</strong> (<strong>lives</strong>, <strong>-1</strong>) → <strong>Piscar</strong> (Objeto <strong>hero</strong>, Duração <strong>1500</strong>).</li><li>Esse evento só dispara uma vez por toque: o herói perde uma vida, não todas, mesmo se ele ficar grudado no inimigo.</li><li>Em 3D, um inimigo que persegue o herói ataca sozinho quando está perto: use o evento <strong>Quando um inimigo ataca</strong>.</li><li>A receita completa, com o texto das vidas e o fim do jogo: <a href="../pt/faire-vies.html">Como ter 3 vidas?</a>.</li></ul>
+</div>
+<h2 id="sauter-sur-ennemi">Como mato um inimigo pulando em cima dele?</h2>
+<div class="method">
+<ol><li>O herói tem o comportamento <strong>Personagem de plataforma</strong>. O inimigo tem a tag <strong>enemy</strong> (por exemplo um inimigo <strong>Patrulha (vai e volta)</strong>).</li><li><strong>Se o objeto tocar no Tag</strong>: Objeto <strong>hero</strong>, Tag <strong>enemy</strong>, <strong>Lado tocado</strong> = “A parte de baixo do objeto (em cima de algo)”. O evento só dispara quando a parte de baixo do herói toca no inimigo.</li><li>Depois: <strong>Destruir Objeto</strong> (Objeto = <strong>O objeto envolvido (o objeto tocado)</strong>, o inimigo esmagado) → <strong>Impulso (salto)</strong> (Objeto <strong>hero</strong>, Força <strong>-12</strong>): o herói quica.</li><li>Para perder uma vida quando o inimigo toca você pelo lado: mais dois <strong>Se o objeto tocar no Tag</strong>, um no lado esquerdo, outro no lado direito. Não “Em qualquer lugar”: senão pular na cabeça dele também custaria uma vida.</li></ol>
+</div>
+<h2 id="ennemi-qui-tire">Como faço um inimigo atirar sozinho?</h2>
+<div class="method">
+<ol><li>O modelo do tiro: um objeto pequeno chamado <strong>enemy_shot</strong>, com a tag <strong>enemy_shot</strong>. Coloque-o fora da tela e desmarque <strong>Visível no jogo</strong>: o Yop2D faz uma cópia dele para cada tiro.</li><li><strong>Ao Iniciar</strong> → <strong>Repetir</strong> (a cada <strong>2</strong> segundos, número de vezes <strong>0</strong> = sem fim).</li><li>Saída “A cada vez” → <strong>Disparar um objeto</strong>: Objeto A <strong>enemy</strong>, <strong>Objeto B</strong> <strong>hero</strong>, Nome do modelo <strong>enemy_shot</strong>, <strong>Direção</strong> “Em direção a um objeto (escolhido em Objeto B)”. O tiro voa na direção do herói.</li><li>Quando o tiro toca no herói: <strong>Se o objeto tocar no Tag</strong> (<strong>hero</strong>, <strong>enemy_shot</strong>) → <strong>Destruir Objeto</strong> (o objeto envolvido: o tiro) → <strong>Adicionar à Variável</strong> (<strong>lives</strong>, <strong>-1</strong>).</li><li>Vários inimigos? Em <strong>Disparar um objeto</strong>, escolha Objeto A “# enemy”: todos os objetos com essa tag atiram. Mais detalhes: <a href="../pt/faire-tirer.html">Como atirar um projétil?</a>.</li></ol>
+</div>
+<h2 id="ennemi-qui-fuit">Como faço um inimigo que foge?</h2>
+<div class="method">
+<ul><li><strong>Ao Iniciar</strong> → <strong>Fugir de um objeto</strong>: Objeto A = quem foge (uma galinha), <strong>Objeto B</strong> = o herói, Velocidade <strong>3</strong>.</li><li>Ela se afasta do herói sozinha, sem parar, e para contra as paredes.</li><li>Para ela não sair da tela: <strong>Manter na tela</strong>. Para pará-la (ela foi pega): <strong>Parar o objeto</strong>.</li><li>O contrário, um inimigo que corre atrás de você: <strong>Perseguir um objeto</strong> (veja <a href="../pt/faire-poursuite.html">Um inimigo que persegue o herói</a>).</li></ul>
+</div>
+<h2 id="ennemi-labyrinthe">Como faço um inimigo que acha o caminho em um labirinto?</h2>
+<div class="method">
+<ul><li><strong>Ao Iniciar</strong> → <strong>Ir até um objeto (caminho)</strong>: Objeto A = o fantasma, <strong>Objeto B</strong> = o herói. Uma vez basta: o caminho é calculado de novo quando o herói se mexe.</li><li>Ele acha sozinho o caminho mais curto, casa por casa, e contorna as paredes: os objetos <strong>Chão / parede</strong> e as <strong>Peças sólidas</strong> de um cenário de ladrilhos.</li><li>A saída “Chegou” dispara quando ele toca no herói. Diagonais = sim: ele também anda na diagonal. Para pará-lo: <strong>Parar o caminho</strong>.</li><li>Para ir até um lugar exato (não até um objeto): <strong>Ir até um ponto (caminho)</strong>.</li></ul>
+</div>
+<h2 id="ennemi-suit-chemin">Como faço um inimigo seguir um caminho?</h2>
+<div class="method">
+<ol><li>Toque em <strong>Objeto</strong> → <strong>Ferramentas</strong> → <strong>Criar um percurso</strong>. Dê um <strong>Nome do percurso</strong> (por exemplo <strong>road</strong>).</li><li>Com <strong>Colocar pontos</strong>, toque na cena ponto por ponto, do começo até o fim. ▶ <strong>Ver passar</strong> mostra o trajeto. Um ponto com várias saídas é um cruzamento.</li><li>No Blueprint: <strong>Ao Iniciar</strong> → <strong>Seguir o percurso</strong> (Objeto = o inimigo, percurso <strong>road</strong>, velocidade <strong>150</strong>). Ele é colocado no começo e depois anda de ponto em ponto.</li><li>A saída “Chegou ao fim” dispara no fim do caminho. Para pará-lo antes: <strong>Parar o percurso</strong>. Em 3D: <strong>Seguir um percurso (3D)</strong>.</li><li>Um simples vai e vem basta? Veja <a href="../pt/faire-patrouille.html">Um inimigo que anda para lá e para cá</a>.</li></ol>
+</div>
+<h2 id="missile-guide">Como faço um míssil que segue o alvo?</h2>
+<div class="method">
+<ul><li>O modelo: um objeto escondido chamado <strong>missile</strong>, fora da tela, com a imagem virada para a <strong>direita</strong>. Dê a ele a tag <strong>missile</strong>.</li><li><strong>Lançar um míssil guiado (curva)</strong>: Objeto A = quem atira, <strong>Objeto B</strong> = o alvo, Nome do modelo <strong>missile</strong>. O míssil sai reto e depois vira aos poucos na direção do alvo: uma curva de verdade.</li><li>Virada pequena (2) = curva aberta; virada grande (8) = ele vira bem fechado. No fim do tempo de vida, se não acertou nada, ele explode sozinho.</li><li>O míssil não faz nada quando toca: coloque <strong>Se o objeto tocar no Tag</strong> (o alvo, tag <strong>missile</strong>) → <strong>Destruir Objeto</strong> (o objeto envolvido) → perder uma vida.</li></ul>
+</div>
+<h2 id="boss-barre-vie">Como faço um chefão com barra de vida?</h2>
+<div class="method">
+<ol><li>O chefão se chama <strong>boss</strong>. A barra: <strong>Objeto</strong> → <strong>Interface (HUD)</strong> → <strong>Barra de progresso</strong>, chamada <strong>boss_bar</strong>, com <strong>Valor máximo</strong> 20 e <strong>Valor inicial</strong> 20.</li><li><strong>Ao Iniciar</strong> → <strong>Dar vida ao objeto</strong> (Objeto <strong>boss</strong>, Pontos de vida <strong>20</strong>).</li><li><strong>Se o objeto tocar no Tag</strong> (Objeto <strong>boss</strong>, Tag <strong>bullet</strong>) → <strong>Destruir Objeto</strong> (o objeto envolvido: a bala) → <strong>Causar dano</strong> (Objeto <strong>boss</strong>, Dano <strong>1</strong>).</li><li>Saída “Ainda vivo” → <strong>Definir o Progresso</strong> (Objeto <strong>boss_bar</strong>, Novo progresso <code>=boss.vie</code>). Saída “Sem vida”: o chefão some → <strong>Ir para a cena</strong> para a sua tela de vitória.</li><li>Em 3D é mais curto: no Inspetor do chefão, parte <strong>Vida</strong>, ajuste <strong>Pontos de vida (0 = nenhum)</strong> e <strong>Acima dele (durante o jogo)</strong> = <strong>Barra de vida</strong>. Depois <strong>Tirar pontos de vida</strong> e o evento <strong>Quando um objeto fica sem vida</strong>.</li></ol>
+</div>
+<h2 id="tirer-vers-doigt">Como atiro na direção do lugar que eu toco na tela?</h2>
+<div class="method">
+<ul><li><strong>Fim de Clique</strong> → <strong>Disparar um objeto</strong>: Objeto A <strong>hero</strong>, Nome do modelo <strong>bullet</strong>, <strong>Direção</strong> “Em direção ao dedo (onde a tela é tocada)”.</li><li>A bala sai do herói na direção do último lugar tocado. Um dedo em um joystick não conta: você pode andar e mirar ao mesmo tempo.</li><li>Funciona em 3D também: o tiro voa reto, na direção do lugar tocado no chão.</li><li>O modelo da bala, a velocidade, as outras direções: <a href="../pt/faire-tirer.html">Como atirar um projétil?</a>.</li></ul>
+</div>
+<h2 id="jeu-de-combat">Como faço um jogo de luta (socos, zonas de golpe)?</h2>
+<div class="method">
+<ol><li>O adversário tem a tag <strong>enemy</strong>. <strong>Ao Iniciar</strong> → <strong>Dar vida ao objeto</strong> (Objeto <strong>opponent</strong>, Pontos de vida <strong>100</strong>).</li><li>Um botão <strong>Soco</strong> (<strong>Botão com texto</strong>): <strong>Ao Clicar no Objeto</strong> (<strong>Soco</strong>) → <strong>Reproduzir animação</strong> (o herói, a animação de ataque dele) → <strong>Zona de golpe (luta)</strong> (Objeto <strong>hero</strong>).</li><li>Ajustes da zona: Quem é atingido <strong>enemy</strong>, Dano <strong>0</strong> (o próximo nó tira a vida). Coloque “Mostrar a zona no jogo” em Sim para ver o tamanho dela e ajustá-la. A zona aparece na frente do herói, só durante o golpe.</li><li>Saída “Atingido” → <strong>Causar dano</strong> (Objeto = o objeto envolvido, o adversário atingido; Dano <strong>10</strong>). “Ainda vivo” → <strong>Pausa de impacto</strong> e <strong>Tocar som</strong>. “Sem vida” → o nocaute: <strong>Ir para a cena</strong>, por exemplo.</li><li>O adversário bate de volta? O mesmo nele, iniciado por um <strong>Repetir</strong>, com Quem é atingido = a tag do herói (e vida dada ao herói).</li></ol>
+</div>
+<h2 id="tower-defense">Como faço um jogo de tower defense?</h2>
+<div class="method">
+<ol><li>O trajeto dos inimigos: <strong>Objeto</strong> → <strong>Ferramentas</strong> → <strong>Criar um percurso</strong>, chamado <strong>road</strong> (veja “seguir um caminho” acima).</li><li>Dois modelos fora da tela, <strong>Visível no jogo</strong> desmarcado: <strong>enemy</strong> (tag <strong>enemy</strong>) e <strong>bullet</strong> (tag <strong>bullet</strong>).</li><li>As ondas: <strong>Ao Iniciar</strong> → <strong>Repetir</strong> (a cada 2 s) → <strong>Gerar clone (Spawner)</strong> (Objeto A e <strong>Objeto B</strong> = <strong>enemy</strong>) → <strong>Seguir o percurso</strong> (o objeto envolvido = a cópia, <strong>road</strong>). Saída “Chegou ao fim” → <strong>Adicionar à Variável</strong> (<strong>lives</strong>, <strong>-1</strong>) → <strong>Destruir Objeto</strong> (o objeto envolvido).</li><li>Uma torre: <strong>Ao Iniciar</strong> → <strong>Repetir</strong> (a cada 1 s) → <strong>Escolher um alvo</strong> (Objeto <strong>tower</strong>, tag <strong>enemy</strong>, o mais perto, alcance em pixels <strong>300</strong>) → “Alvo encontrado” → <strong>Disparar um objeto</strong> (Objeto A <strong>tower</strong>, <strong>Objeto B</strong> = o objeto envolvido, modelo <strong>bullet</strong>, direção “Em direção a um objeto”).</li><li>A bala acerta: <strong>Se o objeto tocar no Tag</strong> (Objeto “# enemy”, Tag <strong>bullet</strong>) → <strong>Destruir Objeto</strong> (o objeto envolvido: a bala) → <strong>Destruir Objeto</strong> (<strong>O objeto do evento</strong>: o inimigo).</li></ol>
+</div>
+<div class="tip">👉 Para inimigos que aparecem sozinhos, veja <a href="../pt/faire-apparitions.html">Inimigos que aparecem</a>; para a barra de vida do herói, <a href="../pt/faire-barre-vie.html">Uma barra de vida</a>.</div>
+
+<div class="nav">
+<a href="../pt/questions-personnage.html">← Perguntas sobre o personagem</a>
+<a href="../pt/questions-variables.html">Próximo guia: Variáveis, textos e dados →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, motor de jogos 2D gratuito e sem código para Android · <a href="../../pt/index.html">Site oficial</a> · <a href="../../noeuds/pt.html">Referência de nós</a></p>
+</footer>
+</body>
+</html>

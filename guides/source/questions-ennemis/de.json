@@ -1,0 +1,239 @@
+{
+ "titre_page": "Fragen zu Gegnern und Kämpfen | Yop2D Next",
+ "description": "Ein Leben verlieren, auf einen Gegner springen, Gegner, die schießen, fliehen oder einem Weg folgen, Lenkraketen, ein Boss, Kampfspiel, Tower Defense: Antworten.",
+ "h1": "Fragen zu Gegnern und Kämpfen",
+ "carte": [
+  "Gegner und Kämpfe",
+  "Leben verlieren, schießende Gegner, ein Boss, Kampf, Tower Defense…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Kurze Antworten auf Fragen zu **Gegnern**, zum **Schießen** und zum **Kämpfen** in Yop2D Next. Die Namen in **Fettschrift** siehst du so auf dem Bildschirm."
+  ],
+  [
+   "tip",
+   "Ein Wort, das du nicht verstehst? Schau in [Die Wörter von Yop2D](guide:glossaire)."
+  ],
+  [
+   "h2",
+   "Wie verliere ich ein Leben, wenn ein Gegner den Helden berührt?",
+   "perdre-vie-ennemi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Leg eine Spielvariable **leben** an (Knopf **Neue Variable**, Startwert 3) und gib deinen Gegnern den Tag **gegner** (Zeile **Tag (Objektfamilie)** im Inspektor).",
+      "Knoten: **Wenn Objekt Tag berührt** (Objekt **held**, Tag **gegner**) → **Zu Variable hinzufügen** (**leben**, **-1**) → **Blinken** (Objekt **held**, Dauer **1500**).",
+      "Dieses Ereignis startet nur einmal pro Berührung: Der Held verliert ein Leben, nicht alle, auch wenn er am Gegner kleben bleibt.",
+      "In 3D greift ein Gegner, der den Helden verfolgt, von selbst an, wenn er nah ist: Nimm das Ereignis **Wenn ein Gegner angreift**.",
+      "Das ganze Rezept, mit dem Text für die Leben und dem Spielende: [Wie bekomme ich 3 Leben?](guide:faire-vies)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie besiege ich einen Gegner, indem ich auf ihn springe?",
+   "sauter-sur-ennemi"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Der Held hat das Verhalten **Plattform-Figur**. Der Gegner hat den Tag **gegner** (zum Beispiel ein Gegner mit **Patrouille (hin und her)**).",
+      "**Wenn Objekt Tag berührt**: Objekt **held**, Tag **gegner**, **Berührte Seite** = „Die Unterseite (steht darauf)“. Das Ereignis startet nur, wenn die Unterseite des Helden den Gegner berührt.",
+      "Dann: **Objekt zerstören** (Objekt = **Das beteiligte Objekt (das berührte Objekt)**, der plattgemachte Gegner) → **Impuls (Sprung)** (Objekt **held**, Kraft **-12**): Der Held federt hoch.",
+      "Um ein Leben zu verlieren, wenn der Gegner dich von der Seite berührt: noch zwei **Wenn Objekt Tag berührt**, eins für die linke Seite, eins für die rechte. Nicht „Überall“: Sonst würde auch ein Sprung auf seinen Kopf ein Leben kosten."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie lasse ich einen Gegner von selbst schießen?",
+   "ennemi-qui-tire"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Das Modell für den Schuss: ein kleines Objekt namens **gegner_schuss**, mit dem Tag **gegner_schuss**. Leg es außerhalb des Bildschirms hin und nimm den Haken bei **Im Spiel sichtbar** weg: Yop2D macht für jeden Schuss eine Kopie davon.",
+      "**Beim Start** → **Wiederholen** (alle **2** Sekunden, Anzahl **0** = endlos).",
+      "Ausgang „Jedes Mal“ → **Ein Objekt abfeuern**: Objekt A **gegner**, **Objekt B** **held**, Modellname **gegner_schuss**, **Richtung** „Zu einem Objekt (in Objekt B gewählt)“. Der Schuss fliegt zum Helden.",
+      "Wenn der Schuss den Helden berührt: **Wenn Objekt Tag berührt** (**held**, **gegner_schuss**) → **Objekt zerstören** (das beteiligte Objekt: der Schuss) → **Zu Variable hinzufügen** (**leben**, **-1**).",
+      "Mehrere Gegner? Wähle in **Ein Objekt abfeuern** bei Objekt A „# gegner“: Jedes Objekt mit diesem Tag schießt. Mehr dazu: [Wie schieße ich ein Geschoss ab?](guide:faire-tirer)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen Gegner, der wegläuft?",
+   "ennemi-qui-fuit"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Beim Start** → **Vor Objekt fliehen**: Objekt A = der, der wegläuft (ein Huhn), **Objekt B** = der Held, Geschwindigkeit **3**.",
+      "Es entfernt sich von selbst vom Helden, ohne Ende, und bleibt an Wänden stehen.",
+      "Damit es nicht aus dem Bildschirm läuft: **Im Bildschirm behalten**. Um es anzuhalten (es wurde gefangen): **Objekt stoppen**.",
+      "Das Gegenteil, ein Gegner, der dir nachläuft: **Objekt verfolgen** (siehe [Ein Gegner, der den Helden verfolgt](guide:faire-poursuite))."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen Gegner, der seinen Weg durch ein Labyrinth findet?",
+   "ennemi-labyrinthe"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Beim Start** → **Zu einem Objekt gehen (Weg)**: Objekt A = das Gespenst, **Objekt B** = der Held. Einmal reicht: Der Weg wird neu berechnet, wenn sich der Held bewegt.",
+      "Es findet von selbst den kürzesten Weg, Feld für Feld, und geht um Wände herum: Objekte mit **Boden / Wand** und die **Feste Kacheln** einer Kachel-Kulisse.",
+      "Der Ausgang „Angekommen“ startet, wenn es den Helden berührt. Diagonalen = ja: Es läuft auch schräg. Um es anzuhalten: **Weg stoppen**.",
+      "Um zu einer genauen Stelle zu gehen (nicht zu einem Objekt): **Zu einem Punkt gehen (Weg)**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie lasse ich einen Gegner einem Weg folgen?",
+   "ennemi-suit-chemin"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Tippe auf **Objekt** → **Werkzeuge** → **Weg erstellen**. Gib einen **Name des Wegs** ein (zum Beispiel **strasse**).",
+      "Tippe mit **Punkte setzen** Punkt für Punkt in die Szene, vom Anfang bis zum Ende. ▶ **Durchlaufen** zeigt die Strecke. Ein Punkt mit mehreren Ausgängen ist eine Kreuzung.",
+      "Im Blueprint: **Beim Start** → **Dem Weg folgen** (Objekt = der Gegner, Weg **strasse**, Geschwindigkeit **150**). Er wird an den Anfang gesetzt und geht dann von Punkt zu Punkt.",
+      "Der Ausgang „Am Ende angekommen“ startet am Ende des Wegs. Um ihn früher anzuhalten: **Weg abbrechen**. In 3D: **Einem Weg folgen (3D)**.",
+      "Ein einfaches Hin und Her reicht? Siehe [Ein Gegner, der hin und her läuft](guide:faire-patrouille)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich eine Rakete, die ihrem Ziel folgt?",
+   "missile-guide"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Das Modell: ein verstecktes Objekt namens **rakete**, außerhalb des Bildschirms, dessen Bild nach **rechts** schaut. Gib ihm den Tag **rakete**.",
+      "**Lenkrakete abfeuern (Kurve)**: Objekt A = der, der schießt, **Objekt B** = das Ziel, Modellname **rakete**. Die Rakete startet gerade und dreht sich dann nach und nach zum Ziel: eine echte Kurve.",
+      "Kleine Drehung (2) = weite Kurve; große Drehung (8) = sie dreht scharf. Am Ende ihrer Lebensdauer explodiert sie von selbst, wenn sie nichts getroffen hat.",
+      "Die Rakete tut nichts, wenn sie etwas berührt: Füge **Wenn Objekt Tag berührt** hinzu (das Ziel, Tag **rakete**) → **Objekt zerstören** (das beteiligte Objekt) → ein Leben verlieren."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen Boss mit Lebensbalken?",
+   "boss-barre-vie"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Der Boss heißt **boss**. Der Balken: **Objekt** → **Oberfläche (HUD)** → **Fortschrittsbalken**, mit dem Namen **boss_balken**, mit **Höchstwert** 20 und **Startwert** 20.",
+      "**Beim Start** → **Objekt Leben geben** (Objekt **boss**, Lebenspunkte **20**).",
+      "**Wenn Objekt Tag berührt** (Objekt **boss**, Tag **kugel**) → **Objekt zerstören** (das beteiligte Objekt: die Kugel) → **Schaden zufügen** (Objekt **boss**, Schaden **1**).",
+      "Ausgang „Noch am Leben“ → **Fortschritt festlegen** (Objekt **boss_balken**, Neuer Fortschritt `=boss.vie`). Ausgang „Keine Leben mehr“: Der Boss verschwindet → **Zur Szene wechseln** zu deinem Siegesbildschirm.",
+      "In 3D geht es kürzer: Im Inspektor des Bosses, Teil **Leben**, stell **Lebenspunkte (0 = keine)** ein und **Darüber (im Spiel)** = **Lebensbalken**. Dann **Lebenspunkte abziehen** und das Ereignis **Wenn ein Objekt kein Leben mehr hat**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie schieße ich zu der Stelle, die ich auf dem Bildschirm berühre?",
+   "tirer-vers-doigt"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Ende des Klicks** → **Ein Objekt abfeuern**: Objekt A **held**, Modellname **kugel**, **Richtung** „Zum Finger (wo der Bildschirm berührt wird)“.",
+      "Die Kugel fliegt vom Helden zur zuletzt berührten Stelle. Ein Finger auf einem Joystick zählt nicht: Du kannst gleichzeitig laufen und zielen.",
+      "Das geht auch in 3D: Der Schuss fliegt flach zur berührten Stelle auf dem Boden.",
+      "Das Modell der Kugel, die Geschwindigkeit, die anderen Richtungen: [Wie schieße ich ein Geschoss ab?](guide:faire-tirer)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich ein Kampfspiel (Schläge, Trefferzonen)?",
+   "jeu-de-combat"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Der Gegner hat den Tag **gegner**. **Beim Start** → **Objekt Leben geben** (Objekt **gegner**, Lebenspunkte **100**).",
+      "Ein Knopf **Schlag** (**Schaltfläche mit Text**): **Bei Objektklick** (**Schlag**) → **Animation abspielen** (der Held, seine Angriffsanimation) → **Trefferzone (Kampf)** (Objekt **held**).",
+      "Einstellungen der Zone: Wer getroffen wird **gegner**, Schaden **0** (der nächste Knoten zieht das Leben ab). Stell „Zone im Spiel zeigen“ auf Ja, um ihre Größe zu sehen und sie anzupassen. Die Zone erscheint vor dem Helden, nur für die Zeit des Schlags.",
+      "Ausgang „Getroffen“ → **Schaden zufügen** (Objekt = das beteiligte Objekt, der getroffene Gegner; Schaden **10**). „Noch am Leben“ → **Trefferstopp** und **Sound abspielen**. „Keine Leben mehr“ → der K.o.: zum Beispiel **Zur Szene wechseln**.",
+      "Der Gegner schlägt zurück? Dasselbe bei ihm, gestartet von einem **Wiederholen**, mit Wer getroffen wird = der Tag des Helden (und der Held bekommt auch Leben)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich ein Tower-Defense-Spiel?",
+   "tower-defense"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Der Weg der Gegner: **Objekt** → **Werkzeuge** → **Weg erstellen**, mit dem Namen **strasse** (siehe „einem Weg folgen“ weiter oben).",
+      "Zwei Modelle außerhalb des Bildschirms, ohne Haken bei **Im Spiel sichtbar**: **gegner** (Tag **gegner**) und **kugel** (Tag **kugel**).",
+      "Die Wellen: **Beim Start** → **Wiederholen** (alle 2 s) → **Klon erzeugen (Spawner)** (Objekt A und **Objekt B** = **gegner**) → **Dem Weg folgen** (das beteiligte Objekt = die Kopie, **strasse**). Ausgang „Am Ende angekommen“ → **Zu Variable hinzufügen** (**leben**, **-1**) → **Objekt zerstören** (das beteiligte Objekt).",
+      "Ein Turm: **Beim Start** → **Wiederholen** (alle 1 s) → **Ziel wählen** (Objekt **turm**, Tag **gegner**, der nächste, Reichweite in Pixeln **300**) → „Ziel gefunden“ → **Ein Objekt abfeuern** (Objekt A **turm**, **Objekt B** = das beteiligte Objekt, Modell **kugel**, Richtung „Zu einem Objekt“).",
+      "Die Kugel trifft: **Wenn Objekt Tag berührt** (Objekt „# gegner“, Tag **kugel**) → **Objekt zerstören** (das beteiligte Objekt: die Kugel) → **Objekt zerstören** (**Das Objekt des Ereignisses**: der Gegner)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Für Gegner, die von selbst erscheinen, siehe [Gegner, die erscheinen](guide:faire-apparitions); für den Lebensbalken des Helden [Ein Lebensbalken](guide:faire-barre-vie)."
+  ]
+ ],
+ "next": true
+}

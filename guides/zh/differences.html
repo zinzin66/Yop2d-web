@@ -58,6 +58,50 @@
 <div class="method">
 <ul><li><strong>屏幕底部小提示</strong>：在屏幕下方显示几秒钟（“+1 生命”）。不用点任何东西。</li><li><strong>显示提示窗口</strong>：一个有标题、消息和按钮的窗口。游戏可以暂停；玩家点按钮后，后面的节点才会继续。</li><li><strong>显示对话</strong>：把游戏文字里的一句话写进一个文字对象，用的是玩家的语言。</li><li><strong>说一句话</strong>：用于故事。角色在对话框里说话，一个字一个字地出现，还带着表情；玩家点屏幕继续。</li></ul>
 </div>
+<h2 id="demarrage-chaque-image">启动时、每帧 还是 每次进入新场景？</h2>
+<div class="method">
+<ul><li><strong>启动时</strong>：场景开始时运行<strong>一次</strong>（在 <strong>重新开始场景</strong> 之后会再运行一次）。例如：分数归 0、音乐、摆好敌人。</li><li><strong>每帧</strong>：<strong>不停地</strong>运行，每秒大约 60 次。例如：跟着手指走的文字、检查是否 <code>vies &lt;= 0</code>。千万不要在里面放声音、音乐或者创建对象。</li><li><strong>每次进入新场景</strong>：每次打开一个场景时运行，在 <strong>HUD</strong> 里也会运行，HUD 从一个场景到下一个场景一直开着。例如：在 HUD 里，每一关都把秒表归零。在普通场景里，用 <strong>启动时</strong> 就够了。</li><li>要每隔一段时间做一次（每 2 秒）：用 <strong>重复</strong>。</li></ul>
+</div>
+<h2 id="condition-si-variable-si-sinon">条件、如果变量… 还是 如果 / 否则？</h2>
+<div class="method">
+<ul><li><strong>如果变量…</strong>：最简单。你选变量，在列表里选比较方式（至少、至多、等于……），再选数字：什么都不用写。例如：如果 <code>vies</code> 至多为 0 → <strong>真</strong> → 输了。它只能比较数字。</li><li><strong>条件</strong>：你自己<strong>写</strong>比较，公式能写的都能用：<code>score &gt;= 10</code>、<code>player.x &gt; 500</code>、<code>prenom = "Léa"</code>。输出有 <strong>真</strong>、<strong>假</strong> 和 <strong>然后</strong>（之后，两种情况都会走）。</li><li><strong>如果 / 否则</strong>：连着<strong>两个</strong>条件：第 1 个为真走 <strong>如果</strong>，否则第 2 个为真走 <strong>否则如果</strong>，都不是就走 <strong>否则</strong>。例如：按分数给金牌、银牌或铜牌。</li><li>每个数字一个输出（1、2、3……），最多 6 种情况：用 <strong>按值</strong>。</li></ul>
+</div>
+<h2 id="deplacer-glisser-pousser">移动对象、滑向、推动对象、按角度推动 还是 推动（物理力）？</h2>
+<div class="method">
+<ul><li><strong>移动对象</strong>：把对象一下子<strong>瞬移</strong>到 X、Y。例如：把玩家放回起点。</li><li><strong>滑向</strong>：在选好的时间里，把它<strong>平滑地</strong>带到 X、Y；后面的节点不会等它。例如：滑进屏幕的菜单。这两个都会穿过墙。</li><li><strong>推动对象</strong>：让它移动<strong>一小步</strong>（把 X 和 Y 加到它的位置上）；角色碰到墙会停下。重复它（<strong>按住物体</strong>、<strong>每帧</strong>）就能往前走。例如：屏幕上移动英雄的箭头按钮。</li><li><strong>按角度推动</strong>：朝一个方向给它<strong>一推</strong>（0 = 右，90 = 下，180 = 左，270 = 上）；它会自己继续往前。例如：把玩家斜着弹出去的弹簧。</li><li><strong>推动（物理力）</strong>：只用于 <strong>真实物理</strong> 对象：真正的力。“一击”= 一下子推一把（踢一脚）；“持续推力”= 每一帧都要重复（火箭、风）。</li></ul>
+</div>
+<h2 id="arreter-stopper">停止对象、停止移动 还是 停止动作？</h2>
+<div class="method">
+<ul><li><strong>停止对象</strong>：马上去掉它的速度和推力，也会停下 <strong>持续前进</strong>、<strong>追踪对象</strong> 和 <strong>躲避对象</strong>。例如：被冰冻魔法冻住的敌人。</li><li><strong>停止移动</strong>：上面这些全部，<strong>再加上</strong> <strong>走向对象（寻路）</strong>、<strong>让对象持续旋转</strong> 和 <strong>播放动作（步骤）</strong>。最完整的一个。例如：输了的时候把一切都冻住。</li><li><strong>停止动作</strong>：<strong>只</strong>停下 <strong>播放动作（步骤）</strong>（用 <strong>制作动作</strong> 做的动作）。例如：点一个按钮时，让移动的桥停下来。</li><li>这三个都停不下 <strong>沿路线前进</strong>（用 <strong>停止路线</strong>）和 <strong>滑向</strong>。行为（摇杆、<strong>巡逻（来回走）</strong>……）会继续：要改它，用 <strong>改变行为</strong>。</li></ul>
+</div>
+<h2 id="nombre-aleatoire-hasard">随机数（节点）、随机数（绿线）还是 random()？</h2>
+<div class="method">
+<ul><li><strong>随机数</strong>（<strong>变量与背包</strong> 类别）：把一个随机数放<strong>进变量</strong>的节点。例如：掷骰子，把 <code>random(1, 6)</code> 放进变量 <code>de</code>。</li><li><code>random(1, 6)</code>：可以写<strong>在任何公式里</strong>，前面加 = 号：<code>=random(1, 6)</code>。例如：金币的 X，<code>=random(0, 800)</code>。</li><li><strong>随机数</strong>（<strong>数值（绿线）</strong> 类别）：一个绿色节点（一个值），用 <strong>接一个数值</strong> 接到某个设置上，什么都不用写。每次都会重新抽一次。</li><li>这三个都给出<strong>整数</strong>，两头的数都包括在内：<code>random(1, 6)</code> 会给出 1、2、3、4、5 或 6。</li></ul>
+</div>
+<h2 id="transparence-fondu">透明度、淡入淡出 还是 屏幕淡入淡出？</h2>
+<div class="method">
+<ul><li><strong>透明度</strong>：<strong>一下子</strong>改变对象的透明度（0 = 看不见，1 = 正常）。例如：0.5 的幽灵。</li><li><strong>淡入淡出</strong>：一样的效果，但在选好的时间里<strong>慢慢地</strong>变；后面的节点不会等它。例如：1 秒内消失的标题。</li><li><strong>屏幕淡入淡出</strong>：<strong>整个屏幕</strong>慢慢变成一种颜色，或者再变回来；从一个场景到下一个场景都会继续。例如：两关之间变黑。</li><li>用 <strong>透明度</strong> 或 <strong>淡入淡出</strong> 变得看不见的对象<strong>还是能被点到</strong>：要真正藏起来，用 <strong>可见性</strong>。</li><li>带形状的（圆、星星……）：用 <strong>画面转场（圆形、星形……）</strong> 或 <strong>带转场切换场景</strong>。</li></ul>
+</div>
+<h2 id="parent-lier-relier-attacher">父对象、链接两个对象、连接两个物体（物理）还是 连接两个对象（3D）？</h2>
+<div class="method">
+<ul><li><strong>父对象</strong>（检查器的 <strong>用于节点（标签、父对象）</strong> 部分）：对象变成另一个对象的<strong>子对象</strong>，在编辑器里和游戏中都到处跟着它；父对象藏起来，它也会一起藏起来。也可以：在对象列表里长按它的名字，再把它拖到父对象上。例如：角色头上的帽子。</li><li><strong>链接两个对象</strong>（<strong>对象（创建、销毁、射击）</strong> 类别）：一样的效果，但是在<strong>游戏中</strong>：对象 A 变成 B 的子对象。例如：英雄捡起一把剑，剑就跟着他走。</li><li><strong>连接两个物体</strong>（<strong>物理</strong> 类别）：真正的<strong>物理</strong>连接，2D 的（铰链、杆子、弹簧、绳子、轮子……），用在 <strong>真实物理</strong> 对象之间：它们会摆动、拉扯、弹跳。例如：钟摆、木板桥。<strong>切断连接</strong> 会把它断开。</li><li><strong>连接两个对象（3D）</strong>：同样的东西，但是在 <strong>3D</strong> 里（铰链、球形关节、弹簧、焊接），用在 3D 物理对象之间；<strong>分离（3D）</strong> 会把它们分开。例如：会摆动的门。要把东西拿在手里：用 <strong>挂到手上（3D）</strong>。</li></ul>
+</div>
+<h2 id="pause-ralenti-arret">暂停游戏、游戏速度（慢动作） 还是 打击停顿？</h2>
+<div class="method">
+<ul><li><strong>暂停游戏</strong>：场景会停下（移动、计时器、音乐），直到 <strong>继续游戏</strong>。暂停按钮要放在 HUD 里。例如：暂停菜单，请看 <a href="../zh/faire-pause.html">暂停菜单</a>。</li><li><strong>游戏速度（慢动作）</strong>：整个游戏变慢或变快（1 = 正常，0.5 = 慢动作，2 = 快一倍），并且<strong>一直保持</strong>，直到你再设回 1。例如：英雄跳过大魔王时的慢动作。</li><li><strong>打击停顿</strong>：让（差不多）整个游戏定住<strong>很短的一会儿</strong>，然后游戏<strong>自己</strong>继续。例如：敌人爆炸时停 0.06 秒，让这一击更有力。</li></ul>
+</div>
+<h2 id="variable-jeu-objet">游戏变量还是对象的变量？</h2>
+<div class="method">
+<ul><li><strong>游戏变量</strong>（<strong>游戏变量</strong>，或者节点设置里的 <strong>新变量…</strong>）：整个游戏<strong>只有一个值</strong>，从一个场景到下一个场景都会保留。例如：<code>score</code>、<code>vies</code>。</li><li><strong>对象的变量</strong>：<strong>每个对象都有自己的</strong>，每个副本也有。例如：每个敌人的 <code>vie</code>（生命）。它要用节点来创建：<strong>给物体生命值</strong>（<code>vie</code>）、<strong>修改属性</strong>（名字随你取）或者 <strong>赋予一行的数值（数据表）</strong>。</li><li>在公式里读取它：对象的名字、一个点，再加变量：<code>=ennemi.vie</code>，或者用 <code>=implique.vie</code> 表示相关对象（被碰到的对象）。</li><li>要改它：用 <strong>修改属性</strong>；要检查它：用 <strong>如果属性…</strong>。也请看 <a href="../zh/faire-variable.html">创建和使用变量</a>。</li></ul>
+</div>
+<h2 id="sauvegarder-etat-fichier">保存状态 还是 把变量保存到文件？</h2>
+<div class="method">
+<ul><li><strong>保存状态</strong>：游戏中的一个<strong>检查点</strong>。它把场景里的对象和游戏变量记在内存里；<strong>恢复状态</strong> 会把一切恢复成那一刻的样子。一次只有一个检查点，关掉游戏就全没了。例如：关卡中间的旗子。</li><li><strong>把变量保存到文件</strong>：把变量写<strong>在手机上</strong>：玩家再次打开游戏时，它们还在。<strong>从文件加载变量</strong> 会把它们取回来。对象的位置不会保留。例如：最高分、到达的关卡。</li><li>怎么做：<a href="../zh/faire-sauvegarde.html">保留分数（存档）</a>。</li></ul>
+</div>
+<h2 id="tombe-physique-realiste">会掉落和弹跳 还是 真实物理？</h2>
+<div class="method">
+<ul><li><strong>会掉落和弹跳</strong>（在 <strong>⚙ 物体行为</strong> 里）：简单又轻巧。对象直直地往下掉，弹得高一点或低一点（<strong>弹跳</strong>、<strong>重力</strong>），落在 <strong>地面 / 墙</strong> 对象上停下。它不会转，也不会滚。例如：掉下来的水果、弹跳的金币。</li><li><strong>真实物理</strong>：和真实世界一样。对象会滚、会转、能叠起来、会推别的对象。设置：<strong>物体类型</strong>、<strong>材质</strong>（木头、冰、橡胶……）、<strong>重量</strong>、<strong>弹跳</strong>……例如：一堆倒塌的箱子。</li><li>只有 <strong>真实物理</strong> 对象能用 <strong>连接两个物体</strong>、<strong>推动（物理力）</strong>、<strong>爆炸（物理冲击波）</strong> 和 <strong>物理撞击</strong>。</li></ul>
+</div>
 <div class="tip">👉 想看每个节点的详细说明：<strong>Blueprint</strong> 的 <strong>帮助</strong> 按钮 → <strong>所有节点说明</strong>。</div>
 
 <div class="nav">
