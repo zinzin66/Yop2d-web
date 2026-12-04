@@ -16,10 +16,10 @@ T["fr"] = {
    "Le fichier est signé avec **ta clé de signature** : c'est ta « clé d'importation » pour Google Play. Chaque mise à jour doit avoir la même : sauvegarde-la (question suivante)."]]]],
   ["tip", "Pour essayer ton jeu sur ton téléphone avant, fabrique plutôt l'APK : [Créer l'APK de son jeu](guide:faire-apk)."],
   ["h2", "Comment garder ma clé de signature ?", "cle-signature"],
-  ["p", "Ta clé de signature est la « carte d'identité » de tes jeux : chaque mise à jour d'un jeu (APK ou Google Play) doit avoir la même clé. C'est **ta** clé, créée sur ta tablette à ton premier export : ce n'est pas celle de Yop2D."],
+  ["p", "Ta clé de signature est la « carte d'identité » de tes jeux : chaque mise à jour d'un jeu (APK ou Google Play) doit avoir la même clé. C'est **ta** clé, créée sur ta tablette à ton premier export : ce n'est pas celle de Yop2D Next."],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. Le fichier **ma-cle-yop2d.p12** arrive dans le dossier **Téléchargements** ; **{N:Envoyer…}** le met à l'abri (Google Drive, clé USB…).",
-   "Après une réinstallation de Yop2D ou sur une nouvelle tablette : même chemin, **{N:Reprendre ma clé}**, puis choisis ce fichier. Tes jeux se mettent à jour comme avant."]]]],
+   "Après une réinstallation de Yop2D Next ou sur une nouvelle tablette : même chemin, **{N:Reprendre ma clé}**, puis choisis ce fichier. Tes jeux se mettent à jour comme avant."]]]],
   ["attention", "Ne donne jamais ce fichier à personne : avec lui, quelqu'un pourrait publier de fausses mises à jour de tes jeux."],
   ["h2", "Comment faire un jeu en mode portrait (vertical) ?", "portrait"],
   ["bloc", [["ul", [
@@ -86,10 +86,10 @@ T["en"] = {
    "The file is signed with **your signing key**: it is your “upload key” for Google Play. Every update must have the same one: save it (next question)."]]]],
   ["tip", "To try your game on your phone first, make the APK instead: [Create your game's APK](guide:faire-apk)."],
   ["h2", "How do I keep my signing key?", "cle-signature"],
-  ["p", "Your signing key is the “ID card” of your games: every update of a game (APK or Google Play) must have the same key. It is **your** key, created on your tablet at your first export: it is not Yop2D's key."],
+  ["p", "Your signing key is the “ID card” of your games: every update of a game (APK or Google Play) must have the same key. It is **your** key, created on your tablet at your first export: it is not Yop2D Next's key."],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. The file **ma-cle-yop2d.p12** goes into the **Downloads** folder; **{N:Envoyer…}** puts it somewhere safe (Google Drive, USB stick…).",
-   "After reinstalling Yop2D or on a new tablet: same path, **{N:Reprendre ma clé}**, then choose that file. Your games update just like before."]]]],
+   "After reinstalling Yop2D Next or on a new tablet: same path, **{N:Reprendre ma clé}**, then choose that file. Your games update just like before."]]]],
   ["attention", "Never give this file to anyone: with it, someone could publish fake updates of your games."],
   ["h2", "How do I make a game in portrait mode (vertical)?", "portrait"],
   ["bloc", [["ul", [

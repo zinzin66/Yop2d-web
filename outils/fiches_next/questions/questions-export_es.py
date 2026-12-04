@@ -14,10 +14,10 @@ T = {
    "El archivo está firmado con **tu clave de firma**: es tu «clave de subida» para Google Play. Cada actualización debe tener la misma: guárdala (pregunta siguiente)."]]]],
   ["tip", "Para probar antes tu juego en tu teléfono, crea mejor el APK: [Crear el APK de tu juego](guide:faire-apk)."],
   ["h2", "¿Cómo conservo mi clave de firma?", "cle-signature"],
-  ["p", "Tu clave de firma es el «carné de identidad» de tus juegos: cada actualización de un juego (APK o Google Play) debe tener la misma clave. Es **tu** clave, creada en tu tableta en tu primera exportación: no es la de Yop2D."],
+  ["p", "Tu clave de firma es el «carné de identidad» de tus juegos: cada actualización de un juego (APK o Google Play) debe tener la misma clave. Es **tu** clave, creada en tu tableta en tu primera exportación: no es la de Yop2D Next."],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. El archivo **ma-cle-yop2d.p12** llega a la carpeta **Descargas**; **{N:Envoyer…}** lo pone a salvo (Google Drive, memoria USB…).",
-   "Después de reinstalar Yop2D o en una tableta nueva: mismo camino, **{N:Reprendre ma clé}**, y elige ese archivo. Tus juegos se actualizan como antes."]]]],
+   "Después de reinstalar Yop2D Next o en una tableta nueva: mismo camino, **{N:Reprendre ma clé}**, y elige ese archivo. Tus juegos se actualizan como antes."]]]],
   ["attention", "No le des nunca este archivo a nadie: con él, alguien podría publicar actualizaciones falsas de tus juegos."],
   ["h2", "¿Cómo hago un juego en vertical (modo retrato)?", "portrait"],
   ["bloc", [["ul", [
