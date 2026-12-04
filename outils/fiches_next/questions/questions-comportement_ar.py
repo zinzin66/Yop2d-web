@@ -12,11 +12,12 @@ T = {
    "يجب أن يكون بطلك **{N:Personnage de plateforme}**، مع **{N:Peut grimper aux échelles}** على **{N:oui}** (هو كذلك من البداية).",
    "في اللعبة: ضع البطل أمام السلّم وادفع عصا التحكم إلى الأعلى أو الأسفل. بالأزرار: **{N:Bouton haut}** و**{N:Bouton bas}**.",
    "لتترك السلّم: اقفز، أو ادفع عصا التحكم إلى الجانب. حركة **{N:Sur l'échelle}** تعمل وحدها إن كانت لشخصيتك واحدة (اسم فيه « climb » أو « grimpe »)."]]]],
+  ["tip", "بطل تحركه العقد (**{N:Commandes}** على **{N:Aucune}**): اجعل **{N:Peut grimper aux échelles}** على **{N:oui}**. عندما تحركه عقدك إلى أعلى السلم، يتمسك به ولا يسقط."],
   ["h2", "كيف أصنع منصة أعبرها بالقفز من الأسفل؟", "traversable-par-dessous"],
   ["bloc", [["ul", [
    "المس المنصة ← **{N:⚙ Comportement de l'objet}** ← **{N:Sol / mur}**، ثم ضع علامة على **{N:Traversable par dessous}**.",
    "يقفز البطل عبرها من الأسفل ويهبط فوقها، كما في كثير من ألعاب المنصات.",
-   "هذا المربع يظهر فقط مع **{N:Sol / mur}**."]]]],
+    "هذا المربع موجود في **{N:Sol / mur}** وفي **{N:Ascenseur (va et vient)}**."]]]],
   ["h2", "كيف أصنع مصعدًا؟", "ascenseur"],
   ["bloc", [["ul", [
    "اختر **{N:Ascenseur (va et vient)}**: تتحرك المنصة وحدها وتحمل ما يقف عليها. تبدأ من مكانها في المشهد.",
@@ -26,25 +27,24 @@ T = {
    "خطوة بخطوة: [منصة تتحرك](guide:faire-plateforme-mobile)."]]]],
   ["h2", "كيف أصنع شيئًا يمكن التقاطه؟", "ramassable"],
   ["bloc", [["ul", [
-   "مربع **{N:Ramassable}** وحده لا يكفي: في Yop2D Next، العُقد هي التي تلتقط.",
-   "أعطِ الكائن وسمًا (مثلًا **piece**)، ثم: **{N:Si objet touche Tag}** (بطلك، الوسم **piece**) ← **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) ← **{N:Ajouter à Variable}** (النقاط، ‎+1).",
-   "لصنع حقيبة أغراض: **{N:Ajouter à l'inventaire}** (متغير من نوع **{N:Liste d'inventaire}**)، ثم أخفِ الكائن بـ **{N:Visibilité}** بدل أن تدمّره: **{N:Si dans l'inventaire}** يحتاج إلى أن يجده.",
+   "أعطِ الكائن وسمًا (مثلًا **piece**)، ثم: **{N:Quand un objet touche un tag}** (بطلك، الوسم **piece**) ← **{N:Détruire un objet}** (**{N:L'objet impliqué (l'objet touché)}**) ← **{N:Ajouter à une variable}** (النقاط، ‎+1).",
+   "لصنع حقيبة أغراض: **{N:Ajouter à l'inventaire}** (متغير من نوع **{N:Liste d'inventaire}**)، ثم دمّر الكائن أو أخفِه بـ **{N:Visibilité}**: **{N:Si dans l'inventaire}** يجده في الحالتين.",
    "أمثلة كاملة: [عرض النقاط](guide:faire-score)، [باب ومفتاح](guide:faire-cle-porte)."]]]],
   ["h2", "كيف ألعب بإمالة الهاتف؟", "pencher-telephone"],
   ["bloc", [["ul", [
    "كرة تتدحرج: **{N:⚙ Comportement de l'objet}** ← **{N:Physique réaliste}**، و**{N:Type d'objet}** على **{N:Normal (tombe, est poussé)}**، ثم ضع علامة على **{N:Bille : roule quand on penche le téléphone}**. تتدحرج دون أن تسقط (منظر من الأعلى) وترتدّ عن كائنات **{N:Sol / mur}**.",
-   "شخصية: اجعلها **{N:Personnage vu de dessus}**، و**{N:Commandes}** على **{N:Aucune}**. ثم في **{N:Blueprint}**: **{N:À chaque image}** ← **{N:Pousser objet}** مع إضافة X ‏`=inclinaison.x * 6` وإضافة Y ‏`=inclinaison.y * 6`.",
-   "‏`inclinaison.x` و‏`inclinaison.y` تتغيران من ‎-1 إلى 1. « الصفر » هو طريقة إمساك اللاعب للهاتف عند بدء اللعبة. **{N:Remettre l'inclinaison à zéro}** يضبطه من جديد (مثلًا بزر « إعادة التوسيط »).",
+    "شخصية: **{N:⚙ Comportement de l'objet}** ← **{N:Personnage vu de dessus}** أو **{N:Personnage de plateforme}**، ثم **{N:Commandes}** على **{N:Incliner}**. لكي تقفز شخصية المنصات، اختر **{N:Bouton pour sauter}**.",
+    "لعقدك الخاصة: `inclinaison.x` و`inclinaison.y` بين -1 و1 (مثلًا **{N:À chaque image}** ← **{N:Pousser un objet}** مع إضافة X `=inclinaison.x * 6`). «الصفر» هو طريقة إمساك اللاعب للهاتف عند بدء اللعبة. **{N:Remettre l'inclinaison à zéro}** يعيد ضبطه (مثلًا بزر «إعادة التوسيط»).",
    "تحتاج إلى هاتف أو جهاز لوحي حقيقي: جرّب بـ **{N:Jouer}**."]]]],
   ["h2", "كيف أحرّك البطل بالأزرار بدل عصا التحكم؟", "commandes-boutons"],
   ["bloc", [["ol", [
-   "ضع أزرارك: **{N:Objet}** ← **{N:Interactifs}** ← **{N:Bouton d'action}** (أو أي صورة). أعطها أسماء واضحة: يسار، يمين، قفز…",
+   "ضع أزرارك: **{N:Ajouter}** ← **{N:Interactifs}** ← **{N:Bouton d'action}** (أو أي صورة). أعطها أسماء واضحة: يسار، يمين، قفز…",
    "المس البطل ← **{N:⚙ Comportement de l'objet}** ← **{N:Commandes}**: **{N:Boutons}**.",
    "اختر الكائن لكل سطر: **{N:Bouton gauche}**، **{N:Bouton droite}**؛ لبطل يُرى من الأعلى أو يتسلّق، أيضًا **{N:Bouton haut}** و**{N:Bouton bas}**؛ لبطل منصات، **{N:Bouton pour sauter}**.",
    "في اللعبة، يتحرك البطل ما دام الإصبع على الزر. عدة أصابع معًا تعمل."]]]],
   ["h2", "ما فائدة منطقة الاصطدام (« {N:Où il se cogne} »)؟", "zone-contact"],
   ["bloc", [["ul", [
-   "هي جزء الكائن الذي يصطدم بالجدران ويلمس الكائنات الأخرى (وأيضًا لـ **{N:Si objet touche Tag}**).",
+   "هي جزء الكائن الذي يصطدم بالجدران ويلمس الكائنات الأخرى (وأيضًا لـ **{N:Quand un objet touche un tag}**).",
    "**{N:Tout l'objet}**: الصورة كلها. **{N:Sur mesure}**: مستطيل تضبطه أنت، أصغر من الصورة.",
    "أين: جزء **{N:④ ZONE DE CONTACT}**، سطر **{N:Où il se cogne}** ← **{N:Sur mesure}**، ثم **{N:Largeur de la zone}** و**{N:Hauteur de la zone}** و**{N:Décalage X de la zone}** و**{N:Décalage Y de la zone}**. يمكنك أيضًا سحب المقابض على الكائن.",
    "مفيدة عندما يكون حول الصورة فراغ، أو شعر، أو سيف: يعلق البطل، أو يُصاب من بعيد جدًا."]]]],
@@ -58,7 +58,7 @@ T = {
   ["bloc", [["ul", [
    "سرعة الكائن تتبع متغيرًا، بالنسبة المئوية: 100 = السرعة التي ضبطتها، 50 = نصف السرعة، 0 = يتوقف عن الحركة، 200 = ضعف السرعة.",
    "أين: تحت **{N:Vitesse}**، سطر **{N:La vitesse suit une variable (en %)}** ← اختر متغيرك. أنشئه أولًا (مثلًا **energy**، قيمته في البداية 100).",
-   "ثم تغيّر عُقدك المتغير: في الوحل، **{N:Modifier Variable}** ‏energy = 50؛ مع مكافأة، 150. انظر [إنشاء متغير واستعماله](guide:faire-variable)."]]]],
+   "ثم تغيّر عُقدك المتغير: في الوحل، **{N:Modifier une variable}** ‏energy = 50؛ مع مكافأة، 150. انظر [إنشاء متغير واستعماله](guide:faire-variable)."]]]],
   ["h2", "ما فائدة « {N:Emporte ce qui est posé dessus} »؟", "emporte"],
   ["bloc", [["ul", [
    "لـ **{N:Sol / mur}** تحرّكه أنت: البطل الواقف عليه يتحرك معه، بدل أن يبقى في مكانه ويسقط.",
@@ -68,15 +68,20 @@ T = {
   ["h2", "كيف أغيّر السلوك أثناء اللعب؟", "changer-en-jeu"],
   ["bloc", [["ul", [
    "عقدة **{N:Changer le comportement}** (فئة **{N:Mouvements & IA}**).",
-   "تغيّر **{N:Comment il bouge}** (من **{N:Décor}** إلى **{N:Glissé avec le doigt}**)، و**{N:Vitesse}**، و**{N:Hauteur de saut}**، والسلّم و**{N:Ramassable}**. **{N:(ne pas changer)}** يُبقي القيمة.",
+   "تغيّر **{N:Comment il bouge}** (من **{N:Décor}** إلى **{N:Glissé avec le doigt}**، وأيضًا **{N:Ascenseur (va et vient)}** و**{N:Physique réaliste}**)، و**{N:Vitesse}**، و**{N:Hauteur de saut}**، والسلّم. **{N:(ne pas changer)}** يُبقي القيمة.",
    "مثال: يسحب اللاعب ذراعًا ← يصبح الصندوق **{N:Tombe et rebondit}** ويسقط.",
-   "لا تغيّر **{N:Commandes}**، ولا تقدّم **{N:Ascenseur (va et vient)}** ولا **{N:Physique réaliste}**. لسرعة تتغيّر بهدوء: **{N:La vitesse suit une variable (en %)}** (في الأعلى)."]]]],
+   "وتغيّر أيضًا **{N:Commandes}** البطل: **{N:Joystick}** أو **{N:Boutons}** أو **{N:Aucune}** (عندها تقود العُقد البطل). لسرعة تتغيّر بهدوء: **{N:La vitesse suit une variable (en %)}** (في الأعلى)."]]]],
   ["h2", "ما فائدة الاتجاهات (4، منظر iso، يسار / يمين)؟", "directions"],
   ["bloc", [["ul", [
    "هو إعداد لـ **{N:Personnage vu de dessus}**، سطر **{N:Directions}**. البطل يتحرك دائمًا في كل الاتجاهات: هذا الاختيار يحدد أي **حركات** يستعمل.",
    "**{N:4 (haut bas gauche droite)}**: حركة لكل اتجاه، مثلًا « walk_up »، « walk_down »، « walk_left »، « walk_right » (و« idle_up »…).",
    "**{N:Vue iso}**: لخريطة من بلاطات على شكل معيّن. 4 اتجاهات مائلة (« walk_ne »، « walk_nw »، « walk_se »، « walk_sw ») ويتحرك إلى الأعلى أو الأسفل أبطأ، كما على معيّن.",
    "**{N:Gauche / droite}**: حركة واحدة فقط، تنقلب عندما يذهب يسارًا. خطوة بخطوة: [لعبة بمنظر من الأعلى](guide:faire-vue-dessus)."]]]],
+  ["h2", "كيف أصنع لعبة للاعبَين بعصوَي تحكم؟", "deux-joysticks"],
+  ["bloc", [["ul", [
+    "ضع **2 {N:Joystick}** (واحدة يسارًا وواحدة يمينًا) و**بطلَين**، مثلًا 2 **{N:Personnage vu de dessus}**.",
+    "المس عصا التحكم الأولى ← المفتش ← **{N:Objet piloté}**: اختر البطل الأول. افعل الشيء نفسه مع العصا الثانية والبطل الثاني.",
+    "في اللعبة، يحرك كل لاعب بطله بعصاه. البطل الذي لم تختره أي عصا يتبع أول عصا تحكم حرة."]]]],
   ["tip", "للسرعة وارتفاع القفز، انظر [تغيير ارتفاع القفز](guide:faire-hauteur-saut) و[أين أجد…؟](guide:ou-trouver). الشخصية وأزرار التحكم بها: [أسئلة عن الشخصية](guide:questions-personnage)."],
  ]
 }

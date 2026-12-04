@@ -157,7 +157,7 @@
      "ul",
      [
       "No editor: toque no objeto imagem e depois, no Inspetor, parte **Configurações do objeto**: **Trocar a imagem…**. **Retocar a imagem…** abre a ferramenta de retoque (borracha, fundo transparente…).",
-      "Durante o jogo: nó **Mudar Imagem** (por exemplo uma porta fechada que fica aberta).",
+      "Durante o jogo: nó **Trocar a imagem** (por exemplo uma porta fechada que fica aberta).",
       "Para uma imagem que se mexe (andar, pular): animações. Veja [Animar conforme o movimento](guide:faire-animations)."
      ]
     ]
@@ -213,7 +213,7 @@
      "ul",
      [
       "**Em 3D**: Inspetor, parte **Vida** → **Pontos de vida (0 = nenhum)**. **Acima dele (durante o jogo)** pode mostrar a **Barra de vida**, **O nome dele** ou **Nome e barra de vida**. O nó **Tirar pontos de vida** tira pontos; no zero, **Quando um objeto fica sem vida** começa e o objeto some.",
-      "**Em 2D**: essa linha não está no Inspetor. No começo, use **Dar vida ao objeto**, depois **Causar dano** a cada golpe (saídas “Ainda vivo” e “Sem vida”) e **Curar** para uma poção.",
+      "**Em 2D**: essa linha não está no Inspetor. No começo, use **Dar vida ao objeto**, depois **Causar dano** a cada golpe (saídas “Ainda vivo” e “Sem vida”) e **Curar** para uma poção. **Tirar pontos de vida** também funciona com essa vida. Só existe uma vida: quando ela chega a zero, **Quando um objeto fica sem vida** também começa (também com **Causar dano** ou **Zona de golpe (luta)**).",
       "Para a vida do **herói** com uma barra na tela: [Fazer uma barra de vida](guide:faire-barre-vie) ou [3 vidas](guide:faire-vies)."
      ]
     ]
@@ -232,7 +232,7 @@
      [
       "**Em 3D**: Inspetor, parte **SOM AO REDOR** → **Som em repetição**: escolha um som do projeto. Ajuste **Ouve-se até (metros)** e **Volume (%)**.",
       "Durante o jogo, o som toca em loop onde o objeto está: mais alto quando você chega perto. Para um som tocado uma vez só no mesmo lugar: **Tocar um som neste lugar (3D)**.",
-      "**Em 2D**, esse ajuste não existe: use os nós **Tocar som** e **Tocar música**. Veja [Música em loop](guide:faire-musique)."
+      "**Em 2D** também: toque no objeto e, no Inspetor, parte **Avançado (contorno, tela)** → **Som em repetição**, e ajuste **Ouve-se até (pixels)**. O som fica mais forte quando o objeto está perto do meio da tela."
      ]
     ]
    ]
@@ -266,7 +266,7 @@
     [
      "ul",
      [
-      "Um retângulo **invisível no jogo** que serve para **perceber um contato**: uma linha de chegada, uma armadilha, uma porta de saída. Botão **Objeto** → **Formas básicas** → **Zona**.",
+      "Um retângulo **invisível no jogo** que serve para **perceber um contato**: uma linha de chegada, uma armadilha, uma porta de saída. Botão **Adicionar** → **Formas básicas** → **Zona**.",
       "Quando um objeto entra nela: evento **Colisão A/B** (A = o herói, B = a zona). Quando ele sai: **Saída de zona**.",
       "Dê um tag a várias zonas (“armadilha”) para vigiar todas com **Se o objeto tocar no Tag**.",
       "Ela não bloqueia ninguém. Para uma parede com a forma que você quiser, veja a próxima pergunta."
@@ -285,9 +285,9 @@
     [
      "ul",
      [
-      "Uma **parede** ou um **cercado** com a forma que você quiser (um morro, uma caverna, a beira de um lago). **Objeto** → **Formas básicas** → **Zona de vários pontos**.",
+      "Uma **parede** ou um **cercado** com a forma que você quiser (um morro, uma caverna, a beira de um lago). **Adicionar** → **Formas básicas** → **Zona de vários pontos**.",
       "Arraste os círculos para mudar a forma; toque no círculo pequeno entre dois pontos para colocar mais um. Desligue **Mover** na barra de cima para ver os círculos.",
-      "O botão de modo troca entre **Modo: proibido entrar (parede)** e **Modo: proibido sair (cercado)**. O herói e os inimigos respeitam o limite.",
+      "O botão de modo troca entre **Modo: proibido entrar (parede)** e **Modo: proibido sair (cercado)**. O herói e os inimigos respeitam o limite. Também dá para pousar e andar em cima, como num chão (um morro); a **Patrulha (vai e volta)** dá meia-volta na beirada em vez de cair.",
       "Ela é invisível no jogo. Para virar um chão que dá para ver: **Terreno: invisível no jogo  (toque para preencher)**."
      ]
     ]
@@ -305,7 +305,7 @@
      "ul",
      [
       "Uma **cena colocada como um único objeto** em outra cena: um inimigo, um botão, uma casa… feito **uma vez**, colocado **em todo lugar**.",
-      "**Objeto** → **Prefabs** → **Prefab (uma cena colocada aqui)**: escolha a cena para colocar, ou **Nova cena vazia para este prefab**.",
+      "**Adicionar** → **Prefabs** → **Prefab (uma cena colocada aqui)**: escolha a cena para colocar, ou **Nova cena vazia para este prefab**.",
       "**Editar sua cena** (Inspetor) abre a cena dele: **O que você muda na cena dele muda todas as cópias.** Os nós dele funcionam em cada cópia.",
       "Durante o jogo: **Colocar uma cópia de uma cena** coloca mais um, **Destruir as cópias de uma cena** tira as cópias."
      ]
@@ -324,8 +324,8 @@
      "ul",
      [
       "No Inspetor de um prefab, a parte **VALORES DESTA CÓPIA** deixa você mudar o valor de começo das variáveis **da própria cena dele**.",
-      "Mas o Yop2D Next ainda não consegue **criar** essas variáveis de cena: essa parte só aparece para um projeto importado do antigo Yop2D que tinha algumas.",
-      "Enquanto isso: para uma cópia bem diferente (mais rápida, outra cor), copie a cena dele com **Duplicar a cena**, mude a cópia e coloque esse novo prefab."
+      "Essas variáveis são criadas na cena dele: **Editar sua cena**, depois **Nova variável** → **Desta cena**. Depois aparecem em **VALORES DESTA CÓPIA** de cada cópia.",
+      "Para uma cópia ainda mais diferente (outra imagem, outros nós): copie a cena dele com **Duplicar a cena**, mude a cópia e coloque esse novo prefab."
      ]
     ]
    ]
@@ -341,9 +341,8 @@
     [
      "ul",
      [
-      "Coloque um objeto **modelo** (muitas vezes escondido: **Visível no jogo** desligado) e depois escolha um destes 4 nós:",
+      "Coloque um objeto **modelo** (muitas vezes escondido: **Visível no jogo** desligado) e depois escolha um destes 3 nós:",
       "**Criar objeto**: copia o objeto da linha **Objeto** e coloca na posição X, Y. Bom para copiar **O objeto envolvido (o objeto tocado)**.",
-      "**Criar uma cópia do objeto**: a mesma coisa, mas o modelo é escolhido em **Objeto B**. Exemplo: uma pedra que cai em um lugar ao acaso, X = `random(0, 800)`.",
       "**Gerar clone (Spawner)**: sem X, Y. A cópia do **Objeto B** (o modelo) aparece no **meio** do objeto A (um canhão, uma porta), virada igual a ele.",
       "**Colocar uma cópia de uma cena**: copia uma **cena** inteira (um prefab) com os objetos e os nós dela, em X, Y. Tire as cópias com **Destruir as cópias de uma cena**."
      ]
@@ -351,7 +350,7 @@
     [
      "ul",
      [
-      "Com os 3 primeiros, a cópia vira **O objeto envolvido (o objeto tocado)**: o próximo nó pode ajustar ela (velocidade, animação…). Ela fica visível e na frente das outras.",
+      "Com os 2 primeiros, a cópia vira **O objeto envolvido (o objeto tocado)**: o próximo nó pode ajustar ela (velocidade, animação…). Ela fica visível e na frente das outras.",
       "A cópia tem **outro nome** que o modelo, mas fica com o **tag** dele: para fazer ela reagir (contato, toque), mire o tag (“# inimigo”), não o nome.",
       "Para lançar um projétil, também tem **Disparar um objeto**: veja [Atirar](guide:faire-tirer). Para inimigos que não param de chegar: [Fazer inimigos aparecerem](guide:faire-apparitions)."
      ]
@@ -407,7 +406,7 @@
      "ul",
      [
       "Uma **forma** (quadrado, círculo), um **texto** ou um botão: nó **Modificar Cor**. Escreva um nome (vermelho, verde, azul, amarelo, preto, branco…) ou um código como `#FF8800`.",
-      "Uma **imagem**: **Modificar Cor** não muda as cores dela. Use **Filtro de Cor** (preto e branco, sépia, inversão; “Nenhum” para voltar), ou **Cor da equipe (substitui o rosa do desenho)** para colorir uma parte do desenho.",
+      "Uma **imagem**: **Modificar Cor** tinge a imagem com a cor escolhida (branco = as cores de verdade dela). Use **Filtro de Cor** (preto e branco, sépia, inversão; “Nenhum” para voltar), ou **Cor da equipe (substitui o rosa do desenho)** para colorir uma parte do desenho.",
       "Para deixar transparente: **Esmaecer** ou **Transparência**."
      ]
     ]
@@ -443,7 +442,7 @@
      "ul",
      [
       "Um **personagem** que se move com **⚙ Comportamento do objeto** (**Personagem de plataforma**, **Patrulha (vai e volta)**, **Personagem visto de cima**) se vira **sozinho**. É só dizer para que lado o seu desenho olha: **A imagem olha para** **a esquerda** ou **a direita**.",
-      "Senão: nó **Efeito Espelho / Inverter** (Horizontal = esquerda / direita, Vertical = cima / baixo). Cuidado: **cada vez** que ele roda, a imagem vira; duas vezes = volta ao começo.",
+      "Senão: nó **Efeito Espelho / Inverter** (Horizontal = esquerda / direita, Vertical = cima / baixo). Ajuste **Sentido**: “Inverter (muda a cada vez)” vira a imagem cada vez que roda (duas vezes = volta ao começo); “Virado” deixa sempre ao contrário; “Do lado certo (normal)” volta ao jeito do começo.",
       "Para escolher um lado certinho, **Modificar uma propriedade**: o tamanho na horizontal em -1 (virado) ou em 1 (normal)."
      ]
     ]
@@ -478,7 +477,7 @@
     [
      "ul",
      [
-      "Para um objeto **seguir** outro: **Vincular dois objetos** (A = o que segue, B = o que é seguido). É o **Objeto pai** do Inspetor, mas durante o jogo.",
+      "Para um objeto **seguir** outro: **Vincular dois objetos** (A = o que segue, B = o que é seguido). É o **Objeto pai** do Inspetor, mas durante o jogo. A segue B quando ele se move **e quando gira**. Para soltar: o mesmo nó, ajuste **Ação** = “Soltar: A não segue mais ninguém”.",
       "Com **física** (pêndulo, ponte, corda, carro): **Ligar dois objetos** em 2D (os dois objetos têm o comportamento de física), **Prender dois objetos (3D)** em 3D; **Cortar uma ligação** ou **Soltar (3D)** para soltar.",
       "**Em 3D**, uma espada ou uma tocha na mão de um personagem animado: **Prender a uma mão (3D)**."
      ]

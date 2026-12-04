@@ -27,7 +27,7 @@
      "ul",
      [
       "Crée une variable du jeu **vies** (bouton **Nouvelle variable**, valeur de départ 3) et donne le tag **ennemi** à tes ennemis (ligne **Tag (famille d'objets)** de l'Inspecteur).",
-      "Nœuds : **Si objet touche Tag** (Objet **heros**, Tag **ennemi**) → **Ajouter à Variable** (**vies**, **-1**) → **Clignoter** (Objet **heros**, Durée **1500**).",
+      "Nœuds : **Quand un objet touche un tag** (Objet **heros**, Tag **ennemi**) → **Ajouter à une variable** (**vies**, **-1**) → **Clignoter** (Objet **heros**, Durée **1500**).",
       "Cet événement part une seule fois par contact : le héros perd une vie, pas toutes, même s'il reste collé à l'ennemi.",
       "En 3D, un ennemi qui poursuit le héros attaque tout seul quand il est près : utilise l'événement **Quand un ennemi attaque**.",
       "La recette complète, avec le texte des vies et la fin de partie : [Comment avoir 3 vies ?](guide:faire-vies)."
@@ -47,9 +47,9 @@
      "ol",
      [
       "Le héros a le comportement **Personnage de plateforme**. L'ennemi porte le tag **ennemi** (par exemple un ennemi **Patrouille (va-et-vient)**).",
-      "**Si objet touche Tag** : Objet **heros**, Tag **ennemi**, **Côté touché** = « Le bas de l'objet (posé dessus) ». L'événement ne part que si le dessous du héros touche l'ennemi.",
-      "Ensuite : **Détruire Objet** (Objet = **L'objet impliqué (l'objet touché)**, c'est l'ennemi écrasé) → **Impulsion (saut)** (Objet **heros**, Force **-12**) : le héros rebondit.",
-      "Pour perdre une vie quand l'ennemi te touche de côté : deux autres **Si objet touche Tag**, un sur le côté gauche, un sur le côté droit. Pas « Partout » : sinon, sauter sur sa tête ferait aussi perdre une vie."
+      "**Quand un objet touche un tag** : Objet **heros**, Tag **ennemi**, **Côté touché** = « Le bas de l'objet (posé dessus) ». L'événement ne part que si le dessous du héros touche l'ennemi.",
+      "Ensuite : **Détruire un objet** (Objet = **L'objet impliqué (l'objet touché)**, c'est l'ennemi écrasé) → **Impulsion (saut)** (Objet **heros**, Force **-12**) : le héros rebondit.",
+      "Pour perdre une vie quand l'ennemi te touche de côté : deux autres **Quand un objet touche un tag**, un sur le côté gauche, un sur le côté droit. Pas « Partout » : sinon, sauter sur sa tête ferait aussi perdre une vie."
      ]
     ]
    ]
@@ -66,9 +66,9 @@
      "ol",
      [
       "Le modèle du tir : un petit objet nommé **tir_ennemi**, avec le tag **tir_ennemi**. Pose-le hors de l'écran et décoche **Visible en jeu** : Yop2D en fait une copie à chaque tir.",
-      "**Au Démarrage** → **Répéter** (toutes les **2** secondes, nombre de fois **0** = sans fin).",
+      "**Au démarrage** → **Répéter** (toutes les **2** secondes, nombre de fois **0** = sans fin).",
       "Sortie « À chaque fois » → **Tirer un objet** : Objet A **ennemi**, **Objet B** **heros**, Nom du modèle **tir_ennemi**, **Direction** « Vers un objet (choisi dans Objet B) ». Le tir part vers le héros.",
-      "Quand le tir touche le héros : **Si objet touche Tag** (**heros**, **tir_ennemi**) → **Détruire Objet** (l'objet impliqué : le tir) → **Ajouter à Variable** (**vies**, **-1**).",
+      "Quand le tir touche le héros : **Quand un objet touche un tag** (**heros**, **tir_ennemi**) → **Détruire un objet** (l'objet impliqué : le tir) → **Ajouter à une variable** (**vies**, **-1**).",
       "Plusieurs ennemis ? Dans **Tirer un objet**, choisis l'Objet A « # ennemi » : chaque objet de ce tag tire. Plus de détails : [Comment tirer un projectile ?](guide:faire-tirer)."
      ]
     ]
@@ -85,7 +85,7 @@
     [
      "ul",
      [
-      "**Au Démarrage** → **Fuir un objet** : Objet A = celui qui fuit (une poule), **Objet B** = le héros, Vitesse **3**.",
+      "**Au démarrage** → **Fuir un objet** : Objet A = celui qui fuit (une poule), **Objet B** = le héros, Vitesse **3**.",
       "Il s'éloigne du héros tout seul, sans fin, et s'arrête contre les murs.",
       "Pour qu'il ne sorte pas de l'écran : **Garder dans l'écran**. Pour l'arrêter (il est attrapé) : **Arrêter l'objet**.",
       "Le contraire, un ennemi qui te court après : **Poursuivre un objet** (voir [Un ennemi qui poursuit le héros](guide:faire-poursuite))."
@@ -104,7 +104,7 @@
     [
      "ul",
      [
-      "**Au Démarrage** → **Aller vers un objet (chemin)** : Objet A = le fantôme, **Objet B** = le héros. Une seule fois suffit : le chemin est recalculé quand le héros bouge.",
+      "**Au démarrage** → **Aller vers un objet (chemin)** : Objet A = le fantôme, **Objet B** = le héros. Une seule fois suffit : le chemin est recalculé quand le héros bouge.",
       "Il trouve tout seul le plus court chemin, case par case, et contourne les murs : les objets **Sol / mur** et les **Tuiles solides** d'un décor en tuiles.",
       "La sortie « Arrivé » part quand il touche le héros. Diagonales = oui : il passe aussi en biais. Pour l'arrêter : **Arrêter le chemin**.",
       "Pour aller à un endroit précis (et pas vers un objet) : **Aller à un point (chemin)**."
@@ -123,9 +123,9 @@
     [
      "ol",
      [
-      "Touche **Objet** → **Outils** → **Créer un parcours**. Donne un **Nom du parcours** (par exemple **route**).",
+      "Touche **Ajouter** → **Outils** → **Créer un parcours**. Donne un **Nom du parcours** (par exemple **route**).",
       "Avec **Poser des points**, touche la scène point après point, du départ à l'arrivée. ▶ **Voir passer** montre le trajet. Un point avec plusieurs sorties est un carrefour.",
-      "Dans le Blueprint : **Au Démarrage** → **Suivre le parcours** (Objet = l'ennemi, parcours **route**, vitesse **150**). Il est posé au départ, puis avance de point en point.",
+      "Dans le Blueprint : **Au démarrage** → **Suivre le parcours** (Objet = l'ennemi, parcours **route**, vitesse **150**). Il est posé au départ, puis avance de point en point.",
       "La sortie « Arrivé au bout » part au bout du chemin. Pour l'arrêter avant : **Arrêter le parcours**. En 3D : **Suivre un parcours (3D)**.",
       "Un simple va-et-vient suffit ? Voir [Un ennemi qui fait des allers-retours](guide:faire-patrouille)."
      ]
@@ -146,7 +146,7 @@
       "Le modèle : un objet caché nommé **missile**, posé hors de l'écran, dont l'image regarde **vers la droite**. Donne-lui le tag **missile**.",
       "**Lancer un missile guidé (courbe)** : Objet A = celui qui tire, **Objet B** = la cible, Nom du modèle **missile**. Le missile part tout droit, puis tourne peu à peu vers la cible : une vraie courbe.",
       "Virage petit (2) = grande courbe ; virage grand (8) = il tourne sec. Au bout de sa durée de vie, s'il n'a rien touché, il explose tout seul.",
-      "Le missile ne fait rien en touchant : ajoute **Si objet touche Tag** (la cible, tag **missile**) → **Détruire Objet** (l'objet impliqué) → perdre une vie."
+      "Le missile ne fait rien en touchant : ajoute **Quand un objet touche un tag** (la cible, tag **missile**) → **Détruire un objet** (l'objet impliqué) → perdre une vie."
      ]
     ]
    ]
@@ -162,10 +162,10 @@
     [
      "ol",
      [
-      "Le boss s'appelle **boss**. La barre : **Objet** → **Interface (HUD)** → **Barre de progression**, nommée **boss_barre**, avec **Valeur maxi** 20 et **Valeur de départ** 20.",
-      "**Au Démarrage** → **Donner de la vie à l'objet** (Objet **boss**, Points de vie **20**).",
-      "**Si objet touche Tag** (Objet **boss**, Tag **balle**) → **Détruire Objet** (l'objet impliqué : la balle) → **Infliger des dégâts** (Objet **boss**, Dégâts **1**).",
-      "Sortie « Encore en vie » → **Définir la Progression** (Objet **boss_barre**, Nouvelle progression `=boss.vie`). Sortie « Plus de vie » : le boss disparaît → **Changer de scène** vers ton écran de victoire.",
+      "Le boss s'appelle **boss**. La barre : **Ajouter** → **Interface (HUD)** → **Barre de progression**, nommée **boss_barre**, avec **Valeur maxi** 20 et **Valeur de départ** 20.",
+      "**Au démarrage** → **Donner de la vie à l'objet** (Objet **boss**, Points de vie **20**).",
+      "**Quand un objet touche un tag** (Objet **boss**, Tag **balle**) → **Détruire un objet** (l'objet impliqué : la balle) → **Infliger des dégâts** (Objet **boss**, Dégâts **1**).",
+      "Sortie « Encore en vie » → **Définir la progression** (Objet **boss_barre**, Nouvelle progression `=boss.vie`). Sortie « Plus de vie » : le boss disparaît → **Changer de scène** vers ton écran de victoire.",
       "En 3D, c'est plus court : dans l'Inspecteur du boss, partie **Vie**, règle **Points de vie (0 = aucun)** et **Au-dessus de lui (pendant le jeu)** = **Barre de vie**. Puis **Enlever des points de vie** et l'événement **Quand un objet n'a plus de vie**."
      ]
     ]
@@ -182,7 +182,7 @@
     [
      "ul",
      [
-      "**Fin de Clic** → **Tirer un objet** : Objet A **heros**, Nom du modèle **balle**, **Direction** « Vers le doigt (là où on touche l'écran) ».",
+      "**Fin de clic** → **Tirer un objet** : Objet A **heros**, Nom du modèle **balle**, **Direction** « Vers le doigt (là où on touche l'écran) ».",
       "La balle part du héros vers le dernier endroit touché. Le doigt posé sur un joystick ne compte pas : tu peux bouger et viser en même temps.",
       "Ça marche aussi en 3D : le tir part à plat, vers le point touché au sol.",
       "Le modèle de la balle, la vitesse, les autres directions : [Comment tirer un projectile ?](guide:faire-tirer)."
@@ -201,8 +201,8 @@
     [
      "ol",
      [
-      "L'adversaire porte le tag **ennemi**. **Au Démarrage** → **Donner de la vie à l'objet** (Objet **adversaire**, Points de vie **100**).",
-      "Un bouton **Poing** (**Bouton avec texte**) : **Au Clic sur Objet** (**Poing**) → **Jouer l'animation** (le héros, son animation d'attaque) → **Zone de coup (combat)** (Objet **heros**).",
+      "L'adversaire porte le tag **ennemi**. **Au démarrage** → **Donner de la vie à l'objet** (Objet **adversaire**, Points de vie **100**).",
+      "Un bouton **Poing** (**Bouton avec texte**) : **Au clic sur un objet** (**Poing**) → **Jouer l'animation** (le héros, son animation d'attaque) → **Zone de coup (combat)** (Objet **heros**).",
       "Réglages de la zone : Qui est touché **ennemi**, Dégâts **0** (le nœud suivant enlève la vie). Mets « Montrer la zone en jeu » sur Oui pour voir sa taille et la régler. La zone apparaît devant le héros, juste le temps du coup.",
       "Sortie « Touché » → **Infliger des dégâts** (Objet = l'objet impliqué, l'adversaire touché ; Dégâts **10**). « Encore en vie » → **Arrêt sur image (impact)** et **Jouer un son**. « Plus de vie » → le K.O. : **Changer de scène**, par exemple.",
       "L'adversaire frappe aussi ? Même chose sur lui, lancée par un **Répéter**, avec Qui est touché = le tag du héros (et de la vie donnée au héros)."
@@ -221,11 +221,11 @@
     [
      "ol",
      [
-      "Le chemin des ennemis : **Objet** → **Outils** → **Créer un parcours**, nommé **route** (voir plus haut « suivre un chemin »).",
+      "Le chemin des ennemis : **Ajouter** → **Outils** → **Créer un parcours**, nommé **route** (voir plus haut « suivre un chemin »).",
       "Deux modèles posés hors de l'écran, **Visible en jeu** décoché : **ennemi** (tag **ennemi**) et **balle** (tag **balle**).",
-      "Les vagues : **Au Démarrage** → **Répéter** (toutes les 2 s) → **Générer un clone (Spawner)** (Objet A et **Objet B** = **ennemi**) → **Suivre le parcours** (l'objet impliqué = la copie, **route**). Sortie « Arrivé au bout » → **Ajouter à Variable** (**vies**, **-1**) → **Détruire Objet** (l'objet impliqué).",
-      "Une tour : **Au Démarrage** → **Répéter** (toutes les 1 s) → **Choisir une cible** (Objet **tour**, tag **ennemi**, la plus proche, portée en pixels **300**) → « Cible trouvée » → **Tirer un objet** (Objet A **tour**, **Objet B** = l'objet impliqué, modèle **balle**, direction « Vers un objet »).",
-      "La balle touche : **Si objet touche Tag** (Objet « # ennemi », Tag **balle**) → **Détruire Objet** (l'objet impliqué : la balle) → **Détruire Objet** (**L'objet de l'événement** : l'ennemi)."
+      "Les vagues : **Au démarrage** → **Répéter** (toutes les 2 s) → **Faire apparaître une copie sur un objet** (Objet A et **Objet B** = **ennemi**) → **Suivre le parcours** (l'objet impliqué = la copie, **route**). Sortie « Arrivé au bout » → **Ajouter à une variable** (**vies**, **-1**) → **Détruire un objet** (l'objet impliqué).",
+      "Une tour : **Au démarrage** → **Répéter** (toutes les 1 s) → **Choisir une cible** (Objet **tour**, tag **ennemi**, la plus proche, portée en pixels **300**) → « Cible trouvée » → **Tirer un objet** (Objet A **tour**, **Objet B** = l'objet impliqué, modèle **balle**, direction « Vers un objet »). La tour ne vise jamais un objet caché : le modèle **ennemi** hors de l'écran n'est pas visé.",
+      "La balle touche : **Quand un objet touche un tag** (Objet « # ennemi », Tag **balle**) → **Détruire un objet** (l'objet impliqué : la balle) → **Détruire un objet** (**L'objet de l'événement** : l'ennemi)."
      ]
     ]
    ]

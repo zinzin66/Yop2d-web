@@ -22,11 +22,11 @@
     {
       "nom": "Reproducir movimiento (etapas)",
       "schema": "<b>Entradas:</b> Objeto, Nombre del movimiento",
-      "role": "Reproduce en el objeto un movimiento creado en Assets → Movimiento (etapas: posición, rotación, tamaño, transparencia). El motor calcula lo que hay entre medias. Durante el movimiento, la gravedad y los controles del objeto se desactivan. Lo siguiente continúa sin esperar.",
+      "role": "Reproduce en el objeto un movimiento creado con la herramienta «Crear un movimiento» (botón Objeto → Herramientas), hecho de etapas: posición, rotación, tamaño, transparencia. El motor calcula lo que hay entre medias. Durante el movimiento, la gravedad y los controles del objeto se desactivan. Lo siguiente continúa sin esperar.",
       "exemple": "una pasarela que sube y baja en bucle, o una puerta corredera."
     },
     {
-      "nom": "Detener el movimiento",
+      "nom": "Detener el movimiento (etapas)",
       "schema": "<b>Entrada:</b> Objeto",
       "role": "Detiene el movimiento en curso del objeto. Se queda donde está.",
       "exemple": "parar la pasarela cuando el jugador pulsa un botón."
@@ -39,8 +39,8 @@
     },
     {
       "nom": "Seguir el recorrido",
-      "schema": "<b>Entradas:</b> Objeto, Nombre del recorrido, Velocidad (píxeles por segundo), Girar hacia donde va (sí / no), Desvío lateral al azar (píxeles, ±: cada uno va por su carril), Evitar a los demás: apartarse para no superponerse y adelantar a los más lentos (sí / no), Ancho utilizable para apartarse (píxeles a cada lado del centro del camino), Ángulo de la imagen (0 = mira a la derecha, 90 = hacia abajo) &nbsp;→&nbsp; <b>Salidas:</b> Enseguida / Llegó",
-      "role": "Hace que el objeto siga un recorrido dibujado con la herramienta «Recorrido» de Assets: se coloca en el punto de salida y avanza de punto en punto a la velocidad elegida. En un cruce elige su salida como la ajustaste (al azar, por turnos, según una variable). La salida «Llegó al final» se activa al alcanzar un punto sin salida. Con «Desvío lateral al azar», cada objeto va por su propio carril (desplazamiento al azar): varios enemigos avanzan lado a lado en vez de superponerse. Con «Evitar a los demás», un objeto que alcanza a uno más lento se aparta, lo adelanta y vuelve a su carril; si el camino es demasiado estrecho, lo sigue.",
+      "schema": "<b>Entradas:</b> Objeto, Nombre del recorrido, Velocidad (píxeles por segundo), Girar hacia donde va (sí / no), Desvío lateral al azar (píxeles, ±: cada uno va por su carril), Evitar a los demás: apartarse para no superponerse y adelantar a los más lentos (sí / no), Ancho utilizable para apartarse (píxeles a cada lado del centro del camino), Ángulo de la imagen (0 = mira a la derecha, 90 = hacia abajo) &nbsp;→&nbsp; <b>Salidas:</b> En seguida / Llegó al final",
+      "role": "Hace que el objeto siga un recorrido dibujado con la herramienta «Crear un recorrido» (botón Objeto → Herramientas): se coloca en el punto de salida y avanza de punto en punto a la velocidad elegida. En un cruce elige su salida como la ajustaste (al azar, por turnos, según una variable). La salida «Llegó al final» se activa al alcanzar un punto sin salida. Con «Desvío lateral al azar», cada objeto va por su propio carril (desplazamiento al azar): varios enemigos avanzan lado a lado en vez de superponerse. Con «Evitar a los demás», un objeto que alcanza a uno más lento se aparta, lo adelanta y vuelve a su carril; si el camino es demasiado estrecho, lo sigue.",
       "exemple": "Aparece un enemigo: Seguir el recorrido «Camino_enemigos», velocidad 150. Salida «Llegó al final» → Infligir daño a la base y luego Destruir el objeto."
     },
     {
@@ -58,7 +58,7 @@
     {
       "nom": "Detener movimientos",
       "schema": "<b>Entrada:</b> Objeto",
-      "role": "Corta los movimientos automáticos del objeto: avanzar sin parar, perseguir y huir.",
+      "role": "Detiene todo lo que hace moverse al objeto: su velocidad, avanzar sin parar, perseguir y huir, el camino que sigue, la rotación continua y el movimiento por etapas. Para solo pararlo en seco sin cortar lo demás, usa «Detener el objeto».",
       "exemple": "el enemigo deja de perseguir cuando el jugador se esconde."
     },
     {
@@ -69,13 +69,13 @@
     },
     {
       "nom": "Ir hacia un objeto (camino)",
-      "schema": "<b>Entradas:</b> Objeto A, Objeto B, Velocidad, Diagonales (sí / no), Detenerse, Estos tags bloquean el camino (otras unidades, separados por comas), Quedarse en la zona mostrada (el camino nunca sale del alcance), Nombre de la zona a respetar (vacío = la zona sin nombre) &nbsp;→&nbsp; <b>Salidas:</b> Enseguida / Llegó",
+      "schema": "<b>Entradas:</b> Objeto A, Objeto B, Velocidad, Diagonales (sí / no), Detenerse, Estos tags bloquean el camino (otras unidades, separados por comas), Quedarse en la zona mostrada (el camino nunca sale del alcance), Nombre de la zona a respetar (vacío = la zona sin nombre) &nbsp;→&nbsp; <b>Salidas:</b> En seguida / Llegó",
       "role": "El objeto A va hacia el objeto B encontrando solo el camino más corto, casilla a casilla, sin atravesar muros (baldosas «Sólidas» de un decorado de baldosas, objetos físicos fijos). El camino se recalcula cuando B se mueve. «Llegó» se activa cuando A toca a B. El ajuste «Detenerse» permite pararse en una casilla vecina, bien centrado (juegos de cuadrícula); «Estos tags bloquean el camino» hace rodear a otras unidades. En avanzado, «Quedarse en la zona mostrada» limita el camino a las casillas mostradas por «Mostrar casillas accesibles»: el objeto nunca pasa por una casilla fuera de su alcance.",
       "exemple": "un fantasma que persigue al jugador por un laberinto."
     },
     {
       "nom": "Ir a un punto (camino)",
-      "schema": "<b>Entradas:</b> Objeto, Posición X, Posición Y, Velocidad, Diagonales (sí / no), Estos tags bloquean el camino (otras unidades, separados por comas), Quedarse en la zona mostrada (el camino nunca sale del alcance), Nombre de la zona a respetar (vacío = la zona sin nombre) &nbsp;→&nbsp; <b>Salidas:</b> Enseguida / Llegó",
+      "schema": "<b>Entradas:</b> Objeto, Posición X, Posición Y, Velocidad, Diagonales (sí / no), Estos tags bloquean el camino (otras unidades, separados por comas), Quedarse en la zona mostrada (el camino nunca sale del alcance), Nombre de la zona a respetar (vacío = la zona sin nombre) &nbsp;→&nbsp; <b>Salidas:</b> En seguida / Llegó",
       "role": "El objeto A va hasta el punto X, Y rodeando los muros, por el camino más corto (casilla a casilla). Con =doigt.x y =doigt.y va donde se toca la pantalla. «Llegó» se activa al llegar. Si no hay camino, se queda quieto. En avanzado, «Quedarse en la zona mostrada» limita el camino a las casillas mostradas por «Mostrar casillas accesibles»: el objeto nunca pasa por una casilla fuera de su alcance.",
       "exemple": "tocar una casilla para enviar allí al héroe, en un juego de estrategia o una mazmorra."
     },
@@ -99,7 +99,7 @@
     },
     {
       "nom": "Ir a la casilla (camino)",
-      "schema": "<b>Entradas:</b> Objeto, Columna, Fila, Velocidad, Diagonales (sí / no), Estos tags bloquean el camino (otras unidades, separados por comas), Quedarse en la zona mostrada (el camino nunca sale del alcance), Nombre de la zona a respetar (vacío = la zona sin nombre) &nbsp;→&nbsp; <b>Salidas:</b> Enseguida / Llegó",
+      "schema": "<b>Entradas:</b> Objeto, Columna, Fila, Velocidad, Diagonales (sí / no), Estos tags bloquean el camino (otras unidades, separados por comas), Quedarse en la zona mostrada (el camino nunca sale del alcance), Nombre de la zona a respetar (vacío = la zona sin nombre) &nbsp;→&nbsp; <b>Salidas:</b> En seguida / Llegó",
       "role": "El objeto camina hasta el CENTRO de la casilla (columna, fila), rodeando muros, terrenos que bloquean y las unidades con los tags indicados. Por defecto: la casilla que toca el dedo. Salida «Llegó» una vez en la casilla. En avanzado, «Quedarse en la zona mostrada» limita el camino a las casillas mostradas por «Mostrar casillas accesibles»: el objeto nunca pasa por una casilla fuera de su alcance.",
       "exemple": "enviar a un héroe a una casilla azul tocada."
     },
@@ -136,7 +136,7 @@
     {
       "nom": "Empujar según un ángulo",
       "schema": "<b>Entradas:</b> Objeto, Ángulo (0 = derecha, 90 = abajo), Fuerza",
-      "role": "Empuja el objeto en una dirección (en grados: 0 = derecha, 90 = abajo, 180 = izquierda, 270 = arriba) con la fuerza elegida.",
+      "role": "Empuja el objeto en una dirección (en grados: 0 = derecha, 90 = abajo, 180 = izquierda, 270 = arriba) con la fuerza elegida: se desliza, frena poco a poco y se detiene contra las paredes. Un objeto que no caía no empieza a caer.",
       "exemple": "un muelle que lanza al jugador en diagonal."
     },
     {
@@ -147,8 +147,8 @@
     },
     {
       "nom": "Cambiar el comportamiento",
-      "schema": "<b>Entradas:</b> Objeto, Cómo se mueve, Velocidad, Altura del salto, Es una escalera, Recogible",
-      "role": "Cambia lo que hace el objeto durante el juego, con las mismas opciones que la ventana «Comportamiento del objeto» del Inspector: Decorado, Suelo / pared, Cae y rebota, Personaje de plataformas, Patrulla (ida y vuelta), Personaje visto desde arriba, Arrastrado con el dedo. También se puede cambiar la velocidad, la altura del salto, «es una escalera» y «recogible». Cada ajuste en «(no cambiar)» conserva su valor.",
+      "schema": "<b>Entradas:</b> Objeto, Cómo se mueve, Velocidad, Altura del salto, Es una escalera, Controles",
+      "role": "Cambia lo que hace el objeto durante el juego, con las mismas opciones que la ventana «Comportamiento del objeto» del Inspector: Decorado, Suelo / pared, Cae y rebota, Personaje de plataformas, Patrulla (ida y vuelta), Personaje visto desde arriba, Arrastrado con el dedo, Ascensor (ida y vuelta), Física realista. También se puede cambiar la velocidad, la altura del salto, «es una escalera» y los controles del héroe (Joystick, Botones, Ninguna). Cada ajuste que se deja en «(no cambiar)» conserva su valor.",
       "exemple": "una caja quieta (Suelo / pared) empieza a caer al tirar de una palanca: Cambiar el comportamiento → Cae y rebota."
     },
     {

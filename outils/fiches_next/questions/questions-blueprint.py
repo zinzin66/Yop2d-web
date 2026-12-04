@@ -22,8 +22,8 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Glisse le doigt depuis le **rond de droite** d'un nœud (sa sortie) jusqu'au rond **{N:Entrer}**, à gauche du nœud suivant. Un fil apparaît : le 2e nœud se lancera après le 1er.",
    "Une sortie n'a qu'**un seul fil** : si tu la relies ailleurs, l'ancien fil disparaît. Pour faire plusieurs choses, mets les nœuds à la suite, ou utilise **{N:Séquence}**.",
-   "Pour couper un fil : prends son bout, côté **{N:Entrer}**, et lâche-le dans le vide. Si la liste **{N:Et ensuite ?}** s'ouvre, ferme-la avec ✕.",
-   "Un nœud qu'aucun fil ne relie à un événement (comme **{N:Au Démarrage}**) ne se lance jamais."]]]],
+   "Pour couper un fil : tire son bout hors du rond **{N:Entrer}** où il est branché, et lâche-le dans un endroit vide. Le message **{N:Fil coupé}** apparaît.",
+   "Un nœud qu'aucun fil ne relie à un événement (comme **{N:Au démarrage}**) ne se lance jamais."]]]],
 
   ["h2", "Pourquoi certains nœuds sont dans « {N:Nœuds 3D seulement} » ?", "noeuds-3d"],
   ["bloc", [["ul", [
@@ -34,7 +34,7 @@ T["fr"] = {
   ["h2", "Comment ranger un Blueprint en désordre ?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Touche **{N:Ranger}** dans la barre du haut : chaque événement et sa suite sont rangés en ligne, de gauche à droite.",
-   "Le résultat ne te plaît pas ? **{N:Annuler}** remet les nœuds comme avant.",
+   "Le résultat ne te plaît pas ? **{N:Annuler|geste}** remet les nœuds comme avant.",
    "**{N:Tout voir}** montre tous les nœuds d'un coup. Pour regrouper des nœuds sous un titre : **{N:Cadre}** (voir la question sur le post-it plus bas)."]]]],
 
   ["h2", "Comment copier des nœuds dans une autre scène ?", "copier-autre-scene"],
@@ -68,7 +68,7 @@ T["fr"] = {
 
   ["h2", "Comment faire une action toutes les 2 secondes ?", "toutes-les-2-secondes"],
   ["bloc", [["ol", [
-   "Relie **{N:Au Démarrage}** → **{N:Répéter}**.",
+   "Relie **{N:Au démarrage}** → **{N:Répéter}**.",
    "Règle **{N:Répéter}** : 2 secondes entre deux fois, et le nombre de fois (0 = sans fin). Donne-lui un nom (par exemple « pluie ») si tu veux l'arrêter plus tard.",
    "Relie sa sortie du milieu (« À chaque fois ») à ton action : **{N:Créer un objet}**, **{N:Jouer un son}**…",
    "Pour l'arrêter : **{N:Arrêter un minuteur}** avec le même nom (vide = tous les minuteurs).",
@@ -77,7 +77,7 @@ T["fr"] = {
   ["h2", "À quoi sert le nœud « {N:Séquence} » ?", "sequence"],
   ["bloc", [["ul", [
    "Il lance ses sorties **1, 2, 3, 4** l'une après l'autre, depuis un seul événement.",
-   "Exemple : **{N:Au Démarrage}** → **{N:Séquence}** : 1 = placer le joueur, 2 = lancer la musique, 3 = afficher le score.",
+   "Exemple : **{N:Au démarrage}** → **{N:Séquence}** : 1 = placer le joueur, 2 = lancer la musique, 3 = afficher le score.",
    "Utile car une sortie n'a qu'un seul fil : **{N:Séquence}** te donne 4 départs bien rangés. Une sortie sans fil est ignorée.",
    "Attention : un **{N:Attendre}** dans la suite 1 ne retarde pas la suite 2. Pour attendre, mets les nœuds à la suite."]]]],
 
@@ -88,10 +88,10 @@ T["fr"] = {
    "Le nœud suit la sortie du premier cas égal : 1 = épée, 2 = arc, 3 = baguette. Si aucun cas n'est égal, il suit **{N:Aucun}**.",
    "Après, il continue par sa dernière sortie (« Ensuite »), quel que soit le cas."]]]],
 
-  ["h2", "À quoi sert « {N:Cooldown} » (empêcher de répéter trop vite) ?", "cooldown"],
+  ["h2", "À quoi sert « {N:Pas plus d'une fois toutes les…} » (empêcher de répéter trop vite) ?", "cooldown"],
   ["bloc", [["ul", [
    "Il laisse passer une action **au plus une fois** par délai, en secondes. Parfait pour un tir ou un saut qu'on ne peut pas enchaîner.",
-   "Exemple : **{N:Au Clic sur Objet}** (bouton de tir) → **{N:Cooldown}** 0.5 → sortie **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Exemple : **{N:Au clic sur un objet}** (bouton de tir) → **{N:Pas plus d'une fois toutes les…}** 0.5 → sortie **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Trop tôt ? Le nœud suit l'autre sortie (« Pas encore ») : laisse-la vide, ou joue un petit son.",
    "Si tu choisis un objet dans **{N:①  Sur quoi ?}**, chaque objet a son propre délai (chaque ennemi tire à son rythme). Voir aussi [Tirer](guide:faire-tirer)."]]]],
 
@@ -105,14 +105,14 @@ T["fr"] = {
   ["h2", "Comment envoyer un « message » pour lancer les mêmes nœuds depuis plusieurs endroits ?", "message-evenement"],
   ["bloc", [["ul", [
    "Dans Yop2D, les objets n'ont pas chacun leurs nœuds : chaque scène a **un seul Blueprint** pour tous ses objets.",
-   "Pose un événement **{N:Événement Local}** et donne-lui un nom (perdu). Mets dessous les nœuds à lancer.",
+   "Pose un événement **{N:Quand un événement est appelé}** et donne-lui un nom (perdu). Mets dessous les nœuds à lancer.",
    "Partout dans le même **{N:Blueprint}**, **{N:Appeler un événement}** avec le même nom lance ces nœuds. Les prefabs posés dans la scène l'entendent aussi.",
-   "Entre la scène et le HUD (deux Blueprints) : change une variable du jeu, et attrape-la avec **{N:Quand Variable Change}**. Pour des nœuds utilisables dans **toutes** les scènes : la question suivante."]]]],
+   "Entre la scène et le HUD (deux Blueprints) : change une variable du jeu, et attrape-la avec **{N:Quand une variable change}**. Pour des nœuds utilisables dans **toutes** les scènes : la question suivante."]]]],
 
   ["h2", "Comment créer mon propre nœud ?", "mon-noeud"],
   ["bloc", [["ol", [
    "Dans le **{N:Blueprint}**, touche le bouton qui porte le **nom de la scène** (▾), puis **{N:Créer mon nœud…}** et donne-lui un nom (PerdreVie). Aussi dans le panneau **{N:RESSOURCES}** de l'éditeur, partie **{N:MES NŒUDS}**.",
-   "Un nouveau Blueprint s'ouvre, avec **{N:Au Démarrage}** : c'est là que ton nœud commence. Pose dessous les nœuds à faire.",
+   "Un nouveau Blueprint s'ouvre, avec **{N:Au démarrage}** : c'est là que ton nœud commence. Pose dessous les nœuds à faire.",
    "Facultatif : **{N:Réglages de mon nœud}** → **{N:Ajouter une entrée}** (par exemple « points »). Dans ton nœud, écris `=points`.",
    "Reviens dans ta scène (même bouton ▾). Utilise **{N:Lancer un de mes nœuds}** et choisis ton nœud : il marche dans toutes les scènes du projet."]]]],
 
@@ -140,8 +140,8 @@ T["en"] = {
   ["bloc", [["ul", [
    "Drag your finger from a node's **right circle** (its output) to the **{N:Entrer}** circle on the left of the next node. A wire appears: the 2nd node will run after the 1st.",
    "An output has **only one wire**: if you connect it somewhere else, the old wire goes away. To do several things, put the nodes one after another, or use **{N:Séquence}**.",
-   "To cut a wire: grab its end, on the **{N:Entrer}** side, and let go in an empty spot. If the **{N:Et ensuite ?}** list opens, close it with ✕.",
-   "A node that no wire connects to an event (like **{N:Au Démarrage}**) never runs."]]]],
+   "To cut a wire: drag its end out of the **{N:Entrer}** circle it is plugged into, and let go in an empty spot. The message **{N:Fil coupé}** appears.",
+   "A node that no wire connects to an event (like **{N:Au démarrage}**) never runs."]]]],
 
   ["h2", "Why are some nodes in \"{N:Nœuds 3D seulement}\"?", "noeuds-3d"],
   ["bloc", [["ul", [
@@ -152,7 +152,7 @@ T["en"] = {
   ["h2", "How do I tidy up a messy Blueprint?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Tap **{N:Ranger}** in the top bar: each event and what follows it are lined up, from left to right.",
-   "Don't like the result? **{N:Annuler}** puts the nodes back the way they were.",
+   "Don't like the result? **{N:Annuler|geste}** puts the nodes back the way they were.",
    "**{N:Tout voir}** shows all the nodes at once. To group nodes under a title: **{N:Cadre}** (see the sticky note question below)."]]]],
 
   ["h2", "How do I copy nodes to another scene?", "copier-autre-scene"],
@@ -186,7 +186,7 @@ T["en"] = {
 
   ["h2", "How do I do something every 2 seconds?", "toutes-les-2-secondes"],
   ["bloc", [["ol", [
-   "Connect **{N:Au Démarrage}** → **{N:Répéter}**.",
+   "Connect **{N:Au démarrage}** → **{N:Répéter}**.",
    "Set **{N:Répéter}**: 2 seconds between each time, and the number of times (0 = endless). Give it a name (for example \"rain\") if you want to stop it later.",
    "Connect its middle output (\"Each time\") to your action: **{N:Créer un objet}**, **{N:Jouer un son}**…",
    "To stop it: **{N:Arrêter un minuteur}** with the same name (empty = all timers).",
@@ -195,7 +195,7 @@ T["en"] = {
   ["h2", "What is the \"{N:Séquence}\" node for?", "sequence"],
   ["bloc", [["ul", [
    "It runs its outputs **1, 2, 3, 4** one after another, from a single event.",
-   "Example: **{N:Au Démarrage}** → **{N:Séquence}**: 1 = place the player, 2 = start the music, 3 = show the score.",
+   "Example: **{N:Au démarrage}** → **{N:Séquence}**: 1 = place the player, 2 = start the music, 3 = show the score.",
    "Handy because an output has only one wire: **{N:Séquence}** gives you 4 neat starting points. An output with no wire is skipped.",
    "Careful: a **{N:Attendre}** in branch 1 does not delay branch 2. To wait, put the nodes one after another."]]]],
 
@@ -206,10 +206,10 @@ T["en"] = {
    "The node follows the output of the first matching case: 1 = sword, 2 = bow, 3 = wand. If no case matches, it follows **{N:Aucun}**.",
    "Afterwards, it goes on through its last output (\"Then\"), whatever the case."]]]],
 
-  ["h2", "What is \"{N:Cooldown}\" for (stop something repeating too fast)?", "cooldown"],
+  ["h2", "What is \"{N:Pas plus d'une fois toutes les…}\" for (stop something repeating too fast)?", "cooldown"],
   ["bloc", [["ul", [
    "It lets an action through **at most once** per delay, in seconds. Perfect for a shot or a jump that can't be spammed.",
-   "Example: **{N:Au Clic sur Objet}** (fire button) → **{N:Cooldown}** 0.5 → **{N:Prêt}** output → **{N:Tirer un objet}**.",
+   "Example: **{N:Au clic sur un objet}** (fire button) → **{N:Pas plus d'une fois toutes les…}** 0.5 → **{N:Prêt}** output → **{N:Tirer un objet}**.",
    "Too soon? The node follows the other output (\"Not yet\"): leave it empty, or play a small sound.",
    "If you pick an object in **{N:①  Sur quoi ?}**, each object has its own delay (each enemy shoots at its own pace). See also [Shoot](guide:faire-tirer)."]]]],
 
@@ -223,14 +223,14 @@ T["en"] = {
   ["h2", "How do I send a \"message\" to run the same nodes from several places?", "message-evenement"],
   ["bloc", [["ul", [
    "In Yop2D, objects don't each have their own nodes: each scene has **one Blueprint** for all its objects.",
-   "Place a **{N:Événement Local}** event and give it a name (lost). Put the nodes to run under it.",
+   "Place a **{N:Quand un événement est appelé}** event and give it a name (lost). Put the nodes to run under it.",
    "Anywhere in the same **{N:Blueprint}**, **{N:Appeler un événement}** with the same name runs these nodes. Prefabs placed in the scene hear it too.",
-   "Between the scene and the HUD (two Blueprints): change a game variable, and catch it with **{N:Quand Variable Change}**. For nodes you can use in **every** scene: see the next question."]]]],
+   "Between the scene and the HUD (two Blueprints): change a game variable, and catch it with **{N:Quand une variable change}**. For nodes you can use in **every** scene: see the next question."]]]],
 
   ["h2", "How do I create my own node?", "mon-noeud"],
   ["bloc", [["ol", [
    "In the **{N:Blueprint}**, tap the button that shows the **scene name** (▾), then **{N:Créer mon nœud…}** and give it a name (LoseLife). Also in the editor's **{N:RESSOURCES}** panel, **{N:MES NŒUDS}** part.",
-   "A new Blueprint opens, with **{N:Au Démarrage}**: that is where your node starts. Put the nodes to run under it.",
+   "A new Blueprint opens, with **{N:Au démarrage}**: that is where your node starts. Put the nodes to run under it.",
    "Optional: **{N:Réglages de mon nœud}** → **{N:Ajouter une entrée}** (for example \"points\"). In your node, write `=points`.",
    "Go back to your scene (same ▾ button). Use **{N:Lancer un de mes nœuds}** and pick your node: it works in every scene of the project."]]]],
 

@@ -25,21 +25,21 @@ T8 = {
     "要回到场景：点 **{N:Scène}** 按钮。"]]]],
    ["h2", "怎样往场景里添加对象？"],
    ["bloc", [["ul", [
-    "编辑器最上面的 **{N:Objet}** 按钮（**+** 图标）。",
-    "选一个类别：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。在 3D 场景里，还有 **{N:Formes 3D}** 和 **{N:Modèles 3D}**。",
+    "编辑器最上面的 **{N:Ajouter}** 按钮（**+** 图标）。",
+    "选一个类别：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。在 3D 场景里，还有 **{N:Formes 3D}**、**{N:Modèles 3D}** 和 **{N:Lumières}**（地形、水、汽车、灯……）。",
     "你也可以在搜索框里写一个词（按钮、摇杆、文字……）。点对象，然后点 **{N:Ajouter}**。",
     "最近添加的对象在 **{N:Récents}** 里。点 ☆ 可以把对象放进 **{N:Favoris}**。"]]]],
    ["h2", "工具（音乐、音效、表格、动画……）在哪里？"],
    ["bloc", [["ul", [
-    "**{N:Objet}** 按钮 → **{N:Outils}** 类别：**{N:Animations}**、**{N:Créer une musique}**、**{N:Créer un bruitage}**、**{N:Tableaux de données}**、**{N:Retoucher une image}**、**{N:Découper une planche}**、**{N:Créer un mouvement}**、**{N:Créer un parcours}**、**{N:Créer un corps}**、**{N:Textes et dialogues}**、**{N:Journal}**……",
-    "要导入你自己的图片和声音：**{N:Fichiers}** 类别（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D}**）。"]]]],
+    "**{N:Ajouter}** 按钮 → **{N:Outils}** 类别：**{N:Animations}**、**{N:Créer une musique}**、**{N:Créer un bruitage}**、**{N:Tableaux de données}**、**{N:Retoucher une image}**、**{N:Découper une planche}**、**{N:Créer un mouvement}**、**{N:Créer un parcours}**、**{N:Créer un corps}**、**{N:Textes et dialogues}**、**{N:Journal}**……",
+    "要导入你自己的图片和声音：**{N:Fichiers}** 类别（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D Next}**）。"]]]],
    ["h2", "游戏设置、“制作游戏”和“分享”在哪里？"],
    ["bloc", [["ul", [
     "编辑器最上面的 **{N:Menu}** 按钮：**{N:Réglages du jeu}**（竖屏或横屏、图标、画面质量……）、**{N:Vérifier mon jeu}**、**{N:Journal}**、**{N:Demander à une IA}**、**{N:Créer le jeu}**（APK、Google Play、网页游戏）、**{N:Partager le projet (.zip)}**、**{N:Mes projets}**。"]]]],
    ["h2", "在哪里设置角色的速度和跳跃？"],
    ["bloc", [["ul", [
     "**2D 中**：点角色，然后点检查器里的 **{N:⚙ Comportement de l'objet}** 按钮：**{N:Vitesse}** 和 **{N:Hauteur de saut}** 两行。",
-    "**3D 中**：点角色。在检查器的 **{N:Comportement}** 部分：**{N:Vitesse (mètres par seconde)}** 和 **{N:Force du saut}**。",
+    "**3D 中**：点角色。在检查器的 **{N:Comportement}** 部分：**{N:Vitesse (mètres par seconde)}** 和 **{N:Hauteur de saut}**。",
     "游戏进行中：用 **{N:Changer le comportement}** 节点。也可以看 [改变跳跃高度](guide:faire-hauteur-saut)。"]]]],
    ["h2", "保存游戏进度的节点在哪里？"],
    ["bloc", [["ul", [
@@ -49,7 +49,7 @@ T8 = {
    ["h2", "游戏的变量在哪里？"],
    ["bloc", [["ul", [
     "在编辑器的 **{N:RESSOURCES}** 面板里，**{N:VARIABLES DU JEU}** 部分。点 **{N:Nouvelle variable}** 就能新建一个。",
-    "你也可以在设置节点时新建一个（**{N:Ajouter à Variable}**、**{N:Modifier Variable}**……）：**{N:Nouvelle variable…}**。",
+    "你也可以在设置节点时新建一个（**{N:Ajouter à une variable}**、**{N:Modifier une variable}**……）：**{N:Nouvelle variable…}**。",
     "做法：[创建和使用变量](guide:faire-variable)。"]]]],
    ["h2", "在哪里找到我的项目？"],
    ["bloc", [["ul", [
@@ -57,7 +57,7 @@ T8 = {
     "每次修改后，你的项目都会**自动**保存。你也可以随时点 **{N:Enregistrer}** 按钮保存。"]]]],
    ["h2", "在哪里找到现成的图片、声音和音乐？"],
    ["bloc", [["ul", [
-    "主页 → **{N:Bibliothèque}**，或者在编辑器里：**{N:Objet}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**。你可以在游戏里自由使用它们。"]]]],
+    "主页 → **{N:Bibliothèque}**，或者在编辑器里：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**。你可以在游戏里自由使用它们。"]]]],
    ["h2", "在哪里看节点的说明？"],
    ["bloc", [["ul", [
     "在 **{N:Blueprint}** 里：**{N:Aide}** 按钮 → **{N:Tous les nœuds expliqués}**。",
@@ -82,19 +82,19 @@ T8 = {
     "**{N:Aller à la scène (par son nom)}**：你**写出**场景的名字，或者写一个能得出这个名字的公式（例如保存在变量里的名字）。",
     "**{N:Scène suivante}** 和 **{N:Scène précédente}**：场景列表里紧跟在后面（或前面）的场景。用来连接关卡很方便：把它们按顺序排好。",
     "**{N:Changer de scène avec transition}**：和 **{N:Changer de scène}** 一样，但带一个效果（圆圈、星星、帘子……）。",
-    "这些节点会结束这条链：接下来要发生的事，在新场景的 **{N:Au Démarrage}** 里设置。"]]]],
+    "这些节点会结束这条链：接下来要发生的事，在新场景的 **{N:Au démarrage}** 里设置。"]]]],
    ["h2", "碰撞 A/B、对象碰到标签，还是离开区域？"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}**：两个指定的对象。A 刚开始碰到 B 时触发一次。它也是“进入区域”用的事件。",
-    "**{N:Si objet touche Tag}**：一个对象碰到**一整类**对象（所有金币、所有敌人）。被碰到的对象会成为 **{N:L'objet impliqué (l'objet touché)}**：下一个节点可以只对它起作用（例如把它销毁）。有一个设置可以只算某一边的接触（上、下、左、右）。",
+    "**{N:Quand un objet en touche un autre}**：两个指定的对象。A 刚开始碰到 B 时触发一次。它也是“进入区域”用的事件。",
+    "**{N:Quand un objet touche un tag}**：一个对象碰到**一整类**对象（所有金币、所有敌人）。被碰到的对象会成为 **{N:L'objet impliqué (l'objet touché)}**：下一个节点可以只对它起作用（例如把它销毁）。有一个设置可以只算某一边的接触（上、下、左、右）。",
     "**{N:Sortie de zone}**：正好相反：A **不再**碰到 B 时触发。",
-    "最常用的是 **{N:Si objet touche Tag}**，用于金币、敌人、尖刺。"]]]],
+    "最常用的是 **{N:Quand un objet touche un tag}**，用于金币、敌人、尖刺。"]]]],
    ["h2", "点击对象、点击对象结束、按住对象，还是手指按下？"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}**：手指一碰到对象就触发。适合按钮。",
-    "**{N:Fin de Clic sur Objet}**：手指在对象上方**抬起**时触发。",
-    "**{N:Maintenu sur Objet}**：只要手指**一直**按在对象上，每一帧都会重复。适合需要一直按住的按钮（加速、奔跑）。",
-    "**{N:Doigt appuyé}** 和 **{N:Fin de Clic}**：一样，但在屏幕上**任何地方**都算。",
+    "**{N:Au clic sur un objet}**：手指一碰到对象就触发。适合按钮。",
+    "**{N:Fin de clic sur un objet}**：手指在对象上方**抬起**时触发。",
+    "**{N:Doigt maintenu sur un objet}**：只要手指**一直**按在对象上，每一帧都会重复。适合需要一直按住的按钮（加速、奔跑）。",
+    "**{N:Doigt appuyé}** 和 **{N:Fin de clic}**：一样，但在屏幕上**任何地方**都算。",
     "只有手指下面**最前面**的对象才会收到触摸：见 [我的游戏不能用](guide:depannage)。"]]]],
    ["h2", "小提示、提醒窗口、显示对话，还是说一句话？"],
    ["bloc", [["ul", [
@@ -134,7 +134,7 @@ T8 = {
   "description": "在 Yop2D Next 中，不用写代码：创建一个变量（分数、生命、金钱、名字），用节点改变它，显示在屏幕上，并检查它。",
   "h1": "怎样创建和使用变量？",
   "carte": ["创建和使用变量", "分数、生命、金钱：创建、改变、显示。"],
-  "etapes": [["创建", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}。"], ["改变", "{N:Ajouter à Variable} 或 {N:Modifier Variable}。"], ["显示", "{N:Modifier Texte}，写 =score。"], ["检查", "{N:Si une variable…}。"]],
+  "etapes": [["创建", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}。"], ["改变", "{N:Ajouter à une variable} 或 {N:Modifier une variable}。"], ["显示", "{N:Modifier un texte}，写 =score。"], ["检查", "{N:Si une variable…}。"]],
   "blocs": [
    ["p", "**变量**就是一个有名字的盒子，在游戏中保存一个数字或一段文字：分数、生命、金钱、玩家的名字。"],
    ["besoin", ["在 Yop2D Next 里打开一个项目。"]],
@@ -147,20 +147,20 @@ T8 = {
    ["tip", "你也可以在设置节点时创建变量：变量列表最下面的 **{N:Nouvelle variable…}**。"],
    ["h2", "第 2 步：改变它"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}**：加上一个数（分数加 1），或减去一个数（生命减 1，写 −1）。",
-    "**{N:Modifier Variable}**：设成一个确定的值（每关开始时生命 = 3）。"]]]],
+    "**{N:Ajouter à une variable}**：加上一个数（分数加 1），或减去一个数（生命减 1，写 −1）。",
+    "**{N:Modifier une variable}**：设成一个确定的值（每关开始时生命 = 3）。"]]]],
    ["h2", "第 3 步：显示它"],
-   ["p", "放一个文字对象，然后用 **{N:Modifier Texte}**，写 `=score`。**=** 号一定要写：没有它，文字会显示“score”这个词。"],
+   ["p", "放一个文字对象，然后用 **{N:Modifier un texte}**，写 `=score`。**=** 号一定要写：没有它，文字会显示“score”这个词。"],
    ["h2", "第 4 步：检查它"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}**：例如，如果 **vies**（生命）小于或等于 0 → 输了。",
-    "**{N:Quand Variable Change}**：变量一改变就触发的事件。"]]]],
+    "**{N:Quand une variable change}**：变量一改变就触发的事件。"]]]],
    ["h2", "节点"],
    ["p", "例子：主角捡到一枚金币，分数加 1 并显示出来。"],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "主角 · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "分数文字 · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "主角 · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "分数文字 · =score"]]],
    ["h2", "试一试"],
    ["p", "点 **{N:Jouer}**，去捡金币：数字会往上涨。"],
-   ["tip", "“{N:Recommencer la scène}”**不会**把变量恢复成初始值：在它前面加一个“{N:Modifier Variable}”（见 [我的游戏不能用](guide:depannage)）。"]]},
+   ["tip", "“{N:Recommencer la scène}”**不会**把变量恢复成初始值：在它前面加一个“{N:Modifier une variable}”（见 [我的游戏不能用](guide:depannage)）。"]]},
 
  "faire-sur-quoi": {
   "titre_page": "节点设置里的“作用于什么？”有什么用？ | Yop2D Next",
@@ -174,14 +174,14 @@ T8 = {
    ["bloc", [["ul", [
     "**按名字选一个对象**：节点只对这个对象起作用。",
     "**{N:L'objet impliqué (l'objet touché)}**：事件刚刚碰到的对象，或者玩家刚刚用手指点到的对象。例如：主角捡到的金币、被子弹打中的敌人。",
-    "**{N:L'objet de l'événement}**：在事件里选的那个对象。在 **{N:Si objet touche Tag}** 里，就是去碰别人的那个（通常是主角）。",
+    "**{N:L'objet de l'événement}**：在事件里选的那个对象。在 **{N:Quand un objet touche un tag}** 里，就是去碰别人的那个（通常是主角）。",
     "**{N:L'objet sélectionné (unité choisie)}**：在回合制游戏里，玩家选中的那个单位。",
     "**{N:Tags (tous les objets de ce tag)}**：“# ennemi” = 节点对带有这个标签的**所有**对象起作用。",
     "**其他场景**里的对象（例如 HUD）排在更下面，按场景分开。"]]]],
    ["p", "在**事件**里，列表只有名字和标签：因为相关对象还不存在。"],
    ["h2", "节点"],
    ["p", "例子：一个节点就能管**所有**金币。因为用了相关对象，只有被碰到的那枚金币会消失。"],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "主角 · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "主角 · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "有些节点还有第二行 **{N:Objet B}**：例如要复制的模板，或要瞄准的目标。"],
    ["h2", "试一试"],
    ["p", "放几枚带 **piece** 标签的金币，点 **{N:Jouer}**，去捡它们：每枚金币会一个接一个消失。"],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "设置和更多选项"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**：根据你的选择，有 **{N:Commandes}**（摇杆或按钮）、**{N:Vitesse}**、**{N:Hauteur de saut}**……",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**：**{N:Une échelle}**、**{N:Ramassable}**；如果是地面，还有 **{N:Traversable par dessous}** 和 **{N:Emporte ce qui est posé dessus}**。",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**：**{N:Une échelle}**；如果是地面，还有 **{N:Traversable par dessous}** 和 **{N:Emporte ce qui est posé dessus}**。",
     "**{N:④ ZONE DE CONTACT}**：对象会撞到东西的那一部分（如果你的主角被卡住，这里很有用）。"]]]],
    ["h2", "在 3D 中"],
    ["p", "点对象。在检查器的 **{N:Comportement}** 部分，**{N:Comment il bouge}** 这一行：**{N:Décor (solide)}**、**{N:Traversable (pièce à ramasser, zone…)}**、**{N:Personnage à la 3e personne}**、**{N:Ennemi qui patrouille (va-et-vient)}**、**{N:Ennemi qui poursuit le héros}**、**{N:Véhicule (voiture, kart… conduit au joystick)}**、**{N:Objet physique (tombe, roule, rebondit)}**、**{N:Plateforme qui bouge (va-et-vient, ascenseur)}**。"],
@@ -224,14 +224,14 @@ T8 = {
    "只有手指下面**最前面**的对象才会收到触摸。如果有文字、图片、区域或面板盖在上面，它会抢走触摸：把你的对象放到前面（**{N:Mettre devant}**），或者把另一个移开。",
    "**HUD** 里的对象总是比场景里的对象优先。",
    "隐藏的对象（取消勾选 **{N:Visible en jeu}**，或被 **{N:Visibilité}** 隐藏）收不到触摸。",
-   "在 **{N:Au Clic sur Objet}** 里，检查选的对象：名字对不对，或者 **# 标签**对不对。",
+   "在 **{N:Au clic sur un objet}** 里，检查选的对象：名字对不对，或者 **# 标签**对不对。",
    "手指放在摇杆上不算点击。"]],
   ["我的角色不会跳", [
    "它必须有 **{N:Personnage de plateforme}** 行为（**{N:⚙ Comportement de l'objet}** 按钮）。",
    "它只有**站在地面上**时才能跳：一个 **{N:Sol / mur}** 对象、实心的图块……",
    "如果选了 **{N:Bouton pour sauter}**，就只有这个按钮能让它跳。否则，把摇杆**往上**推就会跳。",
    "如果 **{N:Commandes}** 设成了 **{N:Aucune}**，就由你的节点来控制它：用 **{N:Impulsion (saut)}** 让它跳。",
-   "在 3D 中：**{N:Comportement}** 部分设为 **{N:Personnage à la 3e personne}**，并且 **{N:Force du saut}** 要大于 0。",
+   "在 3D 中：**{N:Comportement}** 部分设为 **{N:Personnage à la 3e personne}**，并且 **{N:Hauteur de saut}** 要大于 0。",
    "跳得太低？见 [改变跳跃高度](guide:faire-hauteur-saut)。"]],
   ["我的角色卡在墙里或角落里", [
    "它的接触区域大概太大了（头发、剑、图画周围的空白）。",

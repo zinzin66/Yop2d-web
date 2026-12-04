@@ -48,7 +48,7 @@
   {
    "@type": "HowToStep",
    "name": "Create the Tower scene",
-   "text": "Repeat → Choose a target → Face towards → Cooldown → Shoot an object."
+   "text": "Repeat → Choose a target → Face towards → No more than once every… → Shoot an object."
   },
   {
    "@type": "HowToStep",
@@ -128,7 +128,7 @@
 <h2>Step 5: the Tower scene</h2>
 <div class="method">
 <p>A tower is also a <strong>scene</strong>. It looks for the closest enemy in range, turns its cannon toward it and fires.</p>
-<ol><li>Create a new scene named <strong>Tower</strong>. Add an Image <strong>tower</strong> at X = <code>0</code>, Y = <code>0</code>, then an Image <strong>cannon</strong> at X = <code>15</code>, Y = <code>43</code>, in front of it.</li><li>In the scene <strong>Game</strong>, add an Image named <strong>bullet</strong> <strong>outside the screen</strong> (for example X = <code>-300</code>, Y = <code>-300</code>) and give it the tag <strong>bullet</strong>: it is the model the tower copies at each shot.</li><li>Open the <strong>Blueprint</strong> of the scene <strong>Tower</strong> and add the <strong>“On Start”</strong> event, then <strong>“Repeat”</strong>: <strong>Every (seconds)</strong> = <code>0.2</code>, <strong>Number of times (0 = endless)</strong> = <code>0</code> (endless). The tower looks around 5 times per second.</li><li>From the <strong>Each time</strong> output, add <strong>“Choose a target”</strong>: target <strong>tower</strong>, <strong>Tags of possible targets (comma-separated)</strong> = <code>enemy</code>, <strong>Which target to pick?</strong> = <strong>“The closest”</strong>, and in the advanced settings <strong>Range in pixels, as a circle (0 = use the range in cells)</strong> = <code>330</code>.</li><li>From the <strong>Target found</strong> output, add <strong>“Face towards”</strong>: target <strong>cannon</strong>, and as the second object choose <strong>The object involved in the event</strong> (the enemy that was chosen).</li><li>Add <strong>“Cooldown”</strong>: target <strong>cannon</strong>, <strong>Delay (seconds)</strong> = <code>1.2</code> (one shot every 1.2 seconds at most).</li><li>From the <strong>Ready</strong> output, add <strong>“Shoot an object”</strong>: target <strong>cannon</strong>, <strong>Model name</strong> = <code>bullet</code>, <strong>Speed</strong> = <code>14</code>, <strong>Shot lifetime (seconds, 0 = unlimited)</strong> = <code>1.6</code>, <strong>Destroy off screen (yes / no)</strong> = no. Leave <strong>Direction</strong> as it is: the bullet leaves in the direction the cannon is facing.</li></ol>
+<ol><li>Create a new scene named <strong>Tower</strong>. Add an Image <strong>tower</strong> at X = <code>0</code>, Y = <code>0</code>, then an Image <strong>cannon</strong> at X = <code>15</code>, Y = <code>43</code>, in front of it.</li><li>In the scene <strong>Game</strong>, add an Image named <strong>bullet</strong> <strong>outside the screen</strong> (for example X = <code>-300</code>, Y = <code>-300</code>) and give it the tag <strong>bullet</strong>: it is the model the tower copies at each shot.</li><li>Open the <strong>Blueprint</strong> of the scene <strong>Tower</strong> and add the <strong>“On Start”</strong> event, then <strong>“Repeat”</strong>: <strong>Every (seconds)</strong> = <code>0.2</code>, <strong>Number of times (0 = endless)</strong> = <code>0</code> (endless). The tower looks around 5 times per second.</li><li>From the <strong>Each time</strong> output, add <strong>“Choose a target”</strong>: target <strong>tower</strong>, <strong>Tags of possible targets (comma-separated)</strong> = <code>enemy</code>, <strong>Which target to pick?</strong> = <strong>“The closest”</strong>, and in the advanced settings <strong>Range in pixels, as a circle (0 = use the range in cells)</strong> = <code>330</code>.</li><li>From the <strong>Target found</strong> output, add <strong>“Face towards”</strong>: target <strong>cannon</strong>, and as the second object choose <strong>The object involved in the event</strong> (the enemy that was chosen).</li><li>Add <strong>“No more than once every…”</strong>: target <strong>cannon</strong>, <strong>Delay (seconds)</strong> = <code>1.2</code> (one shot every 1.2 seconds at most).</li><li>From the <strong>Ready</strong> output, add <strong>“Shoot an object”</strong>: target <strong>cannon</strong>, <strong>Model name</strong> = <code>bullet</code>, <strong>Speed</strong> = <code>14</code>, <strong>Shot lifetime (seconds, 0 = unlimited)</strong> = <code>1.6</code>, <strong>Destroy off screen (yes / no)</strong> = no. Leave <strong>Direction</strong> as it is: the bullet leaves in the direction the cannon is facing.</li></ol>
 <div class="chaine">
 <div class="noeud evenement"><b>On Start</b></div>
 <div class="fleche">→</div>
@@ -138,7 +138,7 @@
 <div class="fleche"><em>Target found</em> →</div>
 <div class="noeud"><b>Face towards</b><span>cannon</span></div>
 <div class="fleche">→</div>
-<div class="noeud"><b>Cooldown</b><span>cannon · 1.2</span></div>
+<div class="noeud"><b>No more than once every…</b><span>cannon · 1.2</span></div>
 <div class="fleche"><em>Ready</em> →</div>
 <div class="noeud"><b>Shoot an object</b><span>cannon · bullet</span></div>
 </div>

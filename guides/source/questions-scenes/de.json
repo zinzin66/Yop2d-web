@@ -45,9 +45,9 @@
     [
      "ul",
      [
-      "Füge einen Knopf hinzu (**Objekt** → **Interaktiv** → **Schaltfläche mit Text**) mit dem Namen **nochmal**. Blueprint: **Bei Objektklick** (Objekt **nochmal**) → **Variable ändern** (Variable **score**, Wert **0**) → **Szene neu starten**.",
+      "Füge einen Knopf hinzu (**Hinzufügen** → **Interaktiv** → **Schaltfläche mit Text**) mit dem Namen **nochmal**. Blueprint: **Bei Objektklick** (Objekt **nochmal**) → **Variable ändern** (Variable **score**, Wert **0**) → **Szene neu starten**.",
       "**Szene neu starten** stellt die Objekte wieder an ihren Platz, aber **nicht die Spielvariablen** (Punktestand, Leben…): Setz sie vorher selbst zurück, wie oben.",
-      "Wenn der Knopf in einem Pausenmenü ist, kommt **Spiel fortsetzen** zuerst: Sonst startet die Szene neu… und ist immer noch pausiert.",
+      "In einem Pausenmenü brauchst du vorher kein **Spiel fortsetzen**: **Szene neu starten** und **Zur Szene wechseln** heben die Pause von selbst auf und stellen das Spieltempo wieder normal.",
       "Um ab dem ersten Level neu zu spielen: **Zur Szene wechseln** (Szene **Level1**) statt **Szene neu starten**."
      ]
     ]
@@ -102,7 +102,7 @@
      "ol",
      [
       "Eine Szene pro Level: **Level1**, **Level2**, **Level3**. Erstelle eine Spielvariable **max_level**, die am Anfang **1** ist ([Eine Variable erstellen](guide:faire-variable)).",
-      "In der Menüszene: **Objekt** → **Oberflächen-Elemente** → **Scrollliste** mit dem Namen **menu**. **Einstellungen und Stil…** → **Die Optionen (eine pro Zeile)**: Level1, Level2, Level3 (die genauen Namen der Szenen).",
+      "In der Menüszene: **Hinzufügen** → **Oberflächen-Elemente** → **Scrollliste** mit dem Namen **menu**. **Einstellungen und Stil…** → **Die Optionen (eine pro Zeile)**: Level1, Level2, Level3 (die genauen Namen der Szenen).",
       "Blueprint des Menüs: **Beim Start** → **Variablen aus einer Datei laden**.",
       "**Wenn sich ein Oberflächenelement ändert** (Objekt **menu**) → **Wenn eine Variable…** (Variable **max_level**, Vergleich **ist größer als**, Wert `=menu.progression`) → Wahr: **Zur Szene (nach Name)** (Name der Szene `=menu.texte`). Falsch: **Hinweisfenster anzeigen** („Noch nicht freigeschaltet!“).",
       "Am Ende von Level 1: **Wenn eine Variable…** (**max_level** ist kleiner als **2**) → Wahr: **Variable ändern** (**max_level**, **2**) → **Variablen in einer Datei speichern**. Genauso mit **3** am Ende von Level 2."
@@ -125,7 +125,7 @@
     [
      "ol",
      [
-      "In der Endszene: **Objekt** → **Oberflächen-Elemente** → **Sterne** mit dem Namen **sterne**.",
+      "In der Endszene: **Hinzufügen** → **Oberflächen-Elemente** → **Sterne** mit dem Namen **sterne**.",
       "**Einstellungen und Stil…**: **Anzahl der Sterne** **3**, **Leuchtende Sterne zu Beginn** **0**, und nimm das Häkchen bei **Der Spieler kann die Sterne antippen (zum Bewerten)** weg.",
       "Blueprint: **Beim Start** → **Fortschritt festlegen** (Objekt **sterne**, Neuer Fortschritt `=score / 10`).",
       "Hier gilt: 10 Punkte = 1 Stern, 30 Punkte = 3 Sterne (nie mehr als die Anzahl der Sterne). Ändere die 10 für dein Spiel."
@@ -144,7 +144,7 @@
     [
      "ul",
      [
-      "**Objekt** → **Oberflächen-Elemente** → **Auswahlliste**. Im Spiel tippt der Spieler darauf: Die Liste öffnet sich groß und er wählt etwas aus.",
+      "**Hinzufügen** → **Oberflächen-Elemente** → **Auswahlliste**. Im Spiel tippt der Spieler darauf: Die Liste öffnet sich groß und er wählt etwas aus.",
       "**Einstellungen und Stil…** → **Die Optionen (eine pro Zeile)**: Leicht, Normal, Schwer. **Option zu Beginn (0 = die 1., -1 = keine)**: das, was am Anfang angezeigt wird.",
       "Am einfachsten: **Variable, die den Wert erhält (optional)** → **Neue Variable…** (z. B. **mode**). Sie bekommt den gewählten Text. Um zu reagieren: **Je nach Wert** (Zu prüfender Wert `=mode`, Fall 1 **Leicht**, Fall 2 **Normal**, Fall 3 **Schwer**).",
       "Für die Sprache des Spiels: Auswahl **fr**, **en**, **es**… und die Variable **langue**: Sätze, die in mehreren Sprachen geschrieben sind, folgen dieser Wahl ([Einen Text in mehreren Sprachen schreiben](guide:faire-langues)).",
@@ -164,7 +164,7 @@
     [
      "ol",
      [
-      "**Objekt** → **Oberflächen-Elemente** → **Reiter**. **Einstellungen und Stil…** → **Die Optionen (eine pro Zeile)**: Optionen, Ton, Steuerung.",
+      "**Hinzufügen** → **Oberflächen-Elemente** → **Reiter**. **Einstellungen und Stil…** → **Die Optionen (eine pro Zeile)**: Optionen, Ton, Steuerung.",
       "Leg ein **Panel** pro Reiter hin (gleiche Kategorie) mit den Namen **p_optionen**, **p_ton**, **p_steuerung**.",
       "Leg deine Knöpfe und Texte in ihr Feld: In der Objektliste des linken Felds drückst du lange auf das Objekt und ziehst es dann auf das Feld (es wird sein Kind).",
       "In den **Einstellungen und Stil…** der Reiter → **Das Feld jedes Reiters (ein Objektname pro Zeile, in derselben Reihenfolge)**: p_optionen, p_ton, p_steuerung.",
@@ -184,7 +184,7 @@
     [
      "ul",
      [
-      "**Kontrollkästchen**: ja / nein (z. B. „Musik“). **Einzelauswahl**: mehrere Möglichkeiten, nur eine leuchtet (Leicht / Normal / Schwer). Beide sind in **Objekt** → **Oberflächen-Elemente**.",
+      "**Kontrollkästchen**: ja / nein (z. B. „Musik“). **Einzelauswahl**: mehrere Möglichkeiten, nur eine leuchtet (Leicht / Normal / Schwer). Beide sind in **Hinzufügen** → **Oberflächen-Elemente**.",
       "In **Einstellungen und Stil…**: **Variable, die den Wert erhält (optional)**. Das Kästchen legt **1** (angekreuzt) oder **0** hinein; die Einzelauswahl legt den Text der Wahl hinein (geschrieben in **Die Optionen (eine pro Zeile)**).",
       "Um zu reagieren: **Wenn eine Variable…** (Kästchen: ist gleich **1**), **Je nach Wert** (Einzelauswahl) oder das Ereignis **Wenn sich ein Oberflächenelement ändert**.",
       "Die Variable ändert sich, wenn der Spieler auf das Element tippt: Gib ihr denselben Startwert wie dem Element. Genauso bei einem Schalter: [Ein EIN / AUS-Schalter](guide:faire-interrupteur)."
@@ -203,7 +203,7 @@
     [
      "ol",
      [
-      "**Objekt** → **Oberflächen-Elemente** → **Runde Anzeige** mit dem Namen **cooldown**. **Einstellungen und Stil…**: **Mindestwert** **0**, **Höchstwert** **100**.",
+      "**Hinzufügen** → **Oberflächen-Elemente** → **Runde Anzeige** mit dem Namen **cooldown**. **Einstellungen und Stil…**: **Mindestwert** **0**, **Höchstwert** **100**.",
       "Blueprint: **Jeden Frame** → **Zu Variable hinzufügen** (Variable **charge**, Hinzuzufügender Wert **1**) → **Fortschritt festlegen** (Objekt **cooldown**, Neuer Fortschritt `=charge`).",
       "Beim Schießen: **Bei Objektklick** (dein Knopf) → **Wenn eine Variable…** (**charge** ist mindestens **100**) → Wahr: schießen, dann **Variable ändern** (**charge**, **0**).",
       "Die Anzeige geht nie über ihren Höchstwert. Für eine schnellere Abklingzeit addierst du **2** statt **1**."
@@ -225,7 +225,7 @@
       "Der Knoten **Element aktivieren / deaktivieren**: Objekt **kaufen**, Das Element wird **Deaktivieren (grau)**. **Aktivieren** macht es wieder benutzbar, **Das Gegenteil von jetzt** schaltet es um.",
       "Beispiel: **Wenn Variable ändert** (**muenzen**) → **Wenn eine Variable…** (**muenzen** ist kleiner als **10**) → Wahr: ausschalten; Falsch: einschalten.",
       "Grau von Anfang an: **Einstellungen und Stil…** → **Deaktiviert (grau, reagiert nicht)**. Eine **Schaltfläche mit Text** kann auch ein eigenes Bild dafür haben: **Bild, wenn deaktiviert**.",
-      "Achtung: Wenn er grau ist, spielt er sein Geräusch und seine Vibration nicht mehr, aber **Bei Objektklick** startet trotzdem. Lass die Prüfung der Münzen in der Klick-Kette."
+      "Wenn er grau ist, reagiert er gar nicht mehr: kein Geräusch, keine Vibration, und **Bei Objektklick** (wie die anderen Berührungs-Ereignisse) startet nicht."
      ]
     ]
    ]
@@ -279,7 +279,7 @@
      [
       "Der Knoten **Spielgeschwindigkeit (Zeitlupe)**: **0.5** = halb so schnell, **1** = normal, **2** = doppelt so schnell.",
       "Beispiel: **Spielgeschwindigkeit (Zeitlupe)** (**0.3**) → **Warten** (**1**) → **Spielgeschwindigkeit (Zeitlupe)** (**1**).",
-      "Stell sie danach immer wieder auf **1**: Die Geschwindigkeit bleibt bis zum Ende des Spiels, auch nach einem Szenenwechsel.",
+      "Stell sie danach wieder auf **1**: Die Geschwindigkeit bleibt, bis du sie änderst. **Zur Szene wechseln** und **Szene neu starten** stellen sie auch wieder auf **1**.",
       "Für einen ganz kurzen Treffer (ein Schlag, eine Explosion): **Trefferstopp**, zum Beispiel **0.06** Sekunden. Das Spiel bekommt seine Geschwindigkeit von selbst zurück."
      ]
     ]
@@ -296,8 +296,8 @@
     [
      "ul",
      [
-      "**Objekt** → **Werkzeuge** → **Startbildschirm des Spiels**. Oder **Menü** → **Spiel erstellen** → Teil **Startbildschirm des Spiels** → **Erstellen oder bearbeiten…**.",
-      "Du wählst: **Bild** (Hintergrund, Logo), **Titel und Text**, **Ein-, Ausgang und Filter**, **Ton und Dauer** (Musik), **Mit Yop2D gemacht (optional)**. Alles wird von selbst gespeichert.",
+      "**Hinzufügen** → **Werkzeuge** → **Startbildschirm des Spiels**. Oder **Menü** → **Spiel erstellen** → Teil **Startbildschirm des Spiels** → **Erstellen oder bearbeiten…**.",
+      "Du wählst: **Bild** (Hintergrund, Logo), **Titel und Text**, **Ein-, Ausgang und Filter**, **Ton und Dauer** (Musik), **Mit Yop2D Next gemacht (optional)**. Alles wird von selbst gespeichert.",
       "Er erscheint, wenn das **fertige Spiel** startet (APK, Google Play, Webspiel), vor der ersten Szene, aber nicht mit **Spielen**: Um ihn zu sehen, gibt es den Knopf **▶ Ansehen**. **Keinen** entfernt ihn.",
       "Das ist nicht der Titelbildschirm mit einem Spielen-Knopf: Dafür siehe [Ein Titelbildschirm](guide:faire-ecran-titre)."
      ]

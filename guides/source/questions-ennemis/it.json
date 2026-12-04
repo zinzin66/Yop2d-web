@@ -106,7 +106,7 @@
      [
       "**All'Avvio** → **Andare verso un oggetto (percorso)**: Oggetto A = il fantasma, **Oggetto B** = l'eroe. Una volta basta: la strada viene ricalcolata quando l'eroe si muove.",
       "Trova da solo la strada più corta, casella per casella, e gira intorno ai muri: gli oggetti **Suolo / muro** e le **Tessere solide** di uno scenario a tessere.",
-      "L'uscita « Arrivato » parte quando tocca l'eroe. Diagonali = sì: si muove anche in diagonale. Per fermarlo: **Fermare il percorso**.",
+      "L'uscita « Arrivato » parte quando tocca l'eroe. Diagonali = sì: si muove anche in diagonale. Per fermarlo: **Ferma la ricerca del percorso**.",
       "Per andare in un punto preciso (non verso un oggetto): **Andare a un punto (percorso)**."
      ]
     ]
@@ -123,7 +123,7 @@
     [
      "ol",
      [
-      "Tocca **Oggetto** → **Strumenti** → **Crea un percorso**. Dai un **Nome del percorso** (per esempio **road**).",
+      "Tocca **Aggiungi** → **Strumenti** → **Crea un percorso**. Dai un **Nome del percorso** (per esempio **road**).",
       "Con **Metti punti**, tocca la scena punto dopo punto, dall'inizio alla fine. ▶ **Guarda passare** mostra il tragitto. Un punto con più uscite è un incrocio.",
       "Nel Blueprint: **All'Avvio** → **Seguire il percorso** (Oggetto = il nemico, percorso **road**, velocità **150**). Viene messo all'inizio, poi va da un punto all'altro.",
       "L'uscita « Arrivato alla fine » parte alla fine del percorso. Per fermarlo prima: **Fermare il percorso**. In 3D: **Segui un percorso (3D)**.",
@@ -162,7 +162,7 @@
     [
      "ol",
      [
-      "Il boss si chiama **boss**. La barra: **Oggetto** → **Interfaccia (HUD)** → **Barra di avanzamento**, chiamata **boss_bar**, con **Valore massimo** 20 e **Valore iniziale** 20.",
+      "Il boss si chiama **boss**. La barra: **Aggiungi** → **Interfaccia (HUD)** → **Barra di avanzamento**, chiamata **boss_bar**, con **Valore massimo** 20 e **Valore iniziale** 20.",
       "**All'Avvio** → **Dai vita all'oggetto** (Oggetto **boss**, Punti vita **20**).",
       "**Se l'oggetto tocca il Tag** (Oggetto **boss**, Tag **bullet**) → **Distruggi Oggetto** (l'oggetto coinvolto: il proiettile) → **Infliggi danni** (Oggetto **boss**, Danni **1**).",
       "Uscita « Ancora vivo » → **Imposta Progresso** (Oggetto **boss_bar**, Nuovo progresso `=boss.vie`). Uscita « Senza vita »: il boss sparisce → **Vai alla scena** verso la tua schermata di vittoria.",
@@ -221,10 +221,10 @@
     [
      "ol",
      [
-      "La strada dei nemici: **Oggetto** → **Strumenti** → **Crea un percorso**, chiamato **road** (guarda « seguire un percorso » qui sopra).",
+      "La strada dei nemici: **Aggiungi** → **Strumenti** → **Crea un percorso**, chiamato **road** (guarda « seguire un percorso » qui sopra).",
       "Due modelli fuori dallo schermo, **Visibile nel gioco** senza spunta: **enemy** (tag **enemy**) e **bullet** (tag **bullet**).",
       "Le ondate: **All'Avvio** → **Ripeti** (ogni 2 s) → **Genera clone (Spawner)** (Oggetto A e **Oggetto B** = **enemy**) → **Seguire il percorso** (l'oggetto coinvolto = la copia, **road**). Uscita « Arrivato alla fine » → **Aggiungi alla Variabile** (**lives**, **-1**) → **Distruggi Oggetto** (l'oggetto coinvolto).",
-      "Una torre: **All'Avvio** → **Ripeti** (ogni 1 s) → **Scegli un bersaglio** (Oggetto **tower**, tag **enemy**, il più vicino, portata in pixel **300**) → « Bersaglio trovato » → **Spara un oggetto** (Oggetto A **tower**, **Oggetto B** = l'oggetto coinvolto, modello **bullet**, direzione « Verso un oggetto »).",
+      "Una torre: **All'Avvio** → **Ripeti** (ogni 1 s) → **Scegli un bersaglio** (Oggetto **tower**, tag **enemy**, il più vicino, portata in pixel **300**) → « Bersaglio trovato » → **Spara un oggetto** (Oggetto A **tower**, **Oggetto B** = l'oggetto coinvolto, modello **bullet**, direzione « Verso un oggetto »). La torre non mira mai a un oggetto nascosto: il modello **enemy** fuori dallo schermo non viene preso di mira.",
       "Il proiettile colpisce: **Se l'oggetto tocca il Tag** (Oggetto « # enemy », Tag **bullet**) → **Distruggi Oggetto** (l'oggetto coinvolto: il proiettile) → **Distruggi Oggetto** (**L'oggetto dell'evento**: il nemico)."
      ]
     ]

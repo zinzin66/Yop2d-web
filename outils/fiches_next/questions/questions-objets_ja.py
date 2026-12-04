@@ -12,7 +12,7 @@ T = {
   ["bloc", [["ul", [
     "オンにすると、**プレイヤー**が**ゲーム中**にそのオブジェクトを指でつかんで動かせるよ（パズルのピース、カード、マグネット…）。",
     "**{N:⚙ Comportement de l'objet}** の **{N:Glissé avec le doigt}** の動き方と同じだよ。オブジェクトはかべで止まるよ。",
-    "プレイヤーがつかんだときや、はなしたときに何かしたいなら：イベント **{N:Début de Glisser}** と **{N:Fin de Glisser}**。[指でオブジェクトを動かす](guide:faire-glisser) を見てね。"]]]],
+    "プレイヤーがつかんだときや、はなしたときに何かしたいなら：イベント **{N:Début du glissement}** と **{N:Fin du glissement}**。[指でオブジェクトを動かす](guide:faire-glisser) を見てね。"]]]],
 
   ["h2", "「{N:Verrouillé (ne bouge pas au doigt)}」は何のため？", "verrouille"],
   ["bloc", [["ul", [
@@ -29,7 +29,7 @@ T = {
   ["h2", "タグ（オブジェクトのなかま）って何？", "tag"],
   ["bloc", [["ul", [
     "いくつかのオブジェクトにつける**ことば**で、**ぜんぶいっぺんに**ねらえるよ：「enemy」「coin」「wall」。インスペクターの **{N:Pour les nœuds (tag, parent)}** の部分、**{N:Tag (famille d'objets)}** の行で決めるよ。",
-    "ノードで、オブジェクトのかわりに「# enemy」をえらんでね：**{N:Si objet touche Tag}**、**{N:Détruire par Tag}**、**{N:Pour chaque objet (d'un tag)}**…",
+    "ノードで、オブジェクトのかわりに「# enemy」をえらんでね：**{N:Quand un objet touche un tag}**、**{N:Détruire par tag}**、**{N:Pour chaque objet (d'un tag)}**…",
     "1 つのオブジェクトに、カンマで分けていくつもタグをつけられるよ：「enemy, flying」。**コピー**は、見本のタグをそのまま持つよ。",
     "ゲーム中に、**{N:Donner un tag (famille d'objets)}** で新しいタグをあげられるよ。[「何に？」を知ろう](guide:faire-sur-quoi) を見てね。"]]]],
 
@@ -57,7 +57,7 @@ T = {
   ["h2", "オブジェクトの画像を変えるには？", "changer-image"],
   ["bloc", [["ul", [
     "エディターでは：画像のオブジェクトをタッチして、インスペクターの **{N:Réglages de l'objet}** の部分：**{N:Changer l'image…}**。**{N:Retoucher l'image…}** で、画像をなおす道具が開くよ（消しゴム、すけた背景…）。",
-    "ゲーム中は：ノード **{N:Changer Image}**（たとえば、しまったドアが開いたドアになる）。",
+    "ゲーム中は：ノード **{N:Changer l'image}**（たとえば、しまったドアが開いたドアになる）。",
     "動く画像（歩く、ジャンプ）なら：アニメーションだよ。[動きに合わせてアニメーション](guide:faire-animations) を見てね。"]]]],
 
   ["h2", "形をくずさずに大きさを変えるには？", "taille-proportions"],
@@ -77,14 +77,14 @@ T = {
   ["h2", "オブジェクトに体力をあげるには？", "points-de-vie"],
   ["bloc", [["ul", [
     "**3D では**：インスペクターの **{N:Vie}** の部分 → **{N:Points de vie (0 = aucun)}**。**{N:Au-dessus de lui (pendant le jeu)}** で、**{N:Barre de vie}**、**{N:Son nom}**、**{N:Son nom et sa barre de vie}** を見せられるよ。ノード **{N:Enlever des points de vie}** でへらせるよ；0 になると、**{N:Quand un objet n'a plus de vie}** がはじまって、オブジェクトは消えるよ。",
-    "**2D では**：この行はインスペクターにないよ。はじめに **{N:Donner de la vie à l'objet}** を使って、当たるたびに **{N:Infliger des dégâts}**（出口は「まだ生きてる」と「もう体力がない」）、くすりには **{N:Soigner}** を使ってね。",
+    "**2D では**：この行はインスペクターにないよ。はじめに **{N:Donner de la vie à l'objet}** を使って、当たるたびに **{N:Infliger des dégâts}**（出口は「まだ生きてる」と「もう体力がない」）、くすりには **{N:Soigner}** を使ってね。**{N:Enlever des points de vie}** もこの体力に使えるよ。体力はひとつだけ：0 になると **{N:Quand un objet n'a plus de vie}** もはじまるよ（**{N:Infliger des dégâts}** や **{N:Zone de coup (combat)}** でも同じ）。",
     "画面にバーを出して**主人公**の体力を見せるなら：[体力バーを作る](guide:faire-barre-vie) か [ライフを 3 つ](guide:faire-vies)。"]]]],
 
   ["h2", "オブジェクトに音をつけるには（たき、火）？", "son-objet"],
   ["bloc", [["ul", [
     "**3D では**：インスペクターの **{N:SON AUTOUR DE LUI}** の部分 → **{N:Son en boucle}**：プロジェクトの音をえらんでね。**{N:S'entend jusqu'à (mètres)}** と **{N:Volume (%)}** も決めてね。",
     "ゲーム中、音はオブジェクトのある場所でくりかえし鳴るよ：近づくと大きくなるよ。同じ場所で 1 回だけ鳴らすなら：**{N:Jouer un son à cet endroit (3D)}**。",
-    "**2D では**、この設定はないよ：ノード **{N:Jouer un son}** と **{N:Jouer la musique}** を使ってね。[くりかえす音楽](guide:faire-musique) を見てね。"]]]],
+    "**2D でも**できます：オブジェクトをタッチし、インスペクターの **{N:Avancé (contour, écran)}** → **{N:Son en boucle}** をえらんで、**{N:S'entend jusqu'à (pixels)}** を決めよう。オブジェクトが画面のまん中に近いほど音が大きくなるよ。"]]]],
 
   ["h2", "オブジェクトを光らせるには？", "briller"],
   ["bloc", [["ul", [
@@ -94,47 +94,46 @@ T = {
 
   ["h2", "「{N:Zone}」は何のため？", "zone"],
   ["bloc", [["ul", [
-    "**ゲームでは見えない**四角で、**さわったかどうか**を見るためのものだよ：ゴールの線、わな、出口のドア。ボタン **{N:Objet}** → **{N:Formes de base}** → **{N:Zone}**。",
-    "オブジェクトが中に入ったら：イベント **{N:Collision A/B}**（A = 主人公、B = ゾーン）。出たら：**{N:Sortie de zone}**。",
-    "いくつかのゾーンにタグ（「trap」）をつけると、**{N:Si objet touche Tag}** でぜんぶ見はれるよ。",
+    "**ゲームでは見えない**四角で、**さわったかどうか**を見るためのものだよ：ゴールの線、わな、出口のドア。ボタン **{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone}**。",
+    "オブジェクトが中に入ったら：イベント **{N:Quand un objet en touche un autre}**（A = 主人公、B = ゾーン）。出たら：**{N:Sortie de zone}**。",
+    "いくつかのゾーンにタグ（「trap」）をつけると、**{N:Quand un objet touche un tag}** でぜんぶ見はれるよ。",
     "だれもじゃましないよ。好きな形のかべなら、つぎの質問を見てね。"]]]],
 
   ["h2", "「{N:Zone à plusieurs points}」は何のため？", "zone-plusieurs-points"],
   ["bloc", [["ul", [
-    "好きな形の**かべ**や**かこい**だよ（おか、どうくつ、みずうみのふち）。**{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**。",
+    "好きな形の**かべ**や**かこい**だよ（おか、どうくつ、みずうみのふち）。**{N:Ajouter}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**。",
     "まるを動かすと形が変わるよ；2 つの点のあいだの小さなまるをタッチすると、点がふえるよ。まるを見るには、上のバーの **{N:Déplacer}** をオフにしてね。",
-    "モードのボタンで、**{N:Mode : interdit d'entrer (mur)}** と **{N:Mode : interdit de sortir (enclos)}** を切りかえるよ。主人公も敵も、このさかいを守るよ。",
+    "モードのボタンで、**{N:Mode : interdit d'entrer (mur)}** と **{N:Mode : interdit de sortir (enclos)}** を切りかえるよ。主人公も敵も、このさかいを守るよ。地面のように、上に立って歩くこともできるよ（丘など）。**{N:Patrouille (va-et-vient)}** はそのはしで落ちずにふりかえるよ。",
     "ゲームでは見えないよ。見える地面にするなら：**{N:Terrain : invisible en jeu  (touche pour le remplir)}**。"]]]],
 
   ["h2", "プレハブって何？", "prefab"],
   ["bloc", [["ul", [
     "ほかのシーンに **1 つのオブジェクトとしておいたシーン**だよ：敵、ボタン、家…**1 回**作って、**どこにでも**おけるよ。",
-    "**{N:Objet}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**：おくシーンをえらぶか、**{N:Nouvelle scène vide pour ce prefab}**。",
+    "**{N:Ajouter}** → **{N:Prefabs}** → **{N:Prefab (une scène posée ici)}**：おくシーンをえらぶか、**{N:Nouvelle scène vide pour ce prefab}**。",
     "**{N:Modifier sa scène}**（インスペクター）で、そのシーンが開くよ：**{N:Ce que tu changes dans sa scène change tous ses exemplaires.}** そのノードは、どのコピーでも動くよ。",
     "ゲーム中は：**{N:Placer une copie d'une scène}** で新しいのをおいて、**{N:Détruire les copies d'une scène}** で消すよ。"]]]],
 
   ["h2", "プレハブのコピーごとにちがう値をあげるには？", "prefab-valeurs"],
   ["bloc", [["ul", [
     "プレハブのインスペクターの **{N:VALEURS DE CET EXEMPLAIRE}** の部分で、**そのシーンの**変数のはじめの値を変えられるよ。",
-    "でも Yop2D Next では、このシーンの変数をまだ**作れない**よ：この部分は、変数があった前の Yop2D から読みこんだプロジェクトにだけ出るよ。",
-    "それまでは：本当にちがうコピー（もっと速い、ちがう色）にしたいなら、**{N:Dupliquer la scène}** でシーンをコピーして、コピーを変えて、その新しいプレハブをおいてね。"]]]],
+    "これらの変数はそのシーンで作ります：**{N:Modifier sa scène}**、次に **{N:Nouvelle variable}** → **{N:De cette scène}**。すると各コピーの **{N:VALEURS DE CET EXEMPLAIRE}** に出てきます。",
+    "もっとちがうコピー（別の画像、別のノード）にしたいなら、**{N:Dupliquer la scène}** でシーンをコピーして、コピーを変えて、この新しいプレハブを置いてね。"]]]],
 
   ["h2", "ゲーム中にオブジェクトのコピーを作るには？", "creer-copies"],
   ["bloc", [["ul", [
-    "**見本**のオブジェクトをおいて（よくかくしておくよ：**{N:Visible en jeu}** をオフ）、つぎの 4 つのノードから 1 つえらんでね：",
+    "**見本**のオブジェクトをおいて（よくかくしておくよ：**{N:Visible en jeu}** をオフ）、つぎの 3 つのノードから 1 つえらんでね：",
     "**{N:Créer un objet}**：**{N:Objet}** の行のオブジェクトをコピーして、X, Y の位置におくよ。**{N:L'objet impliqué (l'objet touché)}** をコピーするのにべんりだよ。",
-    "**{N:Créer une copie de l'objet}**：同じだけど、見本は **{N:Objet B}** でえらぶよ。たとえば：ばらばらの場所に落ちる石、X = `random(0, 800)`。",
-    "**{N:Générer un clone (Spawner)}**：X, Y はないよ。**{N:Objet B}**（見本）のコピーが、オブジェクト A（大ほう、ドア）の**まん中**にあらわれて、A と同じ向きになるよ。",
+    "**{N:Faire apparaître une copie sur un objet}**：X, Y はないよ。**{N:Objet B}**（見本）のコピーが、オブジェクト A（大ほう、ドア）の**まん中**にあらわれて、A と同じ向きになるよ。",
     "**{N:Placer une copie d'une scène}**：**シーン**（プレハブ）をまるごと、オブジェクトとノードといっしょに X, Y にコピーするよ。消すのは **{N:Détruire les copies d'une scène}**。"]],
    ["ul", [
-    "はじめの 3 つでは、コピーが **{N:L'objet impliqué (l'objet touché)}** になるよ：つぎのノードで設定できるよ（速さ、アニメーション…）。コピーは見えていて、ほかのものより前にあるよ。",
+    "はじめの 2 つでは、コピーが **{N:L'objet impliqué (l'objet touché)}** になるよ：つぎのノードで設定できるよ（速さ、アニメーション…）。コピーは見えていて、ほかのものより前にあるよ。",
     "コピーは見本と**ちがう名前**だけど、**タグ**はそのままだよ：さわったときなどに動かしたいなら、名前ではなくタグ（「# enemy」）をねらってね。",
     "たまをうつなら **{N:Tirer un objet}** もあるよ：[うつ](guide:faire-tirer) を見てね。どんどん出てくる敵なら：[敵を出す](guide:faire-apparitions)。"]]]],
 
   ["h2", "オブジェクト（や敵ぜんぶ）を消すには？", "detruire"],
   ["bloc", [["ul", [
-    "1 つのオブジェクト：**{N:Détruire Objet}**。さわったあとなら、**{N:L'objet impliqué (l'objet touché)}** をえらぶと、さわったコインや敵を消せるよ。",
-    "あるなかまのオブジェクトぜんぶ：**{N:Détruire par Tag}**（たとえば、ばくだんでタグ「enemy」）。",
+    "1 つのオブジェクト：**{N:Détruire un objet}**。さわったあとなら、**{N:L'objet impliqué (l'objet touché)}** をえらぶと、さわったコインや敵を消せるよ。",
+    "あるなかまのオブジェクトぜんぶ：**{N:Détruire par tag}**（たとえば、ばくだんでタグ「enemy」）。",
     "あとで：**{N:Détruire l'objet après un délai (secondes)}**（0.5 秒で消えるばくはつ）。",
     "その子（**{N:Objet Parent}**）もいっしょに消えるよ。プレハブのコピーなら：**{N:Détruire les copies d'une scène}**。"]]]],
 
@@ -146,8 +145,8 @@ T = {
 
   ["h2", "ゲーム中にオブジェクトの色を変えるには？", "changer-couleur"],
   ["bloc", [["ul", [
-    "**形**（四角、まる）、**テキスト**、ボタン：ノード **{N:Modifier Couleur}**。名前（red, green, blue, yellow, black, white…）か、`#FF8800` のようなコードを書いてね。",
-    "**画像**：**{N:Modifier Couleur}** では色は変わらないよ。**{N:Filtre Couleur}**（白黒、セピア、反転；もどすには「None」）か、絵の一部に色をぬる **{N:Couleur d'équipe (remplace le rose du dessin)}** を使ってね。",
+    "**形**（四角、まる）、**テキスト**、ボタン：ノード **{N:Modifier la couleur}**。名前（red, green, blue, yellow, black, white…）か、`#FF8800` のようなコードを書いてね。",
+    "**画像**：**{N:Modifier la couleur}** で、えらんだ色にそめられるよ（白 = もとの色）。**{N:Filtre de couleur}**（白黒、セピア、反転；もどすには「None」）か、絵の一部に色をぬる **{N:Couleur d'équipe (remplace le rose du dessin)}** を使ってね。",
     "すけさせるなら：**{N:Fondu}** か **{N:Transparence}**。"]]]],
 
   ["h2", "オブジェクトをチカチカさせるには（当たったとき）？", "clignoter"],
@@ -159,18 +158,18 @@ T = {
   ["h2", "画像を反対向きにするには（左を見る）？", "retourner-image"],
   ["bloc", [["ul", [
     "**{N:⚙ Comportement de l'objet}**（**{N:Personnage de plateforme}**、**{N:Patrouille (va-et-vient)}**、**{N:Personnage vu de dessus}**）で動く**キャラクター**は、**自分で**向きを変えるよ。絵がどっちを見ているかを教えるだけでいいよ：**{N:Son image regarde}** **{N:à gauche}** か **{N:à droite}**。",
-    "そうでなければ：ノード **{N:Effet Miroir / Inverser}**（Horizontal = 左 / 右、Vertical = 上 / 下）。気をつけて：動く**たびに**画像がひっくりかえるよ；2 回 = もとにもどるよ。",
+    "そうでなければ：ノード **{N:Effet miroir (retourner)}**（Horizontal = 左 / 右、Vertical = 上 / 下）。**{N:Sens}** の設定：「反転（毎回入れかわる）」は動くたびに画像がひっくりかえるよ（2 回 = もとにもどる）；「反転した向き」はいつも反対むき；「ふつうの向き」はもとにもどすよ。",
     "向きをきちんと決めるなら、**{N:Modifier une propriété}**：よこの大きさを -1（反対）か 1（ふつう）にしてね。"]]]],
 
   ["h2", "オブジェクトをずっと回すには？", "tourner-continu"],
   ["bloc", [["ul", [
-    "ノード **{N:Faire tourner l'objet en continu}**。たとえば **{N:Au Démarrage}** に：速さは 1 秒あたりの角度だよ（360 = 1 秒で 1 回転、マイナス = 反対回り、0 = 止まる）。のこぎり、車輪、プロペラに。",
+    "ノード **{N:Faire tourner l'objet en continu}**。たとえば **{N:Au démarrage}** に：速さは 1 秒あたりの角度だよ（360 = 1 秒で 1 回転、マイナス = 反対回り、0 = 止まる）。のこぎり、車輪、プロペラに。",
     "**3D では**、コインやボーナスなら：インスペクター → **{N:Tourne sur lui-même (degrés par seconde)}**（景色か、通りぬけるオブジェクト）。決まった角度だけ回すなら：**{N:Tourner (3D)}**。",
     "ゲームを一時停止すると、回るのも止まるよ。"]]]],
 
   ["h2", "ゲーム中にオブジェクトをほかのオブジェクトにくっつけるには？", "accrocher"],
   ["bloc", [["ul", [
-    "オブジェクトがほかのオブジェクトに**ついていく**ように：**{N:Lier deux objets}**（A = ついていくほう、B = ついていかれるほう）。インスペクターの **{N:Objet Parent}** と同じだけど、ゲーム中に使うよ。",
+    "オブジェクトがほかのオブジェクトに**ついていく**ように：**{N:Lier deux objets}**（A = ついていくほう、B = ついていかれるほう）。インスペクターの **{N:Objet Parent}** と同じだけど、ゲーム中に使うよ。B が動くときも**回るときも**、A はついていくよ。はなすには：同じノードで、**動作** の設定を「はなす：A はもう何にもついていかない」にしてね。",
     "**物理**を使うなら（ふりこ、はし、ロープ、車）：2D では **{N:Relier deux objets}**（2 つとも物理の動き方にしてね）、3D では **{N:Attacher deux objets (3D)}**；はずすには **{N:Couper une liaison}** か **{N:Détacher (3D)}**。",
     "**3D では**、アニメーションするキャラクターの手に剣やたいまつを持たせるなら：**{N:Accrocher à une main (3D)}**。"]]]],
 

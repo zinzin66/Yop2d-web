@@ -25,21 +25,21 @@ T8 = {
     "للعودة إلى المشهد: زر **{N:Scène}**."]]]],
    ["h2", "كيف أضيف كائنًا إلى المشهد؟"],
    ["bloc", [["ul", [
-    "زر **{N:Objet}** (أيقونة **+**) في أعلى المحرر.",
-    "اختر فئة: **{N:Formes de base}**، **{N:Textes}**، **{N:Interactifs}**، **{N:Interface (HUD)}**، **{N:Éléments d'interface}**، **{N:Effets}**، **{N:Décors}**، **{N:Prefabs}**، **{N:Fichiers}**، **{N:Outils}**. وفي المشهد ثلاثي الأبعاد توجد أيضًا **{N:Formes 3D}** و**{N:Modèles 3D}**.",
+    "زر **{N:Ajouter}** (أيقونة **+**) في أعلى المحرر.",
+    "اختر فئة: **{N:Formes de base}**، **{N:Textes}**، **{N:Interactifs}**، **{N:Interface (HUD)}**، **{N:Éléments d'interface}**، **{N:Effets}**، **{N:Décors}**، **{N:Prefabs}**، **{N:Fichiers}**، **{N:Outils}**. وفي المشهد ثلاثي الأبعاد توجد أيضًا **{N:Formes 3D}** و**{N:Modèles 3D}** و**{N:Lumières}** (أرض، ماء، سيارة، مصابيح…).",
     "يمكنك أيضًا كتابة كلمة في البحث (زر، عصا تحكم، نص…). المس الكائن، ثم **{N:Ajouter}**.",
     "آخر الكائنات التي أضفتها موجودة في **{N:Récents}**. المس ☆ لوضع كائن في **{N:Favoris}**."]]]],
    ["h2", "أين الأدوات (الموسيقى، المؤثرات الصوتية، الجداول، الرسوم المتحركة…)؟"],
    ["bloc", [["ul", [
-    "زر **{N:Objet}** ← فئة **{N:Outils}**: **{N:Animations}**، **{N:Créer une musique}**، **{N:Créer un bruitage}**، **{N:Tableaux de données}**، **{N:Retoucher une image}**، **{N:Découper une planche}**، **{N:Créer un mouvement}**، **{N:Créer un parcours}**، **{N:Créer un corps}**، **{N:Textes et dialogues}**، **{N:Journal}**…",
-    "لاستيراد صورك وأصواتك: فئة **{N:Fichiers}** (**{N:Importer des images}**، **{N:Sons et musiques}**، **{N:Bibliothèque Yop2D}**)."]]]],
+    "زر **{N:Ajouter}** ← فئة **{N:Outils}**: **{N:Animations}**، **{N:Créer une musique}**، **{N:Créer un bruitage}**، **{N:Tableaux de données}**، **{N:Retoucher une image}**، **{N:Découper une planche}**، **{N:Créer un mouvement}**، **{N:Créer un parcours}**، **{N:Créer un corps}**، **{N:Textes et dialogues}**، **{N:Journal}**…",
+    "لاستيراد صورك وأصواتك: فئة **{N:Fichiers}** (**{N:Importer des images}**، **{N:Sons et musiques}**، **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "أين إعدادات اللعبة و«إنشاء اللعبة» و«المشاركة»؟"],
    ["bloc", [["ul", [
     "زر **{N:Menu}** في أعلى المحرر: **{N:Réglages du jeu}** (عمودي أو أفقي، الأيقونة، جودة الصورة…)، **{N:Vérifier mon jeu}**، **{N:Journal}**، **{N:Demander à une IA}**، **{N:Créer le jeu}** (APK، Google Play، لعبة ويب)، **{N:Partager le projet (.zip)}**، **{N:Mes projets}**."]]]],
    ["h2", "أين أضبط سرعة شخصيتي وقفزها؟"],
    ["bloc", [["ul", [
     "**في الوضع ثنائي الأبعاد**: المس الشخصية، ثم في المفتش زر **{N:⚙ Comportement de l'objet}**: سطرا **{N:Vitesse}** و**{N:Hauteur de saut}**.",
-    "**في الوضع ثلاثي الأبعاد**: المس الشخصية. في المفتش، قسم **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** و**{N:Force du saut}**.",
+    "**في الوضع ثلاثي الأبعاد**: المس الشخصية. في المفتش، قسم **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** و**{N:Hauteur de saut}**.",
     "أثناء اللعب: عقدة **{N:Changer le comportement}**. انظر أيضًا [تغيير ارتفاع القفز](guide:faire-hauteur-saut)."]]]],
    ["h2", "أين عقد حفظ اللعبة؟"],
    ["bloc", [["ul", [
@@ -49,7 +49,7 @@ T8 = {
    ["h2", "أين متغيرات اللعبة؟"],
    ["bloc", [["ul", [
     "في لوحة **{N:RESSOURCES}** في المحرر، قسم **{N:VARIABLES DU JEU}**. **{N:Nouvelle variable}** ينشئ متغيرًا جديدًا.",
-    "يمكنك أيضًا إنشاء متغير من إعدادات عقدة (**{N:Ajouter à Variable}**، **{N:Modifier Variable}**…): **{N:Nouvelle variable…}**.",
+    "يمكنك أيضًا إنشاء متغير من إعدادات عقدة (**{N:Ajouter à une variable}**، **{N:Modifier une variable}**…): **{N:Nouvelle variable…}**.",
     "طريقة العمل: [إنشاء متغير واستعماله](guide:faire-variable)."]]]],
    ["h2", "أين أجد مشاريعي؟"],
    ["bloc", [["ul", [
@@ -57,7 +57,7 @@ T8 = {
     "يُحفظ مشروعك **وحده** بعد كل تغيير. وزر **{N:Enregistrer}** يحفظه أيضًا متى شئت."]]]],
    ["h2", "أين أجد صورًا وأصواتًا وموسيقى جاهزة؟"],
    ["bloc", [["ul", [
-    "الشاشة الرئيسية ← **{N:Bibliothèque}**، أو في المحرر: **{N:Objet}** ← **{N:Fichiers}** ← **{N:Bibliothèque Yop2D}**. يمكنك استعمالها بحرية في ألعابك."]]]],
+    "الشاشة الرئيسية ← **{N:Bibliothèque}**، أو في المحرر: **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Bibliothèque Yop2D Next}**. يمكنك استعمالها بحرية في ألعابك."]]]],
    ["h2", "أين أجد شرح عقدة؟"],
    ["bloc", [["ul", [
     "في **{N:Blueprint}**: زر **{N:Aide}** ← **{N:Tous les nœuds expliqués}**.",
@@ -82,19 +82,19 @@ T8 = {
     "**{N:Aller à la scène (par son nom)}**: **تكتب** اسم المشهد، أو صيغة تعطي هذا الاسم (مثلًا اسم محفوظ في متغير).",
     "**{N:Scène suivante}** و**{N:Scène précédente}**: المشهد الذي يأتي مباشرة بعد (أو قبل) في قائمة المشاهد. مفيدة لتتابع المستويات: رتّبها بالترتيب.",
     "**{N:Changer de scène avec transition}**: مثل **{N:Changer de scène}**، مع مؤثر (دائرة، نجمة، ستارة…).",
-    "هذه العقد تُنهي السلسلة: ما يجب أن يحدث بعدها يُضبط في **{N:Au Démarrage}** في المشهد الجديد."]]]],
+    "هذه العقد تُنهي السلسلة: ما يجب أن يحدث بعدها يُضبط في **{N:Au démarrage}** في المشهد الجديد."]]]],
    ["h2", "تصادم A/B، إذا لمس الكائن وسمًا أم الخروج من منطقة؟"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}**: كائنان محددان. ينطلق مرة واحدة، عندما يبدأ A بلمس B. وهو أيضًا الحدث الخاص بـ«دخول منطقة».",
-    "**{N:Si objet touche Tag}**: كائن واحد مقابل **عائلة كاملة** من الكائنات (كل العملات، كل الأعداء). يصبح الكائن الملموس **{N:L'objet impliqué (l'objet touché)}**: يمكن للعقدة التالية أن تعمل عليه وحده (أن تدمره مثلًا). وإعداد واحد يحصر التلامس في جهة واحدة (أعلى، أسفل، يسار، يمين).",
+    "**{N:Quand un objet en touche un autre}**: كائنان محددان. ينطلق مرة واحدة، عندما يبدأ A بلمس B. وهو أيضًا الحدث الخاص بـ«دخول منطقة».",
+    "**{N:Quand un objet touche un tag}**: كائن واحد مقابل **عائلة كاملة** من الكائنات (كل العملات، كل الأعداء). يصبح الكائن الملموس **{N:L'objet impliqué (l'objet touché)}**: يمكن للعقدة التالية أن تعمل عليه وحده (أن تدمره مثلًا). وإعداد واحد يحصر التلامس في جهة واحدة (أعلى، أسفل، يسار، يمين).",
     "**{N:Sortie de zone}**: العكس: ينطلق عندما **يتوقف** A عن لمس B.",
-    "الأكثر استعمالًا: **{N:Si objet touche Tag}**، للعملات والأعداء والأشواك."]]]],
+    "الأكثر استعمالًا: **{N:Quand un objet touche un tag}**، للعملات والأعداء والأشواك."]]]],
    ["h2", "النقر على كائن، نهاية النقر على كائن، الضغط المستمر على كائن أم الإصبع مضغوط؟"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}**: بمجرد أن يلمس الإصبع الكائن. لزر.",
-    "**{N:Fin de Clic sur Objet}**: عندما **يُرفع** الإصبع فوق الكائن.",
-    "**{N:Maintenu sur Objet}**: يتكرر في كل إطار **ما دام** الإصبع على الكائن. لزر نبقي الضغط عليه (للتسريع، للجري).",
-    "**{N:Doigt appuyé}** و**{N:Fin de Clic}**: الشيء نفسه، لكن **في أي مكان** من الشاشة.",
+    "**{N:Au clic sur un objet}**: بمجرد أن يلمس الإصبع الكائن. لزر.",
+    "**{N:Fin de clic sur un objet}**: عندما **يُرفع** الإصبع فوق الكائن.",
+    "**{N:Doigt maintenu sur un objet}**: يتكرر في كل إطار **ما دام** الإصبع على الكائن. لزر نبقي الضغط عليه (للتسريع، للجري).",
+    "**{N:Doigt appuyé}** و**{N:Fin de clic}**: الشيء نفسه، لكن **في أي مكان** من الشاشة.",
     "الكائن **الأمامي** تحت الإصبع وحده يتلقى اللمس: انظر [لعبتي لا تعمل](guide:depannage)."]]]],
    ["h2", "رسالة صغيرة، نافذة تنبيه، إظهار حوار أم قول جملة؟"],
    ["bloc", [["ul", [
@@ -134,7 +134,7 @@ T8 = {
   "description": "في Yop2D Next، بلا برمجة: إنشاء متغير (النقاط، الأرواح، المال، الاسم)، وتغييره بالعقد، وإظهاره على الشاشة واختباره.",
   "h1": "كيف أنشئ متغيرًا وأستعمله؟",
   "carte": ["إنشاء متغير واستعماله", "النقاط، الأرواح، المال: إنشاء، تغيير، إظهار."],
-  "etapes": [["إنشاء", "{N:VARIABLES DU JEU} ← {N:Nouvelle variable}."], ["تغيير", "{N:Ajouter à Variable} أو {N:Modifier Variable}."], ["إظهار", "{N:Modifier Texte} مع =score."], ["اختبار", "{N:Si une variable…}."]],
+  "etapes": [["إنشاء", "{N:VARIABLES DU JEU} ← {N:Nouvelle variable}."], ["تغيير", "{N:Ajouter à une variable} أو {N:Modifier une variable}."], ["إظهار", "{N:Modifier un texte} مع =score."], ["اختبار", "{N:Si une variable…}."]],
   "blocs": [
    ["p", "**المتغير** صندوق له اسم، يحفظ رقمًا أو نصًا أثناء اللعب: النقاط، الأرواح، المال، اسم اللاعب."],
    ["besoin", ["مشروع مفتوح في Yop2D Next."]],
@@ -147,20 +147,20 @@ T8 = {
    ["tip", "يمكنك أيضًا إنشاء المتغير وأنت تضبط عقدة: **{N:Nouvelle variable…}**، في أسفل قائمة المتغيرات."],
    ["h2", "الخطوة 2: تغييره"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}**: يضيف رقمًا (1 إلى النقاط) أو ينقص رقمًا (−1 من الأرواح).",
-    "**{N:Modifier Variable}**: يضع قيمة محددة (الأرواح = 3 في بداية المستوى)."]]]],
+    "**{N:Ajouter à une variable}**: يضيف رقمًا (1 إلى النقاط) أو ينقص رقمًا (−1 من الأرواح).",
+    "**{N:Modifier une variable}**: يضع قيمة محددة (الأرواح = 3 في بداية المستوى)."]]]],
    ["h2", "الخطوة 3: إظهاره"],
-   ["p", "ضع كائن نص، ثم استعمل **{N:Modifier Texte}** مع `=score`. علامة **=** ضرورية: من دونها يعرض النص كلمة «score»."],
+   ["p", "ضع كائن نص، ثم استعمل **{N:Modifier un texte}** مع `=score`. علامة **=** ضرورية: من دونها يعرض النص كلمة «score»."],
    ["h2", "الخطوة 4: اختباره"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}**: مثلًا، إذا كان **vies** (الأرواح) أصغر من 0 أو يساويه ← خسرت.",
-    "**{N:Quand Variable Change}**: حدث ينطلق بمجرد أن يتغير المتغير."]]]],
+    "**{N:Quand une variable change}**: حدث ينطلق بمجرد أن يتغير المتغير."]]]],
    ["h2", "العقد"],
    ["p", "مثال: يلتقط البطل عملة، فتزيد النقاط 1 وتظهر على الشاشة."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Hero · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "ScoreText · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Hero · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "ScoreText · =score"]]],
    ["h2", "جرّب"],
    ["p", "المس **{N:Jouer}** واجمع العملات: يزيد الرقم."],
-   ["tip", "«{N:Recommencer la scène}» **لا** يعيد المتغيرات إلى قيمتها الأولى: ضع «{N:Modifier Variable}» قبله مباشرة (انظر [لعبتي لا تعمل](guide:depannage))."]]},
+   ["tip", "«{N:Recommencer la scène}» **لا** يعيد المتغيرات إلى قيمتها الأولى: ضع «{N:Modifier une variable}» قبله مباشرة (انظر [لعبتي لا تعمل](guide:depannage))."]]},
 
  "faire-sur-quoi": {
   "titre_page": "ما فائدة «على ماذا؟» في إعدادات العقدة؟ | Yop2D Next",
@@ -174,14 +174,14 @@ T8 = {
    ["bloc", [["ul", [
     "**كائن باسمه**: تعمل العقدة على هذا الكائن، وعليه وحده.",
     "**{N:L'objet impliqué (l'objet touché)}**: الكائن الذي لمسه الحدث للتو، أو الذي لمسه اللاعب بإصبعه للتو. مثال: العملة التي يلتقطها البطل، العدو الذي أصابته طلقة.",
-    "**{N:L'objet de l'événement}**: الكائن المختار في الحدث نفسه. في **{N:Si objet touche Tag}**، هو الذي يلمس (غالبًا البطل).",
+    "**{N:L'objet de l'événement}**: الكائن المختار في الحدث نفسه. في **{N:Quand un objet touche un tag}**، هو الذي يلمس (غالبًا البطل).",
     "**{N:L'objet sélectionné (unité choisie)}**: في لعبة بالأدوار، الوحدة التي اختارها اللاعب.",
     "**{N:Tags (tous les objets de ce tag)}**: «# ennemi» = تعمل العقدة على **كل** الكائنات التي تحمل هذا الوسم.",
     "كائنات **المشاهد الأخرى** (الـ HUD مثلًا) مرتبة في الأسفل، حسب المشهد."]]]],
    ["p", "في **الحدث**، لا تعرض القائمة إلا الأسماء والوسوم: الكائن المعني غير موجود بعد."],
    ["h2", "العقد"],
    ["p", "مثال: عقدة واحدة **لكل** العملات. بفضل الكائن المعني، تختفي العملة الملموسة وحدها."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Hero · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Hero · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "لبعض العقد سطر ثانٍ، **{N:Objet B}**: مثلًا النموذج الذي يُنسخ، أو الهدف الذي يُصوَّب إليه."],
    ["h2", "جرّب"],
    ["p", "ضع عدة عملات بالوسم **piece**، والمس **{N:Jouer}** واجمعها: تختفي كل واحدة بدورها."],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "الإعدادات والخانات الإضافية"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: حسب الاختيار، **{N:Commandes}** (عصا تحكم أو أزرار)، **{N:Vitesse}**، **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**، **{N:Ramassable}**؛ وللأرض أيضًا **{N:Traversable par dessous}** و**{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**؛ وللأرض أيضًا **{N:Traversable par dessous}** و**{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: جزء الكائن الذي يصطدم بالأشياء (مفيد إذا علق بطلك)."]]]],
    ["h2", "في الوضع ثلاثي الأبعاد"],
    ["p", "المس الكائن. في المفتش، قسم **{N:Comportement}**، سطر **{N:Comment il bouge}**: **{N:Décor (solide)}**، **{N:Traversable (pièce à ramasser, zone…)}**، **{N:Personnage à la 3e personne}**، **{N:Ennemi qui patrouille (va-et-vient)}**، **{N:Ennemi qui poursuit le héros}**، **{N:Véhicule (voiture, kart… conduit au joystick)}**، **{N:Objet physique (tombe, roule, rebondit)}**، **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],
@@ -224,14 +224,14 @@ T8 = {
    "الكائن **الأمامي** تحت الإصبع وحده يتلقى اللمس. نص أو صورة أو منطقة أو لوحة موضوعة فوقه تأخذ اللمس بدلًا منه: ضع كائنك في الأمام (**{N:Mettre devant}**) أو حرّك الكائن الآخر.",
    "كائن الـ **HUD** يأتي دائمًا قبل كائنات المشهد.",
    "الكائن المخفي (**{N:Visible en jeu}** غير محدد، أو مخفي بـ **{N:Visibilité}**) لا يتلقى اللمس.",
-   "في **{N:Au Clic sur Objet}**، تحقق من الكائن المختار: الاسم الصحيح، أو **# الوسم** الصحيح.",
+   "في **{N:Au clic sur un objet}**، تحقق من الكائن المختار: الاسم الصحيح، أو **# الوسم** الصحيح.",
    "الإصبع الموضوع على عصا التحكم لا يُحسب لمسة."]],
   ["شخصيتي لا تقفز", [
    "يجب أن يكون لها السلوك **{N:Personnage de plateforme}** (زر **{N:⚙ Comportement de l'objet}**).",
    "لا تقفز إلا وهي **واقفة على أرض**: كائن **{N:Sol / mur}**، بلاطات صلبة…",
    "إذا اخترت **{N:Bouton pour sauter}**، فهذا الزر وحده يجعلها تقفز. وإلا، فالقفز يكون بدفع عصا التحكم **إلى الأعلى**.",
    "إذا كان **{N:Commandes}** على **{N:Aucune}**، فعقدك هي التي تحرّكها: اجعلها تقفز بـ **{N:Impulsion (saut)}**.",
-   "في الوضع ثلاثي الأبعاد: قسم **{N:Comportement}** على **{N:Personnage à la 3e personne}**، و**{N:Force du saut}** أكبر من 0.",
+   "في الوضع ثلاثي الأبعاد: قسم **{N:Comportement}** على **{N:Personnage à la 3e personne}**، و**{N:Hauteur de saut}** أكبر من 0.",
    "القفزة صغيرة جدًا؟ انظر [تغيير ارتفاع القفز](guide:faire-hauteur-saut)."]],
   ["شخصيتي تعلق في الجدران أو الزوايا", [
    "منطقة التلامس عندها كبيرة جدًا على الأغلب (الشعر، السيف، الفراغ حول الرسم).",

@@ -11,9 +11,9 @@ T = {
   ["h2", "Как сделать свою первую 3D-игру?", "premier-jeu-3d"],
   ["bloc", [["ol", [
     "Панель **{N:RESSOURCES}**, часть **{N:SCÈNES}**: **{N:Nouvelle scène}** → **{N:Scène 3D}**, дай ей имя, потом **{N:Créer}**.",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**: это земля.",
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**: первый персонаж, которого ты ставишь, становится **героем** (джойстик, прыжок, камера, которая за ним следит).",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**, несколько раз. В **{N:Blueprint}**: **{N:Si objet touche Tag}** (объект **{N:Chevalier}**, тег **piece**) → **{N:Détruire Objet}** (объект **{N:L'objet impliqué (l'objet touché)}**).",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**: это земля.",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**: первый персонаж, которого ты ставишь, становится **героем** (джойстик, прыжок, камера, которая за ним следит).",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**, несколько раз. В **{N:Blueprint}**: **{N:Quand un objet touche un tag}** (объект **{N:Chevalier}**, тег **piece**) → **{N:Détruire un objet}** (объект **{N:L'objet impliqué (l'objet touché)}**).",
     "**{N:Jouer}**: джойстик слева, кнопка прыжка справа, палец в любом другом месте поворачивает камеру."]],
    ["tip", "Чтобы готовая игра начиналась с этой сцены: снова нажми на неё в списке сцен → **{N:Scène de départ du jeu}**."]]],
 
@@ -26,7 +26,7 @@ T = {
 
   ["h2", "Как построить декор из блоков?", "decor-en-blocs"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Décor en blocs}**: пол из травы 16 × 16 уже готов.",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Décor en blocs}**: пол из травы 16 × 16 уже готов.",
     "В Инспекторе нажми **{N:Construire…}**: окно **{N:Construire le décor en blocs}** показывает пол сверху и 3D-просмотр.",
     "Выбери блок в **{N:Blocs}** (трава, земля, камень, дерево, скат, ступеньки) и инструмент: **{N:Poser}**, **{N:Rectangle}**, **{N:Remplir}**, **{N:Gomme}**, **{N:Pipette}**. Нажимай на клеточки.",
     "**−** и **+** меняют уровень пола: поднимись на уровень выше, чтобы построить стену, башню, мост.",
@@ -35,14 +35,14 @@ T = {
 
   ["h2", "Как сделать местность с холмами?", "terrain-collines"],
   ["bloc", [["ul", [
-    "Панель **{N:RESSOURCES}**, вкладка **{N:Objets}**, семейство **{N:Formes}** → **{N:Terrain}**: травяная местность 40 м с холмами. (Её нет в окне **{N:Objet}**.)",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Terrain}**: травяная местность 40 м с холмами. (Ещё она есть в **{N:RESSOURCES}**, вкладка **{N:Objets}**.)",
     "Инспектор, часть **{N:RELIEF}**: **{N:Hauteur des collines (mètres)}** (0 = совсем ровно), **{N:Taille des collines}** (**{N:Petites}**, **{N:Moyennes}**, **{N:Grandes}**), **{N:Taille du terrain (mètres)}**. **{N:Nouvelle forme au hasard}** рисует другие холмы.",
     "Часть **{N:MATIÈRE}**: **{N:Herbe}**, **{N:Sable}**, **{N:Neige}**, **{N:Terre}**… Герой, враги и машины поднимаются и спускаются по холмам.",
     "В том же семействе: **{N:Rampe}**, **{N:Escalier}**, **{N:Eau}**."]]]],
 
   ["h2", "Как загрузить 3D-модель (.glb, .fbx, .obj)?", "importer-modele-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**: окно **{N:Modèles 3D}** открывается на **{N:Mes modèles}**. Нажми **{N:Importer}** и выбери файл на планшете.",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**: окно **{N:Modèles 3D}** открывается на **{N:Mes modèles}**. Нажми **{N:Importer}** и выбери файл на планшете.",
     "Лучше всего **.glb** (один файл вместе с текстурами). Подходят и такие: .gltf, .fbx, .obj или **.zip**, где лежат модель и её текстуры.",
     "Модель попадает в **{N:Mes modèles}**: нажми на неё, чтобы поставить в сцену. Она есть и в **{N:RESSOURCES}** → **{N:Objets}** → **{N:Mes modèles}**.",
     "Не больше 40 МБ. Yop2D предупредит, если модель очень подробная: для персонажа старайся, чтобы было от 5 000 до 30 000 треугольников.",
@@ -84,36 +84,36 @@ T = {
 
   ["h2", "Как собирать монеты в 3D?", "ramasser-3d"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**: крутящаяся золотая монета, сквозь неё можно пройти, с тегом **piece**. Поставь несколько (**{N:Copier}** в нижней полоске).",
-    "Blueprint: **{N:Si objet touche Tag}**: объект = твой герой (например **{N:Chevalier}**), **{N:Tag (famille d'objets touchée)}** **piece**.",
-    "→ **{N:Détruire Objet}**: объект **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à Variable}**: переменная **score**, 1."]],
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**: крутящаяся золотая монета, сквозь неё можно пройти, с тегом **piece**. Поставь несколько (**{N:Copier}** в нижней полоске).",
+    "Blueprint: **{N:Quand un objet touche un tag}**: объект = твой герой (например **{N:Chevalier}**), **{N:Tag (famille d'objets touchée)}** **piece**.",
+    "→ **{N:Détruire un objet}**: объект **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à une variable}**: переменная **score**, 1."]],
    ["tip", "Переменную **score** создают в **{N:VARIABLES DU JEU}**: смотри [Создать и использовать переменную](guide:faire-variable). Чтобы показать её, смотри вопрос о HUD ниже."]]],
 
   ["h2", "Как сделать 3D-врага, который ходит дозором и нападает?", "ennemi-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**: он обходит свой участок, бежит к герою, когда его видит, и нападает вблизи. У него уже есть тег **ennemi**.",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**: он обходит свой участок, бежит к герою, когда его видит, и нападает вблизи. У него уже есть тег **ennemi**.",
     "Инспектор, часть **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}**, **{N:Il voit le héros à (mètres, 0 = toujours)}**, **{N:Il attaque à (mètres, 0 = jamais)}**, **{N:Une attaque toutes les (secondes)}**, **{N:Longueur de sa ronde (mètres, 0 = reste à sa place)}**. Он ходит туда, куда смотрит: поменяй 2-е число (Y) в **{N:Rotation (degrés)}**.",
-    "Когда он нападает, запускается событие **{N:Quand un ennemi attaque}**: соедини его с **{N:Ajouter à Variable}** (жизни, -1).",
+    "Когда он нападает, запускается событие **{N:Quand un ennemi attaque}**: соедини его с **{N:Ajouter à une variable}** (жизни, -1).",
     "Врагом может стать любая модель: **{N:Comment il bouge}** → **{N:Ennemi qui poursuit le héros}** или **{N:Ennemi qui patrouille (va-et-vient)}** (прямо туда-обратно, без погони)."]]]],
 
   ["h2", "Как не дать герою упасть в пустоту (или дать ему упасть)?", "tomber-dans-le-vide"],
   ["bloc", [["ul", [
     "Сначала у 3D-сцены везде есть невидимый пол: ты никогда не падаешь, даже без земли.",
     "Для игры с пропастями: ⚙ **{N:Scène}** → часть **{N:SOL}** → **{N:Vide autour des sols}**. Герой, который сходит с земли, падает. **{N:Sol invisible partout}** возвращает невидимый пол.",
-    "Он возвращается к последнему **{N:Point de passage}**, которого коснулся (**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**), а если такого нет — на своё начальное место.",
-    "При каждом падении запускается событие **{N:Quand le héros tombe}**: соедини его с **{N:Ajouter à Variable}** (жизни, -1)."]]]],
+    "Он возвращается к последнему **{N:Point de passage}**, которого коснулся (**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Point de passage}**), а если такого нет — на своё начальное место.",
+    "При каждом падении запускается событие **{N:Quand le héros tombe}**: соедини его с **{N:Ajouter à une variable}** (жизни, -1)."]]]],
 
   ["h2", "Как показать счёт или жизни (HUD) в 3D-игре?", "hud-3d"],
   ["bloc", [["ol", [
-    "Панель **{N:RESSOURCES}**, часть **{N:SCÈNES}**: **{N:Nouvelle scène}** → **{N:Scène 2D}**, назови её **HUD**. Добавь текст (**{N:Objet}** → **{N:Textes}** → **{N:Texte}**) с именем **score_label**.",
-    "Blueprint сцены HUD: **{N:Quand Variable Change}** (переменная **score**) → **{N:Modifier Texte}**: объект **score_label**, `=score`.",
-    "Blueprint 3D-сцены: **{N:Au Démarrage}** → **{N:Ouvrir un HUD}**: сцена **HUD**.",
+    "Панель **{N:RESSOURCES}**, часть **{N:SCÈNES}**: **{N:Nouvelle scène}** → **{N:Scène 2D}**, назови её **HUD**. Добавь текст (**{N:Ajouter}** → **{N:Textes}** → **{N:Texte}**) с именем **score_label**.",
+    "Blueprint сцены HUD: **{N:Quand une variable change}** (переменная **score**) → **{N:Modifier un texte}**: объект **score_label**, `=score`.",
+    "Blueprint 3D-сцены: **{N:Au démarrage}** → **{N:Ouvrir un HUD}**: сцена **HUD**.",
     "**{N:Jouer}**: HUD виден поверх 3D, и текст меняется с каждым заработанным очком."]],
    ["tip", "Полоска здоровья над 3D-персонажем, без HUD: Инспектор, часть **{N:Vie}**, **{N:Au-dessus de lui (pendant le jeu)}** → **{N:Barre de vie}**."]]],
 
   ["h2", "Как добавить лампу, факел или прожектор?", "lumieres-3d"],
   ["bloc", [["ul", [
-    "Панель **{N:RESSOURCES}**, вкладка **{N:Objets}**, семейство **{N:Lumières}**: **{N:Lampe}** (круглый свет), **{N:Torche}** (пламя), **{N:Projecteur}** (конус света).",
+    "**{N:Ajouter}** → **{N:Lumières}**: **{N:Lampe}** (круглый свет), **{N:Torche}** (пламя), **{N:Projecteur}** (конус света). Ещё они есть в **{N:RESSOURCES}**, вкладка **{N:Objets}**.",
     "Инспектор, часть **{N:LUMIÈRE}**: **{N:Sorte}**, **{N:Force (%)}**, **{N:Portée (m)}**, **{N:Vacille comme une flamme}**; выше — её **{N:Couleur}**.",
     "Свет лучше всего виден ночью: ⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**. Прожектор светит вниз: поверни его (**{N:Rotation (degrés)}**, X или Z). Не больше 8 источников света рядом друг с другом.",
     "Во время игры: узел **{N:Régler une lumière (3D)}**: **{N:Allumer}**, **{N:Éteindre}**, цвет, сила, дальность, плавно, с длительностью."]]]],
@@ -122,13 +122,13 @@ T = {
   ["bloc", [["ul", [
     "Нажми на фигуру (куб, шар, пол, скат, местность…): Инспектор, часть **{N:MATIÈRE}**: **{N:Couleur unie}**, **{N:Herbe}**, **{N:Pierre}**, **{N:Sable}**, **{N:Bois}**, **{N:Briques}**, **{N:Terre}**, **{N:Neige}**, **{N:Métal}**. **{N:Taille du motif (mètres)}** делает узор крупнее или мельче.",
     "**{N:Brille (éclaire autour de lui)}**: для волшебного шара, кристалла, лампы.",
-    "Вода — это отдельный объект: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}** (прозрачная поверхность с волнами; герой в ней движется медленнее).",
+    "Вода — это отдельный объект: **{N:Ajouter}** → **{N:Formes 3D}** → **{N:Eau}** (прозрачная поверхность с волнами; герой в ней движется медленнее).",
     "Во время игры или на загруженной модели: узел **{N:Matière d'un objet (3D)}** (блестящий или матовый, металл, свой свет)."]]]],
 
   ["h2", "Как дать персонажу меч в руку?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Поставь меч в сцену (загруженную модель или простую фигуру, например вытянутый **{N:Cylindre}**). Поверни его в редакторе так, как его надо держать.",
-    "Blueprint: **{N:Au Démarrage}** → **{N:Accrocher à une main (3D)}**: объект = меч, **{N:Objet B}** = персонаж (анимированная 3D-модель), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
+    "Поставь меч в сцену: **{N:Ajouter}** → **{N:Bibliothèque 3D}** → вкладка **{N:Armes}** (меч, большой меч, щиты) или импортированная модель. Поверни его в редакторе так, как его нужно держать.",
+    "Blueprint: **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**: объект = меч, **{N:Objet B}** = персонаж (анимированная 3D-модель), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
     "Меч повторяет каждое движение персонажа. Другие места: **{N:Main gauche}**, **{N:Tête}** (шляпа), **{N:Dos}** (рюкзак), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "Чтобы отпустить: тот же узел с **{N:Comment}**: **{N:Décrocher}**. Если рука не нашлась: напиши имя кости в **{N:Nom exact de l'os (facultatif)}**."]]]],
 
@@ -148,7 +148,7 @@ T = {
 
   ["h2", "Как сделать 3D-гонки на машинах?", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "Проще всего: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**. Она становится героем, если героя ещё нет: джойстик вверх = газ, вниз = тормоз, потом задний ход, влево / вправо = руль. Камера встаёт позади неё.",
+    "Проще всего: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Она становится героем, если героя ещё нет: джойстик вверх = газ, вниз = тормоз, потом задний ход, влево / вправо = руль. Камера встаёт позади неё.",
     "Инспектор: **{N:Vitesse maxi (mètres par seconde)}** и **{N:Maniabilité (%)}**. Своя модель машины: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Добавь **{N:Terrain}** с холмами, несколько **{N:Caisse qui tombe}** и **{N:Ballon qui rebondit}**: машина их толкает.",
     "Примеры, которые можно открыть: начальный экран → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Гран-при деревни**.",

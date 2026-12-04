@@ -11,8 +11,14 @@ T = {
    "En el editor: **{N:Menu}** → **{N:Créer le jeu}** → **{N:Google Play (AAB)}**.",
    "Escribe el nombre del juego, elige su icono, revisa el **{N:Numéro de version du jeu}** y luego **{N:Continuer}**. El archivo AAB va a la carpeta **Descargas**.",
    "Sube este archivo a la Google Play Console (play.google.com/console). Necesitas una cuenta de desarrollador de Google: Google pide un pequeño pago, solo una vez.",
-   "El archivo está firmado con la llave de tu tableta: haz los siguientes envíos desde el **mismo aparato**."]]]],
+   "El archivo está firmado con **tu clave de firma**: es tu «clave de subida» para Google Play. Cada actualización debe tener la misma: guárdala (pregunta siguiente)."]]]],
   ["tip", "Para probar antes tu juego en tu teléfono, crea mejor el APK: [Crear el APK de tu juego](guide:faire-apk)."],
+  ["h2", "¿Cómo conservo mi clave de firma?", "cle-signature"],
+  ["p", "Tu clave de firma es el «carné de identidad» de tus juegos: cada actualización de un juego (APK o Google Play) debe tener la misma clave. Es **tu** clave, creada en tu tableta en tu primera exportación: no es la de Yop2D Next."],
+  ["bloc", [["ul", [
+   "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. El archivo **ma-cle-yop2d.p12** llega a la carpeta **Descargas**; **{N:Envoyer…}** lo pone a salvo (Google Drive, memoria USB…).",
+   "Después de reinstalar Yop2D Next o en una tableta nueva: mismo camino, **{N:Reprendre ma clé}**, y elige ese archivo. Tus juegos se actualizan como antes."]]]],
+  ["attention", "No le des nunca este archivo a nadie: con él, alguien podría publicar actualizaciones falsas de tus juegos."],
   ["h2", "¿Cómo hago un juego en vertical (modo retrato)?", "portrait"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Format du jeu}**: elige **{N:Portrait}** y luego **{N:Valider}**.",
@@ -48,7 +54,7 @@ T = {
   ["bloc", [["ul", [
    "Yop2D es gratis y sin anuncios. Los juegos que haces son **tuyos**: puedes regalarlos o venderlos.",
    "En tus juegos **no hay ningún logo ni marca de agua de Yop2D**. Única excepción: si no eliges un **{N:Icône du jeu}**, la aplicación usa el icono de Yop2D; elige el tuyo con **{N:Choisir l'icône du jeu…}**.",
-   "Las imágenes, sonidos y músicas de la **{N:Bibliothèque Yop2D}** se pueden usar en tus juegos. Los que importas tienen que ser tuyos o de uso libre."]]]],
+   "Las imágenes, sonidos y músicas de la **{N:Bibliothèque Yop2D Next}** se pueden usar en tus juegos. Los que importas tienen que ser tuyos o de uso libre."]]]],
   ["h2", "¿Para qué sirve «{N:Cadence du jeu (pas par seconde)}»?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: cuántas veces por segundo el juego hace avanzar los objetos.",
@@ -56,7 +62,7 @@ T = {
    "**{N:Auto}** sigue a la pantalla: el juego va más rápido en una pantalla rápida (90 o 120 Hz). 30 lo hace más lento; 90 y 120, más rápido."]]]],
   ["h2", "¿Para qué sirve «{N:Prévenir le joueur si son appareil a du mal}»?", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**: la casilla **{N:Prévenir le joueur si son appareil a du mal}** (marcada al principio). También sirve para los juegos 2D.",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: la casilla **{N:Prévenir le joueur si son appareil a du mal}** (marcada al principio). También sirve para los juegos 2D.",
    "En el juego creado, si el juego sigue yendo demasiado lento en el teléfono del jugador (durante 8 segundos), un mensajito amable le aconseja, **solo una vez**, cerrar las otras aplicaciones.",
    "Desmárcala si nunca quieres este mensaje. Cuando pruebas tu juego con **{N:Jouer}**, Yop2D también te avisa, con consejos (menos objetos, imágenes más pequeñas)."]]]],
   ["tip", "Para crear tu juego: [Crear el APK](guide:faire-apk), [Crear un juego web](guide:faire-jeu-web), [Cambiar el icono y el nombre](guide:faire-icone)."]

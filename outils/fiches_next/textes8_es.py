@@ -25,21 +25,21 @@ T8 = {
     "Para volver a la escena: el botón **{N:Scène}**."]]]],
    ["h2", "¿Cómo añado un objeto a la escena?"],
    ["bloc", [["ul", [
-    "El botón **{N:Objet}** (icono **+**) arriba del editor.",
-    "Elige una categoría: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. En una escena 3D también hay **{N:Formes 3D}** y **{N:Modèles 3D}**.",
+    "El botón **{N:Ajouter}** (icono **+**) arriba del editor.",
+    "Elige una categoría: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. En una escena 3D también hay **{N:Formes 3D}**, **{N:Modèles 3D}** y **{N:Lumières}** (terreno, agua, coche, lámparas…).",
     "También puedes escribir una palabra en la búsqueda (botón, joystick, texto…). Toca el objeto y luego **{N:Ajouter}**.",
     "Los últimos objetos que añadiste están en **{N:Récents}**. Toca ☆ para poner un objeto en **{N:Favoris}**."]]]],
    ["h2", "¿Dónde están las herramientas (música, efectos de sonido, tablas, animaciones…)?"],
    ["bloc", [["ul", [
-    "El botón **{N:Objet}** → categoría **{N:Outils}**: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
-    "Para importar tus propias imágenes y sonidos: la categoría **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
+    "El botón **{N:Ajouter}** → categoría **{N:Outils}**: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
+    "Para importar tus propias imágenes y sonidos: la categoría **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "¿Dónde están los ajustes del juego, «Crear el juego» y «Compartir»?"],
    ["bloc", [["ul", [
     "El botón **{N:Menu}** arriba del editor: **{N:Réglages du jeu}** (vertical u horizontal, icono, calidad de la imagen…), **{N:Vérifier mon jeu}**, **{N:Journal}**, **{N:Demander à une IA}**, **{N:Créer le jeu}** (APK, Google Play, juego web), **{N:Partager le projet (.zip)}**, **{N:Mes projets}**."]]]],
    ["h2", "¿Dónde ajusto la velocidad y el salto de mi personaje?"],
    ["bloc", [["ul", [
     "**En 2D**: toca el personaje y luego, en el Inspector, el botón **{N:⚙ Comportement de l'objet}**: líneas **{N:Vitesse}** y **{N:Hauteur de saut}**.",
-    "**En 3D**: toca el personaje. En el Inspector, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** y **{N:Force du saut}**.",
+    "**En 3D**: toca el personaje. En el Inspector, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** y **{N:Hauteur de saut}**.",
     "Durante el juego: el nodo **{N:Changer le comportement}**. Mira también [Cambiar la altura del salto](guide:faire-hauteur-saut)."]]]],
    ["h2", "¿Dónde están los nodos para guardar la partida?"],
    ["bloc", [["ul", [
@@ -49,7 +49,7 @@ T8 = {
    ["h2", "¿Dónde están las variables del juego?"],
    ["bloc", [["ul", [
     "En el panel **{N:RESSOURCES}** del editor, parte **{N:VARIABLES DU JEU}**. **{N:Nouvelle variable}** crea una.",
-    "También puedes crear una desde los ajustes de un nodo (**{N:Ajouter à Variable}**, **{N:Modifier Variable}**…): **{N:Nouvelle variable…}**.",
+    "También puedes crear una desde los ajustes de un nodo (**{N:Ajouter à une variable}**, **{N:Modifier une variable}**…): **{N:Nouvelle variable…}**.",
     "Cómo hacerlo: [Crear y usar una variable](guide:faire-variable)."]]]],
    ["h2", "¿Dónde encuentro mis proyectos?"],
    ["bloc", [["ul", [
@@ -57,7 +57,7 @@ T8 = {
     "Tu proyecto se guarda **solo** con cada cambio. El botón **{N:Enregistrer}** también lo guarda cuando quieras."]]]],
    ["h2", "¿Dónde encuentro imágenes, sonidos y músicas ya hechos?"],
    ["bloc", [["ul", [
-    "Inicio → **{N:Bibliothèque}**, o en el editor: **{N:Objet}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Puedes usarlos libremente en tus juegos."]]]],
+    "Inicio → **{N:Bibliothèque}**, o en el editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**. Puedes usarlos libremente en tus juegos."]]]],
    ["h2", "¿Dónde encuentro la explicación de un nodo?"],
    ["bloc", [["ul", [
     "En el **{N:Blueprint}**: botón **{N:Aide}** → **{N:Tous les nœuds expliqués}**.",
@@ -82,19 +82,19 @@ T8 = {
     "**{N:Aller à la scène (par son nom)}**: **escribes** el nombre de la escena, o una fórmula que da ese nombre (por ejemplo, un nombre guardado en una variable).",
     "**{N:Scène suivante}** y **{N:Scène précédente}**: la escena justo después (o justo antes) en la lista de escenas. Práctico para encadenar niveles: ponlos en orden.",
     "**{N:Changer de scène avec transition}**: como **{N:Changer de scène}**, con un efecto (círculo, estrella, telón…).",
-    "Estos nodos terminan la cadena: lo que debe pasar después se ajusta en **{N:Au Démarrage}** de la nueva escena."]]]],
+    "Estos nodos terminan la cadena: lo que debe pasar después se ajusta en **{N:Au démarrage}** de la nueva escena."]]]],
    ["h2", "¿Colisión A/B, Si el objeto toca el Tag o Salida de zona?"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}**: dos objetos concretos. Se activa una vez, cuando A empieza a tocar a B. También es el evento para «entrar en una zona».",
-    "**{N:Si objet touche Tag}**: un objeto contra **toda una familia** de objetos (todas las monedas, todos los enemigos). El objeto tocado se convierte en **{N:L'objet impliqué (l'objet touché)}**: el nodo siguiente puede actuar solo sobre él (destruirlo, por ejemplo). Un ajuste limita el contacto a un lado (arriba, abajo, izquierda, derecha).",
+    "**{N:Quand un objet en touche un autre}**: dos objetos concretos. Se activa una vez, cuando A empieza a tocar a B. También es el evento para «entrar en una zona».",
+    "**{N:Quand un objet touche un tag}**: un objeto contra **toda una familia** de objetos (todas las monedas, todos los enemigos). El objeto tocado se convierte en **{N:L'objet impliqué (l'objet touché)}**: el nodo siguiente puede actuar solo sobre él (destruirlo, por ejemplo). Un ajuste limita el contacto a un lado (arriba, abajo, izquierda, derecha).",
     "**{N:Sortie de zone}**: lo contrario: se activa cuando A **deja** de tocar a B.",
-    "El más usado: **{N:Si objet touche Tag}**, para las monedas, los enemigos, los pinchos."]]]],
-   ["h2", "¿Al Clic en Objeto, Fin de Clic en Objeto, Objeto Mantenido Pulsado o Dedo presionado?"],
+    "El más usado: **{N:Quand un objet touche un tag}**, para las monedas, los enemigos, los pinchos."]]]],
+   ["h2", "¿Al Clic en Objeto, Fin de clic en Objeto, Objeto Mantenido Pulsado o Dedo presionado?"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}**: en cuanto el dedo toca el objeto. Para un botón.",
-    "**{N:Fin de Clic sur Objet}**: cuando el dedo se **levanta** encima del objeto.",
-    "**{N:Maintenu sur Objet}**: se repite en cada imagen **mientras** el dedo sigue sobre el objeto. Para un botón que se mantiene pulsado (acelerar, correr).",
-    "**{N:Doigt appuyé}** y **{N:Fin de Clic}**: lo mismo, pero en **cualquier parte** de la pantalla.",
+    "**{N:Au clic sur un objet}**: en cuanto el dedo toca el objeto. Para un botón.",
+    "**{N:Fin de clic sur un objet}**: cuando el dedo se **levanta** encima del objeto.",
+    "**{N:Doigt maintenu sur un objet}**: se repite en cada imagen **mientras** el dedo sigue sobre el objeto. Para un botón que se mantiene pulsado (acelerar, correr).",
+    "**{N:Doigt appuyé}** y **{N:Fin de clic}**: lo mismo, pero en **cualquier parte** de la pantalla.",
     "Solo el objeto que está **más delante** bajo el dedo recibe el toque: mira [Mi juego no funciona](guide:depannage)."]]]],
    ["h2", "¿Mensaje corto, ventana de alerta, Mostrar diálogo o Decir una frase?"],
    ["bloc", [["ul", [
@@ -134,7 +134,7 @@ T8 = {
   "description": "En Yop2D Next, sin código: crear una variable (puntuación, vidas, dinero, nombre), cambiarla con los nodos, mostrarla en pantalla y comprobarla.",
   "h1": "¿Cómo crear y usar una variable?",
   "carte": ["Crear y usar una variable", "Puntuación, vidas, dinero: crear, cambiar, mostrar."],
-  "etapes": [["Crear", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Cambiar", "{N:Ajouter à Variable} o {N:Modifier Variable}."], ["Mostrar", "{N:Modifier Texte} con =score."], ["Comprobar", "{N:Si une variable…}."]],
+  "etapes": [["Crear", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Cambiar", "{N:Ajouter à une variable} o {N:Modifier une variable}."], ["Mostrar", "{N:Modifier un texte} con =score."], ["Comprobar", "{N:Si une variable…}."]],
   "blocs": [
    ["p", "Una **variable** es una caja con un nombre que guarda un número o un texto durante la partida: la puntuación, las vidas, el dinero, el nombre del jugador."],
    ["besoin", ["un proyecto abierto en Yop2D Next."]],
@@ -147,20 +147,20 @@ T8 = {
    ["tip", "También puedes crear la variable mientras ajustas un nodo: **{N:Nouvelle variable…}**, abajo de la lista de variables."],
    ["h2", "Paso 2: cambiarla"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}**: suma un número (1 a la puntuación) o lo resta (−1 a las vidas).",
-    "**{N:Modifier Variable}**: pone un valor exacto (vidas = 3 al empezar un nivel)."]]]],
+    "**{N:Ajouter à une variable}**: suma un número (1 a la puntuación) o lo resta (−1 a las vidas).",
+    "**{N:Modifier une variable}**: pone un valor exacto (vidas = 3 al empezar un nivel)."]]]],
    ["h2", "Paso 3: mostrarla"],
-   ["p", "Coloca un objeto de texto y usa **{N:Modifier Texte}** con `=score`. El signo **=** es obligatorio: sin él, el texto muestra la palabra «score»."],
+   ["p", "Coloca un objeto de texto y usa **{N:Modifier un texte}** con `=score`. El signo **=** es obligatorio: sin él, el texto muestra la palabra «score»."],
    ["h2", "Paso 4: comprobarla"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}**: por ejemplo, si **vies** (vidas) es menor o igual que 0 → has perdido.",
-    "**{N:Quand Variable Change}**: un evento que se activa en cuanto la variable cambia."]]]],
+    "**{N:Quand une variable change}**: un evento que se activa en cuanto la variable cambia."]]]],
    ["h2", "Los nodos"],
    ["p", "Ejemplo: el héroe recoge una moneda, la puntuación sube 1 y se muestra."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Héroe · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "TextoPuntuacion · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Héroe · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "TextoPuntuacion · =score"]]],
    ["h2", "Pruébalo"],
    ["p", "Toca **{N:Jouer}** y recoge monedas: el número sube."],
-   ["tip", "«{N:Recommencer la scène}» **no** devuelve las variables a su valor inicial: pon «{N:Modifier Variable}» justo antes (mira [Mi juego no funciona](guide:depannage))."]]},
+   ["tip", "«{N:Recommencer la scène}» **no** devuelve las variables a su valor inicial: pon «{N:Modifier une variable}» justo antes (mira [Mi juego no funciona](guide:depannage))."]]},
 
  "faire-sur-quoi": {
   "titre_page": "¿Para qué sirve «¿Sobre qué?» en los ajustes de un nodo? | Yop2D Next",
@@ -174,14 +174,14 @@ T8 = {
    ["bloc", [["ul", [
     "**Un objeto por su nombre**: el nodo actúa sobre ese objeto, y solo sobre él.",
     "**{N:L'objet impliqué (l'objet touché)}**: el objeto que el evento acaba de tocar, o que el jugador acaba de tocar con el dedo. Ejemplo: la moneda que recoge el héroe, el enemigo alcanzado por un disparo.",
-    "**{N:L'objet de l'événement}**: el objeto elegido en el propio evento. En **{N:Si objet touche Tag}**, es el que toca (a menudo el héroe).",
+    "**{N:L'objet de l'événement}**: el objeto elegido en el propio evento. En **{N:Quand un objet touche un tag}**, es el que toca (a menudo el héroe).",
     "**{N:L'objet sélectionné (unité choisie)}**: en un juego por turnos, la unidad que ha elegido el jugador.",
     "**{N:Tags (tous les objets de ce tag)}**: «# ennemi» = el nodo actúa sobre **todos** los objetos que llevan ese tag.",
     "Los objetos de **otras escenas** (el HUD, por ejemplo) están más abajo, por escena."]]]],
    ["p", "En un **evento**, la lista solo propone nombres y tags: el objeto implicado todavía no existe."],
    ["h2", "Los nodos"],
    ["p", "Ejemplo: un solo nodo para **todas** las monedas. Gracias al objeto implicado, solo desaparece la moneda tocada."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Héroe · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Héroe · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "Algunos nodos tienen una segunda línea, **{N:Objet B}**: por ejemplo, el modelo que se copia o el objetivo al que apuntar."],
    ["h2", "Pruébalo"],
    ["p", "Coloca varias monedas con el tag **piece**, toca **{N:Jouer}** y recógelas: cada una desaparece a su vez."],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "Los ajustes y las casillas extra"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: según la opción, **{N:Commandes}** (joystick o botones), **{N:Vitesse}**, **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**, **{N:Ramassable}**; para un suelo, también **{N:Traversable par dessous}** y **{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**; para un suelo, también **{N:Traversable par dessous}** y **{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: la parte del objeto que choca (útil si tu héroe se queda atascado)."]]]],
    ["h2", "En 3D"],
    ["p", "Toca el objeto. En el Inspector, parte **{N:Comportement}**, línea **{N:Comment il bouge}**: **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],
@@ -224,14 +224,14 @@ T8 = {
    "Solo el objeto que está **más delante** bajo el dedo recibe el toque. Un texto, una imagen, una zona o un panel colocado encima se lo queda: pon tu objeto delante (**{N:Mettre devant}**) o mueve el otro.",
    "Un objeto del **HUD** siempre va antes que los de la escena.",
    "Un objeto oculto (**{N:Visible en jeu}** desmarcado, u ocultado por **{N:Visibilité}**) no recibe el toque.",
-   "En **{N:Au Clic sur Objet}**, comprueba el objeto elegido: el nombre correcto, o el **# tag** correcto.",
+   "En **{N:Au clic sur un objet}**, comprueba el objeto elegido: el nombre correcto, o el **# tag** correcto.",
    "Un dedo sobre un joystick no cuenta como un toque."]],
   ["Mi personaje no salta", [
    "Debe tener el comportamiento **{N:Personnage de plateforme}** (botón **{N:⚙ Comportement de l'objet}**).",
    "Solo salta cuando está **sobre un suelo**: un objeto **{N:Sol / mur}**, baldosas sólidas…",
    "Si está elegido **{N:Bouton pour sauter}**, solo ese botón lo hace saltar. Si no, se salta empujando el joystick **hacia arriba**.",
    "Si **{N:Commandes}** está en **{N:Aucune}**, son tus nodos los que lo controlan: hazlo saltar con **{N:Impulsion (saut)}**.",
-   "En 3D: parte **{N:Comportement}** en **{N:Personnage à la 3e personne}**, y **{N:Force du saut}** mayor que 0.",
+   "En 3D: parte **{N:Comportement}** en **{N:Personnage à la 3e personne}**, y **{N:Hauteur de saut}** mayor que 0.",
    "¿Salto demasiado pequeño? Mira [Cambiar la altura del salto](guide:faire-hauteur-saut)."]],
   ["Mi personaje se queda atascado en los muros o las esquinas", [
    "Seguramente su zona de contacto es demasiado grande (pelo, espada, espacio vacío alrededor del dibujo).",

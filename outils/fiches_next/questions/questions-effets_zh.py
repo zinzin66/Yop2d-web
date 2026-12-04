@@ -9,18 +9,18 @@ T = {
   ["tip", "有看不懂的词？请看 [Yop2D 词汇表](guide:glossaire)。"],
   ["h2", "怎样加上烟、火花或火？", "particules-fumee"],
   ["bloc", [["ul", [
-   "**一直持续的特效**（冒烟的烟囱、营火）：**{N:Objet}** 按钮 → **{N:Effets}** → **{N:Particules}**。在检查器里，点 **{N:Effet}** 这一行，选 **{N:Fumée}**、**{N:Étincelles}**、**{N:Feu}**……游戏中，这个对象会一直往外喷。",
+   "**一直持续的特效**（冒烟的烟囱、营火）：**{N:Ajouter}** 按钮 → **{N:Effets}** → **{N:Particules}**。在检查器里，点 **{N:Effet}** 这一行，选 **{N:Fumée}**、**{N:Étincelles}**、**{N:Feu}**……游戏中，这个对象会一直往外喷。",
    "要在游戏中打开或关掉它：**{N:Allumer / éteindre les particules}** 节点。要一下子喷出很多：**{N:Salve de particules}**。",
    "在任何对象上做**一次性的特效**（爆炸、点一下冒出火花）：**{N:Effet de particules}** 节点，选你喜欢的预设。请看 [做一个爆炸](guide:faire-explosion)。"]]]],
   ["h2", "怎样让整个屏幕下雨或下雪？", "pluie-neige"],
   ["bloc", [["ul", [
-   "**{N:Ambiance (pluie, neige, nuit…)}** 节点，比如放在 **{N:Au Démarrage}** 后面。**飘落或飞舞的东西** 这个设置：雨、暴风雨（带闪电）、雪、花瓣、树叶、萤火虫、泡泡、雾……",
+   "**{N:Ambiance (pluie, neige, nuit…)}** 节点，比如放在 **{N:Au démarrage}** 后面。**飘落或飞舞的东西** 这个设置：雨、暴风雨（带闪电）、雪、花瓣、树叶、萤火虫、泡泡、雾……",
    "同一个节点还能改变 **光线**（夜晚、日落、梦境……），并播放相配的声音（雨声、风声、雷声）。",
    "这个氛围会一直保持，直到下一个 **{N:Ambiance (pluie, neige, nuit…)}** 节点。要去掉它：选“无（停止）”。"]]]],
   ["h2", "主角被打中时，怎样让屏幕闪一下？", "flash-touche"],
   ["bloc", [["ul", [
    "**{N:Flash de l'écran}** 节点：整个屏幕变成一种颜色（白色、红色……），然后自己慢慢消失。设置颜色和持续时间（秒）（0.3 = 很快地闪一下）。",
-   "例子：**{N:Si objet touche Tag}**（主角碰到敌人）→ 红色的 **{N:Flash de l'écran}**。",
+   "例子：**{N:Quand un objet touche un tag}**（主角碰到敌人）→ 红色的 **{N:Flash de l'écran}**。",
    "想要效果更强：在主角上用 **{N:Clignoter}**，或者用 **{N:Tremblement de la caméra}**（请看 [让屏幕震动](guide:faire-trembler)）。"]]]],
   ["h2", "怎样给游戏加一个滤镜（复古、黑白……）？", "filtre-ecran"],
   ["bloc", [["ul", [
@@ -29,7 +29,7 @@ T = {
    "要慢慢地去掉它：**{N:Arrêter le filtre}** 节点。"]]]],
   ["h2", "怎样做白天和黑夜的循环？", "jour-nuit"],
   ["bloc", [["ul", [
-   "在 **{N:Au Démarrage}** 后面放 **{N:Cycle jour et nuit}** 节点：游戏会自己从白天变到傍晚、黑夜、黎明，再回到白天。",
+   "在 **{N:Au démarrage}** 后面放 **{N:Cycle jour et nuit}** 节点：游戏会自己从白天变到傍晚、黑夜、黎明，再回到白天。",
    "你可以选一整天有多少秒（60 到 120 效果不错）、从哪个时刻开始，以及要不要一直循环。时长为 0 = 停止循环。",
    "用 **{N:Source de lumière (torche, lanterne…)}** 加上灯；把 **点亮方式** 设为“只在天黑时”：到了晚上它们会自己亮起来。也请看 [做一个有灯的夜晚](guide:faire-nuit-lampe)。"]]]],
   ["h2", "怎样在对象后面留下拖尾？", "trainee"],
@@ -52,9 +52,9 @@ T = {
    "先用 **{N:Limites de la caméra}**（设成你地图的大小），再用 **{N:Faire défiler la caméra au doigt}**：玩家在场景上滑动手指，就能移动相机。",
    "轻轻点一下还是“点一下”：你仍然可以点塔或按钮。HUD 的按钮永远不会跟着滚动。",
    "你可以选择只左右拖动，或者只上下拖动。手指会代替 **{N:Fixer la caméra}**。"]]]],
-  ["h2", "“相机平滑”有什么用？", "elasticite-camera"],
+  ["h2", "“{N:Douceur de la caméra}”有什么用？", "elasticite-camera"],
   ["bloc", [["ul", [
-   "**{N:Élasticité de la caméra}** 节点设置相机追上它跟着的对象（用 **{N:Fixer la caméra}** 设的）有多快。",
+   "**{N:Douceur de la caméra}** 节点设置相机追上它跟着的对象（用 **{N:Fixer la caméra}** 设的）有多快。",
    "**跟随速度**：1 = 相机紧紧贴着主角；0.1 = 它平滑地跟着，稍微落后一点（这是一开始的设置）；0.03 = 非常柔和。",
    "用它可以让游戏看起来更柔和，或者反过来，让相机一直紧紧跟住主角。"]]]],
   ["h2", "怎样让一个对象触电？", "decharge-electrique"],

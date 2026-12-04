@@ -72,7 +72,7 @@
   "ein Ereignis « GameOver », das von mehreren Stellen aufgerufen wird."
  ],
  "NoeudEventBoutonAction": [
-  "Läuft, wenn der Spieler das Objekt [[lang:obj_prefix_btnaction]] (Aktionstaste) der Szene drückt.",
+  "Läuft, wenn der Spieler die Aktionstaste drückt: die der fertigen Steuerung des 3D-Helden, einen HUD-Knopf namens „Aktion“ oder die Aktionstaste eines Gamepads.",
   "mit einer Figur sprechen oder eine Tür in einem Abenteuerspiel öffnen."
  ],
  "NoeudEventCollisionTag": [
@@ -116,7 +116,7 @@
   "am Ende einer Welle alle Gegnergruppen löschen."
  ],
  "quitter_jeu": [
-  "Schließt das exportierte Spiel. Im Editor wird nichts geschlossen: nutze die Stopp-Taste.",
+  "Schließt das exportierte Spiel. Im Editor (▶) endet die Partie wie mit der Taste ■; in einem Web-Spiel beginnt das Spiel wieder von vorn.",
   "eine Taste « Beenden » im Hauptmenü."
  ],
  "toast": [
@@ -224,11 +224,11 @@
   "eine Bombe zerstört alle Objekte « Gegner »."
  ],
  "changer_image": [
-  "Ersetzt das Bild des Objekts durch ein anderes Bild aus den Assets. Leer = kein Bild.",
+  "Ersetzt das Bild des Objekts durch ein anderes Bild aus dem Projekt. Leer = kein Bild.",
   "die Figur schaut je nach Taste nach links oder rechts."
  ],
  "modifier_couleur": [
-  "Ändert die Farbe des Objekts.",
+  "Ändert die Farbe des Objekts. Ein Bild wird in dieser Farbe eingefärbt (Weiß = sein ursprüngliches Bild); die Transparenz des Objekts bleibt erhalten.",
   "eine Taste wird grün, wenn die Antwort richtig ist."
  ],
  "generer_clone": [
@@ -256,7 +256,7 @@
   "Berge im Hintergrund, die langsam vorbeiziehen."
  ],
  "lier_objets": [
-  "Hängt Objekt A (das Kind) an Objekt B (die Eltern): A folgt B, wenn es sich bewegt.",
+  "Hängt Objekt A (das Kind) an Objekt B (die Eltern): A folgt B, wenn es sich bewegt, und dreht sich um B, wenn B sich dreht. Einstellung „Lösen“: A folgt niemandem mehr (ein Schwert, das aus der Hand fällt…).",
   "ein Schwert, das der Hand der Figur folgt."
  ],
  "surbrillance": [
@@ -268,8 +268,8 @@
   "der Spieler blinkt 1 Sekunde, nachdem er getroffen wurde."
  ],
  "generer_clone_position": [
-  "Erstellt eine Kopie von Objekt B (der Vorlage) an der Position X, Y. Die Kopie wird zum [[lang:noeud_objet_implique]].",
-  "einen Stein an zufälliger Stelle fallen lassen: X = random(0, 800)."
+  "Alte Version von [[creer_objet]]: Er macht dasselbe (das Vorbild wird in Objekt B gewählt). Er wird in der Knotenliste nicht mehr angeboten; Projekte, die ihn nutzen, funktionieren weiter.",
+  null
  ],
  "tirer": [
   "Erstellt ein Geschoss (das Objekt aus [[lang:tirer.modele]]) bei Objekt A und schießt es mit der gewählten Geschwindigkeit ab: 0°, 90°, 180°, 270°, zu Objekt B ([[lang:option.Vers la cible]]) oder im Winkel von A.",
@@ -288,7 +288,7 @@
   "das Raumschiff des Spielers bleibt immer sichtbar."
  ],
  "creer_objet": [
-  "Erstellt eine Kopie des gewählten Objekts (der Vorlage) an der Position X, Y.",
+  "Erstellt eine Kopie des gewählten Objekts (der Vorlage) an der Position X, Y. Die Kopie wird zum [[lang:noeud_objet_implique]].",
   "eine Kiste an eine genaue Stelle setzen."
  ],
  "fondu": [
@@ -304,7 +304,7 @@
   "Punkte + 1 pro Münze; eine Ziffer eines Schlosses: + 1 bei jedem Tippen, zurück auf 0 nach 9."
  ],
  "limiter_valeur": [
-  "Hält die Variable (eine Zahl) zwischen einem Minimum und einem Maximum.",
+  "Hält die Variable (eine Zahl) zwischen einem Minimum und einem Maximum. Achtung: Die Grenze wird nur in dem Moment angewendet, in dem der Knoten ausgeführt wird; für eine Grenze, die immer gilt, setze ihn direkt hinter jeden Knoten, der die Variable ändert.",
   "das Leben geht nie über 100."
  ],
  "nombre_aleatoire": [
@@ -312,7 +312,7 @@
   "ein Würfelwurf."
  ],
  "ajouter_inventaire": [
-  "Legt das Objekt ins Inventar (eine Variable vom Typ Inventarliste). Es wird nur einmal hinzugefügt.",
+  "Legt das Objekt ins Inventar (eine Variable vom Typ Inventar-Liste). Es wird nur einmal hinzugefügt: Um gleiche Objekte zu zählen (3 Äpfel), nimm lieber eine Zahlenvariable und „Zu Variable hinzufügen“.",
   "einen Schlüssel aufheben."
  ],
  "retirer_inventaire": [
@@ -320,7 +320,7 @@
   "den Schlüssel benutzen, um die Tür zu öffnen."
  ],
  "si_dans_inventaire": [
-  "Folgt dem Ausgang [[lang:port_vrai]], wenn das Objekt im Inventar ist, sonst [[lang:port_faux]].",
+  "Folgt dem Ausgang Wahr, wenn das Objekt im Inventar ist, sonst Falsch. Das klappt auch, wenn das aufgesammelte Objekt verschwunden ist oder in einer anderen Szene liegt: Sein Name reicht.",
   "die Tür öffnet sich nur, wenn der Schlüssel im Inventar ist."
  ],
  "combinaison": [
@@ -388,7 +388,7 @@
   "einen Gegner einfrieren, den ein Eiszauber trifft."
  ],
  "stopper_mouvements": [
-  "Schaltet die automatischen Bewegungen des Objekts ab: ständig vorwärts, verfolgen und fliehen.",
+  "Stoppt alles, was das Objekt bewegt: seine Geschwindigkeit, ständig vorwärts, verfolgen und fliehen, den Weg, dem es folgt, die Dauerdrehung und die Bewegung in Schritten. Um es nur sofort anzuhalten, ohne den Rest abzuschalten, nimm [[arreter]].",
   "der Gegner hört auf zu verfolgen, wenn sich der Spieler versteckt."
  ],
  "avancer_continu": [
@@ -408,7 +408,7 @@
   "0.8 für einen Flummi."
  ],
  "force_angle": [
-  "Schiebt das Objekt in eine Richtung (in Grad: 0 = rechts, 90 = unten, 180 = links, 270 = oben) mit der gewählten Kraft.",
+  "Schiebt das Objekt in eine Richtung (in Grad: 0 = rechts, 90 = unten, 180 = links, 270 = oben) mit der gewählten Kraft: Es gleitet, wird nach und nach langsamer und bleibt an Wänden stehen. Ein Objekt, das nicht gefallen ist, fängt nicht an zu fallen.",
   "eine Feder, die den Spieler schräg wegschleudert."
  ],
  "impulsion": [
@@ -532,7 +532,7 @@
   "ein „Mischen“-Knopf, wenn der Spieler feststeckt."
  ],
  "changer_comportement": [
-  "Ändert während des Spiels, was das Objekt tut – mit denselben Möglichkeiten wie das Fenster „Verhalten des Objekts“ im Inspektor: Deko, Boden / Wand, Fällt und springt, Plattform-Figur, Patrouille (hin und her), Figur von oben, Mit dem Finger ziehen. Auch Tempo, Sprunghöhe, „ist eine Leiter“ und „aufsammelbar“ lassen sich ändern. Jede Einstellung auf „(nicht ändern)“ behält ihren Wert.",
+  "Ändert während des Spiels, was das Objekt tut – mit denselben Möglichkeiten wie das Fenster „Verhalten des Objekts“ im Inspektor: Deko, Boden / Wand, Fällt und springt, Plattform-Figur, Patrouille (hin und her), Figur von oben, Mit dem Finger ziehen, Aufzug (hin und her), Realistische Physik. Auch Tempo, Sprunghöhe, „ist eine Leiter“ und die Steuerung des Helden (Joystick, Knöpfe, Keine) lassen sich ändern. Jede Einstellung auf „(nicht ändern)“ behält ihren Wert.",
   "eine stehende Kiste (Boden / Wand) fällt herunter, wenn ein Hebel gezogen wird: Verhalten ändern → Fällt und springt."
  ],
  "melanger_places": [
@@ -560,7 +560,7 @@
   "den Bildschirm stärker wackeln lassen, wenn der Gegner nah ist."
  ],
  "dire_phrase": [
-  "Dialogspiel: Die gewählte Figur sagt den Satz in einem Dialogkasten, Buchstabe für Buchstabe, und der Spieler tippt auf den Bildschirm, um weiterzumachen. Die Figur erscheint mit ihrem Gefühl (ihr Figurenblatt: Bilder, Farbe, Stimme). Besondere Wörter: [c]Farbe[/c], [t]zittern[/t], [o]Welle[/o], [p] für eine Pause, {score} für eine Variable; Knopf „🌐 9 Sprachen“ zum Übersetzen.",
+  "Dialogspiel: Die gewählte Figur sagt den Satz in einem Dialogkasten, Buchstabe für Buchstabe, und der Spieler tippt auf den Bildschirm, um weiterzumachen. Die Figur erscheint mit ihrem Gefühl (ihr Figurenblatt: Bilder, Farbe, Stimme). Besondere Wörter: [c]Farbe[/c], [t]zittern[/t], [o]Welle[/o], [p] für eine Pause, {score} für eine Variable; zum Übersetzen schreibe unter den Satz Zeilen [en] …, [es] … (eine pro Sprache).",
   "Hana (froh) sagt „Hallo!“, dann bietet [[poser_choix]] zwei Antworten an."
  ],
  "poser_choix": [
@@ -648,11 +648,11 @@
   "SMS-Modus (einschalten, wer schreibt: Hana) → Einen Satz sagen (Hana: „Bist du da?“) → Eine Auswahl stellen („Ja, sag mal“ / „Warum?“)."
  ],
  "debloquer_succes": [
-  "Schaltet einen Erfolg frei: Ein Banner „Erfolg freigeschaltet!“ gleitet oben auf den Bildschirm (im veröffentlichten Spiel nur beim ersten Mal; im Editor bei jedem Test, damit du es sehen kannst). Der Erfolg kommt in den Tab „Erfolge“ unter „Enden und Galerie“ des [[ecran_titre_histoire]]: Er bleibt hinter „???“ verborgen (mit einem Hinweis, wenn du einen schreibst), bis er gewonnen ist. Setze einen ans Ende einer Geschichte, in einen geheimen Zweig, nach [[changer_amitie]]… Das Banner wird im Dialogstil eingestellt: Farben, Rahmenbild, Dauer, Platz (oben oder unten), Ton.",
+  "Schaltet einen Erfolg frei: Ein Banner „Erfolg freigeschaltet!“ gleitet oben auf den Bildschirm (im veröffentlichten Spiel nur beim ersten Mal; im Editor bei jedem Test, damit du es sehen kannst). Der Erfolg kommt in den Tab „Erfolge“ unter „Enden und Galerie“ des [[ecran_titre_histoire]]: Er bleibt hinter „???“ verborgen (mit einem Hinweis, wenn du einen schreibst), bis er gewonnen ist. Setze einen ans Ende einer Geschichte, in einen geheimen Zweig, nach [[changer_amitie]]… Das Banner wird im Dialogstil eingestellt: Randfarbe, Größe, Dauer, oben oder unten.",
   "Geschichte beenden (Ende „Die verlorene Socke“) → Erfolg freischalten (Name „Die verlorene Socke“, Beschreibung „Geheimes Ende gefunden“)."
  ],
  "jouer_mouvement": [
-  "Spielt auf dem Objekt eine Bewegung ab, die unter Assets → Bewegung erstellt wurde (Schritte: Position, Drehung, Größe, Transparenz). Das Dazwischen berechnet die Engine. Während der Bewegung sind Schwerkraft und Steuerung des Objekts abgeschaltet. Es geht sofort weiter, ohne zu warten.",
+  "Spielt auf dem Objekt eine Bewegung ab, die mit dem Werkzeug „Bewegung erstellen“ (Knopf Objekt → Werkzeuge) erstellt wurde, aus Schritten: Position, Drehung, Größe, Transparenz. Das Dazwischen berechnet die Engine. Während der Bewegung sind Schwerkraft und Steuerung des Objekts abgeschaltet. Es geht sofort weiter, ohne zu warten.",
   "eine Brücke, die in Schleife auf und ab fährt, oder eine Schiebetür."
  ],
  "arreter_mouvement": [
@@ -660,7 +660,7 @@
   "die Brücke anhalten, wenn der Spieler einen Knopf drückt."
  ],
  "passage_decor": [
-  "Lässt ein Bild (Vogel, Wolke, Mücke…) über den Hintergrund einer Geschichte ziehen, entlang einer Bewegung aus Assets → Bewegung. Wahlweise hinter oder vor den Figuren (das Textfeld bleibt immer oben). „Höhe“ stellt die Bildgröße ein. Ist das Bild eine Animation (ein Vogel, der mit den Flügeln schlägt), schreibe ihren Namen in « Animation des Bildes » und die Geschwindigkeit in « Geschwindigkeit (Bilder pro Sekunde) ».",
+  "Lässt ein Bild (Vogel, Wolke, Mücke…) über den Hintergrund einer Geschichte ziehen, entlang einer Bewegung, die mit dem Werkzeug „Bewegung erstellen“ (Knopf Objekt → Werkzeuge) erstellt wurde. Wahlweise hinter oder vor den Figuren (das Textfeld bleibt immer oben). „Höhe“ stellt die Bildgröße ein. Ist das Bild eine Animation (ein Vogel, der mit den Flügeln schlägt), schreibe ihren Namen in « Animation des Bildes » und die Geschwindigkeit in « Geschwindigkeit (Bilder pro Sekunde) ».",
   "ein Vogel fliegt über den Himmel, während Hana spricht."
  ],
  "arreter_passages": [
@@ -792,15 +792,15 @@
   "ein Button « Laterne » schaltet das Licht des Helden aus."
  ],
  "ombre_objet": [
-  "Legt einen weichen Schatten unter das Objekt (oder entfernt ihn mit « Nein »). Er folgt dem Objekt, wenn es sich bewegt; Stärke und Breite sind einstellbar. Er gibt Figuren vor einem Hintergrund sofort Tiefe. Sie lässt sich auch mit dem Kästchen « Schatten unter dem Objekt » im Inspektor setzen, ganz ohne Knoten.",
+  "Legt einen weichen Schatten unter das Objekt (oder entfernt ihn mit « Nein »). Er folgt dem Objekt, wenn es sich bewegt; Stärke und Breite sind einstellbar. Er gibt Figuren vor einem Hintergrund sofort Tiefe.",
   "ein Schatten unter dem Helden: Stärke 50, Breite 70."
  ],
  "choisir_cible": [
-  "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei «Erreichbare Felder zeigen») und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder den niedrigsten / höchsten Wert einer Statistik. Ausgang «Ziel gefunden»: es wird zum «beteiligten Objekt» (für Angreifen, Gehe zu…). Ausgang «Kein Ziel»: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms.",
+  "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei „Erreichbare Felder zeigen“) und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder das mit dem niedrigsten / höchsten Wert einer Statistik. Ausgang „Ziel gefunden“: Es wird zum „beteiligten Objekt“ (für Angreifen, Zu einem Objekt gehen…). Ausgang „Kein Ziel“: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms. Ein verstecktes Objekt (eine Vorlage außerhalb des Bildschirms…) wird nie gewählt.",
   "ein Monster: [[choisir_cible]] (Tag « held », der nächste), dann [[attaquer]] bei « Ziel gefunden »."
  ],
  "NoeudEventNouvelleScene": [
-  "Startet jedes Mal, wenn eine neue Szene geöffnet wird. Gedacht für die «Globale Logik» (die in allen Szenen läuft): zum Beispiel die gewählte Armee auf jeder Karte aufstellen. In einer normalen Szene reicht «Beim Start».",
+  "Startet jedes Mal, wenn eine neue Szene geöffnet wird. Vor allem nützlich im HUD (es bleibt von Szene zu Szene erhalten) und in Prefabs: zum Beispiel in jeder Szene den Namen des Levels schreiben. In einer normalen Szene reicht [[NoeudEventStart]].",
   null
  ],
  "lumiere_cycle": [
@@ -808,7 +808,7 @@
   "eine lebendige Welt: beim Start [[lumiere_cycle]] mit 90 Sekunden, Start « Voller Tag », Schleife."
  ],
  "physique_monde": [
-  "Stellt die Physikwelt der Szene ein: Schwerkraft nach unten (100 % = normal, 0 = Weltraum, negativ = Objekte fallen nach oben), seitliche Schwerkraft (ein ständiger Wind), Genauigkeit der Berechnung und ob ruhende Objekte einschlafen. Einmal verwenden, unter „Beim Start“. Wirkt nur auf Objekte mit dem Verhalten „Realistische Physik“ (⚙ Verhalten).",
+  "Stellt die Physikwelt der Szene ein: Schwerkraft nach unten (100 % = normal, 0 = Weltraum), seitliche Schwerkraft (ein Wind, der ständig weht), Genauigkeit der Berechnung und ob ruhende Objekte einschlafen. Einmal verwenden, unter „Beim Start“. Die Schwerkraft nach unten gilt auch für Helden und Objekte, die fallen (⚙ Verhalten); der Rest betrifft nur „Realistische Physik“.",
   "ein Level auf dem Mond: Schwerkraft 20 %."
  ],
  "physique_changer": [
@@ -860,7 +860,7 @@
   "Vor dem Schuss: Wenn die Statistik „munition“ des Bogenschützen größer als 0 ist → schießen; sonst → „Keine Pfeile mehr“ zeigen."
  ],
  "suivre_parcours": [
-  "Lässt das Objekt einem Weg folgen, der mit dem Werkzeug „Weg“ in den Assets gezeichnet wurde: Es wird auf den Startpunkt gesetzt und geht dann mit der gewählten Geschwindigkeit von Punkt zu Punkt. An einer Kreuzung wählt es den Ausgang so, wie du es eingestellt hast (zufällig, reihum, nach einer Variable). Der Ausgang „Am Ende angekommen“ läuft, sobald es einen Punkt ohne Ausgang erreicht. Mit „Seitlicher Zufallsversatz“ geht jedes Objekt auf seiner eigenen Spur (zufällig verschoben): mehrere Gegner laufen nebeneinander statt übereinander. Mit „Anderen ausweichen“ geht ein Objekt, das ein langsameres einholt, zur Seite, überholt es und kehrt auf seine Spur zurück; ist der Weg zu schmal, folgt es.",
+  "Lässt das Objekt einem Weg folgen, der mit dem Werkzeug „Weg erstellen“ (Knopf Objekt → Werkzeuge) gezeichnet wurde: Es wird auf den Startpunkt gesetzt und geht dann mit der gewählten Geschwindigkeit von Punkt zu Punkt. An einer Kreuzung wählt es den Ausgang so, wie du es eingestellt hast (zufällig, reihum, nach einer Variable). Der Ausgang „Am Ende angekommen“ läuft, sobald es einen Punkt ohne Ausgang erreicht. Mit „Seitlicher Zufallsversatz“ geht jedes Objekt auf seiner eigenen Spur (zufällig verschoben): mehrere Gegner laufen nebeneinander statt übereinander. Mit „Anderen ausweichen“ geht ein Objekt, das ein langsameres einholt, zur Seite, überholt es und kehrt auf seine Spur zurück; ist der Weg zu schmal, folgt es.",
   "Ein Gegner erscheint: Dem Weg „Gegnerweg“ folgen, Geschwindigkeit 150. Ausgang „Am Ende angekommen“ → der Basis Schaden zufügen, dann das Objekt zerstören."
  ],
  "arreter_parcours": [
@@ -872,7 +872,7 @@
   "Beim Start: Kamerabegrenzung (0, 3840, 0, 1080), dann Kamera mit dem Finger verschieben: Der Spieler zieht eine Karte, die zwei Bildschirme breit ist."
  ],
  "appliquer_donnees": [
-  "Gibt Objekt A alle Werte einer Einheit oder Waffe aus der Datei donnees.txt (Assets → Dialoge, oder assets_ludexa/Textes/donnees.txt): Leben, Angriff, Verteidigung, Bewegung, Reichweite, Preis… und ihre Tags. Eine Zeile genügt: „unite Ritter: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=reiterei schwer“. Das Spiel wird durch Bearbeiten der Datei ausbalanciert, ohne die Nodes anzufassen. Ausgänge „Gefunden“ / „Nicht gefunden“. Die Datei kann auch „arme Schwert: attaque=5“, „etat Gift: duree=3, degats=2“, „regle: speer > reiterei = 150“ (ein Angreifer mit Tag speer verursacht 150 % bei einem Ziel mit Tag reiterei, automatisch von „Angreifen“ angewendet) und die Höhen der Felder enthalten.",
+  "Gibt Objekt A alle Werte einer Einheit oder einer Waffe: eine Zeile mit demselben Namen in einer Datentabelle (Objekt → Werkzeuge → Datentabellen; Spalten Vie (Leben), Attaque (Angriff), Défense (Verteidigung)… und eine Spalte Tags) oder die Datei donnees.txt eines Projekts aus dem alten Yop2D („unite Ritter: vie=12, attaque=5, tags=reiterei schwer“). Das Spiel wird durch Ändern der Tabelle ausbalanciert, ohne die Knoten anzufassen. Ausgänge „Gefunden“ / „Nicht gefunden“.",
   "zu Spielbeginn für jeden Helden: Daten anwenden „Ritter“."
  ],
  "definir_hauteur": [
@@ -964,7 +964,7 @@
   "Ein Knopf „Neu ausrichten“ → dieser Knoten: Die Murmel beruhigt sich, auch wenn der Spieler seine Haltung geändert hat."
  ],
  "poser_corps": [
-  "Setzt einen mit dem Werkzeug „Körper“ der Assets gebauten Körper in die Szene: eine Puppe, ein Auto, einen Kran … Alle Teile kommen auf einmal, schon verbunden (Scharniere, Federn, Räder …), und fallen oder rollen mit realistischer Physik. Jedes Teil heißt „Körpername_Teilname“ und trägt den Tag des Körpers; jede Verbindung heißt „Körpername_Verbindungsname“. Wird derselbe Körper zweimal gesetzt, entstehen „Auto“ und „Auto_2“.",
+  "Setzt einen mit dem Werkzeug „Körper erstellen“ (Knopf Objekt → Werkzeuge) gebauten Körper in die Szene: eine Puppe, ein Auto, einen Kran … Alle Teile kommen auf einmal, schon verbunden (Scharniere, Federn, Räder …), und fallen oder rollen mit realistischer Physik. Jedes Teil heißt „Körpername_Teilname“ und trägt den Tag des Körpers; jede Verbindung heißt „Körpername_Verbindungsname“. Wird derselbe Körper zweimal gesetzt, entstehen „Auto“ und „Auto_2“.",
   null
  ],
  "supprimer_sauvegarde": [
@@ -1036,7 +1036,7 @@
   null
  ],
  "NoeudEventHerosTombe": [
-  "Wird ausgelöst, wenn der 3D-Held ins Leere fällt: Er kommt von selbst zum zuletzt berührten Kontrollpunkt zurück (Objekte -> Formen -> Kontrollpunkt) oder an seinen Startplatz. Zum Beispiel: mit „Zu einer Variable addieren“ (Leben, -1) verbinden.",
+  "Wird ausgelöst, wenn der 3D-Held ins Leere fällt: Er kommt von selbst zum zuletzt berührten Kontrollpunkt zurück (Objekt → 3D-Formen → Kontrollpunkt) oder an seinen Startplatz. Zum Beispiel: mit „Zu einer Variable addieren“ (Leben, -1) verbinden.",
   null
  ],
  "NoeudEventAttaqueEnnemi": [
@@ -1060,7 +1060,7 @@
   null
  ],
  "enlever_vie": [
-  "Zieht dem Objekt Lebenspunkte ab (Einstellung „Lebenspunkte“ im Inspektor). Bei null startet das Ereignis „Wenn ein Objekt kein Leben mehr hat“, dann verschwindet das Objekt (außer „Verschwindet bei null“ = nein). Eine negative Zahl heilt. Beispiel: „Wenn # kugel # gegner berührt“ -> Lebenspunkte abziehen (Beteiligtes Objekt, 1).",
+  "Zieht dem Objekt Lebenspunkte ab: seine „Lebenspunkte“ im Inspektor (3D-Objekt) oder das Leben aus „Objekt Leben geben“ (2D und 3D). Bei null startet das Ereignis „Wenn ein Objekt kein Leben mehr hat“, dann verschwindet das Objekt (außer „Verschwindet bei null“ = nein). Eine negative Zahl heilt. Beispiel: „Wenn # kugel # gegner berührt“ -> Lebenspunkte abziehen (Beteiligtes Objekt, 1).",
   null
  ],
  "NoeudEventPlusDeVie": [
@@ -1261,6 +1261,10 @@
  ],
  "valeur_angle_3d": [
   "Grünes Kabel: der Winkel (in Grad), den das Objekt annehmen muss, um Objekt B anzuschauen, auf dem Boden. In das Feld „Um sich selbst drehen“ von „Drehen (3D)“ stecken (Setzen auf); oder mit der Drehung des Objekts vergleichen. In einer Formel: angle3d(Garde, Heros).",
+  null
+ ],
+ "volume_general": [
+  "Stellt auf einmal die Lautstärke von ALLEM ein, was im Spiel klingt: Musik, Geräusche, Stimmen, Videos, 3D-Töne. 0 = stumm, 100 = normal. Beispiel: Ein Knopf 🔇 „Ton aus“ setzt 0, ein Knopf 🔊 wieder 100.",
   null
  ]
 }

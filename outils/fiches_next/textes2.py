@@ -1,6 +1,6 @@
 # 4 fiches de plus (interrupteur, pause, barre de vie, minuteur). G = tournures communes, F = textes propres. {N:cle} = nom exact de Next.
 G, F = {}, {}
-G["fr"] = dict(add="Touche **{N:Objet}** → **{c}** → **{t}**.", name="Nomme-le **{n}**.", name_txt="Nomme-le **{n}** et écris **{x}** dans sa ligne **{N:Texte_ligne}**.",
+G["fr"] = dict(add="Touche **{N:Ajouter}** → **{c}** → **{t}**.", name="Nomme-le **{n}**.", name_txt="Nomme-le **{n}** et écris **{x}** dans sa ligne **{N:Texte_ligne}**.",
  bp="Ouvre le **Blueprint**.", link="Relie les nœuds dans cet ordre.", out="Sortie **{s}** → **{n}**",
  var="Panneau de gauche, onglet **{N:onglet_scene}**, partie **{N:VARIABLES DU JEU}** : touche **{N:Nouvelle variable}**. {N:Nom (sans espace)} : **{n}** ; {N:Type} : **{N:Nombre entier}** ; {N:Valeur de départ} : **{v}**. Puis **{N:Valider}**.",
  hv="Étape {i} : la variable {n}", ht="Étape {i} : le texte", hb="Étape {i} : un bouton pour essayer", hn="Étape {i} : les nœuds",
@@ -37,7 +37,7 @@ F["fr"] = dict(
  min_tip="À la place du dernier **{N:modifier_texte}**, tu peux mettre **{N:pause_jeu}** ou **{N:changer_scene}** (un écran « Perdu »).",
  txt_ecoule="Temps écoulé !",
 )
-G["en"] = dict(add="Tap **{N:Objet}** → **{c}** → **{t}**.", name="Name it **{n}**.", name_txt="Name it **{n}** and type **{x}** in its **{N:Texte_ligne}** line.",
+G["en"] = dict(add="Tap **{N:Ajouter}** → **{c}** → **{t}**.", name="Name it **{n}**.", name_txt="Name it **{n}** and type **{x}** in its **{N:Texte_ligne}** line.",
  bp="Open the **Blueprint**.", link="Connect the nodes in this order.", out="**{s}** output → **{n}**",
  var="Left panel, **{N:onglet_scene}** tab, **{N:VARIABLES DU JEU}** section: tap **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**; {N:Type}: **{N:Nombre entier}**; {N:Valeur de départ}: **{v}**. Then **{N:Valider}**.",
  hv="Step {i}: the {n} variable", ht="Step {i}: the text", hb="Step {i}: a button to try it", hn="Step {i}: the nodes",
@@ -74,7 +74,7 @@ F["en"] = dict(
  min_tip="Instead of the last **{N:modifier_texte}**, you can use **{N:pause_jeu}** or **{N:changer_scene}** (a “You lost” screen).",
  txt_ecoule="Time's up!",
 )
-G["es"] = dict(add="Toca **{N:Objet}** → **{c}** → **{t}**.", name="Llámalo **{n}**.", name_txt="Llámalo **{n}** y escribe **{x}** en su línea **{N:Texte_ligne}**.",
+G["es"] = dict(add="Toca **{N:Ajouter}** → **{c}** → **{t}**.", name="Llámalo **{n}**.", name_txt="Llámalo **{n}** y escribe **{x}** en su línea **{N:Texte_ligne}**.",
  bp="Abre el **Blueprint**.", link="Une los nodos en este orden.", out="Salida **{s}** → **{n}**",
  var="Panel izquierdo, pestaña **{N:onglet_scene}**, sección **{N:VARIABLES DU JEU}**: toca **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**; {N:Type}: **{N:Nombre entier}**; {N:Valeur de départ}: **{v}**. Luego **{N:Valider}**.",
  hv="Paso {i}: la variable {n}", ht="Paso {i}: el texto", hb="Paso {i}: un botón para probar", hn="Paso {i}: los nodos",
@@ -111,7 +111,7 @@ F["es"] = dict(
  min_tip="En lugar del último **{N:modifier_texte}**, puedes poner **{N:pause_jeu}** o **{N:changer_scene}** (una pantalla «Has perdido»).",
  txt_ecoule="¡Se acabó el tiempo!",
 )
-G["de"] = dict(add="Tippe auf **{N:Objet}** → **{c}** → **{t}**.", name="Nenne es **{n}**.", name_txt="Nenne es **{n}** und schreib **{x}** in seine Zeile **{N:Texte_ligne}**.",
+G["de"] = dict(add="Tippe auf **{N:Ajouter}** → **{c}** → **{t}**.", name="Nenne es **{n}**.", name_txt="Nenne es **{n}** und schreib **{x}** in seine Zeile **{N:Texte_ligne}**.",
  bp="Öffne den **Blueprint**.", link="Verbinde die Knoten in dieser Reihenfolge.", out="Ausgang **{s}** → **{n}**",
  var="Linker Bereich, Reiter **{N:onglet_scene}**, Abschnitt **{N:VARIABLES DU JEU}**: tippe auf **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**; {N:Type}: **{N:Nombre entier}**; {N:Valeur de départ}: **{v}**. Dann **{N:Valider}**.",
  hv="Schritt {i}: die Variable {n}", ht="Schritt {i}: der Text", hb="Schritt {i}: eine Schaltfläche zum Ausprobieren", hn="Schritt {i}: die Knoten",
@@ -148,7 +148,7 @@ F["de"] = dict(
  min_tip="Statt des letzten **{N:modifier_texte}** kannst du **{N:pause_jeu}** oder **{N:changer_scene}** nehmen (ein „Verloren“-Bildschirm).",
  txt_ecoule="Zeit abgelaufen!",
 )
-G["it"] = dict(add="Tocca **{N:Objet}** → **{c}** → **{t}**.", name="Chiamalo **{n}**.", name_txt="Chiamalo **{n}** e scrivi **{x}** nella sua riga **{N:Texte_ligne}**.",
+G["it"] = dict(add="Tocca **{N:Ajouter}** → **{c}** → **{t}**.", name="Chiamalo **{n}**.", name_txt="Chiamalo **{n}** e scrivi **{x}** nella sua riga **{N:Texte_ligne}**.",
  bp="Apri il **Blueprint**.", link="Collega i nodi in quest'ordine.", out="Uscita **{s}** → **{n}**",
  var="Pannello a sinistra, scheda **{N:onglet_scene}**, sezione **{N:VARIABLES DU JEU}**: tocca **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**; {N:Type}: **{N:Nombre entier}**; {N:Valeur de départ}: **{v}**. Poi **{N:Valider}**.",
  hv="Passo {i}: la variabile {n}", ht="Passo {i}: il testo", hb="Passo {i}: un pulsante per provare", hn="Passo {i}: i nodi",
@@ -185,7 +185,7 @@ F["it"] = dict(
  min_tip="Al posto dell'ultimo **{N:modifier_texte}** puoi mettere **{N:pause_jeu}** o **{N:changer_scene}** (una schermata «Hai perso»).",
  txt_ecoule="Tempo scaduto!",
 )
-G["pt"] = dict(add="Toque em **{N:Objet}** → **{c}** → **{t}**.", name="Chame-o de **{n}**.", name_txt="Chame-o de **{n}** e escreva **{x}** na linha **{N:Texte_ligne}**.",
+G["pt"] = dict(add="Toque em **{N:Ajouter}** → **{c}** → **{t}**.", name="Chame-o de **{n}**.", name_txt="Chame-o de **{n}** e escreva **{x}** na linha **{N:Texte_ligne}**.",
  bp="Abra o **Blueprint**.", link="Ligue os nós nesta ordem.", out="Saída **{s}** → **{n}**",
  var="Painel da esquerda, aba **{N:onglet_scene}**, parte **{N:VARIABLES DU JEU}**: toque em **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**; {N:Type}: **{N:Nombre entier}**; {N:Valeur de départ}: **{v}**. Depois **{N:Valider}**.",
  hv="Passo {i}: a variável {n}", ht="Passo {i}: o texto", hb="Passo {i}: um botão para testar", hn="Passo {i}: os nós",
@@ -222,7 +222,7 @@ F["pt"] = dict(
  min_tip="No lugar do último **{N:modifier_texte}**, você pode pôr **{N:pause_jeu}** ou **{N:changer_scene}** (uma tela «Você perdeu»).",
  txt_ecoule="Tempo esgotado!",
 )
-G["ru"] = dict(add="Нажми **{N:Objet}** → **{c}** → **{t}**.", name="Назови его **{n}**.", name_txt="Назови его **{n}** и напиши **{x}** в строке **{N:Texte_ligne}**.",
+G["ru"] = dict(add="Нажми **{N:Ajouter}** → **{c}** → **{t}**.", name="Назови его **{n}**.", name_txt="Назови его **{n}** и напиши **{x}** в строке **{N:Texte_ligne}**.",
  bp="Открой **Blueprint**.", link="Соедини узлы в этом порядке.", out="Выход **{s}** → **{n}**",
  var="Левая панель, вкладка **{N:onglet_scene}**, раздел **{N:VARIABLES DU JEU}**: нажми **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**; {N:Type}: **{N:Nombre entier}**; {N:Valeur de départ}: **{v}**. Затем **{N:Valider}**.",
  hv="Шаг {i}: переменная {n}", ht="Шаг {i}: текст", hb="Шаг {i}: кнопка для проверки", hn="Шаг {i}: узлы",
@@ -259,7 +259,7 @@ F["ru"] = dict(
  min_tip="Вместо последнего **{N:modifier_texte}** можно поставить **{N:pause_jeu}** или **{N:changer_scene}** (экран «Ты проиграл»).",
  txt_ecoule="Время вышло!",
 )
-G["zh"] = dict(add="点 **{N:Objet}** → **{c}** → **{t}**。", name="命名为 **{n}**。", name_txt="命名为 **{n}**，在它的 **{N:Texte_ligne}** 行写 **{x}**。",
+G["zh"] = dict(add="点 **{N:Ajouter}** → **{c}** → **{t}**。", name="命名为 **{n}**。", name_txt="命名为 **{n}**，在它的 **{N:Texte_ligne}** 行写 **{x}**。",
  bp="打开 **Blueprint**。", link="按这个顺序把节点连起来。", out="**{s}** 输出 → **{n}**",
  var="左侧面板的 **{N:onglet_scene}** 标签页、**{N:VARIABLES DU JEU}** 部分：点 **{N:Nouvelle variable}**。{N:Nom (sans espace)}：**{n}**；{N:Type}：**{N:Nombre entier}**；{N:Valeur de départ}：**{v}**。然后点 **{N:Valider}**。",
  hv="第 {i} 步：变量 {n}", ht="第 {i} 步：文字", hb="第 {i} 步：一个用来测试的按钮", hn="第 {i} 步：节点",
@@ -296,7 +296,7 @@ F["zh"] = dict(
  min_tip="可以把最后一个 **{N:modifier_texte}** 换成 **{N:pause_jeu}** 或 **{N:changer_scene}**（“你输了”画面）。",
  txt_ecoule="时间到！",
 )
-G["ja"] = dict(add="**{N:Objet}** → **{c}** → **{t}** をタップ。", name="名前を **{n}** にする。", name_txt="名前を **{n}** にして、**{N:Texte_ligne}** の行に **{x}** と書く。",
+G["ja"] = dict(add="**{N:Ajouter}** → **{c}** → **{t}** をタップ。", name="名前を **{n}** にする。", name_txt="名前を **{n}** にして、**{N:Texte_ligne}** の行に **{x}** と書く。",
  bp="**Blueprint** を開く。", link="この順番でノードをつなぐ。", out="**{s}** の出口 → **{n}**",
  var="左のパネル、**{N:onglet_scene}** タブの **{N:VARIABLES DU JEU}** で **{N:Nouvelle variable}** をタップ。{N:Nom (sans espace)}：**{n}**、{N:Type}：**{N:Nombre entier}**、{N:Valeur de départ}：**{v}**。そして **{N:Valider}**。",
  hv="ステップ {i}：変数 {n}", ht="ステップ {i}：テキスト", hb="ステップ {i}：ためすためのボタン", hn="ステップ {i}：ノード",
@@ -333,7 +333,7 @@ F["ja"] = dict(
  min_tip="最後の **{N:modifier_texte}** のかわりに、**{N:pause_jeu}** や **{N:changer_scene}**（「負け」の画面）を使ってもいいです。",
  txt_ecoule="時間切れ！",
 )
-G["ar"] = dict(add="المس **{N:Objet}** ← **{c}** ← **{t}**.", name="سمّه **{n}**.", name_txt="سمّه **{n}** واكتب **{x}** في سطر **{N:Texte_ligne}**.",
+G["ar"] = dict(add="المس **{N:Ajouter}** ← **{c}** ← **{t}**.", name="سمّه **{n}**.", name_txt="سمّه **{n}** واكتب **{x}** في سطر **{N:Texte_ligne}**.",
  bp="افتح **Blueprint**.", link="اربط العقد بهذا الترتيب.", out="مخرج **{s}** ← **{n}**",
  var="اللوحة اليسرى، تبويب **{N:onglet_scene}**، قسم **{N:VARIABLES DU JEU}**: المس **{N:Nouvelle variable}**. {N:Nom (sans espace)}: **{n}**؛ {N:Type}: **{N:Nombre entier}**؛ {N:Valeur de départ}: **{v}**. ثم **{N:Valider}**.",
  hv="الخطوة {i}: المتغير {n}", ht="الخطوة {i}: النص", hb="الخطوة {i}: زر للتجربة", hn="الخطوة {i}: العقد",

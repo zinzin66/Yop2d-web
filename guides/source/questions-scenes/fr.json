@@ -28,7 +28,7 @@
      [
       "Un **HUD**, c'est une **scène posée par-dessus le jeu**, comme une vitre : score, vies, bouton pause, joystick… Elle a son propre **Blueprint**.",
       "Elle ne bouge pas avec la caméra, elle reste ouverte quand tu changes de scène, et elle marche encore quand le jeu est en pause. Ça marche aussi au-dessus d'une scène 3D.",
-      "Pour la créer : **Nouvelle scène** → **Scène 2D**, appelle-la **HUD**. Dans le Blueprint de la scène du jeu : **Au Démarrage** → **Ouvrir un HUD** (Scène **HUD**). **Fermer le HUD** la ferme.",
+      "Pour la créer : **Nouvelle scène** → **Scène 2D**, appelle-la **HUD**. Dans le Blueprint de la scène du jeu : **Au démarrage** → **Ouvrir un HUD** (Scène **HUD**). **Fermer le HUD** la ferme.",
       "Un seul HUD à la fois : en ouvrir un autre ferme le premier. Exemple complet : [Un menu pause](guide:faire-pause)."
      ]
     ]
@@ -45,9 +45,9 @@
     [
      "ul",
      [
-      "Ajoute un bouton (**Objet** → **Interactifs** → **Bouton avec texte**) nommé **rejouer**. Blueprint : **Au Clic sur Objet** (Objet **rejouer**) → **Modifier Variable** (Variable **score**, Valeur **0**) → **Recommencer la scène**.",
+      "Ajoute un bouton (**Ajouter** → **Interactifs** → **Bouton avec texte**) nommé **rejouer**. Blueprint : **Au clic sur un objet** (Objet **rejouer**) → **Modifier une variable** (Variable **score**, Valeur **0**) → **Recommencer la scène**.",
       "**Recommencer la scène** remet les objets à leur place, mais **pas les variables du jeu** (score, vies…) : remets-les toi-même avant, comme ci-dessus.",
-      "Si le bouton est dans un menu de pause, mets d'abord **Reprendre le jeu** : sinon la scène recommence… toujours en pause.",
+      "Dans un menu pause, pas besoin de **Reprendre le jeu** avant : **Recommencer la scène** et **Changer de scène** enlèvent la pause tout seuls, et remettent la vitesse du jeu à la normale.",
       "Pour rejouer depuis le premier niveau : **Changer de scène** (Scène **Niveau1**) à la place de **Recommencer la scène**."
      ]
     ]
@@ -64,7 +64,7 @@
     [
      "ul",
      [
-      "**Au Clic sur Objet** (Objet **quitter**) → **Quitter le jeu**. Le jeu créé (APK, Google Play) se ferme.",
+      "**Au clic sur un objet** (Objet **quitter**) → **Quitter le jeu**. Le jeu créé (APK, Google Play) se ferme.",
       "Quand tu essaies avec **Jouer**, il arrête seulement la partie, comme le bouton **■** : Yop2D reste ouvert.",
       "Dans un **jeu web**, une page ne peut pas se fermer toute seule : le jeu recommence au début. Inutile d'y mettre un bouton Quitter."
      ]
@@ -102,10 +102,10 @@
      "ol",
      [
       "Une scène par niveau : **Niveau1**, **Niveau2**, **Niveau3**. Crée une variable du jeu **niveau_max** qui vaut **1** au départ ([Créer une variable](guide:faire-variable)).",
-      "Dans la scène du menu : **Objet** → **Éléments d'interface** → **Liste qui défile**, nommée **menu**. **Réglages et style…** → **Les choix (un par ligne)** : Niveau1, Niveau2, Niveau3 (les noms exacts des scènes).",
-      "Blueprint du menu : **Au Démarrage** → **Charger les variables depuis un fichier**.",
+      "Dans la scène du menu : **Ajouter** → **Éléments d'interface** → **Liste qui défile**, nommée **menu**. **Réglages et style…** → **Les choix (un par ligne)** : Niveau1, Niveau2, Niveau3 (les noms exacts des scènes).",
+      "Blueprint du menu : **Au démarrage** → **Charger les variables depuis un fichier**.",
       "**Quand un élément d'interface change** (Objet **menu**) → **Si une variable…** (Variable **niveau_max**, Comparaison **est plus grand que**, Valeur `=menu.progression`) → Vrai : **Aller à la scène (par son nom)** (Nom de la scène `=menu.texte`). Faux : **Afficher une fenêtre d'alerte** (« Pas encore débloqué ! »).",
-      "À la fin du niveau 1 : **Si une variable…** (**niveau_max** est plus petit que **2**) → Vrai : **Modifier Variable** (**niveau_max**, **2**) → **Sauvegarder les variables dans un fichier**. Pareil avec **3** à la fin du niveau 2."
+      "À la fin du niveau 1 : **Si une variable…** (**niveau_max** est plus petit que **2**) → Vrai : **Modifier une variable** (**niveau_max**, **2**) → **Sauvegarder les variables dans un fichier**. Pareil avec **3** à la fin du niveau 2."
      ]
     ]
    ]
@@ -125,9 +125,9 @@
     [
      "ol",
      [
-      "Dans la scène de fin : **Objet** → **Éléments d'interface** → **Étoiles**, nommées **etoiles**.",
+      "Dans la scène de fin : **Ajouter** → **Éléments d'interface** → **Étoiles**, nommées **etoiles**.",
       "**Réglages et style…** : **Nombre d'étoiles** **3**, **Étoiles allumées au départ** **0**, et décoche **Le joueur peut toucher les étoiles (pour noter)**.",
-      "Blueprint : **Au Démarrage** → **Définir la Progression** (Objet **etoiles**, Nouvelle progression `=score / 10`).",
+      "Blueprint : **Au démarrage** → **Définir la progression** (Objet **etoiles**, Nouvelle progression `=score / 10`).",
       "Ici, 10 points = 1 étoile, 30 points = 3 étoiles (jamais plus que le nombre d'étoiles). Change le 10 pour ton jeu."
      ]
     ]
@@ -144,7 +144,7 @@
     [
      "ul",
      [
-      "**Objet** → **Éléments d'interface** → **Liste de choix**. En jeu, le joueur la touche : la liste s'ouvre en grand, il choisit.",
+      "**Ajouter** → **Éléments d'interface** → **Liste de choix**. En jeu, le joueur la touche : la liste s'ouvre en grand, il choisit.",
       "**Réglages et style…** → **Les choix (un par ligne)** : Facile, Normal, Difficile. **Choix au départ (0 = le 1er, -1 = aucun)** : celui montré au début.",
       "Le plus simple : **Variable qui reçoit la valeur (facultatif)** → **Nouvelle variable…** (ex. **mode**). Elle reçoit le texte choisi. Pour réagir : **Selon la valeur** (Valeur à tester `=mode`, Cas 1 **Facile**, Cas 2 **Normal**, Cas 3 **Difficile**).",
       "Pour la langue du jeu : choix **fr**, **en**, **es**… et variable **langue** : les phrases écrites en plusieurs langues suivent ce choix ([Écrire un texte en plusieurs langues](guide:faire-langues)).",
@@ -164,7 +164,7 @@
     [
      "ol",
      [
-      "**Objet** → **Éléments d'interface** → **Onglets**. **Réglages et style…** → **Les choix (un par ligne)** : Options, Son, Commandes.",
+      "**Ajouter** → **Éléments d'interface** → **Onglets**. **Réglages et style…** → **Les choix (un par ligne)** : Options, Son, Commandes.",
       "Pose un **Panneau** par onglet (même catégorie), nommés **p_options**, **p_son**, **p_commandes**.",
       "Range tes boutons et textes dans leur panneau : dans la liste des objets du panneau de gauche, appui long sur l'objet, puis glisse-le sur le panneau (il devient son enfant).",
       "Dans **Réglages et style…** des onglets → **Le panneau de chaque onglet (un nom d'objet par ligne, dans le même ordre)** : p_options, p_son, p_commandes.",
@@ -184,7 +184,7 @@
     [
      "ul",
      [
-      "**Case à cocher** : oui / non (ex. « Musique »). **Choix unique** : plusieurs choix, un seul allumé (Facile / Normal / Difficile). Les deux sont dans **Objet** → **Éléments d'interface**.",
+      "**Case à cocher** : oui / non (ex. « Musique »). **Choix unique** : plusieurs choix, un seul allumé (Facile / Normal / Difficile). Les deux sont dans **Ajouter** → **Éléments d'interface**.",
       "Dans **Réglages et style…** : **Variable qui reçoit la valeur (facultatif)**. La case y met **1** (cochée) ou **0** ; le choix unique y met le texte du choix (écrits dans **Les choix (un par ligne)**).",
       "Pour réagir : **Si une variable…** (case : est égal à **1**), **Selon la valeur** (choix unique), ou l'événement **Quand un élément d'interface change**.",
       "La variable change quand le joueur touche l'élément : donne-lui au départ la même valeur que l'élément. Pareil avec un interrupteur : [Un interrupteur ON / OFF](guide:faire-interrupteur)."
@@ -203,9 +203,9 @@
     [
      "ol",
      [
-      "**Objet** → **Éléments d'interface** → **Jauge ronde**, nommée **recharge**. **Réglages et style…** : **Valeur mini** **0**, **Valeur maxi** **100**.",
-      "Blueprint : **À chaque image** → **Ajouter à Variable** (Variable **charge**, Valeur à ajouter **1**) → **Définir la Progression** (Objet **recharge**, Nouvelle progression `=charge`).",
-      "Au tir : **Au Clic sur Objet** (ton bouton) → **Si une variable…** (**charge** est au moins **100**) → Vrai : tire, puis **Modifier Variable** (**charge**, **0**).",
+      "**Ajouter** → **Éléments d'interface** → **Jauge ronde**, nommée **recharge**. **Réglages et style…** : **Valeur mini** **0**, **Valeur maxi** **100**.",
+      "Blueprint : **À chaque image** → **Ajouter à une variable** (Variable **charge**, Valeur à ajouter **1**) → **Définir la progression** (Objet **recharge**, Nouvelle progression `=charge`).",
+      "Au tir : **Au clic sur un objet** (ton bouton) → **Si une variable…** (**charge** est au moins **100**) → Vrai : tire, puis **Modifier une variable** (**charge**, **0**).",
       "La jauge ne dépasse jamais sa valeur maxi. Pour une recharge plus rapide, ajoute **2** au lieu de **1**."
      ]
     ]
@@ -223,9 +223,9 @@
      "ul",
      [
       "Nœud **Activer / désactiver un élément** : Objet **acheter**, L'élément devient **Désactiver (grisé)**. **Activer** le rend utilisable, **L'inverse de maintenant** bascule.",
-      "Exemple : **Quand Variable Change** (**pieces**) → **Si une variable…** (**pieces** est plus petit que **10**) → Vrai : désactiver ; Faux : activer.",
+      "Exemple : **Quand une variable change** (**pieces**) → **Si une variable…** (**pieces** est plus petit que **10**) → Vrai : désactiver ; Faux : activer.",
       "Grisé dès le début : **Réglages et style…** → **Désactivé (grisé, ne réagit pas)**. Un **Bouton avec texte** peut aussi avoir une **Image quand il est désactivé**.",
-      "Attention : grisé, il ne fait plus son son ni sa vibration, mais **Au Clic sur Objet** part quand même. Garde le test des pièces dans la chaîne du clic."
+      "Grisé, il ne réagit plus du tout : pas de son, pas de vibration, et **Au clic sur un objet** (comme les autres événements du toucher) ne part pas."
      ]
     ]
    ]
@@ -259,7 +259,7 @@
     [
      "ul",
      [
-      "Nœud **Vibration** : la durée en millisecondes (**100** = un petit choc, **1000** = 1 seconde). Exemple : **Si objet touche Tag** (**heros**, **ennemi**) → **Vibration** (**200**).",
+      "Nœud **Vibration** : la durée en millisecondes (**100** = un petit choc, **1000** = 1 seconde). Exemple : **Quand un objet touche un tag** (**heros**, **ennemi**) → **Vibration** (**200**).",
       "Pour un élément d'interface : **Réglages et style…** → **Vibration quand on le touche**.",
       "Dans **Menu** → **Créer le jeu**, la case **Autoriser les vibrations du jeu** doit rester cochée (elle l'est au départ). Un téléphone sans vibreur ne fait rien."
      ]
@@ -279,7 +279,7 @@
      [
       "Nœud **Vitesse du jeu (ralenti)** : **0.5** = deux fois plus lent, **1** = normal, **2** = deux fois plus vite.",
       "Exemple : **Vitesse du jeu (ralenti)** (**0.3**) → **Attendre** (**1**) → **Vitesse du jeu (ralenti)** (**1**).",
-      "Remets toujours **1** ensuite : la vitesse reste jusqu'à la fin de la partie, même après un changement de scène.",
+      "Remets **1** ensuite : la vitesse reste jusqu'à ce que tu la changes. **Changer de scène** et **Recommencer la scène** la remettent aussi à **1**.",
       "Pour un choc très court (coup, explosion) : **Arrêt sur image (impact)**, par exemple **0.06** seconde. Le jeu reprend sa vitesse tout seul."
      ]
     ]
@@ -296,8 +296,8 @@
     [
      "ul",
      [
-      "**Objet** → **Outils** → **Écran de démarrage du jeu**. Ou **Menu** → **Créer le jeu** → partie **Écran de démarrage du jeu** → **Créer ou modifier…**.",
-      "Tu choisis : **Image** (fond, logo), **Titre et texte**, **Entrée, sortie et filtre**, **Son et durée** (musique), **Fait avec Yop2D (au choix)**. Tout s'enregistre seul.",
+      "**Ajouter** → **Outils** → **Écran de démarrage du jeu**. Ou **Menu** → **Créer le jeu** → partie **Écran de démarrage du jeu** → **Créer ou modifier…**.",
+      "Tu choisis : **Image** (fond, logo), **Titre et texte**, **Entrée, sortie et filtre**, **Son et durée** (musique), **Fait avec Yop2D Next (au choix)**. Tout s'enregistre seul.",
       "Il s'affiche au lancement du **jeu créé** (APK, Google Play, jeu web), avant la première scène, mais pas avec **Jouer** : pour le voir, bouton **▶ Voir**. **Ne pas en avoir** l'enlève.",
       "Ce n'est pas l'écran titre avec un bouton Jouer : pour lui, voir [Un écran titre](guide:faire-ecran-titre)."
      ]

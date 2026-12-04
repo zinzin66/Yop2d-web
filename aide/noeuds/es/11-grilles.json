@@ -87,7 +87,7 @@
     {
       "nom": "Aplicar datos (unidad, arma)",
       "schema": "<b>Entradas:</b> Objeto, Nombre en donnees.txt (ej. Caballero) &nbsp;→&nbsp; <b>Salidas:</b> Encontrado / No encontrado",
-      "role": "Da al objeto A todos los valores de una unidad o arma escritos en el archivo donnees.txt (Assets → Diálogos, o assets_ludexa/Textes/donnees.txt): vida, ataque, defensa, movimiento, alcance, precio… y sus tags. Basta una línea: «unite Caballero: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=caballeria pesado». Se reequilibra el juego editando el archivo, sin tocar los nodos. Salidas «Encontrado» / «No encontrado». El archivo también puede contener «arme Espada: attaque=5», «etat Veneno: duree=3, degats=2», «regle: lanza > caballeria = 150» (un atacante con tag lanza hace 150 % a un objetivo con tag caballeria, aplicado automáticamente por «Atacar») y las alturas de las casillas.",
+      "role": "Da al objeto A todos los valores de una unidad o de un arma: una fila con el mismo nombre en una tabla de datos (Objeto → Herramientas → Tablas de datos; columnas Vie (vida), Attaque (ataque), Défense (defensa)… y una columna Tags), o el archivo donnees.txt de un proyecto del antiguo Yop2D («unite Caballero: vie=12, attaque=5, tags=caballeria pesado»). Se cambia el equilibrio del juego modificando la tabla, sin tocar los nodos. Salidas «Encontrado» / «No encontrado».",
       "exemple": "al empezar la partida, para cada héroe: Aplicar datos «Caballero»."
     },
     {
@@ -122,7 +122,7 @@
     },
     {
       "nom": "Ganar experiencia",
-      "schema": "<b>Entradas:</b> Objeto, Experiencia ganada, Experiencia para el nivel 2 (x nivel después), Ganancias por nivel (ej. vie=2, attaque=1) &nbsp;→&nbsp; <b>Salidas:</b> Sube de nivel / Nada que cancelar",
+      "schema": "<b>Entradas:</b> Objeto, Experiencia ganada, Experiencia para el nivel 2 (x nivel después), Ganancias por nivel (ej. vie=2, attaque=1) &nbsp;→&nbsp; <b>Salidas:</b> Sube de nivel / Sin subir de nivel",
       "role": "Da experiencia a la unidad. Al alcanzar el umbral (umbral × nivel actual), la unidad sube de nivel, la experiencia sobrante se conserva y se suman las ganancias («vie=2, attaque=1»; la vida máxima sube con la vida). La unidad guarda las estadísticas «xp» y «niveau» (1 al inicio). Salidas «Sube de nivel» / «Sin subir de nivel»: una fanfarria o un mensaje al subir.",
       "exemple": "un héroe que gana 30 de experiencia por cada enemigo derrotado."
     },
@@ -140,7 +140,7 @@
     },
     {
       "nom": "Jugar como un ordenador (IA)",
-      "schema": "<b>Entradas:</b> Objeto, Tags de enemigos (ej. jugador), Estilo de juego, Velocidad de movimiento, Otros tags que bloquean el camino (ej. sus aliados) &nbsp;→&nbsp; <b>Salidas:</b> Llegó / Ninguna carta",
+      "schema": "<b>Entradas:</b> Objeto, Tags de enemigos (ej. jugador), Estilo de juego, Velocidad de movimiento, Otros tags que bloquean el camino (ej. sus aliados) &nbsp;→&nbsp; <b>Salidas:</b> Llegó (objetivo elegido = objeto implicado) / Sin enemigos",
       "role": "Hace jugar a una unidad sola, como un ordenador. Mira adónde puede ir (movimiento, muros, terrenos, unidades que bloquean), busca a los enemigos (sus tags) y elige la mejor casilla desde donde atacar según su ESTILO: agresivo (el máximo daño, rematar un objetivo primero), prudente (evita el contraataque) o defensivo (le gustan las casillas de gran defensa). Si no hay nadie a su alcance, se acerca al enemigo más cercano. Al llegar, sale «Llegó»: el objeto implicado es el objetivo elegido y la estadística «cible_ia» de la unidad vale 1 (puede atacar) o 0 (solo se acercó). Usa su movimiento, alcance (y «portee_min») y su ficha de unidad. Salida «Sin enemigos» si ya no quedan.",
       "exemple": "turno de los monstruos: para cada monstruo, Jugar como un ordenador (enemigos = jugador) → al llegar, si cible_ia = 1, Atacar."
     },
@@ -187,8 +187,8 @@
     },
     {
       "nom": "Elegir un objetivo",
-      "schema": "<b>Entradas:</b> Objeto, Etiquetas de los objetivos posibles (separadas por comas), ¿Qué objetivo elegir?, Alcance en casillas (0 = sin límite; p. ej. =monstruo.portee), Alcance mínimo (0 = ninguno), Forma del alcance, Mis posiciones (columna,fila; p. ej. 2,1 ; -2,1), Estadística (para las reglas «estadística», p. ej. defense), Alcance en píxeles, en círculo (0 = usar el alcance en casillas) &nbsp;→&nbsp; <b>Salidas:</b> Objetivo encontrado / Ninguna carta",
-      "role": "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta.",
+      "schema": "<b>Entradas:</b> Objeto, Etiquetas de los objetivos posibles (separadas por comas), ¿Qué objetivo elegir?, Alcance en casillas (0 = sin límite; p. ej. =monstruo.portee), Alcance mínimo (0 = ninguno), Forma del alcance, Mis posiciones (columna,fila; p. ej. 2,1 ; -2,1), Estadística (para las reglas «estadística», p. ej. defense), Alcance en píxeles, en círculo (0 = usar el alcance en casillas) &nbsp;→&nbsp; <b>Salidas:</b> Objetivo encontrado / Ningún objetivo",
+      "role": "El objeto A busca, entre los objetos con alguna de las etiquetas pedidas, los que están DENTRO DE SU ALCANCE (mismas formas que «Mostrar casillas accesibles») y elige uno: el más cercano, el que tiene menos o más vida, o el valor más bajo / alto de una estadística. Salida «Objetivo encontrado»: pasa a ser «el objeto implicado» (para Atacar, Ir hacia…). Salida «Ningún objetivo»: nadie a tiro. Ideal para la inteligencia de un monstruo o una torreta. Un objeto oculto (un modelo puesto fuera de la pantalla…) nunca se elige.",
       "exemple": "un monstruo: «Elegir un objetivo» (tag «heroe», la más cercana), luego «Atacar» en «Objetivo encontrado»."
     },
     {

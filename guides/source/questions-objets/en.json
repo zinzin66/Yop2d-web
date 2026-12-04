@@ -157,7 +157,7 @@
      "ul",
      [
       "In the editor: tap the image object, then in the Inspector, part **Object settings**: **Change the image…**. **Edit the image…** opens the retouch tool (eraser, transparent background…).",
-      "During the game: node **Change Image** (for example a closed door that becomes open).",
+      "During the game: node **Change image** (for example a closed door that becomes open).",
       "For an image that moves (walk, jump): animations. See [Animate with the movement](guide:faire-animations)."
      ]
     ]
@@ -213,7 +213,7 @@
      "ul",
      [
       "**In 3D**: Inspector, part **Health** → **Health points (0 = none)**. **Above it (during the game)** can show its **Health bar**, **Its name**, or **Its name and health bar**. The **Remove health points** node lowers them; at zero, **When an object has no health left** starts and the object disappears.",
-      "**In 2D**: this line is not in the Inspector. At start, use **Give health to the object**, then **Deal damage** at each hit (outputs « still alive » and « no more life ») and **Heal** for a potion.",
+      "**In 2D**: this line is not in the Inspector. At start, use **Give health to the object**, then **Deal damage** at each hit (outputs « still alive » and « no more life ») and **Heal** for a potion. **Remove health points** also works on this life. There is only one life: when it drops to zero, **When an object has no health left** starts too (also with **Deal damage** or **Hit zone (fighting)**).",
       "For the **hero**'s life with a bar on the screen: [Make a health bar](guide:faire-barre-vie) or [3 lives](guide:faire-vies)."
      ]
     ]
@@ -232,7 +232,7 @@
      [
       "**In 3D**: Inspector, part **SOUND AROUND IT** → **Looping sound**: choose a sound of the project. Set **Heard up to (meters)** and **Volume (%)**.",
       "During the game, the sound loops where the object is: louder when you get closer. For a sound played only once at the same place: **Play a sound at this spot (3D)**.",
-      "**In 2D**, this setting doesn't exist: use the **Play sound** and **Play music** nodes. See [Looping music](guide:faire-musique)."
+      "**In 2D** too: tap the object, then in the Inspector, **Advanced (outline, screen)** part → **Looping sound**, and set **Heard up to (pixels)**. The sound is louder when the object is near the middle of the screen."
      ]
     ]
    ]
@@ -266,8 +266,8 @@
     [
      "ul",
      [
-      "A rectangle **invisible in the game** used to **detect a contact**: a finish line, a trap, an exit door. Button **Object** → **Basic shapes** → **Zone**.",
-      "When an object enters it: event **Collision A/B** (A = the hero, B = the zone). When it leaves: **Exit Zone**.",
+      "A rectangle **invisible in the game** used to **detect a contact**: a finish line, a trap, an exit door. Button **Add** → **Basic shapes** → **Zone**.",
+      "When an object enters it: event **When one object touches another** (A = the hero, B = the zone). When it leaves: **Exit Zone**.",
       "Give a tag to several zones (« trap ») to watch them all with **If object touches Tag**.",
       "It doesn't block anyone. For a wall of free shape, see the next question."
      ]
@@ -285,9 +285,9 @@
     [
      "ul",
      [
-      "A **wall** or an **enclosure** of the shape you want (a hill, a cave, the edge of a lake). **Object** → **Basic shapes** → **Multi-point zone**.",
+      "A **wall** or an **enclosure** of the shape you want (a hill, a cave, the edge of a lake). **Add** → **Basic shapes** → **Multi-point zone**.",
       "Drag the circles to change the shape; tap the small circle between two points to add one. Turn off **Move** in the top bar to see the circles.",
-      "The mode button switches between **Mode: no entry (wall)** and **Mode: no exit (pen)**. The hero and the enemies respect the limit.",
+      "The mode button switches between **Mode: no entry (wall)** and **Mode: no exit (pen)**. The hero and the enemies respect the limit. You can also land and walk on it, like on a ground (a hill); **Patrol (back and forth)** turns around at its edge instead of falling.",
       "It is invisible in the game. To make it a ground you can see: **Ground: invisible in the game  (tap to fill it)**."
      ]
     ]
@@ -305,7 +305,7 @@
      "ul",
      [
       "A **scene placed as a single object** in another scene: an enemy, a button, a house… made **once**, placed **everywhere**.",
-      "**Object** → **Prefabs** → **Prefab (a scene placed here)**: choose the scene to place, or **New empty scene for this prefab**.",
+      "**Add** → **Prefabs** → **Prefab (a scene placed here)**: choose the scene to place, or **New empty scene for this prefab**.",
       "**Edit its scene** (Inspector) opens its scene: **What you change in its scene changes all its copies.** Its nodes work in every copy.",
       "During the game: **Place a copy of a scene** places a new one, **Destroy the copies of a scene** removes them."
      ]
@@ -324,8 +324,8 @@
      "ul",
      [
       "In a prefab's Inspector, the **VALUES OF THIS COPY** part lets you change the starting value of the variables **of its own scene**.",
-      "But Yop2D Next can't **create** these scene variables yet: this part only appears for a project imported from the old Yop2D that had some.",
-      "Meanwhile: for a really different copy (faster, other color), copy its scene with **Duplicate the scene**, change the copy, and place this new prefab."
+      "These variables are created in its scene: **Edit its scene**, then **New variable** → **This scene**. They then appear in **VALUES OF THIS COPY** of each copy.",
+      "For an even more different copy (other image, other nodes): copy its scene with **Duplicate the scene**, change the copy, and place this new prefab."
      ]
     ]
    ]
@@ -343,7 +343,6 @@
      [
       "Place a **model** object (often hidden: **Visible in the game** off), then choose one of these 4 nodes:",
       "**Create object**: copies the object of the **Object** line and places it at position X, Y. Handy to copy **The involved object (the touched object)**.",
-      "**Create a copy of the object**: the same, but the model is chosen in **Object B**. Example: a stone that falls at a random place, X = `random(0, 800)`.",
       "**Generate clone (Spawner)**: no X, Y. The copy of **Object B** (the model) appears in the **middle** of object A (a cannon, a door), turned like it.",
       "**Place a copy of a scene**: copies a whole **scene** (a prefab) with its objects and its nodes, at X, Y. Remove them with **Destroy the copies of a scene**."
      ]
@@ -407,7 +406,7 @@
      "ul",
      [
       "A **shape** (square, circle), a **text** or a button: node **Modify Color**. Write a name (red, green, blue, yellow, black, white…) or a code like `#FF8800`.",
-      "An **image**: **Modify Color** doesn't change its colors. Use **Color Filter** (black and white, sepia, inversion; « None » to go back), or **Team colour (replaces the pink in the drawing)** to color a part of the drawing.",
+      "An **image**: **Modify Color** tints it with the chosen color (white = its real colors). Use **Color Filter** (black and white, sepia, inversion; « None » to go back), or **Team colour (replaces the pink in the drawing)** to color a part of the drawing.",
       "To make it transparent: **Fade** or **Transparency**."
      ]
     ]
@@ -443,7 +442,7 @@
      "ul",
      [
       "A **character** that moves with **⚙ Object behavior** (**Platform character**, **Patrol (back and forth)**, **Top-down character**) turns around **by itself**. Just say which way your drawing looks: **Its picture faces** **left** or **right**.",
-      "Otherwise: node **Mirror Effect / Invert** (Horizontal = left / right, Vertical = up / down). Careful: **each time** it runs, the image flips; twice = back to the start.",
+      "Otherwise: node **Mirror Effect / Invert** (Horizontal = left / right, Vertical = up / down). **Direction** setting: “Flip (changes each time)” flips the image each time it runs (twice = back to the start); “Flipped” always turns it the other way; “Normal way” puts it back as it was.",
       "To choose a precise side, **Set a property**: the horizontal size at -1 (flipped) or at 1 (normal)."
      ]
     ]
@@ -478,8 +477,8 @@
     [
      "ul",
      [
-      "So that an object **follows** another one: **Link two objects** (A = the one that follows, B = the one it follows). It is the **Parent Object** of the Inspector, but during the game.",
-      "With **physics** (pendulum, bridge, rope, car): **Link two objects** in 2D (both objects have the physics behavior), **Attach two objects (3D)** in 3D; **Cut a link** or **Detach (3D)** to unhook.",
+      "So that an object **follows** another one: **Link two objects** (A = the one that follows, B = the one it follows). It is the **Parent Object** of the Inspector, but during the game. A follows B when B moves **and when it turns**. To let go: the same node, **Action** setting = “Detach: A no longer follows anything”.",
+      "With **physics** (pendulum, bridge, rope, car): **Join two objects (physics)** in 2D (both objects have the physics behavior), **Attach two objects (3D)** in 3D; **Cut a link** or **Detach (3D)** to unhook.",
       "**In 3D**, a sword or a torch in the hand of an animated character: **Attach to a hand (3D)**."
      ]
     ]

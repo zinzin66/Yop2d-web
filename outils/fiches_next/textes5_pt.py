@@ -69,7 +69,7 @@ F5 = dict(
    "O personagem precisa ter um comportamento que conheça o chão: **{N:comp_plateforme}**.",
   ]],
   ["Meu personagem não se move com o joystick", [
-   "Precisa haver um objeto **{N:fa_joystick}** na cena (**{N:Objet}** → **{N:Interactifs}** → **{N:fa_joystick}**).",
+   "Precisa haver um objeto **{N:fa_joystick}** na cena (**{N:Ajouter}** → **{N:Interactifs}** → **{N:fa_joystick}**).",
    "O personagem precisa ter o comportamento **{N:comp_plateforme}** ou **{N:comp_dessus}**, com a linha **{N:comp_commandes}** em **{N:comp_joystick}**.",
   ]],
   ["Minhas cópias não aparecem", [

@@ -12,8 +12,14 @@ T = {
    "エディターで：**{N:Menu}** → **{N:Créer le jeu}** → **{N:Google Play (AAB)}**。",
    "ゲームの名前を書いて、アイコンをえらんで、**{N:Numéro de version du jeu}** をたしかめて、**{N:Continuer}**。AAB ファイルは **Download**（ダウンロード）フォルダに入るよ。",
    "このファイルを Google Play Console（play.google.com/console）にアップロードしてね。Google の開発者アカウントがいるよ：Google に少しお金をはらうよ。1 回だけだよ。",
-   "ファイルはタブレットのかぎでサインされるよ：つぎからのアップロードも**同じ機械**からしてね。"]]]],
+   "ファイルは**あなたの署名キー**で署名されているよ：これが Google Play の「アップロード鍵」だよ。更新はいつも同じキーでないといけないので、保存しておこう（次の質問）。"]]]],
   ["tip", "先にスマホでゲームをためしたいなら、かわりに APK を作ってね：[ゲームの APK を作る](guide:faire-apk)。"],
+  ["h2", "署名キーはどうやって守るの？", "cle-signature"],
+  ["p", "署名キーは、あなたのゲームの「身分証明書」だよ：ゲームの更新（APK でも Google Play でも）はいつも同じキーでないといけない。これは**あなた自身の**キーで、最初に書き出したときにタブレットで作られたもの。Yop2D Next のキーではないよ。"],
+  ["bloc", [["ul", [
+   "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**。ファイル **ma-cle-yop2d.p12** が**ダウンロード**フォルダに入るよ。**{N:Envoyer…}** で安全な場所（Google ドライブ、USB メモリ…）にしまおう。",
+   "Yop2D Next を入れ直したあとや新しいタブレットでは：同じ道順で **{N:Reprendre ma clé}** をタップして、そのファイルを選ぼう。ゲームは前と同じように更新できるよ。"]]]],
+  ["attention", "このファイルはだれにもわたさないでね：これがあると、だれかがあなたのゲームのにせの更新を出せてしまうよ。"],
   ["h2", "たて画面のゲームを作るには？", "portrait"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Format du jeu}**：**{N:Portrait}** をえらんで、**{N:Valider}**。",
@@ -49,7 +55,7 @@ T = {
   ["bloc", [["ul", [
    "Yop2D は無料で、広告もないよ。作ったゲームは**きみのもの**だよ：あげても、売ってもいいよ。",
    "ゲームに **Yop2D のロゴやすかしは入らない**よ。ひとつだけ：**{N:Icône du jeu}** をえらばないと、アプリは Yop2D のアイコンになるよ；**{N:Choisir l'icône du jeu…}** で自分のをえらんでね。",
-   "**{N:Bibliothèque Yop2D}** の画像、音、音楽は、ゲームに使っていいよ。自分で読みこむものは、きみが作ったものか、自由に使えるものにしてね。"]]]],
+   "**{N:Bibliothèque Yop2D Next}** の画像、音、音楽は、ゲームに使っていいよ。自分で読みこむものは、きみが作ったものか、自由に使えるものにしてね。"]]]],
   ["h2", "「{N:Cadence du jeu (pas par seconde)}」は何のため？", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：ゲームが 1 秒に何回オブジェクトを進めるか、だよ。",
@@ -57,7 +63,7 @@ T = {
    "**{N:Auto}** は画面に合わせるよ：速い画面（90 か 120 Hz）だと、ゲームも速くなるよ。30 だとおそく、90 と 120 だと速くなるよ。"]]]],
   ["h2", "「{N:Prévenir le joueur si son appareil a du mal}」は何のため？", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**：**{N:Prévenir le joueur si son appareil a du mal}** のチェック（はじめは入っているよ）。2D のゲームでも使えるよ。",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：**{N:Prévenir le joueur si son appareil a du mal}** のチェック（はじめは入っているよ）。2D のゲームでも使えるよ。",
    "作ったゲームで、プレイヤーのスマホでゲームが本当におそすぎるまま（8 秒）だと、ていねいな小さなメッセージが、ほかのアプリをとじるようにすすめるよ。**1 回だけ**だよ。",
    "このメッセージがいらないなら、チェックをはずしてね。**{N:Jouer}** でゲームをためすときは、Yop2D もヒントといっしょに教えてくれるよ（オブジェクトをへらす、画像を小さくする）。"]]]],
   ["tip", "ゲームを作るには：[APK を作る](guide:faire-apk)、[ウェブのゲームを作る](guide:faire-jeu-web)、[アイコンと名前を変える](guide:faire-icone)。"]

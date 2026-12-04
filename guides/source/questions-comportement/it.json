@@ -35,6 +35,10 @@
    ]
   ],
   [
+   "tip",
+   "Un eroe guidato dai nodi (**Comandi** su **Nessuna**): metti **Può salire le scale** su **sì**. Quando i tuoi nodi lo fanno salire sulla scala, si aggrappa e non ricade."
+  ],
+  [
    "h2",
    "Come faccio una piattaforma che si attraversa saltando da sotto?",
    "traversable-par-dessous"
@@ -47,7 +51,7 @@
      [
       "Tocca la piattaforma → **⚙ Comportamento dell'oggetto** → **Suolo / muro**, poi spunta **Attraversabile da sotto**.",
       "L'eroe la attraversa saltando da sotto e atterra sopra, come in tanti giochi di piattaforme.",
-      "Questa casella appare solo per **Suolo / muro**."
+      "Questa casella esiste per **Suolo / muro** e per **Ascensore (avanti e indietro)**."
      ]
     ]
    ]
@@ -83,9 +87,8 @@
     [
      "ul",
      [
-      "La casella **Raccoglibile** non basta: in Yop2D Next sono i nodi a raccogliere.",
       "Dai un tag all'oggetto (per esempio **piece**), poi: **Se l'oggetto tocca il Tag** (il tuo eroe, tag **piece**) → **Distruggi Oggetto** (**L'oggetto coinvolto (l'oggetto toccato)**) → **Aggiungi alla Variabile** (il punteggio, +1).",
-      "Per un inventario: **Aggiungi all'inventario** (una variabile di tipo **Lista inventario**), poi nascondi l'oggetto con **Visibilità** invece di distruggerlo: **Se è nell'inventario** deve ritrovarlo.",
+      "Per un inventario: **Aggiungi all'inventario** (una variabile di tipo **Lista inventario**), poi distruggi l'oggetto o nascondilo con **Visibilità**: **Se è nell'inventario** lo ritrova in tutti e due i casi.",
       "Esempi completi: [Mostrare un punteggio](guide:faire-score), [Una chiave che apre una porta](guide:faire-cle-porte)."
      ]
     ]
@@ -103,8 +106,8 @@
      "ul",
      [
       "Una pallina che rotola: **⚙ Comportamento dell'oggetto** → **Fisica realistica**, **Tipo di oggetto** su **Normale (cade, si spinge)**, poi spunta **Biglia: rotola quando inclini il telefono**. Rotola senza cadere (vista dall'alto) e rimbalza sugli oggetti **Suolo / muro**.",
-      "Un personaggio: fanne un **Personaggio visto dall'alto**, **Comandi** su **Nessuna**. Poi nel **Blueprint**: **Ogni frame** → **Spingi l'oggetto** con Aggiungi X `=inclinaison.x * 6` e Aggiungi Y `=inclinaison.y * 6`.",
-      "`inclinaison.x` e `inclinaison.y` vanno da -1 a 1. Lo « zero » è il modo in cui il giocatore tiene il telefono quando il gioco parte. **Azzerare l'inclinazione** lo rimette a zero (per esempio con un pulsante « Ricentra »).",
+      "Un personaggio: **⚙ Comportamento dell'oggetto** → **Personaggio visto dall'alto** o **Personaggio platform**, poi **Comandi** su **Inclinare**. Perché un personaggio platform salti, scegli un **Pulsante salto**.",
+      "Per i tuoi nodi: `inclinaison.x` e `inclinaison.y` vanno da -1 a 1 (per esempio **Ogni frame** → **Spingi l'oggetto** con Aggiungi X `=inclinaison.x * 6`). Lo «zero» è il modo in cui il giocatore tiene il telefono all'avvio del gioco. **Azzerare l'inclinazione** lo rifà (per esempio con un pulsante «Ricentra»).",
       "Serve un vero telefono o tablet: provalo con **Gioca**."
      ]
     ]
@@ -121,7 +124,7 @@
     [
      "ol",
      [
-      "Metti i tuoi pulsanti: **Oggetto** → **Interattivi** → **Pulsante azione** (o un'immagine qualsiasi). Dai loro nomi chiari: sinistra, destra, salto…",
+      "Metti i tuoi pulsanti: **Aggiungi** → **Interattivi** → **Pulsante azione** (o un'immagine qualsiasi). Dai loro nomi chiari: sinistra, destra, salto…",
       "Tocca l'eroe → **⚙ Comportamento dell'oggetto** → **Comandi**: **Pulsanti**.",
       "Scegli l'oggetto per ogni riga: **Pulsante sinistra**, **Pulsante destra**; per un eroe visto dall'alto o che si arrampica, anche **Pulsante su** e **Pulsante giù**; per un eroe di piattaforme, **Pulsante salto**.",
       "Nel gioco, l'eroe si muove finché il dito resta sul pulsante. Funziona anche con più dita insieme."
@@ -216,9 +219,9 @@
      "ul",
      [
       "Il nodo **Cambia il comportamento** (categoria **Movimenti e IA**).",
-      "Cambia **Come si muove** (da **Scenario** a **Trascinato col dito**), la **Velocità**, la **Altezza del salto**, la scala e **Raccoglibile**. **(non cambiare)** lascia il valore com'è.",
+      "Cambia **Come si muove** (da **Scenario** a **Trascinato col dito**, e anche **Ascensore (avanti e indietro)** e **Fisica realistica**), la **Velocità**, la **Altezza del salto** e la scala. **(non cambiare)** lascia il valore com'è.",
       "Esempio: il giocatore tira una leva → la cassa passa a **Cade e rimbalza** e cade.",
-      "Non cambia i **Comandi**, e non propone né **Ascensore (avanti e indietro)** né **Fisica realistica**. Per una velocità che cambia piano piano: **La velocità segue una variabile (in %)** (sopra)."
+      "Cambia anche i **Comandi** dell'eroe: **Joystick**, **Pulsanti** o **Nessuna** (allora sono i nodi a guidarlo). Per una velocità che cambia piano piano: **La velocità segue una variabile (in %)** (sopra)."
      ]
     ]
    ]
@@ -238,6 +241,24 @@
       "**4 (su giù sin. destra)**: un'animazione per direzione, per esempio « walk_up », « walk_down », « walk_left », « walk_right » (e « idle_up »…).",
       "**Vista iso**: per una mappa a caselle a rombo. 4 direzioni in diagonale (« walk_ne », « walk_nw », « walk_se », « walk_sw ») e sale o scende più piano, come su un rombo.",
       "**Sin. / destra**: una sola animazione, girata quando va a sinistra. Passo dopo passo: [Un gioco visto dall'alto](guide:faire-vue-dessus)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un gioco a 2 giocatori con 2 joystick?",
+   "deux-joysticks"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Metti **2 Joystick** (uno a sinistra, uno a destra) e **2 eroi**, per esempio 2 **Personaggio visto dall'alto**.",
+      "Tocca il 1° joystick → Ispettore → **Oggetto guidato**: scegli il 1° eroe. Fai lo stesso con il 2° joystick e il 2° eroe.",
+      "Nel gioco, ogni giocatore muove il suo eroe con il suo joystick. Un eroe che nessun joystick ha scelto segue il primo joystick libero."
      ]
     ]
    ]

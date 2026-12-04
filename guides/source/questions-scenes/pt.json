@@ -45,9 +45,9 @@
     [
      "ul",
      [
-      "Coloque um botão (**Objeto** → **Interativos** → **Botão com texto**) chamado **de_novo**. Blueprint: **Ao Clicar no Objeto** (Objeto **de_novo**) → **Modificar Variável** (Variável **score**, Valor **0**) → **Reiniciar a cena**.",
+      "Coloque um botão (**Adicionar** → **Interativos** → **Botão com texto**) chamado **de_novo**. Blueprint: **Ao Clicar no Objeto** (Objeto **de_novo**) → **Modificar Variável** (Variável **score**, Valor **0**) → **Reiniciar a cena**.",
       "**Reiniciar a cena** coloca os objetos de volta no lugar, mas **não as variáveis do jogo** (pontuação, vidas…): zere elas antes, como acima.",
-      "Se o botão estiver em um menu de pausa, coloque **Retomar o jogo** primeiro: senão a cena recomeça… ainda pausada.",
+      "Num menu de pausa, não precisa de **Retomar o jogo** antes: **Reiniciar a cena** e **Ir para a cena** tiram a pausa sozinhos e voltam a velocidade do jogo ao normal.",
       "Para jogar de novo desde o primeiro nível: **Ir para a cena** (Cena **Nivel1**) no lugar de **Reiniciar a cena**."
      ]
     ]
@@ -102,7 +102,7 @@
      "ol",
      [
       "Uma cena por nível: **Nivel1**, **Nivel2**, **Nivel3**. Crie uma variável do jogo **nivel_max** que vale **1** no começo ([Criar uma variável](guide:faire-variable)).",
-      "Na cena do menu: **Objeto** → **Elementos de interface** → **Lista rolável**, chamada **menu**. **Ajustes e estilo…** → **As opções (uma por linha)**: Nivel1, Nivel2, Nivel3 (os nomes exatos das cenas).",
+      "Na cena do menu: **Adicionar** → **Elementos de interface** → **Lista rolável**, chamada **menu**. **Ajustes e estilo…** → **As opções (uma por linha)**: Nivel1, Nivel2, Nivel3 (os nomes exatos das cenas).",
       "Blueprint do menu: **Ao Iniciar** → **Carregar variáveis de um arquivo**.",
       "**Quando um elemento de interface muda** (Objeto **menu**) → **Se uma variável…** (Variável **nivel_max**, Comparação **é maior que**, Valor `=menu.progression`) → Verdadeiro: **Ir para a cena (pelo nome)** (Nome da cena `=menu.texte`). Falso: **Mostrar uma janela de alerta** (“Ainda não desbloqueado!”).",
       "No fim do nível 1: **Se uma variável…** (**nivel_max** é menor que **2**) → Verdadeiro: **Modificar Variável** (**nivel_max**, **2**) → **Salvar variáveis em um arquivo**. A mesma coisa com **3** no fim do nível 2."
@@ -125,7 +125,7 @@
     [
      "ol",
      [
-      "Na cena do fim: **Objeto** → **Elementos de interface** → **Estrelas**, chamado **estrelas**.",
+      "Na cena do fim: **Adicionar** → **Elementos de interface** → **Estrelas**, chamado **estrelas**.",
       "**Ajustes e estilo…**: **Número de estrelas** **3**, **Estrelas acesas no início** **0**, e desmarque **O jogador pode tocar nas estrelas (para avaliar)**.",
       "Blueprint: **Ao Iniciar** → **Definir o Progresso** (Objeto **estrelas**, Novo progresso `=score / 10`).",
       "Aqui, 10 pontos = 1 estrela, 30 pontos = 3 estrelas (nunca mais que o número de estrelas). Mude o 10 para o seu jogo."
@@ -144,7 +144,7 @@
     [
      "ul",
      [
-      "**Objeto** → **Elementos de interface** → **Lista de opções**. No jogo, o jogador toca nela: a lista abre grande e ele escolhe uma opção.",
+      "**Adicionar** → **Elementos de interface** → **Lista de opções**. No jogo, o jogador toca nela: a lista abre grande e ele escolhe uma opção.",
       "**Ajustes e estilo…** → **As opções (uma por linha)**: Fácil, Normal, Difícil. **Opção no início (0 = a 1ª, -1 = nenhuma)**: a opção mostrada no começo.",
       "O mais simples: **Variável que recebe o valor (opcional)** → **Nova variável…** (por exemplo **mode**). Ela recebe o texto escolhido. Para reagir: **Conforme o valor** (Valor a testar `=mode`, Caso 1 **Fácil**, Caso 2 **Normal**, Caso 3 **Difícil**).",
       "Para o idioma do jogo: opções **fr**, **en**, **es**… e a variável **langue**: as frases escritas em vários idiomas seguem essa escolha ([Escrever um texto em vários idiomas](guide:faire-langues)).",
@@ -164,7 +164,7 @@
     [
      "ol",
      [
-      "**Objeto** → **Elementos de interface** → **Abas**. **Ajustes e estilo…** → **As opções (uma por linha)**: Opções, Som, Controles.",
+      "**Adicionar** → **Elementos de interface** → **Abas**. **Ajustes e estilo…** → **As opções (uma por linha)**: Opções, Som, Controles.",
       "Coloque um **Painel** por aba (mesma categoria), chamados **p_opcoes**, **p_som**, **p_controles**.",
       "Coloque os seus botões e textos no painel deles: na lista de objetos do painel da esquerda, faça um toque longo no objeto e depois arraste-o para cima do painel (ele vira filho do painel).",
       "Nos **Ajustes e estilo…** das abas → **O painel de cada aba (um nome de objeto por linha, na mesma ordem)**: p_opcoes, p_som, p_controles.",
@@ -184,7 +184,7 @@
     [
      "ul",
      [
-      "**Caixa de seleção**: sim / não (por exemplo “Música”). **Escolha única**: várias opções, só uma acesa (Fácil / Normal / Difícil). Os dois ficam em **Objeto** → **Elementos de interface**.",
+      "**Caixa de seleção**: sim / não (por exemplo “Música”). **Escolha única**: várias opções, só uma acesa (Fácil / Normal / Difícil). Os dois ficam em **Adicionar** → **Elementos de interface**.",
       "Em **Ajustes e estilo…**: **Variável que recebe o valor (opcional)**. A caixa de marcar coloca **1** (marcada) ou **0** nela; a escolha única coloca o texto da opção (escrito em **As opções (uma por linha)**).",
       "Para reagir: **Se uma variável…** (caixa de marcar: é igual a **1**), **Conforme o valor** (escolha única), ou o evento **Quando um elemento de interface muda**.",
       "A variável muda quando o jogador toca no elemento: dê a ela o mesmo valor de começo que o elemento. A mesma coisa com um interruptor: [Um interruptor LIGA / DESLIGA](guide:faire-interrupteur)."
@@ -203,7 +203,7 @@
     [
      "ol",
      [
-      "**Objeto** → **Elementos de interface** → **Medidor circular**, chamado **recarga**. **Ajustes e estilo…**: **Valor mínimo** **0**, **Valor máximo** **100**.",
+      "**Adicionar** → **Elementos de interface** → **Medidor circular**, chamado **recarga**. **Ajustes e estilo…**: **Valor mínimo** **0**, **Valor máximo** **100**.",
       "Blueprint: **A cada frame** → **Adicionar à Variável** (Variável **charge**, Valor a adicionar **1**) → **Definir o Progresso** (Objeto **recarga**, Novo progresso `=charge`).",
       "Na hora de atirar: **Ao Clicar no Objeto** (o seu botão) → **Se uma variável…** (**charge** é pelo menos **100**) → Verdadeiro: atire e depois **Modificar Variável** (**charge**, **0**).",
       "O medidor nunca passa do valor máximo dele. Para recarregar mais rápido, adicione **2** no lugar de **1**."
@@ -225,7 +225,7 @@
       "O nó **Ativar / desativar um elemento**: Objeto **comprar**, O elemento fica **Desativar (cinza)**. **Ativar** deixa ele usável de novo, **O contrário de agora** inverte.",
       "Exemplo: **Quando Variável Muda** (**moedas**) → **Se uma variável…** (**moedas** é menor que **10**) → Verdadeiro: desativar; Falso: ativar.",
       "Cinza desde o começo: **Ajustes e estilo…** → **Desativado (cinza, não reage)**. Um **Botão com texto** também pode ter uma **Imagem quando desativado**.",
-      "Cuidado: cinza, ele não toca mais o som nem a vibração dele, mas **Ao Clicar no Objeto** continua funcionando. Deixe o teste das moedas na corrente do clique."
+      "Cinza, ele não reage mais a nada: sem som, sem vibração, e **Ao Clicar no Objeto** (como os outros eventos de toque) não começa."
      ]
     ]
    ]
@@ -279,7 +279,7 @@
      [
       "O nó **Velocidade do jogo (câmera lenta)**: **0.5** = duas vezes mais lento, **1** = normal, **2** = duas vezes mais rápido.",
       "Exemplo: **Velocidade do jogo (câmera lenta)** (**0.3**) → **Esperar** (**1**) → **Velocidade do jogo (câmera lenta)** (**1**).",
-      "Sempre volte para **1** depois: a velocidade fica até o fim do jogo, mesmo depois de mudar de cena.",
+      "Volte para **1** depois: a velocidade fica até você mudá-la. **Ir para a cena** e **Reiniciar a cena** também a voltam para **1**.",
       "Para um impacto bem curtinho (um golpe, uma explosão): **Pausa de impacto**, por exemplo **0.06** segundo. O jogo volta à velocidade normal sozinho."
      ]
     ]
@@ -296,8 +296,8 @@
     [
      "ul",
      [
-      "**Objeto** → **Ferramentas** → **Tela de início do jogo**. Ou **Menu** → **Criar o jogo** → a parte **Tela de início do jogo** → **Criar ou editar…**.",
-      "Você escolhe: **Imagem** (fundo, logo), **Título e texto**, **Entrada, saída e filtro**, **Som e duração** (música), **Feito com Yop2D (opcional)**. Tudo é salvo sozinho.",
+      "**Adicionar** → **Ferramentas** → **Tela de início do jogo**. Ou **Menu** → **Criar o jogo** → a parte **Tela de início do jogo** → **Criar ou editar…**.",
+      "Você escolhe: **Imagem** (fundo, logo), **Título e texto**, **Entrada, saída e filtro**, **Som e duração** (música), **Feito com Yop2D Next (opcional)**. Tudo é salvo sozinho.",
       "Ela aparece quando o **jogo criado** começa (APK, Google Play, jogo web), antes da primeira cena, mas não com **Jogar**: para ver, use o botão **▶ Ver**. **Não ter** tira ela.",
       "Não é a tela de título com um botão Jogar: para essa, veja [Uma tela de título](guide:faire-ecran-titre)."
      ]

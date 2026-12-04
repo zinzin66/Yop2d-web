@@ -10,9 +10,9 @@ T = {
   ["h2", "Come faccio il mio primo gioco 3D?", "premier-jeu-3d"],
   ["bloc", [["ol", [
     "Pannello **{N:RESSOURCES}**, parte **{N:SCÈNES}**: **{N:Nouvelle scène}** → **{N:Scène 3D}**, dagli un nome, poi **{N:Créer}**.",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**: il terreno.",
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**: il primo personaggio che metti diventa l'**eroe** (joystick, salto, telecamera che lo segue).",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**, più volte. Nel **{N:Blueprint}**: **{N:Si objet touche Tag}** (Oggetto **{N:Chevalier}**, Tag **piece**) → **{N:Détruire Objet}** (Oggetto **{N:L'objet impliqué (l'objet touché)}**).",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**: il terreno.",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**: il primo personaggio che metti diventa l'**eroe** (joystick, salto, telecamera che lo segue).",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**, più volte. Nel **{N:Blueprint}**: **{N:Quand un objet touche un tag}** (Oggetto **{N:Chevalier}**, Tag **piece**) → **{N:Détruire un objet}** (Oggetto **{N:L'objet impliqué (l'objet touché)}**).",
     "**{N:Jouer}**: joystick a sinistra, pulsante di salto a destra, un dito in qualsiasi altro punto gira la telecamera."]],
    ["tip", "Perché il gioco finito parta da questa scena: toccala di nuovo nella lista delle scene → **{N:Scène de départ du jeu}**."]]],
 
@@ -25,7 +25,7 @@ T = {
 
   ["h2", "Come costruisco uno scenario blocco per blocco?", "decor-en-blocs"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Décor en blocs}**: c'è già un pavimento d'erba di 16 × 16.",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Décor en blocs}**: c'è già un pavimento d'erba di 16 × 16.",
     "Nell'Ispettore, tocca **{N:Construire…}**: la finestra **{N:Construire le décor en blocs}** mostra il pavimento visto dall'alto e un'anteprima 3D.",
     "Scegli un blocco in **{N:Blocs}** (erba, terra, pietra, legno, rampa, scale) e uno strumento: **{N:Poser}**, **{N:Rectangle}**, **{N:Remplir}**, **{N:Gomme}**, **{N:Pipette}**. Tocca le caselle.",
     "**−** e **+** cambiano il piano: sali di un piano per costruire un muro, una torre, un ponte.",
@@ -34,14 +34,14 @@ T = {
 
   ["h2", "Come faccio un terreno con le colline?", "terrain-collines"],
   ["bloc", [["ul", [
-    "Pannello **{N:RESSOURCES}**, scheda **{N:Objets}**, famiglia **{N:Formes}** → **{N:Terrain}**: un terreno d'erba di 40 m con le colline. (Non è nella finestra **{N:Objet}**.)",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Terrain}**: un terreno d'erba di 40 m con le colline. (Anche in **{N:RESSOURCES}**, scheda **{N:Objets}**.)",
     "Ispettore, parte **{N:RELIEF}**: **{N:Hauteur des collines (mètres)}** (0 = tutto piatto), **{N:Taille des collines}** (**{N:Petites}**, **{N:Moyennes}**, **{N:Grandes}**), **{N:Taille du terrain (mètres)}**. **{N:Nouvelle forme au hasard}** disegna altre colline.",
     "Parte **{N:MATIÈRE}**: **{N:Herbe}**, **{N:Sable}**, **{N:Neige}**, **{N:Terre}**… L'eroe, i nemici e le auto salgono e scendono dalle colline.",
     "Nella stessa famiglia: **{N:Rampe}**, **{N:Escalier}**, **{N:Eau}**."]]]],
 
   ["h2", "Come importo un modello 3D (.glb, .fbx, .obj)?", "importer-modele-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**: la finestra **{N:Modèles 3D}** si apre su **{N:Mes modèles}**. Tocca **{N:Importer}** e scegli il file sul tuo tablet.",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**: la finestra **{N:Modèles 3D}** si apre su **{N:Mes modèles}**. Tocca **{N:Importer}** e scegli il file sul tuo tablet.",
     "**.glb** è il migliore (un solo file con le sue texture). Vanno bene anche: .gltf, .fbx, .obj, oppure un **.zip** che contiene il modello e le sue texture.",
     "Il modello va in **{N:Mes modèles}**: toccalo per metterlo nella scena. Lo trovi anche in **{N:RESSOURCES}** → **{N:Objets}** → **{N:Mes modèles}**.",
     "Al massimo 40 MB. Yop2D ti avvisa se il modello è molto dettagliato: per un personaggio, punta a 5.000-30.000 triangoli.",
@@ -83,36 +83,36 @@ T = {
 
   ["h2", "Come raccolgo le monete in 3D?", "ramasser-3d"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**: una moneta d'oro che gira, ci si può passare attraverso, con il tag **piece**. Mettine diverse (**{N:Copier}** nella barra in basso).",
-    "Blueprint: **{N:Si objet touche Tag}**: Oggetto = il tuo eroe (per esempio **{N:Chevalier}**), **{N:Tag (famille d'objets touchée)}** **piece**.",
-    "→ **{N:Détruire Objet}**: Oggetto **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à Variable}**: variabile **score**, 1."]],
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**: una moneta d'oro che gira, ci si può passare attraverso, con il tag **piece**. Mettine diverse (**{N:Copier}** nella barra in basso).",
+    "Blueprint: **{N:Quand un objet touche un tag}**: Oggetto = il tuo eroe (per esempio **{N:Chevalier}**), **{N:Tag (famille d'objets touchée)}** **piece**.",
+    "→ **{N:Détruire un objet}**: Oggetto **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à une variable}**: variabile **score**, 1."]],
    ["tip", "Crei la variabile **score** in **{N:VARIABLES DU JEU}**: guarda [Creare e usare una variabile](guide:faire-variable). Per mostrarla, guarda la domanda sull'HUD qui sotto."]]],
 
   ["h2", "Come faccio un nemico 3D che fa la ronda e attacca?", "ennemi-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**: fa la sua ronda, corre verso l'eroe quando lo vede e attacca da vicino. Ha già il tag **ennemi**.",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**: fa la sua ronda, corre verso l'eroe quando lo vede e attacca da vicino. Ha già il tag **ennemi**.",
     "Ispettore, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}**, **{N:Il voit le héros à (mètres, 0 = toujours)}**, **{N:Il attaque à (mètres, 0 = jamais)}**, **{N:Une attaque toutes les (secondes)}**, **{N:Longueur de sa ronde (mètres, 0 = reste à sa place)}**. Cammina nella direzione in cui guarda: cambia il 2° numero (Y) di **{N:Rotation (degrés)}**.",
-    "Quando attacca, parte l'evento **{N:Quand un ennemi attaque}**: collegalo a **{N:Ajouter à Variable}** (vite, -1).",
+    "Quando attacca, parte l'evento **{N:Quand un ennemi attaque}**: collegalo a **{N:Ajouter à une variable}** (vite, -1).",
     "Qualsiasi modello può diventare un nemico: **{N:Comment il bouge}** → **{N:Ennemi qui poursuit le héros}**, oppure **{N:Ennemi qui patrouille (va-et-vient)}** (avanti e indietro in linea retta, senza inseguire)."]]]],
 
   ["h2", "Come impedisco all'eroe di cadere nel vuoto (o lo lascio cadere)?", "tomber-dans-le-vide"],
   ["bloc", [["ul", [
     "All'inizio, una scena 3D ha un pavimento invisibile dappertutto: non si cade mai, anche senza terreno.",
     "Per un gioco con dei buchi: ⚙ **{N:Scène}** → parte **{N:SOL}** → **{N:Vide autour des sols}**. Un eroe che esce dal terreno cade. **{N:Sol invisible partout}** rimette il pavimento invisibile.",
-    "Torna all'ultimo **{N:Point de passage}** che ha toccato (**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**), altrimenti al suo posto di partenza.",
-    "A ogni caduta, parte l'evento **{N:Quand le héros tombe}**: collegalo a **{N:Ajouter à Variable}** (vite, -1)."]]]],
+    "Torna all'ultimo **{N:Point de passage}** che ha toccato (**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Point de passage}**), altrimenti al suo posto di partenza.",
+    "A ogni caduta, parte l'evento **{N:Quand le héros tombe}**: collegalo a **{N:Ajouter à une variable}** (vite, -1)."]]]],
 
   ["h2", "Come mostro un punteggio o le vite (un HUD) in un gioco 3D?", "hud-3d"],
   ["bloc", [["ol", [
-    "Pannello **{N:RESSOURCES}**, parte **{N:SCÈNES}**: **{N:Nouvelle scène}** → **{N:Scène 2D}**, chiamala **HUD**. Aggiungi un testo (**{N:Objet}** → **{N:Textes}** → **{N:Texte}**) chiamato **score_label**.",
-    "Blueprint dell'HUD: **{N:Quand Variable Change}** (variabile **score**) → **{N:Modifier Texte}**: Oggetto **score_label**, `=score`.",
-    "Blueprint della scena 3D: **{N:Au Démarrage}** → **{N:Ouvrir un HUD}**: Scena **HUD**.",
+    "Pannello **{N:RESSOURCES}**, parte **{N:SCÈNES}**: **{N:Nouvelle scène}** → **{N:Scène 2D}**, chiamala **HUD**. Aggiungi un testo (**{N:Ajouter}** → **{N:Textes}** → **{N:Texte}**) chiamato **score_label**.",
+    "Blueprint dell'HUD: **{N:Quand une variable change}** (variabile **score**) → **{N:Modifier un texte}**: Oggetto **score_label**, `=score`.",
+    "Blueprint della scena 3D: **{N:Au démarrage}** → **{N:Ouvrir un HUD}**: Scena **HUD**.",
     "**{N:Jouer}**: l'HUD appare sopra il 3D, e il testo cambia a ogni punto vinto."]],
    ["tip", "Una barra della vita sopra un personaggio 3D, senza HUD: Ispettore, parte **{N:Vie}**, **{N:Au-dessus de lui (pendant le jeu)}** → **{N:Barre de vie}**."]]],
 
   ["h2", "Come aggiungo una lampada, una torcia o un faro?", "lumieres-3d"],
   ["bloc", [["ul", [
-    "Pannello **{N:RESSOURCES}**, scheda **{N:Objets}**, famiglia **{N:Lumières}**: **{N:Lampe}** (luce rotonda), **{N:Torche}** (fiamma), **{N:Projecteur}** (cono di luce).",
+    "**{N:Ajouter}** → **{N:Lumières}**: **{N:Lampe}** (luce rotonda), **{N:Torche}** (fiamma), **{N:Projecteur}** (cono di luce). Anche in **{N:RESSOURCES}**, scheda **{N:Objets}**.",
     "Ispettore, parte **{N:LUMIÈRE}**: **{N:Sorte}**, **{N:Force (%)}**, **{N:Portée (m)}**, **{N:Vacille comme une flamme}**; più in alto, il suo **{N:Couleur}**.",
     "Una luce si vede meglio di notte: ⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**. Un faro illumina verso il basso: giralo (**{N:Rotation (degrés)}**, X o Z). Non più di 8 luci vicine tra loro.",
     "Durante il gioco: nodo **{N:Régler une lumière (3D)}**: **{N:Allumer}**, **{N:Éteindre}**, colore, forza, portata, piano piano con una durata."]]]],
@@ -121,13 +121,13 @@ T = {
   ["bloc", [["ul", [
     "Tocca una forma (cubo, palla, pavimento, rampa, terreno…): Ispettore, parte **{N:MATIÈRE}**: **{N:Couleur unie}**, **{N:Herbe}**, **{N:Pierre}**, **{N:Sable}**, **{N:Bois}**, **{N:Briques}**, **{N:Terre}**, **{N:Neige}**, **{N:Métal}**. **{N:Taille du motif (mètres)}** rende il disegno più grande o più fitto.",
     "**{N:Brille (éclaire autour de lui)}**: per una palla magica, un cristallo, una lampada.",
-    "L'acqua è un oggetto a parte: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}** (una superficie trasparente con le onde; l'eroe ci si muove più piano).",
+    "L'acqua è un oggetto a parte: **{N:Ajouter}** → **{N:Formes 3D}** → **{N:Eau}** (una superficie trasparente con le onde; l'eroe ci si muove più piano).",
     "Durante il gioco, o su un modello importato: nodo **{N:Matière d'un objet (3D)}** (lucido o opaco, metallo, luce propria)."]]]],
 
   ["h2", "Come metto una spada in mano al personaggio?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Metti la spada nella scena (un modello importato, o una forma semplice come un **{N:Cylindre}** allungato). Girala nell'editor come deve essere tenuta.",
-    "Blueprint: **{N:Au Démarrage}** → **{N:Accrocher à une main (3D)}**: Oggetto = la spada, **{N:Objet B}** = il personaggio (un modello 3D animato), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
+    "Metti la spada nella scena: **{N:Ajouter}** → **{N:Bibliothèque 3D}** → scheda **{N:Armes}** (spada, spadone, scudi), o un modello importato. Girala nell'editor come deve essere tenuta.",
+    "Blueprint: **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**: Oggetto = la spada, **{N:Objet B}** = il personaggio (un modello 3D animato), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
     "La spada segue ogni movimento del personaggio. Altri posti: **{N:Main gauche}**, **{N:Tête}** (un cappello), **{N:Dos}** (uno zaino), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "Per staccarla: lo stesso nodo con **{N:Comment}**: **{N:Décrocher}**. Se la mano non viene trovata: scrivi il nome dell'osso in **{N:Nom exact de l'os (facultatif)}**."]]]],
 
@@ -147,7 +147,7 @@ T = {
 
   ["h2", "Come faccio un gioco di auto in 3D?", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "Il modo più facile: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**. Diventa l'eroe se non ce n'è ancora uno: joystick in alto = accelera, in basso = frena e poi va indietro, sinistra / destra = sterza. La telecamera si mette dietro di lei.",
+    "Il modo più facile: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Diventa l'eroe se non ce n'è ancora uno: joystick in alto = accelera, in basso = frena e poi va indietro, sinistra / destra = sterza. La telecamera si mette dietro di lei.",
     "Ispettore: **{N:Vitesse maxi (mètres par seconde)}** e **{N:Maniabilité (%)}**. Il tuo modello di auto: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Aggiungi un **{N:Terrain}** con le colline, qualche **{N:Caisse qui tombe}** e **{N:Ballon qui rebondit}**: l'auto li spinge.",
     "Esempi da aprire: schermata iniziale → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Gran Premio del villaggio**.",

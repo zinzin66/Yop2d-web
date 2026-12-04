@@ -11,9 +11,9 @@ T = {
   ["h2", "はじめての 3D ゲームを作るには？", "premier-jeu-3d"],
   ["bloc", [["ol", [
     "**{N:RESSOURCES}** パネルの **{N:SCÈNES}** の部分：**{N:Nouvelle scène}** → **{N:Scène 3D}**、名前をつけて、**{N:Créer}**。",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**：これが地面だよ。",
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**：さいしょにおいたキャラクターが**主人公**になるよ（ジョイスティック、ジャンプ、ついていくカメラ）。",
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}** を何回か。**{N:Blueprint}** で：**{N:Si objet touche Tag}**（オブジェクト **{N:Chevalier}**、タグ **piece**）→ **{N:Détruire Objet}**（オブジェクト **{N:L'objet impliqué (l'objet touché)}**）。",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Sol (plaque)}** → **{N:Ajouter}**：これが地面だよ。",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Chevalier animé}**：さいしょにおいたキャラクターが**主人公**になるよ（ジョイスティック、ジャンプ、ついていくカメラ）。",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}** を何回か。**{N:Blueprint}** で：**{N:Quand un objet touche un tag}**（オブジェクト **{N:Chevalier}**、タグ **piece**）→ **{N:Détruire un objet}**（オブジェクト **{N:L'objet impliqué (l'objet touché)}**）。",
     "**{N:Jouer}**：左にジョイスティック、右にジャンプボタン。ほかの場所に指をおくとカメラが回るよ。"]],
    ["tip", "できあがったゲームをこのシーンからはじめるなら：シーンのリストでもう一度タッチ → **{N:Scène de départ du jeu}**。"]]],
 
@@ -26,7 +26,7 @@ T = {
 
   ["h2", "ブロックで景色を作るには？", "decor-en-blocs"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Décor en blocs}**：16 × 16 の草のゆかが、もうあるよ。",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Décor en blocs}**：16 × 16 の草のゆかが、もうあるよ。",
     "インスペクターで **{N:Construire…}** をタッチしてね：**{N:Construire le décor en blocs}** ウィンドウに、上から見たゆかと 3D の見本が出るよ。",
     "**{N:Blocs}** でブロックをえらんで（草、土、石、木、坂、階段）、どうぐをえらんでね：**{N:Poser}**、**{N:Rectangle}**、**{N:Remplir}**、**{N:Gomme}**、**{N:Pipette}**。マスをタッチしてね。",
     "**−** と **+** でゆかの高さを変えるよ：1 だん上がると、かべ、とう、橋が作れるよ。",
@@ -35,14 +35,14 @@ T = {
 
   ["h2", "丘のある地面を作るには？", "terrain-collines"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** パネル、**{N:Objets}** タブ、**{N:Formes}** のなかま → **{N:Terrain}**：丘のある 40 m の草の地面だよ。（**{N:Objet}** ウィンドウにはないよ。）",
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Terrain}**：丘のある 40 m の草の地面だよ。（**{N:RESSOURCES}** の **{N:Objets}** タブにもあるよ。）",
     "インスペクターの **{N:RELIEF}** の部分：**{N:Hauteur des collines (mètres)}**（0 = まったく平ら）、**{N:Taille des collines}**（**{N:Petites}**、**{N:Moyennes}**、**{N:Grandes}**）、**{N:Taille du terrain (mètres)}**。**{N:Nouvelle forme au hasard}** でべつの丘ができるよ。",
     "**{N:MATIÈRE}** の部分：**{N:Herbe}**、**{N:Sable}**、**{N:Neige}**、**{N:Terre}**… 主人公、てき、車は丘をのぼったりおりたりするよ。",
     "同じなかまに：**{N:Rampe}**、**{N:Escalier}**、**{N:Eau}**。"]]]],
 
   ["h2", "3D モデル（.glb、.fbx、.obj）をとりこむには？", "importer-modele-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**：**{N:Modèles 3D}** ウィンドウが **{N:Mes modèles}** で開くよ。**{N:Importer}** をタッチして、タブレットのファイルをえらんでね。",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Importer un modèle 3D}** → **{N:Ajouter}**：**{N:Modèles 3D}** ウィンドウが **{N:Mes modèles}** で開くよ。**{N:Importer}** をタッチして、タブレットのファイルをえらんでね。",
     "いちばんいいのは **.glb** だよ（テクスチャも入った 1 つのファイル）。これも使えるよ：.gltf、.fbx、.obj、またはモデルとテクスチャが入った **.zip**。",
     "モデルは **{N:Mes modèles}** に入るよ：タッチするとシーンにおけるよ。**{N:RESSOURCES}** → **{N:Objets}** → **{N:Mes modèles}** にもあるよ。",
     "いちばん大きくて 40 MB。モデルがとてもこまかいと、Yop2D が教えてくれるよ：キャラクターなら、三角形 5,000 から 30,000 くらいがいいよ。",
@@ -84,36 +84,36 @@ T = {
 
   ["h2", "3D でコインをひろうには？", "ramasser-3d"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**：回る金のコインで、すりぬけられて、タグ **piece** がついているよ。いくつかおいてね（下のバーの **{N:Copier}**）。",
-    "Blueprint：**{N:Si objet touche Tag}**：オブジェクト = 主人公（たとえば **{N:Chevalier}**）、**{N:Tag (famille d'objets touchée)}** **piece**。",
-    "→ **{N:Détruire Objet}**：オブジェクト **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à Variable}**：変数 **score**、1。"]],
+    "**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Pièce à ramasser}**：回る金のコインで、すりぬけられて、タグ **piece** がついているよ。いくつかおいてね（下のバーの **{N:Copier}**）。",
+    "Blueprint：**{N:Quand un objet touche un tag}**：オブジェクト = 主人公（たとえば **{N:Chevalier}**）、**{N:Tag (famille d'objets touchée)}** **piece**。",
+    "→ **{N:Détruire un objet}**：オブジェクト **{N:L'objet impliqué (l'objet touché)}** → **{N:Ajouter à une variable}**：変数 **score**、1。"]],
    ["tip", "**score** 変数は **{N:VARIABLES DU JEU}** で作るよ：[変数を作って使う](guide:faire-variable) を見てね。見せるなら、下の HUD の質問を見てね。"]]],
 
   ["h2", "見回りしてこうげきする 3D のてきを作るには？", "ennemi-3d"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**：見回りをして、主人公を見つけると走ってきて、近くでこうげきするよ。タグ **ennemi** はもうついているよ。",
+    "**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Squelette ennemi}**：見回りをして、主人公を見つけると走ってきて、近くでこうげきするよ。タグ **ennemi** はもうついているよ。",
     "インスペクターの **{N:Comportement}** の部分：**{N:Vitesse (mètres par seconde)}**、**{N:Il voit le héros à (mètres, 0 = toujours)}**、**{N:Il attaque à (mètres, 0 = jamais)}**、**{N:Une attaque toutes les (secondes)}**、**{N:Longueur de sa ronde (mètres, 0 = reste à sa place)}**。てきは向いている方向に歩くよ：**{N:Rotation (degrés)}** の 2 つ目の数（Y）を変えてね。",
-    "こうげきすると、**{N:Quand un ennemi attaque}** イベントがはじまるよ：**{N:Ajouter à Variable}**（ライフ、-1）につなげてね。",
+    "こうげきすると、**{N:Quand un ennemi attaque}** イベントがはじまるよ：**{N:Ajouter à une variable}**（ライフ、-1）につなげてね。",
     "どのモデルでもてきにできるよ：**{N:Comment il bouge}** → **{N:Ennemi qui poursuit le héros}**、または **{N:Ennemi qui patrouille (va-et-vient)}**（まっすぐ行ったり来たりで、追いかけない）。"]]]],
 
   ["h2", "主人公があなに落ちないようにするには（落ちるようにするには）？", "tomber-dans-le-vide"],
   ["bloc", [["ul", [
     "さいしょ、3D シーンにはどこにでも見えないゆかがあるよ：地面がなくても、ぜったいに落ちないよ。",
     "あなのあるゲームなら：⚙ **{N:Scène}** → **{N:SOL}** の部分 → **{N:Vide autour des sols}**。地面から出た主人公は落ちるよ。**{N:Sol invisible partout}** で見えないゆかがもどるよ。",
-    "主人公は、さいごにさわった **{N:Point de passage}**（**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**）にもどるよ。なければスタートの場所にもどるよ。",
-    "落ちるたびに、**{N:Quand le héros tombe}** イベントがはじまるよ：**{N:Ajouter à Variable}**（ライフ、-1）につなげてね。"]]]],
+    "主人公は、さいごにさわった **{N:Point de passage}**（**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Point de passage}**）にもどるよ。なければスタートの場所にもどるよ。",
+    "落ちるたびに、**{N:Quand le héros tombe}** イベントがはじまるよ：**{N:Ajouter à une variable}**（ライフ、-1）につなげてね。"]]]],
 
   ["h2", "3D ゲームにスコアやライフ（HUD）を見せるには？", "hud-3d"],
   ["bloc", [["ol", [
-    "**{N:RESSOURCES}** パネルの **{N:SCÈNES}** の部分：**{N:Nouvelle scène}** → **{N:Scène 2D}**、名前は **HUD**。文字（**{N:Objet}** → **{N:Textes}** → **{N:Texte}**）を入れて、名前を **score_label** にしてね。",
-    "HUD の Blueprint：**{N:Quand Variable Change}**（変数 **score**）→ **{N:Modifier Texte}**：オブジェクト **score_label**、`=score`。",
-    "3D シーンの Blueprint：**{N:Au Démarrage}** → **{N:Ouvrir un HUD}**：シーン **HUD**。",
+    "**{N:RESSOURCES}** パネルの **{N:SCÈNES}** の部分：**{N:Nouvelle scène}** → **{N:Scène 2D}**、名前は **HUD**。文字（**{N:Ajouter}** → **{N:Textes}** → **{N:Texte}**）を入れて、名前を **score_label** にしてね。",
+    "HUD の Blueprint：**{N:Quand une variable change}**（変数 **score**）→ **{N:Modifier un texte}**：オブジェクト **score_label**、`=score`。",
+    "3D シーンの Blueprint：**{N:Au démarrage}** → **{N:Ouvrir un HUD}**：シーン **HUD**。",
     "**{N:Jouer}**：HUD が 3D の上に出て、点をとるたびに文字が変わるよ。"]],
    ["tip", "HUD なしで、3D キャラクターの上に体力バーを出すなら：インスペクターの **{N:Vie}** の部分、**{N:Au-dessus de lui (pendant le jeu)}** → **{N:Barre de vie}**。"]]],
 
   ["h2", "ランプ、たいまつ、スポットライトを入れるには？", "lumieres-3d"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** パネル、**{N:Objets}** タブ、**{N:Lumières}** のなかま：**{N:Lampe}**（丸い光）、**{N:Torche}**（ほのお）、**{N:Projecteur}**（光のコーン）。",
+    "**{N:Ajouter}** → **{N:Lumières}**：**{N:Lampe}**（丸い光）、**{N:Torche}**（ほのお）、**{N:Projecteur}**（光のコーン）。**{N:RESSOURCES}** の **{N:Objets}** タブにもあるよ。",
     "インスペクターの **{N:LUMIÈRE}** の部分：**{N:Sorte}**、**{N:Force (%)}**、**{N:Portée (m)}**、**{N:Vacille comme une flamme}**。もっと上に、その **{N:Couleur}**。",
     "光は夜のほうがよく見えるよ：⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**。スポットライトは下をてらすよ：回してね（**{N:Rotation (degrés)}**、X か Z）。近くにおく光は 8 つまでにしてね。",
     "ゲーム中に：**{N:Régler une lumière (3D)}** ノード：**{N:Allumer}**、**{N:Éteindre}**、色、強さ、とどく長さ。時間をつけるとなめらかに変わるよ。"]]]],
@@ -122,13 +122,13 @@ T = {
   ["bloc", [["ul", [
     "形（立方体、ボール、ゆか、坂、地面…）をタッチ：インスペクターの **{N:MATIÈRE}** の部分：**{N:Couleur unie}**、**{N:Herbe}**、**{N:Pierre}**、**{N:Sable}**、**{N:Bois}**、**{N:Briques}**、**{N:Terre}**、**{N:Neige}**、**{N:Métal}**。**{N:Taille du motif (mètres)}** でもようを大きくしたり、こまかくしたりできるよ。",
     "**{N:Brille (éclaire autour de lui)}**：まほうの玉、クリスタル、ランプに。",
-    "水はべつのオブジェクトだよ：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}**（すきとおって、なみがある面。中では主人公がゆっくり動くよ）。",
+    "水はべつのオブジェクトだよ：**{N:Ajouter}** → **{N:Formes 3D}** → **{N:Eau}**（すきとおって、なみがある面。中では主人公がゆっくり動くよ）。",
     "ゲーム中や、とりこんだモデルには：**{N:Matière d'un objet (3D)}** ノード（ぴかぴか、つやなし、金属、自分で光る）。"]]]],
 
   ["h2", "キャラクターの手に剣を持たせるには？", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "剣をシーンにおいてね（とりこんだモデル、またはのばした **{N:Cylindre}** みたいなかんたんな形）。持つ向きになるように、エディターで回してね。",
-    "Blueprint：**{N:Au Démarrage}** → **{N:Accrocher à une main (3D)}**：オブジェクト = 剣、**{N:Objet B}** = キャラクター（動く 3D モデル）、**{N:Comment}**：**{N:Accrocher}**、**{N:Où}**：**{N:Main droite}**。",
+    "剣をシーンにおこう：**{N:Ajouter}** → **{N:Bibliothèque 3D}** → **{N:Armes}** タブ（剣、大剣、盾）、または読みこんだモデル。持つ向きになるように、エディターで回しておこう。",
+    "Blueprint：**{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**：オブジェクト = 剣、**{N:Objet B}** = キャラクター（動く 3D モデル）、**{N:Comment}**：**{N:Accrocher}**、**{N:Où}**：**{N:Main droite}**。",
     "剣はキャラクターの動きにぜんぶついていくよ。ほかの場所：**{N:Main gauche}**、**{N:Tête}**（ぼうし）、**{N:Dos}**（かばん）、**{N:Pied droit}**、**{N:Pied gauche}**。",
     "はなすなら：同じノードで **{N:Comment}**：**{N:Décrocher}**。手が見つからないなら：**{N:Nom exact de l'os (facultatif)}** にほねの名前を書いてね。"]]]],
 
@@ -148,7 +148,7 @@ T = {
 
   ["h2", "3D の車のゲームを作るには？", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "いちばんかんたんなのは：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**。まだ主人公がいなければ、主人公になるよ：ジョイスティック上 = はやくなる、下 = ブレーキ、それからバック、左 / 右 = 曲がる。カメラは車のうしろにさがるよ。",
+    "いちばんかんたんなのは：**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**。まだ主人公がいなければ、主人公になるよ：ジョイスティック上 = はやくなる、下 = ブレーキ、それからバック、左 / 右 = 曲がる。カメラは車のうしろにさがるよ。",
     "インスペクター：**{N:Vitesse maxi (mètres par seconde)}** と **{N:Maniabilité (%)}**。自分の車のモデルなら：**{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**。",
     "丘のある **{N:Terrain}**、**{N:Caisse qui tombe}** と **{N:Ballon qui rebondit}** をいくつか入れてね：車がおしていくよ。",
     "開いてみるれい：さいしょの画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**村のグランプリ**。",
