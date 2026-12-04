@@ -33,7 +33,7 @@ T = {
   ["h2", "Wie spiele ich, indem ich das Handy kippe?", "pencher-telephone"],
   ["bloc", [["ul", [
     "Eine rollende Kugel: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** auf **{N:Normal (tombe, est poussé)}**, dann hak **{N:Bille : roule quand on penche le téléphone}** an. Sie rollt, ohne zu fallen (Ansicht von oben), und prallt an **{N:Sol / mur}**-Objekten ab.",
-    "Eine Figur: Mach sie zu einer **{N:Personnage vu de dessus}**, **{N:Commandes}** auf **{N:Aucune}**. Dann im **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser objet}** mit X dazu `=inclinaison.x * 6` und Y dazu `=inclinaison.y * 6`.",
+    "Eine Figur: Mach sie zu einer **{N:Personnage vu de dessus}**, **{N:Commandes}** auf **{N:Aucune}**. Dann im **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser objet}** mit „X hinzufügen“ `=inclinaison.x * 6` und „Y hinzufügen“ `=inclinaison.y * 6`.",
     "`inclinaison.x` und `inclinaison.y` gehen von -1 bis 1. Die „Null“ ist die Haltung, in der der Spieler das Handy beim Spielstart hält. **{N:Remettre l'inclinaison à zéro}** stellt sie neu ein (zum Beispiel mit einem Knopf „Neu ausrichten“).",
     "Du brauchst ein echtes Handy oder Tablet: Probier es mit **{N:Jouer}** aus."]]]],
   ["h2", "Wie bewege ich den Helden mit Knöpfen statt mit dem Joystick?", "commandes-boutons"],

@@ -432,4 +432,13 @@ les fichiers locaux, puis envoyer des captures à l'utilisateur.
   (`plus_aides`). generer_llms_full.py : listes « ul » des fiches recopiées + section « Questions and answers (Yop2D Next) ».
   generer_guides.py se lance avec un clone du moteur à la branche `claude/engine-html-export-compat-wzk0ms` (sparse : app/src/main/assets suffit).
   Suite : lots 2 et 3 de PROPOSITION_FICHES.md (partie « 0. Suivi » tenue à jour).
-
+- 04/12/2026 (suite) : LOTS 2 ET 3 = TOUT LE RESTE de PROPOSITION_FICHES.md (demande de l'utilisateur : « fais toutes les fiches », fusion
+  faite par Claude). 16 pages `questions-<thème>` (interface, blueprint, objets, comportement, personnage, ennemis, variables, scenes, sons,
+  images, effets, physique, 3d, histoires, puzzles, export : ~230 questions) + 17 problèmes dans `depannage` + 11 comparaisons dans
+  `differences`, 10 langues. Textes : `outils/fiches_next/questions/<page>.py` (fr, en) et `<page>_<langue>.py` ; consignes d'écriture et
+  de traduction : `questions/CONSIGNES.md` ; vérificateur `verif_questions.py <page> [langue]` ; noms de Next : `noms_next.py`.
+  Fabriquer : `construire8.py` PUIS `construire9.py` (il ajoute ses titres à depannage / differences après ceux de construire8), puis
+  generer_guides.py, generer_comment_faire.py, generer_llms_full.py, generer_accueil.py. Nouveauté de generer_guides.py : `["h2", titre, identifiant]`
+  = ancre `#identifiant`. Page « Comment faire ? » : cartes des pages de questions (PAGES_Q) + CHAQUE question en carte cachée, visible
+  dès qu'on cherche un mot ou qu'on touche un thème ; 5 thèmes ajoutés (Nœuds, Images, Physique, 3D, Puzzles). Défauts de Next vus en
+  vérifiant : fin de PROPOSITION_FICHES.md.
