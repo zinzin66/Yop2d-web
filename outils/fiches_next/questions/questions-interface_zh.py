@@ -76,7 +76,7 @@ T = {
    "**{N:Menu}** → **{N:Vérifier mon jeu}**（或者 **{N:Blueprint}** 里的 **{N:Vérifier}** 按钮）：Yop2D 会读一遍你的整个游戏，什么都不改，找出常见的错误。",
    "**{N:À CORRIGER}**：让节点不能工作的问题（没选对象、变量不存在、节点什么都没连、缺少文件……）。",
    "**{N:CONSEILS}**：常常缺少的东西（从来没用到的区域、没有音乐……）。",
-   "**{N:Voir le nœud}** 或 **{N:Voir l'objet}** 会直接带你去问题所在的地方。也请看 [我的游戏不能玩](guide:depannage)。"]]]],
+   "**{N:Voir le nœud}** 或 **{N:Voir l'objet}** 会直接带你去问题所在的地方。也请看 [我的游戏不能正常运行](guide:depannage)。"]]]],
   ["h2", "“日志”是做什么用的？", "journal"],
   ["bloc", [["ul", [
    "在 **{N:Jouer}** 的时候，它会带着时间记下**你的游戏的消息**和**节点的问题**：帮你弄明白哪里不对。",
@@ -90,6 +90,6 @@ T = {
    "点 **{N:Message pour l'IA}**：Yop2D 会复制一段向 AI 介绍 Yop2D 的消息。在 Blueprint 里，**{N:Mes nœuds}** 还会复制你的节点。",
    "把消息粘贴给 AI，然后写下你想做什么，以及实际发生了什么。",
    "Yop2D 自己什么都不发送：是你自己粘贴文字。"]]]],
-  ["tip", "找不到你的问题？请看 [在哪里找到……？](guide:ou-trouver)、[……有什么区别？](guide:differences) 和 [我的游戏不能玩](guide:depannage)。"]
+  ["tip", "找不到你的问题？请看 [在哪里找到……？](guide:ou-trouver)、[……有什么不同？](guide:differences) 和 [我的游戏不能正常运行](guide:depannage)。"]
  ]
 }
