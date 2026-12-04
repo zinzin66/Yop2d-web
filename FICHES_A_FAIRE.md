@@ -23,6 +23,12 @@ generer_comment_faire.py, generer_llms_full.py, generer_aide_next.py), en 10 lan
   Où l'écrire : `questions-3d.py`, question du type « Où trouver des modèles 3D tout faits ? » (Bibliothèque Yop2D Next
   → packs 3D → Télécharger), et une ligne dans `ou-trouver`. Citer l'exemple « Grand Prix du village » qui les utilise.
 
+- [ ] **« Mes fichiers » remplace la partie « FICHIERS » du panneau Ressources** (PR #83 de Next, 04/12/2026, À TESTER).
+  Bouton « Mes fichiers » au-dessus de « Bibliothèque » = 1er onglet de la Bibliothèque : sortes et dossiers, Importer selon la sorte
+  (« Importer une police (.ttf, .otf) »), Choisir plusieurs fichiers (Déplacer vers…, Supprimer), fiche d'une image (Modifier, Dupliquer…),
+  « Prendre dans la bibliothèque ». À réécrire quand l'essai sera validé : `questions-interface.py` « À quoi sert la partie FICHIERS ? »
+  (#fichiers, 10 langues), `ou-trouver` (où charger une police / une image / un son), glossaire si « Fichiers » y est, aide_next.
+
 ## Limites connues (à dire dans une fiche si quelqu'un le demande)
 
 - Pas de nœud pour **changer le modèle 3D d'un objet pendant le jeu** : on ne peut pas encore faire « choisir sa
