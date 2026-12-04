@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オブジェクトにはどの動き方を選べばいいの？ | Yop2D Next</title>
+<meta name="description" content="Yop2D Next で：かざり、地面 / かべ、落ちてはねる、横スクロールのキャラクター、行ったり来たり、上から見たキャラクター…オブジェクトの動き方を 2D と 3D で説明するよ。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-choisir-comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-choisir-comportement.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "オブジェクトにはどの動き方を選べばいいの？",
+ "description": "Yop2D Next で：かざり、地面 / かべ、落ちてはねる、横スクロールのキャラクター、行ったり来たり、上から見たキャラクター…オブジェクトの動き方を 2D と 3D で説明するよ。",
+ "inLanguage": "ja",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D（Android 向けのコード不要 2D ゲームエンジン）"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "開く",
+   "text": "オブジェクトをタッチして、⚙ オブジェクトのふるまい。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "選ぶ",
+   "text": "① どう動く？（1つ選ぶ） で 1 つだけ選ぶ。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "設定",
+   "text": "② せってい で速さ、ジャンプ、操作を決める。"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ja/index.html">← Yop2D</a>
+<h1>オブジェクトにはどの動き方を選べばいいの？</h1>
+<p>初心者ガイド · コード不要</p>
+<p class="langues"><a href="../faire-choisir-comportement.html" hreflang="fr">Français</a> · <a href="../en/faire-choisir-comportement.html" hreflang="en">English</a> · <a href="../es/faire-choisir-comportement.html" hreflang="es">Español</a> · <a href="../de/faire-choisir-comportement.html" hreflang="de">Deutsch</a> · <a href="../it/faire-choisir-comportement.html" hreflang="it">Italiano</a> · <a href="../pt/faire-choisir-comportement.html" hreflang="pt">Português</a> · <a href="../ru/faire-choisir-comportement.html" hreflang="ru">Русский</a> · <a href="../zh/faire-choisir-comportement.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/faire-choisir-comportement.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Yop2D Next（Yop2D の新しい 2D + 3D 版、もうすぐ公開）向けです。ボタンやノードの名前は Yop2D Next のものです。</p>
+<p>🔍 <a href="comment-faire.html">どうやるの？かんたんレシピ全部（検索つき）</a></p>
+<p><strong>動き方</strong>は、オブジェクトがひとりでにどう動くかを決めるよ：動かないかべ、歩いてジャンプする主人公、行ったり来たりする敵…。これにノードはいらないよ。</p>
+<div class="besoin">
+<b>用意するもの：</b>
+<ul><li>オブジェクトが 1 つある 2D のシーン（3D は下で説明するよ）。</li></ul>
+</div>
+<h2>ウィンドウを開く</h2>
+<p>オブジェクトをタッチして、インスペクターの <strong>⚙ オブジェクトのふるまい</strong> ボタン。<strong>① どう動く？（1つ選ぶ）</strong> のところ：</p>
+<div class="method">
+<ul><li><strong>背景の小物</strong>：動かない、じゃましない。雲、うしろの木。</li><li><strong>地面 / かべ</strong>：動かない：上を歩ける、ぶつかる。地面、足場、かべ。</li><li><strong>落ちてはずむ</strong>：箱、ボール、岩…</li><li><strong>アクションゲームのキャラ</strong>：歩く、ジャンプ、はしごをのぼる（横から見た画面）。横スクロールのゲームの主人公。</li><li><strong>パトロール（行ったり来たり）</strong>：ひとりで行ったり来たり：敵にぴったり</li><li><strong>上から見たキャラ</strong>：どの方向にも進む（アイソメも）。上から見るゲームの主人公。</li><li><strong>指でドラッグ</strong>：プレイヤーがさわって動かす</li><li><strong>エレベーター（行ったり来たり）</strong>：ひとりで動いて、上にのったものを運ぶ足場</li><li><strong>リアルな物理</strong>：落ちる・はずむ・重さ・積み重ね：本物みたいに</li></ul>
+</div>
+<h2>設定と、ほかのチェック</h2>
+<div class="method">
+<ul><li><strong>② せってい</strong>：選んだものによって、<strong>そうさ</strong>（ジョイスティックかボタン）、<strong>はやさ</strong>、<strong>ジャンプの高さ</strong>…</li><li><strong>③ ほかにも…（いくつでも）</strong>：<strong>はしご</strong>、<strong>拾える</strong>。地面なら <strong>下からすりぬけられる</strong> と <strong>上に乗っているものを運ぶ</strong> もあるよ。</li><li><strong>④ あたりはんてい</strong>：オブジェクトの、ぶつかる部分（主人公が引っかかるときに役立つよ）。</li></ul>
+</div>
+<h2>3D では</h2>
+<p>オブジェクトをタッチ。インスペクターの <strong>ふるまい</strong> のところ、<strong>動き方</strong> の行：<strong>背景（かたい）</strong>、<strong>通り抜けできる（拾うコイン、ゾーン…）</strong>、<strong>三人称キャラクター</strong>、<strong>見回りする敵（行ったり来たり）</strong>、<strong>主人公を追いかける敵</strong>、<strong>乗り物（車、カート… ジョイスティックで運転）</strong>、<strong>物理オブジェクト（落ちる・転がる・はずむ）</strong>、<strong>動く足場（行ったり来たり、エレベーター）</strong>。</p>
+<h2>ノード</h2>
+<p><strong>ゲームの間に</strong>動き方（速さ、ジャンプ、操作）を変えるなら：<strong>ふるまいを変える</strong> ノード。</p>
+<div class="tip">👉 ノードが優先：ノードがオブジェクトを動かしたら（移動・押す・なめらかに移動・インパルス・x / y を変更）、動きやエレベーターの設定より、ノードの指示が優先されます。</div>
+
+<div class="nav">
+<a href="../ja/faire-sur-quoi.html">← 「何に？」は何のため？</a>
+<a href="index.html">すべてのガイド →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D、Android 向けの無料・コード不要の 2D ゲームエンジン · <a href="../../ja/index.html">公式サイト</a> · <a href="../../noeuds/ja.html">ノードリファレンス</a></p>
+</footer>
+</body>
+</html>

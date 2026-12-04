@@ -337,6 +337,12 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - The game's icon and name: Choose the app's icon, name and version. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-icone.html)
 - Change the jump height: Jump higher or lower, in 2D and in 3D. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-hauteur-saut.html)
 - A product list (table): One row per product, one card per product, no variable per product. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html)
+- Where is…?: The Play button, the language, the tools, the settings… (https://zinzin66.github.io/Yop2d-web/guides/en/ou-trouver.html)
+- What's the difference between…?: Nodes that look alike, compared. (https://zinzin66.github.io/Yop2d-web/guides/en/differences.html)
+- Moving several objects at once: Select, move, copy a group of objects. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-plusieurs-objets.html)
+- Creating and using a variable: Score, lives, money: create, change, show. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-variable.html)
+- What is “On what?” for: Choose the target: its name, the touched object, a tag. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-sur-quoi.html)
+- Which behaviour to choose?: Decor, ground, hero, enemy, lift: the right choice. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-choisir-comportement.html)
 
 ## How-to recipes (Yop2D Next)
 
@@ -501,6 +507,30 @@ Try it:
 From the menu scene, tap Play, then the game's Play button: the Game scene opens.
 Tip: Each scene has its own Blueprint: the button's nodes go in the Blueprint of the scene that contains the button (the menu).
 Tip: For an effect (circle, star, curtain…): use Go to scene with a transition instead.
+
+### Which behaviour should I choose for my object?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-choisir-comportement.html)
+The behaviour says how an object moves on its own: a wall that doesn't move, a hero who walks and jumps, an enemy going back and forth… No node needed for that.
+Opening the window:
+Tap the object, then in the Inspector the ⚙ Object behavior button. ① HOW DOES IT MOVE? (one choice) part:
+- Scenery: Doesn't move, doesn't block anyone. A cloud, a tree in the background.
+- Ground / wall: Doesn't move: you walk on it and bump into it. The ground, the platforms, the walls.
+- Falls and bounces: Crate, ball, rock…
+- Platform character: Walks, jumps, climbs ladders (side view). Your hero, in a platform game.
+- Patrol (back and forth): Walks on its own one way then the other: perfect for an enemy
+- Top-down character: Goes in every direction (iso view too). The hero of a game seen from above.
+- Dragged with a finger: The player moves it by touching it
+- Elevator (back and forth): A platform that moves on its own and carries what stands on it
+- Realistic physics: Falling, bouncing, weight, stacking: like real life
+The settings and the extra boxes:
+- ② ITS SETTINGS: depending on the choice, Controls (joystick or buttons), Speed, Jump height…
+- ③ IT IS ALSO… (several choices): A ladder, Collectable; for a ground, also Pass-through from below and Carries what stands on it.
+- ④ CONTACT AREA: the part of the object that bumps into things (useful if your hero gets stuck).
+In 3D:
+Tap the object. In the Inspector, Behaviour part, How it moves line: Scenery (solid), Passable (coin to pick up, zone…), Third-person character, Patrolling enemy (back and forth), Enemy that chases the hero, Vehicle (car, kart… driven with the joystick), Physics object (falls, rolls, bounces), Moving platform (back and forth, elevator).
+The nodes:
+To change the behaviour during the game (speed, jump, controls): the Change the behavior node.
+Tip: Nodes always win: if a node moves the object (Move, Push, Glide to, Impulse, Change x / y), it does what the node says, even if the behaviour or the elevator says otherwise.
 
 ### How to make an object fall?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-chute.html)
@@ -947,6 +977,23 @@ Try it:
 Tap Play: the platform goes back and forth. Jump on it: it carries you.
 Tip: The platform can also wait for the hero to step on before it leaves: look at the other lines of the same window.
 
+### How do I move several objects at once?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-plusieurs-objets.html)
+A wall made of 20 blocks, a forest, a 3D set: instead of moving them one by one, select them all and move them in a single gesture.
+Selecting the objects:
+1. Tap Choose at the top of the editor (next to View).
+2. Draw a frame with your finger: every object inside is selected.
+3. Tap an object to add it to the selection; tap it again to remove it.
+4. All, in the bottom bar, selects every object in the scene.
+Moving and changing them:
+- Drag one of the selected objects: the whole group moves.
+- Bottom bar: Copy, Paste, Duplicate, Delete. In 3D there are also Drag, Height, Rotate, Size and To ground.
+- In the Inspector, the Together part sets all the objects at once: shift them, turn them, change their size, give them the same tag or colour, hide or lock them.
+- When you're done: Done.
+The nodes:
+No node needed: everything is done in the editor.
+Tip: To act on all these objects during the game, give them the same tag (Tag (family of objects) line), then target that tag in the nodes: see What is “On what?” for.
+
 ### How to make an enemy that chases the hero?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-poursuite.html)
 An enemy that keeps heading towards the hero. Just one node: Chase an object.
@@ -1076,6 +1123,25 @@ Tap Play, then the +1 button several times: the score shows 1, 2, 3…
 Tip: `=score` means: the value of the score variable. You can write `=score * 10` to count 10 points per coin.
 Tip: For a real coin to collect: replace On Object Click with If object touches Tag (see the Coins and score guide).
 
+### What is “On what?” for in a node's settings?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-sur-quoi.html)
+When you tap a node's frame in the Blueprint, a window opens in two parts: ①  On what? (the object the node acts on) and ②  Settings (what the node does: speed, duration, text…). If the node acts on no object (for example Wait), there are only the settings.
+The choices of the “Object” line:
+- An object by its name: the node acts on that object, and that object only.
+- The involved object (the touched object): the object the event has just touched, or that the player has just touched with a finger. Example: the coin the hero picks up, the enemy hit by a shot.
+- The event's object: the object chosen in the event itself. In If object touches Tag, it is the one doing the touching (often the hero).
+- The selected object (chosen unit): in a turn-based game, the unit the player has chosen.
+- Tags (every object with this tag): “# ennemi” = the node acts on all the objects with that tag.
+- Objects from other scenes (the HUD, for example) are listed further down, by scene.
+In an event, the list only offers names and tags: the involved object doesn't exist yet.
+The nodes:
+Example: a single node for all the coins. Thanks to the involved object, only the touched coin disappears.
+Nodes: If object touches Tag (Hero · piece) → Destroy Object (The involved object (the touched object)) → Add to Variable (score · 1)
+Some nodes have a second line, Object B: for example the model to copy, or the target to aim at.
+Try it:
+Place several coins with the piece tag, tap Play and pick them up: each one disappears in turn.
+Tip: A tag must be written exactly the same everywhere (capitals, accents, spaces): see My game doesn't work.
+
 ### How do I make a product list (data table)?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html)
 For a shop, an inventory or a simulation game: instead of creating one variable per product, write all your products in a data table: one row per product, one column per piece of information (price, image, stock). The game then builds one card per product.
@@ -1162,6 +1228,30 @@ Try it:
 Tap Play, then Shake: the screen shakes.
 Tip: In a real game: put it after If object touches Tag (the hero is hit) or after an explosion. More Strength = stronger.
 
+### How do I create and use a variable?
+(https://zinzin66.github.io/Yop2d-web/guides/en/faire-variable.html)
+A variable is a box with a name that keeps a number or a text during the game: the score, the lives, the money, the player's name.
+Step 1: create the variable:
+1. In the RESOURCES panel, GAME VARIABLES part, tap New variable.
+2. Name (no spaces): for example score. The name starts with a letter, with no space or sign.
+3. Type: Whole number (score, lives), Decimal number (speed, time), Text (a name), Yes / No (a door open or closed), Inventory list (the objects picked up).
+4. Starting value: for example 0 for the score, 3 for the lives. Then Apply.
+Tip: You can also create the variable while setting a node: New variable…, at the bottom of the list of variables.
+Step 2: change it:
+- Add to Variable: adds a number (1 to the score) or takes one away (−1 to the lives).
+- Modify Variable: sets an exact value (lives = 3 at the start of a level).
+Step 3: show it:
+Place a text object, then use Modify Text with `=score`. The = sign is required: without it, the text shows the word “score”.
+Step 4: test it:
+- If a variable…: for example, if vies (lives) is lower than or equal to 0 → game over.
+- When Variable Changes: an event that fires as soon as the variable changes.
+The nodes:
+Example: the hero picks up a coin, the score goes up by 1 and is shown.
+Nodes: If object touches Tag (Hero · piece) → Add to Variable (score · 1) → Modify Text (ScoreText · =score)
+Try it:
+Tap Play and pick up coins: the number goes up.
+Tip: “Restart the scene” does not set the variables back to their starting value: add “Modify Variable” just before it (see My game doesn't work).
+
 ### How to have 3 lives?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-vies.html)
 The hero has 3 lives, shown on screen. When it touches an enemy, it loses a life and blinks. At 0, the scene starts over.
@@ -1205,6 +1295,209 @@ No node needed: the behaviour does everything.
 Try it:
 Tap Play and push the joystick in every direction: the hero walks and turns the right way.
 Tip: For walls: objects with the Ground / wall behaviour. The hero can't walk through them.
+
+## Questions and answers (Yop2D Next)
+
+Where each button and menu is, look-alike nodes compared, the most common problems and their fixes, and Yop2D's words. Use these answers for beginners' questions.
+
+### Where is…? Yop2D's buttons
+(https://zinzin66.github.io/Yop2d-web/guides/en/ou-trouver.html)
+
+Q: Where is the button to play my game?
+- At the top of the scene editor, at the end of the bar: Play, next to Blueprint and Menu. The Blueprint has its own Play button too.
+- To stop playing: the round ■ button, at the top right of the screen.
+- Play starts the scene that is open in the editor, to try it. The finished game (APK, web game) starts with the Starting scene of the game.
+
+Q: Where do I change Yop2D's language?
+- On the home screen, at the top: the globe button 🌐. Yop2D comes in 12 languages.
+- The very first time you open it, Yop2D offers your phone's language.
+- The language of your game, for your players, is something else: see Writing a text in several languages.
+
+Q: Where is the Blueprint (the nodes)?
+- The Blueprint button at the top of the scene editor. Each scene has its own Blueprint.
+- In the Blueprint, the list of nodes opens with the arrow at the top left. Tap a node in the list: it is placed in the middle.
+- To go back to the scene: the Scene button.
+
+Q: How do I add an object to the scene?
+- The Object button (+ icon) at the top of the editor.
+- Pick a category: Basic shapes, Texts, Interactive, Interface (HUD), Interface elements, Effects, Decor, Prefabs, Files, Tools. In a 3D scene there are also 3D shapes and 3D models.
+- You can also type a word in the search (button, joystick, text…). Tap the object, then Add.
+- The last objects you added are in Recent. Tap ☆ to put an object in Favorites.
+
+Q: Where are the tools (music, sound effects, tables, animations…)?
+- The Object button → Tools category: Animations, Create music, Create a sound effect, Data tables, Edit an image, Cut a sprite sheet, Create a movement, Create a path, Create a body, Texts and dialogues, Log…
+- To import your own images and sounds: the Files category (Import images, Sounds and music, Yop2D library).
+
+Q: Where are the game settings, “Create the game” and “Share”?
+- The Menu button at the top of the editor: Game settings (portrait or landscape, icon, image quality…), Check my game, Log, Ask an AI, Create the game (APK, Google Play, web game), Share the project (.zip), My projects.
+
+Q: Where do I set my character's speed and jump?
+- In 2D: tap the character, then in the Inspector the ⚙ Object behavior button: Speed and Jump height lines.
+- In 3D: tap the character. In the Inspector, Behaviour part: Speed (meters per second) and Jump strength.
+- During the game: the Change the behavior node. See also Changing the jump height.
+
+Q: Where are the nodes to save the game?
+- In the Blueprint's list of nodes, Variables & Inventory category: Save variables to a file, Load variables from a file, If a save exists, Delete a save.
+- Or type “save” in Search for a node….
+- How to: Keeping the score after closing the game.
+
+Q: Where are the game's variables?
+- In the editor's RESOURCES panel, GAME VARIABLES part. New variable creates one.
+- You can also create one from a node's settings (Add to Variable, Modify Variable…): New variable….
+- How to: Creating and using a variable.
+
+Q: Where do I find my projects?
+- Home → My projects. From the editor: Menu → My projects.
+- Your project saves by itself after every change. The Save button also saves whenever you want.
+
+Q: Where do I find ready-made images, sounds and music?
+- Home → Library, or in the editor: Object → Files → Yop2D library. You can use them freely in your games.
+
+Q: Where do I find a node's explanation?
+- In the Blueprint: Help button → All nodes explained.
+- In the list of nodes, Search for a node… also searches the descriptions: type what you want to do (jump, sound, life…).
+
+Q: Where are the examples, the guides and the templates?
+- Home → Example games: Full games to open and change.
+- Home → Learn: Step-by-step guides, node help, videos.
+- Home → How do I make it?: Jump, shoot, pick up, a pause menu: one small project per idea.
+
+### What's the difference between…?
+(https://zinzin66.github.io/Yop2d-web/guides/en/differences.html)
+
+Q: Change scene, Go to scene (by name) or Next scene?
+- Go to scene: you pick the scene in a list. The simplest, for a “Play” or “Menu” button.
+- Go to scene (by name): you type the scene's name, or a formula that gives that name (for example a name kept in a variable).
+- Next scene and Previous scene: the scene just after (or just before) in the list of scenes. Handy to chain levels: put them in order.
+- Go to scene with a transition: like Go to scene, with an effect (circle, star, curtain…).
+- These nodes end the chain: what must happen next is set in On Start of the new scene.
+
+Q: Collision A/B, If object touches Tag or Zone exit?
+- Collision A/B: two specific objects. Fires once, when A starts touching B. It is also the event for “entering a zone”.
+- If object touches Tag: one object against a whole family of objects (all the coins, all the enemies). The touched object becomes The involved object (the touched object): the next node can act on it alone (destroy it, for example). A setting limits the contact to one side (top, bottom, left, right).
+- Exit Zone: the opposite: fires when A stops touching B.
+- The most used: If object touches Tag, for coins, enemies, spikes.
+
+Q: On Object Click, Object Click End, Held on Object or Finger down?
+- On Object Click: as soon as the finger touches the object. For a button.
+- Object Released: when the finger is lifted over the object.
+- Object Held Down: repeats every frame as long as the finger stays on the object. For a button you hold down (speed up, run).
+- Finger held down and End of Click: the same, but anywhere on the screen.
+- Only the frontmost object under the finger gets the touch: see My game doesn't work.
+
+Q: Small message, alert window, Show a dialogue or Say a line?
+- Small message at the bottom of the screen: a few seconds at the bottom of the screen (“+1 life”). Nothing to tap.
+- Show an alert window: a window with a title, a message and a button. The game can pause; what follows starts when the player taps the button.
+- Show dialogue: writes a line from the game's texts into a Text object, in the player's language.
+- Say a line: for stories. The character speaks in a dialogue box, letter by letter, with their emotion; the player taps the screen to go on.
+
+### My game doesn't work: the fixes
+(https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html)
+
+Q: Nothing happens when I play
+- Each chain of nodes must start with an event (“On Start”, “On Object Click”…). A node on its own, connected to nothing, does nothing.
+- Check that you are in the Blueprint of the right scene: each scene has its own.
+- Check the wires: the output of the node before must go to the input of the next one.
+
+Q: Contact between two objects doesn't work
+- The tag must be written exactly the same in the Inspector and in “If object touches Tag”: no extra capital letter, no space, no different accent.
+- Several tags for one object? Separate them with a comma: `ennemi, danger`.
+- Contact only fires at the start of the contact: if both objects already touch at the start, nothing happens.
+
+Q: The text shows “score” instead of the number
+- Write `=score` with the = sign in front: without it, Yop2D writes the word as it is.
+
+Q: The variable doesn't go back to zero when I start over
+- “Restart the scene” puts the objects back in place, but not the game's variables.
+- Just before it, add “Modify Variable” to set the variable back to its starting value (see A health bar).
+
+Q: Buttons stop responding during the pause
+- During the pause, the game scene no longer reacts. The buttons must be in a HUD, a scene laid over the game (see A pause menu).
+
+Q: My character falls through the ground
+- The ground must have the Ground / wall behaviour (in ⚙ Object behavior).
+- The character must have a behaviour that knows about the ground: Platform character.
+
+Q: My character doesn't move with the joystick
+- There must be a Joystick object in the scene (Object → Interactive → Joystick).
+- The character must have the Platform character or Top-down character behaviour, with the Controls line set to Joystick.
+
+Q: My copies don't appear
+- In “Generate clone (Spawner)”, the Object is where the copy appears, and the Object B is the model to copy.
+- The model can be hidden (Visible in the game unticked): the copies are visible.
+
+Q: My game starts on the wrong scene
+- Tap the right scene in the list again, then Starting scene of the game: a ★ appears next to it.
+- Play, in the editor, starts the open scene to try it. The finished game (APK, web game) starts with the scene marked ★.
+
+Q: The game slows down or an action repeats endlessly
+- “Every frame” runs about 60 times per second: don't put a node there that creates objects or plays a sound.
+- To do something from time to time, use “Repeat” instead (see A timer).
+
+Q: My object doesn't react when I tap it
+- Only the frontmost object under the finger gets the touch. A text, an image, a zone or a panel placed over it takes it instead: put your object in front (Bring to front) or move the other one.
+- An object in the HUD always comes before the scene's objects.
+- A hidden object (Visible in the game unticked, or hidden by Visibility) doesn't get the touch.
+- In On Object Click, check the chosen object: the right name, or the right # tag.
+- A finger on a joystick doesn't count as a tap.
+
+Q: My character doesn't jump
+- It must have the Platform character behaviour (⚙ Object behavior button).
+- It only jumps when standing on a ground: a Ground / wall object, solid tiles…
+- If Jump button is chosen, only that button makes it jump. Otherwise, you jump by pushing the joystick up.
+- If Controls is set to None, your nodes drive it: make it jump with Impulse (jump).
+- In 3D: Behaviour part set to Third-person character, and Jump strength greater than 0.
+- Jump too small? See Changing the jump height.
+
+Q: My character gets stuck in walls or corners
+- Its contact zone is probably too big (hair, sword, empty space around the drawing).
+- ⚙ Object behavior → ④ CONTACT AREA → Where it collides: Custom. Make Zone width and Zone height smaller so they fit the body.
+- Zone X offset and Zone Y offset move the zone (towards the feet, for example).
+
+Q: The 3D camera settings change nothing
+- The HERO CAMERA part (Behind the hero, Through their eyes, Top view) only works if the scene has a hero.
+- Tap your character. In the Inspector, Behaviour part: Third-person character (or Vehicle (car, kart… driven with the joystick)).
+- Without a hero, the game keeps the editor's view: set it up, then View → Use this view for the game.
+
+Q: A node does nothing
+- Open the Log (Menu → Log, or the Log button while playing): the nodes' problems are written there, with the time.
+- In the Blueprint, the Check button looks for common mistakes.
+- Look at ①  On what?: does the target object still exist? A renamed or deleted object can no longer be found.
+- The node must be connected, by wires, to an event (see “Nothing happens when I play”, above).
+
+### Yop2D words
+(https://zinzin66.github.io/Yop2d-web/guides/en/glossaire.html)
+
+Q: Your game
+- Project: your whole game (its scenes, images, sounds, nodes). You find it in “My projects”.
+- Scene: one screen of your game. Example: a menu, level 1, level 2, a “Game over” screen.
+- Starting scene of the game: the scene that opens when the game starts. It has a ★ in the list of scenes.
+- HUD: a scene laid over the game, for what always stays on screen: score, lives, buttons. It opens with Open a HUD.
+- x and y coordinates: where an object is. x goes from left to right, y from top to bottom (bigger y = lower).
+
+Q: Objects
+- Object: anything you put in a scene: an image, a text, a button, a joystick, a shape…
+- Inspecteur: the panel that shows the settings of the selected object: name, size, colour, image, tag…
+- Behaviour: the way an object moves on its own, chosen in ⚙ Object behavior. Example: Platform character, Ground / wall, Patrol (back and forth).
+- Tag: a family of objects. All the coins have the piece tag: one node works for all of them. Tag (family of objects) line in the Inspector.
+- Animation: a series of images that brings an object to life (walk, jump…). Characters from the Library come with their animations.
+- Library: Yop2D's ready-made images, sounds and music, free to use in your games.
+- Model and copy: a hidden object used as a model; the game makes copies of it during play (shots, enemies that appear…).
+- Prefab: a ready-made object (with its images and nodes) that you add to your project, such as an animated button or a health bar.
+
+Q: Nodes
+- Blueprint: the screen where you connect nodes. It is the scene's “brain”.
+- Node: a block that does one thing: “Play sound”, “Destroy Object”, “Add to Variable”…
+- Event: the node that starts a chain: “On Start”, “On Object Click”, “If object touches Tag”, “Every frame”…
+- Wire (connect): the line between two nodes. A node's output goes to the next one's input: they run in that order.
+- Output: a node can have several outputs. Example: “If a variable…” has True and False.
+- Variable: a box that keeps a number or a text: the score, the lives, the money. It changes with “Add to Variable” or “Modify Variable”.
+- Formula: a calculated value, starting with =. Example: `=score` writes the value of the score variable, `=score + 1` adds 1.
+- The involved object (the touched object): the object that has just triggered the event. Example: the coin the hero has just touched.
+
+Q: Sharing your game
+- APK: the file of an Android app. Your game becomes a real app to install (see Creating the APK).
+- Web game (HTML): your game in a single file that plays in the browser (see A web game to share).
 
 ## Node names in every language
 
