@@ -37,7 +37,7 @@ T = {
   ["bloc", [["ul", [
     "Pulsante **{N:Objet}** → **{N:Outils}** → **{N:Style des dialogues}**. Puoi aprirlo anche dalla lista **Chi parla** di un nodo: **{N:Style des dialogues…}**.",
     "Scegli uno stile già pronto: **{N:Romance}**, **{N:Moderne}**, **{N:Hologramme}**, **{N:Manga}**, **{N:Horreur}**, **{N:Médiéval}** o **{N:Pixel}**.",
-    "Regola anche il **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, su un lato o **{N:Grand récit}**), la velocità delle lettere, i piccoli bip della voce… poi tocca **{N:Valider}**."]]]],
+    "Regola anche la **{N:Place de la boîte}** (**{N:En bas}**, **{N:En haut}**, su un lato o **{N:Grand récit}**), la velocità delle lettere, i piccoli bip della voce… poi tocca **{N:Valider}**."]]]],
   ["h2", "Come faccio una conversazione che sembra fatta di SMS?", "conversation-sms"],
   ["bloc", [["ul", [
     "Nodo **{N:Mode SMS (conversation sur téléphone)}**: scegli \"Attivare gli SMS (conversazione)\" e la persona che ti scrive (il suo nome e la sua foto appaiono in alto sul telefono).",
