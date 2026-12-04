@@ -42,7 +42,7 @@ T8["fr"] = {
    ["h2", "Où régler la vitesse et le saut de mon personnage ?"],
    ["bloc", [["ul", [
     "**En 2D** : touche le personnage, puis dans l'Inspecteur le bouton **{N:⚙ Comportement de l'objet}** : lignes **{N:Vitesse}** et **{N:Hauteur de saut}**.",
-    "**En 3D** : touche le personnage. Dans l'Inspecteur, partie **{N:Comportement}** : **{N:Vitesse (mètres par seconde)}** et **{N:Force du saut}**.",
+    "**En 3D** : touche le personnage. Dans l'Inspecteur, partie **{N:Comportement}** : **{N:Vitesse (mètres par seconde)}** et **{N:Hauteur de saut}**.",
     "Pendant le jeu : nœud **{N:Changer le comportement}**. Voir aussi [Changer la hauteur de saut](guide:faire-hauteur-saut)."]]]],
    ["h2", "Où sont les nœuds pour sauvegarder la partie ?"],
    ["bloc", [["ul", [
@@ -234,7 +234,7 @@ T8["fr"] = {
    "Il ne saute que **posé sur un sol** : un objet **{N:Sol / mur}**, des tuiles solides…",
    "Si **{N:Bouton pour sauter}** est choisi, seul ce bouton fait sauter. Sinon, on saute en poussant le joystick **vers le haut**.",
    "Si **{N:Commandes}** est sur **{N:Aucune}**, ce sont tes nœuds qui le pilotent : fais-le sauter avec **{N:Impulsion (saut)}**.",
-   "En 3D : partie **{N:Comportement}** sur **{N:Personnage à la 3e personne}**, et **{N:Force du saut}** plus grande que 0.",
+   "En 3D : partie **{N:Comportement}** sur **{N:Personnage à la 3e personne}**, et **{N:Hauteur de saut}** plus grande que 0.",
    "Saut trop petit ? Voir [Changer la hauteur de saut](guide:faire-hauteur-saut)."]],
   ["Mon personnage reste coincé dans les murs ou les coins", [
    "Sa zone de contact est sans doute trop grande (cheveux, épée, vide autour du dessin).",
@@ -293,7 +293,7 @@ T8["en"] = {
    ["h2", "Where do I set my character's speed and jump?"],
    ["bloc", [["ul", [
     "**In 2D**: tap the character, then in the Inspector the **{N:⚙ Comportement de l'objet}** button: **{N:Vitesse}** and **{N:Hauteur de saut}** lines.",
-    "**In 3D**: tap the character. In the Inspector, **{N:Comportement}** part: **{N:Vitesse (mètres par seconde)}** and **{N:Force du saut}**.",
+    "**In 3D**: tap the character. In the Inspector, **{N:Comportement}** part: **{N:Vitesse (mètres par seconde)}** and **{N:Hauteur de saut}**.",
     "During the game: the **{N:Changer le comportement}** node. See also [Changing the jump height](guide:faire-hauteur-saut)."]]]],
    ["h2", "Where are the nodes to save the game?"],
    ["bloc", [["ul", [
@@ -485,7 +485,7 @@ T8["en"] = {
    "It only jumps when **standing on a ground**: a **{N:Sol / mur}** object, solid tiles…",
    "If **{N:Bouton pour sauter}** is chosen, only that button makes it jump. Otherwise, you jump by pushing the joystick **up**.",
    "If **{N:Commandes}** is set to **{N:Aucune}**, your nodes drive it: make it jump with **{N:Impulsion (saut)}**.",
-   "In 3D: **{N:Comportement}** part set to **{N:Personnage à la 3e personne}**, and **{N:Force du saut}** greater than 0.",
+   "In 3D: **{N:Comportement}** part set to **{N:Personnage à la 3e personne}**, and **{N:Hauteur de saut}** greater than 0.",
    "Jump too small? See [Changing the jump height](guide:faire-hauteur-saut)."]],
   ["My character gets stuck in walls or corners", [
    "Its contact zone is probably too big (hair, sword, empty space around the drawing).",

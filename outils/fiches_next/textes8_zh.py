@@ -39,7 +39,7 @@ T8 = {
    ["h2", "在哪里设置角色的速度和跳跃？"],
    ["bloc", [["ul", [
     "**2D 中**：点角色，然后点检查器里的 **{N:⚙ Comportement de l'objet}** 按钮：**{N:Vitesse}** 和 **{N:Hauteur de saut}** 两行。",
-    "**3D 中**：点角色。在检查器的 **{N:Comportement}** 部分：**{N:Vitesse (mètres par seconde)}** 和 **{N:Force du saut}**。",
+    "**3D 中**：点角色。在检查器的 **{N:Comportement}** 部分：**{N:Vitesse (mètres par seconde)}** 和 **{N:Hauteur de saut}**。",
     "游戏进行中：用 **{N:Changer le comportement}** 节点。也可以看 [改变跳跃高度](guide:faire-hauteur-saut)。"]]]],
    ["h2", "保存游戏进度的节点在哪里？"],
    ["bloc", [["ul", [
@@ -231,7 +231,7 @@ T8 = {
    "它只有**站在地面上**时才能跳：一个 **{N:Sol / mur}** 对象、实心的图块……",
    "如果选了 **{N:Bouton pour sauter}**，就只有这个按钮能让它跳。否则，把摇杆**往上**推就会跳。",
    "如果 **{N:Commandes}** 设成了 **{N:Aucune}**，就由你的节点来控制它：用 **{N:Impulsion (saut)}** 让它跳。",
-   "在 3D 中：**{N:Comportement}** 部分设为 **{N:Personnage à la 3e personne}**，并且 **{N:Force du saut}** 要大于 0。",
+   "在 3D 中：**{N:Comportement}** 部分设为 **{N:Personnage à la 3e personne}**，并且 **{N:Hauteur de saut}** 要大于 0。",
    "跳得太低？见 [改变跳跃高度](guide:faire-hauteur-saut)。"]],
   ["我的角色卡在墙里或角落里", [
    "它的接触区域大概太大了（头发、剑、图画周围的空白）。",

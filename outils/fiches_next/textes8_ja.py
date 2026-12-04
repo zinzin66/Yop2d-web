@@ -39,7 +39,7 @@ T8 = {
    ["h2", "キャラクターの速さとジャンプはどこで決めるの？"],
    ["bloc", [["ul", [
     "**2D では**：キャラクターをタッチして、インスペクターの **{N:⚙ Comportement de l'objet}** ボタン：**{N:Vitesse}** と **{N:Hauteur de saut}** の行。",
-    "**3D では**：キャラクターをタッチ。インスペクターの **{N:Comportement}** のところ：**{N:Vitesse (mètres par seconde)}** と **{N:Force du saut}**。",
+    "**3D では**：キャラクターをタッチ。インスペクターの **{N:Comportement}** のところ：**{N:Vitesse (mètres par seconde)}** と **{N:Hauteur de saut}**。",
     "ゲームの間に変えるなら：**{N:Changer le comportement}** ノード。[ジャンプの高さを変える](guide:faire-hauteur-saut) も見てね。"]]]],
    ["h2", "ゲームをセーブするノードはどこ？"],
    ["bloc", [["ul", [
@@ -231,7 +231,7 @@ T8 = {
    "ジャンプできるのは**地面の上にいるときだけ**：**{N:Sol / mur}** のオブジェクト、かたいタイル…",
    "**{N:Bouton pour sauter}** を選んでいると、そのボタンでしかジャンプしないよ。選んでいなければ、ジョイスティックを**上に**たおすとジャンプするよ。",
    "**{N:Commandes}** が **{N:Aucune}** なら、きみのノードが動かすよ：**{N:Impulsion (saut)}** でジャンプさせよう。",
-   "3D では：**{N:Comportement}** のところを **{N:Personnage à la 3e personne}** にして、**{N:Force du saut}** を 0 より大きくしよう。",
+   "3D では：**{N:Comportement}** のところを **{N:Personnage à la 3e personne}** にして、**{N:Hauteur de saut}** を 0 より大きくしよう。",
    "ジャンプが低すぎる？[ジャンプの高さを変える](guide:faire-hauteur-saut) を見てね。"]],
   ["キャラクターがかべやすみに引っかかる", [
    "ぶつかるゾーンが大きすぎるのかも（かみの毛、剣、絵のまわりのすき間）。",
