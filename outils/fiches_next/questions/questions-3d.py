@@ -36,7 +36,7 @@ T["fr"] = {
 
   ["h2", "Comment faire un terrain avec des collines ?", "terrain-collines"],
   ["bloc", [["ul", [
-    "Panneau **{N:RESSOURCES}**, onglet **{N:Objets}**, famille **{N:Formes}** → **{N:Terrain}** : un terrain d'herbe de 40 m avec des collines. (Il n'est pas dans la fenêtre **{N:Objet}**.)",
+    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Terrain}** : un terrain d'herbe de 40 m avec des collines. (Aussi dans **{N:RESSOURCES}**, onglet **{N:Objets}**.)",
     "Inspecteur, partie **{N:RELIEF}** : **{N:Hauteur des collines (mètres)}** (0 = tout plat), **{N:Taille des collines}** (**{N:Petites}**, **{N:Moyennes}**, **{N:Grandes}**), **{N:Taille du terrain (mètres)}**. **{N:Nouvelle forme au hasard}** dessine d'autres collines.",
     "Partie **{N:MATIÈRE}** : **{N:Herbe}**, **{N:Sable}**, **{N:Neige}**, **{N:Terre}**… Le héros, les ennemis et les voitures montent et descendent les collines.",
     "Dans la même famille : **{N:Rampe}**, **{N:Escalier}**, **{N:Eau}**."]]]],
@@ -101,7 +101,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "Au départ, une scène 3D a un sol invisible partout : on ne tombe jamais, même sans sol.",
     "Pour un jeu avec du vide : ⚙ **{N:Scène}** → partie **{N:SOL}** → **{N:Vide autour des sols}**. Le héros qui sort des sols tombe. **{N:Sol invisible partout}** remet le sol invisible.",
-    "Il revient au dernier **{N:Point de passage}** touché (**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**), sinon à sa place de départ.",
+    "Il revient au dernier **{N:Point de passage}** touché (**{N:Objet}** → **{N:Formes 3D}** → **{N:Point de passage}**), sinon à sa place de départ.",
     "À chaque chute, l'événement **{N:Quand le héros tombe}** part : relie-le à **{N:Ajouter à Variable}** (vies, -1)."]]]],
 
   ["h2", "Comment afficher un score ou des vies (un HUD) sur un jeu 3D ?", "hud-3d"],
@@ -114,7 +114,7 @@ T["fr"] = {
 
   ["h2", "Comment mettre une lampe, une torche ou un projecteur ?", "lumieres-3d"],
   ["bloc", [["ul", [
-    "Panneau **{N:RESSOURCES}**, onglet **{N:Objets}**, famille **{N:Lumières}** : **{N:Lampe}** (lumière ronde), **{N:Torche}** (flamme), **{N:Projecteur}** (cône de lumière).",
+    "**{N:Objet}** → **{N:Lumières}** : **{N:Lampe}** (lumière ronde), **{N:Torche}** (flamme), **{N:Projecteur}** (cône de lumière). Aussi dans **{N:RESSOURCES}**, onglet **{N:Objets}**.",
     "Inspecteur, partie **{N:LUMIÈRE}** : **{N:Sorte}**, **{N:Force (%)}**, **{N:Portée (m)}**, **{N:Vacille comme une flamme}** ; plus haut, sa **{N:Couleur}**.",
     "Une lumière se voit surtout la nuit : ⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**. Un projecteur éclaire vers le bas : tourne-le (**{N:Rotation (degrés)}**, X ou Z). Pas plus de 8 lumières proches les unes des autres.",
     "Pendant le jeu : nœud **{N:Régler une lumière (3D)}** : **{N:Allumer}**, **{N:Éteindre}**, couleur, force, portée, en douceur avec une durée."]]]],
@@ -123,7 +123,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "Touche une forme (cube, boule, sol, rampe, terrain…) : Inspecteur, partie **{N:MATIÈRE}** : **{N:Couleur unie}**, **{N:Herbe}**, **{N:Pierre}**, **{N:Sable}**, **{N:Bois}**, **{N:Briques}**, **{N:Terre}**, **{N:Neige}**, **{N:Métal}**. **{N:Taille du motif (mètres)}** agrandit ou resserre le dessin.",
     "**{N:Brille (éclaire autour de lui)}** : pour une boule de magie, un cristal, une lampe.",
-    "L'eau est un objet à part : **{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}** (une surface qui ondule, transparente ; le héros y avance moins vite).",
+    "L'eau est un objet à part : **{N:Objet}** → **{N:Formes 3D}** → **{N:Eau}** (une surface qui ondule, transparente ; le héros y avance moins vite).",
     "Pendant le jeu, ou sur un modèle importé : nœud **{N:Matière d'un objet (3D)}** (brillant ou mat, métal, lumière propre)."]]]],
 
   ["h2", "Comment mettre une épée dans la main du personnage ?", "epee-dans-la-main"],
@@ -149,7 +149,7 @@ T["fr"] = {
 
   ["h2", "Comment faire un jeu de voiture en 3D ?", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "Le plus simple : **{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**. Elle devient le héros s'il n'y en a pas encore : joystick vers le haut = accélérer, vers le bas = freiner puis reculer, gauche / droite = tourner. La caméra se replace derrière elle.",
+    "Le plus simple : **{N:Objet}** → **{N:Modèles 3D}** → **{N:Voiture}**. Elle devient le héros s'il n'y en a pas encore : joystick vers le haut = accélérer, vers le bas = freiner puis reculer, gauche / droite = tourner. La caméra se replace derrière elle.",
     "Inspecteur : **{N:Vitesse maxi (mètres par seconde)}** et **{N:Maniabilité (%)}**. Ton propre modèle de voiture : **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Ajoute un **{N:Terrain}** à collines, des **{N:Caisse qui tombe}** et des **{N:Ballon qui rebondit}** : la voiture les pousse.",
     "Exemples à ouvrir : accueil → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
@@ -202,7 +202,7 @@ T["en"] = {
 
   ["h2", "How do I make terrain with hills?", "terrain-collines"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** panel, **{N:Objets}** tab, **{N:Formes}** family → **{N:Terrain}**: a 40 m grass terrain with hills. (It is not in the **{N:Objet}** window.)",
+    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Terrain}**: a 40 m grass terrain with hills. (Also in **{N:RESSOURCES}**, **{N:Objets}** tab.)",
     "Inspector, **{N:RELIEF}** part: **{N:Hauteur des collines (mètres)}** (0 = completely flat), **{N:Taille des collines}** (**{N:Petites}**, **{N:Moyennes}**, **{N:Grandes}**), **{N:Taille du terrain (mètres)}**. **{N:Nouvelle forme au hasard}** draws other hills.",
     "**{N:MATIÈRE}** part: **{N:Herbe}**, **{N:Sable}**, **{N:Neige}**, **{N:Terre}**… The hero, enemies and cars go up and down the hills.",
     "In the same family: **{N:Rampe}**, **{N:Escalier}**, **{N:Eau}**."]]]],
@@ -267,7 +267,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "At the start, a 3D scene has an invisible floor everywhere: you never fall, even without ground.",
     "For a game with gaps: ⚙ **{N:Scène}** → **{N:SOL}** part → **{N:Vide autour des sols}**. A hero who leaves the ground falls. **{N:Sol invisible partout}** puts the invisible floor back.",
-    "He comes back to the last **{N:Point de passage}** he touched (**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**), otherwise to his starting place.",
+    "He comes back to the last **{N:Point de passage}** he touched (**{N:Objet}** → **{N:Formes 3D}** → **{N:Point de passage}**), otherwise to his starting place.",
     "At each fall, the **{N:Quand le héros tombe}** event starts: connect it to **{N:Ajouter à Variable}** (lives, -1)."]]]],
 
   ["h2", "How do I show a score or lives (a HUD) on a 3D game?", "hud-3d"],
@@ -280,7 +280,7 @@ T["en"] = {
 
   ["h2", "How do I add a lamp, a torch or a spotlight?", "lumieres-3d"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** panel, **{N:Objets}** tab, **{N:Lumières}** family: **{N:Lampe}** (round light), **{N:Torche}** (flame), **{N:Projecteur}** (cone of light).",
+    "**{N:Objet}** → **{N:Lumières}**: **{N:Lampe}** (round light), **{N:Torche}** (flame), **{N:Projecteur}** (cone of light). Also in **{N:RESSOURCES}**, **{N:Objets}** tab.",
     "Inspector, **{N:LUMIÈRE}** part: **{N:Sorte}**, **{N:Force (%)}**, **{N:Portée (m)}**, **{N:Vacille comme une flamme}**; higher up, its **{N:Couleur}**.",
     "A light shows best at night: ⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**. A spotlight shines downward: turn it (**{N:Rotation (degrés)}**, X or Z). No more than 8 lights close to each other.",
     "During the game: **{N:Régler une lumière (3D)}** node: **{N:Allumer}**, **{N:Éteindre}**, color, strength, range, smoothly with a duration."]]]],
@@ -289,7 +289,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "Touch a shape (cube, ball, floor, ramp, terrain…): Inspector, **{N:MATIÈRE}** part: **{N:Couleur unie}**, **{N:Herbe}**, **{N:Pierre}**, **{N:Sable}**, **{N:Bois}**, **{N:Briques}**, **{N:Terre}**, **{N:Neige}**, **{N:Métal}**. **{N:Taille du motif (mètres)}** makes the pattern bigger or tighter.",
     "**{N:Brille (éclaire autour de lui)}**: for a magic ball, a crystal, a lamp.",
-    "Water is a separate object: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}** (a see-through surface with ripples; the hero moves slower in it).",
+    "Water is a separate object: **{N:Objet}** → **{N:Formes 3D}** → **{N:Eau}** (a see-through surface with ripples; the hero moves slower in it).",
     "During the game, or on an imported model: **{N:Matière d'un objet (3D)}** node (shiny or matte, metal, its own light)."]]]],
 
   ["h2", "How do I put a sword in the character's hand?", "epee-dans-la-main"],
@@ -315,7 +315,7 @@ T["en"] = {
 
   ["h2", "How do I make a 3D car game?", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "The easiest way: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**. It becomes the hero if there isn't one yet: joystick up = speed up, down = brake then reverse, left / right = steer. The camera moves back behind it.",
+    "The easiest way: **{N:Objet}** → **{N:Modèles 3D}** → **{N:Voiture}**. It becomes the hero if there isn't one yet: joystick up = speed up, down = brake then reverse, left / right = steer. The camera moves back behind it.",
     "Inspector: **{N:Vitesse maxi (mètres par seconde)}** and **{N:Maniabilité (%)}**. Your own car model: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Add a **{N:Terrain}** with hills, some **{N:Caisse qui tombe}** and **{N:Ballon qui rebondit}**: the car pushes them.",
     "Examples to open: home screen → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",

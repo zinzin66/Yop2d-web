@@ -17,7 +17,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**: круглая кнопка, как на геймпаде. Дай ей имя, например **shoot**.",
     "В **{N:Blueprint}**: **{N:Au Clic sur Objet}** (объект **shoot**) → что хочешь: **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "Чтобы стрелять, пока палец лежит на кнопке: **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0,3 секунды) → **{N:Tirer un objet}**.",
+    "Чтобы стрелять, пока палец лежит на кнопке: **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0,3 секунды) → **{N:Tirer un objet}**.",
     "Для прыжка узлы не нужны: [Прыжок кнопкой](guide:faire-sauter-bouton). Для выстрела: [Выстрелить снарядом](guide:faire-tirer)."]]]],
   ["h2", "Как сделать, чтобы герой бежал, пока держишь кнопку?", "courir"],
   ["bloc", [["ol", [
@@ -73,7 +73,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Флажок с тегом **flag**: **{N:Si objet touche Tag}** (heros, flag) → те же два **{N:Modifier Variable}**.",
     "**{N:Zone}** в самом низу уровня, с тегом **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "В 3D это уже готово: поставь **{N:Point de passage}** (панель **{N:Objets}** → **{N:Formes}**) и выбери **{N:Vide autour des sols}** в **{N:Réglages de la scène 3D}**. Упавший герой сам возвращается туда, и запускается **{N:Quand le héros tombe}**."]]]],
+    "В 3D это уже готово: поставь **{N:Point de passage}** (**{N:Objet}** → **{N:Formes 3D}**) и выбери **{N:Vide autour des sols}** в **{N:Réglages de la scène 3D}**. Упавший герой сам возвращается туда, и запускается **{N:Quand le héros tombe}**."]]]],
   ["h2", "Как сделать батут, который подбрасывает героя очень высоко?", "trampoline"],
   ["bloc", [["ul", [
     "Поставь батут, дай ему тег **trampoline** и поведение **{N:Sol / mur}**: герой на него приземляется.",

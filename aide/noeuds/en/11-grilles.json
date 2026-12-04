@@ -87,7 +87,7 @@
     {
       "nom": "Apply data (unit, weapon)",
       "schema": "<b>Inputs:</b> Object, Name in donnees.txt (e.g. Knight) &nbsp;→&nbsp; <b>Outputs:</b> Found / Not found",
-      "role": "Gives object A every value of a unit or weapon written in the donnees.txt file (Assets → Dialogues, or assets_ludexa/Textes/donnees.txt): health, attack, defense, movement, range, price… and its tags. One line is enough: “unite Knight: vie=12, attaque=5, defense=2, mouvement=4, portee=1, tags=cavalry heavy”. You rebalance the game by editing the file, without touching the nodes. Exits “Found” / “Not found”. The file can also hold “arme Sword: attaque=5”, “etat Poison: duree=3, degats=2”, “regle: spear > cavalry = 150” (an attacker tagged spear deals 150% to a target tagged cavalry, applied automatically by “Attack”) and tile heights.",
+      "role": "Gives object A every value of a unit or a weapon: a row with the same name in a data table (Object → Tools → Data tables; columns Vie (health), Attaque (attack), Défense (defense)… and a Tags column), or the donnees.txt file of a project from the old Yop2D (“unite Knight: vie=12, attaque=5, tags=cavalry heavy”). You change the game's balance by editing the table, without touching the nodes. Exits “Found” / “Not found”.",
       "exemple": "at the start of the game, for each hero: Apply data “Knight”."
     },
     {
@@ -188,7 +188,7 @@
     {
       "nom": "Choose a target",
       "schema": "<b>Inputs:</b> Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells) &nbsp;→&nbsp; <b>Outputs:</b> Target found / No target",
-      "role": "Object A looks among the objects that carry one of the requested tags for those WITHIN ITS RANGE (same shapes as “Show reachable cells”), then picks one: the closest, the one with the least or the most health, or the lowest / highest value of a statistic. “Target found” output: it becomes “the involved object” (for Attack, Go to…). “No target” output: nobody in range. Perfect for the intelligence of a monster or a turret.",
+      "role": "Object A looks among the objects that carry one of the requested tags for those WITHIN ITS RANGE (same shapes as “Show reachable cells”), then picks one: the closest, the one with the least or the most health, or the lowest / highest value of a statistic. “Target found” output: it becomes “the involved object” (for Attack, Go to…). “No target” output: nobody in range. Perfect for the intelligence of a monster or a turret. A hidden object (a template placed off screen…) is never picked.",
       "exemple": "a monster: “Choose a target” (tag “hero”, the closest, range =monster.range), then “Attack” on “Target found”."
     },
     {

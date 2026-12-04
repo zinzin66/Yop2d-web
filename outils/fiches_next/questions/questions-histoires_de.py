@@ -37,12 +37,14 @@ T = {
   ["bloc", [["ul", [
     "Knopf **{N:Objet}** → **{N:Outils}** → **{N:Style des dialogues}**. Du kannst ihn auch aus der Liste **Wer spricht** eines Knotens öffnen: **{N:Style des dialogues…}**.",
     "Wähle einen fertigen Stil: **{N:Romance}**, **{N:Moderne}**, **{N:Hologramme}**, **{N:Manga}**, **{N:Horreur}**, **{N:Médiéval}** oder **{N:Pixel}**.",
-    "Stell auch die **{N:Place de la boîte}** ein (**{N:En bas}**, **{N:En haut}**, an einer Seite oder **{N:Grand récit}**), die Geschwindigkeit der Buchstaben, die kleinen Pieptöne der Stimme… und tippe dann auf **{N:Valider}**."]]]],
+    "Stell auch die **{N:Place de la boîte}** ein (**{N:En bas}**, **{N:En haut}**, an einer Seite oder **{N:Grand récit}**), die Geschwindigkeit der Buchstaben, die kleinen Pieptöne der Stimme… und tippe dann auf **{N:Valider}**.",
+    "Weiter unten im selben Fenster: **{N:Mode SMS (téléphone)}** (Größe, Farben der Blasen), **{N:Bandeau « Succès débloqué ! »}** (Platz, Dauer, Farbe) und **{N:Écran titre de l'histoire}** (Größe und Farbe des Titels)."]]]],
   ["h2", "Wie mache ich ein Gespräch, das wie SMS aussieht?", "conversation-sms"],
   ["bloc", [["ul", [
     "Knoten **{N:Mode SMS (conversation sur téléphone)}**: Wähle „SMS einschalten (Chat)“ und die Person, die dir schreibt (ihr Name und ihr Foto erscheinen oben auf dem Handy).",
     "Danach wird jedes **{N:Dire une phrase}** zu einer SMS-Blase, und die Antworten von **{N:Poser un choix}** werden unten auf dem Handy gewählt. Der **{N:Narrateur (personne ne parle)}** schreibt eine kleine Zeile in die Mitte („Gestern Abend, 22:14“).",
-    "Um zum normalen Dialogfeld zurückzukehren: derselbe Knoten mit „Zurück zum Dialogfeld“."]]]],
+    "Um zum normalen Dialogfeld zurückzukehren: derselbe Knoten mit „Zurück zum Dialogfeld“.",
+    "Das Aussehen des Telefons (Textgröße, Farben der Blasen) stellst du in **{N:Style des dialogues}** ein, Teil **{N:Mode SMS (téléphone)}**."]]]],
   ["h2", "Wie schreibe ich meine Geschichte in mehreren Sprachen?", "histoire-langues"],
   ["bloc", [["ul", [
     "**Am einfachsten**: Füge in **Der Satz** eine Zeile pro Sprache hinzu, mit ihrem Kürzel in eckigen Klammern (`[en] Hello!`). Sieh dir [Einen Text in mehreren Sprachen schreiben](guide:faire-langues) an.",
@@ -55,9 +57,9 @@ T = {
     "Die Herzen werden mit dem Spielstand gespeichert. Um sie zu verstecken: Nimm das Häkchen bei **{N:Cœurs d'amitié en haut à gauche}** in **{N:Style des dialogues}** weg."]]]],
   ["h2", "Wie schalte ich einen Erfolg frei?", "succes"],
   ["bloc", [["ul", [
-    "Knoten **{N:Débloquer un succès}**: Schreib den Namen des Erfolgs und wähle ein Bild (leer = ein Stern). Ein Banner **{N:Succès débloqué !}** gleitet oben auf den Bildschirm.",
-    "Das Banner erscheint jedes Mal, wenn der Knoten läuft: Setz ihn dorthin, wo der Spieler nur einmal hinkommt (das Ende eines geheimen Zweigs, nach **{N:Terminer l'histoire}**…).",
-    "Yop2D Next zeigt noch keine Liste aller gewonnenen Erfolge: Im Moment sieht der Spieler das Banner."]]]],
+    "Knoten **{N:Débloquer un succès}**: Schreib den Namen des Erfolgs, eine Beschreibung und einen Hinweis (wenn du willst), und wähle ein Bild (leer = ein Stern). Ein Banner **{N:Succès débloqué !}** gleitet oben auf den Bildschirm.",
+    "Im veröffentlichten Spiel erscheint das Banner **nur einmal** pro Erfolg. Wenn du mit **{N:Jouer}** testest, erscheint es jedes Mal, damit du es siehst.",
+    "Die Liste aller Erfolge steht in **{N:Fins et galerie}** (Titelbildschirm), Teil **{N:Succès}** (zum Beispiel 1 / 4): Ein gewonnener Erfolg zeigt seine Beschreibung, ein noch nicht gewonnener zeigt „? ? ?“ und seinen Hinweis."]]]],
   ["tip", "Alle diese Knoten sind im **Blueprint**, Kategorie **{N:Histoire et dialogues}**. Um eine fertige Geschichte auszuprobieren, öffne in Yop2D Next die Anleitung „Meine erste Geschichte“."]
  ]
 }

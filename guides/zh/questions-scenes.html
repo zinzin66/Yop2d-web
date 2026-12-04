@@ -49,7 +49,7 @@
 </div>
 <h2 id="bouton-rejouer">怎样做一个“重玩”按钮？</h2>
 <div class="method">
-<ul><li>加一个按钮（<strong>对象</strong> → <strong>交互</strong> → <strong>带文字的按钮</strong>），叫做 <strong>replay</strong>。Blueprint：<strong>点击对象时</strong>（对象 <strong>replay</strong>）→ <strong>修改变量</strong>（变量 <strong>score</strong>，值 <strong>0</strong>）→ <strong>重新开始场景</strong>。</li><li><strong>重新开始场景</strong> 会把对象放回原处，但<strong>不会</strong>重置<strong>游戏的变量</strong>（分数、生命……）：要像上面那样，先自己把它们重置。</li><li>如果按钮在暂停菜单里，先放 <strong>继续游戏</strong>：不然场景重新开始了……却还是暂停着。</li><li>想从第一关重新玩：用 <strong>切换场景</strong>（场景 <strong>Level1</strong>），不用 <strong>重新开始场景</strong>。</li></ul>
+<ul><li>加一个按钮（<strong>对象</strong> → <strong>交互</strong> → <strong>带文字的按钮</strong>），叫做 <strong>replay</strong>。Blueprint：<strong>点击对象时</strong>（对象 <strong>replay</strong>）→ <strong>修改变量</strong>（变量 <strong>score</strong>，值 <strong>0</strong>）→ <strong>重新开始场景</strong>。</li><li><strong>重新开始场景</strong> 会把对象放回原处，但<strong>不会</strong>重置<strong>游戏的变量</strong>（分数、生命……）：要像上面那样，先自己把它们重置。</li><li>在暂停菜单里，不用先放 <strong>继续游戏</strong>：<strong>重新开始场景</strong> 和 <strong>切换场景</strong> 会自己取消暂停，并把游戏速度恢复正常。</li><li>想从第一关重新玩：用 <strong>切换场景</strong>（场景 <strong>Level1</strong>），不用 <strong>重新开始场景</strong>。</li></ul>
 </div>
 <h2 id="bouton-quitter">怎样做一个“退出”按钮？</h2>
 <div class="method">
@@ -86,7 +86,7 @@
 </div>
 <h2 id="griser-bouton">怎样让按钮变灰（暂时不能用）？</h2>
 <div class="method">
-<ul><li>用 <strong>启用 / 禁用元素</strong> 节点：对象 <strong>buy</strong>，元素变成 <strong>禁用（变灰）</strong>。<strong>启用</strong> 让它重新能用，<strong>与现在相反</strong> 来回切换。</li><li>例如：<strong>当变量改变时</strong>（<strong>coins</strong>）→ <strong>如果变量…</strong>（<strong>coins</strong> 小于 <strong>10</strong>）→ 是：变灰；否：能用。</li><li>一开始就是灰的：<strong>设置和样式…</strong> → <strong>禁用（变灰，不响应）</strong>。<strong>带文字的按钮</strong> 还可以有一张 <strong>禁用时的图片</strong>。</li><li>小心：变灰以后，它不会再播放声音或振动，但 <strong>点击对象时</strong> 还是会开始。在点击的那条链里要保留检查金币的节点。</li></ul>
+<ul><li>用 <strong>启用 / 禁用元素</strong> 节点：对象 <strong>buy</strong>，元素变成 <strong>禁用（变灰）</strong>。<strong>启用</strong> 让它重新能用，<strong>与现在相反</strong> 来回切换。</li><li>例如：<strong>当变量改变时</strong>（<strong>coins</strong>）→ <strong>如果变量…</strong>（<strong>coins</strong> 小于 <strong>10</strong>）→ 是：变灰；否：能用。</li><li>一开始就是灰的：<strong>设置和样式…</strong> → <strong>禁用（变灰，不响应）</strong>。<strong>带文字的按钮</strong> 还可以有一张 <strong>禁用时的图片</strong>。</li><li>变灰以后，它完全不会反应：没有声音，没有振动，<strong>点击对象时</strong>（和其他触摸事件一样）也不会开始。</li></ul>
 </div>
 <h2 id="fenetre-alerte">怎样显示一个消息窗口（提示）？想要“是 / 否”呢？</h2>
 <div class="method">
@@ -98,7 +98,7 @@
 </div>
 <h2 id="ralenti">怎样让时间变慢（慢动作）？</h2>
 <div class="method">
-<ul><li>用 <strong>游戏速度（慢动作）</strong> 节点：<strong>0.5</strong> = 慢一半，<strong>1</strong> = 正常，<strong>2</strong> = 快一倍。</li><li>例如：<strong>游戏速度（慢动作）</strong>（<strong>0.3</strong>）→ <strong>等待</strong>（<strong>1</strong>）→ <strong>游戏速度（慢动作）</strong>（<strong>1</strong>）。</li><li>之后一定要把它设回 <strong>1</strong>：这个速度会一直保持到游戏结束，换场景也不变。</li><li>想要很短的一下停顿（一击、爆炸）：用 <strong>打击停顿</strong>，例如 <strong>0.06</strong> 秒。游戏会自己恢复速度。</li></ul>
+<ul><li>用 <strong>游戏速度（慢动作）</strong> 节点：<strong>0.5</strong> = 慢一半，<strong>1</strong> = 正常，<strong>2</strong> = 快一倍。</li><li>例如：<strong>游戏速度（慢动作）</strong>（<strong>0.3</strong>）→ <strong>等待</strong>（<strong>1</strong>）→ <strong>游戏速度（慢动作）</strong>（<strong>1</strong>）。</li><li>之后把它设回 <strong>1</strong>：速度会一直保持，直到你改它。<strong>切换场景</strong> 和 <strong>重新开始场景</strong> 也会把它设回 <strong>1</strong>。</li><li>想要很短的一下停顿（一击、爆炸）：用 <strong>打击停顿</strong>，例如 <strong>0.06</strong> 秒。游戏会自己恢复速度。</li></ul>
 </div>
 <h2 id="ecran-demarrage">怎样改变游戏的启动画面？</h2>
 <div class="method">

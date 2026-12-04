@@ -29,7 +29,7 @@ T8["fr"] = {
    ["h2", "Comment ajouter un objet dans la scène ?"],
    ["bloc", [["ul", [
     "Bouton **{N:Objet}** (icône **+**) en haut de l'éditeur.",
-    "Choisis une catégorie : **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. Dans une scène 3D, il y a aussi **{N:Formes 3D}** et **{N:Modèles 3D}**.",
+    "Choisis une catégorie : **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. Dans une scène 3D, il y a aussi **{N:Formes 3D}**, **{N:Modèles 3D}** et **{N:Lumières}** (terrain, eau, voiture, lampes…).",
     "Tu peux aussi écrire un mot dans la recherche (bouton, joystick, texte…). Touche l'objet, puis **{N:Ajouter}**.",
     "Les derniers objets ajoutés sont dans **{N:Récents}**. Touche ☆ pour mettre un objet dans **{N:Favoris}**."]]]],
    ["h2", "Où sont les outils (musique, bruitages, tableaux, animations…) ?"],
@@ -214,7 +214,7 @@ T8["fr"] = {
    ["h2", "Les réglages et les cases en plus"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}** : selon le choix, **{N:Commandes}** (joystick ou boutons), **{N:Vitesse}**, **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}** : **{N:Une échelle}**, **{N:Ramassable}** ; pour un sol, aussi **{N:Traversable par dessous}** et **{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}** : **{N:Une échelle}** ; pour un sol, aussi **{N:Traversable par dessous}** et **{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}** : la partie de l'objet qui se cogne (utile si ton héros reste coincé)."]]]],
    ["h2", "En 3D"],
    ["p", "Touche l'objet. Dans l'Inspecteur, partie **{N:Comportement}**, ligne **{N:Comment il bouge}** : **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],
@@ -280,7 +280,7 @@ T8["en"] = {
    ["h2", "How do I add an object to the scene?"],
    ["bloc", [["ul", [
     "The **{N:Objet}** button (**+** icon) at the top of the editor.",
-    "Pick a category: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. In a 3D scene there are also **{N:Formes 3D}** and **{N:Modèles 3D}**.",
+    "Pick a category: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. In a 3D scene there are also **{N:Formes 3D}**, **{N:Modèles 3D}** and **{N:Lumières}** (terrain, water, car, lamps…).",
     "You can also type a word in the search (button, joystick, text…). Tap the object, then **{N:Ajouter}**.",
     "The last objects you added are in **{N:Récents}**. Tap ☆ to put an object in **{N:Favoris}**."]]]],
    ["h2", "Where are the tools (music, sound effects, tables, animations…)?"],
@@ -465,7 +465,7 @@ T8["en"] = {
    ["h2", "The settings and the extra boxes"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: depending on the choice, **{N:Commandes}** (joystick or buttons), **{N:Vitesse}**, **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**, **{N:Ramassable}**; for a ground, also **{N:Traversable par dessous}** and **{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**; for a ground, also **{N:Traversable par dessous}** and **{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: the part of the object that bumps into things (useful if your hero gets stuck)."]]]],
    ["h2", "In 3D"],
    ["p", "Tap the object. In the Inspector, **{N:Comportement}** part, **{N:Comment il bouge}** line: **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],

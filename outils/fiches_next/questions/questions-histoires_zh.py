@@ -38,12 +38,14 @@ T = {
   ["bloc", [["ul", [
    "**{N:Objet}** 按钮 → **{N:Outils}** → **{N:Style des dialogues}**。你也可以在节点的 **谁说话** 列表里打开它：**{N:Style des dialogues…}**。",
    "选一个做好的样式：**{N:Romance}**、**{N:Moderne}**、**{N:Hologramme}**、**{N:Manga}**、**{N:Horreur}**、**{N:Médiéval}** 或 **{N:Pixel}**。",
-   "还可以设置 **{N:Place de la boîte}**（**{N:En bas}**、**{N:En haut}**、在一边，或者 **{N:Grand récit}**）、字出现的速度、小小的说话哔哔声……然后点 **{N:Valider}**。"]]]],
+   "还可以设置 **{N:Place de la boîte}**（**{N:En bas}**、**{N:En haut}**、在一边，或者 **{N:Grand récit}**）、字出现的速度、小小的说话哔哔声……然后点 **{N:Valider}**。",
+   "同一个窗口再往下：**{N:Mode SMS (téléphone)}**（大小、气泡颜色）、**{N:Bandeau « Succès débloqué ! »}**（位置、时长、颜色）和 **{N:Écran titre de l'histoire}**（标题的大小和颜色）。"]]]],
   ["h2", "怎样做一段像手机短信一样的对话？", "conversation-sms"],
   ["bloc", [["ul", [
    "**{N:Mode SMS (conversation sur téléphone)}** 节点：选“打开短信（聊天）”，再选给你发消息的人（他的名字和照片会出现在手机顶部）。",
    "之后，每个 **{N:Dire une phrase}** 都会变成一个短信气泡，**{N:Poser un choix}** 的回答会在手机下方选择。**{N:Narrateur (personne ne parle)}** 会在中间写一行小字（“昨晚，22:14”）。",
-   "要回到平常的对话框：用同一个节点，选“回到对话框”。"]]]],
+   "要回到平常的对话框：用同一个节点，选“回到对话框”。",
+   "手机的样子（文字大小、气泡颜色）在 **{N:Style des dialogues}** 的 **{N:Mode SMS (téléphone)}** 部分设置。"]]]],
   ["h2", "怎样用多种语言写我的故事？", "histoire-langues"],
   ["bloc", [["ul", [
    "**最简单的方法**：在 **台词** 里，每种语言写一行，前面加上方括号里的语言代码（`[en] Hello!`）。请看 [用多种语言写文字](guide:faire-langues)。",
@@ -56,9 +58,9 @@ T = {
    "爱心会和存档一起保存。要把它们藏起来：在 **{N:Style des dialogues}** 里取消勾选 **{N:Cœurs d'amitié en haut à gauche}**。"]]]],
   ["h2", "怎样解锁一个成就？", "succes"],
   ["bloc", [["ul", [
-   "**{N:Débloquer un succès}** 节点：写下成就的名字，选一张图片（空着 = 一颗星星）。屏幕顶部会滑出一条 **{N:Succès débloqué !}** 横幅。",
-   "节点每运行一次，横幅就会出现一次：把它放在玩家只会经过一次的地方（秘密分支的最后、**{N:Terminer l'histoire}** 之后……）。",
-   "Yop2D Next 还不能显示所有已获得成就的列表：现在玩家只会看到横幅。"]]]],
+   "**{N:Débloquer un succès}** 节点：写下成就的名字、一段说明和一个提示（想写的话），再选一张图片（空着 = 一颗星星）。屏幕顶部会滑出一条 **{N:Succès débloqué !}** 横幅。",
+   "在发布的游戏里，每个成就的横幅**只出现一次**。你用 **{N:Jouer}** 试玩时，它每次都会出现，方便你看到。",
+   "所有成就的列表在 **{N:Fins et galerie}**（标题画面）的 **{N:Succès}** 部分（例如 1 / 4）：已获得的成就会显示说明，还没获得的显示“? ? ?”和提示。"]]]],
   ["tip", "这些节点都在 **Blueprint** 里，**{N:Histoire et dialogues}** 类别中。想试试一个做好的故事，就在 Yop2D Next 里打开“我的第一个故事”引导。"]
  ]
 }

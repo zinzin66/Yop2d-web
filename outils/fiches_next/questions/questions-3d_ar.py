@@ -30,7 +30,7 @@ T = {
    ["tip", "كل شيء صلب: يمشي البطل عليه ويصعد المنحدرات والدرج."]]],
   ["h2", "كيف أصنع أرضًا فيها تلال؟", "terrain-collines"],
   ["bloc", [["ul", [
-   "لوحة **{N:RESSOURCES}**، تبويب **{N:Objets}**، عائلة **{N:Formes}** ← **{N:Terrain}**: أرض عشب بطول 40 م فيها تلال. (ليست في نافذة **{N:Objet}**.)",
+   "**{N:Objet}** ← **{N:Formes 3D}** ← **{N:Terrain}**: أرض عشب بطول 40 م فيها تلال. (وموجودة أيضًا في **{N:RESSOURCES}**، تبويب **{N:Objets}**.)",
    "المفتش، جزء **{N:RELIEF}**: **{N:Hauteur des collines (mètres)}** (‏0 = مستوية تمامًا)، **{N:Taille des collines}** (**{N:Petites}**، **{N:Moyennes}**، **{N:Grandes}**)، **{N:Taille du terrain (mètres)}**. **{N:Nouvelle forme au hasard}** يرسم تلالًا أخرى.",
    "جزء **{N:MATIÈRE}**: **{N:Herbe}**، **{N:Sable}**، **{N:Neige}**، **{N:Terre}**… البطل والأعداء والسيارات يصعدون التلال وينزلون.",
    "في العائلة نفسها: **{N:Rampe}**، **{N:Escalier}**، **{N:Eau}**."]]]],
@@ -86,7 +86,7 @@ T = {
   ["bloc", [["ul", [
    "في البداية، للمشهد الثلاثي الأبعاد أرضية خفية في كل مكان: لا تسقط أبدًا، حتى بلا أرض.",
    "للعبة فيها فجوات: ⚙ **{N:Scène}** ← جزء **{N:SOL}** ← **{N:Vide autour des sols}**. البطل الذي يخرج من الأرض يسقط. **{N:Sol invisible partout}** يعيد الأرضية الخفية.",
-   "يعود إلى آخر **{N:Point de passage}** لمسه (**{N:RESSOURCES}** ← **{N:Objets}** ← **{N:Formes}** ← **{N:Point de passage}**)، وإلا إلى مكان بدايته.",
+   "يعود إلى آخر **{N:Point de passage}** لمسه (**{N:Objet}** ← **{N:Formes 3D}** ← **{N:Point de passage}**)، وإلا إلى مكان بدايته.",
    "في كل سقطة، يبدأ حدث **{N:Quand le héros tombe}**: صِله بـ **{N:Ajouter à Variable}** (lives، ‎-1)."]]]],
   ["h2", "كيف أعرض النقاط أو الحيوات (HUD) في لعبة ثلاثية الأبعاد؟", "hud-3d"],
   ["bloc", [["ol", [
@@ -97,7 +97,7 @@ T = {
    ["tip", "شريط صحة فوق شخصية ثلاثية الأبعاد، بلا HUD: المفتش، جزء **{N:Vie}**، **{N:Au-dessus de lui (pendant le jeu)}** ← **{N:Barre de vie}**."]]],
   ["h2", "كيف أضيف مصباحًا أو شعلة أو كشّافًا؟", "lumieres-3d"],
   ["bloc", [["ul", [
-   "لوحة **{N:RESSOURCES}**، تبويب **{N:Objets}**، عائلة **{N:Lumières}**: **{N:Lampe}** (ضوء مستدير)، **{N:Torche}** (لهب)، **{N:Projecteur}** (مخروط ضوء).",
+   "**{N:Objet}** ← **{N:Lumières}**: **{N:Lampe}** (ضوء مستدير)، **{N:Torche}** (لهب)، **{N:Projecteur}** (مخروط ضوء). وموجودة أيضًا في **{N:RESSOURCES}**، تبويب **{N:Objets}**.",
    "المفتش، جزء **{N:LUMIÈRE}**: **{N:Sorte}**، **{N:Force (%)}**، **{N:Portée (m)}**، **{N:Vacille comme une flamme}**؛ وأعلى منه، **{N:Couleur}**.",
    "الضوء يظهر أفضل في الليل: ⚙ **{N:Scène}** ← **{N:MOMENT DE LA JOURNÉE}** ← **{N:Nuit}**. الكشّاف يضيء نحو الأسفل: أدِره (**{N:Rotation (degrés)}**، X أو Z). لا أكثر من 8 أضواء قريبة من بعضها.",
    "أثناء اللعب: عقدة **{N:Régler une lumière (3D)}**: **{N:Allumer}**، **{N:Éteindre}**، اللون، القوة، المدى، بهدوء مع مدة."]]]],
@@ -105,7 +105,7 @@ T = {
   ["bloc", [["ul", [
    "المس شكلًا (مكعب، كرة، أرضية، منحدر، أرض…): المفتش، جزء **{N:MATIÈRE}**: **{N:Couleur unie}**، **{N:Herbe}**، **{N:Pierre}**، **{N:Sable}**، **{N:Bois}**، **{N:Briques}**، **{N:Terre}**، **{N:Neige}**، **{N:Métal}**. **{N:Taille du motif (mètres)}** يكبّر النقش أو يصغّره.",
    "**{N:Brille (éclaire autour de lui)}**: لكرة سحرية، أو بلّورة، أو مصباح.",
-   "الماء كائن منفصل: **{N:RESSOURCES}** ← **{N:Objets}** ← **{N:Formes}** ← **{N:Eau}** (سطح شفاف فيه تموّجات؛ يتحرك البطل فيه أبطأ).",
+   "الماء كائن منفصل: **{N:Objet}** ← **{N:Formes 3D}** ← **{N:Eau}** (سطح شفاف فيه تموّجات؛ يتحرك البطل فيه أبطأ).",
    "أثناء اللعب، أو على نموذج مستورد: عقدة **{N:Matière d'un objet (3D)}** (لامع أو مطفأ، معدن، ضوؤه الخاص)."]]]],
   ["h2", "كيف أضع سيفًا في يد الشخصية؟", "epee-dans-la-main"],
   ["bloc", [["ol", [
@@ -127,7 +127,7 @@ T = {
    "ضعهما بعد **{N:À chaque image}** لتتحقق طوال الوقت (حارس يطلق الإنذار). كل الكائنات حوله: **{N:Pour chaque objet proche (3D)}**."]]]],
   ["h2", "كيف أصنع لعبة سيارات ثلاثية الأبعاد؟", "jeu-de-voiture"],
   ["bloc", [["ul", [
-   "الطريقة الأسهل: **{N:RESSOURCES}** ← **{N:Objets}** ← **{N:Personnages}** ← **{N:Voiture}**. تصبح البطل إن لم يكن هناك بطل بعد: عصا التحكم إلى الأعلى = تسريع، إلى الأسفل = فرملة ثم رجوع، يسار / يمين = توجيه. تعود الكاميرا خلفها.",
+   "الطريقة الأسهل: **{N:Objet}** ← **{N:Modèles 3D}** ← **{N:Voiture}**. تصبح البطل إن لم يكن هناك بطل بعد: عصا التحكم إلى الأعلى = تسريع، إلى الأسفل = فرملة ثم رجوع، يسار / يمين = توجيه. تعود الكاميرا خلفها.",
    "المفتش: **{N:Vitesse maxi (mètres par seconde)}** و**{N:Maniabilité (%)}**. نموذج سيارتك الخاص: **{N:Comment il bouge}** ← **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
    "أضف **{N:Terrain}** فيه تلال، وبعض **{N:Caisse qui tombe}** و**{N:Ballon qui rebondit}**: تدفعها السيارة.",
    "أمثلة لتفتحها: شاشة البداية ← **{N:Exemples de jeux}** ← **{N:Slalom en voiture}**، **{N:Course dans les collines}**.",

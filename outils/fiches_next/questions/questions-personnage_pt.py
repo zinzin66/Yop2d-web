@@ -17,7 +17,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**: um botão redondo, como em um controle de videogame. Dê um nome a ele, por exemplo **shoot**.",
     "No **{N:Blueprint}**: **{N:Au Clic sur Objet}** (Objeto **shoot**) → o que você quiser: **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "Para continuar atirando enquanto o dedo fica no botão: **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0,3 segundo) → **{N:Tirer un objet}**.",
+    "Para continuar atirando enquanto o dedo fica no botão: **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0,3 segundo) → **{N:Tirer un objet}**.",
     "Para pular, nenhum nó é preciso: [Pular com um botão](guide:faire-sauter-bouton). Para atirar: [Atirar um projétil](guide:faire-tirer)."]]]],
   ["h2", "Como faço o herói correr enquanto um botão está apertado?", "courir"],
   ["bloc", [["ol", [
@@ -73,7 +73,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Uma bandeira com a tag **flag**: **{N:Si objet touche Tag}** (heros, flag) → os mesmos dois **{N:Modifier Variable}**.",
     "Uma **{N:Zone}** bem embaixo da fase, com a tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "Em 3D, já vem pronto: coloque um **{N:Point de passage}** (painel **{N:Objets}** → **{N:Formes}**) e escolha **{N:Vide autour des sols}** em **{N:Réglages de la scène 3D}**. Um herói que cai volta para lá sozinho, e **{N:Quand le héros tombe}** começa."]]]],
+    "Em 3D, já vem pronto: coloque um **{N:Point de passage}** (**{N:Objet}** → **{N:Formes 3D}**) e escolha **{N:Vide autour des sols}** em **{N:Réglages de la scène 3D}**. Um herói que cai volta para lá sozinho, e **{N:Quand le héros tombe}** começa."]]]],
   ["h2", "Como faço um trampolim que manda o herói bem alto?", "trampoline"],
   ["bloc", [["ul", [
     "Coloque o trampolim, dê a ele a tag **trampoline** e o comportamento **{N:Sol / mur}**: o herói cai em cima dele.",

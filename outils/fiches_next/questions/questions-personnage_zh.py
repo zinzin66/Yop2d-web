@@ -17,7 +17,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**：一个圆按钮，就像手柄上的一样。给它起个名字，比如 **shoot**。",
     "在 **{N:Blueprint}** 里：**{N:Au Clic sur Objet}**（对象 **shoot**）→ 你想做的事：**{N:Tirer un objet}**、**{N:Jouer un son}**……",
-    "想让手指按着就一直射击：**{N:Maintenu sur Objet}** → **{N:Cooldown}**（0.3 秒）→ **{N:Tirer un objet}**。",
+    "想让手指按着就一直射击：**{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}**（0.3 秒）→ **{N:Tirer un objet}**。",
     "跳跃不需要节点：[用按钮跳跃](guide:faire-sauter-bouton)。射击：[发射子弹](guide:faire-tirer)。"]]]],
   ["h2", "怎样让主角在按住按钮时奔跑？", "courir"],
   ["bloc", [["ol", [
@@ -73,7 +73,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}**（posx，`=heros.x`）→ **{N:Modifier Variable}**（posy，`=heros.y`）。",
     "一面带 **flag** 标签的旗子：**{N:Si objet touche Tag}**（heros，flag）→ 同样的两个 **{N:Modifier Variable}**。",
     "在关卡最下面放一个 **{N:Zone}**，带 **void** 标签：**{N:Si objet touche Tag}**（heros，void）→ **{N:Déplacer Objet}**（heros，X `=posx`，Y `=posy`）。",
-    "在 3D 里已经做好了：放一个 **{N:Point de passage}**（**{N:Objets}** 面板 → **{N:Formes}**），然后在 **{N:Réglages de la scène 3D}** 里选 **{N:Vide autour des sols}**。主角掉下去会自己回到那里，并且会启动 **{N:Quand le héros tombe}**。"]]]],
+    "在 3D 里已经做好了：放一个 **{N:Point de passage}**（**{N:Objet}** → **{N:Formes 3D}**），然后在 **{N:Réglages de la scène 3D}** 里选 **{N:Vide autour des sols}**。主角掉下去会自己回到那里，并且会启动 **{N:Quand le héros tombe}**。"]]]],
   ["h2", "怎样做一个把主角弹得很高的蹦床？", "trampoline"],
   ["bloc", [["ul", [
     "放好蹦床，给它 **trampoline** 标签和 **{N:Sol / mur}** 行为：主角会落在上面。",

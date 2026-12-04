@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "Zieh deinen Finger vom **rechten Kreis** eines Knotens (seinem Ausgang) zum Kreis **{N:Entrer}** links am nächsten Knoten. Ein Kabel erscheint: Der 2. Knoten läuft nach dem 1.",
    "Ein Ausgang hat **nur ein Kabel**: Wenn du ihn woanders anschließt, verschwindet das alte Kabel. Um mehrere Dinge zu tun, setz die Knoten hintereinander oder nimm **{N:Séquence}**.",
-   "Um ein Kabel durchzuschneiden: Pack sein Ende auf der Seite von **{N:Entrer}** und lass es an einer leeren Stelle los. Wenn sich die Liste **{N:Et ensuite ?}** öffnet, schließ sie mit ✕.",
+   "Um ein Kabel durchzuschneiden: Zieh sein Ende aus dem Kreis **{N:Entrer}**, in dem es steckt, und lass es an einer leeren Stelle los. Die Meldung **{N:Fil coupé}** erscheint.",
    "Ein Knoten, den kein Kabel mit einem Ereignis (wie **{N:Au Démarrage}**) verbindet, läuft nie."]]]],
 
   ["h2", "Warum stehen manche Knoten unter „{N:Nœuds 3D seulement}“?", "noeuds-3d"],
@@ -84,10 +84,10 @@ T = {
    "Der Knoten folgt dem Ausgang des ersten passenden Falls: 1 = Schwert, 2 = Bogen, 3 = Zauberstab. Wenn kein Fall passt, folgt er **{N:Aucun}**.",
    "Danach geht es über seinen letzten Ausgang („Danach“) weiter, egal welcher Fall es war."]]]],
 
-  ["h2", "Wofür ist „{N:Cooldown}“ (damit sich etwas nicht zu schnell wiederholt)?", "cooldown"],
+  ["h2", "Wofür ist „{N:Pas plus d'une fois toutes les…}“ (damit sich etwas nicht zu schnell wiederholt)?", "cooldown"],
   ["bloc", [["ul", [
    "Er lässt eine Aktion **höchstens einmal** pro Wartezeit (in Sekunden) durch. Perfekt für einen Schuss oder einen Sprung, den man nicht dauernd drücken soll.",
-   "Beispiel: **{N:Au Clic sur Objet}** (Feuerknopf) → **{N:Cooldown}** 0.5 → Ausgang **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Beispiel: **{N:Au Clic sur Objet}** (Feuerknopf) → **{N:Pas plus d'une fois toutes les…}** 0.5 → Ausgang **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Zu früh? Der Knoten folgt dem anderen Ausgang („Noch nicht“): Lass ihn leer oder spiel einen kleinen Ton.",
    "Wenn du ein Objekt in **{N:①  Sur quoi ?}** wählst, hat jedes Objekt seine eigene Wartezeit (jeder Gegner schießt in seinem eigenen Takt). Sieh dir auch [Schießen](guide:faire-tirer) an."]]]],
 

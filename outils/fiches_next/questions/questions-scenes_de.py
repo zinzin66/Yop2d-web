@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "Füge einen Knopf hinzu (**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**) mit dem Namen **nochmal**. Blueprint: **{N:Au Clic sur Objet}** (Objekt **nochmal**) → **{N:Modifier Variable}** (Variable **score**, Wert **0**) → **{N:Recommencer la scène}**.",
    "**{N:Recommencer la scène}** stellt die Objekte wieder an ihren Platz, aber **nicht die Spielvariablen** (Punktestand, Leben…): Setz sie vorher selbst zurück, wie oben.",
-   "Wenn der Knopf in einem Pausenmenü ist, kommt **{N:Reprendre le jeu}** zuerst: Sonst startet die Szene neu… und ist immer noch pausiert.",
+   "In einem Pausenmenü brauchst du vorher kein **{N:Reprendre le jeu}**: **{N:Recommencer la scène}** und **{N:Changer de scène}** heben die Pause von selbst auf und stellen das Spieltempo wieder normal.",
    "Um ab dem ersten Level neu zu spielen: **{N:Changer de scène}** (Szene **Level1**) statt **{N:Recommencer la scène}**."]]]],
 
   ["h2", "Wie mache ich einen „Beenden“-Knopf?", "bouton-quitter"],
@@ -85,7 +85,7 @@ T = {
    "Der Knoten **{N:Activer / désactiver un élément}**: Objekt **kaufen**, Das Element wird **{N:Désactiver (grisé)}**. **{N:Activer}** macht es wieder benutzbar, **{N:L'inverse de maintenant}** schaltet es um.",
    "Beispiel: **{N:Quand Variable Change}** (**muenzen**) → **{N:Si une variable…}** (**muenzen** ist kleiner als **10**) → Wahr: ausschalten; Falsch: einschalten.",
    "Grau von Anfang an: **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. Eine **{N:Bouton avec texte}** kann auch ein eigenes Bild dafür haben: **{N:Image quand il est désactivé}**.",
-   "Achtung: Wenn er grau ist, spielt er sein Geräusch und seine Vibration nicht mehr, aber **{N:Au Clic sur Objet}** startet trotzdem. Lass die Prüfung der Münzen in der Klick-Kette."]]]],
+   "Wenn er grau ist, reagiert er gar nicht mehr: kein Geräusch, keine Vibration, und **{N:Au Clic sur Objet}** (wie die anderen Berührungs-Ereignisse) startet nicht."]]]],
 
   ["h2", "Wie zeige ich ein Meldungsfenster (Warnung)? Und für Ja / Nein?", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -103,7 +103,7 @@ T = {
   ["bloc", [["ul", [
    "Der Knoten **{N:Vitesse du jeu (ralenti)}**: **0.5** = halb so schnell, **1** = normal, **2** = doppelt so schnell.",
    "Beispiel: **{N:Vitesse du jeu (ralenti)}** (**0.3**) → **{N:Attendre}** (**1**) → **{N:Vitesse du jeu (ralenti)}** (**1**).",
-   "Stell sie danach immer wieder auf **1**: Die Geschwindigkeit bleibt bis zum Ende des Spiels, auch nach einem Szenenwechsel.",
+   "Stell sie danach wieder auf **1**: Die Geschwindigkeit bleibt, bis du sie änderst. **{N:Changer de scène}** und **{N:Recommencer la scène}** stellen sie auch wieder auf **1**.",
    "Für einen ganz kurzen Treffer (ein Schlag, eine Explosion): **{N:Arrêt sur image (impact)}**, zum Beispiel **0.06** Sekunden. Das Spiel bekommt seine Geschwindigkeit von selbst zurück."]]]],
 
   ["h2", "Wie ändere ich den Startbildschirm des Spiels?", "ecran-demarrage"],

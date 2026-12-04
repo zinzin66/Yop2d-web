@@ -77,7 +77,7 @@ T = {
    "敌人的路线：**{N:Objet}** → **{N:Outils}** → **{N:Créer un parcours}**，名叫 **road**（请看上面的“沿着一条路线走”）。",
    "屏幕外面放两个模板，取消勾选 **{N:Visible en jeu}**：**enemy**（标签 **enemy**）和 **bullet**（标签 **bullet**）。",
    "一波一波的敌人：**{N:Au Démarrage}** → **{N:Répéter}**（每 2 秒）→ **{N:Générer un clone (Spawner)}**（对象 A 和 **{N:Objet B}** = **enemy**）→ **{N:Suivre le parcours}**（相关的对象 = 复制出来的那个，**road**）。“到达终点”出口 → **{N:Ajouter à Variable}**（**lives**，**-1**）→ **{N:Détruire Objet}**（相关的对象）。",
-   "一座塔：**{N:Au Démarrage}** → **{N:Répéter}**（每 1 秒）→ **{N:Choisir une cible}**（对象 **tower**，标签 **enemy**，最近的那个，射程 **300** 像素）→“找到目标” → **{N:Tirer un objet}**（对象 A **tower**，**{N:Objet B}** = 相关的对象，模板 **bullet**，方向“朝向一个对象”）。",
+   "一座塔：**{N:Au Démarrage}** → **{N:Répéter}**（每 1 秒）→ **{N:Choisir une cible}**（对象 **tower**，标签 **enemy**，最近的那个，射程 **300** 像素）→“找到目标” → **{N:Tirer un objet}**（对象 A **tower**，**{N:Objet B}** = 相关的对象，模板 **bullet**，方向“朝向一个对象”）。塔从来不会瞄准隐藏的对象：屏幕外面的模板 **enemy** 不会被选中。",
    "子弹打中了：**{N:Si objet touche Tag}**（对象“# enemy”，标签 **bullet**）→ **{N:Détruire Objet}**（相关的对象：子弹）→ **{N:Détruire Objet}**（**{N:L'objet de l'événement}**：敌人）。"]]]],
   ["tip", "想让敌人自己出现，请看 [让敌人出现](guide:faire-apparitions)；主角的血条，请看 [做一个血条](guide:faire-barre-vie)。"]
  ]

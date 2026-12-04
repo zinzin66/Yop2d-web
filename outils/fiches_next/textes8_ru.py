@@ -26,7 +26,7 @@ T8 = {
    ["h2", "Как добавить объект в сцену?"],
    ["bloc", [["ul", [
     "Кнопка **{N:Objet}** (значок **+**) вверху редактора.",
-    "Выбери категорию: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. В 3D-сцене есть ещё **{N:Formes 3D}** и **{N:Modèles 3D}**.",
+    "Выбери категорию: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. В 3D-сцене есть ещё **{N:Formes 3D}**, **{N:Modèles 3D}** и **{N:Lumières}** (местность, вода, машина, лампы…).",
     "Можно и написать слово в поиске (кнопка, джойстик, текст…). Нажми на объект, потом **{N:Ajouter}**.",
     "Последние добавленные объекты лежат в **{N:Récents}**. Нажми ☆, чтобы положить объект в **{N:Favoris}**."]]]],
    ["h2", "Где инструменты (музыка, звуки, таблицы, анимации…)?"],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "Настройки и дополнительные галочки"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: в зависимости от выбора — **{N:Commandes}** (джойстик или кнопки), **{N:Vitesse}**, **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**, **{N:Ramassable}**; для земли ещё **{N:Traversable par dessous}** и **{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**; для земли ещё **{N:Traversable par dessous}** и **{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: часть объекта, которая ударяется о другие (полезно, если твой герой застревает)."]]]],
    ["h2", "В 3D"],
    ["p", "Нажми на объект. В Инспекторе, раздел **{N:Comportement}**, строка **{N:Comment il bouge}**: **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],

@@ -28,9 +28,9 @@ T = {
    "**{N:Mettre le jeu en pause}** ставит на паузу и музыку; **{N:Reprendre le jeu}** включает её снова с того же места."]]]],
   ["h2", "Как сделать кнопку «Звук выкл.»?", "bouton-son-coupe"],
   ["bloc", [["ul", [
-   "Поставь **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) и сохрани его значение в переменную, например **sound**.",
-   "Узлы: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sound не меньше 1) → **{N:Jouer la musique}**; иначе → **{N:Arrêter la musique}**.",
-   "Чтобы выключить и звуковые эффекты: поставь **{N:Si une variable…}** (sound не меньше 1) перед каждым **{N:Jouer un son}**.",
+   "Узел **{N:Volume général}** (категория **{N:Audio}**): **0** = все звуки игры замолкают, **100** = обычная громкость. Поставь **{N:Interrupteur}** (**{N:Objet}** → **{N:Éléments d'interface}**) и сохрани его значение в переменную, например **sound**.",
+   "Узлы: **{N:Quand un élément d'interface change}** → **{N:Si une variable…}** (sound не меньше 1) → **{N:Volume général}** **100**; иначе → **{N:Volume général}** **0**.",
+   "**{N:Volume général}** выключает всё сразу: музыку, звуковые эффекты, голоса и видео. Без переключателя: две кнопки 🔇 / 🔊 с **{N:Au Clic sur Objet}** → **{N:Volume général}** **0** (или **100**).",
    "Рецепт шаг за шагом: [Переключатель ВКЛ / ВЫКЛ](guide:faire-interrupteur). Для экрана настроек: [Экран настроек](guide:faire-reglages)."]]]],
   ["h2", "Как сделать звуковой эффект (лазер, прыжок, взрыв)?", "creer-bruitage"],
   ["bloc", [["ol", [

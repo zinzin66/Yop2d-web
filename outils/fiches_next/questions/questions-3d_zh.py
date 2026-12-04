@@ -35,7 +35,7 @@ T = {
 
   ["h2", "怎样做有小山的地形？", "terrain-collines"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** 面板，**{N:Objets}** 标签页，**{N:Formes}** 类 → **{N:Terrain}**：一块 40 米、有小山的草地。（它不在 **{N:Objet}** 窗口里。）",
+    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Terrain}**：一块 40 米、有小山的草地。（在 **{N:RESSOURCES}** 的 **{N:Objets}** 标签页里也有。）",
     "检查器，**{N:RELIEF}** 部分：**{N:Hauteur des collines (mètres)}**（0 = 完全平的）、**{N:Taille des collines}**（**{N:Petites}**、**{N:Moyennes}**、**{N:Grandes}**）、**{N:Taille du terrain (mètres)}**。**{N:Nouvelle forme au hasard}** 会画出别的小山。",
     "**{N:MATIÈRE}** 部分：**{N:Herbe}**、**{N:Sable}**、**{N:Neige}**、**{N:Terre}**……主角、敌人和小车都能在小山上爬上爬下。",
     "同一类里还有：**{N:Rampe}**、**{N:Escalier}**、**{N:Eau}**。"]]]],
@@ -100,7 +100,7 @@ T = {
   ["bloc", [["ul", [
     "一开始，3D 场景到处都有一块看不见的地面：就算没有地面，你也永远不会掉下去。",
     "想做有坑的游戏：⚙ **{N:Scène}** → **{N:SOL}** 部分 → **{N:Vide autour des sols}**。主角走出地面就会掉下去。**{N:Sol invisible partout}** 会把看不见的地面放回来。",
-    "他会回到他碰到的最后一个 **{N:Point de passage}**（**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**），没有的话就回到起点。",
+    "他会回到他碰到的最后一个 **{N:Point de passage}**（**{N:Objet}** → **{N:Formes 3D}** → **{N:Point de passage}**），没有的话就回到起点。",
     "每次掉下去，都会启动 **{N:Quand le héros tombe}** 事件：把它连到 **{N:Ajouter à Variable}**（lives，-1）。"]]]],
 
   ["h2", "怎样在 3D 游戏上显示分数或命数（HUD）？", "hud-3d"],
@@ -113,7 +113,7 @@ T = {
 
   ["h2", "怎样加一盏灯、一个火把或一个聚光灯？", "lumieres-3d"],
   ["bloc", [["ul", [
-    "**{N:RESSOURCES}** 面板，**{N:Objets}** 标签页，**{N:Lumières}** 类：**{N:Lampe}**（圆形的光）、**{N:Torche}**（火焰）、**{N:Projecteur}**（锥形的光）。",
+    "**{N:Objet}** → **{N:Lumières}**：**{N:Lampe}**（圆形的光）、**{N:Torche}**（火焰）、**{N:Projecteur}**（锥形的光）。在 **{N:RESSOURCES}** 的 **{N:Objets}** 标签页里也有。",
     "检查器，**{N:LUMIÈRE}** 部分：**{N:Sorte}**、**{N:Force (%)}**、**{N:Portée (m)}**、**{N:Vacille comme une flamme}**；再往上是它的 **{N:Couleur}**。",
     "灯光在晚上最明显：⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**。聚光灯是往下照的：把它转一下（**{N:Rotation (degrés)}**，X 或 Z）。靠得很近的灯不要超过 8 盏。",
     "在游戏中：用 **{N:Régler une lumière (3D)}** 节点：**{N:Allumer}**、**{N:Éteindre}**、颜色、亮度、照多远，还可以设一个时长让它慢慢变。"]]]],
@@ -122,7 +122,7 @@ T = {
   ["bloc", [["ul", [
     "点一个形状（方块、球、地面、斜坡、地形……）：检查器，**{N:MATIÈRE}** 部分：**{N:Couleur unie}**、**{N:Herbe}**、**{N:Pierre}**、**{N:Sable}**、**{N:Bois}**、**{N:Briques}**、**{N:Terre}**、**{N:Neige}**、**{N:Métal}**。**{N:Taille du motif (mètres)}** 让花纹变大或变密。",
     "**{N:Brille (éclaire autour de lui)}**：给魔法球、水晶、灯用。",
-    "水是一个单独的对象：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}**（一个透明、有波纹的水面；主角在水里会走得慢一些）。",
+    "水是一个单独的对象：**{N:Objet}** → **{N:Formes 3D}** → **{N:Eau}**（一个透明、有波纹的水面；主角在水里会走得慢一些）。",
     "在游戏中，或者给导入的模型用：**{N:Matière d'un objet (3D)}** 节点（亮的或不亮的、金属、自己发光）。"]]]],
 
   ["h2", "怎样把一把剑放到角色手里？", "epee-dans-la-main"],
@@ -148,7 +148,7 @@ T = {
 
   ["h2", "怎样做一个 3D 赛车游戏？", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "最简单的办法：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**。如果还没有主角，它就会成为主角：摇杆往上 = 加速，往下 = 刹车然后倒车，左 / 右 = 转弯。摄像机会移到它后面。",
+    "最简单的办法：**{N:Objet}** → **{N:Modèles 3D}** → **{N:Voiture}**。如果还没有主角，它就会成为主角：摇杆往上 = 加速，往下 = 刹车然后倒车，左 / 右 = 转弯。摄像机会移到它后面。",
     "检查器：**{N:Vitesse maxi (mètres par seconde)}** 和 **{N:Maniabilité (%)}**。用你自己的小车模型：**{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**。",
     "加一块有小山的 **{N:Terrain}**，再放一些 **{N:Caisse qui tombe}** 和 **{N:Ballon qui rebondit}**：小车会推动它们。",
     "可以打开看的例子：开始画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**{N:Course dans les collines}**。",

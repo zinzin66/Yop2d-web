@@ -26,7 +26,7 @@ T8 = {
    ["h2", "كيف أضيف كائنًا إلى المشهد؟"],
    ["bloc", [["ul", [
     "زر **{N:Objet}** (أيقونة **+**) في أعلى المحرر.",
-    "اختر فئة: **{N:Formes de base}**، **{N:Textes}**، **{N:Interactifs}**، **{N:Interface (HUD)}**، **{N:Éléments d'interface}**، **{N:Effets}**، **{N:Décors}**، **{N:Prefabs}**، **{N:Fichiers}**، **{N:Outils}**. وفي المشهد ثلاثي الأبعاد توجد أيضًا **{N:Formes 3D}** و**{N:Modèles 3D}**.",
+    "اختر فئة: **{N:Formes de base}**، **{N:Textes}**، **{N:Interactifs}**، **{N:Interface (HUD)}**، **{N:Éléments d'interface}**، **{N:Effets}**، **{N:Décors}**، **{N:Prefabs}**، **{N:Fichiers}**، **{N:Outils}**. وفي المشهد ثلاثي الأبعاد توجد أيضًا **{N:Formes 3D}** و**{N:Modèles 3D}** و**{N:Lumières}** (أرض، ماء، سيارة، مصابيح…).",
     "يمكنك أيضًا كتابة كلمة في البحث (زر، عصا تحكم، نص…). المس الكائن، ثم **{N:Ajouter}**.",
     "آخر الكائنات التي أضفتها موجودة في **{N:Récents}**. المس ☆ لوضع كائن في **{N:Favoris}**."]]]],
    ["h2", "أين الأدوات (الموسيقى، المؤثرات الصوتية، الجداول، الرسوم المتحركة…)؟"],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "الإعدادات والخانات الإضافية"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: حسب الاختيار، **{N:Commandes}** (عصا تحكم أو أزرار)، **{N:Vitesse}**، **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**، **{N:Ramassable}**؛ وللأرض أيضًا **{N:Traversable par dessous}** و**{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**؛ وللأرض أيضًا **{N:Traversable par dessous}** و**{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: جزء الكائن الذي يصطدم بالأشياء (مفيد إذا علق بطلك)."]]]],
    ["h2", "في الوضع ثلاثي الأبعاد"],
    ["p", "المس الكائن. في المفتش، قسم **{N:Comportement}**، سطر **{N:Comment il bouge}**: **{N:Décor (solide)}**، **{N:Traversable (pièce à ramasser, zone…)}**، **{N:Personnage à la 3e personne}**، **{N:Ennemi qui patrouille (va-et-vient)}**، **{N:Ennemi qui poursuit le héros}**، **{N:Véhicule (voiture, kart… conduit au joystick)}**، **{N:Objet physique (tombe, roule, rebondit)}**، **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],

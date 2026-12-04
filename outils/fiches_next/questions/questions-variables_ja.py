@@ -52,7 +52,8 @@ T = {
   ["bloc", [["ul", [
    "`=tableau(\"Monstres\", \"Orc\", \"Vie\")` と書こう：表の名前、行、列の順で、それぞれ \" \" でかこむよ。大文字やアクセントはどちらでもいいよ。そのマスがなければ、答えは 0 だよ。",
    "式が使えるどの設定でも使えるよ（**{N:Modifier Variable}**、**{N:Modifier Texte}**、**{N:Condition}**…）。行は変数から取ってもいいよ（\" \" なしで）：`=tableau(\"Monstres\", ligne_tableau, \"Vie\")`。",
-   "オブジェクトに列をぜんぶいっぺんにあたえるには：**{N:Donner les valeurs d'une ligne (tableau)}**。やり方：[商品のリストを作る](guide:faire-tableau-produits)。"]]]],
+   "オブジェクトに列をぜんぶいっぺんにあたえるには：**{N:Donner les valeurs d'une ligne (tableau)}**。やり方：[商品のリストを作る](guide:faire-tableau-produits)。",
+   "そのあと、列はどれもオブジェクトの変数になるよ：変えるときは、**{N:Ajouter à Variable}** や **{N:Modifier Variable}** の **{N:Variables des objets (colonnes des tableaux…)}** のグループにあるよ。同じ名前のゲームの変数を作らなくていいよ。"]]]],
 
   ["h2", "ゲームの会話を書くには？", "ecrire-dialogues"],
   ["bloc", [["ol", [

@@ -53,9 +53,9 @@ T["fr"] = {
     "D'abord **{N:Limites de la caméra}** (la taille de ta carte), puis **{N:Faire défiler la caméra au doigt}** : en glissant le doigt dans la scène, le joueur déplace la caméra.",
     "Un simple toucher reste un toucher : on peut encore toucher une tour ou un bouton. Les boutons du HUD ne font jamais défiler.",
     "Tu peux choisir de glisser seulement de gauche à droite, ou seulement de haut en bas. Le doigt remplace **{N:Fixer la caméra}**."]]]],
-  ["h2", "À quoi sert « Élasticité de la caméra » ?", "elasticite-camera"],
+  ["h2", "À quoi sert « {N:Douceur de la caméra} » ?", "elasticite-camera"],
   ["bloc", [["ul", [
-    "Le nœud **{N:Élasticité de la caméra}** règle la vitesse à laquelle la caméra rattrape l'objet qu'elle suit (avec **{N:Fixer la caméra}**).",
+    "Le nœud **{N:Douceur de la caméra}** règle la vitesse à laquelle la caméra rattrape l'objet qu'elle suit (avec **{N:Fixer la caméra}**).",
     "**Vitesse de suivi** : 1 = la caméra est collée au héros ; 0,1 = elle suit en douceur, avec un petit retard (c'est le réglage de départ) ; 0,03 = très souple.",
     "Il sert pour un jeu plus doux à regarder, ou au contraire pour une caméra qui ne lâche jamais le héros."]]]],
   ["h2", "Comment faire une décharge électrique sur un objet ?", "decharge-electrique"],
@@ -119,9 +119,9 @@ T["en"] = {
     "First **{N:Limites de la caméra}** (the size of your map), then **{N:Faire défiler la caméra au doigt}**: by sliding a finger on the scene, the player moves the camera.",
     "A simple tap is still a tap: you can still tap a tower or a button. HUD buttons never scroll.",
     "You can choose to scroll only sideways, or only up and down. The finger replaces **{N:Fixer la caméra}**."]]]],
-  ["h2", "What is \"Camera smoothing\" for?", "elasticite-camera"],
+  ["h2", "What is \"{N:Douceur de la caméra}\" for?", "elasticite-camera"],
   ["bloc", [["ul", [
-    "The **{N:Élasticité de la caméra}** node sets how fast the camera catches up with the object it follows (with **{N:Fixer la caméra}**).",
+    "The **{N:Douceur de la caméra}** node sets how fast the camera catches up with the object it follows (with **{N:Fixer la caméra}**).",
     "**Follow speed**: 1 = the camera is glued to the hero; 0.1 = it follows smoothly, a little behind (this is the starting setting); 0.03 = very soft.",
     "Use it for a game that is gentler to watch, or on the contrary for a camera that never lets go of the hero."]]]],
   ["h2", "How do I give an object an electric shock?", "decharge-electrique"],

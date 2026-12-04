@@ -31,7 +31,7 @@ T = {
     "ゲーム中に値を見るには：**{N:Noter dans le journal (pour déboguer)}**、それから **{N:Menu}** → **{N:Journal}**。"]]]],
   ["h2", "敵が穴に落ちてしまう", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "**{N:Patrouille (va-et-vient)}** のふるまいをあげてね（**{N:⚙ Comportement de l'objet}** ボタン）：地面のはしやかべで、自分でふりかえるよ。",
+    "**{N:Patrouille (va-et-vient)}** のふるまいをあげてね（**{N:⚙ Comportement de l'objet}** ボタン）：地面のはしやかべで、自分でふりかえるよ。**{N:Zone à plusieurs points}** の上でも同じだよ。",
     "はしを見つけるのは **{N:Sol / mur}** のオブジェクトの上だよ：このふるまいをもつ足場の上に置いてね。",
     "最初から**地面の上に**置いてね：空中にいると、着地するまで歩かないよ。",
     "ノードで動かす敵（**{N:Avancer en continu}**、**{N:Pousser objet}**、**{N:Glisser vers}**…）は穴を見ないよ：落ちてしまうよ。ノードはふるまいより先だよ。",
@@ -82,9 +82,9 @@ T = {
     "とても速いオブジェクト（たま、ほうだん）：**{N:⚙ Comportement de l'objet}** で **{N:Objet très rapide (ne traverse jamais un mur fin)}** にチェックしてね。",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** はチェックをはずしてね。",
     "**{N:Déplacer Objet}** と **{N:Glisser vers}** は、オブジェクトをかべの中でも好きな場所に置いてしまうよ。かべを守って前に進めるなら：**{N:Pousser (force physique)}**。"]]]],
-  ["h2", "コピーがぜんぶ同じ名前になる", "copies-meme-nom"],
+  ["h2", "コピーをねらえない", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "コピーの名前は、もとのモデルの名前のあとに「_clone_」と時間で決まる数がつくよ：同じしゅんかんに（同じループで）作った2つのコピーは、**まったく同じ名前**になることがあるよ。",
+    "コピーの名前は、もとのモデルの名前のあとに「_clone_」と番号がつくよ：コピーごとにちがう名前だけど、前もってはわからないよ。",
     "コピーを名前でねらわないでね。**タグ**でねらってね（コピーはもとのタグをもっているよ）：**{N:Tags (tous les objets de ce tag)}**。",
     "**{N:Créer un objet}**、**{N:Créer une copie de l'objet}**、**{N:Générer un clone (Spawner)}** のすぐあとのノードは、**{N:L'objet impliqué (l'objet touché)}** をねらえるよ：それが今あらわれたコピーだよ。",
     "コピーを1つずつ順番に動かすなら：**{N:Pour chaque objet (d'un tag)}**。"]]]],

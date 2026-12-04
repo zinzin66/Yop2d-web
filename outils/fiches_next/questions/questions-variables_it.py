@@ -51,7 +51,8 @@ T = {
   ["bloc", [["ul", [
    "Scrivi `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: il nome della tabella, poi la riga, poi la colonna, tra virgolette. Maiuscole e accenti non contano; se la casella non esiste, il risultato è 0.",
    "Funziona in ogni impostazione che accetta una formula (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). La riga può venire da una variabile, senza virgolette: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "Per dare tutte le colonne a un oggetto in una volta: **{N:Donner les valeurs d'une ligne (tableau)}**. Come fare: [Fare una lista di prodotti](guide:faire-tableau-produits)."]]]],
+   "Per dare tutte le colonne a un oggetto in una volta: **{N:Donner les valeurs d'une ligne (tableau)}**. Come fare: [Fare una lista di prodotti](guide:faire-tableau-produits).",
+   "Dopo, ogni colonna è una variabile dell'oggetto: per cambiarla, **{N:Ajouter à Variable}** o **{N:Modifier Variable}** la propongono nel gruppo **{N:Variables des objets (colonnes des tableaux…)}**. Non serve creare una variabile del gioco con lo stesso nome."]]]],
 
   ["h2", "Come scrivo i dialoghi del mio gioco?", "ecrire-dialogues"],
   ["bloc", [["ol", [

@@ -52,9 +52,9 @@ T = {
    "先用 **{N:Limites de la caméra}**（设成你地图的大小），再用 **{N:Faire défiler la caméra au doigt}**：玩家在场景上滑动手指，就能移动相机。",
    "轻轻点一下还是“点一下”：你仍然可以点塔或按钮。HUD 的按钮永远不会跟着滚动。",
    "你可以选择只左右拖动，或者只上下拖动。手指会代替 **{N:Fixer la caméra}**。"]]]],
-  ["h2", "“相机平滑”有什么用？", "elasticite-camera"],
+  ["h2", "“{N:Douceur de la caméra}”有什么用？", "elasticite-camera"],
   ["bloc", [["ul", [
-   "**{N:Élasticité de la caméra}** 节点设置相机追上它跟着的对象（用 **{N:Fixer la caméra}** 设的）有多快。",
+   "**{N:Douceur de la caméra}** 节点设置相机追上它跟着的对象（用 **{N:Fixer la caméra}** 设的）有多快。",
    "**跟随速度**：1 = 相机紧紧贴着主角；0.1 = 它平滑地跟着，稍微落后一点（这是一开始的设置）；0.03 = 非常柔和。",
    "用它可以让游戏看起来更柔和，或者反过来，让相机一直紧紧跟住主角。"]]]],
   ["h2", "怎样让一个对象触电？", "decharge-electrique"],

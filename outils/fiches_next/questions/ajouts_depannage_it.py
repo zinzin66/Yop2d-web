@@ -30,7 +30,7 @@ T = {
     "Per guardare il suo valore durante il gioco: **{N:Noter dans le journal (pour déboguer)}**, poi **{N:Menu}** → **{N:Journal}**."]]]],
   ["h2", "Il mio nemico cade nel vuoto", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "Dagli il comportamento **{N:Patrouille (va-et-vient)}** (pulsante **{N:⚙ Comportement de l'objet}**): si gira da solo al bordo del suo terreno e contro un muro.",
+    "Dagli il comportamento **{N:Patrouille (va-et-vient)}** (pulsante **{N:⚙ Comportement de l'objet}**): si gira da solo al bordo del suo terreno e contro un muro. Funziona anche su una **{N:Zone à plusieurs points}**.",
     "Trova il bordo sugli oggetti **{N:Sol / mur}**: mettilo su una piattaforma che ha questo comportamento.",
     "Mettilo **sul suo terreno** fin dall'inizio: in aria non cammina finché non è atterrato.",
     "Un nemico mosso dai nodi (**{N:Avancer en continu}**, **{N:Pousser objet}**, **{N:Glisser vers}**…) non guarda il vuoto: cade. I nodi hanno la precedenza sul comportamento.",
@@ -81,9 +81,9 @@ T = {
     "Oggetto molto veloce (proiettile, palla di cannone): in **{N:⚙ Comportement de l'objet}**, spunta **{N:Objet très rapide (ne traverse jamais un mur fin)}**.",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** deve essere senza spunta.",
     "**{N:Déplacer Objet}** e **{N:Glisser vers}** mettono l'oggetto dove vogliono, anche dentro un muro. Per farlo avanzare rispettando i muri: **{N:Pousser (force physique)}**."]]]],
-  ["h2", "Le mie copie hanno tutte lo stesso nome", "copies-meme-nom"],
+  ["h2", "Non riesco a puntare a una copia", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "Una copia prende il nome del suo modello, seguito da «_clone_» e da un numero che dipende dall'ora: due copie fatte nello stesso momento (nello stesso giro) possono avere **esattamente lo stesso nome**.",
+    "Una copia prende il nome del suo modello, seguito da «_clone_» e da un numero: ogni copia ha un nome diverso, ma non lo conosci in anticipo.",
     "Non puntare a una copia con il suo nome. Puntale con il loro **tag** (le copie tengono il tag del modello): **{N:Tags (tous les objets de ce tag)}**.",
     "Subito dopo **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** o **{N:Générer un clone (Spawner)}**, il nodo seguente può puntare a **{N:L'objet impliqué (l'objet touché)}**: è la copia appena apparsa.",
     "Per agire su ogni copia, una dopo l'altra: **{N:Pour chaque objet (d'un tag)}**."]]]],

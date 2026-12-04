@@ -51,7 +51,8 @@ T = {
   ["bloc", [["ul", [
    "Escribe `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: el nombre de la tabla, luego la fila y luego la columna, entre comillas. Las mayúsculas y los acentos no importan; si la casilla no existe, el resultado es 0.",
    "Funciona en todos los ajustes que aceptan una fórmula (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). La fila puede venir de una variable, sin comillas: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "Para dar todas las columnas a un objeto de una vez: **{N:Donner les valeurs d'une ligne (tableau)}**. Paso a paso: [Hacer una lista de productos](guide:faire-tableau-produits)."]]]],
+   "Para dar todas las columnas a un objeto de una vez: **{N:Donner les valeurs d'une ligne (tableau)}**. Paso a paso: [Hacer una lista de productos](guide:faire-tableau-produits).",
+   "Después, cada columna es una variable del objeto: para cambiarla, **{N:Ajouter à Variable}** o **{N:Modifier Variable}** la ofrecen en el grupo **{N:Variables des objets (colonnes des tableaux…)}**. No hace falta crear una variable del juego con el mismo nombre."]]]],
 
   ["h2", "¿Cómo escribo los diálogos de mi juego?", "ecrire-dialogues"],
   ["bloc", [["ol", [

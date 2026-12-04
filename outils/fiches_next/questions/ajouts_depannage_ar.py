@@ -31,7 +31,7 @@ T = {
     "لتتابع قيمته أثناء اللعب: **{N:Noter dans le journal (pour déboguer)}**، ثم **{N:Menu}** ← **{N:Journal}**."]]]],
   ["h2", "العدو يسقط في الفراغ", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "أعطه السلوك **{N:Patrouille (va-et-vient)}** (زر **{N:⚙ Comportement de l'objet}**): يستدير وحده عند حافة أرضه وأمام الجدار.",
+    "أعطه السلوك **{N:Patrouille (va-et-vient)}** (زر **{N:⚙ Comportement de l'objet}**): يستدير وحده عند حافة أرضه وأمام الجدار. ويعمل ذلك أيضًا على **{N:Zone à plusieurs points}**.",
     "يجد الحافة على كائنات **{N:Sol / mur}**: ضعه على منصة لها هذا السلوك.",
     "ضعه **على أرضه** من البداية: في الهواء لا يمشي حتى يهبط.",
     "العدو الذي تحرّكه العقد (**{N:Avancer en continu}**، **{N:Pousser objet}**، **{N:Glisser vers}**…) لا ينظر إلى الفراغ: يسقط. العقد تأتي قبل السلوك.",
@@ -82,9 +82,9 @@ T = {
     "كائن سريع جدًا (رصاصة، قذيفة): في **{N:⚙ Comportement de l'objet}**، فعّل **{N:Objet très rapide (ne traverse jamais un mur fin)}**.",
     "يجب أن يكون **{N:Fantôme (on passe à travers, mais il sent les contacts)}** غير مفعّل.",
     "**{N:Déplacer Objet}** و**{N:Glisser vers}** يضعان الكائن حيث يريدان، حتى داخل الجدار. ليتقدم مع احترام الجدران: **{N:Pousser (force physique)}**."]]]],
-  ["h2", "كل النسخ لها الاسم نفسه", "copies-meme-nom"],
+  ["h2", "لا أستطيع اختيار نسخة", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "النسخة تأخذ اسم نموذجها، ثم «_clone_» ورقمًا يعتمد على الوقت: نسختان صُنعتا في اللحظة نفسها (في الحلقة نفسها) قد يكون لهما **الاسم نفسه تمامًا**.",
+    "النسخة تأخذ اسم نموذجها، ثم «_clone_» ورقمًا: لكل نسخة اسم مختلف، لكنك لا تعرفه مسبقًا.",
     "لا تختر النسخة باسمها. اخترها **بوسمها** (النسخ تحتفظ بوسم النموذج): **{N:Tags (tous les objets de ce tag)}**.",
     "مباشرة بعد **{N:Créer un objet}** أو **{N:Créer une copie de l'objet}** أو **{N:Générer un clone (Spawner)}**، يمكن للعقدة التالية أن تختار **{N:L'objet impliqué (l'objet touché)}**: إنها النسخة التي ظهرت للتو.",
     "للعمل على كل نسخة، واحدة بعد الأخرى: **{N:Pour chaque objet (d'un tag)}**."]]]],

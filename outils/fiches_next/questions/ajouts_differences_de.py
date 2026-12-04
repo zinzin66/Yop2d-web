@@ -17,7 +17,7 @@ T = {
     "**{N:Déplacer Objet}**: **teleportiert** das Objekt sofort nach X, Y. Zum Beispiel: den Spieler zurück an den Start setzen.",
     "**{N:Glisser vers}**: bringt es **sanft** nach X, Y, in der gewählten Zeit; die nächsten Knoten warten nicht. Zum Beispiel: ein Menü, das in den Bildschirm gleitet. Diese beiden gehen durch Wände.",
     "**{N:Pousser objet}**: bewegt es um einen **kleinen Schritt** (X und Y werden zu seiner Position addiert); eine Figur bleibt an Wänden stehen. Wiederhole ihn (**{N:Maintenu sur Objet}**, **{N:À chaque image}**), um voranzukommen. Zum Beispiel: ein Pfeil auf dem Bildschirm, der den Helden bewegt.",
-    "**{N:Pousser selon un angle}**: gibt ihm einen **Schubs** in eine Richtung (0 = rechts, 90 = unten, 180 = links, 270 = oben); es bewegt sich von allein weiter. Zum Beispiel: eine Feder, die den Spieler schräg wegschleudert.",
+    "**{N:Pousser selon un angle}**: **schickt** es in eine Richtung (0 = rechts, 90 = unten, 180 = links, 270 = oben): Es gleitet, wird langsamer und bleibt dann stehen; eine Wand hält es auch an. Ein Objekt, das nicht gefallen ist, fängt nicht an zu fallen. Zum Beispiel: eine Feder, die den Spieler schräg wegschleudert.",
     "**{N:Pousser (force physique)}**: nur für ein Objekt mit **{N:Physique réaliste}**: eine echte Kraft. „Ein Stoß“ = ein sofortiger Schubs (ein Tritt); „Dauerschub“ = in jedem Frame wiederholen (Rakete, Wind)."]]]],
   ["h2", "{N:Arrêter l'objet}, {N:Stopper les mouvements} oder {N:Arrêter le mouvement}?", "arreter-stopper"],
   ["bloc", [["ul", [
@@ -41,20 +41,21 @@ T = {
   ["h2", "{N:Objet Parent}, {N:Lier deux objets}, {N:Relier deux objets} (Physik) oder {N:Attacher deux objets (3D)}?", "parent-lier-relier-attacher"],
   ["bloc", [["ul", [
     "**{N:Objet Parent}** (Inspektor, Bereich **{N:Pour les nœuds (tag, parent)}**): Das Objekt wird das **Kind** eines anderen und folgt ihm überallhin, im Editor und im Spiel; es wird mit ihm versteckt. Es geht auch so: lange auf seinen Namen in der Objektliste drücken und ihn dann auf das Elternobjekt ziehen. Zum Beispiel: ein Hut auf einer Figur.",
-    "**{N:Lier deux objets}** (Kategorie **{N:Objets (créer, détruire, tirer)}**): dasselbe **während des Spiels**: Objekt A wird das Kind von B. Zum Beispiel: Der Held hebt ein Schwert auf, das ihm dann folgt.",
+    "**{N:Lier deux objets}** (Kategorie **{N:Objets (créer, détruire, tirer)}**): dasselbe **während des Spiels**: Objekt A wird das Kind von B (es folgt B und dreht sich mit). Zum Beispiel: Der Held hebt ein Schwert auf, das ihm dann folgt. Einstellung **Aktion** „Lösen: A folgt niemandem mehr“ zum Loslassen.",
     "**{N:Relier deux objets}** (Kategorie **{N:Physique}**): eine echte **physikalische** Verbindung in 2D (Scharnier, Stange, Feder, Seil, Rad…) zwischen Objekten mit **{N:Physique réaliste}**: Sie schwingen, ziehen, federn. Zum Beispiel: ein Pendel, eine Brücke aus Brettern. **{N:Couper une liaison}** löst sie wieder.",
     "**{N:Attacher deux objets (3D)}**: dasselbe in **3D** (Scharnier, Kugelgelenk, Feder, verschweißt), mit 3D-Physik-Objekten; **{N:Détacher (3D)}** trennt sie. Zum Beispiel: eine Tür, die schwingt. Um ein Objekt in der Hand zu halten: **{N:Accrocher à une main (3D)}**."]]]],
   ["h2", "{N:Mettre le jeu en pause}, {N:Vitesse du jeu (ralenti)} oder {N:Arrêt sur image (impact)}?", "pause-ralenti-arret"],
   ["bloc", [["ul", [
-    "**{N:Mettre le jeu en pause}**: Die Szene hält an (Bewegungen, Timer, Musik) bis **{N:Reprendre le jeu}**. Die Pause-Knöpfe kommen in ein HUD. Zum Beispiel: ein Pausenmenü, sieh dir [Ein Pausenmenü](guide:faire-pause) an.",
-    "**{N:Vitesse du jeu (ralenti)}**: Das ganze Spiel läuft langsamer oder schneller (1 = normal, 0.5 = Zeitlupe, 2 = doppelt so schnell) und **bleibt so**, bis du wieder 1 einstellst. Zum Beispiel: Zeitlupe, wenn der Held über den Boss springt.",
+    "**{N:Mettre le jeu en pause}**: Die Szene hält an (Bewegungen, Timer, Musik) bis **{N:Reprendre le jeu}** (oder einem Szenenwechsel). Die Pause-Knöpfe kommen in ein HUD. Zum Beispiel: ein Pausenmenü, sieh dir [Ein Pausenmenü](guide:faire-pause) an.",
+    "**{N:Vitesse du jeu (ralenti)}**: Das ganze Spiel läuft langsamer oder schneller (1 = normal, 0.5 = Zeitlupe, 2 = doppelt so schnell) und **bleibt so**, bis du wieder 1 einstellst oder die Szene wechselt. Zum Beispiel: Zeitlupe, wenn der Held über den Boss springt.",
     "**{N:Arrêt sur image (impact)}**: friert (fast) das ganze Spiel für einen **ganz kurzen Moment** ein, dann geht das Spiel **von selbst** weiter. Zum Beispiel: 0.06 Sekunden, wenn ein Gegner explodiert, damit der Treffer mehr Wucht hat."]]]],
   ["h2", "Spielvariable oder Objektvariable?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Spielvariable** (**{N:VARIABLES DU JEU}**, oder **{N:Nouvelle variable…}** in den Einstellungen eines Knotens): **ein einziger Wert** für das ganze Spiel, der von einer Szene zur nächsten bleibt. Zum Beispiel: `score`, `vies`.",
     "**Objektvariable**: **Jedes Objekt hat seine eigene**, und jede Kopie auch. Zum Beispiel: das Leben (`vie`) jedes Gegners. Man erstellt sie mit einem Knoten: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (ein Name, wie du willst) oder **{N:Donner les valeurs d'une ligne (tableau)}**.",
     "Um sie in einer Formel zu lesen: der Name des Objekts, ein Punkt, dann die Variable: `=ennemi.vie`, oder `=implique.vie` für das beteiligte Objekt (das berührte Objekt).",
-    "Um sie zu ändern: **{N:Modifier une statistique}**; um sie zu prüfen: **{N:Si la statistique…}**. Sieh dir auch [Eine Variable erstellen und benutzen](guide:faire-variable) an."]]]],
+    "Um sie zu ändern: **{N:Modifier une statistique}**; um sie zu prüfen: **{N:Si la statistique…}**. Sieh dir auch [Eine Variable erstellen und benutzen](guide:faire-variable) an.",
+    "**{N:Ajouter à Variable}** und **{N:Modifier Variable}** ändern sie auch: Wähle sie in der Liste **{N:Variable}** in der Gruppe **{N:Variables des objets (colonnes des tableaux…)}** und ziele in **{N:①  Sur quoi ?}** auf das Objekt."]]]],
   ["h2", "{N:Sauvegarder l'état} oder {N:Sauvegarder les variables dans un fichier}?", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**: ein **Checkpoint** während des Spiels. Er merkt sich die Objekte der Szene und die Spielvariablen; **{N:Restaurer l'état}** stellt alles wieder so her, wie es in diesem Moment war. Nur ein Checkpoint auf einmal, und alles ist weg, wenn das Spiel geschlossen wird. Zum Beispiel: eine Fahne in der Mitte des Levels.",

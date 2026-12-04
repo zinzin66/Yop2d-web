@@ -45,7 +45,8 @@ T = {
   ["bloc", [["ul", [
    "写 `=tableau(\"Monstres\", \"Orc\", \"Vie\")`：先写表格名字，再写行，再写列，都加引号。大小写和重音符号没关系；如果格子不存在，结果就是 0。",
    "在所有能写公式的设置里都能用（**{N:Modifier Variable}**、**{N:Modifier Texte}**、**{N:Condition}**……）。行也可以来自一个变量，不加引号：`=tableau(\"Monstres\", ligne_tableau, \"Vie\")`。",
-   "要一下子把所有列都给一个对象：**{N:Donner les valeurs d'une ligne (tableau)}**。做法：[做一个商品列表](guide:faire-tableau-produits)。"]]]],
+   "要一下子把所有列都给一个对象：**{N:Donner les valeurs d'une ligne (tableau)}**。做法：[做一个商品列表](guide:faire-tableau-produits)。",
+   "之后，每一列都是这个对象的变量：要改它，**{N:Ajouter à Variable}** 或 **{N:Modifier Variable}** 会在 **{N:Variables des objets (colonnes des tableaux…)}** 这一组里列出它。不用再建一个同名的游戏变量。"]]]],
   ["h2", "怎样写游戏里的对话？", "ecrire-dialogues"],
   ["bloc", [["ol", [
    "**{N:Objet}** → **{N:Outils}** → **{N:Textes et dialogues}**，然后点 **{N:Ouvrir}**。",

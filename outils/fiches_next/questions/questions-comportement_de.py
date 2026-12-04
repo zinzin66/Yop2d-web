@@ -26,9 +26,8 @@ T = {
     "Schritt für Schritt: [Eine bewegliche Plattform](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Wie mache ich ein Objekt, das man aufsammeln kann?", "ramassable"],
   ["bloc", [["ul", [
-    "Das Kästchen **{N:Ramassable}** reicht nicht: In Yop2D Next sammeln die Knoten das Objekt auf.",
     "Gib dem Objekt einen Tag (zum Beispiel **piece**), dann: **{N:Si objet touche Tag}** (dein Held, Tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (der Punktestand, +1).",
-    "Für ein Inventar: **{N:Ajouter à l'inventaire}** (eine Variable vom Typ **{N:Liste d'inventaire}**), dann versteck das Objekt mit **{N:Visibilité}**, statt es zu zerstören: **{N:Si dans l'inventaire}** muss es noch finden.",
+    "Für ein Inventar: **{N:Ajouter à l'inventaire}** (eine Variable vom Typ **{N:Liste d'inventaire}**), dann zerstör das Objekt oder versteck es mit **{N:Visibilité}**: **{N:Si dans l'inventaire}** findet es in beiden Fällen.",
     "Ganze Beispiele: [Punkte anzeigen](guide:faire-score), [Eine Tür und ein Schlüssel](guide:faire-cle-porte)."]]]],
   ["h2", "Wie spiele ich, indem ich das Handy kippe?", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -68,9 +67,9 @@ T = {
   ["h2", "Wie ändere ich das Verhalten während des Spiels?", "changer-en-jeu"],
   ["bloc", [["ul", [
     "Mit dem Knoten **{N:Changer le comportement}** (Kategorie **{N:Mouvements & IA}**).",
-    "Er ändert **{N:Comment il bouge}** (von **{N:Décor}** bis **{N:Glissé avec le doigt}**), das **{N:Vitesse}**, die **{N:Hauteur de saut}**, die Leiter und **{N:Ramassable}**. **{N:(ne pas changer)}** lässt den Wert, wie er ist.",
+    "Er ändert **{N:Comment il bouge}** (von **{N:Décor}** bis **{N:Glissé avec le doigt}**, dazu auch **{N:Ascenseur (va et vient)}** und **{N:Physique réaliste}**), das **{N:Vitesse}**, die **{N:Hauteur de saut}** und die Leiter. **{N:(ne pas changer)}** lässt den Wert, wie er ist.",
     "Beispiel: Der Spieler zieht an einem Hebel → die Kiste wechselt zu **{N:Tombe et rebondit}** und fällt herunter.",
-    "Er ändert nicht die **{N:Commandes}** und bietet weder **{N:Ascenseur (va et vient)}** noch **{N:Physique réaliste}** an. Für eine Geschwindigkeit, die sich sanft ändert: **{N:La vitesse suit une variable (en %)}** (siehe oben)."]]]],
+    "Er ändert auch die **{N:Commandes}** des Helden: **{N:Joystick}**, **{N:Boutons}** oder **{N:Aucune}** (dann steuern ihn die Knoten). Für eine Geschwindigkeit, die sich sanft ändert: **{N:La vitesse suit une variable (en %)}** (siehe oben)."]]]],
   ["h2", "Wofür sind die Richtungen da (4, Iso-Ansicht, links / rechts)?", "directions"],
   ["bloc", [["ul", [
     "Das ist eine Einstellung der **{N:Personnage vu de dessus}**, Zeile **{N:Directions}**. Der Held bewegt sich immer in alle Richtungen: Diese Wahl sagt nur, welche **Animationen** er benutzt.",

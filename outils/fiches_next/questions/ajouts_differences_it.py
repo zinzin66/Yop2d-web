@@ -17,7 +17,7 @@ T = {
     "**{N:Déplacer Objet}**: **teletrasporta** subito l'oggetto in X, Y. Per esempio: rimettere il giocatore alla partenza.",
     "**{N:Glisser vers}**: lo porta **dolcemente** in X, Y, nel tempo scelto; i nodi seguenti non aspettano. Per esempio: un menu che scivola dentro lo schermo. Questi due attraversano i muri.",
     "**{N:Pousser objet}**: lo sposta di un **piccolo passo** (X e Y si aggiungono alla sua posizione); un personaggio si ferma contro i muri. Ripetilo (**{N:Maintenu sur Objet}**, **{N:À chaque image}**) per avanzare. Per esempio: una freccia sullo schermo che muove l'eroe.",
-    "**{N:Pousser selon un angle}**: gli dà una **spinta** in una direzione (0 = destra, 90 = giù, 180 = sinistra, 270 = su); poi continua da solo. Per esempio: una molla che lancia il giocatore in diagonale.",
+    "**{N:Pousser selon un angle}**: lo **lancia** in una direzione (0 = destra, 90 = giù, 180 = sinistra, 270 = su): scivola, rallenta e poi si ferma; anche un muro lo ferma. Un oggetto che non cadeva non comincia a cadere. Per esempio: una molla che lancia il giocatore in diagonale.",
     "**{N:Pousser (force physique)}**: solo per un oggetto **{N:Physique réaliste}**: una vera forza. «Un colpo» = una spinta istantanea (un calcio); «Spinta continua» = da ripetere a ogni frame (razzo, vento)."]]]],
   ["h2", "{N:Arrêter l'objet}, {N:Stopper les mouvements} o {N:Arrêter le mouvement}?", "arreter-stopper"],
   ["bloc", [["ul", [
@@ -41,20 +41,21 @@ T = {
   ["h2", "{N:Objet Parent}, {N:Lier deux objets}, {N:Relier deux objets} (fisica) o {N:Attacher deux objets (3D)}?", "parent-lier-relier-attacher"],
   ["bloc", [["ul", [
     "**{N:Objet Parent}** (Ispettore, parte **{N:Pour les nœuds (tag, parent)}**): l'oggetto diventa il **figlio** di un altro e lo segue dappertutto, nell'editor e nel gioco; viene nascosto insieme a lui. Si può anche tenere premuto il suo nome nell'elenco degli oggetti, poi trascinarlo sul genitore. Per esempio: un cappello su un personaggio.",
-    "**{N:Lier deux objets}** (categoria **{N:Objets (créer, détruire, tirer)}**): la stessa cosa, **durante il gioco**: l'oggetto A diventa il figlio di B. Per esempio: l'eroe raccoglie una spada, che poi lo segue.",
+    "**{N:Lier deux objets}** (categoria **{N:Objets (créer, détruire, tirer)}**): la stessa cosa, **durante il gioco**: l'oggetto A diventa il figlio di B (lo segue e gira con lui). Per esempio: l'eroe raccoglie una spada, che poi lo segue. Impostazione **Azione** « Stacca: A non segue più nessuno » per staccarlo.",
     "**{N:Relier deux objets}** (categoria **{N:Physique}**): un vero collegamento **fisico**, in 2D (cerniera, asta, molla, corda, ruota…), tra oggetti **{N:Physique réaliste}**: oscillano, tirano, rimbalzano. Per esempio: un pendolo, un ponte di assi. **{N:Couper une liaison}** lo scioglie.",
     "**{N:Attacher deux objets (3D)}**: la stessa cosa in **3D** (cerniera, snodo sferico, molla, saldato), con oggetti fisici 3D; **{N:Détacher (3D)}** li separa. Per esempio: una porta che oscilla. Per tenere un oggetto in mano: **{N:Accrocher à une main (3D)}**."]]]],
   ["h2", "{N:Mettre le jeu en pause}, {N:Vitesse du jeu (ralenti)} o {N:Arrêt sur image (impact)}?", "pause-ralenti-arret"],
   ["bloc", [["ul", [
-    "**{N:Mettre le jeu en pause}**: la scena si ferma (movimenti, timer, musica) fino a **{N:Reprendre le jeu}**. I pulsanti di pausa vanno in un HUD. Per esempio: un menu di pausa, guarda [Un menu di pausa](guide:faire-pause).",
-    "**{N:Vitesse du jeu (ralenti)}**: tutto il gioco va più piano o più veloce (1 = normale, 0.5 = rallentatore, 2 = due volte più veloce) e **resta così** finché non rimetti 1. Per esempio: il rallentatore quando l'eroe salta sopra il boss.",
+    "**{N:Mettre le jeu en pause}**: la scena si ferma (movimenti, timer, musica) fino a **{N:Reprendre le jeu}** (o a un cambio di scena). I pulsanti di pausa vanno in un HUD. Per esempio: un menu di pausa, guarda [Un menu di pausa](guide:faire-pause).",
+    "**{N:Vitesse du jeu (ralenti)}**: tutto il gioco va più piano o più veloce (1 = normale, 0.5 = rallentatore, 2 = due volte più veloce) e **resta così** finché non rimetti 1, o fino a un cambio di scena. Per esempio: il rallentatore quando l'eroe salta sopra il boss.",
     "**{N:Arrêt sur image (impact)}**: blocca (quasi) tutto il gioco per un **attimo brevissimo**, poi il gioco riparte **da solo**. Per esempio: 0.06 secondi quando un nemico esplode, per dare più forza al colpo."]]]],
   ["h2", "Variabile del gioco o variabile dell'oggetto?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Variabile del gioco** (**{N:VARIABLES DU JEU}**, o **{N:Nouvelle variable…}** nelle impostazioni di un nodo): **un solo valore** per tutto il gioco, che resta da una scena all'altra. Per esempio: `score`, `vies`.",
     "**Variabile dell'oggetto**: **ogni oggetto ha la sua**, e anche ogni copia. Per esempio: la vita (`vie`) di ogni nemico. Si crea con un nodo: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (il nome che vuoi) o **{N:Donner les valeurs d'une ligne (tableau)}**.",
     "Per leggerla in una formula: il nome dell'oggetto, un punto, poi la variabile: `=ennemi.vie`, o `=implique.vie` per l'oggetto coinvolto (l'oggetto toccato).",
-    "Per cambiarla: **{N:Modifier une statistique}**; per controllarla: **{N:Si la statistique…}**. Guarda anche [Creare e usare una variabile](guide:faire-variable)."]]]],
+    "Per cambiarla: **{N:Modifier une statistique}**; per controllarla: **{N:Si la statistique…}**. Guarda anche [Creare e usare una variabile](guide:faire-variable).",
+    "Anche **{N:Ajouter à Variable}** e **{N:Modifier Variable}** la cambiano: nella lista **{N:Variable}**, sceglila nel gruppo **{N:Variables des objets (colonnes des tableaux…)}** e punta all'oggetto in **{N:①  Sur quoi ?}**."]]]],
   ["h2", "{N:Sauvegarder l'état} o {N:Sauvegarder les variables dans un fichier}?", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**: un **checkpoint** durante il gioco. Tiene in memoria gli oggetti della scena e le variabili del gioco; **{N:Restaurer l'état}** rimette tutto com'era in quel momento. Un solo checkpoint alla volta, e tutto si perde quando il gioco viene chiuso. Per esempio: una bandiera a metà livello.",

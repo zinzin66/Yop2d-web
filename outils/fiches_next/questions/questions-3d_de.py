@@ -34,7 +34,7 @@ T = {
 
   ["h2", "Wie mache ich ein Gelände mit Hügeln?", "terrain-collines"],
   ["bloc", [["ul", [
-    "Feld **{N:RESSOURCES}**, Reiter **{N:Objets}**, Familie **{N:Formes}** → **{N:Terrain}**: ein Grasgelände von 40 m mit Hügeln. (Es ist nicht im Fenster **{N:Objet}**.)",
+    "**{N:Objet}** → **{N:Formes 3D}** → **{N:Terrain}**: ein Grasgelände von 40 m mit Hügeln. (Auch unter **{N:RESSOURCES}**, Reiter **{N:Objets}**.)",
     "Inspektor, Teil **{N:RELIEF}**: **{N:Hauteur des collines (mètres)}** (0 = ganz flach), **{N:Taille des collines}** (**{N:Petites}**, **{N:Moyennes}**, **{N:Grandes}**), **{N:Taille du terrain (mètres)}**. **{N:Nouvelle forme au hasard}** zaubert andere Hügel.",
     "Teil **{N:MATIÈRE}**: **{N:Herbe}**, **{N:Sable}**, **{N:Neige}**, **{N:Terre}**… Der Held, die Gegner und die Autos fahren die Hügel hoch und runter.",
     "In derselben Familie: **{N:Rampe}**, **{N:Escalier}**, **{N:Eau}**."]]]],
@@ -99,7 +99,7 @@ T = {
   ["bloc", [["ul", [
     "Am Anfang hat eine 3D-Szene überall einen unsichtbaren Boden: Man fällt nie, auch ohne Boden.",
     "Für ein Spiel mit Lücken: ⚙ **{N:Scène}** → Teil **{N:SOL}** → **{N:Vide autour des sols}**. Ein Held, der den Boden verlässt, fällt. **{N:Sol invisible partout}** bringt den unsichtbaren Boden zurück.",
-    "Er kommt zum letzten **{N:Point de passage}** zurück, den er berührt hat (**{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Point de passage}**), sonst an seinen Startplatz.",
+    "Er kommt zum letzten **{N:Point de passage}** zurück, den er berührt hat (**{N:Objet}** → **{N:Formes 3D}** → **{N:Point de passage}**), sonst an seinen Startplatz.",
     "Bei jedem Sturz startet das Ereignis **{N:Quand le héros tombe}**: Verbinde es mit **{N:Ajouter à Variable}** (Leben, -1)."]]]],
 
   ["h2", "Wie zeige ich Punkte oder Leben (ein HUD) in einem 3D-Spiel an?", "hud-3d"],
@@ -112,7 +112,7 @@ T = {
 
   ["h2", "Wie füge ich eine Lampe, eine Fackel oder einen Scheinwerfer hinzu?", "lumieres-3d"],
   ["bloc", [["ul", [
-    "Feld **{N:RESSOURCES}**, Reiter **{N:Objets}**, Familie **{N:Lumières}**: **{N:Lampe}** (rundes Licht), **{N:Torche}** (Flamme), **{N:Projecteur}** (Lichtkegel).",
+    "**{N:Objet}** → **{N:Lumières}**: **{N:Lampe}** (rundes Licht), **{N:Torche}** (Flamme), **{N:Projecteur}** (Lichtkegel). Auch unter **{N:RESSOURCES}**, Reiter **{N:Objets}**.",
     "Inspektor, Teil **{N:LUMIÈRE}**: **{N:Sorte}**, **{N:Force (%)}**, **{N:Portée (m)}**, **{N:Vacille comme une flamme}**; weiter oben seine **{N:Couleur}**.",
     "Ein Licht sieht man nachts am besten: ⚙ **{N:Scène}** → **{N:MOMENT DE LA JOURNÉE}** → **{N:Nuit}**. Ein Scheinwerfer leuchtet nach unten: Dreh ihn (**{N:Rotation (degrés)}**, X oder Z). Nicht mehr als 8 Lichter nah beieinander.",
     "Während des Spiels: Knoten **{N:Régler une lumière (3D)}**: **{N:Allumer}**, **{N:Éteindre}**, Farbe, Stärke, Reichweite, sanft mit einer Dauer."]]]],
@@ -121,7 +121,7 @@ T = {
   ["bloc", [["ul", [
     "Tippe auf eine Form (Würfel, Kugel, Boden, Rampe, Gelände…): Inspektor, Teil **{N:MATIÈRE}**: **{N:Couleur unie}**, **{N:Herbe}**, **{N:Pierre}**, **{N:Sable}**, **{N:Bois}**, **{N:Briques}**, **{N:Terre}**, **{N:Neige}**, **{N:Métal}**. **{N:Taille du motif (mètres)}** macht das Muster größer oder enger.",
     "**{N:Brille (éclaire autour de lui)}**: für eine Zauberkugel, einen Kristall, eine Lampe.",
-    "Wasser ist ein eigenes Objekt: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Formes}** → **{N:Eau}** (eine durchsichtige Fläche mit Wellen; der Held bewegt sich darin langsamer).",
+    "Wasser ist ein eigenes Objekt: **{N:Objet}** → **{N:Formes 3D}** → **{N:Eau}** (eine durchsichtige Fläche mit Wellen; der Held bewegt sich darin langsamer).",
     "Während des Spiels oder bei einem importierten Modell: Knoten **{N:Matière d'un objet (3D)}** (glänzend oder matt, Metall, eigenes Licht)."]]]],
 
   ["h2", "Wie gebe ich der Figur ein Schwert in die Hand?", "epee-dans-la-main"],
@@ -147,7 +147,7 @@ T = {
 
   ["h2", "Wie mache ich ein 3D-Autospiel?", "jeu-de-voiture"],
   ["bloc", [["ul", [
-    "Am einfachsten: **{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**. Es wird der Held, wenn es noch keinen gibt: Joystick nach oben = Gas geben, nach unten = bremsen und dann rückwärts, links / rechts = lenken. Die Kamera geht hinter das Auto.",
+    "Am einfachsten: **{N:Objet}** → **{N:Modèles 3D}** → **{N:Voiture}**. Es wird der Held, wenn es noch keinen gibt: Joystick nach oben = Gas geben, nach unten = bremsen und dann rückwärts, links / rechts = lenken. Die Kamera geht hinter das Auto.",
     "Inspektor: **{N:Vitesse maxi (mètres par seconde)}** und **{N:Maniabilité (%)}**. Dein eigenes Automodell: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Füge ein **{N:Terrain}** mit Hügeln hinzu, ein paar **{N:Caisse qui tombe}** und **{N:Ballon qui rebondit}**: Das Auto schiebt sie weg.",
     "Beispiele zum Öffnen: Startbildschirm → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",

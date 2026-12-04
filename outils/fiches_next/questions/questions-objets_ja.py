@@ -77,7 +77,7 @@ T = {
   ["h2", "オブジェクトに体力をあげるには？", "points-de-vie"],
   ["bloc", [["ul", [
     "**3D では**：インスペクターの **{N:Vie}** の部分 → **{N:Points de vie (0 = aucun)}**。**{N:Au-dessus de lui (pendant le jeu)}** で、**{N:Barre de vie}**、**{N:Son nom}**、**{N:Son nom et sa barre de vie}** を見せられるよ。ノード **{N:Enlever des points de vie}** でへらせるよ；0 になると、**{N:Quand un objet n'a plus de vie}** がはじまって、オブジェクトは消えるよ。",
-    "**2D では**：この行はインスペクターにないよ。はじめに **{N:Donner de la vie à l'objet}** を使って、当たるたびに **{N:Infliger des dégâts}**（出口は「まだ生きてる」と「もう体力がない」）、くすりには **{N:Soigner}** を使ってね。",
+    "**2D では**：この行はインスペクターにないよ。はじめに **{N:Donner de la vie à l'objet}** を使って、当たるたびに **{N:Infliger des dégâts}**（出口は「まだ生きてる」と「もう体力がない」）、くすりには **{N:Soigner}** を使ってね。**{N:Enlever des points de vie}** もこの体力に使えるよ。体力はひとつだけ：0 になると **{N:Quand un objet n'a plus de vie}** もはじまるよ（**{N:Infliger des dégâts}** や **{N:Zone de coup (combat)}** でも同じ）。",
     "画面にバーを出して**主人公**の体力を見せるなら：[体力バーを作る](guide:faire-barre-vie) か [ライフを 3 つ](guide:faire-vies)。"]]]],
 
   ["h2", "オブジェクトに音をつけるには（たき、火）？", "son-objet"],
@@ -103,7 +103,7 @@ T = {
   ["bloc", [["ul", [
     "好きな形の**かべ**や**かこい**だよ（おか、どうくつ、みずうみのふち）。**{N:Objet}** → **{N:Formes de base}** → **{N:Zone à plusieurs points}**。",
     "まるを動かすと形が変わるよ；2 つの点のあいだの小さなまるをタッチすると、点がふえるよ。まるを見るには、上のバーの **{N:Déplacer}** をオフにしてね。",
-    "モードのボタンで、**{N:Mode : interdit d'entrer (mur)}** と **{N:Mode : interdit de sortir (enclos)}** を切りかえるよ。主人公も敵も、このさかいを守るよ。",
+    "モードのボタンで、**{N:Mode : interdit d'entrer (mur)}** と **{N:Mode : interdit de sortir (enclos)}** を切りかえるよ。主人公も敵も、このさかいを守るよ。地面のように、上に立って歩くこともできるよ（丘など）。**{N:Patrouille (va-et-vient)}** はそのはしで落ちずにふりかえるよ。",
     "ゲームでは見えないよ。見える地面にするなら：**{N:Terrain : invisible en jeu  (touche pour le remplir)}**。"]]]],
 
   ["h2", "プレハブって何？", "prefab"],
@@ -147,7 +147,7 @@ T = {
   ["h2", "ゲーム中にオブジェクトの色を変えるには？", "changer-couleur"],
   ["bloc", [["ul", [
     "**形**（四角、まる）、**テキスト**、ボタン：ノード **{N:Modifier Couleur}**。名前（red, green, blue, yellow, black, white…）か、`#FF8800` のようなコードを書いてね。",
-    "**画像**：**{N:Modifier Couleur}** では色は変わらないよ。**{N:Filtre Couleur}**（白黒、セピア、反転；もどすには「None」）か、絵の一部に色をぬる **{N:Couleur d'équipe (remplace le rose du dessin)}** を使ってね。",
+    "**画像**：**{N:Modifier Couleur}** で、えらんだ色にそめられるよ（白 = もとの色）。**{N:Filtre Couleur}**（白黒、セピア、反転；もどすには「None」）か、絵の一部に色をぬる **{N:Couleur d'équipe (remplace le rose du dessin)}** を使ってね。",
     "すけさせるなら：**{N:Fondu}** か **{N:Transparence}**。"]]]],
 
   ["h2", "オブジェクトをチカチカさせるには（当たったとき）？", "clignoter"],
@@ -159,7 +159,7 @@ T = {
   ["h2", "画像を反対向きにするには（左を見る）？", "retourner-image"],
   ["bloc", [["ul", [
     "**{N:⚙ Comportement de l'objet}**（**{N:Personnage de plateforme}**、**{N:Patrouille (va-et-vient)}**、**{N:Personnage vu de dessus}**）で動く**キャラクター**は、**自分で**向きを変えるよ。絵がどっちを見ているかを教えるだけでいいよ：**{N:Son image regarde}** **{N:à gauche}** か **{N:à droite}**。",
-    "そうでなければ：ノード **{N:Effet Miroir / Inverser}**（Horizontal = 左 / 右、Vertical = 上 / 下）。気をつけて：動く**たびに**画像がひっくりかえるよ；2 回 = もとにもどるよ。",
+    "そうでなければ：ノード **{N:Effet Miroir / Inverser}**（Horizontal = 左 / 右、Vertical = 上 / 下）。**{N:Sens}** の設定：「反転（毎回入れかわる）」は動くたびに画像がひっくりかえるよ（2 回 = もとにもどる）；「反転した向き」はいつも反対むき；「ふつうの向き」はもとにもどすよ。",
     "向きをきちんと決めるなら、**{N:Modifier une propriété}**：よこの大きさを -1（反対）か 1（ふつう）にしてね。"]]]],
 
   ["h2", "オブジェクトをずっと回すには？", "tourner-continu"],
@@ -170,7 +170,7 @@ T = {
 
   ["h2", "ゲーム中にオブジェクトをほかのオブジェクトにくっつけるには？", "accrocher"],
   ["bloc", [["ul", [
-    "オブジェクトがほかのオブジェクトに**ついていく**ように：**{N:Lier deux objets}**（A = ついていくほう、B = ついていかれるほう）。インスペクターの **{N:Objet Parent}** と同じだけど、ゲーム中に使うよ。",
+    "オブジェクトがほかのオブジェクトに**ついていく**ように：**{N:Lier deux objets}**（A = ついていくほう、B = ついていかれるほう）。インスペクターの **{N:Objet Parent}** と同じだけど、ゲーム中に使うよ。B が動くときも**回るときも**、A はついていくよ。はなすには：同じノードで、**動作** の設定を「はなす：A はもう何にもついていかない」にしてね。",
     "**物理**を使うなら（ふりこ、はし、ロープ、車）：2D では **{N:Relier deux objets}**（2 つとも物理の動き方にしてね）、3D では **{N:Attacher deux objets (3D)}**；はずすには **{N:Couper une liaison}** か **{N:Détacher (3D)}**。",
     "**3D では**、アニメーションするキャラクターの手に剣やたいまつを持たせるなら：**{N:Accrocher à une main (3D)}**。"]]]],
 

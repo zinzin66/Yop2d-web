@@ -88,7 +88,7 @@ T = {
     "てきの道：**{N:Objet}** → **{N:Outils}** → **{N:Créer un parcours}**、名前は **road**（上の「道をすすませる」を見てね）。",
     "画面の外に 2 つの見本、**{N:Visible en jeu}** のチェックははずしてね：**enemy**（タグ **enemy**）と **bullet**（タグ **bullet**）。",
     "てきの波：**{N:Au Démarrage}** → **{N:Répéter}**（2 秒ごと）→ **{N:Générer un clone (Spawner)}**（オブジェクト A と **{N:Objet B}** = **enemy**）→ **{N:Suivre le parcours}**（かかわったオブジェクト = コピー、**road**）。「さいごについた」の出口 → **{N:Ajouter à Variable}**（**lives**、**-1**）→ **{N:Détruire Objet}**（かかわったオブジェクト）。",
-    "タワー：**{N:Au Démarrage}** → **{N:Répéter}**（1 秒ごと）→ **{N:Choisir une cible}**（オブジェクト **tower**、タグ **enemy**、いちばん近いもの、とどく長さ（ピクセル）**300**）→ 「目当てが見つかった」→ **{N:Tirer un objet}**（オブジェクト A **tower**、**{N:Objet B}** = かかわったオブジェクト、見本 **bullet**、向き「オブジェクトのほうへ」）。",
+    "タワー：**{N:Au Démarrage}** → **{N:Répéter}**（1 秒ごと）→ **{N:Choisir une cible}**（オブジェクト **tower**、タグ **enemy**、いちばん近いもの、とどく長さ（ピクセル）**300**）→ 「目当てが見つかった」→ **{N:Tirer un objet}**（オブジェクト A **tower**、**{N:Objet B}** = かかわったオブジェクト、見本 **bullet**、向き「オブジェクトのほうへ」）。タワーはかくれたオブジェクトはねらわないよ：画面の外の見本 **enemy** はねらわれないよ。",
     "たまがあたる：**{N:Si objet touche Tag}**（オブジェクト「# enemy」、タグ **bullet**）→ **{N:Détruire Objet}**（かかわったオブジェクト：たま）→ **{N:Détruire Objet}**（**{N:L'objet de l'événement}**：てき）。"]]]],
 
   ["tip", "ひとりであらわれるてきは [あらわれるてき](guide:faire-apparitions) を、主人公の体力バーは [体力バー](guide:faire-barre-vie) を見てね。"]

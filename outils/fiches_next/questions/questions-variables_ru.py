@@ -52,7 +52,8 @@ T = {
   ["bloc", [["ul", [
    "Напиши `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: имя таблицы, потом строка, потом столбец, в кавычках. Большие буквы и значки над буквами не важны; если такой ячейки нет, получится 0.",
    "Это работает в любой настройке, где можно писать формулу (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). Строка может браться из переменной, без кавычек: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "Чтобы сразу дать объекту все столбцы: **{N:Donner les valeurs d'une ligne (tableau)}**. Как это сделать: [Сделать список товаров](guide:faire-tableau-produits)."]]]],
+   "Чтобы сразу дать объекту все столбцы: **{N:Donner les valeurs d'une ligne (tableau)}**. Как это сделать: [Сделать список товаров](guide:faire-tableau-produits).",
+   "После этого каждый столбец — переменная объекта: чтобы её изменить, **{N:Ajouter à Variable}** или **{N:Modifier Variable}** предлагают её в группе **{N:Variables des objets (colonnes des tableaux…)}**. Создавать переменную игры с тем же именем не нужно."]]]],
 
   ["h2", "Как написать диалоги моей игры?", "ecrire-dialogues"],
   ["bloc", [["ol", [

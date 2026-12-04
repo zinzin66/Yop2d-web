@@ -31,7 +31,7 @@ T = {
     "要在游戏中看它的值：用 **{N:Noter dans le journal (pour déboguer)}**，然后 **{N:Menu}** → **{N:Journal}**。"]]]],
   ["h2", "我的敌人掉进了空中", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
-    "给它 **{N:Patrouille (va-et-vient)}** 行为（**{N:⚙ Comportement de l'objet}** 按钮）：走到地面边缘或者碰到墙，它会自己掉头。",
+    "给它 **{N:Patrouille (va-et-vient)}** 行为（**{N:⚙ Comportement de l'objet}** 按钮）：走到地面边缘或者碰到墙，它会自己掉头。在 **{N:Zone à plusieurs points}** 上也一样。",
     "它在 **{N:Sol / mur}** 对象上找边缘：把它放在有这个行为的平台上。",
     "一开始就把它**放在地面上**：在空中时，它要落地后才开始走。",
     "用节点移动的敌人（**{N:Avancer en continu}**、**{N:Pousser objet}**、**{N:Glisser vers}**……）不会看脚下有没有空：它会掉下去。节点比行为优先。",
@@ -82,9 +82,9 @@ T = {
     "非常快的对象（子弹、炮弹）：在 **{N:⚙ Comportement de l'objet}** 里，勾上 **{N:Objet très rapide (ne traverse jamais un mur fin)}**。",
     "**{N:Fantôme (on passe à travers, mais il sent les contacts)}** 一定要取消勾选。",
     "**{N:Déplacer Objet}** 和 **{N:Glisser vers}** 会把对象放到它们想放的地方，就算在墙里面也一样。要在不穿墙的情况下往前移动：用 **{N:Pousser (force physique)}**。"]]]],
-  ["h2", "我的副本名字都一样", "copies-meme-nom"],
+  ["h2", "我没法对准一个副本", "copies-meme-nom"],
   ["bloc", [["ul", [
-    "副本的名字是它模型的名字，后面加上“_clone_”和一个跟时间有关的数字：同一时刻（在同一个循环里）做出的两个副本，名字可能**完全一样**。",
+    "副本的名字是它模型的名字，后面加上“_clone_”和一个编号：每个副本的名字都不一样，但你事先不知道是什么。",
     "不要用名字来对准副本。用它们的**标签**来对准（副本会保留模型的标签）：**{N:Tags (tous les objets de ce tag)}**。",
     "在 **{N:Créer un objet}**、**{N:Créer une copie de l'objet}** 或 **{N:Générer un clone (Spawner)}** 之后，紧接着的节点可以对准 **{N:L'objet impliqué (l'objet touché)}**：它就是刚刚出现的副本。",
     "要一个接一个地处理每个副本：用 **{N:Pour chaque objet (d'un tag)}**。"]]]],

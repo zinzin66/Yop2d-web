@@ -51,9 +51,9 @@ T = {
     "Prima **{N:Limites de la caméra}** (la grandezza della tua mappa), poi **{N:Faire défiler la caméra au doigt}**: facendo scorrere un dito sulla scena, il giocatore sposta la telecamera.",
     "Un tocco semplice resta un tocco: puoi ancora toccare una torre o un pulsante. I pulsanti dell'HUD non scorrono mai.",
     "Puoi scegliere di scorrere solo di lato, o solo su e giù. Il dito sostituisce **{N:Fixer la caméra}**."]]]],
-  ["h2", "A cosa serve \"Morbidezza della camera\"?", "elasticite-camera"],
+  ["h2", "A cosa serve \"{N:Douceur de la caméra}\"?", "elasticite-camera"],
   ["bloc", [["ul", [
-    "Il nodo **{N:Élasticité de la caméra}** regola quanto in fretta la telecamera raggiunge l'oggetto che segue (con **{N:Fixer la caméra}**).",
+    "Il nodo **{N:Douceur de la caméra}** regola quanto in fretta la telecamera raggiunge l'oggetto che segue (con **{N:Fixer la caméra}**).",
     "**Velocità di inseguimento**: 1 = la telecamera è incollata all'eroe; 0.1 = segue dolcemente, un po' indietro (è l'impostazione di partenza); 0.03 = molto morbida.",
     "Usalo per un gioco più tranquillo da guardare, o al contrario per una telecamera che non lascia mai l'eroe."]]]],
   ["h2", "Come do una scossa elettrica a un oggetto?", "decharge-electrique"],

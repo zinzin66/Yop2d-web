@@ -27,9 +27,8 @@ T = {
     "Шаг за шагом: [Движущаяся платформа](guide:faire-plateforme-mobile)."]]]],
   ["h2", "Как сделать предмет, который можно подобрать?", "ramassable"],
   ["bloc", [["ul", [
-    "Одной галочки **{N:Ramassable}** мало: в Yop2D Next подбирают предметы узлы.",
     "Дай предмету тег (например **piece**), потом: **{N:Si objet touche Tag}** (твой герой, тег **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (счёт, +1).",
-    "Для инвентаря: **{N:Ajouter à l'inventaire}** (переменная типа **{N:Liste d'inventaire}**), потом спрячь предмет узлом **{N:Visibilité}**, а не уничтожай его: **{N:Si dans l'inventaire}** должен его найти.",
+    "Для инвентаря: **{N:Ajouter à l'inventaire}** (переменная типа **{N:Liste d'inventaire}**), потом уничтожь предмет или спрячь его узлом **{N:Visibilité}**: **{N:Si dans l'inventaire}** найдёт его в обоих случаях.",
     "Полные примеры: [Показать счёт](guide:faire-score), [Дверь и ключ](guide:faire-cle-porte)."]]]],
   ["h2", "Как играть, наклоняя телефон?", "pencher-telephone"],
   ["bloc", [["ul", [
@@ -69,9 +68,9 @@ T = {
   ["h2", "Как поменять поведение во время игры?", "changer-en-jeu"],
   ["bloc", [["ul", [
     "Узел **{N:Changer le comportement}** (категория **{N:Mouvements & IA}**).",
-    "Он меняет **{N:Comment il bouge}** (от **{N:Décor}** до **{N:Glissé avec le doigt}**), **{N:Vitesse}**, **{N:Hauteur de saut}**, лестницу и **{N:Ramassable}**. **{N:(ne pas changer)}** оставляет как было.",
+    "Он меняет **{N:Comment il bouge}** (от **{N:Décor}** до **{N:Glissé avec le doigt}**, а также **{N:Ascenseur (va et vient)}** и **{N:Physique réaliste}**), **{N:Vitesse}**, **{N:Hauteur de saut}** и лестницу. **{N:(ne pas changer)}** оставляет как было.",
     "Пример: игрок дёргает рычаг → ящик становится **{N:Tombe et rebondit}** и падает.",
-    "Он не меняет **{N:Commandes}** и не предлагает ни **{N:Ascenseur (va et vient)}**, ни **{N:Physique réaliste}**. Чтобы скорость менялась плавно: **{N:La vitesse suit une variable (en %)}** (выше)."]]]],
+    "Он также меняет **{N:Commandes}** героя: **{N:Joystick}**, **{N:Boutons}** или **{N:Aucune}** (тогда героем управляют узлы). Чтобы скорость менялась плавно: **{N:La vitesse suit une variable (en %)}** (выше)."]]]],
   ["h2", "Зачем нужны направления (4, вид iso, влево / вправо)?", "directions"],
   ["bloc", [["ul", [
     "Это настройка **{N:Personnage vu de dessus}**, строка **{N:Directions}**. Герой всегда ходит во все стороны: этот выбор говорит, какие **анимации** он использует.",

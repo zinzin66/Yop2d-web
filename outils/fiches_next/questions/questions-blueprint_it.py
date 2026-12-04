@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "Trascina il dito dal **cerchio di destra** di un nodo (la sua uscita) fino al cerchio **{N:Entrer}** a sinistra del nodo dopo. Appare un filo: il 2º nodo partirà dopo il 1º.",
    "Un'uscita ha **un solo filo**: se la colleghi da un'altra parte, il vecchio filo sparisce. Per fare più cose, metti i nodi uno dopo l'altro, oppure usa **{N:Séquence}**.",
-   "Per tagliare un filo: prendi la sua punta, dal lato **{N:Entrer}**, e lasciala in un posto vuoto. Se si apre la lista **{N:Et ensuite ?}**, chiudila con ✕.",
+   "Per tagliare un filo: tira la sua punta fuori dal cerchio **{N:Entrer}** dove è collegato e lasciala in un posto vuoto. Compare il messaggio **{N:Fil coupé}**.",
    "Un nodo che nessun filo collega a un evento (come **{N:Au Démarrage}**) non parte mai."]]]],
 
   ["h2", "Perché alcuni nodi sono in \"{N:Nœuds 3D seulement}\"?", "noeuds-3d"],
@@ -84,10 +84,10 @@ T = {
    "Il nodo segue l'uscita del primo caso che va bene: 1 = spada, 2 = arco, 3 = bacchetta. Se nessun caso va bene, segue **{N:Aucun}**.",
    "Dopo, continua dalla sua ultima uscita (\"Poi\"), qualunque sia il caso."]]]],
 
-  ["h2", "A cosa serve \"{N:Cooldown}\" (impedire che qualcosa si ripeta troppo in fretta)?", "cooldown"],
+  ["h2", "A cosa serve \"{N:Pas plus d'une fois toutes les…}\" (impedire che qualcosa si ripeta troppo in fretta)?", "cooldown"],
   ["bloc", [["ul", [
    "Lascia passare un'azione **al massimo una volta** per ogni attesa, in secondi. Perfetto per uno sparo o un salto che non si può ripetere a raffica.",
-   "Esempio: **{N:Au Clic sur Objet}** (pulsante di fuoco) → **{N:Cooldown}** 0.5 → uscita **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Esempio: **{N:Au Clic sur Objet}** (pulsante di fuoco) → **{N:Pas plus d'une fois toutes les…}** 0.5 → uscita **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Troppo presto? Il nodo segue l'altra uscita (\"Non ancora\"): lasciala vuota, oppure fai suonare un piccolo suono.",
    "Se scegli un oggetto in **{N:①  Sur quoi ?}**, ogni oggetto ha la sua attesa (ogni nemico spara al suo ritmo). Guarda anche [Sparare un proiettile](guide:faire-tirer)."]]]],
 

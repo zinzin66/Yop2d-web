@@ -26,7 +26,7 @@ T8 = {
    ["h2", "怎样往场景里添加对象？"],
    ["bloc", [["ul", [
     "编辑器最上面的 **{N:Objet}** 按钮（**+** 图标）。",
-    "选一个类别：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。在 3D 场景里，还有 **{N:Formes 3D}** 和 **{N:Modèles 3D}**。",
+    "选一个类别：**{N:Formes de base}**、**{N:Textes}**、**{N:Interactifs}**、**{N:Interface (HUD)}**、**{N:Éléments d'interface}**、**{N:Effets}**、**{N:Décors}**、**{N:Prefabs}**、**{N:Fichiers}**、**{N:Outils}**。在 3D 场景里，还有 **{N:Formes 3D}**、**{N:Modèles 3D}** 和 **{N:Lumières}**（地形、水、汽车、灯……）。",
     "你也可以在搜索框里写一个词（按钮、摇杆、文字……）。点对象，然后点 **{N:Ajouter}**。",
     "最近添加的对象在 **{N:Récents}** 里。点 ☆ 可以把对象放进 **{N:Favoris}**。"]]]],
    ["h2", "工具（音乐、音效、表格、动画……）在哪里？"],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "设置和更多选项"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**：根据你的选择，有 **{N:Commandes}**（摇杆或按钮）、**{N:Vitesse}**、**{N:Hauteur de saut}**……",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**：**{N:Une échelle}**、**{N:Ramassable}**；如果是地面，还有 **{N:Traversable par dessous}** 和 **{N:Emporte ce qui est posé dessus}**。",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**：**{N:Une échelle}**；如果是地面，还有 **{N:Traversable par dessous}** 和 **{N:Emporte ce qui est posé dessus}**。",
     "**{N:④ ZONE DE CONTACT}**：对象会撞到东西的那一部分（如果你的主角被卡住，这里很有用）。"]]]],
    ["h2", "在 3D 中"],
    ["p", "点对象。在检查器的 **{N:Comportement}** 部分，**{N:Comment il bouge}** 这一行：**{N:Décor (solide)}**、**{N:Traversable (pièce à ramasser, zone…)}**、**{N:Personnage à la 3e personne}**、**{N:Ennemi qui patrouille (va-et-vient)}**、**{N:Ennemi qui poursuit le héros}**、**{N:Véhicule (voiture, kart… conduit au joystick)}**、**{N:Objet physique (tombe, roule, rebondit)}**、**{N:Plateforme qui bouge (va-et-vient, ascenseur)}**。"],

@@ -54,7 +54,8 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Écris `=tableau(\"Monstres\", \"Orc\", \"Vie\")` : le nom du tableau, puis la ligne, puis la colonne, entre guillemets. Les majuscules et les accents ne comptent pas ; si la case n'existe pas, le résultat est 0.",
    "Ça marche dans tous les réglages qui acceptent une formule (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). La ligne peut venir d'une variable, sans guillemets : `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "Pour donner d'un coup toutes les colonnes à un objet : **{N:Donner les valeurs d'une ligne (tableau)}**. Mode d'emploi : [Faire une liste de produits](guide:faire-tableau-produits)."]]]],
+   "Pour donner d'un coup toutes les colonnes à un objet : **{N:Donner les valeurs d'une ligne (tableau)}**. Mode d'emploi : [Faire une liste de produits](guide:faire-tableau-produits).",
+   "Ensuite, chaque colonne est une variable de l'objet : pour la changer, **{N:Ajouter à Variable}** ou **{N:Modifier Variable}** la proposent dans le groupe **{N:Variables des objets (colonnes des tableaux…)}**. Pas besoin de créer une variable du jeu du même nom."]]]],
 
   ["h2", "Comment écrire les dialogues de mon jeu ?", "ecrire-dialogues"],
   ["bloc", [["ol", [
@@ -168,7 +169,8 @@ T["en"] = {
   ["bloc", [["ul", [
    "Write `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: the table name, then the row, then the column, in quotes. Capital letters and accents don't matter; if the cell does not exist, the result is 0.",
    "It works in every setting that accepts a formula (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). The row can come from a variable, without quotes: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "To give all the columns to an object at once: **{N:Donner les valeurs d'une ligne (tableau)}**. How-to: [Make a list of products](guide:faire-tableau-produits)."]]]],
+   "To give all the columns to an object at once: **{N:Donner les valeurs d'une ligne (tableau)}**. How-to: [Make a list of products](guide:faire-tableau-produits).",
+   "After that, each column is a variable of the object: to change it, **{N:Ajouter à Variable}** or **{N:Modifier Variable}** offer it in the **{N:Variables des objets (colonnes des tableaux…)}** group. No need to create a game variable with the same name."]]]],
 
   ["h2", "How do I write the dialogues of my game?", "ecrire-dialogues"],
   ["bloc", [["ol", [

@@ -48,7 +48,7 @@
   {
    "@type": "HowToStep",
    "name": "创建 Tower 场景",
-   "text": "重复 → 选择目标 → 朝向 → 冷却 → 发射对象."
+   "text": "重复 → 选择目标 → 朝向 → 每隔……最多一次 → 发射对象."
   },
   {
    "@type": "HowToStep",
@@ -128,7 +128,7 @@
 <h2>第 5 步：Tower 场景</h2>
 <div class="method">
 <p>塔也是一个<strong>场景</strong>。它在射程内寻找最近的敌人，把炮管转向它并开火。</p>
-<ol><li>创建一个名为 <strong>Tower</strong> 的新场景。在 X = <code>0</code>、Y = <code>0</code> 处添加一个图像 <strong>tower</strong>，然后在它前面的 X = <code>15</code>、Y = <code>43</code> 处添加一个图像 <strong>cannon</strong>。</li><li>在场景 <strong>Game</strong> 中，在<strong>屏幕之外</strong>（例如 X = <code>-300</code>、Y = <code>-300</code>）添加一个名为 <strong>bullet</strong> 的图像，并给它标签 <strong>bullet</strong>：这是塔每次射击时复制的模型。</li><li>打开场景 <strong>Tower</strong> 的 <strong>蓝图</strong>，添加事件 <strong>“启动时”</strong>，然后添加 <strong>“重复”</strong>：<strong>每隔（秒）</strong> = <code>0.2</code>，<strong>次数（0 = 无限）</strong> = <code>0</code>（无限）。塔每秒环顾 5 次。</li><li>从 <strong>每次</strong> 输出添加 <strong>“选择目标”</strong>：目标 <strong>tower</strong>，<strong>可能目标的标签（用逗号分隔）</strong> = <code>enemy</code>，<strong>选哪个目标？</strong> = <strong>“最近的”</strong>，并在高级设置中设置 <strong>以像素计的圆形射程（0 = 使用格数射程）</strong> = <code>330</code>。</li><li>从 <strong>找到目标</strong> 输出添加 <strong>“朝向”</strong>：目标 <strong>cannon</strong>，第二个对象选择 <strong>事件中涉及的对象</strong>（被选中的敌人）。</li><li>添加 <strong>“冷却”</strong>：目标 <strong>cannon</strong>，<strong>延迟（秒）</strong> = <code>1.2</code>（最多每 1.2 秒射击一次）。</li><li>从 <strong>就绪</strong> 输出添加 <strong>“发射对象”</strong>：目标 <strong>cannon</strong>，<strong>模型名称</strong> = <code>bullet</code>，<strong>速度</strong> = <code>14</code>，<strong>子弹存活时间（秒，0 = 不限）</strong> = <code>1.6</code>，<strong>离开屏幕后销毁（是 / 否）</strong> = 否。保持 <strong>方向</strong> 不变：子弹朝炮管所指的方向飞出。</li></ol>
+<ol><li>创建一个名为 <strong>Tower</strong> 的新场景。在 X = <code>0</code>、Y = <code>0</code> 处添加一个图像 <strong>tower</strong>，然后在它前面的 X = <code>15</code>、Y = <code>43</code> 处添加一个图像 <strong>cannon</strong>。</li><li>在场景 <strong>Game</strong> 中，在<strong>屏幕之外</strong>（例如 X = <code>-300</code>、Y = <code>-300</code>）添加一个名为 <strong>bullet</strong> 的图像，并给它标签 <strong>bullet</strong>：这是塔每次射击时复制的模型。</li><li>打开场景 <strong>Tower</strong> 的 <strong>蓝图</strong>，添加事件 <strong>“启动时”</strong>，然后添加 <strong>“重复”</strong>：<strong>每隔（秒）</strong> = <code>0.2</code>，<strong>次数（0 = 无限）</strong> = <code>0</code>（无限）。塔每秒环顾 5 次。</li><li>从 <strong>每次</strong> 输出添加 <strong>“选择目标”</strong>：目标 <strong>tower</strong>，<strong>可能目标的标签（用逗号分隔）</strong> = <code>enemy</code>，<strong>选哪个目标？</strong> = <strong>“最近的”</strong>，并在高级设置中设置 <strong>以像素计的圆形射程（0 = 使用格数射程）</strong> = <code>330</code>。</li><li>从 <strong>找到目标</strong> 输出添加 <strong>“朝向”</strong>：目标 <strong>cannon</strong>，第二个对象选择 <strong>事件中涉及的对象</strong>（被选中的敌人）。</li><li>添加 <strong>“每隔……最多一次”</strong>：目标 <strong>cannon</strong>，<strong>延迟（秒）</strong> = <code>1.2</code>（最多每 1.2 秒射击一次）。</li><li>从 <strong>就绪</strong> 输出添加 <strong>“发射对象”</strong>：目标 <strong>cannon</strong>，<strong>模型名称</strong> = <code>bullet</code>，<strong>速度</strong> = <code>14</code>，<strong>子弹存活时间（秒，0 = 不限）</strong> = <code>1.6</code>，<strong>离开屏幕后销毁（是 / 否）</strong> = 否。保持 <strong>方向</strong> 不变：子弹朝炮管所指的方向飞出。</li></ol>
 <div class="chaine">
 <div class="noeud evenement"><b>启动时</b></div>
 <div class="fleche">→</div>
@@ -138,7 +138,7 @@
 <div class="fleche"><em>找到目标</em> →</div>
 <div class="noeud"><b>朝向</b><span>cannon</span></div>
 <div class="fleche">→</div>
-<div class="noeud"><b>冷却</b><span>cannon · 1.2</span></div>
+<div class="noeud"><b>每隔……最多一次</b><span>cannon · 1.2</span></div>
 <div class="fleche"><em>就绪</em> →</div>
 <div class="noeud"><b>发射对象</b><span>cannon · bullet</span></div>
 </div>

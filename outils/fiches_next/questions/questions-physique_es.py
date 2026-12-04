@@ -44,12 +44,12 @@ T = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}** (Tinta **2500**). Cuando el dedo se levanta, la línea se convierte en un objeto físico de verdad que cae y rueda.",
    "El ajuste «El dibujo…» en «Se queda en su sitio (fijo)»: la línea se convierte en un puente o una pared que no se mueve.",
-   "Cuando una línea está terminada: evento **{N:Quand un dessin est terminé}**, Objeto «# dessin» (el tag de los dibujos). El dibujo es el objeto implicado. Si «# dessin» no está en la lista, pon el tag **dessin** a un objeto pequeño escondido (línea **{N:Tag (famille d'objets)}**).",
+   "Cuando una línea está terminada: evento **{N:Quand un dessin est terminé}**, Objeto «# dessin» (el tag de los dibujos). El dibujo es el objeto implicado. Si «# dessin» todavía no está en la lista, toca **＋ {N:Écrire un tag…}** (la última línea) y escribe **dessin**.",
    "La tinta que queda (en %) está en la variable **encre**: **{N:À chaque image}** → **{N:Modifier Texte}** `=encre`. Para guardar el lápiz: **{N:Dessiner au doigt}** con «Dejar de dibujar»."]]]],
   ["h2", "¿Cómo ajusto la gravedad de todo el nivel (en la Luna)?", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**: Gravedad hacia abajo **20** % para la Luna (100 = normal, 0 = el espacio, negativo = todo cae hacia arriba). Una gravedad hacia la derecha hace un viento que sopla todo el tiempo.",
-   "Este nodo solo cambia los objetos con **{N:Physique réaliste}**. Un objeto **{N:Tombe et rebondit}** tiene su propio ajuste **{N:Gravité}** (**{N:Légère}**…) en **{N:⚙ Comportement de l'objet}**.",
+   "Vale para los objetos con **{N:Physique réaliste}**, y también para los héroes y los objetos que caen de **{N:⚙ Comportement de l'objet}** (**{N:Tombe et rebondit}**, **{N:Personnage de plateforme}**…), que además guardan su propio ajuste **{N:Gravité}** (**{N:Légère}**…). El viento (gravedad hacia la derecha) y la precisión solo cuentan para **{N:Physique réaliste}**.",
    "Un solo objeto que flota (un globo): **{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**, en los ajustes de **{N:Physique réaliste}**.",
    "En 3D: **{N:Gravité (3D)}** (30 % = en la Luna). Para que el héroe de plataformas salte más alto: [¿Cómo cambio la altura del salto?](guide:faire-hauteur-saut)."]]]],
   ["h2", "¿Para qué sirven Material, Peso, Rebote y Agarre?", "matiere-poids-rebond"],

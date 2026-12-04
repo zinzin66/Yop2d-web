@@ -20,7 +20,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Ajoute un bouton (**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**) nommé **rejouer**. Blueprint : **{N:Au Clic sur Objet}** (Objet **rejouer**) → **{N:Modifier Variable}** (Variable **score**, Valeur **0**) → **{N:Recommencer la scène}**.",
    "**{N:Recommencer la scène}** remet les objets à leur place, mais **pas les variables du jeu** (score, vies…) : remets-les toi-même avant, comme ci-dessus.",
-   "Si le bouton est dans un menu de pause, mets d'abord **{N:Reprendre le jeu}** : sinon la scène recommence… toujours en pause.",
+   "Dans un menu pause, pas besoin de **{N:Reprendre le jeu}** avant : **{N:Recommencer la scène}** et **{N:Changer de scène}** enlèvent la pause tout seuls, et remettent la vitesse du jeu à la normale.",
    "Pour rejouer depuis le premier niveau : **{N:Changer de scène}** (Scène **Niveau1**) à la place de **{N:Recommencer la scène}**."]]]],
 
   ["h2", "Comment faire un bouton « Quitter » ?", "bouton-quitter"],
@@ -87,7 +87,7 @@ T["fr"] = {
    "Nœud **{N:Activer / désactiver un élément}** : Objet **acheter**, L'élément devient **{N:Désactiver (grisé)}**. **{N:Activer}** le rend utilisable, **{N:L'inverse de maintenant}** bascule.",
    "Exemple : **{N:Quand Variable Change}** (**pieces**) → **{N:Si une variable…}** (**pieces** est plus petit que **10**) → Vrai : désactiver ; Faux : activer.",
    "Grisé dès le début : **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. Un **{N:Bouton avec texte}** peut aussi avoir une **{N:Image quand il est désactivé}**.",
-   "Attention : grisé, il ne fait plus son son ni sa vibration, mais **{N:Au Clic sur Objet}** part quand même. Garde le test des pièces dans la chaîne du clic."]]]],
+   "Grisé, il ne réagit plus du tout : pas de son, pas de vibration, et **{N:Au Clic sur Objet}** (comme les autres événements du toucher) ne part pas."]]]],
 
   ["h2", "Comment afficher une fenêtre de message (alerte) ? Et pour Oui / Non ?", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -105,7 +105,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Nœud **{N:Vitesse du jeu (ralenti)}** : **0.5** = deux fois plus lent, **1** = normal, **2** = deux fois plus vite.",
    "Exemple : **{N:Vitesse du jeu (ralenti)}** (**0.3**) → **{N:Attendre}** (**1**) → **{N:Vitesse du jeu (ralenti)}** (**1**).",
-   "Remets toujours **1** ensuite : la vitesse reste jusqu'à la fin de la partie, même après un changement de scène.",
+   "Remets **1** ensuite : la vitesse reste jusqu'à ce que tu la changes. **{N:Changer de scène}** et **{N:Recommencer la scène}** la remettent aussi à **1**.",
    "Pour un choc très court (coup, explosion) : **{N:Arrêt sur image (impact)}**, par exemple **0.06** seconde. Le jeu reprend sa vitesse tout seul."]]]],
 
   ["h2", "Comment changer l'écran de démarrage du jeu ?", "ecran-demarrage"],
@@ -139,7 +139,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "Add a button (**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**) named **replay**. Blueprint: **{N:Au Clic sur Objet}** (Object **replay**) → **{N:Modifier Variable}** (Variable **score**, Value **0**) → **{N:Recommencer la scène}**.",
    "**{N:Recommencer la scène}** puts the objects back in place, but **not the game variables** (score, lives…): reset them yourself first, as above.",
-   "If the button is in a pause menu, put **{N:Reprendre le jeu}** first: otherwise the scene starts again… still paused.",
+   "In a pause menu, no need for **{N:Reprendre le jeu}** first: **{N:Recommencer la scène}** and **{N:Changer de scène}** lift the pause by themselves and put the game speed back to normal.",
    "To replay from the first level: **{N:Changer de scène}** (Scene **Level1**) instead of **{N:Recommencer la scène}**."]]]],
 
   ["h2", "How do I make a “Quit” button?", "bouton-quitter"],
@@ -206,7 +206,7 @@ T["en"] = {
    "The **{N:Activer / désactiver un élément}** node: Object **buy**, The element becomes **{N:Désactiver (grisé)}**. **{N:Activer}** makes it usable again, **{N:L'inverse de maintenant}** switches it.",
    "Example: **{N:Quand Variable Change}** (**coins**) → **{N:Si une variable…}** (**coins** is less than **10**) → True: disable; False: enable.",
    "Greyed from the start: **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. A **{N:Bouton avec texte}** can also have an **{N:Image quand il est désactivé}**.",
-   "Careful: when greyed, it no longer plays its sound or vibration, but **{N:Au Clic sur Objet}** still starts. Keep the coin test in the click chain."]]]],
+   "When greyed, it does not react at all: no sound, no vibration, and **{N:Au Clic sur Objet}** (like the other touch events) does not start."]]]],
 
   ["h2", "How do I show a message window (alert)? And for Yes / No?", "fenetre-alerte"],
   ["bloc", [["ul", [
@@ -224,7 +224,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "The **{N:Vitesse du jeu (ralenti)}** node: **0.5** = twice as slow, **1** = normal, **2** = twice as fast.",
    "Example: **{N:Vitesse du jeu (ralenti)}** (**0.3**) → **{N:Attendre}** (**1**) → **{N:Vitesse du jeu (ralenti)}** (**1**).",
-   "Always set it back to **1** afterwards: the speed stays until the end of the game, even after a scene change.",
+   "Set it back to **1** afterwards: the speed stays until you change it. **{N:Changer de scène}** and **{N:Recommencer la scène}** also put it back to **1**.",
    "For a very short hit (a blow, an explosion): **{N:Arrêt sur image (impact)}**, for example **0.06** second. The game gets its speed back by itself."]]]],
 
   ["h2", "How do I change the game's start screen?", "ecran-demarrage"],

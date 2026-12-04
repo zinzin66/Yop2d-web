@@ -45,12 +45,12 @@ T = {
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Dessiner au doigt}**（墨水 **2500**）。手指一松开，这条线就变成一个真正的物理对象，会掉下来、会滚。",
    "把“画好的线……”设置设为“留在原地（固定）”：这条线就变成一座不会动的桥或一堵墙。",
-   "一条线画完时：用 **{N:Quand un dessin est terminé}** 事件，对象选“# dessin”（画的标签）。画出来的线就是相关的对象。如果列表里没有“# dessin”，就给一个藏起来的小对象加上 **dessin** 标签（**{N:Tag (famille d'objets)}** 那一行）。",
+   "一条线画完时：用 **{N:Quand un dessin est terminé}** 事件，对象选“# dessin”（画的标签）。画出来的线就是相关的对象。如果列表里还没有“# dessin”，点 **＋ {N:Écrire un tag…}**（最后一行），写上 **dessin**。",
    "剩下的墨水（百分比）在 **encre** 变量里：**{N:À chaque image}** → **{N:Modifier Texte}** `=encre`。想收起铅笔：用 **{N:Dessiner au doigt}**，选“停止画画”。"]]]],
   ["h2", "怎样设置整个关卡的重力（在月球上）？", "gravite-niveau"],
   ["bloc", [["ul", [
    "**{N:Au Démarrage}** → **{N:Régler le monde physique}**：向下的重力设为 **20** %，就是在月球上（100 = 正常，0 = 太空，负数 = 所有东西往上掉）。向右的重力就像一直在吹的风。",
-   "这个节点只会改变 **{N:Physique réaliste}** 对象。**{N:Tombe et rebondit}** 对象在 **{N:⚙ Comportement de l'objet}** 里有自己的 **{N:Gravité}** 设置（**{N:Légère}**……）。",
+   "它对 **{N:Physique réaliste}** 对象有效，也对 **{N:⚙ Comportement de l'objet}** 里的主角和会掉落的对象有效（**{N:Tombe et rebondit}**、**{N:Personnage de plateforme}**……），它们还会保留自己的 **{N:Gravité}** 设置（**{N:Légère}**……）。风（向右的重力）和精度只对 **{N:Physique réaliste}** 有效。",
    "只想让一个东西飘起来（一个气球）：在 **{N:Physique réaliste}** 的设置里，**{N:Gravité de cet objet}** = **{N:Aucune (flotte)}**。",
    "在 3D 里：用 **{N:Gravité (3D)}**（30 % = 在月球上）。想让平台游戏的主角跳得更高：[怎样改变跳跃高度？](guide:faire-hauteur-saut)。"]]]],
   ["h2", "材质、重量、弹跳和抓地力是做什么用的？", "matiere-poids-rebond"],

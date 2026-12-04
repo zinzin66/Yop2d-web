@@ -18,7 +18,7 @@ T = {
   ["bloc", [["ul", [
    "Arrastra el dedo desde el **círculo derecho** de un nodo (su salida) hasta el círculo **{N:Entrer}** a la izquierda del nodo siguiente. Aparece un cable: el 2.º nodo se ejecutará después del 1.º.",
    "Una salida tiene **un solo cable**: si la conectas a otro sitio, el cable viejo desaparece. Para hacer varias cosas, pon los nodos uno detrás de otro, o usa **{N:Séquence}**.",
-   "Para cortar un cable: agarra su punta, del lado de **{N:Entrer}**, y suéltala en un sitio vacío. Si se abre la lista **{N:Et ensuite ?}**, ciérrala con ✕.",
+   "Para cortar un cable: saca su punta del círculo **{N:Entrer}** donde está enchufado y suéltala en un sitio vacío. Aparece el mensaje **{N:Fil coupé}**.",
    "Un nodo que ningún cable une a un evento (como **{N:Au Démarrage}**) nunca se ejecuta."]]]],
 
   ["h2", "¿Por qué algunos nodos están en «{N:Nœuds 3D seulement}»?", "noeuds-3d"],
@@ -84,10 +84,10 @@ T = {
    "El nodo sigue la salida del primer caso que coincide: 1 = espada, 2 = arco, 3 = varita. Si ningún caso coincide, sigue **{N:Aucun}**.",
    "Después, continúa por su última salida («Después»), sea cual sea el caso."]]]],
 
-  ["h2", "¿Para qué sirve «{N:Cooldown}» (que algo no se repita demasiado rápido)?", "cooldown"],
+  ["h2", "¿Para qué sirve «{N:Pas plus d'une fois toutes les…}» (que algo no se repita demasiado rápido)?", "cooldown"],
   ["bloc", [["ul", [
    "Deja pasar una acción **como mucho una vez** por cada espera, en segundos. Perfecto para un disparo o un salto que no se puede repetir sin parar.",
-   "Ejemplo: **{N:Au Clic sur Objet}** (botón de disparo) → **{N:Cooldown}** 0.5 → salida **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Ejemplo: **{N:Au Clic sur Objet}** (botón de disparo) → **{N:Pas plus d'une fois toutes les…}** 0.5 → salida **{N:Prêt}** → **{N:Tirer un objet}**.",
    "¿Demasiado pronto? El nodo sigue la otra salida («Aún no»): déjala vacía, o pon un sonidito.",
    "Si eliges un objeto en **{N:①  Sur quoi ?}**, cada objeto tiene su propia espera (cada enemigo dispara a su ritmo). Mira también [Disparar](guide:faire-tirer)."]]]],
 

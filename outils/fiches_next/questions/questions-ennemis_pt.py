@@ -77,7 +77,7 @@ T = {
    "O trajeto dos inimigos: **{N:Objet}** → **{N:Outils}** → **{N:Créer un parcours}**, chamado **road** (veja “seguir um caminho” acima).",
    "Dois modelos fora da tela, **{N:Visible en jeu}** desmarcado: **enemy** (tag **enemy**) e **bullet** (tag **bullet**).",
    "As ondas: **{N:Au Démarrage}** → **{N:Répéter}** (a cada 2 s) → **{N:Générer un clone (Spawner)}** (Objeto A e **{N:Objet B}** = **enemy**) → **{N:Suivre le parcours}** (o objeto envolvido = a cópia, **road**). Saída “Chegou ao fim” → **{N:Ajouter à Variable}** (**lives**, **-1**) → **{N:Détruire Objet}** (o objeto envolvido).",
-   "Uma torre: **{N:Au Démarrage}** → **{N:Répéter}** (a cada 1 s) → **{N:Choisir une cible}** (Objeto **tower**, tag **enemy**, o mais perto, alcance em pixels **300**) → “Alvo encontrado” → **{N:Tirer un objet}** (Objeto A **tower**, **{N:Objet B}** = o objeto envolvido, modelo **bullet**, direção “Em direção a um objeto”).",
+   "Uma torre: **{N:Au Démarrage}** → **{N:Répéter}** (a cada 1 s) → **{N:Choisir une cible}** (Objeto **tower**, tag **enemy**, o mais perto, alcance em pixels **300**) → “Alvo encontrado” → **{N:Tirer un objet}** (Objeto A **tower**, **{N:Objet B}** = o objeto envolvido, modelo **bullet**, direção “Em direção a um objeto”). A torre nunca mira um objeto escondido: o modelo **enemy** fora da tela não é alvo.",
    "A bala acerta: **{N:Si objet touche Tag}** (Objeto “# enemy”, Tag **bullet**) → **{N:Détruire Objet}** (o objeto envolvido: a bala) → **{N:Détruire Objet}** (**{N:L'objet de l'événement}**: o inimigo)."]]]],
   ["tip", "Para inimigos que aparecem sozinhos, veja [Inimigos que aparecem](guide:faire-apparitions); para a barra de vida do herói, [Uma barra de vida](guide:faire-barre-vie)."]
  ]

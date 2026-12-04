@@ -16,7 +16,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**: ein runder Knopf, wie auf einem Gamepad. Gib ihm einen Namen, zum Beispiel **schiessen**.",
     "Im **{N:Blueprint}**: **{N:Au Clic sur Objet}** (Objekt **schiessen**) → was du willst: **{N:Tirer un objet}**, **{N:Jouer un son}**…",
-    "Um weiterzuschießen, solange der Finger draufbleibt: **{N:Maintenu sur Objet}** → **{N:Cooldown}** (0,3 Sekunden) → **{N:Tirer un objet}**.",
+    "Um weiterzuschießen, solange der Finger draufbleibt: **{N:Maintenu sur Objet}** → **{N:Pas plus d'une fois toutes les…}** (0,3 Sekunden) → **{N:Tirer un objet}**.",
     "Zum Springen brauchst du keinen Knoten: [Mit einem Knopf springen](guide:faire-sauter-bouton). Zum Schießen: [Ein Geschoss abfeuern](guide:faire-tirer)."]]]],
   ["h2", "Wie lasse ich den Helden rennen, solange ein Knopf gedrückt ist?", "courir"],
   ["bloc", [["ol", [
@@ -72,7 +72,7 @@ T = {
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Eine Fahne mit dem Tag **fahne**: **{N:Si objet touche Tag}** (heros, fahne) → dieselben zwei **{N:Modifier Variable}**.",
     "Eine **{N:Zone}** ganz unten im Level, mit dem Tag **leere**: **{N:Si objet touche Tag}** (heros, leere) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
-    "In 3D ist das schon fertig: Leg einen **{N:Point de passage}** hin (Feld **{N:Objets}** → **{N:Formes}**) und wähle **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. Ein Held, der herunterfällt, kommt von selbst dorthin zurück, und **{N:Quand le héros tombe}** startet."]]]],
+    "In 3D ist das schon fertig: Leg einen **{N:Point de passage}** hin (**{N:Objet}** → **{N:Formes 3D}**) und wähle **{N:Vide autour des sols}** in **{N:Réglages de la scène 3D}**. Ein Held, der herunterfällt, kommt von selbst dorthin zurück, und **{N:Quand le héros tombe}** startet."]]]],
   ["h2", "Wie mache ich ein Trampolin, das den Helden ganz hoch schickt?", "trampoline"],
   ["bloc", [["ul", [
     "Leg das Trampolin hin, gib ihm den Tag **trampolin** und das Verhalten **{N:Sol / mur}**: Der Held landet darauf.",
