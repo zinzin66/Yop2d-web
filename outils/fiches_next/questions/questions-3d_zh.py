@@ -127,7 +127,7 @@ T = {
 
   ["h2", "怎样把一把剑放到角色手里？", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "把剑放进场景（一个导入的模型，或者一个简单的形状，比如拉长的 **{N:Cylindre}**）。在编辑器里把它转到拿在手里的样子。",
+    "把剑放进场景：**{N:Ajouter}** → **{N:Bibliothèque 3D}** → **{N:Armes}** 标签（剑、大剑、盾牌），或者导入的模型。在编辑器里把它转到该握着的方向。",
     "Blueprint：**{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**：对象 = 剑，**{N:Objet B}** = 角色（一个会动的 3D 模型），**{N:Comment}**：**{N:Accrocher}**，**{N:Où}**：**{N:Main droite}**。",
     "剑会跟着角色的每一个动作。别的位置：**{N:Main gauche}**、**{N:Tête}**（一顶帽子）、**{N:Dos}**（一个包）、**{N:Pied droit}**、**{N:Pied gauche}**。",
     "想放下：用同一个节点，**{N:Comment}** 选 **{N:Décrocher}**。如果找不到手：在 **{N:Nom exact de l'os (facultatif)}** 里写上骨骼的名字。"]]]],

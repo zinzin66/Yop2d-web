@@ -84,7 +84,7 @@ T = {
   ["bloc", [["ul", [
     "**Em 3D**: Inspetor, parte **{N:SON AUTOUR DE LUI}** → **{N:Son en boucle}**: escolha um som do projeto. Ajuste **{N:S'entend jusqu'à (mètres)}** e **{N:Volume (%)}**.",
     "Durante o jogo, o som toca em loop onde o objeto está: mais alto quando você chega perto. Para um som tocado uma vez só no mesmo lugar: **{N:Jouer un son à cet endroit (3D)}**.",
-    "**Em 2D**, esse ajuste não existe: use os nós **{N:Jouer un son}** e **{N:Jouer la musique}**. Veja [Música em loop](guide:faire-musique)."]]]],
+    "**Em 2D** também: toque no objeto e, no Inspetor, parte **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, e ajuste **{N:S'entend jusqu'à (pixels)}**. O som fica mais forte quando o objeto está perto do meio da tela."]]]],
 
   ["h2", "Como faço um objeto brilhar?", "briller"],
   ["bloc", [["ul", [
@@ -121,13 +121,12 @@ T = {
 
   ["h2", "Como crio cópias de um objeto durante o jogo?", "creer-copies"],
   ["bloc", [["ul", [
-    "Coloque um objeto **modelo** (muitas vezes escondido: **{N:Visible en jeu}** desligado) e depois escolha um destes 4 nós:",
+    "Coloque um objeto **modelo** (muitas vezes escondido: **{N:Visible en jeu}** desligado) e depois escolha um destes 3 nós:",
     "**{N:Créer un objet}**: copia o objeto da linha **{N:Objet}** e coloca na posição X, Y. Bom para copiar **{N:L'objet impliqué (l'objet touché)}**.",
-    "**{N:Créer une copie de l'objet}**: a mesma coisa, mas o modelo é escolhido em **{N:Objet B}**. Exemplo: uma pedra que cai em um lugar ao acaso, X = `random(0, 800)`.",
     "**{N:Faire apparaître une copie sur un objet}**: sem X, Y. A cópia do **{N:Objet B}** (o modelo) aparece no **meio** do objeto A (um canhão, uma porta), virada igual a ele.",
     "**{N:Placer une copie d'une scène}**: copia uma **cena** inteira (um prefab) com os objetos e os nós dela, em X, Y. Tire as cópias com **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
-    "Com os 3 primeiros, a cópia vira **{N:L'objet impliqué (l'objet touché)}**: o próximo nó pode ajustar ela (velocidade, animação…). Ela fica visível e na frente das outras.",
+    "Com os 2 primeiros, a cópia vira **{N:L'objet impliqué (l'objet touché)}**: o próximo nó pode ajustar ela (velocidade, animação…). Ela fica visível e na frente das outras.",
     "A cópia tem **outro nome** que o modelo, mas fica com o **tag** dele: para fazer ela reagir (contato, toque), mire o tag (“# inimigo”), não o nome.",
     "Para lançar um projétil, também tem **{N:Tirer un objet}**: veja [Atirar](guide:faire-tirer). Para inimigos que não param de chegar: [Fazer inimigos aparecerem](guide:faire-apparitions)."]]]],
 

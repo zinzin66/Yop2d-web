@@ -86,7 +86,7 @@ T = {
   ["bloc", [["ul", [
     "Копия получает имя своего образца, потом «_clone_» и номер: у каждой копии своё имя, но заранее ты его не знаешь.",
     "Не выбирай копию по имени. Выбирай копии по **тегу** (копии сохраняют тег образца): **{N:Tags (tous les objets de ce tag)}**.",
-    "Сразу после **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** или **{N:Faire apparaître une copie sur un objet}** следующий узел может выбрать **{N:L'objet impliqué (l'objet touché)}**: это копия, которая только что появилась.",
+    "Сразу после **{N:Créer un objet}** или **{N:Faire apparaître une copie sur un objet}** следующий узел может выбрать **{N:L'objet impliqué (l'objet touché)}**: это копия, которая только что появилась.",
     "Чтобы что-то сделать с каждой копией по очереди: **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "Моя игра (APK) не устанавливается", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

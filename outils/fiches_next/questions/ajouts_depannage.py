@@ -88,7 +88,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "Une copie prend le nom de son modèle, suivi de « _clone_ » et d'un numéro : chaque copie a un nom différent, mais tu ne le connais pas à l'avance.",
     "Ne vise pas une copie par son nom. Vise-les par leur **tag** (les copies gardent celui du modèle) : **{N:Tags (tous les objets de ce tag)}**.",
-    "Juste après **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** ou **{N:Faire apparaître une copie sur un objet}**, le nœud suivant peut viser **{N:L'objet impliqué (l'objet touché)}** : c'est la copie qui vient d'apparaître.",
+    "Juste après **{N:Créer un objet}** ou **{N:Faire apparaître une copie sur un objet}**, le nœud suivant peut viser **{N:L'objet impliqué (l'objet touché)}** : c'est la copie qui vient d'apparaître.",
     "Pour agir sur chaque copie, l'une après l'autre : **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "Mon jeu (APK) ne s'installe pas", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [
@@ -197,7 +197,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "A copy takes the name of its model, followed by \"_clone_\" and a number: each copy has a different name, but you don't know it in advance.",
     "Do not target a copy by its name. Target them by their **tag** (copies keep the model's tag): **{N:Tags (tous les objets de ce tag)}**.",
-    "Right after **{N:Créer un objet}**, **{N:Créer une copie de l'objet}** or **{N:Faire apparaître une copie sur un objet}**, the next node can target **{N:L'objet impliqué (l'objet touché)}**: it is the copy that just appeared.",
+    "Right after **{N:Créer un objet}** or **{N:Faire apparaître une copie sur un objet}**, the next node can target **{N:L'objet impliqué (l'objet touché)}**: it is the copy that just appeared.",
     "To act on each copy, one after the other: **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "My game (APK) won't install", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

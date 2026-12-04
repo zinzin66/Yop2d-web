@@ -128,7 +128,7 @@ T["fr"] = {
 
   ["h2", "Comment mettre une épée dans la main du personnage ?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Pose l'épée dans la scène (un modèle importé, ou une forme simple comme un **{N:Cylindre}** étiré). Tourne-la dans l'éditeur comme elle doit être tenue.",
+    "Pose l'épée dans la scène : **{N:Ajouter}** → **{N:Bibliothèque 3D}** → onglet **{N:Armes}** (épée, grande épée, boucliers), ou un modèle importé. Tourne-la dans l'éditeur comme elle doit être tenue.",
     "Blueprint : **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}** : Objet = l'épée, **{N:Objet B}** = le personnage (un modèle 3D animé), **{N:Comment}** : **{N:Accrocher}**, **{N:Où}** : **{N:Main droite}**.",
     "L'épée suit tous les gestes du personnage. Autres places : **{N:Main gauche}**, **{N:Tête}** (un chapeau), **{N:Dos}** (un sac), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "Pour la lâcher : le même nœud avec **{N:Comment}** : **{N:Décrocher}**. Si la main n'est pas trouvée : écris le nom de l'os dans **{N:Nom exact de l'os (facultatif)}**."]]]],
@@ -294,7 +294,7 @@ T["en"] = {
 
   ["h2", "How do I put a sword in the character's hand?", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "Place the sword in the scene (an imported model, or a simple shape like a stretched **{N:Cylindre}**). Turn it in the editor the way it should be held.",
+    "Put the sword in the scene: **{N:Ajouter}** → **{N:Bibliothèque 3D}** → **{N:Armes}** tab (sword, great sword, shields), or an imported model. Turn it in the editor the way it should be held.",
     "Blueprint: **{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**: Object = the sword, **{N:Objet B}** = the character (an animated 3D model), **{N:Comment}**: **{N:Accrocher}**, **{N:Où}**: **{N:Main droite}**.",
     "The sword follows every move of the character. Other places: **{N:Main gauche}**, **{N:Tête}** (a hat), **{N:Dos}** (a bag), **{N:Pied droit}**, **{N:Pied gauche}**.",
     "To let go: the same node with **{N:Comment}**: **{N:Décrocher}**. If the hand is not found: write the bone's name in **{N:Nom exact de l'os (facultatif)}**."]]]],

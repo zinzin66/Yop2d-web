@@ -43,10 +43,10 @@ T["fr"] = {
   ["bloc", [["ul", [
    "**En 3D**, un son qui tourne en boucle (cascade, feu de camp) : touche l'objet, puis dans l'Inspecteur, partie **{N:SON AUTOUR DE LUI}**, choisis un **{N:Son en boucle}** et règle **{N:S'entend jusqu'à (mètres)}**.",
    "**En 3D**, un son joué une fois (explosion au loin, porte qui grince) : nœud **{N:Jouer un son à cet endroit (3D)}**. Il est plus fort quand la caméra est près.",
-   "**En 2D**, Yop2D Next ne sait pas encore le faire tout seul : règle seulement le volume du nœud **{N:Jouer un son}** (plus bas pour un son lointain)."]]]],
+   "**En 2D** aussi : touche l'objet, puis dans l'Inspecteur, partie **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, et règle **{N:S'entend jusqu'à (pixels)}**. Le son est plus fort quand l'objet est près du milieu de l'écran."]]]],
   ["h2", "Comment mettre une vidéo dans mon jeu ?", "mettre-video"],
   ["bloc", [["ol", [
-   "Dans une scène 2D, touche **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "Dans une scène 2D, touche **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**. Dans une scène 3D : **{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}** (un écran debout dans la scène).",
    "Dans l'Inspecteur, touche la ligne **{N:Vidéo}** → **{N:Importer une vidéo de la tablette…}** (.mp4 conseillé). Yop2D la prépare : cela peut prendre un moment.",
    "La case **{N:Commence toute seule au début de la scène}** est déjà cochée. Tu peux aussi cocher **{N:En boucle}** ou **{N:Sans le son}**. Pour une cinématique, agrandis l'objet à tout l'écran du jeu.",
    "Nœuds : **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. Après l'intro : **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],
@@ -96,10 +96,10 @@ T["en"] = {
   ["bloc", [["ul", [
    "**In 3D**, a looping sound (waterfall, campfire): tap the object, then in the Inspector, **{N:SON AUTOUR DE LUI}** section, choose a **{N:Son en boucle}** and set **{N:S'entend jusqu'à (mètres)}**.",
    "**In 3D**, a sound played once (a distant explosion, a creaking door): **{N:Jouer un son à cet endroit (3D)}** node. It is louder when the camera is close.",
-   "**In 2D**, Yop2D Next can't do it on its own yet: just set the volume of the **{N:Jouer un son}** node (lower for a faraway sound)."]]]],
+   "**In 2D** too: tap the object, then in the Inspector, **{N:Avancé (contour, écran)}** part → **{N:Son en boucle}**, and set **{N:S'entend jusqu'à (pixels)}**. The sound is louder when the object is near the middle of the screen."]]]],
   ["h2", "How do I put a video in my game?", "mettre-video"],
   ["bloc", [["ol", [
-   "In a 2D scene, tap **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "In a 2D scene, tap **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**. In a 3D scene: **{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}** (a standing screen in the scene).",
    "In the Inspector, tap the **{N:Vidéo}** line → **{N:Importer une vidéo de la tablette…}** (.mp4 recommended). Yop2D prepares it: this can take a moment.",
    "The **{N:Commence toute seule au début de la scène}** box is already ticked. You can also tick **{N:En boucle}** or **{N:Sans le son}**. For a cutscene, stretch the object over the whole game screen.",
    "Nodes: **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. After the intro: **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],

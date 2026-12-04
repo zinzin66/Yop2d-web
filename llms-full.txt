@@ -1627,7 +1627,7 @@ Q: My physics object goes through the wall
 Q: I can't target a copy
 - A copy takes the name of its model, followed by "_clone_" and a number: each copy has a different name, but you don't know it in advance.
 - Do not target a copy by its name. Target them by their tag (copies keep the model's tag): Tags (every object with this tag).
-- Right after Create object, Create a copy of the object or Generate clone (Spawner), the next node can target The involved object (the touched object): it is the copy that just appeared.
+- Right after Create object or Generate clone (Spawner), the next node can target The involved object (the touched object): it is the copy that just appeared.
 - To act on each copy, one after the other: For each object (with a tag).
 
 Q: My game (APK) won't install
@@ -1783,7 +1783,7 @@ Q: How do I change an object's material (grass, wood, metal, water)?
 - During the game, or on an imported model: Object material (3D) node (shiny or matte, metal, its own light).
 
 Q: How do I put a sword in the character's hand?
-- Place the sword in the scene (an imported model, or a simple shape like a stretched Cylinder). Turn it in the editor the way it should be held.
+- Put the sword in the scene: Add → 3D library → Weapons tab (sword, great sword, shields), or an imported model. Turn it in the editor the way it should be held.
 - Blueprint: On Start → Attach to a hand (3D): Object = the sword, Object B = the character (an animated 3D model), How: Attach, Where: Right hand.
 - The sword follows every move of the character. Other places: Left hand, Head (a hat), Back (a bag), Right foot, Left foot.
 - To let go: the same node with How: Detach. If the hand is not found: write the bone's name in Exact bone name (optional).
@@ -2162,7 +2162,7 @@ Q: What is “Game speed (steps per second)” for?
 - Auto follows the screen: the game runs faster on a fast screen (90 or 120 Hz). 30 makes it slower; 90 and 120, faster.
 
 Q: What is “Warn the player if their device struggles” for?
-- Menu → Game settings → 3D image quality: the Warn the player if their device struggles box (ticked at the start). It also works for 2D games.
+- Menu → Game settings → Game speed (steps per second): the Warn the player if their device struggles box (ticked at the start). It also works for 2D games.
 - In the created game, if the game stays really too slow on the player's phone (for 8 seconds), a small polite message advises them, only once, to close the other apps.
 - Untick it if you never want this message. When you try your game with Play, Yop2D warns you too, with tips (fewer objects, smaller images).
 
@@ -2264,7 +2264,7 @@ Q: Why is my pixel art blurry?
 - This setting applies to the whole project: leave it unticked if your images are drawn in high definition.
 
 Q: How do I paint grass and flowers with my finger?
-- In a 2D scene, tap Add → Decor → Decor brush.
+- In a 2D scene, tap Add → Tools → Decor brush.
 - Add images…: grass, flowers, pebbles. Tap one or several (they are mixed).
 - One finger = paint, two fingers = move and zoom. Eraser to remove. Choose In front or Behind the characters.
 - Tap Done: everything you painted becomes a single Painted decor object. It blocks nothing, unless you tick Blocks characters.
@@ -2461,7 +2461,7 @@ Q: How do I give health points to an object?
 Q: How do I give a sound to an object (waterfall, fire)?
 - In 3D: Inspector, part SOUND AROUND IT → Looping sound: choose a sound of the project. Set Heard up to (meters) and Volume (%).
 - During the game, the sound loops where the object is: louder when you get closer. For a sound played only once at the same place: Play a sound at this spot (3D).
-- In 2D, this setting doesn't exist: use the Play sound and Play music nodes. See Looping music.
+- In 2D too: tap the object, then in the Inspector, Advanced (outline, screen) part → Looping sound, and set Heard up to (pixels). The sound is louder when the object is near the middle of the screen.
 
 Q: How do I make an object glow?
 - In 2D: node Glowing halo (color and size of the glow), for example on a bonus. For a real light that lights up around it (torch, lantern): Light source (torch, lantern…).
@@ -2868,10 +2868,10 @@ Q: How do I make a sound effect (laser, jump, explosion)?
 Q: How do I make a sound that gets louder up close?
 - In 3D, a looping sound (waterfall, campfire): tap the object, then in the Inspector, SOUND AROUND IT section, choose a Looping sound and set Heard up to (meters).
 - In 3D, a sound played once (a distant explosion, a creaking door): Play a sound at this spot (3D) node. It is louder when the camera is close.
-- In 2D, Yop2D Next can't do it on its own yet: just set the volume of the Play sound node (lower for a faraway sound).
+- In 2D too: tap the object, then in the Inspector, Advanced (outline, screen) part → Looping sound, and set Heard up to (pixels). The sound is louder when the object is near the middle of the screen.
 
 Q: How do I put a video in my game?
-- In a 2D scene, tap Add → Decor → Video.
+- In a 2D scene, tap Add → Decor → Video. In a 3D scene: Add → Effects → Video screen (a standing screen in the scene).
 - In the Inspector, tap the Video line → Import a video from the tablet… (.mp4 recommended). Yop2D prepares it: this can take a moment.
 - The Starts on its own when the scene begins box is already ticked. You can also tick Loop or Without sound. For a cutscene, stretch the object over the whole game screen.
 - Nodes: Play the video, Pause the video, Stop the video. After the intro: When the video ends → Go to scene.
@@ -3498,12 +3498,12 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Generate clone (Spawner)** (Inputs: Object A, Object B): Creates a copy of object B (the model) at the place of object A (the spawn point). Example: a cannon (A) that spawns cannonballs (B).
 - **Lock / unlock the object** (Inputs: Object, Locked (yes / no)): Locks or unlocks the object in the editor (the padlock). It has no effect during the game: to stop an object from being dragged, use “Change the behavior”.
 - **Link two objects** (Inputs: Object A, Object B, Action): Attaches object A (the child) to object B (the parent): A follows B when it moves and turns around it when it rotates. “Detach” setting: A no longer follows anything (a sword falling from a hand…). Example: a sword that follows the character's hand.
-- **Create a copy of the object** (Inputs: Object B, X position, Y position): Creates a copy of object B (the model) at position X, Y. The copy becomes the “Implied Object”. Example: drop a rock at a random position: X = random(0, 800).
+- **Create a copy of the object** (Inputs: Object B, X position, Y position): Old version of “Create object”: it does the same thing (the model is chosen in object B). It is no longer offered in the node list; projects that use it still work.
 - **Shoot an object** (Inputs: Object A, Object B, Model name, Direction, Speed, Destroy off screen (yes / no), Shot lifetime (seconds, 0 = unlimited)): Creates a projectile (the object named in “Model name”) at object A, and launches it at the chosen speed: 0°, 90°, 180°, 270°, towards object B (“Toward an object (chosen in Object B)”) or along A's angle. Example: a ship firing lasers upwards (270).
 - **Launch a guided missile (curve)** (Inputs: Object A, Object B, Model name (image facing right), Starting direction (0 = right, 90 = down, 180 = left, 270 = up), Speed, Turn: degrees per step (small = wide curve), Wait before aiming (seconds), Lifetime (seconds, 0 = endless)): Launches a missile that starts in one direction, then slowly turns toward its target: it follows a real curve. “Object A” is the one that fires, “Object B” is the target to follow. The model is a hidden object whose image faces right. A small “Turn” gives a wide curve; when its lifetime ends, a missile that hit nothing explodes. Example: an enemy fires a missile at the ship: object A = the enemy, object B = the ship, lifetime 3 seconds.
 - **Destroy the object after a delay (seconds)** (Inputs: Object, Delay (seconds)): Removes the chosen object after a delay (in seconds). Handy to make an explosion disappear once its animation is over. Example: after “Generate clone (Spawner)” and “Play animation”, the explosion image is destroyed 0.4 seconds later.
 - **Set Progress** (Inputs: Object, New progress): Sets how full a progress bar is, between its minimum and maximum. Example: “New progress” = vie (health), for a health bar.
-- **Create object** (Inputs: Object, X position, Y position): Creates a copy of the chosen object (the model) at position X, Y. Example: add a crate at an exact spot.
+- **Create object** (Inputs: Object, X position, Y position): Creates a copy of the chosen object (the model) at position X, Y. The copy becomes the “Implied Object”. Example: add a crate at an exact spot.
 - **Remove health points** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Points removed (negative = heal), Disappears at zero): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Removes health points from the object: its “Health points” in the Inspector (3D object), or the health given by “Give health to the object” (2D and 3D). At zero, the “When an object has no health left” event starts, then the object disappears (unless “Disappears at zero” = no). A negative number heals. Example: “If # bullet touches # enemy” -> Remove health points (Involved object, 1).
 
 ### Appearance & Objects

@@ -57,7 +57,7 @@ T = {
    "**{N:Auto}** は画面に合わせるよ：速い画面（90 か 120 Hz）だと、ゲームも速くなるよ。30 だとおそく、90 と 120 だと速くなるよ。"]]]],
   ["h2", "「{N:Prévenir le joueur si son appareil a du mal}」は何のため？", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**：**{N:Prévenir le joueur si son appareil a du mal}** のチェック（はじめは入っているよ）。2D のゲームでも使えるよ。",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：**{N:Prévenir le joueur si son appareil a du mal}** のチェック（はじめは入っているよ）。2D のゲームでも使えるよ。",
    "作ったゲームで、プレイヤーのスマホでゲームが本当におそすぎるまま（8 秒）だと、ていねいな小さなメッセージが、ほかのアプリをとじるようにすすめるよ。**1 回だけ**だよ。",
    "このメッセージがいらないなら、チェックをはずしてね。**{N:Jouer}** でゲームをためすときは、Yop2D もヒントといっしょに教えてくれるよ（オブジェクトをへらす、画像を小さくする）。"]]]],
   ["tip", "ゲームを作るには：[APK を作る](guide:faire-apk)、[ウェブのゲームを作る](guide:faire-jeu-web)、[アイコンと名前を変える](guide:faire-icone)。"]

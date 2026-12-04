@@ -41,10 +41,10 @@ T = {
   ["bloc", [["ul", [
    "**En 3D**, un sonido en bucle (cascada, hoguera): toca el objeto y luego, en el Inspector, sección **{N:SON AUTOUR DE LUI}**, elige un **{N:Son en boucle}** y ajusta **{N:S'entend jusqu'à (mètres)}**.",
    "**En 3D**, un sonido que suena una vez (una explosión lejana, una puerta que cruje): nodo **{N:Jouer un son à cet endroit (3D)}**. Suena más fuerte cuando la cámara está cerca.",
-   "**En 2D**, Yop2D Next todavía no lo hace solo: simplemente ajusta el volumen del nodo **{N:Jouer un son}** (más bajo para un sonido lejano)."]]]],
+   "**En 2D** también: toca el objeto y, en el Inspector, parte **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, y ajusta **{N:S'entend jusqu'à (pixels)}**. El sonido es más fuerte cuando el objeto está cerca del centro de la pantalla."]]]],
   ["h2", "¿Cómo pongo un vídeo en mi juego?", "mettre-video"],
   ["bloc", [["ol", [
-   "En una escena 2D, toca **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**.",
+   "En una escena 2D, toca **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**. En una escena 3D: **{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}** (una pantalla de pie en la escena).",
    "En el Inspector, toca la línea **{N:Vidéo}** → **{N:Importer une vidéo de la tablette…}** (mejor en .mp4). Yop2D la prepara: puede tardar un poco.",
    "La casilla **{N:Commence toute seule au début de la scène}** ya está marcada. También puedes marcar **{N:En boucle}** o **{N:Sans le son}**. Para una escena de vídeo, estira el objeto sobre toda la pantalla del juego.",
    "Nodos: **{N:Jouer la vidéo}**, **{N:Mettre la vidéo en pause}**, **{N:Arrêter la vidéo}**. Después de la introducción: **{N:Quand la vidéo est finie}** → **{N:Changer de scène}**."]]]],

@@ -42,10 +42,10 @@ T = {
   ["bloc", [["ul", [
    "**3D では**、くりかえす音（たき、たき火）：オブジェクトをタッチして、インスペクターの **{N:SON AUTOUR DE LUI}** の部分で **{N:Son en boucle}** をえらんで、**{N:S'entend jusqu'à (mètres)}** を決めてね。",
    "**3D では**、1 回だけの音（遠くのばくはつ、ギーッと鳴るドア）：ノード **{N:Jouer un son à cet endroit (3D)}**。カメラが近いと大きく聞こえるよ。",
-   "**2D では**、Yop2D Next はまだ自分ではできないよ：ノード **{N:Jouer un son}** の音の大きさを決めてね（遠くの音なら小さく）。"]]]],
+   "**2D でも**できます：オブジェクトをタッチし、インスペクターの **{N:Avancé (contour, écran)}** → **{N:Son en boucle}** をえらんで、**{N:S'entend jusqu'à (pixels)}** を決めよう。オブジェクトが画面のまん中に近いほど音が大きくなるよ。"]]]],
   ["h2", "ゲームにビデオを入れるには？", "mettre-video"],
   ["bloc", [["ol", [
-   "2D シーンで、**{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}** をタッチしてね。",
+   "2D シーンで、**{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}** をタッチしてね。3D シーンでは：**{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}**（シーンに立つスクリーン）。",
    "インスペクターで、**{N:Vidéo}** の行 → **{N:Importer une vidéo de la tablette…}** をタッチ（.mp4 がおすすめ）。Yop2D がじゅんびするよ：少し時間がかかることもあるよ。",
    "**{N:Commence toute seule au début de la scène}** には、もうチェックが入っているよ。**{N:En boucle}** や **{N:Sans le son}** にもチェックできるよ。ムービーシーンなら、オブジェクトをゲームの画面いっぱいに広げてね。",
    "ノード：**{N:Jouer la vidéo}**、**{N:Mettre la vidéo en pause}**、**{N:Arrêter la vidéo}**。オープニングのあとは：**{N:Quand la vidéo est finie}** → **{N:Changer de scène}**。"]]]],

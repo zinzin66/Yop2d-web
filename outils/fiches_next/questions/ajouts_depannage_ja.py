@@ -86,7 +86,7 @@ T = {
   ["bloc", [["ul", [
     "コピーの名前は、もとのモデルの名前のあとに「_clone_」と番号がつくよ：コピーごとにちがう名前だけど、前もってはわからないよ。",
     "コピーを名前でねらわないでね。**タグ**でねらってね（コピーはもとのタグをもっているよ）：**{N:Tags (tous les objets de ce tag)}**。",
-    "**{N:Créer un objet}**、**{N:Créer une copie de l'objet}**、**{N:Faire apparaître une copie sur un objet}** のすぐあとのノードは、**{N:L'objet impliqué (l'objet touché)}** をねらえるよ：それが今あらわれたコピーだよ。",
+    "**{N:Créer un objet}**、**{N:Faire apparaître une copie sur un objet}** のすぐあとのノードは、**{N:L'objet impliqué (l'objet touché)}** をねらえるよ：それが今あらわれたコピーだよ。",
     "コピーを1つずつ順番に動かすなら：**{N:Pour chaque objet (d'un tag)}**。"]]]],
   ["h2", "ゲーム（APK）がインストールできない", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

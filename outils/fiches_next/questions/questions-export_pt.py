@@ -57,7 +57,7 @@ T = {
    "**{N:Auto}** segue a tela: o jogo roda mais rápido em uma tela rápida (90 ou 120 Hz). 30 deixa ele mais lento; 90 e 120, mais rápido."]]]],
   ["h2", "Para que serve “{N:Prévenir le joueur si son appareil a du mal}”?", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**: a caixa **{N:Prévenir le joueur si son appareil a du mal}** (já vem marcada). Ela também funciona para jogos 2D.",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: a caixa **{N:Prévenir le joueur si son appareil a du mal}** (já vem marcada). Ela também funciona para jogos 2D.",
    "No jogo criado, se o jogo continuar lento demais no celular do jogador (por 8 segundos), uma mensagem curta e educada aconselha, **uma vez só**, a fechar os outros aplicativos.",
    "Desmarque se você nunca quiser essa mensagem. Quando você testa o jogo com **{N:Jouer}**, o Yop2D também avisa você, com dicas (menos objetos, imagens menores)."]]]],
   ["tip", "Para criar o seu jogo: [Criar o APK](guide:faire-apk), [Criar um jogo web](guide:faire-jeu-web), [Mudar o ícone e o nome](guide:faire-icone)."]

@@ -84,7 +84,7 @@ T = {
   ["bloc", [["ul", [
     "**3D 里**：检查器的 **{N:SON AUTOUR DE LUI}** 部分 → **{N:Son en boucle}**：选一个项目里的声音。设置 **{N:S'entend jusqu'à (mètres)}** 和 **{N:Volume (%)}**。",
     "游戏中，声音会在对象所在的地方循环播放：走近时声音更大。只想在同一个地方播放一次声音：用 **{N:Jouer un son à cet endroit (3D)}**。",
-    "**2D 里**没有这个设置：用 **{N:Jouer un son}** 和 **{N:Jouer la musique}** 节点。请看 [循环播放音乐](guide:faire-musique)。"]]]],
+    "**2D 中**也可以：点对象，然后在检查器的 **{N:Avancé (contour, écran)}** 部分 → **{N:Son en boucle}**，再设置 **{N:S'entend jusqu'à (pixels)}**。物体越靠近屏幕中间，声音越响。"]]]],
 
   ["h2", "怎样让对象发光？", "briller"],
   ["bloc", [["ul", [
@@ -121,13 +121,12 @@ T = {
 
   ["h2", "怎样在游戏中创建对象的复制品？", "creer-copies"],
   ["bloc", [["ul", [
-    "先放一个**模型**对象（常常是藏起来的：关掉 **{N:Visible en jeu}**），再从这 4 个节点里选一个：",
+    "先放一个**模型**对象（常常是藏起来的：关掉 **{N:Visible en jeu}**），再从这 3 个节点里选一个：",
     "**{N:Créer un objet}**：复制 **{N:Objet}** 这一行里的对象，放在位置 X、Y。用来复制 **{N:L'objet impliqué (l'objet touché)}** 很方便。",
-    "**{N:Créer une copie de l'objet}**：一样，但模型在 **{N:Objet B}** 里选。例如：一块石头在随机的地方掉下来，X = `random(0, 800)`。",
     "**{N:Faire apparaître une copie sur un objet}**：没有 X、Y。**{N:Objet B}**（模型）的复制品出现在对象 A（大炮、门）的**正中间**，朝向和它一样。",
     "**{N:Placer une copie d'une scène}**：复制一整个**场景**（一个 prefab），连同它的对象和节点，放在 X、Y。用 **{N:Détruire les copies d'une scène}** 删掉它们。"]],
    ["ul", [
-    "用前 3 个节点时，复制品会变成 **{N:L'objet impliqué (l'objet touché)}**：下一个节点可以设置它（速度、动画……）。它是看得见的，并且在其他对象前面。",
+    "用前 2 个节点时，复制品会变成 **{N:L'objet impliqué (l'objet touché)}**：下一个节点可以设置它（速度、动画……）。它是看得见的，并且在其他对象前面。",
     "复制品的**名字**和模型不一样，但会保留它的**标签**：想让它有反应（碰触、点击），要指定标签（“# enemy”），不要用名字。",
     "想发射子弹，还有 **{N:Tirer un objet}**：请看 [射击](guide:faire-tirer)。想让敌人不停地出现：[让敌人出现](guide:faire-apparitions)。"]]]],
 

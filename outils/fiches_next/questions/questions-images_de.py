@@ -45,7 +45,7 @@ T = {
    "Diese Einstellung gilt für das ganze Projekt: Lass sie aus, wenn deine Bilder in hoher Auflösung gezeichnet sind."]]]],
   ["h2", "Wie male ich Gras und Blumen mit dem Finger?", "peindre-herbe"],
   ["bloc", [["ol", [
-   "Tippe in einer 2D-Szene auf **{N:Ajouter}** → **{N:Décors}** → **{N:Pinceau de décor}**.",
+   "Tippe in einer 2D-Szene auf **{N:Ajouter}** → **{N:Outils}** → **{N:Pinceau de décor}**.",
    "**{N:Ajouter des images…}**: Gras, Blumen, Kieselsteine. Tippe eins oder mehrere an (sie werden gemischt).",
    "Ein Finger = malen, zwei Finger = verschieben und zoomen. **{N:Gomme}** zum Entfernen. Wähle **{N:Devant}** oder **{N:Derrière}** (vor oder hinter den Figuren).",
    "Tippe auf **{N:Terminé}**: Alles, was du gemalt hast, wird zu einem einzigen Objekt **{N:Décor peint}**. Es hält nichts auf, außer du kreuzt **{N:Bloque les personnages}** an."]]]],

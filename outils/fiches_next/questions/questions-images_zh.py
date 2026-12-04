@@ -46,7 +46,7 @@ T = {
    "这个设置对整个项目有效：如果你的图片是高清画的，就不要勾。"]]]],
   ["h2", "怎样用手指画草和花？", "peindre-herbe"],
   ["bloc", [["ol", [
-   "在 2D 场景里，点 **{N:Ajouter}** → **{N:Décors}** → **{N:Pinceau de décor}**。",
+   "在 2D 场景里，点 **{N:Ajouter}** → **{N:Outils}** → **{N:Pinceau de décor}**。",
    "**{N:Ajouter des images…}**：草、花、小石子。点一个或好几个（它们会混在一起）。",
    "一根手指 = 画，两根手指 = 移动和缩放。**{N:Gomme}** 用来擦掉。选 **{N:Devant}** 或 **{N:Derrière}** 角色。",
    "点 **{N:Terminé}**：你画的所有东西会变成一个 **{N:Décor peint}** 对象。它不会挡住任何东西，除非你勾上 **{N:Bloque les personnages}**。"]]]],

@@ -86,7 +86,7 @@ T = {
   ["bloc", [["ul", [
     "副本的名字是它模型的名字，后面加上“_clone_”和一个编号：每个副本的名字都不一样，但你事先不知道是什么。",
     "不要用名字来对准副本。用它们的**标签**来对准（副本会保留模型的标签）：**{N:Tags (tous les objets de ce tag)}**。",
-    "在 **{N:Créer un objet}**、**{N:Créer une copie de l'objet}** 或 **{N:Faire apparaître une copie sur un objet}** 之后，紧接着的节点可以对准 **{N:L'objet impliqué (l'objet touché)}**：它就是刚刚出现的副本。",
+    "在 **{N:Créer un objet}** 或 **{N:Faire apparaître une copie sur un objet}** 之后，紧接着的节点可以对准 **{N:L'objet impliqué (l'objet touché)}**：它就是刚刚出现的副本。",
     "要一个接一个地处理每个副本：用 **{N:Pour chaque objet (d'un tag)}**。"]]]],
   ["h2", "我的游戏（APK）装不上", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

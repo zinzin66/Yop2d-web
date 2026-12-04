@@ -46,7 +46,7 @@ T = {
    "Esse ajuste vale para o projeto inteiro: deixe desmarcado se as suas imagens forem desenhadas em alta definição."]]]],
   ["h2", "Como pinto grama e flores com o dedo?", "peindre-herbe"],
   ["bloc", [["ol", [
-   "Em uma cena 2D, toque em **{N:Ajouter}** → **{N:Décors}** → **{N:Pinceau de décor}**.",
+   "Em uma cena 2D, toque em **{N:Ajouter}** → **{N:Outils}** → **{N:Pinceau de décor}**.",
    "**{N:Ajouter des images…}**: grama, flores, pedrinhas. Toque em uma ou em várias (elas se misturam).",
    "Um dedo = pintar, dois dedos = mover e dar zoom. **{N:Gomme}** para apagar. Escolha **{N:Devant}** ou **{N:Derrière}** os personagens.",
    "Toque em **{N:Terminé}**: tudo o que você pintou vira um único objeto **{N:Décor peint}**. Ele não bloqueia nada, a não ser que você marque **{N:Bloque les personnages}**."]]]],

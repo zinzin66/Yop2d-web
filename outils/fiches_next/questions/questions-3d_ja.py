@@ -127,7 +127,7 @@ T = {
 
   ["h2", "キャラクターの手に剣を持たせるには？", "epee-dans-la-main"],
   ["bloc", [["ol", [
-    "剣をシーンにおいてね（とりこんだモデル、またはのばした **{N:Cylindre}** みたいなかんたんな形）。持つ向きになるように、エディターで回してね。",
+    "剣をシーンにおこう：**{N:Ajouter}** → **{N:Bibliothèque 3D}** → **{N:Armes}** タブ（剣、大剣、盾）、または読みこんだモデル。持つ向きになるように、エディターで回しておこう。",
     "Blueprint：**{N:Au démarrage}** → **{N:Accrocher à une main (3D)}**：オブジェクト = 剣、**{N:Objet B}** = キャラクター（動く 3D モデル）、**{N:Comment}**：**{N:Accrocher}**、**{N:Où}**：**{N:Main droite}**。",
     "剣はキャラクターの動きにぜんぶついていくよ。ほかの場所：**{N:Main gauche}**、**{N:Tête}**（ぼうし）、**{N:Dos}**（かばん）、**{N:Pied droit}**、**{N:Pied gauche}**。",
     "はなすなら：同じノードで **{N:Comment}**：**{N:Décrocher}**。手が見つからないなら：**{N:Nom exact de l'os (facultatif)}** にほねの名前を書いてね。"]]]],

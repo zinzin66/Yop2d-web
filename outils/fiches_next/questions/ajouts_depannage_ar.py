@@ -86,7 +86,7 @@ T = {
   ["bloc", [["ul", [
     "النسخة تأخذ اسم نموذجها، ثم «_clone_» ورقمًا: لكل نسخة اسم مختلف، لكنك لا تعرفه مسبقًا.",
     "لا تختر النسخة باسمها. اخترها **بوسمها** (النسخ تحتفظ بوسم النموذج): **{N:Tags (tous les objets de ce tag)}**.",
-    "مباشرة بعد **{N:Créer un objet}** أو **{N:Créer une copie de l'objet}** أو **{N:Faire apparaître une copie sur un objet}**، يمكن للعقدة التالية أن تختار **{N:L'objet impliqué (l'objet touché)}**: إنها النسخة التي ظهرت للتو.",
+    "مباشرة بعد **{N:Créer un objet}** أو **{N:Faire apparaître une copie sur un objet}**، يمكن للعقدة التالية أن تختار **{N:L'objet impliqué (l'objet touché)}**: إنها النسخة التي ظهرت للتو.",
     "للعمل على كل نسخة، واحدة بعد الأخرى: **{N:Pour chaque objet (d'un tag)}**."]]]],
   ["h2", "لعبتي (APK) لا تُثبَّت", "apk-ne-s-installe-pas"],
   ["bloc", [["ul", [

@@ -86,7 +86,7 @@ T["fr"] = {
   ["bloc", [["ul", [
     "**En 3D** : Inspecteur, partie **{N:SON AUTOUR DE LUI}** → **{N:Son en boucle}** : choisis un son du projet. Règle **{N:S'entend jusqu'à (mètres)}** et **{N:Volume (%)}**.",
     "Pendant le jeu, le son tourne en boucle à la place de l'objet : plus fort quand on s'approche. Pour un son joué une seule fois au même endroit : **{N:Jouer un son à cet endroit (3D)}**.",
-    "**En 2D**, ce réglage n'existe pas : utilise les nœuds **{N:Jouer un son}** et **{N:Jouer la musique}**. Voir [Une musique en boucle](guide:faire-musique)."]]]],
+    "**En 2D** aussi : touche l'objet, puis dans l'Inspecteur, partie **{N:Avancé (contour, écran)}** → **{N:Son en boucle}**, et règle **{N:S'entend jusqu'à (pixels)}**. Le son est plus fort quand l'objet est près du milieu de l'écran."]]]],
 
   ["h2", "Comment faire briller un objet ?", "briller"],
   ["bloc", [["ul", [
@@ -123,13 +123,12 @@ T["fr"] = {
 
   ["h2", "Comment créer des copies d'un objet pendant le jeu ?", "creer-copies"],
   ["bloc", [["ul", [
-    "Pose un objet **modèle** (souvent caché : **{N:Visible en jeu}** éteint), puis choisis un de ces 4 nœuds :",
+    "Pose un objet **modèle** (souvent caché : **{N:Visible en jeu}** éteint), puis choisis un de ces 3 nœuds :",
     "**{N:Créer un objet}** : copie l'objet de la ligne **{N:Objet}** et la pose à la position X, Y. Pratique pour copier **{N:L'objet impliqué (l'objet touché)}**.",
-    "**{N:Créer une copie de l'objet}** : pareil, mais le modèle se choisit dans **{N:Objet B}**. Exemple : une pierre qui tombe à un endroit au hasard, X = `random(0, 800)`.",
     "**{N:Faire apparaître une copie sur un objet}** : pas de X, Y. La copie de **{N:Objet B}** (le modèle) apparaît au **milieu** de l'objet A (un canon, une porte), tournée comme lui.",
     "**{N:Placer une copie d'une scène}** : copie toute une **scène** (un prefab) avec ses objets et ses nœuds, à X, Y. On les enlève avec **{N:Détruire les copies d'une scène}**."]],
    ["ul", [
-    "Avec les 3 premiers, la copie devient **{N:L'objet impliqué (l'objet touché)}** : le nœud suivant peut la régler (vitesse, animation…). Elle est visible et devant les autres.",
+    "Avec les 2 premiers, la copie devient **{N:L'objet impliqué (l'objet touché)}** : le nœud suivant peut la régler (vitesse, animation…). Elle est visible et devant les autres.",
     "La copie a un **autre nom** que le modèle mais garde son **tag** : pour la faire réagir (contact, toucher), vise le tag (« # ennemi »), pas le nom.",
     "Pour lancer un projectile, il y a aussi **{N:Tirer un objet}** : voir [Tirer](guide:faire-tirer). Pour des ennemis qui arrivent sans arrêt : [Faire apparaître des ennemis](guide:faire-apparitions)."]]]],
 
@@ -263,7 +262,7 @@ T["en"] = {
   ["bloc", [["ul", [
     "**In 3D**: Inspector, part **{N:SON AUTOUR DE LUI}** → **{N:Son en boucle}**: choose a sound of the project. Set **{N:S'entend jusqu'à (mètres)}** and **{N:Volume (%)}**.",
     "During the game, the sound loops where the object is: louder when you get closer. For a sound played only once at the same place: **{N:Jouer un son à cet endroit (3D)}**.",
-    "**In 2D**, this setting doesn't exist: use the **{N:Jouer un son}** and **{N:Jouer la musique}** nodes. See [Looping music](guide:faire-musique)."]]]],
+    "**In 2D** too: tap the object, then in the Inspector, **{N:Avancé (contour, écran)}** part → **{N:Son en boucle}**, and set **{N:S'entend jusqu'à (pixels)}**. The sound is louder when the object is near the middle of the screen."]]]],
 
   ["h2", "How do I make an object glow?", "briller"],
   ["bloc", [["ul", [

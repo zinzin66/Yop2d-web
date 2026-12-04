@@ -42,10 +42,10 @@ T = {
   ["bloc", [["ul", [
    "**3D 里**，循环的声音（瀑布、篝火）：点一下对象，然后在检查器的 **{N:SON AUTOUR DE LUI}** 部分，选一个 **{N:Son en boucle}**，再设置 **{N:S'entend jusqu'à (mètres)}**。",
    "**3D 里**，只放一次的声音（远处的爆炸、吱吱响的门）：用 **{N:Jouer un son à cet endroit (3D)}** 节点。摄像机离得近时声音更大。",
-   "**2D 里**，Yop2D Next 现在还不能自动做到：只要设置 **{N:Jouer un son}** 节点的音量就行（远处的声音就小一点）。"]]]],
+   "**2D 中**也可以：点对象，然后在检查器的 **{N:Avancé (contour, écran)}** 部分 → **{N:Son en boucle}**，再设置 **{N:S'entend jusqu'à (pixels)}**。物体越靠近屏幕中间，声音越响。"]]]],
   ["h2", "怎样在我的游戏里放视频？", "mettre-video"],
   ["bloc", [["ol", [
-   "在 2D 场景里，点 **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**。",
+   "在 2D 场景里，点 **{N:Ajouter}** → **{N:Décors}** → **{N:Vidéo}**。在 3D 场景中：**{N:Ajouter}** → **{N:Effets}** → **{N:Écran vidéo}**（场景里立着的一块屏幕）。",
    "在检查器里，点 **{N:Vidéo}** 这一行 → **{N:Importer une vidéo de la tablette…}**（最好用 .mp4）。Yop2D 会准备它：可能要等一会儿。",
    "**{N:Commence toute seule au début de la scène}** 这个框已经勾好了。你也可以勾上 **{N:En boucle}** 或 **{N:Sans le son}**。想放一段过场动画，就把对象拉大，盖满整个游戏画面。",
    "节点：**{N:Jouer la vidéo}**、**{N:Mettre la vidéo en pause}**、**{N:Arrêter la vidéo}**。开场视频放完后：**{N:Quand la vidéo est finie}** → **{N:Changer de scène}**。"]]]],
