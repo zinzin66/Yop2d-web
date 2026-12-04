@@ -38,6 +38,8 @@ THEMES = {
                      "ru": "Эффекты", "zh": "特效", "ja": "エフェクト", "ar": "المؤثرات"}),
     "partager": ("📱", {"fr": "Partager son jeu", "en": "Sharing your game", "es": "Compartir tu juego", "de": "Dein Spiel teilen", "it": "Condividere il gioco",
                        "pt": "Compartilhar o jogo", "ru": "Поделиться игрой", "zh": "分享游戏", "ja": "ゲームを共有", "ar": "مشاركة لعبتك"}),
+    "donnees": ("📊", {"fr": "Données", "en": "Data", "es": "Datos", "de": "Daten", "it": "Dati", "pt": "Dados",
+                      "ru": "Данные", "zh": "数据", "ja": "データ", "ar": "البيانات"}),
 }
 
 # (fiche, thème, icône, résumé, mots proches pour la recherche)
@@ -182,6 +184,9 @@ FICHES = [
     ("faire-icone", "partager", "🖼",
      {"fr": "Nom, icône, version · aucun nœud", "en": "Name, icon, version · no node", "es": "Nombre, icono, versión · ningún nodo", "de": "Name, Symbol, Version · kein Knoten", "it": "Nome, icona, versione · nessun nodo", "pt": "Nome, ícone, versão · nenhum nó", "ru": "Имя, значок, версия · без узлов", "zh": "名称、图标、版本 · 无需节点", "ja": "名前・アイコン・バージョン · ノードなし", "ar": "الاسم، الأيقونة، الإصدار · بلا عقد"},
      "icône nom version application logo icon name app icono nombre symbol name icona nome ícone nome значок имя 图标 名称 アイコン 名前 أيقونة اسم"),
+    ("faire-tableau-produits", "donnees", "📋",
+     {"fr": "Tableau de données · 8 nœuds", "en": "Data table · 8 nodes", "es": "Tabla de datos · 8 nodos", "de": "Datentabelle · 8 Knoten", "it": "Tabella dati · 8 nodi", "pt": "Tabela de dados · 8 nós", "ru": "Таблица данных · 8 узлов", "zh": "数据表 · 8 个节点", "ja": "データ表 · ノード8つ", "ar": "جدول بيانات · 8 عقد"},
+     "tableau tableaux données liste produits magasin boutique inventaire prix stock simulation array arrays list table data products shop store inventory price tabla datos lista productos tienda precio tabelle daten liste produkte laden preis tabella dati lista prodotti negozio prezzo tabela dados lista produtos loja preço таблица данные список товары магазин цена 数据表 数组 列表 商品 商店 价格 库存 データ表 配列 リスト 商品 お店 値段 在庫 جدول بيانات قائمة منتجات متجر سعر مخزون"),
 ]
 
 BIENTOT = []   # (thème, icône, {langue: titre}) : fiche annoncée seulement

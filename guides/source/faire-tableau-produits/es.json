@@ -1,0 +1,215 @@
+{
+ "next": true,
+ "titre_page": "¿Cómo hacer una lista de productos (tabla de datos)? | Yop2D Next",
+ "description": "En Yop2D Next, sin código: una tabla de datos con una fila por producto (precio, imagen, stock), una tarjeta por producto creada sola y la fórmula tableau().",
+ "h1": "¿Cómo hacer una lista de productos (tabla de datos)?",
+ "carte": [
+  "Una lista de productos (tabla)",
+  "Una fila por producto, una tarjeta por producto, sin una variable por producto."
+ ],
+ "etapes": [
+  [
+   "La tabla",
+   "Objeto → Herramientas → Tablas de datos: una fila por producto, columnas Precio, Imagen, Stock."
+  ],
+  [
+   "Los modelos",
+   "Una imagen Tarjeta (tag produit) y un texto Precio, fuera de la pantalla."
+  ],
+  [
+   "Una tarjeta por producto",
+   "Al Iniciar → Para cada fila de la tabla → Crear objeto → Dar los valores de una fila (tabla)."
+  ],
+  [
+   "El stock",
+   "Al Clic en Objeto → Añadir a Variable: Stock − 1 en la tarjeta tocada."
+  ]
+ ],
+ "blocs": [
+  [
+   "p",
+   "Para una tienda, un inventario o un juego de simulación: en lugar de crear una variable por producto, escribe todos tus productos en una **tabla de datos**: una **fila** por producto, una **columna** por dato (precio, imagen, stock). Luego el juego crea una tarjeta por producto."
+  ],
+  [
+   "besoin",
+   [
+    "un proyecto 2D abierto en Yop2D Next y una imagen por producto."
+   ]
+  ],
+  [
+   "h2",
+   "Paso 1: la tabla"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Toca **Objeto** → **Herramientas** → **Tablas de datos** y luego **Abrir**.",
+      "Toca **+ Nueva tabla** y llámala **Productos**.",
+      "Toca **+ Añadir una fila** para cada producto: **Manzana**, **Pan**, **Leche**. La 1.ª columna, **Nombre**, lleva el nombre del producto.",
+      "Toca **+** (al final de las columnas) para añadir **Precio**, **Imagen** y **Stock**.",
+      "Toca el nombre de la columna **Imagen** y elige **Tipo: imagen**. **Precio** y **Stock** se quedan en **número**.",
+      "Toca cada casilla para rellenarla (Precio 2, 3, 1,5; una imagen por producto; Stock 10, 5, 8). Luego **Listo**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 2: los modelos"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pon un objeto en la escena (una imagen o un **Cuadrado**) y llámalo **Tarjeta**. En el Inspector, línea **Tag (familia de objetos)**, escribe **produit**.",
+      "Toca **Objeto** → **Textos** → **Texto** y llámalo **Precio**.",
+      "Coloca estos dos objetos **fuera de la pantalla**: son los modelos, el juego hace una copia por producto."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Paso 3: una tarjeta por producto"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Abre el **Blueprint**.",
+      "**Al Iniciar** → **Para cada fila de la tabla**: Tabla de datos **Productos**.",
+      "Salida **Para cada una** → **Crear objeto**: Objeto **Tarjeta**, Posición X `=numero_ligne * 300`, Posición Y **300**.",
+      "→ **Dar los valores de una fila (tabla)**: Objeto **el objeto implicado** (la tarjeta recién creada), Tabla de datos **Productos**, Fila `=ligne_tableau`.",
+      "Salida **Encontrado** → **Crear objeto**: Objeto **Precio**, Posición X `=numero_ligne * 300`, Posición Y **450**.",
+      "→ **Modificar Texto**: Objeto **el objeto implicado**, Texto nuevo `=tableau(\"Productos\", ligne_tableau, \"Precio\")`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "p",
+   "**Para cada fila de la tabla** pasa por cada producto, uno tras otro: la variable **ligne_tableau** contiene su nombre (Manzana, luego Pan, luego Leche) y **numero_ligne** su número (1, 2, 3). **Dar los valores de una fila (tabla)** copia la fila en la tarjeta: cada columna se convierte en una **variable de la tarjeta** (Precio → **precio**, Stock → **stock**) y la columna **imagen** cambia su imagen."
+  ],
+  [
+   "h2",
+   "Paso 4: cambiar el stock"
+  ],
+  [
+   "p",
+   "La tabla guarda los **valores de inicio**. Durante el juego, cambias la variable **stock** de la tarjeta:"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Al Clic en Objeto**: Objeto **# produit** → **Añadir a Variable**: Objeto **el objeto implicado**, Valor a añadir **-1**.",
+      "Línea **Variable**: toca **Nueva variable…** y crea **stock** (Número entero). Como el nodo apunta a la tarjeta, baja el stock **de la tarjeta tocada**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Leer un valor en una fórmula"
+  ],
+  [
+   "p",
+   "En cualquier fórmula: `=tableau(\"Productos\", \"Manzana\", \"Precio\")` da **2** (la tabla, la fila y luego la columna). Por ejemplo **Modificar Texto** de un texto, Texto nuevo `=tableau(\"Productos\", \"Manzana\", \"Precio\")`."
+  ],
+  [
+   "h2",
+   "Los nodos"
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Al Iniciar",
+     ""
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Para cada fila de la tabla",
+     "Productos"
+    ],
+    [
+     "→",
+     "Para cada una"
+    ],
+    [
+     "n",
+     "Crear objeto",
+     "Tarjeta · X =numero_ligne * 300 · Y 300"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Dar los valores de una fila (tabla)",
+     "el objeto implicado · Productos · =ligne_tableau"
+    ],
+    [
+     "→",
+     "Encontrado"
+    ],
+    [
+     "n",
+     "Crear objeto",
+     "Precio · X =numero_ligne * 300 · Y 450"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Modificar Texto",
+     "el objeto implicado · =tableau(\"Productos\", ligne_tableau, \"Precio\")"
+    ]
+   ]
+  ],
+  [
+   "chaine",
+   [
+    [
+     "ev",
+     "Al Clic en Objeto",
+     "# produit"
+    ],
+    [
+     "→"
+    ],
+    [
+     "n",
+     "Añadir a Variable",
+     "el objeto implicado · stock · -1"
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Pruébalo"
+  ],
+  [
+   "p",
+   "Toca **Jugar**: aparecen tres tarjetas, cada una con su imagen y su precio. Añade una fila **Plátano** a la tabla: aparece una 4.ª tarjeta, sin tocar los nodos."
+  ],
+  [
+   "tip",
+   "¿Tarjetas puestas a mano? Llámalas **Manzana**, **Pan**, **Leche** y deja **Fila** vacía: cada tarjeta toma la fila con su nombre. La plantilla **Tabla de monstruos** (pestaña **Plantillas**) lo hace así."
+  ]
+ ]
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как сделать список товаров (таблица данных)? | Yop2D Next</title>
+<meta name="description" content="В Yop2D Next без кода: таблица данных, одна строка на товар (цена, картинка, запас), карточка для каждого товара создаётся сама, и формула tableau().">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-tableau-produits.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-tableau-produits.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-tableau-produits.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-tableau-produits.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-tableau-produits.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-tableau-produits.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-tableau-produits.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Как сделать список товаров (таблица данных)?",
+ "description": "В Yop2D Next без кода: таблица данных, одна строка на товар (цена, картинка, запас), карточка для каждого товара создаётся сама, и формула tableau().",
+ "inLanguage": "ru",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (2D-движок без кода для Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "Таблица",
+   "text": "Объект → Инструменты → Таблицы данных: одна строка на товар, столбцы Цена, Картинка, Запас."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Образцы",
+   "text": "Картинка Карточка (тег produit) и текст Цена за пределами экрана."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Карточка для каждого товара",
+   "text": "При старте → Для каждой строки таблицы → Создать объект → Дать значения строки (таблица)."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Запас",
+   "text": "Клик по объекту → Добавить к переменной: Запас − 1 у нажатой карточки."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ru/index.html">← Yop2D</a>
+<h1>Как сделать список товаров (таблица данных)?</h1>
+<p>Руководство для новичков · без кода</p>
+<p class="langues"><a href="../faire-tableau-produits.html" hreflang="fr">Français</a> · <a href="../en/faire-tableau-produits.html" hreflang="en">English</a> · <a href="../es/faire-tableau-produits.html" hreflang="es">Español</a> · <a href="../de/faire-tableau-produits.html" hreflang="de">Deutsch</a> · <a href="../it/faire-tableau-produits.html" hreflang="it">Italiano</a> · <a href="../pt/faire-tableau-produits.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../zh/faire-tableau-produits.html" hreflang="zh">中文</a> · <a href="../ja/faire-tableau-produits.html" hreflang="ja">日本語</a> · <a href="../ar/faire-tableau-produits.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для Yop2D Next — новой 2D + 3D версии Yop2D (скоро). Названия кнопок и узлов — как в Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Как сделать? Все короткие инструкции, с поиском</a></p>
+<p>Для магазина, инвентаря или симулятора: вместо того чтобы создавать переменную на каждый товар, запиши все товары в <strong>таблицу данных</strong>: одна <strong>строка</strong> на товар, один <strong>столбец</strong> на каждое свойство (цена, картинка, запас). Потом игра сама создаёт карточку для каждого товара.</p>
+<div class="besoin">
+<b>Тебе понадобится:</b>
+<ul><li>2D-проект, открытый в Yop2D Next, и по картинке на каждый товар.</li></ul>
+</div>
+<h2>Шаг 1: таблица</h2>
+<div class="method">
+<ol><li>Нажми <strong>Объект</strong> → <strong>Инструменты</strong> → <strong>Таблицы данных</strong>, затем <strong>Открыть</strong>.</li><li>Нажми <strong>+ Новая таблица</strong> и назови её <strong>Товары</strong>.</li><li>Нажми <strong>+ Добавить строку</strong> для каждого товара: <strong>Яблоко</strong>, <strong>Хлеб</strong>, <strong>Молоко</strong>. Первый столбец, <strong>Имя</strong>, хранит название товара.</li><li>Нажми <strong>+</strong> (в конце столбцов), чтобы добавить <strong>Цена</strong>, <strong>Картинка</strong> и <strong>Запас</strong>.</li><li>Нажми на название столбца <strong>Картинка</strong> и выбери <strong>Тип: изображение</strong>. <strong>Цена</strong> и <strong>Запас</strong> остаются <strong>число</strong>.</li><li>Нажимай на клетки, чтобы заполнить их (Цена 2, 3, 1,5; по картинке на товар; Запас 10, 5, 8). Затем <strong>Готово</strong>.</li></ol>
+</div>
+<h2>Шаг 2: образцы</h2>
+<div class="method">
+<ol><li>Поставь объект в сцену (картинку или <strong>Квадрат</strong>) и назови его <strong>Карточка</strong>. В Инспекторе, строка <strong>Тег (семейство объектов)</strong>, напиши <strong>produit</strong>.</li><li>Нажми <strong>Объект</strong> → <strong>Тексты</strong> → <strong>Текст</strong> и назови его <strong>Цена</strong>.</li><li>Положи эти два объекта <strong>за пределы экрана</strong>: это образцы, игра делает копию для каждого товара.</li></ol>
+</div>
+<h2>Шаг 3: карточка для каждого товара</h2>
+<div class="method">
+<ol><li>Открой <strong>Blueprint</strong>.</li><li><strong>При старте</strong> → <strong>Для каждой строки таблицы</strong>: Таблица данных <strong>Товары</strong>.</li><li>Выход <strong>Для каждой</strong> → <strong>Создать объект</strong>: Объект <strong>Карточка</strong>, Позиция X <code>=numero_ligne * 300</code>, Позиция Y <strong>300</strong>.</li><li>→ <strong>Дать значения строки (таблица)</strong>: Объект <strong>задействованный объект</strong> (только что созданная карточка), Таблица данных <strong>Товары</strong>, Строка <code>=ligne_tableau</code>.</li><li>Выход <strong>Найдено</strong> → <strong>Создать объект</strong>: Объект <strong>Цена</strong>, Позиция X <code>=numero_ligne * 300</code>, Позиция Y <strong>450</strong>.</li><li>→ <strong>Изменить текст</strong>: Объект <strong>задействованный объект</strong>, Новый текст <code>=tableau("Товары", ligne_tableau, "Цена")</code>.</li></ol>
+</div>
+<p><strong>Для каждой строки таблицы</strong> проходит по всем товарам по очереди: переменная <strong>ligne_tableau</strong> содержит название (Яблоко, потом Хлеб, потом Молоко), а <strong>numero_ligne</strong> — номер (1, 2, 3). <strong>Дать значения строки (таблица)</strong> копирует строку в карточку: каждый столбец становится <strong>переменной карточки</strong> (Цена → <strong>цена</strong>, Запас → <strong>запас</strong>), а столбец <strong>изображение</strong> меняет её картинку.</p>
+<h2>Шаг 4: изменить запас</h2>
+<p>Таблица хранит <strong>начальные значения</strong>. Во время игры меняется переменная <strong>запас</strong> карточки:</p>
+<div class="method">
+<ol><li><strong>Клик по объекту</strong>: Объект <strong># produit</strong> → <strong>Добавить к переменной</strong>: Объект <strong>задействованный объект</strong>, Добавляемое значение <strong>-1</strong>.</li><li>Строка <strong>Переменная</strong>: нажми <strong>Новая переменная…</strong> и создай <strong>запас</strong> (Целое число). Узел направлен на карточку, поэтому уменьшается запас <strong>нажатой карточки</strong>.</li></ol>
+</div>
+<h2>Прочитать значение в формуле</h2>
+<p>В любой формуле: <code>=tableau("Товары", "Яблоко", "Цена")</code> даёт <strong>2</strong> (таблица, строка, потом столбец). Например, <strong>Изменить текст</strong> у текста, Новый текст <code>=tableau("Товары", "Яблоко", "Цена")</code>.</p>
+<h2>Узлы</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>При старте</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Для каждой строки таблицы</b><span>Товары</span></div>
+<div class="fleche"><em>Для каждой</em> →</div>
+<div class="noeud"><b>Создать объект</b><span>Карточка · X =numero_ligne * 300 · Y 300</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Дать значения строки (таблица)</b><span>задействованный объект · Товары · =ligne_tableau</span></div>
+<div class="fleche"><em>Найдено</em> →</div>
+<div class="noeud"><b>Создать объект</b><span>Цена · X =numero_ligne * 300 · Y 450</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Изменить текст</b><span>задействованный объект · =tableau("Товары", ligne_tableau, "Цена")</span></div>
+</div>
+<div class="chaine">
+<div class="noeud evenement"><b>Клик по объекту</b><span># produit</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Добавить к переменной</b><span>задействованный объект · запас · -1</span></div>
+</div>
+<h2>Попробуй</h2>
+<p>Нажми <strong>Играть</strong>: появятся три карточки, у каждой своя картинка и цена. Добавь в таблицу строку <strong>Банан</strong>: появится 4-я карточка, узлы трогать не нужно.</p>
+<div class="tip">👉 Карточки расставлены вручную? Назови их <strong>Яблоко</strong>, <strong>Хлеб</strong>, <strong>Молоко</strong> и оставь <strong>Строку</strong> пустой: каждая карточка возьмёт строку со своим именем. Так сделан шаблон <strong>Таблица монстров</strong> (вкладка <strong>Шаблоны</strong>).</div>
+
+<div class="nav">
+<a href="../ru/faire-hauteur-saut.html">← Изменить высоту прыжка</a>
+<a href="index.html">Все руководства →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D — бесплатный 2D-движок без кода для Android · <a href="../../ru/index.html">Официальный сайт</a> · <a href="../../noeuds/ru.html">Справочник узлов</a></p>
+</footer>
+</body>
+</html>

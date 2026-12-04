@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商品リストを作るには（データ表）？ | Yop2D Next</title>
+<meta name="description" content="Yop2D Next でコードなし：商品ごとに1行（値段、画像、在庫）のデータ表、商品ごとのカードを自動で作成、そして式 tableau()。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-tableau-produits.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-tableau-produits.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-tableau-produits.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-tableau-produits.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-tableau-produits.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-tableau-produits.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-tableau-produits.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "商品リストを作るには（データ表）？",
+ "description": "Yop2D Next でコードなし：商品ごとに1行（値段、画像、在庫）のデータ表、商品ごとのカードを自動で作成、そして式 tableau()。",
+ "inLanguage": "ja",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D（Android 向けのコード不要 2D ゲームエンジン）"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "表",
+   "text": "オブジェクト → ツール → データ表：商品ごとに1行、列は 値段、画像、在庫。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "モデル",
+   "text": "画像 カード（タグ produit）とテキスト 値段 を画面の外に。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "商品ごとに1枚のカード",
+   "text": "起動時 → 表の各行について → オブジェクトを作成 → 行の値をあたえる（表）。"
+  },
+  {
+   "@type": "HowToStep",
+   "name": "在庫",
+   "text": "オブジェクトクリック時 → 変数に加算：タップしたカードの 在庫 − 1。"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../ja/index.html">← Yop2D</a>
+<h1>商品リストを作るには（データ表）？</h1>
+<p>初心者ガイド · コード不要</p>
+<p class="langues"><a href="../faire-tableau-produits.html" hreflang="fr">Français</a> · <a href="../en/faire-tableau-produits.html" hreflang="en">English</a> · <a href="../es/faire-tableau-produits.html" hreflang="es">Español</a> · <a href="../de/faire-tableau-produits.html" hreflang="de">Deutsch</a> · <a href="../it/faire-tableau-produits.html" hreflang="it">Italiano</a> · <a href="../pt/faire-tableau-produits.html" hreflang="pt">Português</a> · <a href="../ru/faire-tableau-produits.html" hreflang="ru">Русский</a> · <a href="../zh/faire-tableau-produits.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/faire-tableau-produits.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Yop2D Next（Yop2D の新しい 2D + 3D 版、もうすぐ公開）向けです。ボタンやノードの名前は Yop2D Next のものです。</p>
+<p>🔍 <a href="comment-faire.html">どうやるの？かんたんレシピ全部（検索つき）</a></p>
+<p>お店、持ち物、シミュレーションゲームに：商品ごとに変数を作るかわりに、すべての商品を<strong>データ表</strong>に書きます。商品ごとに1つの<strong>行</strong>、情報ごとに1つの<strong>列</strong>（値段、画像、在庫）。あとはゲームが商品ごとにカードを作ります。</p>
+<div class="besoin">
+<b>用意するもの：</b>
+<ul><li>Yop2D Next で開いた 2D プロジェクトと、商品ごとの画像。</li></ul>
+</div>
+<h2>ステップ1：表</h2>
+<div class="method">
+<ol><li><strong>オブジェクト</strong> → <strong>ツール</strong> → <strong>データ表</strong> をタップして、<strong>開く</strong>。</li><li><strong>+ 新しい表</strong> をタップして、名前を <strong>商品</strong> にする。</li><li>商品ごとに <strong>+ 行を追加</strong> をタップ：<strong>りんご</strong>、<strong>パン</strong>、<strong>牛乳</strong>。1列目の <strong>名前</strong> が商品の名前です。</li><li><strong>+</strong>（列のいちばん右）をタップして <strong>値段</strong>、<strong>画像</strong>、<strong>在庫</strong> を加える。</li><li><strong>画像</strong> の列の名前をタップして <strong>種類：画像</strong> を選ぶ。<strong>値段</strong> と <strong>在庫</strong> は <strong>数</strong> のまま。</li><li>マスをタップしてうめる（値段 2、3、1.5；商品ごとに画像1つ；在庫 10、5、8）。それから <strong>完了</strong>。</li></ol>
+</div>
+<h2>ステップ2：モデル</h2>
+<div class="method">
+<ol><li>シーンにオブジェクト（画像か<strong>四角形</strong>）を置き、名前を <strong>カード</strong> にする。インスペクターの <strong>タグ（オブジェクトの種類）</strong> の行に <strong>produit</strong> と書く。</li><li><strong>オブジェクト</strong> → <strong>テキスト</strong> → <strong>テキスト</strong> をタップして、名前を <strong>値段</strong> にする。</li><li>この2つを<strong>画面の外</strong>に置く：これがモデルで、ゲームが商品ごとにコピーを作ります。</li></ol>
+</div>
+<h2>ステップ3：商品ごとに1枚のカード</h2>
+<div class="method">
+<ol><li><strong>Blueprint</strong> を開く。</li><li><strong>起動時</strong> → <strong>表の各行について</strong>：データ表 <strong>商品</strong>。</li><li>出口 <strong>それぞれ</strong> → <strong>オブジェクトを作成</strong>：オブジェクト <strong>カード</strong>、X位置 <code>=numero_ligne * 300</code>、Y位置 <strong>300</strong>。</li><li>→ <strong>行の値をあたえる（表）</strong>：オブジェクト <strong>関係するオブジェクト</strong>（いま作ったカード）、データ表 <strong>商品</strong>、行 <code>=ligne_tableau</code>。</li><li>出口 <strong>みつかった</strong> → <strong>オブジェクトを作成</strong>：オブジェクト <strong>値段</strong>、X位置 <code>=numero_ligne * 300</code>、Y位置 <strong>450</strong>。</li><li>→ <strong>テキストを変更</strong>：オブジェクト <strong>関係するオブジェクト</strong>、新しいテキスト <code>=tableau("商品", ligne_tableau, "値段")</code>。</li></ol>
+</div>
+<p><strong>表の各行について</strong> は商品を1つずつ順に回ります。変数 <strong>ligne_tableau</strong> にその名前（りんご、つぎに パン、つぎに 牛乳）、<strong>numero_ligne</strong> に番号（1、2、3）が入ります。<strong>行の値をあたえる（表）</strong> は行をカードにコピーします：列がそれぞれ<strong>カードの変数</strong>になり（値段 → <strong>値段</strong>、在庫 → <strong>在庫</strong>）、<strong>画像</strong>の列はカードの画像を変えます。</p>
+<h2>ステップ4：在庫を変える</h2>
+<p>表が持っているのは<strong>はじめの値</strong>です。ゲーム中は、カードの変数 <strong>在庫</strong> を変えます：</p>
+<div class="method">
+<ol><li><strong>オブジェクトクリック時</strong>：オブジェクト <strong># produit</strong> → <strong>変数に加算</strong>：オブジェクト <strong>関係するオブジェクト</strong>、加算する値 <strong>-1</strong>。</li><li><strong>変数</strong> の行：<strong>新しい変数…</strong> をタップして <strong>在庫</strong>（整数）を作る。ノードがカードに向いているので、減るのは<strong>タップしたカード</strong>の在庫です。</li></ol>
+</div>
+<h2>式の中で値を読む</h2>
+<p>式を書けるところならどこでも：<code>=tableau("商品", "りんご", "値段")</code> は <strong>2</strong>（表、行、そして列の順）。たとえばテキストの <strong>テキストを変更</strong>、新しいテキスト <code>=tableau("商品", "りんご", "値段")</code>。</p>
+<h2>ノード</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>起動時</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>表の各行について</b><span>商品</span></div>
+<div class="fleche"><em>それぞれ</em> →</div>
+<div class="noeud"><b>オブジェクトを作成</b><span>カード · X =numero_ligne * 300 · Y 300</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>行の値をあたえる（表）</b><span>関係するオブジェクト · 商品 · =ligne_tableau</span></div>
+<div class="fleche"><em>みつかった</em> →</div>
+<div class="noeud"><b>オブジェクトを作成</b><span>値段 · X =numero_ligne * 300 · Y 450</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>テキストを変更</b><span>関係するオブジェクト · =tableau("商品", ligne_tableau, "値段")</span></div>
+</div>
+<div class="chaine">
+<div class="noeud evenement"><b>オブジェクトクリック時</b><span># produit</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>変数に加算</b><span>関係するオブジェクト · 在庫 · -1</span></div>
+</div>
+<h2>ためしてみよう</h2>
+<p><strong>プレイ</strong> をタップ：3枚のカードが、それぞれの画像と値段つきであらわれます。表に <strong>バナナ</strong> の行を足すと、ノードはそのままで4枚目のカードが出ます。</p>
+<div class="tip">👉 カードを手で置いた？ 名前を <strong>りんご</strong>、<strong>パン</strong>、<strong>牛乳</strong> にして、<strong>行</strong> を空にしておくと、カードは自分の名前の行をとります。テンプレート <strong>モンスターの表</strong>（<strong>テンプレート</strong> タブ）はこの方法です。</div>
+
+<div class="nav">
+<a href="../ja/faire-hauteur-saut.html">← ジャンプの高さを変える</a>
+<a href="index.html">すべてのガイド →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D、Android 向けの無料・コード不要の 2D ゲームエンジン · <a href="../../ja/index.html">公式サイト</a> · <a href="../../noeuds/ja.html">ノードリファレンス</a></p>
+</footer>
+</body>
+</html>

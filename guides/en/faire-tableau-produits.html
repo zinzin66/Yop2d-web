@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How do I make a product list (data table)? | Yop2D Next</title>
+<meta name="description" content="In Yop2D Next, without code: a data table with one row per product (price, image, stock), one card per product created automatically, and the tableau() formula.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-tableau-produits.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-tableau-produits.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-tableau-produits.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-tableau-produits.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-tableau-produits.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-tableau-produits.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-tableau-produits.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-tableau-produits.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How do I make a product list (data table)?",
+ "description": "In Yop2D Next, without code: a data table with one row per product (price, image, stock), one card per product created automatically, and the tableau() formula.",
+ "inLanguage": "en",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (no-code 2D game engine for Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "The table",
+   "text": "Object → Tools → Data tables: one row per product, columns Price, Image, Stock."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The models",
+   "text": "An image Card (tag produit) and a text Price, off the screen."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "One card per product",
+   "text": "On Start → For each table row → Create object → Give a row's values (table)."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "The stock",
+   "text": "On Object Click → Add to Variable: Stock − 1 on the tapped card."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>How do I make a product list (data table)?</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../faire-tableau-produits.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/faire-tableau-produits.html" hreflang="es">Español</a> · <a href="../de/faire-tableau-produits.html" hreflang="de">Deutsch</a> · <a href="../it/faire-tableau-produits.html" hreflang="it">Italiano</a> · <a href="../pt/faire-tableau-produits.html" hreflang="pt">Português</a> · <a href="../ru/faire-tableau-produits.html" hreflang="ru">Русский</a> · <a href="../zh/faire-tableau-produits.html" hreflang="zh">中文</a> · <a href="../ja/faire-tableau-produits.html" hreflang="ja">日本語</a> · <a href="../ar/faire-tableau-produits.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>For a shop, an inventory or a simulation game: instead of creating one variable per product, write all your products in a <strong>data table</strong>: one <strong>row</strong> per product, one <strong>column</strong> per piece of information (price, image, stock). The game then builds one card per product.</p>
+<div class="besoin">
+<b>You need:</b>
+<ul><li>a 2D project open in Yop2D Next and one image per product.</li></ul>
+</div>
+<h2>Step 1: the table</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Tools</strong> → <strong>Data tables</strong>, then <strong>Open</strong>.</li><li>Tap <strong>+ New table</strong> and name it <strong>Products</strong>.</li><li>Tap <strong>+ Add a row</strong> for each product: <strong>Apple</strong>, <strong>Bread</strong>, <strong>Milk</strong>. The first column, <strong>Name</strong>, holds the product's name.</li><li>Tap <strong>+</strong> (at the end of the columns) to add <strong>Price</strong>, <strong>Image</strong> and <strong>Stock</strong>.</li><li>Tap the name of the <strong>Image</strong> column and choose <strong>Kind: image</strong>. <strong>Price</strong> and <strong>Stock</strong> stay as <strong>number</strong>.</li><li>Tap each cell to fill it (Price 2, 3, 1.5; one image per product; Stock 10, 5, 8). Then <strong>Done</strong>.</li></ol>
+</div>
+<h2>Step 2: the models</h2>
+<div class="method">
+<ol><li>Put an object in the scene (an image or a <strong>Square</strong>) and name it <strong>Card</strong>. In the Inspector, line <strong>Tag (family of objects)</strong>, type <strong>produit</strong>.</li><li>Tap <strong>Object</strong> → <strong>Texts</strong> → <strong>Text</strong> and name it <strong>Price</strong>.</li><li>Place these two objects <strong>off the screen</strong>: they are the models, the game makes one copy per product.</li></ol>
+</div>
+<h2>Step 3: one card per product</h2>
+<div class="method">
+<ol><li>Open the <strong>Blueprint</strong>.</li><li><strong>On Start</strong> → <strong>For each table row</strong>: Data table <strong>Products</strong>.</li><li>Output <strong>For each one</strong> → <strong>Create object</strong>: Object <strong>Card</strong>, X position <code>=numero_ligne * 300</code>, Y position <strong>300</strong>.</li><li>→ <strong>Give a row's values (table)</strong>: Object <strong>the involved object</strong> (the card just created), Data table <strong>Products</strong>, Row <code>=ligne_tableau</code>.</li><li>Output <strong>Found</strong> → <strong>Create object</strong>: Object <strong>Price</strong>, X position <code>=numero_ligne * 300</code>, Y position <strong>450</strong>.</li><li>→ <strong>Modify Text</strong>: Object <strong>the involved object</strong>, New text <code>=tableau("Products", ligne_tableau, "Price")</code>.</li></ol>
+</div>
+<p><strong>For each table row</strong> goes through each product, one after the other: the variable <strong>ligne_tableau</strong> holds its name (Apple, then Bread, then Milk) and <strong>numero_ligne</strong> its number (1, 2, 3). <strong>Give a row's values (table)</strong> copies the row into the card: each column becomes a <strong>variable of the card</strong> (Price → <strong>price</strong>, Stock → <strong>stock</strong>) and the <strong>image</strong> column changes its image.</p>
+<h2>Step 4: change the stock</h2>
+<p>The table keeps the <strong>starting values</strong>. During the game, you change the card's <strong>stock</strong> variable:</p>
+<div class="method">
+<ol><li><strong>On Object Click</strong>: Object <strong># produit</strong> → <strong>Add to Variable</strong>: Object <strong>the involved object</strong>, Value to add <strong>-1</strong>.</li><li>Line <strong>Variable</strong>: tap <strong>New variable…</strong> and create <strong>stock</strong> (Whole number). Because the node targets the card, it is <strong>the tapped card's</strong> stock that goes down.</li></ol>
+</div>
+<h2>Read a value in a formula</h2>
+<p>Anywhere you write a formula: <code>=tableau("Products", "Apple", "Price")</code> gives <strong>2</strong> (the table, the row, then the column). For example <strong>Modify Text</strong> of a text, New text <code>=tableau("Products", "Apple", "Price")</code>.</p>
+<h2>The nodes</h2>
+<div class="chaine">
+<div class="noeud evenement"><b>On Start</b></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>For each table row</b><span>Products</span></div>
+<div class="fleche"><em>For each one</em> →</div>
+<div class="noeud"><b>Create object</b><span>Card · X =numero_ligne * 300 · Y 300</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Give a row's values (table)</b><span>the involved object · Products · =ligne_tableau</span></div>
+<div class="fleche"><em>Found</em> →</div>
+<div class="noeud"><b>Create object</b><span>Price · X =numero_ligne * 300 · Y 450</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Modify Text</b><span>the involved object · =tableau("Products", ligne_tableau, "Price")</span></div>
+</div>
+<div class="chaine">
+<div class="noeud evenement"><b>On Object Click</b><span># produit</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Add to Variable</b><span>the involved object · stock · -1</span></div>
+</div>
+<h2>Try it</h2>
+<p>Tap <strong>Play</strong>: three cards appear, each with its image and price. Add a <strong>Banana</strong> row to the table: a 4th card appears, without touching the nodes.</p>
+<div class="tip">👉 Cards placed by hand? Name them <strong>Apple</strong>, <strong>Bread</strong>, <strong>Milk</strong> and leave <strong>Row</strong> empty: each card takes the row with its name. The <strong>Monster table</strong> template (<strong>Templates</strong> tab) works this way.</div>
+
+<div class="nav">
+<a href="../en/faire-hauteur-saut.html">← Change the jump height</a>
+<a href="index.html">All guides →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>
