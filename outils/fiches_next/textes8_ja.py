@@ -216,7 +216,7 @@ T8 = {
    ["h2", "3D では"],
    ["p", "オブジェクトをタッチ。インスペクターの **{N:Comportement}** のところ、**{N:Comment il bouge}** の行：**{N:Décor (solide)}**、**{N:Traversable (pièce à ramasser, zone…)}**、**{N:Personnage à la 3e personne}**、**{N:Ennemi qui patrouille (va-et-vient)}**、**{N:Ennemi qui poursuit le héros}**、**{N:Véhicule (voiture, kart… conduit au joystick)}**、**{N:Objet physique (tombe, roule, rebondit)}**、**{N:Plateforme qui bouge (va-et-vient, ascenseur)}**。"],
    ["h2", "ノード"],
-   ["p", "**ゲームの間に**動き方（速さ、ジャンプ、操作）を変えるなら：**{N:Changer le comportement}** ノード。"],
+   ["p", "**ゲームの間に**動き方（速さ、ジャンプなど）を変えるなら：**{N:Changer le comportement}** ノード。"],
    ["tip", "{N:Les nœuds sont prioritaires : si un nœud déplace l'objet (Déplacer, Pousser, Glisser vers, Impulsion, Modifier x / y), il fait ce que le nœud dit, même si le comportement ou l'ascenseur dit autre chose.}"]]},
 
  "_dep": [

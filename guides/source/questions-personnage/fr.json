@@ -1,0 +1,253 @@
+{
+ "titre_page": "Questions sur le personnage et les commandes | Yop2D Next",
+ "description": "Joystick, bouton d'action, courir, double saut, deux joueurs, manette, personnage en morceaux, portrait qui parle, checkpoint et trampoline dans Yop2D Next.",
+ "h1": "Questions sur le personnage et les commandes",
+ "carte": [
+  "Questions sur le personnage",
+  "Joystick, boutons, double saut, manette, checkpoint…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Ton héros, ses commandes à l'écran et ses mouvements : voici les questions les plus posées. Les réglages du héros sont dans **⚙ Comportement de l'objet** (voir [Questions sur le Comportement](guide:questions-comportement))."
+  ],
+  [
+   "tip",
+   "Un mot que tu ne comprends pas ? Voir [Les mots de Yop2D](guide:glossaire)."
+  ],
+  [
+   "h2",
+   "Comment ajouter un joystick ?",
+   "ajouter-joystick"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Bouton **Objet** (+) → **Interactifs** → **Joystick**, puis **Ajouter**. Place-le en bas à gauche de l'écran.",
+      "Ton héros doit être un **Personnage de plateforme** ou un **Personnage vu de dessus**, avec **Commandes** sur **Joystick** : il le suit tout seul, sans nœud.",
+      "En 3D, le **Personnage à la 3e personne** a déjà son joystick à l'écran. Pour un autre objet 3D : nœud **Déplacer au joystick (3D)**.",
+      "Pour tes propres nœuds : **Si joystick**, ou les formules `=joystick.x` et `=joystick.y` (de -1 à 1)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment ajouter un bouton d'action (tir, saut) ?",
+   "bouton-action"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Objet** → **Interactifs** → **Bouton d'action** : un bouton rond, comme sur une manette. Nomme-le, par exemple **tir**.",
+      "Dans le **Blueprint** : **Au Clic sur Objet** (Objet **tir**) → ce que tu veux : **Tirer un objet**, **Jouer un son**…",
+      "Pour tirer tant que le doigt reste dessus : **Maintenu sur Objet** → **Cooldown** (0.3 seconde) → **Tirer un objet**.",
+      "Pour sauter, pas besoin de nœud : [Sauter avec un bouton](guide:faire-sauter-bouton). Pour tirer : [Tirer un projectile](guide:faire-tirer)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire courir le héros quand on garde le doigt sur un bouton ?",
+   "courir"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un **Bouton d'action** et nomme-le **courir**.",
+      "**Maintenu sur Objet** (courir) → **Changer le comportement** (ton héros, **Vitesse** : **Rapide**).",
+      "**Fin de Clic** → **Changer le comportement** (ton héros, **Vitesse** : **Normale**) : quand le doigt se lève, il remarche.",
+      "Pour une vitesse plus fine (boue, bonus) : **La vitesse suit une variable (en %)**, dans **⚙ Comportement de l'objet**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un double saut ?",
+   "double-saut"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Le héros (**heros**) : **Personnage de plateforme**, avec un bouton **saut** dans **Bouton pour sauter** (voir [Sauter avec un bouton](guide:faire-sauter-bouton)). Ce réglage fait le premier saut.",
+      "Crée une variable **sauts** : **Nombre entier**, valeur de départ 0.",
+      "**Au Clic sur Objet** (saut) → **Si au sol** (heros) → sortie Faux → **Si une variable…** (sauts égal à 0) → sortie Vrai → **Impulsion (saut)** (heros, -15) → **Modifier Variable** (sauts = 1).",
+      "**À chaque image** → **Si au sol** (heros) → sortie Vrai → **Modifier Variable** (sauts = 0) : de retour au sol, il peut de nouveau sauter deux fois."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment jouer à deux sur la même tablette ?",
+   "deux-joueurs"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Héros 1 : **Commandes** sur **Joystick**, avec un **Joystick** à gauche de l'écran.",
+      "Héros 2 : **Commandes** sur **Boutons**, avec ses boutons à droite : **Bouton gauche**, **Bouton droite**, **Bouton pour sauter**…",
+      "Chaque joueur pose ses doigts de son côté : plusieurs doigts à la fois, ça marche.",
+      "Yop2D Next ne sait pas encore relier un deuxième joystick à un deuxième héros : les héros réglés sur **Joystick** suivent tous le premier."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment jouer avec une manette ?",
+   "manette"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Branche la manette (câble USB ou Bluetooth) : rien à régler, elle marche tout de suite, en 2D comme en 3D.",
+      "Le stick gauche ou la croix font comme le joystick de l'écran : le héros réglé sur **Joystick** les suit.",
+      "Bouton A = sauter, B = action, X = courir : ils font comme un doigt posé sur les boutons de ton jeu dont le nom commence par **saut** (ou jump), **action**, **courir** (ou run). B lance aussi l'événement **Au bouton Action**.",
+      "En 3D, le stick droit tourne la caméra."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un personnage en morceaux qui marche ?",
+   "personnage-morceaux"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Objet** → **Outils** → **Atelier personnage**.",
+      "**Nouveau : découper mon image (une seule image)** (un personnage vu de côté), ou **Nouveau : j'ai déjà les morceaux (une image par morceau)**.",
+      "Découpe les morceaux au doigt (tête, corps, bras, jambes), puis place les ronds sur les articulations : **Poser pour moi** le fait pour toi.",
+      "**3 Animer** : coche les **Mouvements prêts** que tu veux (marcher, sauter, attaquer…).",
+      "**4 Dans le jeu** : **Poser dans la scène** (il est animé en direct), ou **Créer les animations** : des animations que le **Personnage de plateforme** reconnaît tout seul."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un portrait qui parle et cligne des yeux ?",
+   "portrait"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Objet** → **Outils** → **Portrait animé** → **Nouveau portrait (une image d'un personnage vu de face)**.",
+      "**1 Visage** : entoure la tête, les yeux et la bouche (ou **Trouver pour moi**). **2 Expressions** : ajoute content, triste… avec **Nouvelle expression**.",
+      "**4 Dans le jeu** → **Poser dans la scène** : il cligne des yeux, penche la tête et respire tout seul.",
+      "Nœuds : **Faire parler (portrait)** (la bouche bouge pendant la durée choisie), **Changer l'expression (portrait)**, **Pencher la tête (portrait)**. Avec **Dire une phrase**, la bouche bouge déjà toute seule."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire regarder ou viser un personnage ?",
+   "regarder-viser"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Pour un personnage de l'**Atelier personnage** posé dans la scène (pas une image simple).",
+      "**Regarder vers (personnage)** : il tourne la tête vers le doigt ou vers un objet (**Objet B**), sans s'arrêter de marcher.",
+      "**Viser avec le bras (personnage)** : il pointe son bras de devant vers le doigt ou vers l'objet, pour tirer ou montrer. Mets « En marche » sur non pour arrêter.",
+      "Pour une image simple, c'est tout l'objet qui tourne : **Orienter vers** (une tourelle qui vise le joueur)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment savoir si le héros est au sol ou en mouvement ?",
+   "au-sol-en-mouvement"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Si au sol** : sortie Vrai si l'objet est posé sur un sol (**Sol / mur**, plateforme), Faux s'il est en l'air. Marche aussi en 3D.",
+      "**Si en mouvement** : Vrai si l'objet a bougé depuis l'image d'avant.",
+      "Mets-les après **À chaque image** ou après un clic : sauter seulement au sol, un bruit de pas seulement quand il marche…"
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire réapparaître le héros au dernier drapeau (checkpoint) ?",
+   "checkpoint"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Ton héros s'appelle **heros**. Crée 2 variables **posx** et **posy** (**Nombre à virgule**).",
+      "**Au Démarrage** → **Modifier Variable** (posx, `=heros.x`) → **Modifier Variable** (posy, `=heros.y`).",
+      "Un drapeau avec le tag **drapeau** : **Si objet touche Tag** (heros, drapeau) → les deux mêmes **Modifier Variable**.",
+      "Une **Zone** tout en bas du niveau, avec le tag **vide** : **Si objet touche Tag** (heros, vide) → **Déplacer Objet** (heros, X `=posx`, Y `=posy`).",
+      "En 3D, c'est tout prêt : pose un **Point de passage** (panneau **Objets** → **Formes**) et choisis **Vide autour des sols** dans **Réglages de la scène 3D**. Le héros qui tombe y revient tout seul, et **Quand le héros tombe** se lance."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un trampoline qui fait sauter très haut ?",
+   "trampoline"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Pose le trampoline, donne-lui le tag **trampoline** et le comportement **Sol / mur** : le héros se pose dessus.",
+      "**Si objet touche Tag** (heros, trampoline) → **Impulsion (saut)** (heros, -28).",
+      "Un nombre négatif fait monter : plus il est grand, plus le saut est haut (un saut **Moyen** vaut environ -18).",
+      "Pour ne rebondir que quand il tombe dessus : réglage **Côté touché** du même nœud, sur le bas."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Déjà expliqué pas à pas : [Sauter avec un bouton](guide:faire-sauter-bouton), [Changer la hauteur de saut](guide:faire-hauteur-saut), [L'animation selon le mouvement](guide:faire-animations), [Une caméra qui suit le héros](guide:faire-camera), [Un jeu vu de dessus](guide:faire-vue-dessus), [Un objet qui tombe](guide:faire-chute)."
+  ]
+ ],
+ "next": true
+}

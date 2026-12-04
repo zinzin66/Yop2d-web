@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions about enemies and fighting | Yop2D Next</title>
+<meta name="description" content="Losing a life, jumping on an enemy, enemies that shoot, flee or follow a path, homing missiles, a boss, a fighting game, tower defense: answers for Yop2D Next.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-ennemis.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-ennemis.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-ennemis.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-ennemis.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-ennemis.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-ennemis.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-ennemis.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-ennemis.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-ennemis.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-ennemis.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-ennemis.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Questions about enemies and fighting",
+ "description": "Losing a life, jumping on an enemy, enemies that shoot, flee or follow a path, homing missiles, a boss, a fighting game, tower defense: answers for Yop2D Next.",
+ "inLanguage": "en",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>Questions about enemies and fighting</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../questions-ennemis.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/questions-ennemis.html" hreflang="es">Español</a> · <a href="../de/questions-ennemis.html" hreflang="de">Deutsch</a> · <a href="../it/questions-ennemis.html" hreflang="it">Italiano</a> · <a href="../pt/questions-ennemis.html" hreflang="pt">Português</a> · <a href="../ru/questions-ennemis.html" hreflang="ru">Русский</a> · <a href="../zh/questions-ennemis.html" hreflang="zh">中文</a> · <a href="../ja/questions-ennemis.html" hreflang="ja">日本語</a> · <a href="../ar/questions-ennemis.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>Short answers to questions about <strong>enemies</strong>, <strong>shooting</strong> and <strong>fighting</strong> in Yop2D Next. The names in <strong>bold</strong> are the ones you see on the screen.</p>
+<div class="tip">👉 A word you don't understand? See <a href="../en/glossaire.html">The words of Yop2D</a>.</div>
+<h2 id="perdre-vie-ennemi">How do I lose a life when an enemy touches the hero?</h2>
+<div class="method">
+<ul><li>Create a game variable <strong>lives</strong> (<strong>New variable</strong> button, starting value 3) and give the tag <strong>enemy</strong> to your enemies (<strong>Tag (family of objects)</strong> line in the Inspector).</li><li>Nodes: <strong>If object touches Tag</strong> (Object <strong>hero</strong>, Tag <strong>enemy</strong>) → <strong>Add to Variable</strong> (<strong>lives</strong>, <strong>-1</strong>) → <strong>Blink</strong> (Object <strong>hero</strong>, Duration <strong>1500</strong>).</li><li>This event fires only once per contact: the hero loses one life, not all of them, even if he stays stuck to the enemy.</li><li>In 3D, an enemy that chases the hero attacks by itself when it is close: use the <strong>When an enemy attacks</strong> event.</li><li>The full recipe, with the lives text and the end of the game: <a href="../en/faire-vies.html">How to have 3 lives?</a>.</li></ul>
+</div>
+<h2 id="sauter-sur-ennemi">How do I kill an enemy by jumping on it?</h2>
+<div class="method">
+<ol><li>The hero has the <strong>Platform character</strong> behaviour. The enemy has the tag <strong>enemy</strong> (for example a <strong>Patrol (back and forth)</strong> enemy).</li><li><strong>If object touches Tag</strong>: Object <strong>hero</strong>, Tag <strong>enemy</strong>, <strong>Side touched</strong> = “The bottom of the object (standing on something)”. The event only fires when the bottom of the hero touches the enemy.</li><li>Then: <strong>Destroy Object</strong> (Object = <strong>The involved object (the touched object)</strong>, the squashed enemy) → <strong>Impulse (jump)</strong> (Object <strong>hero</strong>, Force <strong>-12</strong>): the hero bounces.</li><li>To lose a life when the enemy touches you from the side: two more <strong>If object touches Tag</strong>, one on the left side, one on the right side. Not “Anywhere”: otherwise jumping on its head would also cost a life.</li></ol>
+</div>
+<h2 id="ennemi-qui-tire">How do I make an enemy shoot by itself?</h2>
+<div class="method">
+<ol><li>The shot model: a small object named <strong>enemy_shot</strong>, with the tag <strong>enemy_shot</strong>. Put it outside the screen and untick <strong>Visible in the game</strong>: Yop2D makes a copy of it for each shot.</li><li><strong>On Start</strong> → <strong>Repeat</strong> (every <strong>2</strong> seconds, number of times <strong>0</strong> = endless).</li><li>“Each time” output → <strong>Shoot an object</strong>: Object A <strong>enemy</strong>, <strong>Object B</strong> <strong>hero</strong>, Model name <strong>enemy_shot</strong>, <strong>Direction</strong> “Toward an object (chosen in Object B)”. The shot flies toward the hero.</li><li>When the shot touches the hero: <strong>If object touches Tag</strong> (<strong>hero</strong>, <strong>enemy_shot</strong>) → <strong>Destroy Object</strong> (the involved object: the shot) → <strong>Add to Variable</strong> (<strong>lives</strong>, <strong>-1</strong>).</li><li>Several enemies? In <strong>Shoot an object</strong>, choose Object A “# enemy”: every object with this tag shoots. More details: <a href="../en/faire-tirer.html">How to shoot a projectile?</a>.</li></ol>
+</div>
+<h2 id="ennemi-qui-fuit">How do I make an enemy that runs away?</h2>
+<div class="method">
+<ul><li><strong>On Start</strong> → <strong>Flee an object</strong>: Object A = the one that runs away (a chicken), <strong>Object B</strong> = the hero, Speed <strong>3</strong>.</li><li>It moves away from the hero by itself, endlessly, and stops against walls.</li><li>So that it doesn't leave the screen: <strong>Clamp to screen</strong>. To stop it (it has been caught): <strong>Stop the object</strong>.</li><li>The opposite, an enemy that runs after you: <strong>Chase an object</strong> (see <a href="../en/faire-poursuite.html">An enemy that chases the hero</a>).</li></ul>
+</div>
+<h2 id="ennemi-labyrinthe">How do I make an enemy that finds its way through a maze?</h2>
+<div class="method">
+<ul><li><strong>On Start</strong> → <strong>Go to an object (path)</strong>: Object A = the ghost, <strong>Object B</strong> = the hero. Once is enough: the path is worked out again when the hero moves.</li><li>It finds the shortest path by itself, square by square, and goes around walls: <strong>Ground / wall</strong> objects and the <strong>Solid tiles</strong> of a tile scenery.</li><li>The “Arrived” output fires when it touches the hero. Diagonals = yes: it also moves diagonally. To stop it: <strong>Stop the path</strong>.</li><li>To go to a precise spot (not toward an object): <strong>Go to a point (path)</strong>.</li></ul>
+</div>
+<h2 id="ennemi-suit-chemin">How do I make an enemy follow a path?</h2>
+<div class="method">
+<ol><li>Tap <strong>Object</strong> → <strong>Tools</strong> → <strong>Create a path</strong>. Give a <strong>Name of the path</strong> (for example <strong>road</strong>).</li><li>With <strong>Place points</strong>, tap the scene point after point, from the start to the end. ▶ <strong>Watch it go</strong> shows the route. A point with several exits is a crossroads.</li><li>In the Blueprint: <strong>On Start</strong> → <strong>Follow the path</strong> (Object = the enemy, path <strong>road</strong>, speed <strong>150</strong>). It is placed at the start, then moves from point to point.</li><li>The “Reached the end” output fires at the end of the path. To stop it earlier: <strong>Stop following the path</strong>. In 3D: <strong>Follow a path (3D)</strong>.</li><li>A simple back and forth is enough? See <a href="../en/faire-patrouille.html">An enemy that walks back and forth</a>.</li></ol>
+</div>
+<h2 id="missile-guide">How do I make a missile that follows its target?</h2>
+<div class="method">
+<ul><li>The model: a hidden object named <strong>missile</strong>, outside the screen, whose image faces <strong>right</strong>. Give it the tag <strong>missile</strong>.</li><li><strong>Launch a guided missile (curve)</strong>: Object A = the one that shoots, <strong>Object B</strong> = the target, Model name <strong>missile</strong>. The missile starts straight, then turns little by little toward the target: a real curve.</li><li>Small turn (2) = wide curve; big turn (8) = it turns sharply. At the end of its lifetime, if it hasn't hit anything, it explodes by itself.</li><li>The missile does nothing when it touches: add <strong>If object touches Tag</strong> (the target, tag <strong>missile</strong>) → <strong>Destroy Object</strong> (the involved object) → lose a life.</li></ul>
+</div>
+<h2 id="boss-barre-vie">How do I make a boss with a health bar?</h2>
+<div class="method">
+<ol><li>The boss is called <strong>boss</strong>. The bar: <strong>Object</strong> → <strong>Interface (HUD)</strong> → <strong>Progress bar</strong>, named <strong>boss_bar</strong>, with <strong>Maximum value</strong> 20 and <strong>Starting value</strong> 20.</li><li><strong>On Start</strong> → <strong>Give health to the object</strong> (Object <strong>boss</strong>, Health points <strong>20</strong>).</li><li><strong>If object touches Tag</strong> (Object <strong>boss</strong>, Tag <strong>bullet</strong>) → <strong>Destroy Object</strong> (the involved object: the bullet) → <strong>Deal damage</strong> (Object <strong>boss</strong>, Damage <strong>1</strong>).</li><li>“Still alive” output → <strong>Set Progress</strong> (Object <strong>boss_bar</strong>, New progress <code>=boss.vie</code>). “Out of health” output: the boss disappears → <strong>Go to scene</strong> to your victory screen.</li><li>In 3D it's shorter: in the boss's Inspector, <strong>Health</strong> part, set <strong>Health points (0 = none)</strong> and <strong>Above it (during the game)</strong> = <strong>Health bar</strong>. Then <strong>Remove health points</strong> and the <strong>When an object has no health left</strong> event.</li></ol>
+</div>
+<h2 id="tirer-vers-doigt">How do I shoot toward the spot I touch on the screen?</h2>
+<div class="method">
+<ul><li><strong>End of Click</strong> → <strong>Shoot an object</strong>: Object A <strong>hero</strong>, Model name <strong>bullet</strong>, <strong>Direction</strong> “Toward the finger (where the screen is touched)”.</li><li>The bullet leaves the hero toward the last spot touched. A finger on a joystick doesn't count: you can move and aim at the same time.</li><li>It works in 3D too: the shot flies flat, toward the spot touched on the ground.</li><li>The bullet model, the speed, the other directions: <a href="../en/faire-tirer.html">How to shoot a projectile?</a>.</li></ul>
+</div>
+<h2 id="jeu-de-combat">How do I make a fighting game (punches, hit zones)?</h2>
+<div class="method">
+<ol><li>The opponent has the tag <strong>enemy</strong>. <strong>On Start</strong> → <strong>Give health to the object</strong> (Object <strong>opponent</strong>, Health points <strong>100</strong>).</li><li>A <strong>Punch</strong> button (<strong>Button with text</strong>): <strong>On Object Click</strong> (<strong>Punch</strong>) → <strong>Play animation</strong> (the hero, its attack animation) → <strong>Hit zone (fighting)</strong> (Object <strong>hero</strong>).</li><li>Zone settings: Who gets hit <strong>enemy</strong>, Damage <strong>0</strong> (the next node takes the health away). Set “Show the zone in game” to Yes to see its size and adjust it. The zone appears in front of the hero, just for the time of the hit.</li><li>“Hit” output → <strong>Deal damage</strong> (Object = the involved object, the opponent that was hit; Damage <strong>10</strong>). “Still alive” → <strong>Hit stop</strong> and <strong>Play sound</strong>. “Out of health” → the knockout: <strong>Go to scene</strong>, for example.</li><li>The opponent hits back? The same on it, started by a <strong>Repeat</strong>, with Who gets hit = the hero's tag (and health given to the hero).</li></ol>
+</div>
+<h2 id="tower-defense">How do I make a tower defense game?</h2>
+<div class="method">
+<ol><li>The enemies' route: <strong>Object</strong> → <strong>Tools</strong> → <strong>Create a path</strong>, named <strong>road</strong> (see “follow a path” above).</li><li>Two models outside the screen, <strong>Visible in the game</strong> unticked: <strong>enemy</strong> (tag <strong>enemy</strong>) and <strong>bullet</strong> (tag <strong>bullet</strong>).</li><li>The waves: <strong>On Start</strong> → <strong>Repeat</strong> (every 2 s) → <strong>Generate clone (Spawner)</strong> (Object A and <strong>Object B</strong> = <strong>enemy</strong>) → <strong>Follow the path</strong> (the involved object = the copy, <strong>road</strong>). “Reached the end” output → <strong>Add to Variable</strong> (<strong>lives</strong>, <strong>-1</strong>) → <strong>Destroy Object</strong> (the involved object).</li><li>A tower: <strong>On Start</strong> → <strong>Repeat</strong> (every 1 s) → <strong>Choose a target</strong> (Object <strong>tower</strong>, tag <strong>enemy</strong>, the closest, range in pixels <strong>300</strong>) → “Target found” → <strong>Shoot an object</strong> (Object A <strong>tower</strong>, <strong>Object B</strong> = the involved object, model <strong>bullet</strong>, direction “Toward an object”).</li><li>The bullet hits: <strong>If object touches Tag</strong> (Object “# enemy”, Tag <strong>bullet</strong>) → <strong>Destroy Object</strong> (the involved object: the bullet) → <strong>Destroy Object</strong> (<strong>The event's object</strong>: the enemy).</li></ol>
+</div>
+<div class="tip">👉 For enemies that appear by themselves, see <a href="../en/faire-apparitions.html">Enemies that appear</a>; for the hero's health bar, <a href="../en/faire-barre-vie.html">A health bar</a>.</div>
+
+<div class="nav">
+<a href="../en/questions-personnage.html">← Questions about the character</a>
+<a href="../en/questions-variables.html">Next guide: Variables, texts and data →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>

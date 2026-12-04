@@ -1,0 +1,83 @@
+# Perguntas sobre o Comportamento do objeto (⚙) : português do Brasil (mesma forma que T["en"] em questions-comportement.py ; os {N:...} ficam como estão).
+T = {
+ "titre_page": "Perguntas sobre o Comportamento do objeto (⚙) | Yop2D Next",
+ "description": "Escada, plataforma atravessável, elevador, objetos para pegar, botões, área de contato, animações, inclinar o celular: a janela ⚙ do Yop2D Next explicada.",
+ "h1": "Perguntas sobre o Comportamento do objeto (⚙)",
+ "carte": ["Perguntas sobre o Comportamento (⚙)", "Escada, elevador, botões, área de contato…"],
+ "blocs": [
+  ["p", "A janela **{N:⚙ Comportement de l'objet}** abre pelo Inspetor: toque em um objeto e depois neste botão. Aqui estão as perguntas mais feitas sobre os ajustes dela. Para escolher o comportamento certo, veja [Qual comportamento escolher?](guide:faire-choisir-comportement)."],
+  ["tip", "Uma palavra que você não entende? Veja [As palavras do Yop2D](guide:glossaire)."],
+  ["h2", "Como faço uma escada?", "echelle"],
+  ["bloc", [["ol", [
+    "Coloque a escada (uma imagem ou um **{N:Carré}**). Toque nela e depois em **{N:⚙ Comportement de l'objet}**: deixe **{N:Décor}** e marque **{N:Une échelle}**, na parte **{N:③ IL EST AUSSI… (plusieurs choix)}**.",
+    "O seu herói precisa ser um **{N:Personnage de plateforme}**, com **{N:Peut grimper aux échelles}** em **{N:oui}** (já vem assim no começo).",
+    "No jogo: coloque o herói na frente da escada e empurre o joystick para cima ou para baixo. Com botões: **{N:Bouton haut}** e **{N:Bouton bas}**.",
+    "Para soltar a escada: pule, ou empurre o joystick para o lado. A animação **{N:Sur l'échelle}** toca sozinha se o seu personagem tiver uma (um nome com “climb” ou “grimpe”)."]]]],
+  ["h2", "Como faço uma plataforma que dá para atravessar por baixo?", "traversable-par-dessous"],
+  ["bloc", [["ul", [
+    "Toque na plataforma → **{N:⚙ Comportement de l'objet}** → **{N:Sol / mur}** e marque **{N:Traversable par dessous}**.",
+    "O herói pula através dela por baixo e cai em cima, como em muitos jogos de plataforma.",
+    "Essa caixa só aparece para **{N:Sol / mur}**."]]]],
+  ["h2", "Como faço um elevador?", "ascenseur"],
+  ["bloc", [["ul", [
+    "Escolha **{N:Ascenseur (va et vient)}**: a plataforma se mexe sozinha e leva o que está em cima dela. Ela começa do lugar dela na cena.",
+    "**{N:Il part vers}**: **{N:Le haut}**, **{N:Le bas}**, **{N:La droite}** ou **{N:La gauche}**. **{N:Distance}**: de **{N:Courte}** até **{N:Très longue}**. Ajuste também **{N:Vitesse}** e **{N:Pause à chaque bout}**.",
+    "**{N:Il part}**: **{N:Tout de suite}**, ou **{N:Quand on monte dessus}**.",
+    "**{N:Si quelqu'un est écrasé}**: **{N:Le repousse}**, **{N:Recommence la scène}** ou **{N:Retire une vie}** (você precisa de uma variável “vies”).",
+    "Passo a passo: [Uma plataforma que se mexe](guide:faire-plateforme-mobile)."]]]],
+  ["h2", "Como faço um objeto que dá para pegar?", "ramassable"],
+  ["bloc", [["ul", [
+    "A caixa **{N:Ramassable}** não basta: no Yop2D Next, quem pega o objeto são os nós.",
+    "Dê uma tag ao objeto (por exemplo **piece**) e depois: **{N:Si objet touche Tag}** (o seu herói, tag **piece**) → **{N:Détruire Objet}** (**{N:L'objet impliqué (l'objet touché)}**) → **{N:Ajouter à Variable}** (a pontuação, +1).",
+    "Para um inventário: **{N:Ajouter à l'inventaire}** (uma variável do tipo **{N:Liste d'inventaire}**), depois esconda o objeto com **{N:Visibilité}** em vez de destruí-lo: o **{N:Si dans l'inventaire}** precisa encontrá-lo.",
+    "Exemplos completos: [Mostrar uma pontuação](guide:faire-score), [Uma porta e uma chave](guide:faire-cle-porte)."]]]],
+  ["h2", "Como jogo inclinando o celular?", "pencher-telephone"],
+  ["bloc", [["ul", [
+    "Uma bolinha que rola: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** em **{N:Normal (tombe, est poussé)}**, depois marque **{N:Bille : roule quand on penche le téléphone}**. Ela rola sem cair (vista de cima) e quica nos objetos **{N:Sol / mur}**.",
+    "Um personagem: faça dele um **{N:Personnage vu de dessus}**, **{N:Commandes}** em **{N:Aucune}**. Depois, no **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser objet}** com Add X `=inclinaison.x * 6` e Add Y `=inclinaison.y * 6`.",
+    "`inclinaison.x` e `inclinaison.y` vão de -1 a 1. O “zero” é o jeito que o jogador segura o celular quando o jogo começa. **{N:Remettre l'inclinaison à zéro}** define o zero de novo (por exemplo com um botão “Recentralizar”).",
+    "Você precisa de um celular ou tablet de verdade: teste com **{N:Jouer}**."]]]],
+  ["h2", "Como movo o herói com botões em vez do joystick?", "commandes-boutons"],
+  ["bloc", [["ol", [
+    "Coloque os seus botões: **{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}** (ou qualquer imagem). Dê nomes claros: esquerda, direita, pular…",
+    "Toque no herói → **{N:⚙ Comportement de l'objet}** → **{N:Commandes}**: **{N:Boutons}**.",
+    "Escolha o objeto de cada linha: **{N:Bouton gauche}**, **{N:Bouton droite}**; para um herói visto de cima ou que sobe escadas, também **{N:Bouton haut}** e **{N:Bouton bas}**; para um herói de plataforma, **{N:Bouton pour sauter}**.",
+    "No jogo, o herói anda enquanto o dedo fica no botão. Vários dedos ao mesmo tempo funcionam."]]]],
+  ["h2", "Para que serve a área de contato (“{N:Où il se cogne}”)?", "zone-contact"],
+  ["bloc", [["ul", [
+    "É a parte do objeto que bate nas paredes e toca os outros objetos (também para **{N:Si objet touche Tag}**).",
+    "**{N:Tout l'objet}**: a imagem inteira. **{N:Sur mesure}**: um retângulo que você ajusta, menor que a imagem.",
+    "Onde: parte **{N:④ ZONE DE CONTACT}**, linha **{N:Où il se cogne}** → **{N:Sur mesure}**, depois **{N:Largeur de la zone}**, **{N:Hauteur de la zone}**, **{N:Décalage X de la zone}**, **{N:Décalage Y de la zone}**. Você também pode arrastar as alças no objeto.",
+    "Útil quando a imagem tem espaço vazio em volta, cabelo ou uma espada: o herói fica preso, ou é atingido de muito longe."]]]],
+  ["h2", "Como escolho as animações que tocam sozinhas?", "animations-auto"],
+  ["bloc", [["ul", [
+    "Para um **{N:Personnage de plateforme}** ou um **{N:Personnage vu de dessus}**: parte **{N:ANIMATIONS JOUÉES TOUTES SEULES}**, linha **{N:Animations automatiques}** em **{N:oui}**.",
+    "O Yop2D encontra cada animação pelo nome: “walk” (ou marche), “idle” (repos), “jump” (saut), “climb” (grimpe), “crouch” (accroupi). Vários personagens? Comece com o nome do objeto: “hero_walk”.",
+    "Para escolher outra, toque na linha (**{N:Immobile}**, **{N:Marche}**, **{N:En l'air}**, **{N:Sur l'échelle}**, **{N:Bas au sol}**) e depois na animação. **{N:Vitesse des animations}** ajusta a velocidade delas.",
+    "Em **{N:non}**, é você quem escolhe com o nó **{N:Jouer l'animation}**. Passo a passo: [Uma animação que segue o movimento](guide:faire-animations)."]]]],
+  ["h2", "Para que serve “{N:La vitesse suit une variable (en %)}”?", "vitesse-variable"],
+  ["bloc", [["ul", [
+    "A velocidade do objeto segue uma variável, em porcentagem: 100 = a velocidade que você ajustou, 50 = metade, 0 = ele para de se mexer, 200 = duas vezes mais rápido.",
+    "Onde: embaixo de **{N:Vitesse}**, linha **{N:La vitesse suit une variable (en %)}** → escolha a sua variável. Crie-a antes (por exemplo **energy**, valor inicial 100).",
+    "Depois os seus nós mudam a variável: na lama, **{N:Modifier Variable}** energy = 50; com um bônus, 150. Veja [Criar e usar uma variável](guide:faire-variable)."]]]],
+  ["h2", "Para que serve “{N:Emporte ce qui est posé dessus}”?", "emporte"],
+  ["bloc", [["ul", [
+    "Para um **{N:Sol / mur}** que você mesmo move: o herói que está em cima vai junto, em vez de ficar parado e cair.",
+    "Onde: **{N:Sol / mur}** e depois marque **{N:Emporte ce qui est posé dessus}**.",
+    "Mova esse chão com **{N:Jouer le mouvement (étapes)}** (ferramenta **{N:Créer un mouvement}**) ou **{N:Suivre le parcours}** (ferramenta **{N:Créer un parcours}**).",
+    "Mais simples: o **{N:Ascenseur (va et vient)}** se mexe sozinho e já leva o que está em cima dele."]]]],
+  ["h2", "Como mudo o comportamento durante o jogo?", "changer-en-jeu"],
+  ["bloc", [["ul", [
+    "O nó **{N:Changer le comportement}** (categoria **{N:Mouvements & IA}**).",
+    "Ele muda **{N:Comment il bouge}** (de **{N:Décor}** até **{N:Glissé avec le doigt}**), a **{N:Vitesse}**, a **{N:Hauteur de saut}**, a escada e o **{N:Ramassable}**. **{N:(ne pas changer)}** mantém o valor.",
+    "Exemplo: o jogador puxa uma alavanca → a caixa passa para **{N:Tombe et rebondit}** e cai.",
+    "Ele não muda os **{N:Commandes}** e não oferece nem **{N:Ascenseur (va et vient)}** nem **{N:Physique réaliste}**. Para uma velocidade que muda aos poucos: **{N:La vitesse suit une variable (en %)}** (acima)."]]]],
+  ["h2", "Para que servem as direções (4, vista iso, esquerda / direita)?", "directions"],
+  ["bloc", [["ul", [
+    "É um ajuste do **{N:Personnage vu de dessus}**, linha **{N:Directions}**. O herói sempre anda para todos os lados: essa escolha diz quais **animações** ele usa.",
+    "**{N:4 (haut bas gauche droite)}**: uma animação por direção, por exemplo “walk_up”, “walk_down”, “walk_left”, “walk_right” (e “idle_up”…).",
+    "**{N:Vue iso}**: para um mapa de ladrilhos em losango. 4 direções na diagonal (“walk_ne”, “walk_nw”, “walk_se”, “walk_sw”) e ele sobe ou desce mais devagar, como em um losango.",
+    "**{N:Gauche / droite}**: uma única animação, virada quando ele vai para a esquerda. Passo a passo: [Um jogo visto de cima](guide:faire-vue-dessus)."]]]],
+  ["tip", "Para a velocidade e a altura do pulo, veja [Mudar a altura do pulo](guide:faire-hauteur-saut) e [Onde encontrar…?](guide:ou-trouver). O personagem e os comandos dele: [Perguntas sobre o personagem](guide:questions-personnage)."]
+ ]
+}

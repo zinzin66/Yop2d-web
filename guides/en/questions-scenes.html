@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions about scenes, the HUD and game menus | Yop2D Next</title>
+<meta name="description" content="HUD, Replay and Quit buttons, back button, level menu, lists, tabs, stars, gauges, slow motion, vibration: the answers for Yop2D Next, step by step.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-scenes.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-scenes.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-scenes.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-scenes.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-scenes.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-scenes.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-scenes.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-scenes.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-scenes.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Questions about scenes, the HUD and game menus",
+ "description": "HUD, Replay and Quit buttons, back button, level menu, lists, tabs, stars, gauges, slow motion, vibration: the answers for Yop2D Next, step by step.",
+ "inLanguage": "en",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>Questions about scenes, the HUD and game menus</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../questions-scenes.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/questions-scenes.html" hreflang="es">Español</a> · <a href="../de/questions-scenes.html" hreflang="de">Deutsch</a> · <a href="../it/questions-scenes.html" hreflang="it">Italiano</a> · <a href="../pt/questions-scenes.html" hreflang="pt">Português</a> · <a href="../ru/questions-scenes.html" hreflang="ru">Русский</a> · <a href="../zh/questions-scenes.html" hreflang="zh">中文</a> · <a href="../ja/questions-scenes.html" hreflang="ja">日本語</a> · <a href="../ar/questions-scenes.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>The screens of your game (menus, levels, the end) and the interface elements: HUD, Replay and Quit buttons, lists, tabs, stars, gauges… The names in <strong>bold</strong> are the ones you see in Yop2D Next.</p>
+<div class="tip">👉 A word you don't understand? See <a href="../en/glossaire.html">The words of Yop2D</a>.</div>
+<h2 id="c-est-quoi-hud">What is a HUD?</h2>
+<div class="method">
+<ul><li>A <strong>HUD</strong> is a <strong>scene laid over the game</strong>, like a window pane: score, lives, pause button, joystick… It has its own <strong>Blueprint</strong>.</li><li>It does not move with the camera, it stays open when you change scenes, and it still works while the game is paused. It also works over a 3D scene.</li><li>To make one: <strong>New scene</strong> → <strong>2D scene</strong>, name it <strong>HUD</strong>. In the Blueprint of the game scene: <strong>On Start</strong> → <strong>Open a HUD</strong> (Scene <strong>HUD</strong>). <strong>Close the HUD</strong> closes it.</li><li>One HUD at a time: opening another one closes the first. Full example: <a href="../en/faire-pause.html">A pause menu</a>.</li></ul>
+</div>
+<h2 id="bouton-rejouer">How do I make a “Replay” button?</h2>
+<div class="method">
+<ul><li>Add a button (<strong>Object</strong> → <strong>Interactive</strong> → <strong>Button with text</strong>) named <strong>replay</strong>. Blueprint: <strong>On Object Click</strong> (Object <strong>replay</strong>) → <strong>Modify Variable</strong> (Variable <strong>score</strong>, Value <strong>0</strong>) → <strong>Restart the scene</strong>.</li><li><strong>Restart the scene</strong> puts the objects back in place, but <strong>not the game variables</strong> (score, lives…): reset them yourself first, as above.</li><li>If the button is in a pause menu, put <strong>Resume the game</strong> first: otherwise the scene starts again… still paused.</li><li>To replay from the first level: <strong>Go to scene</strong> (Scene <strong>Level1</strong>) instead of <strong>Restart the scene</strong>.</li></ul>
+</div>
+<h2 id="bouton-quitter">How do I make a “Quit” button?</h2>
+<div class="method">
+<ul><li><strong>On Object Click</strong> (Object <strong>quit</strong>) → <strong>Quit the game</strong>. The created game (APK, Google Play) closes.</li><li>When you try it with <strong>Play</strong>, it only stops the game, like the <strong>■</strong> button: Yop2D stays open.</li><li>In a <strong>web game</strong>, a page cannot close itself: the game starts again from the beginning. No need for a Quit button there.</li></ul>
+</div>
+<h2 id="bouton-retour-telephone">How do I react to the phone's back button?</h2>
+<div class="method">
+<ul><li>If you do nothing: the back button <strong>stops the game</strong> (the created game closes).</li><li>To choose what happens: the <strong>Back button pressed</strong> event, in the Blueprint of the scene or of the HUD. Example: <strong>Back button pressed</strong> → <strong>Pause the game</strong>, then show your pause menu (<a href="../en/faire-pause.html">A pause menu</a>).</li><li>As soon as this event exists, the back button <strong>no longer closes</strong> the game: add a <strong>Quit the game</strong> button to your menu.</li><li>If a story window (history, saves…) is open, it closes first. In a web game, the <strong>Esc</strong> key on the keyboard does the same.</li></ul>
+</div>
+<h2 id="menu-niveaux">How do I make a level menu (with levels to unlock)?</h2>
+<div class="method">
+<ol><li>One scene per level: <strong>Level1</strong>, <strong>Level2</strong>, <strong>Level3</strong>. Create a game variable <strong>level_max</strong> that is <strong>1</strong> at the start (<a href="../en/faire-variable.html">Create a variable</a>).</li><li>In the menu scene: <strong>Object</strong> → <strong>Interface elements</strong> → <strong>Scrolling list</strong>, named <strong>menu</strong>. <strong>Settings and style…</strong> → <strong>The choices (one per line)</strong>: Level1, Level2, Level3 (the exact names of the scenes).</li><li>Blueprint of the menu: <strong>On Start</strong> → <strong>Load variables from a file</strong>.</li><li><strong>When an interface element changes</strong> (Object <strong>menu</strong>) → <strong>If a variable…</strong> (Variable <strong>level_max</strong>, Comparison <strong>is greater than</strong>, Value <code>=menu.progression</code>) → True: <strong>Go to scene (by name)</strong> (Scene name <code>=menu.texte</code>). False: <strong>Show an alert window</strong> (“Not unlocked yet!”).</li><li>At the end of level 1: <strong>If a variable…</strong> (<strong>level_max</strong> is less than <strong>2</strong>) → True: <strong>Modify Variable</strong> (<strong>level_max</strong>, <strong>2</strong>) → <strong>Save variables to a file</strong>. Same with <strong>3</strong> at the end of level 2.</li></ol>
+</div>
+<div class="tip">👉 <code>=menu.progression</code> is the number of the line tapped (0 for the first), <code>=menu.texte</code> its text. See also <a href="../en/faire-sauvegarde.html">Keep the score after closing the game</a>.</div>
+<h2 id="etoiles-fin-niveau">How do I make end-of-level stars (★★★)?</h2>
+<div class="method">
+<ol><li>In the end scene: <strong>Object</strong> → <strong>Interface elements</strong> → <strong>Stars</strong>, named <strong>stars</strong>.</li><li><strong>Settings and style…</strong>: <strong>Number of stars</strong> <strong>3</strong>, <strong>Stars lit at the start</strong> <strong>0</strong>, and untick <strong>The player can tap the stars (to rate)</strong>.</li><li>Blueprint: <strong>On Start</strong> → <strong>Set Progress</strong> (Object <strong>stars</strong>, New progress <code>=score / 10</code>).</li><li>Here, 10 points = 1 star, 30 points = 3 stars (never more than the number of stars). Change the 10 for your game.</li></ol>
+</div>
+<h2 id="liste-deroulante">How do I make a drop-down list (difficulty, language)?</h2>
+<div class="method">
+<ul><li><strong>Object</strong> → <strong>Interface elements</strong> → <strong>Drop-down list</strong>. In the game, the player taps it: the list opens big, they pick one.</li><li><strong>Settings and style…</strong> → <strong>The choices (one per line)</strong>: Easy, Normal, Hard. <strong>Choice at the start (0 = the 1st, -1 = none)</strong>: the one shown at the start.</li><li>The simplest: <strong>Variable that receives the value (optional)</strong> → <strong>New variable…</strong> (e.g. <strong>mode</strong>). It receives the chosen text. To react: <strong>By value</strong> (Value to test <code>=mode</code>, Case 1 <strong>Easy</strong>, Case 2 <strong>Normal</strong>, Case 3 <strong>Hard</strong>).</li><li>For the game's language: choices <strong>fr</strong>, <strong>en</strong>, <strong>es</strong>… and the variable <strong>langue</strong>: sentences written in several languages follow this choice (<a href="../en/faire-langues.html">Write a text in several languages</a>).</li><li>To change the list during the game: <strong>Change the choices of a list</strong> (choices separated by commas).</li></ul>
+</div>
+<h2 id="onglets">How do I make tabs (Options / Sound / Controls)?</h2>
+<div class="method">
+<ol><li><strong>Object</strong> → <strong>Interface elements</strong> → <strong>Tabs</strong>. <strong>Settings and style…</strong> → <strong>The choices (one per line)</strong>: Options, Sound, Controls.</li><li>Place one <strong>Panel</strong> per tab (same category), named <strong>p_options</strong>, <strong>p_sound</strong>, <strong>p_controls</strong>.</li><li>Put your buttons and texts in their panel: in the object list of the left panel, long-press the object, then drag it onto the panel (it becomes its child).</li><li>In the tabs' <strong>Settings and style…</strong> → <strong>The panel of each tab (one object name per line, in the same order)</strong>: p_options, p_sound, p_controls.</li><li>In the game, tapping a tab shows its panel and hides the others. No node to add.</li></ol>
+</div>
+<h2 id="case-a-cocher-choix-unique">How do I make a checkbox or a single choice?</h2>
+<div class="method">
+<ul><li><strong>Checkbox</strong>: yes / no (e.g. “Music”). <strong>Single choice</strong>: several choices, only one lit (Easy / Normal / Hard). Both are in <strong>Object</strong> → <strong>Interface elements</strong>.</li><li>In <strong>Settings and style…</strong>: <strong>Variable that receives the value (optional)</strong>. The checkbox puts <strong>1</strong> (ticked) or <strong>0</strong> in it; the single choice puts the text of the choice (written in <strong>The choices (one per line)</strong>).</li><li>To react: <strong>If a variable…</strong> (checkbox: equals <strong>1</strong>), <strong>By value</strong> (single choice), or the <strong>When an interface element changes</strong> event.</li><li>The variable changes when the player taps the element: give it the same starting value as the element. Same with a switch: <a href="../en/faire-interrupteur.html">An ON / OFF switch</a>.</li></ul>
+</div>
+<h2 id="jauge-ronde">How do I make a round gauge (cooldown)?</h2>
+<div class="method">
+<ol><li><strong>Object</strong> → <strong>Interface elements</strong> → <strong>Round gauge</strong>, named <strong>cooldown</strong>. <strong>Settings and style…</strong>: <strong>Minimum value</strong> <strong>0</strong>, <strong>Maximum value</strong> <strong>100</strong>.</li><li>Blueprint: <strong>Every frame</strong> → <strong>Add to Variable</strong> (Variable <strong>charge</strong>, Value to add <strong>1</strong>) → <strong>Set Progress</strong> (Object <strong>cooldown</strong>, New progress <code>=charge</code>).</li><li>When shooting: <strong>On Object Click</strong> (your button) → <strong>If a variable…</strong> (<strong>charge</strong> is at least <strong>100</strong>) → True: shoot, then <strong>Modify Variable</strong> (<strong>charge</strong>, <strong>0</strong>).</li><li>The gauge never goes above its maximum value. For a faster cooldown, add <strong>2</strong> instead of <strong>1</strong>.</li></ol>
+</div>
+<h2 id="griser-bouton">How do I grey out a button (not available yet)?</h2>
+<div class="method">
+<ul><li>The <strong>Enable / disable an element</strong> node: Object <strong>buy</strong>, The element becomes <strong>Disable (greyed out)</strong>. <strong>Enable</strong> makes it usable again, <strong>The opposite of now</strong> switches it.</li><li>Example: <strong>When Variable Changes</strong> (<strong>coins</strong>) → <strong>If a variable…</strong> (<strong>coins</strong> is less than <strong>10</strong>) → True: disable; False: enable.</li><li>Greyed from the start: <strong>Settings and style…</strong> → <strong>Disabled (greyed out, doesn't react)</strong>. A <strong>Button with text</strong> can also have an <strong>Image when disabled</strong>.</li><li>Careful: when greyed, it no longer plays its sound or vibration, but <strong>On Object Click</strong> still starts. Keep the coin test in the click chain.</li></ul>
+</div>
+<h2 id="fenetre-alerte">How do I show a message window (alert)? And for Yes / No?</h2>
+<div class="method">
+<ul><li>The <strong>Show an alert window</strong> node: a title, a message and <strong>only one button</strong> (OK at the start, you can change its text).</li><li>The game pauses while the window is shown (a setting of the node). The rest of the chain starts when the player taps the button.</li><li>For <strong>Yes / No</strong>: <strong>Ask a choice</strong> (two answers, one path for each), see <a href="../en/faire-question.html">Ask a question with 2 answers</a>. Or your own window with two <strong>Button with text</strong> in a HUD, like <a href="../en/faire-pause.html">the pause menu</a>.</li></ul>
+</div>
+<h2 id="vibrer">How do I make the phone vibrate?</h2>
+<div class="method">
+<ul><li>The <strong>Vibration</strong> node: the duration in milliseconds (<strong>100</strong> = a small bump, <strong>1000</strong> = 1 second). Example: <strong>If object touches Tag</strong> (<strong>hero</strong>, <strong>enemy</strong>) → <strong>Vibration</strong> (<strong>200</strong>).</li><li>For an interface element: <strong>Settings and style…</strong> → <strong>Vibration when tapped</strong>.</li><li>In <strong>Menu</strong> → <strong>Create the game</strong>, the <strong>Allow the game's vibrations</strong> box must stay ticked (it is at the start). A phone without a vibrator does nothing.</li></ul>
+</div>
+<h2 id="ralenti">How do I slow down time (slow motion)?</h2>
+<div class="method">
+<ul><li>The <strong>Game speed (slow motion)</strong> node: <strong>0.5</strong> = twice as slow, <strong>1</strong> = normal, <strong>2</strong> = twice as fast.</li><li>Example: <strong>Game speed (slow motion)</strong> (<strong>0.3</strong>) → <strong>Wait</strong> (<strong>1</strong>) → <strong>Game speed (slow motion)</strong> (<strong>1</strong>).</li><li>Always set it back to <strong>1</strong> afterwards: the speed stays until the end of the game, even after a scene change.</li><li>For a very short hit (a blow, an explosion): <strong>Hit stop</strong>, for example <strong>0.06</strong> second. The game gets its speed back by itself.</li></ul>
+</div>
+<h2 id="ecran-demarrage">How do I change the game's start screen?</h2>
+<div class="method">
+<ul><li><strong>Object</strong> → <strong>Tools</strong> → <strong>Game start screen</strong>. Or <strong>Menu</strong> → <strong>Create the game</strong> → the <strong>Game start screen</strong> part → <strong>Create or edit…</strong>.</li><li>You choose: <strong>Image</strong> (background, logo), <strong>Title and text</strong>, <strong>Entry, exit and filter</strong>, <strong>Sound and duration</strong> (music), <strong>Made with Yop2D (optional)</strong>. Everything saves by itself.</li><li>It shows when the <strong>created game</strong> starts (APK, Google Play, web game), before the first scene, but not with <strong>Play</strong>: to see it, the <strong>▶ Play</strong> button. <strong>None</strong> removes it.</li><li>It is not the title screen with a Play button: for that one, see <a href="../en/faire-ecran-titre.html">A title screen</a>.</li></ul>
+</div>
+<div class="tip">👉 To go from one screen to another: <a href="../en/faire-changer-scene.html">Change scenes</a>, <a href="../en/faire-transition.html">A transition between two scenes</a>, <a href="../en/faire-niveau-suivant.html">Go to the next level</a>, <a href="../en/faire-reglages.html">A settings screen</a>, <a href="../en/faire-curseur.html">A slider and its value</a>.</div>
+
+<div class="nav">
+<a href="../en/questions-variables.html">← Variables, texts and data</a>
+<a href="../en/questions-sons.html">Next guide: Sounds, music and video →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>

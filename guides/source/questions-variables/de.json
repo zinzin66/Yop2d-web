@@ -1,0 +1,317 @@
+{
+ "titre_page": "Fragen zu Variablen, Texten und Daten | Yop2D Next",
+ "description": "Zufallszahlen, Inventar, Laden, Rekord, neues Spiel, Name des Spielers, Schriften, schöne Titel, Dialoge: kurze Antworten für Yop2D Next, Frage für Frage.",
+ "h1": "Fragen zu Variablen, Texten und Daten",
+ "carte": [
+  "Variablen, Texte und Daten",
+  "Zufall, Inventar, Laden, Rekord, Schriften…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Die häufigsten Fragen zu Variablen (Punktestand, Leben, Geld…), Texten und Speicherständen. Die Namen in **fett** sind die, die du auf dem Bildschirm siehst."
+  ],
+  [
+   "tip",
+   "Ein Wort, das du nicht verstehst? Sieh dir [Die Wörter von Yop2D](guide:glossaire) an. Zum Anfangen: [Eine Variable erstellen und benutzen](guide:faire-variable)."
+  ],
+  [
+   "h2",
+   "Wie verhindere ich, dass eine Variable über eine Grenze geht?",
+   "variable-limite"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Knoten **Variable zwischen zwei Werten halten** (Kategorie **Variablen & Inventar**): Wähle die **Variable**, dann das **Minimum** und das **Maximum**. Beispiel: Das Leben bleibt zwischen 0 und 100.",
+      "Er wirkt **in dem Moment, in dem er läuft**: Verbinde ihn direkt nach jedem **Zu Variable hinzufügen**, das diese Variable ändert.",
+      "Für einen Zähler, der wieder auf 0 springt (eine Ziffer eines Zahlenschlosses), hat **Zu Variable hinzufügen** auch die Einstellung **Zurück auf 0 nach**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie ziehe ich eine Zufallszahl?",
+   "nombre-hasard"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Knoten **Zufallszahl**: Er legt eine Zufallszahl in die gewählte **Variable**. Die Einstellung **Zwischen (min, max)** enthält `random(1, 6)` (ein Würfel): Ändere die beiden Zahlen, zum Beispiel `random(1, 100)`. Die erste und die letzte Zahl können beide herauskommen.",
+      "In jeder Formel: `=random(1, 6)` (zum Beispiel in **Variable ändern** oder für eine zufällige X-Position).",
+      "**Zufallszahl** ist etwas anderes: Das ist ein grüner Knoten (Kategorie **Werte (grüne Kabel)**), der nichts speichert. Du verbindest ihn mit dem Knopf 🔗 mit der Einstellung eines anderen Knotens; er zieht jedes Mal eine neue Zahl."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich ein Inventar?",
+   "inventaire"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Erstelle eine Spielvariable (**SPIELVARIABLEN** → **Neue Variable**), zum Beispiel **sac**, vom Typ **Inventarliste**.",
+      "Wenn der Held ein Objekt berührt: **Wenn Objekt Tag berührt** → **Zum Inventar hinzufügen** (Objekt **Das beteiligte Objekt (das berührte Objekt)**, Variable **sac**). Der Name des Objekts kommt in die Tasche, nur einmal.",
+      "Zum Prüfen: **Wenn im Inventar** (Ausgänge **Wahr** / **Falsch**). Zum Herausnehmen: **Aus dem Inventar entfernen**.",
+      "Zum Anzeigen: **Objekt** → **Oberflächen-Elemente** → **Inventarraster**, dann **Einstellungen und Stil…** → **Oder die Optionen einer Listenvariable (Inventar), im Spiel gelesen**: Wähle **sac**. Jedes Feld zeigt das Bild des Projekts, das den Namen des Objekts hat, sonst seinen Namen."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Diese Knoten lesen den **Namen** des gewählten Objekts: Es muss noch in der Szene sein. Versteck es nach dem Aufheben (**Sichtbarkeit**: nein), statt es zu zerstören. Ein ganzes Beispiel: [Ein Schlüssel, der eine Tür öffnet](guide:faire-cle-porte)."
+  ],
+  [
+   "h2",
+   "Wie kombiniere ich zwei Objekte (Stock + Tuch = Fackel)?",
+   "combiner-objets"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Knoten **Zwei Objekte kombinieren**: **Objekt A**, **Objekt B** und **Name des Ergebnisobjekts** (zum Beispiel **torche**). A und B verschwinden; eine Kopie der Fackel erscheint dort, wo A war.",
+      "Das Ergebnisobjekt muss in der Szene existieren, sonst passiert nichts: Setz eine Fackel hin und nimm im Inspektor das Häkchen bei **Im Spiel sichtbar** weg. Die Kopie selbst ist sichtbar.",
+      "Für zwei Objekte **in der Tasche**: zweimal **Aus dem Inventar entfernen** (Stock, Tuch), dann **Zum Inventar hinzufügen** mit der versteckten Fackel."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie reagiert das Spiel, wenn sich eine Variable ändert?",
+   "quand-variable-change"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Ereignis **Wenn Variable ändert**: Wähle die Variable. Es startet bei jeder Änderung, egal woher sie kommt. Beispiel: wenn sich **vie** ändert → **Text ändern** `=vie`, dann prüfen, ob das Leben auf 0 ist.",
+      "Es startet nicht, wenn das Spiel beginnt, nur wenn sich der Wert ändert.",
+      "Es funktioniert mit den **SPIELVARIABLEN**, nicht mit den Variablen eines Objekts."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen Laden (mit Münzen kaufen)?",
+   "boutique"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Eine Spielvariable **pieces** (**Ganze Zahl**) und ein Knopf **Kaufen** (**Objekt** → **Interaktiv** → **Schaltfläche mit Text**).",
+      "**Bei Objektklick** (der Knopf) → **Wenn eine Variable…**: **pieces**, **ist mindestens**, Wert **10** (der Preis).",
+      "Ausgang **Wahr** → **Zu Variable hinzufügen**: **pieces**, **-10** → **Zum Inventar hinzufügen** (das Schwert, in der Szene versteckt) → **Text ändern** `=pieces`.",
+      "Ausgang **Falsch** → **Kurze Nachricht unten am Bildschirm**, um zu sagen, dass die Münzen nicht reichen."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Viele Sachen zu verkaufen? Schreib die Preise in eine Tabelle: siehe [Eine Produktliste machen](guide:faire-tableau-produits)."
+  ],
+  [
+   "h2",
+   "Wie benutze ich eine Datentabelle in einer Formel?",
+   "tableau-formule"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Schreib `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: den Namen der Tabelle, dann die Zeile, dann die Spalte, in Anführungszeichen. Groß- und Kleinschreibung und Akzente sind egal; wenn das Feld nicht existiert, ist das Ergebnis 0.",
+      "Das geht in jeder Einstellung, die eine Formel annimmt (**Variable ändern**, **Text ändern**, **Bedingung**…). Die Zeile kann aus einer Variable kommen, ohne Anführungszeichen: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
+      "Um einem Objekt alle Spalten auf einmal zu geben: **Werte einer Zeile geben (Tabelle)**. Anleitung: [Eine Produktliste machen](guide:faire-tableau-produits)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie schreibe ich die Dialoge meines Spiels?",
+   "ecrire-dialogues"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Objekt** → **Werkzeuge** → **Texte und Dialoge**, dann **Öffnen**.",
+      "**Neuer Satz**, dann gib ihr einen **Name des Satzes (für die Knoten)**: **intro.bonjour** steckt den Satz in die Gruppe **intro**.",
+      "Schreib den Satz in jeder Sprache (Knopf **Sprachen**, um zu wählen, welche angezeigt werden). **Vorschau im Spiel** zeigt das Dialogfeld.",
+      "Im **Blueprint**: **Dialog anzeigen** schreibt den Satz in ein Textobjekt; in **Einen Satz sagen** tippst du auf **Aus den Spieltexten nehmen**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Sieh dir auch [Einen Text in mehreren Sprachen schreiben](guide:faire-langues) und [Eine Figur sprechen lassen](guide:faire-parler) an."
+  ],
+  [
+   "h2",
+   "Wie frage ich den Spieler nach seinem Namen?",
+   "demander-prenom"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Am einfachsten: Knoten **Spieler nach einem Text fragen (Name…)** (Variable **prenom**, vom Typ **Text**). Ein Fenster mit der Tastatur öffnet sich; die nächsten Knoten starten, wenn der Spieler auf OK tippt.",
+      "Schreib in **Einen Satz sagen** `{prenom}` in den Satz, um den Namen zu zeigen. In einem Text: **Text ändern** `=prenom`.",
+      "Oder ein Feld in deiner Szene: **Objekt** → **Oberflächen-Elemente** → **Textfeld**. Wähle in **Einstellungen und Stil…** die **Variable, die den Text erhält** und nimm dann das Ereignis **Wenn der Spieler fertig geschrieben hat**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie ändere ich die Schrift eines Textes?",
+   "changer-police"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Tippe auf den Text, dann im Inspektor auf die Zeile **Schrift**: Wähle eine Schrift aus der Bibliothek (jeder Name ist in seiner eigenen Schrift geschrieben). **Normale Schrift** holt die Anfangsschrift zurück.",
+      "Für einen Knopf oder ein Oberflächen-Element: **Einstellungen und Stil…** → **Schrift**.",
+      "Deine eigene Schrift (.ttf oder .otf): Teil **DATEIEN** im linken Feld → **Importieren (alles)**. Danach erscheint sie in der Liste der Schriften.",
+      "Während des Spiels: Knoten **Schriftart des Textes ändern**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen schönen Titel?",
+   "joli-titre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Objekt** → **Texte** → **Gestalteter Titel**. Im Inspektor, Zeile **Stil**: Wähle einen fertigen Stil (mit seiner Schrift) oder **Einen neuen Stil erstellen…**.",
+      "Der kleine Stift daneben (**Diesen Stil bearbeiten…**) stellt Umriss, Schatten, Neon, Relief, Farbverlauf, Biegung… ein.",
+      "Alle Stile des Projekts: **Objekt** → **Werkzeuge** → **Titelstile**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie zeige ich eine kurze Nachricht unten auf dem Bildschirm?",
+   "petit-message"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Knoten **Kurze Nachricht unten am Bildschirm**: Schreib die **Nachricht**. Sie bleibt etwa 2 Sekunden und verschwindet dann von selbst.",
+      "Fang mit **=** an, wenn gerechnet werden soll: `=\"Score \" + score`.",
+      "Für eine Nachricht, die wartet, bis der Spieler auf OK tippt: **Hinweisfenster anzeigen**. Für einen Text, der stehen bleibt: ein Textobjekt und **Text ändern**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen Text, der sich Buchstabe für Buchstabe schreibt?",
+   "lettre-par-lettre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Knoten **Einen Satz sagen**: Der Satz wird Buchstabe für Buchstabe in ein Dialogfeld geschrieben. Wenn man währenddessen auf den Bildschirm tippt, erscheint der ganze Satz; noch einmal tippen geht weiter.",
+      "Die Geschwindigkeit der Buchstaben stellst du unter **Objekt** → **Werkzeuge** → **Dialogstil** ein.",
+      "**Dialog anzeigen** und **Text ändern** zeigen den ganzen Text auf einmal. Sieh dir [Eine Figur sprechen lassen](guide:faire-parler) an."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich einen Rekord (Bestwert)?",
+   "meilleur-score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Zwei Spielvariablen: **score** und **record** (**Ganze Zahl**, am Anfang 0).",
+      "**Beim Start** → **Variablen aus einer Datei laden**: Name des Speicherstands **record**, Variablen **record**.",
+      "Am Ende der Partie → **Wenn eine Variable…**: **score**, **ist größer als**, Wert `=record`.",
+      "Ausgang **Wahr** → **Variable ändern**: **record**, Wert `=score` → **Variablen in einer Datei speichern**: Name des Speicherstands **record**, Variablen **record**.",
+      "Zum Anzeigen: **Text ändern** `=record`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Vergiss das **=** in `=score` nicht: Ohne es bekommt die Variable das Wort „score“. Mehr dazu: [Den Punktestand nach dem Schließen des Spiels behalten](guide:faire-sauvegarde)."
+  ],
+  [
+   "h2",
+   "Wie lösche ich den Speicherstand (Neues Spiel)?",
+   "effacer-sauvegarde"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Knopf **Neues Spiel** → **Speicherstand löschen**: Schreib denselben **Namen des Speicherstands** wie in **Variablen in einer Datei speichern** (* löscht alle Speicherstände des Spiels, auch den Rekord).",
+      "Die Datei ist gelöscht, aber die Variablen behalten ihren Wert in der laufenden Partie: Setz sie mit **Variable ändern** zurück (Punktestand auf 0, Leben auf 3…).",
+      "Knopf **Weiterspielen**: **Beim Start** → **Wenn ein Speicherstand existiert** → Ausgang **Falsch** → **Sichtbarkeit**: nein (der Knopf bleibt versteckt, solange es nichts zum Weiterspielen gibt).",
+      "„Den Zustand speichern“ oder „in eine Datei“? Sieh dir [Was ist der Unterschied zwischen…?](guide:differences) an."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Deine Frage ist nicht dabei? Sieh dir [Wo finde ich…?](guide:ou-trouver) und [Mein Spiel funktioniert nicht](guide:depannage) an."
+  ]
+ ],
+ "next": true
+}

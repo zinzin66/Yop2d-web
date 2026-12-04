@@ -1,6 +1,6 @@
 # Proposition de nouvelles fiches d'aide pour Yop2D Next
 
-Écrite le 04/12/2026 : **275 fiches proposées** (dont 10 questions déjà posées sur Discord). **Rien n'est écrit pour l'instant** : l'utilisateur choisit les fiches, ensuite on les fabrique
+Écrite le 04/12/2026 : **275 fiches proposées** (dont 10 questions déjà posées sur Discord). **Tout est écrit (04/12/2026, voir partie 0)**. Au départ : l'utilisateur choisit les fiches, ensuite on les fabrique
 (10 langues + fa / id pour Next, bandeau « Pour Yop2D Next », recette dans `llms-full.txt`).
 
 Pourquoi : les débutants demandent à une IA au lieu de lire. Une fiche courte par question = la bonne réponse trouvée
@@ -29,6 +29,36 @@ Les noms entre « » sont ceux de Yop2D Next (lus dans ses fichiers de textes et
 | `faire-variable` | V-1, V-3 |
 | `faire-sur-quoi` « À quoi sert « Sur quoi ? » » | B-4, B-5 |
 | `faire-choisir-comportement` | C-2 |
+
+**Lots 2 et 3 (tout le reste), écrits le 04/12/2026** (10 langues, bandeau Next) : une page de questions par thème
+(`questions-<thème>`, un titre par question avec un lien direct `page.html#identifiant` ; chaque question est aussi cherchable
+une par une dans la page « Comment faire ? »). Fabricant : `outils/fiches_next/construire9.py` ; textes : `outils/fiches_next/questions/`
+(`<page>.py` = fr + en, `<page>_<langue>.py` = traductions) ; consignes : `questions/CONSIGNES.md` ; vérificateur : `verif_questions.py`.
+
+| Page | Fiches couvertes |
+|---|---|
+| `questions-interface` (14) | I-7, I-8, I-11, I-14, I-15, I-16, I-17, I-18, I-22, I-23, I-24, I-25, I-26, I-27 |
+| `questions-blueprint` (15) | B-2, B-3, B-6, B-7, B-9, B-10, B-11, B-12, B-14, B-15, B-16, B-18, B-19, B-20, DC-5 |
+| `questions-objets` (25) | O-1 à O-25 |
+| `questions-comportement` (12) | C-3 à C-11, C-13 à C-15 (C-7 réécrite : case « Bille » de Physique réaliste, ou nœuds de l'inclinaison) — **C-12 laissée** : « Le dessin suit la pente » n'existe pas dans la fenêtre |
+| `questions-personnage` (12) | P-1 à P-12 |
+| `questions-ennemis` (11) | E-1 à E-10, DC-6 |
+| `questions-physique` (9) | K-2 à K-10 |
+| `questions-variables` (15) | V-4 à V-18 |
+| `questions-scenes` (15) | S-1 à S-15 |
+| `questions-sons` (7) | A-1 à A-6, DC-10 |
+| `questions-images` (14) | G-1 à G-13, DC-9 |
+| `questions-effets` (11) | F-1 à F-11 |
+| `questions-3d` (21) | T-1 à T-20, DC-4 |
+| `questions-histoires` (10) | H-1 à H-10 |
+| `questions-puzzles` (10) | Z-1 à Z-8, DC-7, DC-8 |
+| `questions-export` (10) | X-1 à X-10 |
+| `depannage` (+17) | D-4, D-5, D-6, D-8 à D-12, D-14 à D-22 |
+| `differences` (+11) | Q-2 à Q-6, Q-9, B-13, B-17, V-2, V-19, K-1 |
+
+**Toute la liste est écrite** (sauf C-12, et B-8 retirée). Beaucoup de pistes de cette liste étaient fausses : les réponses
+publiées suivent le code de Next (ex. « Nouveau jeu » ne demande pas 2D / 3D ; « Points de vie » et « SON AUTOUR DE LUI » seulement en 3D ;
+« Afficher un dialogue » n'écrit pas lettre par lettre). Ne pas recopier les pistes ci-dessous sans relire la page publiée.
 
 Déjà couvert avant : D-7 (« Le texte affiche « score » », dans `depannage`), B-1 (glossaire + guide « Comprendre les nœuds » de Next).
 Méthode pour les lots suivants : `outils/fiches_next/construire8.py` (noms de Next lus automatiquement dans les 10 langues ;
@@ -461,4 +491,92 @@ Les fiches « Comment faire ? » restent une page chacune.
 10. **Le bouton d'ajout s'appelle « Objet »**, mais il ouvre aussi « Fichiers » et « Outils » (Créer une musique, Tableaux de données…) : un débutant qui cherche la musique ne pense pas à toucher « Objet ».
 11. **Faute d'accent** : le décor en tuiles s'appelle « Decor » (sans accent) dans le nom donné à l'objet (`nom_sorte` de projet.gd), alors que la fenêtre d'ajout dit « Décor en tuiles ».
 12. **On ne peut pas désactiver un nœud** pour essayer sans lui (il faut le débrancher ou le supprimer). Une option « Désactiver » dans le menu d'un nœud aiderait à chercher une panne.
-13. **Textes « Incliner » et « Bille : roule quand on penche le téléphone »** présents dans `textes_comportement.gd`, mais absents de la fenêtre ⚙ Comportement de Next (choix : Joystick / Boutons / Aucune ; 9 comportements sans « Bille ») : oubli lors du passage à Next, ou retiré exprès ?
+13. **Texte « Incliner »** présent dans `textes_comportement.gd`, mais absent de la fenêtre ⚙ Comportement de Next (choix : Joystick / Boutons / Aucune) : oubli lors du passage à Next, ou retiré exprès ? (La case « Bille : roule quand on penche le téléphone » existe, elle, dans « Physique réaliste ».)
+
+**Vus en écrivant les lots 2 et 3 (04/12/2026, notés, PAS corrigés ; « SITE » = défaut du site, pas de Next) :**
+
+### interface
+- Supprimer une scène : « Annuler » ne la fait pas revenir, et la confirmation ne dit pas que c'est définitif.
+- « Grille aimantée » s'éteint à chaque réouverture de l'éditeur.
+- « Nouveau jeu » : pas de choix 2D / 3D (Scène 1 en 2D ; pour la 3D : SCÈNES → Scène 3D puis Scène de départ, supprimer la Scène 1).
+- Menu : même icône pour « Vérifier mon jeu » et « Journal ».
+- editeur_logique.gd (~l. 314) : « Annuler » écrit en dur, non traduit (cancel_button_text).
+- « Déplacer vers… » : seulement images, sons, polices (pas animations, mouvements…).
+- Titre de la liste des objets = « OBJETS DE « nom » » (pas « OBJETS DE LA SCÈNE »).
+### blueprint
+- Sortie « Coup terminé » (Répéter, Compte à rebours) mal traduite : « Move finished », « Zug beendet », « Jugada terminada », « انتهت الحركة ».
+- Messages qui parlent encore de « Appeler une fonction » / « aucune fonction choisie » / « Fonction introuvable » alors que le nœud s'appelle « Lancer un de mes nœuds ».
+- Couper un fil : glisser son bout dans le vide ouvre quand même « Et ensuite ? » ; pas de bouton « couper ».
+- « VALEURS À INSÉRER » absente sur écran étroit (téléphone en portrait), sans rien à la place.
+- « Coller » n'apparaît qu'après une copie, « Copier » seulement dans la barre du mode Choisir : difficiles à trouver.
+### variables
+- Case « Ramassable » de ⚙ : ne fait rien en jeu (estRamassable lu nulle part dans scripts/logique).
+- Inventaire : « Si dans l'inventaire » ne sait pas tester un objet détruit ou d'une autre scène ; un objet n'est ajouté qu'une fois (pas de quantité).
+- « Afficher un dialogue » n'écrit pas lettre par lettre (seul « Dire une phrase »).
+- « Garder une variable entre deux valeurs » n'agit qu'au passage du nœud (le nom laisse croire à une limite permanente).
+### effets / histoires
+- « Style des dialogues » ne règle pas SMS, bandeau de succès, écran titre (réglages lus par histoire.gd mais inaccessibles) ; l'aide de « Mode SMS » et « Débloquer un succès » dit le contraire.
+- « Débloquer un succès » : bandeau à chaque passage ; pas de partie succès dans « Fins et galerie » ; réglages « Description » et « Indice tant qu'il est caché » jamais utilisés.
+- Lignes de langue [xx] d'une phrase (dans_la_langue, histoire.gd) : seulement 10 langues ([fa], [id] ignorés).
+- Commentaire en tête de histoire.gd périmé (« Pas encore : SMS, succès, galerie »).
+- Aide de « Dire une phrase » : bouton « 🌐 9 langues » introuvable dans Next.
+- Nœud caméra : « Douceur de la caméra » (catalogue, fa/id) / « Élasticité de la caméra » (affiché).
+- Bug possible : avancer_camera (jeu.gd) centre le héros avec 960/540 écrits en dur : jeu en portrait mal centré ?
+- Décors aquarelle tout prêts : dans le choix d'image de la fiche personnage, pas dans la liste de « Changer le décor ».
+### objets
+- « Enlever des points de vie » inutile en 2D : pas de « Points de vie » dans l'Inspecteur 2D (la description du nœud dit le contraire).
+- « Modifier Couleur » ne teinte pas les images, et écrit la couleur sans transparence (peut annuler la transparence de l'objet).
+- Aucun moyen de créer des variables propres à une scène : « VALEURS DE CET EXEMPLAIRE » ne sert qu'aux projets importés de l'ancien Yop2D.
+- « Créer un objet » / « Créer une copie de l'objet » : presque pareils (seule la ligne du modèle change).
+- « Lier deux objets » : pas de détachement en jeu ; l'enfant ne suit pas la rotation.
+- « Effet Miroir / Inverser » retourne à chaque passage au lieu de choisir un côté.
+- « Arrondir les angles… » : seulement pour les zones à plusieurs points.
+### puzzles / export
+- L'Inspecteur ne permet pas de donner une variable à un objet (valeur d'une carte, « paire » du memory…).
+- « Appliquer des données (unité, arme) » lit donnees.txt que Next ne permet pas d'écrire.
+- « Prévenir le joueur si son appareil a du mal » rangé dans « Qualité de l'image 3D » alors qu'il sert aussi en 2D.
+- SITE (pas Next) : l'aide des nœuds affiche de mauvais noms de sorties (« Aucune carte » pour Jouer comme un ordinateur (IA) / Choisir une cible au lieu de « Aucun ennemi » / « Aucune cible » ; « Rien à annuler » pour Gagner de l'expérience au lieu de « Pas de niveau ») : generer_aide_noeuds.py confond des sorties de même clé.
+### scènes
+- Élément grisé (« Activer / désactiver un élément », case « Désactivé (grisé, ne réagit pas) ») lance quand même « Au Clic sur Objet » (jeu.gd ~1134-1150 : au_clic sans tester estDesactive).
+- Option « Vibration quand on le touche » des éléments d'interface ignore « Autoriser les vibrations du jeu » (widgets_ui.gd toucher()).
+- Aide anglaise : `=nom.text` alors que Next ne connaît que `texte` (proprietes.gd) : formule qui échoue (autres langues aussi ?).
+- « Recommencer la scène » / « Changer de scène » ne lèvent pas la pause (charger_scene ne remet pas en_pause) ; « Vitesse du jeu » non remise au changement de scène.
+- Aide du site de « Quitter le jeu » : « dans l'éditeur, il ne ferme rien » faux dans Next (arrête comme ■ ; jeu web : recommence).
+### sons / images
+- Aide du nœud « Ombre sous l'objet » : parle d'une case de l'Inspecteur qui n'existe pas dans Next.
+- Aide de « Jouer le mouvement (étapes) » : « Assets → Mouvement » (ancien Yop2D) ; dans Next : Objet → Outils → Créer un mouvement.
+- « Animer un décor » : case « Bouge dès le départ du jeu » décochée par défaut.
+- Aucun moyen de couper tous les sons d'un coup (volume général seulement dans les réglages du joueur des histoires).
+- Son qui baisse avec la distance : seulement en 3D. Objet Vidéo absent des scènes 3D.
+- « Pinceau de décor » rangé dans Décors alors que c'est un outil (fenêtre).
+### 3D
+- SITE : l'aide des nœuds montre l'événement NoeudEventBoutonAction de Next sous « Au Clic Action (Aventure) » (ancienne description, objet BtnAction) ; Next affiche « Au bouton Action » (generer_aide_noeuds.py l. 44).
+- Beaucoup d'objets 3D absents de la fenêtre Objet et de sa recherche (seulement RESSOURCES → onglet Objets) : Terrain, Rampe, Escalier, Eau, Point de passage, Caisse qui tombe, Ballon qui rebondit, Plateforme qui bouge, Ascenseur, Lampe, Torche, Projecteur, particules 3D, Voiture.
+- Aides « Objets -> Formes -> Point de passage » : confusion avec le bouton « Objet ».
+- Aide de l'ennemi qui poursuit (Inspecteur) : « Mets-lui un tag (ennemi) » alors que le Squelette ennemi l'a déjà ; cite « Si un objet touche un tag » au lieu de « Si objet touche Tag ».
+- Aucune épée / arme dans la Bibliothèque 3D (exemple de « Accrocher à une main (3D) »).
+- Aides « règle sa Rotation Y » : la ligne s'appelle « Rotation (degrés) » avec 3 nombres.
+### ennemis / physique
+- Deux systèmes de vie séparés : « Zone de coup » / « Infliger des dégâts » (variable « vie » de « Donner de la vie à l'objet ») ne déclenchent jamais « Quand un objet n'a plus de vie » (Inspecteur 3D « Vie »).
+- « Poser un corps » : « (créé dans Assets → Corps) » ; aide de « Suivre le parcours » : « outil Parcours des Assets » (ancien Yop2D) ; dans Next : Objet → Outils.
+- textes/en.json : « Pièce » traduit « Coin » → le bouton « ＋ Pièce » de « Créer un corps » affiche « ＋ Coin ».
+- La liste « # tag » ne montre que les tags déjà portés par un objet (ex. « # dessin » impossible avant d'avoir un objet tagué « dessin »).
+- Objets cachés avec un tag : comptent pour les contacts et « Choisir une cible ».
+- Même nœud, deux noms : « Cooldown » (aide du site) / « Pas plus d'une fois toutes les… » (catalogue).
+- « Régler le monde physique » n'agit que sur « Physique réaliste » ; le héros de plateforme n'a aucun réglage de gravité.
+### comportement / personnage
+- Aucun réglage pour relier un joystick à un héros précis (tous les héros « Joystick » suivent le premier ; seuls les projets importés de l'ancien Yop2D le peuvent).
+- « Incliner » existe dans le code du jeu mais n'est pas proposé dans la fenêtre ⚙ (la case « Bille » existe, dans « Physique réaliste »).
+- « Le dessin suit la pente » : texte resté, ni dans la fenêtre ni utilisé.
+- « Changer le comportement » ne peut pas changer les Commandes, ni passer à « Ascenseur » / « Physique réaliste ».
+- « Traversable par dessous », « Emporte ce qui est posé dessus » : seulement avec « Sol / mur » ; « Peut grimper aux échelles » disparaît avec Commandes « Aucune ».
+- Fichier de l'Atelier personnage : décrit « Poser dans la scène », « Regarder vers » / « Viser » comme prévus plus tard alors qu'ils existent.
+### dépannage / différences
+- Noms identiques selon la langue : « Nombre aléatoire » / « Nombre au hasard » (en, de, pt, ru, zh, ja, ar) ; « Lier deux objets » / « Relier deux objets » (en, it, ar) ; « Arrêter le mouvement » / « Stopper les mouvements » (ru).
+- Patrouille ignore sans doute les décors en tuiles et les zones à plusieurs points comme sol (au_sol, _sol_devant de comportements.gd) : pas testé.
+- Pas de variable d'objet créable dans l'éditeur (le choix « Variable » ne liste que les variables du jeu).
+- Clé de signature des jeux exportés gardée par appareil : après réinstallation de Yop2D, un ancien jeu ne se met plus à jour par-dessus (désinstaller, sauvegardes perdues).
+- « Pousser selon un angle » transforme l'objet en objet physique avec gravité.
+- Noms d'objets avec espaces / accents : non reconnus dans les formules.
+- Message d'import : « les .fbx ne sont pas lus par cette version » alors que .fbx est pris ailleurs.
+- SITE : aide de « Stopper les mouvements » (en dit moins que Next) ; « À chaque nouvelle scène » cite une « Logique globale » absente de Next.

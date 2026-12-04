@@ -103,6 +103,74 @@
 <div class="method">
 <ul><li>打开 <strong>日志</strong>（<strong>菜单</strong> → <strong>日志</strong>，或者游戏中的 <strong>日志</strong> 按钮）：节点的问题都写在那里，还有时间。</li><li>在 <strong>Blueprint</strong> 里，<strong>检查</strong> 按钮会找出常见的错误。</li><li>看看 <strong>①  作用于什么？</strong>：目标对象还在吗？改了名字或删掉的对象就找不到了。</li><li>节点必须用连线连到一个事件上（见上面的“运行时什么都没发生”）。</li></ul>
 </div>
+<h2 id="animation-ne-se-joue-pas">我的动画不播放</h2>
+<div class="method">
+<ul><li>在 <strong>播放动画</strong> 里，选好 <strong>动画</strong>。不然，Yop2D 会在屏幕下方写：<strong>“播放动画”：没有选择动画。</strong> 动画被删掉或改了名字，会显示 <strong>找不到动画：</strong></li><li>它<strong>只播放一次</strong>，然后停在最后一张图上：把 <strong>循环（是 / 否）</strong> 设为 <strong>是</strong>（走路、火焰……）。</li><li>两个节点<strong>每一帧都各自开始一个不同的动画</strong>，会让动画一直回到第一张图：只在动作改变的时候开始一次。也看看 <strong>①  作用于什么？</strong>：节点要对准正确的对象。</li><li>有行为的角色（平台、巡逻……）会按照动画的名字自己换动画（<strong>自动动画</strong>）。你的动画在播放时优先。请看 <a href="../zh/faire-animations.html">根据动作切换动画</a>。</li><li>导入的 3D 模型：用 <strong>播放模型动画（3D）</strong>。</li></ul>
+</div>
+<h2 id="musique-ne-s-arrete-pas">我的音乐停不下来、重新开始或者播放了两次</h2>
+<div class="method">
+<ul><li><strong>换场景时音乐会继续</strong>：这是故意的。要关掉它：用 <strong>停止音乐</strong>，放在换场景之前，或者放在下一个场景的 <strong>启动时</strong> 里。</li><li><strong>播放音乐</strong> 总是<strong>从头开始</strong>。放在 <strong>每帧</strong> 下面，它会一直重新开始：把它放到 <strong>启动时</strong> 下面。</li><li>如果每个场景都开始同一首音乐（或者在 <strong>重新开始场景</strong> 之后），它会从头开始：只在第一个场景里开始一次。</li><li>同时有两首音乐？可能有一首是用 <strong>播放音效</strong> 开始的：声音会叠在一起播放。用 <strong>播放音乐</strong> 的话，只会有一首音乐：新的会替换旧的。</li><li>请看 <a href="../zh/faire-musique.html">循环的背景音乐</a>。</li></ul>
+</div>
+<h2 id="son-ne-s-entend-pas">我听不到我的声音</h2>
+<div class="method">
+<ul><li>游戏进行时，用手机的按键把音量调大（是媒体音量，不是铃声音量）。</li><li>看看节点的 <strong>音量</strong>（<strong>播放音效</strong>、<strong>播放音乐</strong>）：0 = 没声音，100 = 最大。</li><li>你看到 <strong>没有选择音效文件。</strong> 或 <strong>找不到音效或无法读取：</strong> 了吗？重新选一下声音。游戏能播放 .ogg、.mp3 和 .wav 文件。</li><li>在 3D 里，对象的声音（检查器里的 <strong>周围的声音</strong> 部分）只有在它附近才听得到：把 <strong>可听距离（米）</strong> 调大。</li><li>在 <strong>暂停游戏</strong> 的时候，音乐会等到 <strong>继续游戏</strong>。网页游戏：请看下面的“我的网页游戏没有声音”。</li></ul>
+</div>
+<h2 id="variable-valeur-bizarre">我的变量的值很奇怪</h2>
+<div class="method">
+<ul><li>你把一个<strong>词</strong>写成了值吗（在 <strong>修改变量</strong> 里）？如果这个词也是一个变量的名字、一个对象的名字，或者 Yop2D 认识的词（比如 <code>jeu</code>），Yop2D 会<strong>计算</strong>它，而不是保留这个词。把文字放在引号里：<code>"fini"</code>。</li><li><strong>整数</strong> 变量会取整：2.5 会变成 3。要保留小数，选 <strong>小数</strong>（在 <strong>游戏变量</strong> 里点这个变量）。</li><li>数字变量放不下一个词：它会保持 0，Yop2D 会在屏幕下方告诉你。名字或消息，请选 <strong>文字</strong>。</li><li>游戏变量和对象的变量名字一样？对准对象的节点会改对象的那个。请看 <a href="../zh/differences.html">……有什么不同？</a> 里的“游戏变量还是对象的变量？”。</li><li>要在游戏中看它的值：用 <strong>写入日志（用于调试）</strong>，然后 <strong>菜单</strong> → <strong>日志</strong>。</li></ul>
+</div>
+<h2 id="ennemi-tombe-dans-le-vide">我的敌人掉进了空中</h2>
+<div class="method">
+<ul><li>给它 <strong>巡逻（来回走）</strong> 行为（<strong>⚙ 物体行为</strong> 按钮）：走到地面边缘或者碰到墙，它会自己掉头。</li><li>它在 <strong>地面 / 墙</strong> 对象上找边缘：把它放在有这个行为的平台上。</li><li>一开始就把它<strong>放在地面上</strong>：在空中时，它要落地后才开始走。</li><li>用节点移动的敌人（<strong>持续前进</strong>、<strong>推动对象</strong>、<strong>滑向</strong>……）不会看脚下有没有空：它会掉下去。节点比行为优先。</li><li>怎么做：<a href="../zh/faire-patrouille.html">来回走动的敌人</a>。</li></ul>
+</div>
+<h2 id="autre-telephone">在别的手机上，我的对象位置不一样</h2>
+<div class="method">
+<ul><li>屏幕的形状不都一样。打开 <strong>菜单</strong> → <strong>游戏设置</strong> → <strong>适配玩家的屏幕</strong>。</li><li><strong>保持比例</strong>：一切都在原位，屏幕更长时会有黑边。<strong>拉伸</strong>：占满整个屏幕，但图片可能会被拉长一点。</li><li><strong>填充</strong>：占满整个屏幕，什么都不拉长；两边会多出一些背景。在虚线外面也放一些背景。</li><li>用 <strong>填充</strong> 时，按钮或分数要留在自己的角落：点它，然后在检查器里找 <strong>贴住屏幕边缘</strong>，选它那个角的箭头（↖、↗……）。</li></ul>
+</div>
+<h2 id="jeu-3d-lent">我的 3D 游戏很慢（卡、一顿一顿的）</h2>
+<div class="method">
+<ul><li>点 3D 编辑器里的 <strong>负载</strong> 量表：它会告诉你场景里什么最重。<strong>测试我的设备</strong> 会让它更准。</li><li><strong>视图</strong> → <strong>3D 场景设置…</strong>：<strong>画质等级</strong> 选 <strong>低</strong>，<strong>阴影</strong> 选 <strong>无</strong>，<strong>显示距离</strong> 选 <strong>近</strong>，<strong>光照</strong> 选 <strong>简单（快速）</strong>。<strong>限制为每秒 30 帧</strong> 会让游戏更流畅。</li><li>少用一些<strong>有动画的角色</strong>（它们最重），也少用一些灯光。一个非常精细的导入模型，可能和几十个布景一样重。</li><li>给你的玩家：<strong>菜单</strong> → <strong>游戏设置</strong> → <strong>3D 画面质量</strong> → <strong>玩家 ⚙ 按钮（3D 场景）</strong>，或者在你的选项菜单里用 <strong>更改 3D 画质</strong> 节点。</li></ul>
+</div>
+<h2 id="nom-inconnu-formule">我看到“公式中有未知名称”的消息</h2>
+<div class="method">
+<ul><li>完整的消息：<strong>公式中有未知名称（对象或变量被删除或改名了？）：</strong> 后面是出问题的名字和公式。它会出现在屏幕下方和 <strong>日志</strong> 里。</li><li>名字要写得和变量或对象<strong>一模一样</strong>，大小写也一样（<code>Score</code> 不是 <code>score</code>）。看看它还在不在：<strong>游戏变量</strong>，场景的对象列表。</li><li>公式里的<strong>文字</strong>要放在<strong>引号里</strong>：<code>="Bravo " + prenom</code>。没有引号的话，Bravo 会被当成变量的名字。</li><li>在公式里，对象的名字<strong>不要有空格，也不要有重音符号</strong>：把对象“My hero”改名为 <code>heros</code>。</li><li>只能找到当前打开的场景和 HUD 里的对象：找不到别的场景里的对象。</li></ul>
+</div>
+<h2 id="noeuds-tournent-en-rond">我看到“节点在没有「等待」的情况下绕圈”的消息</h2>
+<div class="method">
+<ul><li>完整的消息：<strong>节点在没有「等待」的情况下循环：已停止该链。</strong> 有一根线回到了前面的节点，中间没有 <strong>等待</strong>：这条链会永远运行，让画面卡住。Yop2D 会把它停下，游戏的其他部分继续。</li><li>在循环里加一个 <strong>等待</strong>，或者更好：用 <strong>重复</strong>（请看 <a href="../zh/faire-minuteur.html">计时器</a>）。要一直做某件事，已经有 <strong>每帧</strong> 了。</li><li>类似的消息：“节点一次做的工作太多……”。一次转了太多圈（两个 <strong>对每个对象（某个标签）</strong> 套在一起……）：少转几圈，或者加一个 <strong>等待</strong>。</li><li><strong>太多事件互相调用（已停止循环）。</strong>：两个 <strong>本地事件</strong> 用 <strong>调用事件</strong> 互相启动。</li></ul>
+</div>
+<h2 id="modele-3d-blanc">我导入的 3D 模型全是白色或者看不见</h2>
+<div class="method">
+<ul><li>最稳妥的：<strong>.glb</strong> 文件，它同时装着模型<strong>和</strong>它的图片（贴图）。<strong>对象</strong> → <strong>3D 模型</strong> → <strong>导入 3D 模型</strong>。</li><li><strong>.obj</strong> 或 <strong>.gltf</strong> 需要放在它旁边的文件（.mtl、图片）：导入一个同时装着模型和图片的 <strong>.zip</strong>。</li><li>消息 <strong>无法读取的 3D 文件</strong>：文件坏了或者不完整。重新导出成 .glb（Blender、Sketchfab……）。超过 40 MB 的模型打不开。</li><li>看不见？它可能非常小或者非常大（请看下一个问题）。<strong>视图</strong> → <strong>居中显示对象</strong> 会把视图带回场景。</li></ul>
+</div>
+<h2 id="modele-3d-taille">我的 3D 模型太大或者太小</h2>
+<div class="method">
+<ul><li>导入的模型保持做它的人选的大小。点它，然后点下方工具栏里的 <strong>大小</strong>，或者改检查器里 <strong>大小</strong> 的数字。</li><li>游戏中：用 <strong>大小（3D）</strong> 节点。</li><li>模型<strong>非常精细</strong>（三角形很多）时，Yop2D 会提醒你：它会让游戏变慢。换一个简单一点的版本（“low poly”）。</li></ul>
+</div>
+<h2 id="perso-3d-de-dos">我的 3D 角色倒着走（或者横着走）</h2>
+<div class="method">
+<ul><li>这个模型做的时候朝着别的方向。点它：在检查器的 <strong>模型的正面</strong> 部分，试试 <strong>后面</strong>、<strong>左</strong> 或 <strong>右</strong>，直到它往正前方走。</li><li>这个设置只有导入的 3D 模型才有。</li></ul>
+</div>
+<h2 id="physique-traverse-le-mur">我的物理对象穿过了墙</h2>
+<div class="method">
+<ul><li>墙要能挡住：<strong>地面 / 墙</strong> 行为、<strong>多点区域</strong>、实心的图块，或者类型为 <strong>固定（地面、墙、支架）</strong> 的 <strong>真实物理</strong> 对象。普通的布景什么都挡不住。</li><li>非常快的对象（子弹、炮弹）：在 <strong>⚙ 物体行为</strong> 里，勾上 <strong>高速物体（不会穿过薄墙）</strong>。</li><li><strong>幽灵（可穿过，但能感知接触）</strong> 一定要取消勾选。</li><li><strong>移动对象</strong> 和 <strong>滑向</strong> 会把对象放到它们想放的地方，就算在墙里面也一样。要在不穿墙的情况下往前移动：用 <strong>推动（物理力）</strong>。</li></ul>
+</div>
+<h2 id="copies-meme-nom">我的副本名字都一样</h2>
+<div class="method">
+<ul><li>副本的名字是它模型的名字，后面加上“_clone_”和一个跟时间有关的数字：同一时刻（在同一个循环里）做出的两个副本，名字可能<strong>完全一样</strong>。</li><li>不要用名字来对准副本。用它们的<strong>标签</strong>来对准（副本会保留模型的标签）：<strong>标签（带此标签的所有对象）</strong>。</li><li>在 <strong>创建对象</strong>、<strong>创建对象的副本</strong> 或 <strong>生成克隆 (生成器)</strong> 之后，紧接着的节点可以对准 <strong>相关对象（被点击的对象）</strong>：它就是刚刚出现的副本。</li><li>要一个接一个地处理每个副本：用 <strong>对每个对象（某个标签）</strong>。</li></ul>
+</div>
+<h2 id="apk-ne-s-installe-pas">我的游戏（APK）装不上</h2>
+<div class="method">
+<ul><li>Android 会让你<strong>允许</strong>打开这个文件的应用（文件、Chrome……）<strong>安装应用</strong>：同意就好，不是从 Google Play 来的游戏都会这样。Play Protect 也可能提醒你：选择仍然安装。</li><li>更新被拒绝了？已经装好的游戏可能是在<strong>另一台平板</strong>上做的，或者是在重新安装 Yop2D 之前做的：每台设备给游戏签名的方式都不一样。先卸载旧的游戏（它的存档会丢失）。</li><li>更新时，<strong>游戏版本号</strong> 绝不能比已安装的游戏小：每个新版本都把它调大（1.1、1.2……）。</li><li>怎么做：<a href="../zh/faire-apk.html">生成 APK</a>。</li></ul>
+</div>
+<h2 id="jeu-web-sans-son">我的网页游戏没有声音</h2>
+<div class="method">
+<ul><li>浏览器会<strong>等玩家点了屏幕</strong>之后才播放声音。一开始就在 <strong>启动时</strong> 里开始的音乐，可能一直没声音。</li><li>先做一个带“开始”按钮的标题画面：在这次点击之后开始的音乐，马上就能听到。请看 <a href="../zh/faire-ecran-titre.html">标题画面</a>。</li><li>用 <strong>Chrome</strong> 打开游戏，看看手机音量，再看看这个标签页有没有被静音。</li></ul>
+</div>
+<h2 id="objet-introuvable">我在场景里找不到一个对象了</h2>
+<div class="method">
+<ul><li><strong>资源</strong> 面板，场景的对象列表：点它的名字。这个对象会被选中，检查器会显示它的设置：改 <strong>X</strong> 和 <strong>Y</strong>，把它带回游戏画面里。</li><li>对象很多？在 <strong>筛选对象</strong> 里输入名字的一部分（有 6 个对象以上才会出现这个框）。</li><li><strong>视图</strong> → <strong>居中到游戏画面</strong>（3D 里：<strong>居中显示对象</strong>）会把视图带回来。</li><li>名字右边有一只被划掉的眼睛 = <strong>游戏中可见</strong> 没有勾选：这个对象在编辑器里是淡淡的，游戏中会被隐藏。</li><li>列表里没有它？它可能在另一个场景里（<strong>场景</strong>），或者在 HUD 场景里。</li></ul>
+</div>
 <div class="tip">👉 还是没找到？用 <a href="../en/aide-ia.html">向 AI 求助</a> 指南把你的问题描述给 AI，或者在 Discord 上提问。</div>
 
 <div class="nav">

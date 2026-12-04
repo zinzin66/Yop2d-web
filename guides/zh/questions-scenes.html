@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于场景、HUD 和游戏菜单的问题 | Yop2D Next</title>
+<meta name="description" content="HUD、“重玩”和“退出”按钮、返回键、关卡菜单、列表、标签页、星星、仪表、慢动作、振动：Yop2D Next 的回答，一步一步讲清楚。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-scenes.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-scenes.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-scenes.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-scenes.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-scenes.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-scenes.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-scenes.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-scenes.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-scenes.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-scenes.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "关于场景、HUD 和游戏菜单的问题",
+ "description": "HUD、“重玩”和“退出”按钮、返回键、关卡菜单、列表、标签页、星星、仪表、慢动作、振动：Yop2D Next 的回答，一步一步讲清楚。",
+ "inLanguage": "zh",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../zh/index.html">← Yop2D</a>
+<h1>关于场景、HUD 和游戏菜单的问题</h1>
+<p>新手教程 · 无需代码</p>
+<p class="langues"><a href="../questions-scenes.html" hreflang="fr">Français</a> · <a href="../en/questions-scenes.html" hreflang="en">English</a> · <a href="../es/questions-scenes.html" hreflang="es">Español</a> · <a href="../de/questions-scenes.html" hreflang="de">Deutsch</a> · <a href="../it/questions-scenes.html" hreflang="it">Italiano</a> · <a href="../pt/questions-scenes.html" hreflang="pt">Português</a> · <a href="../ru/questions-scenes.html" hreflang="ru">Русский</a> · <strong>中文</strong> · <a href="../ja/questions-scenes.html" hreflang="ja">日本語</a> · <a href="../ar/questions-scenes.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 Yop2D Next，即 Yop2D 新的 2D + 3D 版本（即将推出）。按钮和节点的名称以 Yop2D Next 为准。</p>
+<p>🔍 <a href="comment-faire.html">怎么做？所有简短教程，可搜索</a></p>
+<p>你的游戏的各个画面（菜单、关卡、结尾）和界面元素：HUD、“重玩”和“退出”按钮、列表、标签页、星星、仪表……<strong>粗体</strong>的名字就是你在 Yop2D Next 里看到的名字。</p>
+<div class="tip">👉 有看不懂的词？请看 <a href="../zh/glossaire.html">Yop2D 词汇表</a>。</div>
+<h2 id="c-est-quoi-hud">HUD 是什么？</h2>
+<div class="method">
+<ul><li><strong>HUD</strong> 是一个<strong>盖在游戏上面的场景</strong>，就像一块玻璃窗：分数、生命、暂停按钮、摇杆……它有自己的 <strong>Blueprint</strong>。</li><li>它不会跟着摄像机移动，换场景时它还开着，游戏暂停时它也照样能用。它在 3D 场景上面也能用。</li><li>怎样做一个：<strong>新场景</strong> → <strong>2D 场景</strong>，把它叫做 <strong>HUD</strong>。在游戏场景的 Blueprint 里：<strong>启动时</strong> → <strong>打开 HUD</strong>（场景 <strong>HUD</strong>）。<strong>关闭 HUD</strong> 会关掉它。</li><li>一次只能有一个 HUD：打开另一个，第一个就会关掉。完整的例子：<a href="../zh/faire-pause.html">暂停菜单</a>。</li></ul>
+</div>
+<h2 id="bouton-rejouer">怎样做一个“重玩”按钮？</h2>
+<div class="method">
+<ul><li>加一个按钮（<strong>对象</strong> → <strong>交互</strong> → <strong>带文字的按钮</strong>），叫做 <strong>replay</strong>。Blueprint：<strong>点击对象时</strong>（对象 <strong>replay</strong>）→ <strong>修改变量</strong>（变量 <strong>score</strong>，值 <strong>0</strong>）→ <strong>重新开始场景</strong>。</li><li><strong>重新开始场景</strong> 会把对象放回原处，但<strong>不会</strong>重置<strong>游戏的变量</strong>（分数、生命……）：要像上面那样，先自己把它们重置。</li><li>如果按钮在暂停菜单里，先放 <strong>继续游戏</strong>：不然场景重新开始了……却还是暂停着。</li><li>想从第一关重新玩：用 <strong>切换场景</strong>（场景 <strong>Level1</strong>），不用 <strong>重新开始场景</strong>。</li></ul>
+</div>
+<h2 id="bouton-quitter">怎样做一个“退出”按钮？</h2>
+<div class="method">
+<ul><li><strong>点击对象时</strong>（对象 <strong>quit</strong>）→ <strong>退出游戏</strong>。做好的游戏（APK、Google Play）就会关掉。</li><li>用 <strong>开始</strong> 试玩时，它只会停止游戏，就像 <strong>■</strong> 按钮一样：Yop2D 还开着。</li><li>在<strong>网页游戏</strong>里，网页不能自己关掉：游戏会从头开始。所以网页游戏不需要“退出”按钮。</li></ul>
+</div>
+<h2 id="bouton-retour-telephone">怎样对手机的返回键做出反应？</h2>
+<div class="method">
+<ul><li>如果你什么都不做：返回键会<strong>停止游戏</strong>（做好的游戏会关掉）。</li><li>想自己决定会发生什么：在场景或 HUD 的 Blueprint 里用 <strong>按下返回键</strong> 事件。例如：<strong>按下返回键</strong> → <strong>暂停游戏</strong>，然后显示你的暂停菜单（<a href="../zh/faire-pause.html">暂停菜单</a>）。</li><li>只要有了这个事件，返回键就<strong>不会再关掉</strong>游戏：在你的菜单里加一个 <strong>退出游戏</strong> 按钮。</li><li>如果打开着故事窗口（历史记录、存档……），会先关掉它。在网页游戏里，键盘上的 <strong>Esc</strong> 键也是一样的作用。</li></ul>
+</div>
+<h2 id="menu-niveaux">怎样做一个关卡菜单（关卡要解锁）？</h2>
+<div class="method">
+<ol><li>每一关一个场景：<strong>Level1</strong>、<strong>Level2</strong>、<strong>Level3</strong>。创建一个游戏变量 <strong>level_max</strong>，开始时是 <strong>1</strong>（<a href="../zh/faire-variable.html">创建变量</a>）。</li><li>在菜单场景里：<strong>对象</strong> → <strong>界面元素</strong> → <strong>滚动列表</strong>，叫做 <strong>menu</strong>。<strong>设置和样式…</strong> → <strong>选项（每行一个）</strong>：Level1、Level2、Level3（场景的准确名字）。</li><li>菜单的 Blueprint：<strong>启动时</strong> → <strong>从文件加载变量</strong>。</li><li><strong>当界面元素改变时</strong>（对象 <strong>menu</strong>）→ <strong>如果变量…</strong>（变量 <strong>level_max</strong>，比较 <strong>大于</strong>，值 <code>=menu.progression</code>）→ 是：<strong>按名称切换场景</strong>（场景名 <code>=menu.texte</code>）。否：<strong>显示提示窗口</strong>（“还没解锁哦！”）。</li><li>第 1 关结束时：<strong>如果变量…</strong>（<strong>level_max</strong> 小于 <strong>2</strong>）→ 是：<strong>修改变量</strong>（<strong>level_max</strong>，<strong>2</strong>）→ <strong>把变量保存到文件</strong>。第 2 关结束时一样，用 <strong>3</strong>。</li></ol>
+</div>
+<div class="tip">👉 <code>=menu.progression</code> 是被点的那一行的编号（第一行是 0），<code>=menu.texte</code> 是它的文字。另请看 <a href="../zh/faire-sauvegarde.html">关掉游戏后还保留分数</a>。</div>
+<h2 id="etoiles-fin-niveau">怎样做关卡结束时的星星（★★★）？</h2>
+<div class="method">
+<ol><li>在结束场景里：<strong>对象</strong> → <strong>界面元素</strong> → <strong>星星</strong>，叫做 <strong>stars</strong>。</li><li><strong>设置和样式…</strong>：<strong>星星数量</strong> <strong>3</strong>，<strong>开始时点亮的星星</strong> <strong>0</strong>，再把 <strong>玩家可以点击星星（评分）</strong> 的勾去掉。</li><li>Blueprint：<strong>启动时</strong> → <strong>设置进度</strong>（对象 <strong>stars</strong>，新进度 <code>=score / 10</code>）。</li><li>这里 10 分 = 1 颗星，30 分 = 3 颗星（不会超过星星的数量）。按你的游戏改掉 10。</li></ol>
+</div>
+<h2 id="liste-deroulante">怎样做一个下拉列表（难度、语言）？</h2>
+<div class="method">
+<ul><li><strong>对象</strong> → <strong>界面元素</strong> → <strong>下拉列表</strong>。游戏中，玩家点它：列表会大大地打开，玩家选一个。</li><li><strong>设置和样式…</strong> → <strong>选项（每行一个）</strong>：简单、普通、困难。<strong>开始时的选项（0 = 第一个，-1 = 无）</strong>：开始时显示的那一个。</li><li>最简单的办法：<strong>接收数值的变量（可选）</strong> → <strong>新变量…</strong>（例如 <strong>mode</strong>）。它会收到选中的文字。想做出反应：用 <strong>按值</strong>（要检查的值 <code>=mode</code>，情况 1 <strong>简单</strong>，情况 2 <strong>普通</strong>，情况 3 <strong>困难</strong>）。</li><li>游戏的语言：选项写 <strong>fr</strong>、<strong>en</strong>、<strong>es</strong>……，变量用 <strong>langue</strong>：用好几种语言写的句子会跟着这个选择变（<a href="../zh/faire-langues.html">用好几种语言写文字</a>）。</li><li>想在游戏中改变列表：用 <strong>更改列表的选项</strong>（选项用逗号隔开）。</li></ul>
+</div>
+<h2 id="onglets">怎样做标签页（选项 / 声音 / 操作）？</h2>
+<div class="method">
+<ol><li><strong>对象</strong> → <strong>界面元素</strong> → <strong>标签页</strong>。<strong>设置和样式…</strong> → <strong>选项（每行一个）</strong>：选项、声音、操作。</li><li>每个标签页放一个 <strong>面板</strong>（在同一个分类里），叫做 <strong>p_options</strong>、<strong>p_sound</strong>、<strong>p_controls</strong>。</li><li>把你的按钮和文字放进它们的面板：在左边面板的对象列表里，长按对象，再把它拖到面板上（它就变成面板的子对象）。</li><li>在标签页的 <strong>设置和样式…</strong> → <strong>每个标签的面板（每行一个对象名，顺序相同）</strong>：p_options、p_sound、p_controls。</li><li>游戏中，点一个标签页就会显示它的面板，并隐藏其他面板。不用加任何节点。</li></ol>
+</div>
+<h2 id="case-a-cocher-choix-unique">怎样做复选框或单选？</h2>
+<div class="method">
+<ul><li><strong>复选框</strong>：是 / 否（例如“音乐”）。<strong>单选</strong>：好几个选项，只有一个亮着（简单 / 普通 / 困难）。它们都在 <strong>对象</strong> → <strong>界面元素</strong> 里。</li><li>在 <strong>设置和样式…</strong> 里：<strong>接收数值的变量（可选）</strong>。复选框会把 <strong>1</strong>（勾上）或 <strong>0</strong> 放进变量；单选会放进所选选项的文字（写在 <strong>选项（每行一个）</strong> 里）。</li><li>想做出反应：用 <strong>如果变量…</strong>（复选框：等于 <strong>1</strong>）、<strong>按值</strong>（单选），或者 <strong>当界面元素改变时</strong> 事件。</li><li>玩家点这个元素时，变量才会变：给变量一个和元素一样的起始值。开关也是一样：<a href="../zh/faire-interrupteur.html">ON / OFF 开关</a>。</li></ul>
+</div>
+<h2 id="jauge-ronde">怎样做一个圆形仪表（冷却时间）？</h2>
+<div class="method">
+<ol><li><strong>对象</strong> → <strong>界面元素</strong> → <strong>圆形进度条</strong>，叫做 <strong>cooldown</strong>。<strong>设置和样式…</strong>：<strong>最小值</strong> <strong>0</strong>，<strong>最大值</strong> <strong>100</strong>。</li><li>Blueprint：<strong>每帧</strong> → <strong>增加变量值</strong>（变量 <strong>charge</strong>，要加的值 <strong>1</strong>）→ <strong>设置进度</strong>（对象 <strong>cooldown</strong>，新进度 <code>=charge</code>）。</li><li>射击时：<strong>点击对象时</strong>（你的按钮）→ <strong>如果变量…</strong>（<strong>charge</strong> 至少是 <strong>100</strong>）→ 是：射击，然后 <strong>修改变量</strong>（<strong>charge</strong>，<strong>0</strong>）。</li><li>仪表永远不会超过它的最大值。想冷却得快一点，就加 <strong>2</strong>，不加 <strong>1</strong>。</li></ol>
+</div>
+<h2 id="griser-bouton">怎样让按钮变灰（暂时不能用）？</h2>
+<div class="method">
+<ul><li>用 <strong>启用 / 禁用元素</strong> 节点：对象 <strong>buy</strong>，元素变成 <strong>禁用（变灰）</strong>。<strong>启用</strong> 让它重新能用，<strong>与现在相反</strong> 来回切换。</li><li>例如：<strong>当变量改变时</strong>（<strong>coins</strong>）→ <strong>如果变量…</strong>（<strong>coins</strong> 小于 <strong>10</strong>）→ 是：变灰；否：能用。</li><li>一开始就是灰的：<strong>设置和样式…</strong> → <strong>禁用（变灰，不响应）</strong>。<strong>带文字的按钮</strong> 还可以有一张 <strong>禁用时的图片</strong>。</li><li>小心：变灰以后，它不会再播放声音或振动，但 <strong>点击对象时</strong> 还是会开始。在点击的那条链里要保留检查金币的节点。</li></ul>
+</div>
+<h2 id="fenetre-alerte">怎样显示一个消息窗口（提示）？想要“是 / 否”呢？</h2>
+<div class="method">
+<ul><li>用 <strong>显示提示窗口</strong> 节点：一个标题、一段消息和<strong>只有一个按钮</strong>（开始时是 OK，你可以改它的文字）。</li><li>窗口显示的时候，游戏会暂停（这是节点的一个设置）。玩家点了按钮，链里后面的节点才会开始。</li><li>想要<strong>是 / 否</strong>：用 <strong>提出选择</strong>（两个回答，每个回答一条路），请看 <a href="../zh/faire-question.html">问一个有 2 个回答的问题</a>。或者在 HUD 里用两个 <strong>带文字的按钮</strong> 做你自己的窗口，就像 <a href="../zh/faire-pause.html">暂停菜单</a> 那样。</li></ul>
+</div>
+<h2 id="vibrer">怎样让手机振动？</h2>
+<div class="method">
+<ul><li>用 <strong>振动</strong> 节点：时长用毫秒（<strong>100</strong> = 轻轻震一下，<strong>1000</strong> = 1 秒）。例如：<strong>如果对象碰到标签</strong>（<strong>hero</strong>，<strong>enemy</strong>）→ <strong>振动</strong>（<strong>200</strong>）。</li><li>界面元素：<strong>设置和样式…</strong> → <strong>点击时振动</strong>。</li><li>在 <strong>菜单</strong> → <strong>生成游戏</strong> 里，<strong>允许游戏震动</strong> 这个框要一直勾着（一开始就是勾着的）。没有振动器的手机什么都不会做。</li></ul>
+</div>
+<h2 id="ralenti">怎样让时间变慢（慢动作）？</h2>
+<div class="method">
+<ul><li>用 <strong>游戏速度（慢动作）</strong> 节点：<strong>0.5</strong> = 慢一半，<strong>1</strong> = 正常，<strong>2</strong> = 快一倍。</li><li>例如：<strong>游戏速度（慢动作）</strong>（<strong>0.3</strong>）→ <strong>等待</strong>（<strong>1</strong>）→ <strong>游戏速度（慢动作）</strong>（<strong>1</strong>）。</li><li>之后一定要把它设回 <strong>1</strong>：这个速度会一直保持到游戏结束，换场景也不变。</li><li>想要很短的一下停顿（一击、爆炸）：用 <strong>打击停顿</strong>，例如 <strong>0.06</strong> 秒。游戏会自己恢复速度。</li></ul>
+</div>
+<h2 id="ecran-demarrage">怎样改变游戏的启动画面？</h2>
+<div class="method">
+<ul><li><strong>对象</strong> → <strong>工具</strong> → <strong>游戏启动画面</strong>。或者 <strong>菜单</strong> → <strong>生成游戏</strong> → <strong>游戏启动画面</strong> 部分 → <strong>创建或修改…</strong>。</li><li>你可以选择：<strong>图片</strong>（背景、标志）、<strong>标题和文字</strong>、<strong>进入、退出和滤镜</strong>、<strong>声音和时长</strong>（音乐）、<strong>用 Yop2D 制作（可选）</strong>。一切都会自动保存。</li><li>它会在<strong>做好的游戏</strong>（APK、Google Play、网页游戏）启动时、第一个场景之前显示，但用 <strong>开始</strong> 试玩时不会显示：想看它，点 <strong>▶ 预览</strong> 按钮。<strong>不要</strong> 会去掉它。</li><li>它不是带“开始”按钮的标题画面：那个请看 <a href="../zh/faire-ecran-titre.html">标题画面</a>。</li></ul>
+</div>
+<div class="tip">👉 从一个画面去另一个画面：<a href="../zh/faire-changer-scene.html">换场景</a>、<a href="../zh/faire-transition.html">两个场景之间的过渡</a>、<a href="../zh/faire-niveau-suivant.html">进入下一关</a>、<a href="../zh/faire-reglages.html">设置画面</a>、<a href="../zh/faire-curseur.html">滑块和它的值</a>。</div>
+
+<div class="nav">
+<a href="../zh/questions-variables.html">← 变量、文字和数据</a>
+<a href="../zh/questions-sons.html">下一篇： 声音、音乐和视频 →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D，免费、无需代码的 Android 2D 游戏引擎 · <a href="../../zh/index.html">官方网站</a> · <a href="../../noeuds/zh.html">节点参考</a></p>
+</footer>
+</body>
+</html>

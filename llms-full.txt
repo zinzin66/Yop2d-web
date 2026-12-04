@@ -343,6 +343,22 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 - Creating and using a variable: Score, lives, money: create, change, show. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-variable.html)
 - What is “On what?” for: Choose the target: its name, the touched object, a tag. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-sur-quoi.html)
 - Which behaviour to choose?: Decor, ground, hero, enemy, lift: the right choice. (https://zinzin66.github.io/Yop2d-web/guides/en/faire-choisir-comportement.html)
+- Questions about the editor: Scenes, Inspector, view, undo, Log… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-interface.html)
+- The Blueprint and nodes: Add, connect, tidy up, formulas, repeat, my nodes… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-blueprint.html)
+- Questions about objects: Tag, parent, copies, prefabs, zones, color… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-objets.html)
+- Questions about Behaviour (⚙): Ladder, elevator, buttons, collision area… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-comportement.html)
+- Questions about the character: Joystick, buttons, double jump, gamepad, checkpoint… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-personnage.html)
+- Enemies and fighting: Losing a life, shooting enemies, a boss, fighting, tower defense… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-ennemis.html)
+- Variables, texts and data: Random, inventory, shop, high score, fonts… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-variables.html)
+- Scenes, HUD and menus: HUD, Replay, Quit, lists, tabs, stars… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html)
+- Sounds, music and video: Make music and sound effects, mute the sound, add a video… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-sons.html)
+- Images and animations: Animations, sprite sheets, backgrounds, tiles, pixel art… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-images.html)
+- Effects, lights and camera: Smoke, rain, flash, filters, zoom, camera… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-effets.html)
+- Physics: Rope, door, car, throwing, explosion, gravity, material… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-physique.html)
+- Questions about 3D: Camera, sky, models, enemies, cars… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-3d.html)
+- Stories and dialogues: Characters, choices, endings, texts, friendship… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-histoires.html)
+- Puzzles, cards and turn-based games: Match 3, memory, cards, dice, strategy… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-puzzles.html)
+- Export, sharing and game settings: Google Play, portrait, black bars, version… (https://zinzin66.github.io/Yop2d-web/guides/en/questions-export.html)
 
 ## How-to recipes (Yop2D Next)
 
@@ -529,7 +545,7 @@ The settings and the extra boxes:
 In 3D:
 Tap the object. In the Inspector, Behaviour part, How it moves line: Scenery (solid), Passable (coin to pick up, zone…), Third-person character, Patrolling enemy (back and forth), Enemy that chases the hero, Vehicle (car, kart… driven with the joystick), Physics object (falls, rolls, bounces), Moving platform (back and forth, elevator).
 The nodes:
-To change the behaviour during the game (speed, jump, controls): the Change the behavior node.
+To change the behaviour during the game (speed, jump…): the Change the behavior node.
 Tip: Nodes always win: if a node moves the object (Move, Push, Glide to, Impulse, Change x / y), it does what the node says, even if the behaviour or the elevator says otherwise.
 
 ### How to make an object fall?
@@ -1391,6 +1407,71 @@ Q: Small message, alert window, Show a dialogue or Say a line?
 - Show dialogue: writes a line from the game's texts into a Text object, in the player's language.
 - Say a line: for stories. The character speaks in a dialogue box, letter by letter, with their emotion; the player taps the screen to go on.
 
+Q: On Start, Every frame or On every new scene?
+- On Start: once, when the scene starts (and again after Restart the scene). For example: score to 0, music, placing the enemies.
+- Every frame: non-stop, about 60 times per second. For example: a text that follows the finger, checking if `vies <= 0`. Never put a sound, a music or object creation in it.
+- On every new scene: each time a scene opens, also in the HUD, which stays open from one scene to the next. For example: in the HUD, reset the stopwatch at each level. In an ordinary scene, On Start is enough.
+- To do something from time to time (every 2 seconds): Repeat.
+
+Q: Condition, If a variable… or If / Else?
+- If a variable…: the simplest. You choose the variable, the comparison in a list (is at least, is at most, equals…) and the number: nothing to write. For example: if `vies` is at most 0 → True → lost. It only compares numbers.
+- Condition: you write the comparison, with everything a formula allows: `score >= 10`, `player.x > 500`, `prenom = "Léa"`. Outputs True, False, and Then (afterwards, in both cases).
+- If / Else: two conditions in a row: If the 1st is true, otherwise Else if the 2nd is true, otherwise Else. For example: gold, silver or bronze medal depending on the score.
+- One output per number (1, 2, 3…), up to 6 cases: By value.
+
+Q: Move Object, Glide to, Push object, Push at an angle or Push (physics force)?
+- Move Object: teleports the object at once to X, Y. For example: putting the player back at the start.
+- Glide to: takes it smoothly to X, Y, during the chosen time; the next nodes don't wait. For example: a menu that slides into the screen. These two go through walls.
+- Push object: moves it by a small step (X and Y are added to its position); a character stops against walls. Repeat it (Object Held Down, Every frame) to move forward. For example: an on-screen arrow that moves the hero.
+- Push at an angle: gives it a push in a direction (0 = right, 90 = down, 180 = left, 270 = up); it keeps going on its own. For example: a spring that sends the player diagonally.
+- Push (physics force): only for a Realistic physics object: a real force. "A hit" = an instant push (a kick); "Steady push" = to repeat every frame (rocket, wind).
+
+Q: Stop the object, Stop movements or Stop the movement?
+- Stop the object: cuts its speed and pushes at once, and also Move forward continuously, Chase an object and Flee an object. For example: an enemy frozen by an ice spell.
+- Stop movements: all of that, plus Go to an object (path), Spin the object continuously and Play movement (steps). The most complete. For example: freezing everything when the game is lost.
+- Stop the movement: stops only Play movement (steps) (a movement made with Create a movement). For example: stopping a moving bridge when a button is touched.
+- None of the three stops Follow the path (use Stop following the path) or Glide to. The behaviour (joystick, Patrol (back and forth)…) goes on: to change it, Change the behavior.
+
+Q: Random number (node), Random number (green wire) or random()?
+- Random number (Variables & Inventory category): a node that puts a random number into a variable. For example: a dice roll, `random(1, 6)` into the variable `de`.
+- `random(1, 6)`: to write in any formula, with the = sign: `=random(1, 6)`. For example: the X of a coin, `=random(0, 800)`.
+- Random number (Values (green wires) category): a green node (a value) to plug into a setting with Connect a value, without writing anything. It is drawn again each time.
+- All three give whole numbers, both limits included: `random(1, 6)` gives 1, 2, 3, 4, 5 or 6.
+
+Q: Transparency, Fade or Screen fade?
+- Transparency: changes an object's transparency at once (0 = invisible, 1 = normal). For example: a ghost at 0.5.
+- Fade: the same thing smoothly, during the chosen time; the next nodes don't wait. For example: a title that disappears in 1 second.
+- Screen fade: the whole screen fades to a colour, or comes back; it goes on from one scene to the next. For example: a fade to black between two levels.
+- An object made invisible with Transparency or Fade still receives touches: to really hide it, Visibility.
+- With a shape (circle, star…): Screen transition (circle, star…) or Go to scene with a transition.
+
+Q: Parent Object, Link two objects, Link two objects (physics) or Attach two objects (3D)?
+- Parent Object (Inspector, For the nodes (tag, parent) part): the object becomes the child of another and follows it everywhere, in the editor and in the game; it is hidden with it. Also: long-press its name in the object list, then drag it onto the parent. For example: a hat on a character.
+- Link two objects (Objects (create, destroy, shoot) category): the same thing, during the game: object A becomes the child of B. For example: the hero picks up a sword, which then follows him.
+- Link two objects (Physics category): a real physical link, in 2D (hinge, rod, spring, rope, wheel…), between Realistic physics objects: they swing, pull, bounce. For example: a pendulum, a bridge of planks. Cut a link undoes it.
+- Attach two objects (3D): the same in 3D (hinge, ball joint, spring, welded), with 3D physics objects; Detach (3D) separates them. For example: a door that swings. To hold an object in the hand: Attach to a hand (3D).
+
+Q: Pause the game, Game speed (slow motion) or Hit stop?
+- Pause the game: the scene stops (movements, timers, music) until Resume the game. The pause buttons go in a HUD. For example: a pause menu, see A pause menu.
+- Game speed (slow motion): the whole game goes slower or faster (1 = normal, 0.5 = slow motion, 2 = twice as fast) and stays that way until you set 1 again. For example: slow motion when the hero jumps over the boss.
+- Hit stop: freezes (almost) the whole game for a very short moment, then the game goes on by itself. For example: 0.06 second when an enemy explodes, to give the hit more power.
+
+Q: Game variable or object variable?
+- Game variable (GAME VARIABLES, or New variable… in a node's settings): a single value for the whole game, kept from one scene to the next. For example: `score`, `vies`.
+- Object variable: each object has its own, and each copy too. For example: the `vie` (life) of each enemy. It is created with a node: Give health to the object (`vie`), Change a statistic (any name you like) or Give a row's values (table).
+- To read it in a formula: the object's name, a dot, then the variable: `=ennemi.vie`, or `=implique.vie` for the involved object (the touched object).
+- To change it: Change a statistic; to test it: If the statistic…. See also Creating and using a variable.
+
+Q: Save state or Save variables to a file?
+- Save state: a checkpoint during the game. It keeps the scene's objects and the game variables in memory; Restore state puts everything back as it was at that moment. Only one checkpoint at a time, and everything is lost when the game is closed. For example: a flag in the middle of the level.
+- Save variables to a file: writes the variables on the phone: they are still there when the player opens the game again. Load variables from a file gets them back. The position of objects is not kept. For example: the best score, the level reached.
+- How to: Keeping the score (saving).
+
+Q: Falls and bounces or Realistic physics?
+- Falls and bounces (in ⚙ Object behavior): simple and light. The object falls straight down, bounces more or less (Bounce, Gravity) and stops on Ground / wall objects. It does not turn or roll. For example: a falling fruit, a bouncing coin.
+- Realistic physics: like in real life. The object rolls, turns, stacks up, pushes the others. Settings: Object type, Material (wood, ice, rubber…), Weight, Bounce… For example: a pile of crates that collapses.
+- Only Realistic physics objects work with Link two objects, Push (physics force), Explosion (physics blast) and On Impact (Physics).
+
 ### My game doesn't work: the fixes
 (https://zinzin66.github.io/Yop2d-web/guides/en/depannage.html)
 
@@ -1465,6 +1546,111 @@ Q: A node does nothing
 - Look at ①  On what?: does the target object still exist? A renamed or deleted object can no longer be found.
 - The node must be connected, by wires, to an event (see “Nothing happens when I play”, above).
 
+Q: My animation doesn't play
+- In Play animation, choose the Animation. Otherwise, Yop2D writes at the bottom of the screen: “Play animation”: no animation chosen. A deleted or renamed animation gives Animation not found:
+- It plays only once, then stays on its last picture: set Loop (yes / no) to yes (for walking, a flame…).
+- Two nodes that each start a different animation on every frame keep sending it back to its first picture: start it once, when the movement changes. Also check ①  On what?: the node must target the right object.
+- A character with a behaviour (platformer, patrol…) changes animation by itself, based on their names (Automatic animations). Your animation comes first while it is playing. See Animation that follows the movement.
+- For an imported 3D model: Play a model animation (3D).
+
+Q: My music won't stop, starts over or plays twice
+- The music keeps playing when you change scene: that is on purpose. To stop it: Stop music, just before changing scene or in On Start of the next scene.
+- Play music always starts from the beginning. Under Every frame, it starts over all the time: put it under On Start.
+- If every scene starts the same music (or after Restart the scene), it starts over: start it only once, in the first scene.
+- Two musics at the same time? One was probably started with Play sound: sounds play on top of each other. With Play music, only one music plays: the new one replaces the old one.
+- See Looping background music.
+
+Q: I can't hear my sound
+- Turn up the phone volume with its buttons, during the game (the media volume, not the ringtone volume).
+- Check the node's Volume (Play sound, Play music): 0 = silent, 100 = full.
+- Do you see the message No sound file chosen. or Sound not found or unreadable:? Choose the sound again. The game plays .ogg, .mp3 and .wav files.
+- In 3D, an object's sound (the SOUND AROUND IT part of the Inspector) can only be heard near it: increase Heard up to (meters).
+- During Pause the game, the music waits for Resume the game. Web game: see "My web game has no sound", further down.
+
+Q: My variable has a strange value
+- Did you write a word as the value (in Modify Variable)? If that word is also the name of a variable, of an object, or a word Yop2D knows (like `jeu`), Yop2D calculates it instead of keeping the word. Put the text between quotes: `"fini"`.
+- A Whole number variable rounds: 2.5 becomes 3. To keep decimals, choose Decimal number (touch the variable in GAME VARIABLES).
+- A word does not fit in a number variable: it keeps 0, and Yop2D says so at the bottom of the screen. For a first name or a message, choose Text.
+- A game variable and an object's variable have the same name? The node that targets the object changes the object's one. See "Game variable or object variable?" in What is the difference between…?.
+- To watch its value during the game: Write to the log (for debugging), then Menu → Log.
+
+Q: My enemy falls into the void
+- Give it the Patrol (back and forth) behaviour (button ⚙ Object behavior): it turns around by itself at the edge of its ground and against a wall.
+- It finds the edge on Ground / wall objects: put it on a platform that has this behaviour.
+- Put it on its ground from the start: in the air, it does not walk until it has landed.
+- An enemy moved by nodes (Move forward continuously, Push object, Glide to…) does not look at the void: it falls. Nodes come before the behaviour.
+- How to: An enemy that walks back and forth.
+
+Q: My objects are not in the same place on another phone
+- Screens do not all have the same shape. Go to Menu → Game settings → Fit the player's screen.
+- Keep the shape: everything stays in place, with black bars if the screen is longer. Stretch: the whole screen, but pictures can be a little stretched.
+- Fill: the whole screen, without stretching anything; the background goes on at the sides. Put some background beyond the dotted lines.
+- With Fill, a button or a score must stay in its corner: touch it, then in the Inspector Stick to the screen edge and choose the arrow of its corner (↖, ↗…).
+
+Q: My 3D game is slow (it lags, it stutters)
+- Touch the Load gauge of the 3D editor: it tells you what weighs the most in the scene. Test my device makes it more accurate.
+- View → 3D scene settings…: QUALITY LEVEL on Low, SHADOWS on None, DRAW DISTANCE on Near, LIGHT on Simple (fast). Limit to 30 frames per second makes the game smoother.
+- Use fewer animated characters (they are the heaviest) and fewer lights. A very detailed imported model can weigh as much as dozens of scenery pieces.
+- For your players: Menu → Game settings → 3D image quality → Player ⚙ button (3D scenes), or the Change 3D quality node in your options menu.
+
+Q: I get the message "Unknown name in a formula"
+- The full message: Unknown name in a formula (object or variable deleted or renamed?): followed by the name that causes the problem and the formula. It shows at the bottom of the screen and in the Log.
+- The name must be written exactly like the variable or the object, capital letters included (`Score` is not `score`). Check that it still exists: GAME VARIABLES, list of the scene's objects.
+- A text in a formula goes between quotes: `="Bravo " + prenom`. Without quotes, Bravo is taken for a variable name.
+- In a formula, an object name is written without spaces or accents: rename the object "My hero" to `heros`.
+- Only the objects of the open scene and of the HUD are found: not those of another scene.
+
+Q: I get the message "Nodes are looping without a Wait"
+- The full message: Nodes are looping without a "Wait": the chain was stopped. A wire goes back to an earlier node, with no Wait in between: this chain would run forever and freeze the screen. Yop2D stops it, the rest of the game goes on.
+- Add a Wait in the loop, or better: use Repeat (see A timer). To act all the time, Every frame already exists.
+- A similar message: "The nodes were doing too much work at once…". Too many rounds at once (two For each object (with a tag) inside each other…): do fewer rounds, or add a Wait.
+- Too many events calling each other (loop stopped).: two Local Event start each other with Call event.
+
+Q: My imported 3D model is all white or invisible
+- The safest: a .glb file, which holds the model and its pictures (textures). Object → 3D models → Import a 3D model.
+- An .obj or a .gltf needs the files stored next to it (.mtl, pictures): import a .zip that holds the model AND its pictures.
+- Message Unreadable 3D file: the file is damaged or incomplete. Export it again as .glb (Blender, Sketchfab…). A model over 40 MB is not opened.
+- Invisible? It may be tiny or huge (see the next question). View → Center on the objects brings the view back to the scene.
+
+Q: My 3D model is huge or tiny
+- An imported model keeps the size chosen by whoever made it. Touch it, then Size in the bottom bar, or the Size numbers in the Inspector.
+- During the game: the Size (3D) node.
+- Yop2D warns you when a model is very detailed (lots of triangles): it will slow the game down. Take a simpler version ("low poly").
+
+Q: My 3D character walks backwards (or sideways)
+- The model was made facing another way. Touch it: in the Inspector, Model's front part, try Behind, Left or Right until it walks straight ahead.
+- This setting exists for imported 3D models.
+
+Q: My physics object goes through the wall
+- The wall must block: Ground / wall behaviour, a Multi-point zone, solid tiles, or a Realistic physics object of type Fixed (ground, wall, support). Plain scenery blocks nothing.
+- Very fast object (bullet, cannonball): in ⚙ Object behavior, tick Very fast object (never goes through a thin wall).
+- Ghost (things pass through, but it still senses contact) must be unticked.
+- Move Object and Glide to put the object wherever they want, even inside a wall. To move it forward while respecting walls: Push (physics force).
+
+Q: My copies all have the same name
+- A copy takes the name of its model, followed by "_clone_" and a number that depends on the time: two copies made at the same moment (in the same loop) can have exactly the same name.
+- Do not target a copy by its name. Target them by their tag (copies keep the model's tag): Tags (every object with this tag).
+- Right after Create object, Create a copy of the object or Generate clone (Spawner), the next node can target The involved object (the touched object): it is the copy that just appeared.
+- To act on each copy, one after the other: For each object (with a tag).
+
+Q: My game (APK) won't install
+- Android asks you to allow installing from the app that opens the file (Files, Chrome…): accept, it is normal for a game that does not come from Google Play. Play Protect may warn you too: choose to install anyway.
+- The update is refused? The game already installed was probably made on another tablet, or before Yop2D was reinstalled: each device signs its games its own way. Uninstall the old game first (its saves will be lost).
+- For an update, the Game version number must never be smaller than the installed game's: raise it (1.1, 1.2…) for each new version.
+- How to: Creating the APK.
+
+Q: My web game has no sound
+- Browsers wait for the player to touch the screen before playing any sound. A music started right at On Start may stay silent.
+- Start with a title screen with a "Play" button: a music started after that touch is heard right away. See A title screen.
+- Open the game with Chrome, check the phone volume, and that the tab is not muted.
+
+Q: I can't find an object in the scene anymore
+- RESOURCES panel, list of the scene's objects: touch its name. The object is selected and the Inspector shows its settings: change X and Y to bring it back into the game screen.
+- Lots of objects? Type part of the name in Filter objects (the box appears from 6 objects).
+- View → Center on the game screen (in 3D: Center on the objects) brings the view back.
+- A crossed-out eye to the right of its name = Visible in the game unticked: the object is pale in the editor and hidden during the game.
+- It is not in the list? It may be in another scene (SCENES), or in the HUD scene.
+
 ### Yop2D words
 (https://zinzin66.github.io/Yop2d-web/guides/en/glossaire.html)
 
@@ -1498,6 +1684,1284 @@ Q: Nodes
 Q: Sharing your game
 - APK: the file of an Android app. Your game becomes a real app to install (see Creating the APK).
 - Web game (HTML): your game in a single file that plays in the browser (see A web game to share).
+
+### Questions about 3D
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-3d.html)
+
+Q: How do I make my first 3D game?
+- RESOURCES panel, SCENES part: New scene → 3D scene, give it a name, then Create.
+- Object → 3D shapes → Ground (plate) → Add: the ground.
+- Object → 3D models → Animated knight: the first character you place becomes the hero (joystick, jump, camera that follows him).
+- Object → 3D shapes → Coin to pick up, several times. In the Blueprint: If object touches Tag (Object Knight, Tag piece) → Destroy Object (Object The involved object (the touched object)).
+- Play: joystick on the left, jump button on the right, a finger anywhere else turns the camera.
+
+Q: How do I move, turn or resize an object in 3D in the editor?
+- Touch the object: a bar appears at the bottom of the view: Drag (along the ground), Height (up, down), Rotate, Size, To ground (put it back on the ground), Copy.
+- Switch on a tool, then slide a finger anywhere in the view: the object follows. With Rotate, the 15° steps button turns in small steps.
+- The exact numbers are in the Inspector: Position (cm), Rotation (degrees), Size. 100 cm = 1 meter; Y = height.
+- Without a tool: one finger on empty space turns around the scene, two fingers zoom and move the view. Several objects at once: Choose button.
+
+Q: How do I build scenery block by block?
+- Object → 3D shapes → Block scenery: a 16 × 16 grass floor is already there.
+- In the Inspector, touch Build…: the Build the block scenery window shows the floor seen from above and a 3D preview.
+- Pick a block in Blocks (grass, dirt, stone, wood, ramp, stairs) and a tool: Place, Rectangle, Fill, Eraser, Eyedropper. Touch the squares.
+- − and + change the floor level: go up one level to build a wall, a tower, a bridge.
+- New block…: your own shape (Cube, Half block, Ramp, Steps) and its Material, or Or a model from the 3D library. Scenery size: columns, rows, levels.
+
+Q: How do I make terrain with hills?
+- RESOURCES panel, Objects tab, Shapes family → Terrain: a 40 m grass terrain with hills. (It is not in the Object window.)
+- Inspector, RELIEF part: Hill height (meters) (0 = completely flat), Hill size (Small, Medium, Large), Terrain size (meters). New random shape draws other hills.
+- MATERIAL part: Grass, Sand, Snow, Dirt… The hero, enemies and cars go up and down the hills.
+- In the same family: Ramp, Stairs, Water.
+
+Q: How do I import a 3D model (.glb, .fbx, .obj)?
+- Object → 3D models → Import a 3D model → Add: the 3D models window opens on My models. Touch Import and pick the file on your tablet.
+- .glb is best (one single file with its textures). These work too: .gltf, .fbx, .obj, or a .zip that contains the model and its textures.
+- The model goes into My models: touch it to place it in the scene. You also find it in RESOURCES → Objects → My models.
+- 40 MB at most. Yop2D warns you if the model is very detailed: for a character, aim for 5,000 to 30,000 triangles.
+- Your character walks sideways or backwards? Inspector, Model's front line: try Left, Right or Behind.
+
+Q: How do I animate a 3D character I imported?
+- Import your model and place it (question above). Touch it: in the Inspector, the Animations line says how many it has. A model with no animation stays still.
+- Touch Animations: the Model animations window opens. For each moment (Idle (standing still), Walking, Run, Jump (start), In the air, Landing, Attack), pick one of the model's animations, None or Automatic (Yop2D guesses from the English name: idle, walk, run, jump…).
+- Give it a behavior (Behaviour part, How it moves line): Third-person character, Enemy that chases the hero… It then plays the right animation by itself when it walks, runs or jumps.
+- An animation at a precise moment (wave, dance, hit): Play a model animation (3D) node. First pick the Object, then the Animation in the list; Loop if it must repeat. Without a loop, it then goes back to its usual animations.
+
+Q: How do I choose the camera: behind the hero, through his eyes or top view?
+- ⚙ Scene (at the top of the Inspector) → HERO CAMERA part: Behind the hero (third person), Through their eyes (first person) or Top view. Distance: 0 = based on the hero's size.
+- These choices only work if the scene has a hero (Third-person character or Vehicle (car, kart… driven with the joystick)). Without a hero, the game keeps the editor view: View → Use this view for the game.
+- During the game: Hero 3D camera node (for example: through his eyes when he enters a house). Other cameras: Camera following an object (3D), Free camera (3D).
+
+Q: How do I add Jump, Run and Action buttons in 3D?
+- ⚙ Scene → HERO CONTROLS part, Ready-made choice: Yop2D places the joystick and the buttons during the game.
+- Tick Jump button (already ticked), Action button (attack, talk, open…), Run button (hold down). Also set Joystick size, Button size, Joystick on the right (left-handed), Transparency.
+- The Action button starts the On Action button event in the Blueprint, with an animation of your choice: Hit (sword, fist), Cast a spell or No animation.
+- Your own buttons: From my HUD choice. Place a Joystick and buttons in your HUD scene, and name the buttons Jump, Run, Action.
+
+Q: How do I change the sky, the time of day and the fog?
+- ⚙ Scene → 3D scene settings: the scene changes live next to it.
+- TIME OF DAY: Morning, Noon, Evening, Night set the sun, the light and the sky in one go. Then adjust SUN and AMBIENT LIGHT if you like.
+- SKY: Gradient sky, Solid color or Image (an image twice as wide as it is high, like a panoramic photo).
+- FOG: Thickness (0 % = none) and Fog color.
+- During the game: 3D atmosphere node (night falls when the hero enters the forest).
+
+Q: How do I add a mini-map?
+- ⚙ Scene → MINIMAP part: Top left or Top right (None to remove it).
+- During the game, a small round map seen from above shows 25 m around the hero: scenery in gray, enemies in red, coins in yellow, checkpoints in blue.
+- It only appears during the game, not in the editor.
+
+Q: How do I pick up coins in 3D?
+- Object → 3D shapes → Coin to pick up: a spinning gold coin, you can walk through it, with the tag piece. Place several (Copy in the bottom bar).
+- Blueprint: If object touches Tag: Object = your hero (for example Knight), Tag (family of objects touched) piece.
+- → Destroy Object: Object The involved object (the touched object) → Add to Variable: variable score, 1.
+
+Q: How do I make a 3D enemy that patrols and attacks?
+- Object → 3D models → Skeleton enemy: it walks its round, runs toward the hero when it sees him and attacks up close. It already has the tag ennemi.
+- Inspector, Behaviour part: Speed (meters per second), Sees the hero from (meters, 0 = always), Attacks within (meters, 0 = never), One attack every (seconds), Patrol length (meters, 0 = stays in place). It walks in the direction it faces: change the 2nd number (Y) of Rotation (degrees).
+- When it attacks, the When an enemy attacks event starts: connect it to Add to Variable (lives, -1).
+- Any model can become an enemy: How it moves → Enemy that chases the hero, or Patrolling enemy (back and forth) (straight back and forth, no chasing).
+
+Q: How do I stop the hero from falling into the void (or let him fall)?
+- At the start, a 3D scene has an invisible floor everywhere: you never fall, even without ground.
+- For a game with gaps: ⚙ Scene → GROUND part → Void around the grounds. A hero who leaves the ground falls. Invisible ground everywhere puts the invisible floor back.
+- He comes back to the last Checkpoint he touched (RESOURCES → Objects → Shapes → Checkpoint), otherwise to his starting place.
+- At each fall, the When the hero falls event starts: connect it to Add to Variable (lives, -1).
+
+Q: How do I show a score or lives (a HUD) on a 3D game?
+- RESOURCES panel, SCENES part: New scene → 2D scene, name it HUD. Add a text (Object → Texts → Text) named score_label.
+- Blueprint of the HUD: When Variable Changes (variable score) → Modify Text: Object score_label, `=score`.
+- Blueprint of the 3D scene: On Start → Open a HUD: Scene HUD.
+- Play: the HUD shows on top of the 3D, and the text changes with each point won.
+
+Q: How do I add a lamp, a torch or a spotlight?
+- RESOURCES panel, Objects tab, Lights family: Lamp (round light), Torch (flame), Spotlight (cone of light).
+- Inspector, LIGHT part: Kind, Strength (%), Range (m), Flickers like a flame; higher up, its Color.
+- A light shows best at night: ⚙ Scene → TIME OF DAY → Night. A spotlight shines downward: turn it (Rotation (degrees), X or Z). No more than 8 lights close to each other.
+- During the game: Set a light (3D) node: Turn on, Turn off, color, strength, range, smoothly with a duration.
+
+Q: How do I change an object's material (grass, wood, metal, water)?
+- Touch a shape (cube, ball, floor, ramp, terrain…): Inspector, MATERIAL part: Solid color, Grass, Stone, Sand, Wood, Bricks, Dirt, Snow, Metal. Pattern size (meters) makes the pattern bigger or tighter.
+- Glows (lights up its surroundings): for a magic ball, a crystal, a lamp.
+- Water is a separate object: RESOURCES → Objects → Shapes → Water (a see-through surface with ripples; the hero moves slower in it).
+- During the game, or on an imported model: Object material (3D) node (shiny or matte, metal, its own light).
+
+Q: How do I put a sword in the character's hand?
+- Place the sword in the scene (an imported model, or a simple shape like a stretched Cylinder). Turn it in the editor the way it should be held.
+- Blueprint: On Start → Attach to a hand (3D): Object = the sword, Object B = the character (an animated 3D model), How: Attach, Where: Right hand.
+- The sword follows every move of the character. Other places: Left hand, Head (a hat), Back (a bag), Right foot, Left foot.
+- To let go: the same node with How: Detach. If the hand is not found: write the bone's name in Exact bone name (optional).
+
+Q: How do I make a movie camera (a short cutscene)?
+- Cinema camera (3D) node: Object = what you want to show (a door opening, a boss arriving), Duration (seconds), Distance (meters), Height (meters). Then the camera goes back to the hero by itself.
+- The hero waits = yes: the player can't move during that time. The next nodes start afterwards.
+- Example: the hero touches a lever → Move smoothly (3D) (the door goes up) → Cinema camera (3D) on the door.
+- Several shots: Camera in place of an object (3D) (small hidden objects act as cameras) or Free camera (3D). Hero 3D camera then gives the camera back to the hero.
+
+Q: How do I know what is in front of an object (or whether it sees the hero)?
+- Ray: what is in front? (3D): an invisible ray leaves the object (Direction: In front, Behind, Left, Right, Top, Bottom) up to the Range (meters). Hits something output: the object hit becomes the involved object; otherwise Nothing.
+- Only objects with the tag (empty = all): other objects are ignored (a wall in front? a laser shot?).
+- If the object sees another one (3D): does the object see Object B? Close enough, in its Field of view (degrees, 360 = all around), not hidden behind a wall (Walls block the view). Outputs Sees it / Doesn't see it.
+- Put them after Every frame to check all the time (a guard who raises the alarm). All objects around: For each nearby object (3D).
+
+Q: How do I make a 3D car game?
+- The easiest way: RESOURCES → Objects → Characters → Car. It becomes the hero if there isn't one yet: joystick up = speed up, down = brake then reverse, left / right = steer. The camera moves back behind it.
+- Inspector: Top speed (meters per second) and Handling (%). Your own car model: How it moves → Vehicle (car, kart… driven with the joystick).
+- Add a Terrain with hills, some Falling crate and Bouncing ball: the car pushes them.
+- Examples to open: home screen → Example games → Car slalom, Race in the hills.
+- To drive something else (a marble, a spaceship): Move with the joystick (3D) and Camera following an object (3D), with a Joystick in the HUD.
+
+Q: How do I make my 3D game smoother on a small phone?
+- ⚙ Scene → QUALITY LEVEL: Low (the start of every new 3D scene). And: SHADOWS None, DRAW DISTANCE Near, LIGHT Simple (fast).
+- QUALITY part: tick Limit to 30 frames per second (steadier, the phone heats up less) and lower Image sharpness.
+- Menu → Game settings → 3D image quality: Automatic lowers the sharpness only if the player's device can't keep up. Player ⚙ button (3D scenes): the player chooses Low, Medium or High himself.
+- Fewer objects and animated characters, less detailed models. The Load gauge of the 3D editor tells you if your scene is too heavy for your device (green, orange, red): touch it for advice.
+
+### Questions about the Blueprint and nodes
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-blueprint.html)
+
+Q: How do I add a node?
+- In the Blueprint, tap the arrow at the top left: the NODES list opens.
+- Type a simple word in Search for a node… (jump, sound, health…), or open a category. The nodes you used last are in RECENT.
+- Tap the node: it appears in the middle of the screen and its settings window opens (if it has settings).
+- Another way: drag your finger from a node's output circle and let go in an empty spot. The What's next? list opens: the node you choose is placed and already connected.
+
+Q: How do I connect two nodes (and cut a wire)?
+- Drag your finger from a node's right circle (its output) to the In circle on the left of the next node. A wire appears: the 2nd node will run after the 1st.
+- An output has only one wire: if you connect it somewhere else, the old wire goes away. To do several things, put the nodes one after another, or use Sequence.
+- To cut a wire: grab its end, on the In side, and let go in an empty spot. If the What's next? list opens, close it with ✕.
+- A node that no wire connects to an event (like On Start) never runs.
+
+Q: Why are some nodes in "3D-only nodes"?
+- These nodes (3D camera, 3D movement, 3D physics…) are made for 3D scenes. In a 2D scene, they are no use.
+- In a 2D scene, this part is folded at the bottom of the list, so it stays out of your way. Tap it to open it.
+- In a 3D scene, it is open at the top of the list. The other nodes (2D AND 3D NODES) work in 3D too.
+
+Q: How do I tidy up a messy Blueprint?
+- Tap Tidy up in the top bar: each event and what follows it are lined up, from left to right.
+- Don't like the result? Cancel puts the nodes back the way they were.
+- Show all shows all the nodes at once. To group nodes under a title: Frame (see the sticky note question below).
+
+Q: How do I copy nodes to another scene?
+- Tap Choose, then the nodes to copy (or drag your finger in an empty spot to draw a box around them).
+- Tap Copy, then Done.
+- Switch scenes with the button that shows the scene name (▾), at the top of the Blueprint.
+- Tap Paste: drag the nodes into place, then Done. It also works in another project.
+- Check the target object in ①  On what?: the new scene may not have an object with the same name.
+
+Q: What is a sticky note for in the Blueprint?
+- A Sticky note is a note for you ("here, the player loses a life"). It changes nothing in the game.
+- Tap Sticky note in the top bar, write a Title and a Text, pick a Color. Tap it later to change it; Remove deletes it.
+- The small – button folds it into a small "i" icon.
+- Frame draws a box around nodes, with a title and an explanation (? button). Moving the frame moves the nodes inside it.
+
+Q: How do I write a formula (=score + 1)?
+- In a setting, start with =: `=score + 1` gives the value of the score variable, plus 1. Without =, a text setting shows exactly what you typed, word for word.
+- Examples that work: `=random(1, 6)` (a number from 1 to 6, 6 included), `=player.x + 50` (the position of the player object, plus 50), `="Score : " + score`, `=distance(player, boss)`.
+- On a wide enough screen (tablet), the VALUES TO INSERT column is on the left of the settings window: tap a field, then a value (Random (1 to 6), a variable, an object's position). It is added to the formula, no typing needed.
+- In Condition, you don't need =: write `score >= 10`. To choose between the different test nodes, see What's the difference between…?.
+
+Q: What are green nodes and green wires?
+- A green node (Values (green wires) category) does nothing on its own: it works out a number during the game (Random number, Object value, Calculation, Distance between 2 objects…).
+- Its green wire replaces a setting of another node: for example, the speed comes from Random number.
+- To add one: in the settings window, tap Connect a value next to the setting, then pick the green node. Or drag a green node's ◆ diamond onto a node: Connect to which setting?.
+- To remove it: Disconnect (✕). A formula often does the same thing faster: see the question about formulas.
+
+Q: How do I do something every 2 seconds?
+- Connect On Start → Repeat.
+- Set Repeat: 2 seconds between each time, and the number of times (0 = endless). Give it a name (for example "rain") if you want to stop it later.
+- Connect its middle output ("Each time") to your action: Create object, Play sound…
+- To stop it: Stop a timer with the same name (empty = all timers).
+- Don't put it under Every frame. To do something just once after a while: Wait. Full example: Make enemies appear.
+
+Q: What is the "Sequence" node for?
+- It runs its outputs 1, 2, 3, 4 one after another, from a single event.
+- Example: On Start → Sequence: 1 = place the player, 2 = start the music, 3 = show the score.
+- Handy because an output has only one wire: Sequence gives you 4 neat starting points. An output with no wire is skipped.
+- Careful: a Wait in branch 1 does not delay branch 2. To wait, put the nodes one after another.
+
+Q: What is the "By value" node for?
+- It picks one output depending on a value, instead of stacking several tests.
+- Write the value to test (for example `=bonus`, a variable) and up to 6 cases (1, 2, 3… or words: sword, bow).
+- The node follows the output of the first matching case: 1 = sword, 2 = bow, 3 = wand. If no case matches, it follows None.
+- Afterwards, it goes on through its last output ("Then"), whatever the case.
+
+Q: What is "Cooldown" for (stop something repeating too fast)?
+- It lets an action through at most once per delay, in seconds. Perfect for a shot or a jump that can't be spammed.
+- Example: On Object Click (fire button) → Cooldown 0.5 → Ready output → Shoot an object.
+- Too soon? The node follows the other output ("Not yet"): leave it empty, or play a small sound.
+- If you pick an object in ①  On what?, each object has its own delay (each enemy shoots at its own pace). See also Shoot.
+
+Q: How do I do "for each enemy…"?
+- The easiest way: many nodes accept Tags (every object with this tag) in ①  On what?. The node then acts on all the enemies at once.
+- To handle the enemies one by one (test them, count them): For each object (with a tag). Write the tag (enemy).
+- Its For each one output runs once per enemy. Each time, that enemy becomes The involved object (the touched object): pick it in ①  On what? of the next nodes. Test example: Condition `implique.x > 500`.
+- When they have all been through, it follows Done. See also Several objects doing the same thing.
+
+Q: How do I send a "message" to run the same nodes from several places?
+- In Yop2D, objects don't each have their own nodes: each scene has one Blueprint for all its objects.
+- Place a Local Event event and give it a name (lost). Put the nodes to run under it.
+- Anywhere in the same Blueprint, Call event with the same name runs these nodes. Prefabs placed in the scene hear it too.
+- Between the scene and the HUD (two Blueprints): change a game variable, and catch it with When Variable Changes. For nodes you can use in every scene: see the next question.
+
+Q: How do I create my own node?
+- In the Blueprint, tap the button that shows the scene name (▾), then Create my node… and give it a name (LoseLife). Also in the editor's RESOURCES panel, MY NODES part.
+- A new Blueprint opens, with On Start: that is where your node starts. Put the nodes to run under it.
+- Optional: My node settings → Add an input (for example "points"). In your node, write `=points`.
+- Go back to your scene (same ▾ button). Use Run one of my nodes and pick your node: it works in every scene of the project.
+
+### Questions about the object's Behaviour (⚙)
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-comportement.html)
+
+Q: How do I make a ladder?
+- Place the ladder (an image or a Square). Tap it, then ⚙ Object behavior: keep Scenery and tick A ladder, in the ③ IT IS ALSO… (several choices) part.
+- Your hero must be a Platform character, with Can climb ladders set to yes (it already is at the start).
+- In the game: put the hero in front of the ladder and push the joystick up or down. With buttons: Up button and Down button.
+- To let go of the ladder: jump, or push the joystick sideways. The On the ladder animation plays by itself if your character has one (a name with « climb » or « grimpe »).
+
+Q: How do I make a platform you can jump through from below?
+- Tap the platform → ⚙ Object behavior → Ground / wall, then tick Pass-through from below.
+- The hero jumps through it from below and lands on top, like in many platform games.
+- This box only appears for Ground / wall.
+
+Q: How do I make an elevator?
+- Choose Elevator (back and forth): the platform moves by itself and carries what stands on it. It starts from its place in the scene.
+- It starts going: Up, Down, Right or Left. Distance: from Short to Very long. Also set Speed and Pause at each end.
+- It starts: Right away, or When someone steps on.
+- If someone is crushed: Push it away, Restart the scene or Remove a life (you need a « vies » variable).
+- Step by step: A moving platform.
+
+Q: How do I make an object you can pick up?
+- The Collectable box is not enough: in Yop2D Next, nodes do the picking up.
+- Give the object a tag (for example piece), then: If object touches Tag (your hero, tag piece) → Destroy Object (The involved object (the touched object)) → Add to Variable (the score, +1).
+- For an inventory: Add to inventory (a variable of type Inventory list), then hide the object with Visibility instead of destroying it: If in inventory needs to find it.
+- Full examples: Show a score, A door and a key.
+
+Q: How do I play by tilting the phone?
+- A rolling ball: ⚙ Object behavior → Realistic physics, Object type set to Normal (falls, can be pushed), then tick Marble: rolls when you tilt the phone. It rolls without falling (top-down view) and bounces off Ground / wall objects.
+- A character: make it a Top-down character, Controls set to None. Then in the Blueprint: Every frame → Push object with Add X `=inclinaison.x * 6` and Add Y `=inclinaison.y * 6`.
+- `inclinaison.x` and `inclinaison.y` go from -1 to 1. The « zero » is the way the player holds the phone when the game starts. Reset the tilt to zero sets it again (for example with a « Recenter » button).
+- You need a real phone or tablet: try it with Play.
+
+Q: How do I move the hero with buttons instead of the joystick?
+- Place your buttons: Object → Interactive → Action button (or any image). Give them clear names: left, right, jump…
+- Tap the hero → ⚙ Object behavior → Controls: Buttons.
+- Choose the object for each line: Left button, Right button; for a top-down hero or one that climbs, also Up button and Down button; for a platform hero, Jump button.
+- In the game, the hero moves as long as the finger stays on the button. Several fingers at once work.
+
+Q: What is the collision area (« Where it collides ») for?
+- It is the part of the object that bumps into walls and touches other objects (also for If object touches Tag).
+- Whole object: the whole image. Custom: a rectangle you set, smaller than the image.
+- Where: ④ CONTACT AREA part, Where it collides line → Custom, then Zone width, Zone height, Zone X offset, Zone Y offset. You can also drag the handles on the object.
+- Useful when the image has empty space around it, hair or a sword: the hero gets stuck, or gets hit from too far away.
+
+Q: How do I choose the animations that play by themselves?
+- For a Platform character or a Top-down character: ANIMATIONS PLAYED AUTOMATICALLY part, Automatic animations line set to yes.
+- Yop2D finds each animation by its name: « walk » (or marche), « idle » (repos), « jump » (saut), « climb » (grimpe), « crouch » (accroupi). Several characters? Start with the object's name: « hero_walk ».
+- To choose another one, tap the line (Standing still, Walking, In the air, On the ladder, Down on the ground), then the animation. Animation speed sets their speed.
+- On no, you choose yourself with the Play animation node. Step by step: Animation that follows the movement.
+
+Q: What is « Speed follows a variable (in %) » for?
+- The object's speed follows a variable, as a percentage: 100 = the speed you set, 50 = half as fast, 0 = it stops moving, 200 = twice as fast.
+- Where: under Speed, line Speed follows a variable (in %) → choose your variable. Create it first (for example energy, starting value 100).
+- Then your nodes change the variable: in mud, Modify Variable energy = 50; with a bonus, 150. See Creating and using a variable.
+
+Q: What is « Carries what stands on it » for?
+- For a Ground / wall that you move yourself: the hero standing on it moves with it, instead of staying in place and falling off.
+- Where: Ground / wall, then tick Carries what stands on it.
+- Move this ground with Play movement (steps) (tool Create a movement) or Follow the path (tool Create a path).
+- Simpler: Elevator (back and forth) moves by itself and already carries what stands on it.
+
+Q: How do I change the behaviour during the game?
+- The Change the behavior node (category Movements & AI).
+- It changes How it moves (from Scenery to Dragged with a finger), the Speed, the Jump height, the ladder and Collectable. (do not change) keeps the value.
+- Example: the player pulls a lever → the crate switches to Falls and bounces and falls.
+- It does not change the Controls, and offers neither Elevator (back and forth) nor Realistic physics. For a speed that changes smoothly: Speed follows a variable (in %) (above).
+
+Q: What are the directions (4, iso view, left / right) for?
+- It is a setting of the Top-down character, Directions line. The hero always moves in every direction: this choice says which animations it uses.
+- 4 (up down left right): one animation per direction, for example « walk_up », « walk_down », « walk_left », « walk_right » (and « idle_up »…).
+- Iso view: for a diamond-tile map. 4 diagonal directions (« walk_ne », « walk_nw », « walk_se », « walk_sw ») and it moves up or down more slowly, like on a diamond.
+- Left / right: a single animation, flipped when it goes left. Step by step: A top-down game.
+
+### Questions about effects, lights and the camera
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-effets.html)
+
+Q: How do I add smoke, sparks or fire?
+- An effect that lasts (a smoking chimney, a campfire): Object button → Effects → Particles. In the Inspector, tap the Effect line and choose Smoke, Sparks, Fire… The object keeps sending them out during the game.
+- To turn it on or off during the game: Particles on / off node. To send a lot at once: Particle burst.
+- A one-off effect on any object (an explosion, sparks when you tap): Particle effect node, with the preset of your choice. See Make an explosion.
+
+Q: How do I make it rain or snow on the whole screen?
+- Atmosphere (rain, snow, night…) node, for example after On Start. Setting What falls or floats: rain, storm (with lightning), snow, petals, leaves, fireflies, bubbles, mist…
+- The same node can also change the Light (night, sunset, dream…) and play the matching sounds (rain, wind, thunder).
+- The atmosphere stays until the next Atmosphere (rain, snow, night…) node. To remove it: choose "none (stop)".
+
+Q: How do I make a flash when the hero is hit?
+- Screen flash node: the whole screen turns one color (white, red…) then fades by itself. Set the color and the duration in seconds (0.3 = a quick flash).
+- Example: If object touches Tag (the hero touches an enemy) → Screen flash in red.
+- For even more effect: Blink on the hero, or Camera shake (see Make the screen shake).
+
+Q: How do I put a filter (retro, black and white…) on the game?
+- Screen filter node: 32 "looks" for the whole game, for example black and white, sepia, old film, retro VHS, Game Boy, underwater, nightmare, flashlight…
+- Duration 0 = the filter stays until you stop it. You can also keep it in the next scene.
+- To remove it smoothly: Stop the filter node.
+
+Q: How do I make a day and night cycle?
+- Day and night cycle node after On Start: the game goes by itself from day to evening, to night, to dawn, then back to day.
+- You choose the length of a full day in seconds (60 to 120 works well), the starting moment, and whether the cycle repeats forever. Length 0 = stop the cycle.
+- Add lamps with Light source (torch, lantern…); set Switching on to "Only when it is dark": they turn on by themselves at night. See also Make night with a lamp.
+
+Q: How do I make a trail behind an object?
+- Object trail node on the object: it leaves particles behind it when it moves (preset Trail, Fire, Sparks…), with the color and size you want.
+- Put it on the model of a shot: every shot will have its trail.
+- To remove it: the same node with the preset "None".
+
+Q: How do I stop the camera from leaving the level?
+- Camera limits node, right after Follow with camera: the camera follows the hero but never shows the empty space past the edges.
+- Write the edges of your level in pixels: Minimum X 0 (the left edge), Maximum X = the width of the level (a landscape screen is 1920 pixels wide: a level of 3 screens = 5760), then Minimum Y and Maximum Y the same way.
+- All at 0 = no more limits. See A camera that follows the hero.
+
+Q: How do I zoom during the game?
+- Zoom the screen node: Zoom 150 = one and a half times bigger, 100 = back to normal. The zoom is smooth, over the duration you choose.
+- Towards setting: the center, the face, the left, the right, the top or the bottom.
+- The buttons and texts of the HUD don't get bigger.
+
+Q: How do I scroll the camera with a finger, like on a map?
+- First Camera limits (the size of your map), then Scroll the camera with a finger: by sliding a finger on the scene, the player moves the camera.
+- A simple tap is still a tap: you can still tap a tower or a button. HUD buttons never scroll.
+- You can choose to scroll only sideways, or only up and down. The finger replaces Follow with camera.
+
+Q: What is "Camera smoothing" for?
+- The Camera smoothing node sets how fast the camera catches up with the object it follows (with Follow with camera).
+- Follow speed: 1 = the camera is glued to the hero; 0.1 = it follows smoothly, a little behind (this is the starting setting); 0.03 = very soft.
+- Use it for a game that is gentler to watch, or on the contrary for a camera that never lets go of the hero.
+
+Q: How do I give an object an electric shock?
+- Electrocution node on the object: lightning crackles around it, it blinks, shakes and throws sparks.
+- Set the lightning color, the duration in seconds (0 = endless, for an electric fence) and the intensity from 1 to 3. Intensity 0 = stop.
+- Example: the hero touches a trap → Electrocution (1 second) → Wait 1 second → Restart the scene.
+
+### Questions about enemies and fighting
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-ennemis.html)
+
+Q: How do I lose a life when an enemy touches the hero?
+- Create a game variable lives (New variable button, starting value 3) and give the tag enemy to your enemies (Tag (family of objects) line in the Inspector).
+- Nodes: If object touches Tag (Object hero, Tag enemy) → Add to Variable (lives, -1) → Blink (Object hero, Duration 1500).
+- This event fires only once per contact: the hero loses one life, not all of them, even if he stays stuck to the enemy.
+- In 3D, an enemy that chases the hero attacks by itself when it is close: use the When an enemy attacks event.
+- The full recipe, with the lives text and the end of the game: How to have 3 lives?.
+
+Q: How do I kill an enemy by jumping on it?
+- The hero has the Platform character behaviour. The enemy has the tag enemy (for example a Patrol (back and forth) enemy).
+- If object touches Tag: Object hero, Tag enemy, Side touched = “The bottom of the object (standing on something)”. The event only fires when the bottom of the hero touches the enemy.
+- Then: Destroy Object (Object = The involved object (the touched object), the squashed enemy) → Impulse (jump) (Object hero, Force -12): the hero bounces.
+- To lose a life when the enemy touches you from the side: two more If object touches Tag, one on the left side, one on the right side. Not “Anywhere”: otherwise jumping on its head would also cost a life.
+
+Q: How do I make an enemy shoot by itself?
+- The shot model: a small object named enemy_shot, with the tag enemy_shot. Put it outside the screen and untick Visible in the game: Yop2D makes a copy of it for each shot.
+- On Start → Repeat (every 2 seconds, number of times 0 = endless).
+- “Each time” output → Shoot an object: Object A enemy, Object B hero, Model name enemy_shot, Direction “Toward an object (chosen in Object B)”. The shot flies toward the hero.
+- When the shot touches the hero: If object touches Tag (hero, enemy_shot) → Destroy Object (the involved object: the shot) → Add to Variable (lives, -1).
+- Several enemies? In Shoot an object, choose Object A “# enemy”: every object with this tag shoots. More details: How to shoot a projectile?.
+
+Q: How do I make an enemy that runs away?
+- On Start → Flee an object: Object A = the one that runs away (a chicken), Object B = the hero, Speed 3.
+- It moves away from the hero by itself, endlessly, and stops against walls.
+- So that it doesn't leave the screen: Clamp to screen. To stop it (it has been caught): Stop the object.
+- The opposite, an enemy that runs after you: Chase an object (see An enemy that chases the hero).
+
+Q: How do I make an enemy that finds its way through a maze?
+- On Start → Go to an object (path): Object A = the ghost, Object B = the hero. Once is enough: the path is worked out again when the hero moves.
+- It finds the shortest path by itself, square by square, and goes around walls: Ground / wall objects and the Solid tiles of a tile scenery.
+- The “Arrived” output fires when it touches the hero. Diagonals = yes: it also moves diagonally. To stop it: Stop the path.
+- To go to a precise spot (not toward an object): Go to a point (path).
+
+Q: How do I make an enemy follow a path?
+- Tap Object → Tools → Create a path. Give a Name of the path (for example road).
+- With Place points, tap the scene point after point, from the start to the end. ▶ Watch it go shows the route. A point with several exits is a crossroads.
+- In the Blueprint: On Start → Follow the path (Object = the enemy, path road, speed 150). It is placed at the start, then moves from point to point.
+- The “Reached the end” output fires at the end of the path. To stop it earlier: Stop following the path. In 3D: Follow a path (3D).
+- A simple back and forth is enough? See An enemy that walks back and forth.
+
+Q: How do I make a missile that follows its target?
+- The model: a hidden object named missile, outside the screen, whose image faces right. Give it the tag missile.
+- Launch a guided missile (curve): Object A = the one that shoots, Object B = the target, Model name missile. The missile starts straight, then turns little by little toward the target: a real curve.
+- Small turn (2) = wide curve; big turn (8) = it turns sharply. At the end of its lifetime, if it hasn't hit anything, it explodes by itself.
+- The missile does nothing when it touches: add If object touches Tag (the target, tag missile) → Destroy Object (the involved object) → lose a life.
+
+Q: How do I make a boss with a health bar?
+- The boss is called boss. The bar: Object → Interface (HUD) → Progress bar, named boss_bar, with Maximum value 20 and Starting value 20.
+- On Start → Give health to the object (Object boss, Health points 20).
+- If object touches Tag (Object boss, Tag bullet) → Destroy Object (the involved object: the bullet) → Deal damage (Object boss, Damage 1).
+- “Still alive” output → Set Progress (Object boss_bar, New progress `=boss.vie`). “Out of health” output: the boss disappears → Go to scene to your victory screen.
+- In 3D it's shorter: in the boss's Inspector, Health part, set Health points (0 = none) and Above it (during the game) = Health bar. Then Remove health points and the When an object has no health left event.
+
+Q: How do I shoot toward the spot I touch on the screen?
+- End of Click → Shoot an object: Object A hero, Model name bullet, Direction “Toward the finger (where the screen is touched)”.
+- The bullet leaves the hero toward the last spot touched. A finger on a joystick doesn't count: you can move and aim at the same time.
+- It works in 3D too: the shot flies flat, toward the spot touched on the ground.
+- The bullet model, the speed, the other directions: How to shoot a projectile?.
+
+Q: How do I make a fighting game (punches, hit zones)?
+- The opponent has the tag enemy. On Start → Give health to the object (Object opponent, Health points 100).
+- A Punch button (Button with text): On Object Click (Punch) → Play animation (the hero, its attack animation) → Hit zone (fighting) (Object hero).
+- Zone settings: Who gets hit enemy, Damage 0 (the next node takes the health away). Set “Show the zone in game” to Yes to see its size and adjust it. The zone appears in front of the hero, just for the time of the hit.
+- “Hit” output → Deal damage (Object = the involved object, the opponent that was hit; Damage 10). “Still alive” → Hit stop and Play sound. “Out of health” → the knockout: Go to scene, for example.
+- The opponent hits back? The same on it, started by a Repeat, with Who gets hit = the hero's tag (and health given to the hero).
+
+Q: How do I make a tower defense game?
+- The enemies' route: Object → Tools → Create a path, named road (see “follow a path” above).
+- Two models outside the screen, Visible in the game unticked: enemy (tag enemy) and bullet (tag bullet).
+- The waves: On Start → Repeat (every 2 s) → Generate clone (Spawner) (Object A and Object B = enemy) → Follow the path (the involved object = the copy, road). “Reached the end” output → Add to Variable (lives, -1) → Destroy Object (the involved object).
+- A tower: On Start → Repeat (every 1 s) → Choose a target (Object tower, tag enemy, the closest, range in pixels 300) → “Target found” → Shoot an object (Object A tower, Object B = the involved object, model bullet, direction “Toward an object”).
+- The bullet hits: If object touches Tag (Object “# enemy”, Tag bullet) → Destroy Object (the involved object: the bullet) → Destroy Object (The event's object: the enemy).
+
+### Questions about export, sharing and game settings
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-export.html)
+
+Q: How do I publish my game on Google Play?
+- In the editor: Menu → Create the game → Google Play (AAB).
+- Type the name of the game, choose its icon, check the Game version number, then Continue. The AAB file goes into the Downloads folder.
+- Upload this file in the Google Play Console (play.google.com/console). You need a Google developer account: Google asks for a small payment, only once.
+- The file is signed with your tablet's key: make your next uploads from the same device.
+
+Q: How do I make a game in portrait mode (vertical)?
+- Menu → Game settings → Game format: choose Portrait, then Apply.
+- Objects you already placed don't move: put them back inside the new game area.
+- The created game (APK, Google Play) then opens upright.
+
+Q: Why does my game have black bars on some phones?
+- Phones don't all have the same screen shape. By default, the game keeps its shape: on a longer screen, black bars appear on the sides.
+- To change it: Menu → Game settings → Fit the player's screen. Stretch fills the whole screen but widens the images a little. Fill fills the whole screen without stretching anything: the scenery continues on the sides.
+- With Fill, put scenery beyond the dotted lines of the scene. To keep a button or a score in a corner of the screen: tap it, and in the Inspector choose an arrow in Stick to the screen edge.
+
+Q: How do I change the size (resolution) of the game?
+- Menu → Game settings → Game format → Advanced: custom size: Game resolution (width / height).
+- By default, the game is 1920 x 1080 in landscape and 1080 x 1920 in portrait: that is fine for almost every game.
+- The game then adapts to each player's screen (see the question about black bars).
+
+Q: How do I share my project with a friend?
+- Menu → Share the project (.zip). Your whole project (scenes, nodes, images, sounds) is put into a single .zip file, in the Downloads folder.
+- Tap Send… to send it (messaging app, email, Drive…). You can also do it from My projects: the share icon next to the project.
+- Your friend opens Yop2D Next → My projects → Import a project (.zip) and picks the file.
+
+Q: How do I change my game's version number?
+- Menu → Create the game → choose APK, Google Play or web game: the Game version number box is in the window that opens.
+- The first time: 1.0. Then raise it with each new version: 1.1, 1.2…
+- APK: Android then knows it is an update and installs it over the old one. Google Play refuses two uploads with the same number.
+
+Q: What is “Keep the screen on while playing” for?
+- This setting is in the Create the game window (APK, Google Play, web game). It is ticked at the start.
+- Ticked: the player's screen doesn't turn off during the game, even if they don't touch it (a story to read, a timer, a game you watch).
+- Unticked: the phone turns off by itself as usual, after a few moments without a touch.
+
+Q: Can I sell my game? Is there a Yop2D logo in it?
+- Yop2D is free, with no ads. The games you make are yours: you can give them away or sell them.
+- There is no Yop2D logo or watermark in your games. Only exception: if you don't choose an Game icon, the app uses the Yop2D icon; choose your own with Choose the game icon….
+- The images, sounds and music of the Yop2D library can be used in your games. The ones you import must be yours or free to use.
+
+Q: What is “Game speed (steps per second)” for?
+- Menu → Game settings → Game speed (steps per second): how many times per second the game moves the objects forward.
+- 60 (the starting setting): the game runs at the same speed on every screen. Keep 60.
+- Auto follows the screen: the game runs faster on a fast screen (90 or 120 Hz). 30 makes it slower; 90 and 120, faster.
+
+Q: What is “Warn the player if their device struggles” for?
+- Menu → Game settings → 3D image quality: the Warn the player if their device struggles box (ticked at the start). It also works for 2D games.
+- In the created game, if the game stays really too slow on the player's phone (for 8 seconds), a small polite message advises them, only once, to close the other apps.
+- Untick it if you never want this message. When you try your game with Play, Yop2D warns you too, with tips (fewer objects, smaller images).
+
+### Questions about stories and dialogues
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-histoires.html)
+
+Q: How do I create the characters of a story?
+- Object button → Tools → Story characters, then New character.
+- Take Hana, ready to use with her emotions, or tap Create my own: write the name, choose the color, the voice (little beeps) and the size.
+- Tap Add an emotion: one picture per emotion (happy, sad, angry…). The first one is used when no emotion is chosen.
+- Tip: a picture "happy_cligne" (eyes closed) and a picture "happy_parle" (mouth open) make the character blink and talk.
+
+Q: How do I make a character say a line?
+- Say a line node: choose Who speaks (a character, or Narrator (nobody speaks)), the Emotion, then write The line.
+- The line is written letter by letter in the dialogue box; the player taps the screen to go on (output Then). Next comes setting: the next part can also come by itself after a few seconds.
+- Write `{score}` in the line to show the value of the "score" variable. Step by step: Make a character talk.
+
+Q: How do I give the player a choice?
+- Ask a choice node: a question (optional) and 2 to 4 answers as big buttons.
+- Each answer has its own output (Answer 1, Answer 2…): connect a different part of the story to each one, and the story splits like a tree.
+- An answer can require a condition (otherwise it is greyed out or hidden), and a timer can limit the time to answer. Step by step: Ask a question with 2 answers.
+
+Q: How do I change the background of the story?
+- Change the background node: the chosen picture fills the whole screen, behind the characters. Empty picture = no more background.
+- Transition setting: fade, at once, circle, star, curtain… Slow background movement setting: a very slow zoom or pan, like in a movie.
+- The picture must be in your project: Object button → Files → Import images or Yop2D library.
+
+Q: How do I make several endings?
+- On Start → Story title screen (the title and a picture). Your first line connects to its New game output.
+- At the end of each branch of the story, put End the story and give this ending a name ("The happy ending", "The sad ending"…).
+- At the end, the game goes back to the title screen by itself. The Endings and gallery button shows the endings already found (for example 1 / 3); the others stay hidden.
+- Bonus: the story saves itself; the Continue button picks up the game where the player left it.
+
+Q: How do I change the look of the dialogue bubbles?
+- Object button → Tools → Dialogue style. You can also open it from the Who speaks list of a node: Dialogue style….
+- Choose a ready-made style: Romance, Modern, Hologram, Manga, Horror, Medieval or Pixel.
+- Also set the Box position (Bottom, Top, on one side or Full-page story), the speed of the letters, the little voice beeps… then tap Apply.
+
+Q: How do I make a conversation that looks like text messages?
+- SMS mode (phone conversation) node: choose "Turn text messages on (chat)" and the person who writes to you (their name and photo appear at the top of the phone).
+- After that, each Say a line becomes a text bubble, and the answers of Ask a choice are picked at the bottom of the phone. The Narrator (nobody speaks) writes a small caption in the middle ("Last night, 22:14").
+- To go back to the usual dialogue box: the same node with "Back to the dialogue box".
+
+Q: How do I write my story in several languages?
+- The easiest way: in The line, add one line per language, with its code in square brackets (`[en] Hello!`). See Write a text in several languages.
+- For a long story: Object button → Tools → Texts and dialogues. Tap New sentence, give it a name and write it in each language (Languages button to add more).
+- Then, in Say a line or Ask a choice, tap Take from the game texts and choose the sentence: The sentence will follow the player's language.
+
+Q: How do I count friendship with a character?
+- Friendship (hearts) node after a kind answer: choose the character and the number of hearts to add (−1 to remove one). A "+1 ❤" flies up and the hearts show at the top left.
+- Later, If the friendship… node: for example "Hana at least 4 hearts". Output True to the happy ending, output False to another one.
+- The hearts are kept with the saved game. To hide them: untick Friendship hearts at the top left in Dialogue style.
+
+Q: How do I unlock an achievement?
+- Unlock an achievement node: write the name of the achievement and choose a picture (empty = a star). A Achievement unlocked! banner slides in at the top of the screen.
+- The banner shows every time the node runs: put it where the player goes only once (the end of a secret branch, after End the story…).
+- Yop2D Next does not show the list of all the achievements won yet: for now, the player sees the banner.
+
+### Questions about images, animations and drawing tools
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-images.html)
+
+Q: How do I make an animation (walk, jump)?
+- Tap Object → Tools → Animations.
+- Tap + and give the animation a name (for example hero_walk).
+- Tap + Add images (several at once): choose the images in order (in Project, the Library, or Import from the device), then Apply.
+- Faster: a character from the Yop2D library placed "with its animations", a cut-up sprite sheet (next question) or the Character workshop.
+- To make it play: a behavior (question "name the animations") or the Play animation node.
+
+Q: How do I turn a sprite sheet into an animation?
+- Tap Object → Tools → Cut a sprite sheet, then choose the big image (or import it).
+- Set Columns and Rows: Yop2D already suggests a number. Empty squares are skipped.
+- Choose One animation per row (Yop2D suggests names like walk_down, walk_left; tap ✎ to change them) or Pick the pictures by hand (tap the squares in order).
+- Tap the Create… button (the number of animations is written on it): the animations appear in Animations and in the Play animation node.
+- Also: RESOURCES panel, Files tab, tap the image → Cut into animations.
+
+Q: How do I name animations so they play on their own?
+- With Platform character: put idle, walk, jump, climb or crouch in the name (the French words repos, marche, saut, grimpe, accroupi work too).
+- With Top-down character: add the direction, for example walk_up, walk_down, walk_left, walk_right.
+- Several characters? Start with the object's name: hero_walk, villain_walk.
+- To check: ⚙ Object behavior, ANIMATIONS PLAYED AUTOMATICALLY section. Tap a line to choose an animation yourself; (automatic, by name) goes back to choosing by name.
+- Full recipe: Animation that follows the movement.
+
+Q: How do I play an animation with a node?
+- Play animation node: choose the object, the animation, its speed (frames per second) and whether it loops. Example: On Start → Play animation.
+- Stop animation goes back to the first image; Pause animation and Resume animation freeze it and start it again; Animation speed makes it slower or faster.
+- An animation started by a node comes before the behavior's automatic animations while it plays (handy for an attack).
+
+Q: How do I remove the background of an image?
+- Tap Object → Tools → Edit an image and choose the image. Or tap the object, then Edit the image… in the Inspector.
+- Remove background tool: tap the background, it becomes transparent. Adjust Tolerance if some edges are left.
+- Finish with the Eraser, then Trim empty edges to remove the empty space around it.
+- Save replaces the image (objects that use it change too); Save a copy keeps the original.
+
+Q: Why is my pixel art blurry?
+- A small image that is enlarged gets smoothed: the pixels become blurry.
+- Menu button → Game settings → tick Pixel art: sharp pixels, then Apply. The pixels stay sharp squares.
+- This setting applies to the whole project: leave it unticked if your images are drawn in high definition.
+
+Q: How do I paint grass and flowers with my finger?
+- In a 2D scene, tap Object → Decor → Decor brush.
+- Add images…: grass, flowers, pebbles. Tap one or several (they are mixed).
+- One finger = paint, two fingers = move and zoom. Eraser to remove. Choose In front or Behind the characters.
+- Tap Done: everything you painted becomes a single Painted decor object. It blocks nothing, unless you tick Blocks characters.
+
+Q: How do I make a tree sway in the wind?
+- Tap Object → Tools → Animate scenery, then choose the image of the tree (or a flag, a flame…).
+- Step 1 Skeleton: Place it for me places chains of bones. The 1st point stays attached, the tip moves the most.
+- Step 3 Animate: choose the movement (Sway in the wind, Flag, cloth, Flame, candle…).
+- Step 4 In the game: tick Moves from the start of the game (otherwise it stays still), then Place in the scene.
+
+Q: How do I make a tile map?
+- In a 2D scene, tap Object → Decor → Tile decor: the Configure Tiles window opens.
+- Change image: choose the image full of tiles. Check Size of one cell (Yop2D often guesses it) and the Map size (in cells).
+- Mark solid tiles: tap the tiles that block the player (ground, walls), they turn orange. Then Apply.
+- In the Inspector, tap Paint: place the tiles with your finger (Eraser, Rectangle, Fill, Eyedropper).
+
+Q: How do I import a level made with Tiled?
+- Put the level (.tmx or .tmj) and its tile images in a .zip.
+- In a 2D scene: Object → Files → Tiled level, then choose the zip.
+- Each tile layer becomes a Tile decor. Tiles with a "solid" or "collision" property become solid. Object layers become zones, with their type as a tag.
+
+Q: How do I make an object move in steps (movement)?
+- Tap Object → Tools → Create a movement, then choose the Scene object to move.
+- Tap + Step, then drag the object to where it should be at this step. Set Time to the next step and the Easing (rotation, size, transparency too).
+- Play shows the result; Loop makes it start again. Tap Save and give it a name.
+- In the Blueprint: Play movement (steps) (object + movement name). Stop the movement stops it where it is.
+- For a simple platform that goes back and forth: A moving platform.
+
+Q: How do I make a background that scrolls more slowly (parallax)?
+- You need a camera that moves: A camera that follows the hero.
+- Then On Start → Background scrolling (depth): choose the background object (mountains, sky) and write 0.5. It scrolls half as fast: it looks far away.
+- 1 = normal; smaller = farther (0 = stuck to the screen); bigger than 1 = in front, in the foreground.
+- Add one node for each background layer (for example 0.2 for the sky, 0.5 for the mountains).
+
+Q: How do I put a shadow under an object?
+- Shadow under the object node: a soft shadow under the object, which follows it when it moves. Example: On Start → Shadow under the object on the hero.
+- You set its strength, its width and its height. To remove it: the same node with no.
+- With a tag, all the objects of the tag get their shadow at once.
+
+Q: How do I make an image blurry (background)?
+- Blur the object node: a light blur (3 to 6) on the faraway scenery adds depth. 0 = sharp again. With a tag, the whole group becomes blurry.
+- For a blur that is always there, inside the image itself: Edit an image → Outline, shadow, blur… → Blur.
+
+### Questions about the Yop2D Next editor
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-interface.html)
+
+Q: How do I make a new game (2D or 3D)?
+- On the home screen, tap New game (or My projects → New game).
+- Type the name of your game, then Create. The editor opens on a first, empty 2D scene.
+- For a 3D game: in the RESOURCES panel (on the left), SCENES part, tap + → 3D scene, give it a name, then Create.
+- Tap this 3D scene (already open) → Starting scene of the game. You can then delete the first 2D scene.
+- One game can mix 2D scenes and 3D scenes.
+
+Q: What is the Inspector for?
+- It is the INSPECTOR panel, on the right. Tap an object in the scene: the Inspector shows its settings.
+- At the top, its name (tap it to rename the object). Then ⚙ Object behavior (how it moves), Position and size, Front / back (Z), For the nodes (tag, parent), Object settings (picture, color, text…).
+- In a 3D scene, the ⚙ Scene button at the top of the Inspector opens the 3D scene settings….
+- Panel closed? Tap the arrow at the top right of the screen. On a small phone, only one panel opens at a time.
+
+Q: What is the list of the scene's objects for?
+- In the RESOURCES panel (on the left), the « OBJECTS OF » part with the name of your scene shows all the objects of the scene, even those hidden behind others. The one most in front is at the top.
+- Tap a name to choose the object: its settings open in the Inspector. From 6 objects on, Filter objects finds an object by its name.
+- On the right of each object: the eye (Visible in the game) and the padlock (Locked (doesn't move with your finger)).
+- Long press an object, then drag it onto another one: it becomes its child (it follows it everywhere). Dropped on empty space: it has no parent any more.
+- The + of the title bar opens the Object window to add one.
+
+Q: How do I add, rename, copy or delete a scene?
+- RESOURCES panel (on the left), SCENES part.
+- Add: the + of the title bar → 2D scene or 3D scene → a name → Create.
+- Open another scene: tap its name.
+- Tap the scene that is already open for its menu: Rename the scene, Duplicate the scene, Starting scene of the game, Delete the scene. The nodes that name the scene follow its new name.
+- Careful: deleting a scene also deletes its objects, and Cancel does not bring it back. To go from one scene to another during the game: Change scene.
+
+Q: How do I choose the scene where the game starts?
+- Open the scene you want, then tap it again in the SCENES part → Starting scene of the game. It moves to the top of the list, with a ★.
+- The finished game (APK, web game) starts with this scene.
+- Play, in the editor, starts the open scene, so you can try it right away.
+
+Q: What is the « FILES » part for?
+- At the very bottom of the RESOURCES panel: everything your project contains (pictures, sounds, fonts, animations, videos, movements, titles, texts…), sorted by kind, with Search a file….
+- Import (everything) adds your own files and sorts them by itself. + Folder makes a folder for pictures or sounds.
+- Tap a picture: Place in the scene, Edit, Rename, Replace, Cut into animations, Delete. Tap a sound to listen to it.
+- Long press a file: Rename, Delete, and for a picture, a sound or a font Move to… (into a folder). The objects and nodes that use it follow.
+
+Q: How do I zoom and move around the scene?
+- In 2D: drag one finger on empty space to move the view; spread or pinch two fingers to zoom.
+- In 3D: one finger on empty space turns around the scene; two fingers zoom and move the view.
+- Lost? View → Center on the game screen (in 3D: Center on the objects). View also has Zoom + and Zoom −.
+- In the Blueprint: two fingers too, and the Show all button shows all the nodes.
+
+Q: What is the « View » button for?
+- It sets what you see in the editor (not the game): Snap to grid, Center on the game screen, Zoom +, Zoom −.
+- In 3D: Center on the objects, Use this view for the game (the game starts with this view, if there is no hero for the camera to follow) and 3D scene settings… (sun, sky, fog, quality…).
+- In 2D, the dotted lines show the game screen: what the player will see.
+
+Q: What is « Snap to grid » for?
+- View → Snap to grid: a grid appears and, when you drag an object, it snaps to its lines. Handy to line up platforms or walls.
+- The space between the lines is set in Menu → Game settings → Grid size (from 10 to 200).
+- Tap Snap to grid once more to remove it.
+
+Q: How do I undo a mistake?
+- The Cancel button at the top of the editor; Redo brings back what you just undid. The Blueprint has its own Cancel and Redo buttons too.
+- Yop2D remembers the last 60 changes, as long as you stay in the same scene. If you change scene or go to the Blueprint, the list starts again from zero.
+- Cancel does not bring back a deleted scene.
+
+Q: How do I put a sticky note in my scene?
+- In a 2D scene: Object → Interface elements → Note. Type your text in the Inspector (Text).
+- The note is only visible in the editor: the player never sees it. Great to leave yourself a reminder (« put a door here »).
+- In the Blueprint, the Sticky note button puts a note among the nodes, and Frame draws a frame around a group of nodes.
+
+Q: What is « Check my game » for?
+- Menu → Check my game (or the Check button of the Blueprint): Yop2D reads your whole game, without changing anything, and looks for common mistakes.
+- TO FIX: what stops a node from working (no object chosen, a variable that does not exist, a node linked to nothing, a missing file…).
+- TIPS: what is often missing (a zone that is never used, no music…).
+- See the node or See the object takes you straight to the problem. See also My game doesn't work.
+
+Q: What is the « Log » for?
+- It writes down, with the time, the messages of your game and the problems of the nodes during Play: to understand what does not work.
+- To open it: the Log button at the top right during the game, or Menu → Log.
+- The Write to the log (for debugging) node writes what you want in it (for example the value of the score): you see whether a part of your nodes really ran.
+- Copy copies everything (to show it on Discord or to an AI); Erase empties the log. The player of your game never sees it.
+
+Q: What is « Ask an AI » for?
+- Menu → Ask an AI (or, in the Blueprint, Help → Ask an AI).
+- Choose your AI (ChatGPT, Gemini, Claude…).
+- Tap Message for the AI: Yop2D copies a message that explains Yop2D to the AI. From the Blueprint, My nodes also copies your nodes.
+- Paste the message into the AI, then write what you want to do and what happens instead.
+- Yop2D sends nothing by itself: you are the one who pastes the text.
+
+### Questions about objects and the Inspector
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-objets.html)
+
+Q: What is « Can be dragged with a finger (in game) » for?
+- When on, the player can grab the object and drag it with a finger during the game (a puzzle piece, a card, a magnet…).
+- It is the same as the Dragged with a finger behavior in ⚙ Object behavior. The object stops against walls.
+- To react when the player picks it up or lets it go: events Drag Start and Drag End. See Drag an object with a finger.
+
+Q: What is « Locked (doesn't move with your finger) » for?
+- It is the padlock, to the right of the object in the object list of the RESOURCES panel, and at the top of the Inspector.
+- When closed, the object no longer moves in the editor: you can't move it or resize it with your finger by mistake. Handy for a background or a big scenery.
+- It gets an orange frame when you select it. It changes nothing in the game. Tap the padlock again to unlock it.
+
+Q: What is « Visible in the game » for?
+- When off, the object is there, but hidden when the game starts. In the editor, it is just paler. It is also the eye to the right of the object in the object list.
+- To show it during the game: node Visibility (Visible = yes). To animate it at the same time, see « make an object appear smoothly » below.
+- A hidden model is often used to make copies: the copies are visible. See Hide and show an object.
+
+Q: What is a tag (object family)?
+- A word you give to several objects to target them all at once: « enemy », « coin », « wall ». Set it in the Inspector, part For the nodes (tag, parent), line Tag (family of objects).
+- In the nodes, choose « # enemy » instead of an object: If object touches Tag, Destroy by Tag, For each object (with a tag)…
+- An object can have several tags, separated by commas: « enemy, flying ». Copies keep the tag of their model.
+- During the game, Give a tag (object family) gives a new one. See Understand « On what? ».
+
+Q: What is « Parent Object » for?
+- The object becomes the child of another one: when the parent moves, the child follows it, in the editor and in the game. Examples: a name or a health bar above a character, a sword in their hand.
+- Inspector, part For the nodes (tag, parent), line Parent Object: choose the parent (None to detach it).
+- Faster: in the object list, long press the object, then drag it onto its parent.
+- When the parent is destroyed, its children disappear with it. The child follows the parent's position (not its rotation).
+
+Q: How do I put an object in front of another?
+- Inspector, part Position and size, line Front / back (Z): In front puts it in front of all the others, Behind behind all the others.
+- The number in the middle is its place: the bigger it is, the more the object is in front.
+- During the game: node Bring to front / send back (bigger = in front).
+- Objects of the Interface (HUD) (buttons, score) always stay in front of the scene.
+
+Q: How do I stick a button to the edge of the screen?
+- Go to Menu → Game settings → Fit the player's screen and choose Fill (the game uses the whole screen, without black bars).
+- Tap the button, then in the Inspector open Advanced (outline, screen) → Stick to the screen edge.
+- Tap the arrow of the edge or corner you want (↖ ↑ ↗ ← → ↙ ↓ ↘). « · » = it doesn't move.
+- On a phone longer than your game, the button stays stuck to that edge. Its children follow it.
+
+Q: How do I change the image of an object?
+- In the editor: tap the image object, then in the Inspector, part Object settings: Change the image…. Edit the image… opens the retouch tool (eraser, transparent background…).
+- During the game: node Change Image (for example a closed door that becomes open).
+- For an image that moves (walk, jump): animations. See Animate with the movement.
+
+Q: How do I change the size without stretching?
+- Inspector, part Position and size: tap the small chain at the end of the Size line (Keep proportions). The message Proportions kept appears.
+- Change the width: the height follows by itself, the image is not squashed.
+- Several objects selected with Choose: the Size % line enlarges them all together (200 = twice as big).
+- During the game: node Grow / shrink, with the same number for the horizontal size and the vertical size.
+
+Q: How do I make an object appear smoothly?
+- Inspector → Advanced (outline, screen) → Animated appear / disappear: Fade, Slides from the top (or bottom, left, right), Grows, Grows with a bounce. Also set the Duration (seconds).
+- The animation plays when a node shows or hides the object (Visibility, for example). With Also at the start of the scene, it also plays at the start.
+- Another way: the Fade node changes the transparency smoothly (0 = invisible, 1 = normal).
+- This setting exists for 2D objects.
+
+Q: How do I give health points to an object?
+- In 3D: Inspector, part Health → Health points (0 = none). Above it (during the game) can show its Health bar, Its name, or Its name and health bar. The Remove health points node lowers them; at zero, When an object has no health left starts and the object disappears.
+- In 2D: this line is not in the Inspector. At start, use Give health to the object, then Deal damage at each hit (outputs « still alive » and « no more life ») and Heal for a potion.
+- For the hero's life with a bar on the screen: Make a health bar or 3 lives.
+
+Q: How do I give a sound to an object (waterfall, fire)?
+- In 3D: Inspector, part SOUND AROUND IT → Looping sound: choose a sound of the project. Set Heard up to (meters) and Volume (%).
+- During the game, the sound loops where the object is: louder when you get closer. For a sound played only once at the same place: Play a sound at this spot (3D).
+- In 2D, this setting doesn't exist: use the Play sound and Play music nodes. See Looping music.
+
+Q: How do I make an object glow?
+- In 2D: node Glowing halo (color and size of the glow), for example on a bonus. For a real light that lights up around it (torch, lantern): Light source (torch, lantern…).
+- In 3D, for a shape (cube, ball…): Inspector, part Material → Glows (lights up its surroundings): it glows with its color (crystal, magic ball).
+- The Color blending (light effect) node set to « Additive » also gives a light effect to a flame. See Night and a lamp.
+
+Q: What is a « Zone » for?
+- A rectangle invisible in the game used to detect a contact: a finish line, a trap, an exit door. Button Object → Basic shapes → Zone.
+- When an object enters it: event Collision A/B (A = the hero, B = the zone). When it leaves: Exit Zone.
+- Give a tag to several zones (« trap ») to watch them all with If object touches Tag.
+- It doesn't block anyone. For a wall of free shape, see the next question.
+
+Q: What is « Multi-point zone » for?
+- A wall or an enclosure of the shape you want (a hill, a cave, the edge of a lake). Object → Basic shapes → Multi-point zone.
+- Drag the circles to change the shape; tap the small circle between two points to add one. Turn off Move in the top bar to see the circles.
+- The mode button switches between Mode: no entry (wall) and Mode: no exit (pen). The hero and the enemies respect the limit.
+- It is invisible in the game. To make it a ground you can see: Ground: invisible in the game  (tap to fill it).
+
+Q: What is a prefab?
+- A scene placed as a single object in another scene: an enemy, a button, a house… made once, placed everywhere.
+- Object → Prefabs → Prefab (a scene placed here): choose the scene to place, or New empty scene for this prefab.
+- Edit its scene (Inspector) opens its scene: What you change in its scene changes all its copies. Its nodes work in every copy.
+- During the game: Place a copy of a scene places a new one, Destroy the copies of a scene removes them.
+
+Q: How do I give different values to each copy of a prefab?
+- In a prefab's Inspector, the VALUES OF THIS COPY part lets you change the starting value of the variables of its own scene.
+- But Yop2D Next can't create these scene variables yet: this part only appears for a project imported from the old Yop2D that had some.
+- Meanwhile: for a really different copy (faster, other color), copy its scene with Duplicate the scene, change the copy, and place this new prefab.
+
+Q: How do I create copies of an object during the game?
+- Place a model object (often hidden: Visible in the game off), then choose one of these 4 nodes:
+- Create object: copies the object of the Object line and places it at position X, Y. Handy to copy The involved object (the touched object).
+- Create a copy of the object: the same, but the model is chosen in Object B. Example: a stone that falls at a random place, X = `random(0, 800)`.
+- Generate clone (Spawner): no X, Y. The copy of Object B (the model) appears in the middle of object A (a cannon, a door), turned like it.
+- Place a copy of a scene: copies a whole scene (a prefab) with its objects and its nodes, at X, Y. Remove them with Destroy the copies of a scene.
+- With the first 3, the copy becomes The involved object (the touched object): the next node can set it up (speed, animation…). It is visible and in front of the others.
+- The copy has another name than the model but keeps its tag: to make it react (contact, touch), target the tag (« # enemy »), not the name.
+- To launch a projectile, there is also Shoot an object: see Shoot. For enemies that keep coming: Make enemies appear.
+
+Q: How do I destroy an object (or all the enemies)?
+- One object: Destroy Object. After a contact, choose The involved object (the touched object) to destroy the coin or the enemy that was touched.
+- All the objects of a family: Destroy by Tag (for example the tag « enemy » for a bomb).
+- Later: Destroy the object after a delay (seconds) (an explosion that disappears after 0.5 second).
+- Its children (Parent Object) disappear with it. The copies of a prefab: Destroy the copies of a scene.
+
+Q: How do I round the corners?
+- An interface element (button, panel, list…): Inspector → Settings and style… → Shape: Rounded corners, then Corner rounding. There are also Pill and Circle.
+- A Multi-point zone (hill, ramp): Inspector → Round the corners…: A little (small curve), Medium or A lot (big curve, ramp).
+- A simple image can't be rounded in Yop2D Next: prepare it rounded (with transparent corners) before importing it.
+
+Q: How do I change the color of an object in the game?
+- A shape (square, circle), a text or a button: node Modify Color. Write a name (red, green, blue, yellow, black, white…) or a code like `#FF8800`.
+- An image: Modify Color doesn't change its colors. Use Color Filter (black and white, sepia, inversion; « None » to go back), or Team colour (replaces the pink in the drawing) to color a part of the drawing.
+- To make it transparent: Fade or Transparency.
+
+Q: How do I make an object blink (when it is hit)?
+- Node Blink: choose the object, the speed and the duration in milliseconds (1000 = 1 second; 0 = endless). Another Blink set to stop stops it.
+- Blinking does not make it invincible by itself. For that: a variable « invincible » set to 1 when it is hit, Wait 1 second, then set back to 0.
+- Before removing a life, If a variable… checks that « invincible » is 0. See 3 lives.
+
+Q: How do I flip an image (look to the left)?
+- A character that moves with ⚙ Object behavior (Platform character, Patrol (back and forth), Top-down character) turns around by itself. Just say which way your drawing looks: Its picture faces left or right.
+- Otherwise: node Mirror Effect / Invert (Horizontal = left / right, Vertical = up / down). Careful: each time it runs, the image flips; twice = back to the start.
+- To choose a precise side, Set a property: the horizontal size at -1 (flipped) or at 1 (normal).
+
+Q: How do I make an object spin non-stop?
+- Node Spin the object continuously, for example in On Start: speed in degrees per second (360 = one turn per second, negative = the other way, 0 = stop). A saw, a wheel, a propeller.
+- In 3D, for a coin or a bonus: Inspector → Spins on itself (degrees per second) (scenery or pass-through object). To turn by a precise angle: Rotate (3D).
+- The spinning stops when the game is paused.
+
+Q: How do I attach an object to another one in the game?
+- So that an object follows another one: Link two objects (A = the one that follows, B = the one it follows). It is the Parent Object of the Inspector, but during the game.
+- With physics (pendulum, bridge, rope, car): Link two objects in 2D (both objects have the physics behavior), Attach two objects (3D) in 3D; Cut a link or Detach (3D) to unhook.
+- In 3D, a sword or a torch in the hand of an animated character: Attach to a hand (3D).
+
+### Questions about the character and controls
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-personnage.html)
+
+Q: How do I add a joystick?
+- Object button (+) → Interactive → Joystick, then Add. Place it at the bottom left of the screen.
+- Your hero must be a Platform character or a Top-down character, with Controls set to Joystick: it follows it by itself, no node needed.
+- In 3D, the Third-person character already has its joystick on screen. For another 3D object: the Move with the joystick (3D) node.
+- For your own nodes: If joystick, or the formulas `=joystick.x` and `=joystick.y` (from -1 to 1).
+
+Q: How do I add an action button (shoot, jump)?
+- Object → Interactive → Action button: a round button, like on a gamepad. Name it, for example shoot.
+- In the Blueprint: On Object Click (Object shoot) → whatever you want: Shoot an object, Play sound…
+- To keep shooting while the finger stays on it: Object Held Down → Cooldown (0.3 second) → Shoot an object.
+- To jump, no node needed: Jumping with a button. To shoot: Shooting a projectile.
+
+Q: How do I make the hero run while a button is held?
+- Place a Action button and name it run.
+- Object Held Down (run) → Change the behavior (your hero, Speed: Fast).
+- End of Click → Change the behavior (your hero, Speed: Normal): when the finger lifts, it walks again.
+- For finer speeds (mud, bonus): Speed follows a variable (in %), in ⚙ Object behavior.
+
+Q: How do I make a double jump?
+- The hero (hero): Platform character, with a jump button in Jump button (see Jumping with a button). This setting does the first jump.
+- Create a jumps variable: Whole number, starting value 0.
+- On Object Click (jump) → If on ground (hero) → False output → If a variable… (jumps equals 0) → True output → Impulse (jump) (hero, -15) → Modify Variable (jumps = 1).
+- Every frame → If on ground (hero) → True output → Modify Variable (jumps = 0): back on the ground, it can jump twice again.
+
+Q: How do two players play on the same tablet?
+- Hero 1: Controls set to Joystick, with a Joystick on the left of the screen.
+- Hero 2: Controls set to Buttons, with its buttons on the right: Left button, Right button, Jump button…
+- Each player puts their fingers on their own side: several fingers at once work.
+- Yop2D Next cannot yet link a second joystick to a second hero: heroes set to Joystick all follow the first one.
+
+Q: How do I play with a gamepad?
+- Connect the gamepad (USB cable or Bluetooth): nothing to set, it works right away, in 2D and in 3D.
+- The left stick or the D-pad act like the on-screen joystick: the hero set to Joystick follows them.
+- Button A = jump, B = action, X = run: they act like a finger on your game's buttons whose name starts with jump (or saut), action, run (or courir). B also starts the On Action button event.
+- In 3D, the right stick turns the camera.
+
+Q: How do I make a character in pieces that walks?
+- Object → Tools → Character workshop.
+- New: cut up my image (a single image) (a character seen from the side), or New: I already have the pieces (one image per piece).
+- Cut out the pieces with your finger (head, body, arms, legs), then place the circles on the joints: Place it for me does it for you.
+- 3 Animate: tick the Ready-made moves you want (walk, jump, attack…).
+- 4 In the game: Place in the scene (it is animated live), or Create the animations: animations that the Platform character recognises by itself.
+
+Q: How do I make a portrait that talks and blinks?
+- Object → Tools → Animated portrait → New portrait (an image of a front-facing character).
+- 1 Face: draw around the head, the eyes and the mouth (or Find it for me). 2 Expressions: add happy, sad… with New expression.
+- 4 In the game → Place in the scene: it blinks, tilts its head and breathes by itself.
+- Nodes: Make it talk (portrait) (the mouth moves for the chosen time), Change the expression (portrait), Tilt the head (portrait). With Say a line, the mouth already moves by itself.
+
+Q: How do I make a character look or aim at something?
+- For a character from the Character workshop placed in the scene (not a simple image).
+- Look at (character): it turns its head toward the finger or toward an object (Object B), without stopping walking.
+- Aim with the arm (character): it points its front arm toward the finger or the object, to shoot or to show. Set « On » to no to stop.
+- For a simple image, the whole object turns: Face towards (a turret aiming at the player).
+
+Q: How do I know if the hero is on the ground or moving?
+- If on ground: True output if the object stands on a ground (Ground / wall, platform), False if it is in the air. Also works in 3D.
+- If moving: True if the object has moved since the previous frame.
+- Put them after Every frame or after a tap: jump only on the ground, footstep sounds only when it walks…
+
+Q: How do I make the hero come back at the last flag (checkpoint)?
+- Your hero is named heros. Create 2 variables posx and posy (Decimal number).
+- On Start → Modify Variable (posx, `=heros.x`) → Modify Variable (posy, `=heros.y`).
+- A flag with the tag flag: If object touches Tag (heros, flag) → the same two Modify Variable.
+- A Zone at the very bottom of the level, with the tag void: If object touches Tag (heros, void) → Move Object (heros, X `=posx`, Y `=posy`).
+- In 3D, it is ready-made: place a Checkpoint (Objects panel → Shapes) and choose Void around the grounds in 3D scene settings. A hero who falls comes back there by itself, and When the hero falls starts.
+
+Q: How do I make a trampoline that sends the hero very high?
+- Place the trampoline, give it the tag trampoline and the Ground / wall behaviour: the hero lands on it.
+- If object touches Tag (hero, trampoline) → Impulse (jump) (hero, -28).
+- A negative number goes up: the bigger it is, the higher the jump (a Medium jump is about -18).
+- To bounce only when it falls onto it: the Side touched setting of the same node, set to the bottom.
+
+### Questions about physics
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-physique.html)
+
+Q: How do I make a rope or a chain?
+- The hanging object (a lantern, a crate): Realistic physics, type Normal (falls, can be pushed). The hook: a small object at the top; it can stay without physics, it won't move.
+- On Start → Link two objects: Object A = the lantern, Object B = the hook, Kind of link “Rope”, and “Show the rope” set to Yes to see it.
+- “The finger can cut it” set to Yes: the player cuts the rope by sliding a finger across it, and the When a rope is cut event fires. To cut it with a node: Cut a link.
+- A chain that bends: several Realistic physics links, each one joined to the one before by a “Hinge” link.
+- In 3D: Attach two objects (3D), with Ball joint (pendulum, chain).
+
+Q: How do I make a swinging door or a drawbridge?
+- The door (or the bridge plank): Realistic physics, type Normal (falls, can be pushed).
+- On Start → Link two objects: Object A = the door, Object B left empty (it hangs on the scenery), Kind of link “Hinge”, point of object A Left (the hinge side; Bottom for a drawbridge). Give the link a name, for example bridge.
+- Lower limit and Upper limit, in degrees: how far it can turn (for example 0 and 90, a quarter turn).
+- To raise the bridge: Adjust a link (link bridge, Motor: speed 45; 0 to stop it). A door seen from above must not fall: Gravity for this object = None (floats).
+- In 3D: Attach two objects (3D), with Vertical hinge (door) or Lying hinge (drawbridge, swing). The object needs the Physics object (falls, rolls, bounces) behaviour.
+
+Q: How do I make a car or a ragdoll?
+- Tap Object → Tools → Create a body, and give it a name (for example car).
+- Add the parts with the ＋ button (an image or a shape) and place them like on a drawing: the body and two wheels, or the head, chest, arms and legs of a ragdoll.
+- Choose Link, tap two parts, then set the Kind of link on the right. Car: Wheel, with Motor and its Motor speed. Ragdoll: a Hinge at each elbow and each knee.
+- Tap Try it to watch it fall and roll, then Place in the scene. During the game, the Place a body (ragdoll, car…) node places another one.
+- To start or stop the motor in the game: Adjust a link, with the name written on the Name for the nodes: line. The player builds the vehicle? Assemble the parts node.
+
+Q: How do I throw an object in an arc (like Angry Birds)?
+- The bird and the crates: Realistic physics, type Normal (falls, can be pushed). The ground: Ground / wall.
+- A Throw button (Button with text): On Object Click (Throw) → Launch (angle and speed) (Object bird, Angle -45, Starting speed 1500).
+- Gravity does the rest: the bird flies in a curve and knocks the crates over. Angle 0 = to the right, -90 = up. More speed = farther.
+- So that the player can move objects with a finger: Finger held down → Grab with the finger (physics).
+- In 3D: Throw in an arc (3D) makes the object land right on a target.
+
+Q: How do I make an explosion that pushes the crates?
+- The crates have the Realistic physics behaviour: only these objects are blown away.
+- On Object Click (bomb) → Explosion (physics blast) (Object bomb, radius 400, force 1500) → Particle effect (Explosion model) → Destroy Object (bomb).
+- The closer a crate is to the center, the harder it is thrown, and it starts spinning. The node destroys nothing: Destroy Object is what makes the bomb disappear.
+- In 3D: Explosion blast (3D). The explosion you can see (particles, shaking): How to make an explosion?.
+
+Q: How do I draw a line with my finger that becomes an object?
+- On Start → Draw with your finger (Ink 2500). When the finger lifts, the line becomes a real physics object that falls and rolls.
+- “The drawing…” setting on “Stays in place (fixed)”: the line becomes a bridge or a wall that doesn't move.
+- When a line is finished: When a drawing is finished event, Object “# dessin” (the drawings' tag). The drawing is the involved object. If “# dessin” isn't in the list, give the tag dessin to a small hidden object (Tag (family of objects) line).
+- The ink left (in %) is in the encre variable: Every frame → Modify Text `=encre`. To put the pencil away: Draw with your finger with “Stop drawing”.
+
+Q: How do I set the gravity of the whole level (on the Moon)?
+- On Start → Set the physics world: Gravity downwards 20 % for the Moon (100 = normal, 0 = space, negative = everything falls upwards). Gravity to the right makes a wind that blows all the time.
+- This node only changes Realistic physics objects. A Falls and bounces object has its own Gravity setting (Light…) in ⚙ Object behavior.
+- Just one floating object (a balloon): Gravity for this object = None (floats), in the Realistic physics settings.
+- In 3D: Gravity (3D) (30 % = on the Moon). To make the platform hero jump higher: How do I change the jump height?.
+
+Q: What are Material, Weight, Bounce and Grip for?
+- They are the Realistic physics settings, in ⚙ Object behavior → ② ITS SETTINGS.
+- Material sets everything at once: Wood, Stone, Metal (very heavy), Rubber (bounces a lot), Ball (light and bouncy), Ice (slides), Feather (very light, slowed down by the air).
+- Weight: a heavy object pushes light ones and can hardly be pushed. Bounce: from nothing at all to a lot (a ball).
+- Grip: Slippery = like on ice (a hockey puck); Grippy = it stops quickly (a tyre). Air drag slows the object down in the air.
+- To change them during the game: Adjust a physics object node (in 3D: Set a physics object (3D)).
+
+Q: What is “Very fast object (never goes through a thin wall)” for?
+- A very fast object (a bullet, an arrow) can jump over a thin wall between two frames of the game: it goes through it.
+- Tick Very fast object (never goes through a thin wall) in the Realistic physics settings: Yop2D checks the whole way, and the wall stops it.
+- Only tick it for fast objects: it gives the phone a little more work. The box only exists for the Normal (falls, can be pushed) type.
+- For all objects at once: Set the physics world, Precision “High”.
+
+### Questions about puzzles, cards and turn-based games
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-puzzles.html)
+
+Q: How do I make a match-3 game (like Candy Crush)?
+- Place an object to be the board (a Square for example), and a few model objects: the pieces (at least 3, one per color), outside the screen.
+- On Start → Fill the grid: Object = the board, the number of columns and rows, and the names of the pieces separated by commas. There is never a match at the start.
+- Finger held down → Play on the grid (match 3) (Object = the board). The player swaps two neighbor pieces; matched pieces disappear, the others fall down.
+- One exit fires for each matched piece (to add points), another one when the move is finished (to count moves). A “Shuffle” button: Shuffle the grid.
+
+Q: How do I make a memory game (find the pairs)?
+- Each card = an image (its face) with the tag “carte”. Put an image of its back on top, with the tag “dos”, and choose the card as its Parent Object (Inspector, For the nodes (tag, parent) part).
+- On Start → Shuffle places on “# carte”: the cards change places, their backs follow them.
+- On Object Click on “# dos” → Visibility (the involved object, no): the card turns over. Then variables remember the first card to compare it with the second one.
+- The easiest way: open the ready-made example Home → Example games → “Memory cards” and look at its Blueprint.
+
+Q: How do I make a card game (poker, drawing cards, choosing cards)?
+- Each card = an image with the deck tag (“paquet”). Give it its value (2 to 14, the Ace is 14) and its suit (one number per suit) with Change a statistic.
+- Draw cards fills the player's hand up to the number you want and lines the cards up in a row.
+- Arrange the cards puts the hand back in order; the chosen cards (tag “choisie”) are raised a little.
+- Card combination (poker) looks at the chosen cards and leaves by the right exit: pair, three of a kind, straight, flush, full house…
+- Complete example: Example games → “Aces and Jokers”.
+
+Q: How do I make a “connect the dots” game?
+- Place an object to be the grid (a Square), and dots on it: Circle shapes with the tag “point”. Two dots of the same color make a pair.
+- Finger held down → Connect the dots: Object = the grid, the number of columns and rows.
+- The player pulls a wire from a dot to its twin, square by square. One exit fires for each connected pair, another when everything is connected (next level!).
+
+Q: How do I roll a die?
+- Create a variable “dice” (New variable).
+- A “Roll” button: On Object Click → Modify Variable “dice” = `=random(1, 6)`: a number from 1 to 6, 6 included.
+- Modify Text = `=dice` to show the result.
+- To move a pawn by that number of squares: Repeat (number of times `=dice`) → each time → Move the piece one cell.
+
+Q: How do I make a turn-based game (strategy)?
+- Place a Tile decor (the map) and your units: tag “joueur” for yours, “ennemi” for the others.
+- On Start → Give a unit sheet for each unit (life, attack, movement…), then Go to the next turn (teams “joueur,ennemi”).
+- Tapping a unit: If it is the turn of… “joueur” → Select the object → Show reachable cells.
+- Tapping the map: If the cell is reachable → Go to the cell (path). Then Attack, Mark as having played, and Go to the next turn.
+- At the start of each turn, the Local Event “tour_joueur” or “tour_ennemi” fires on its own: that is where you make each team play.
+
+Q: How do I make the computer play in a turn-based game?
+- In the Local Event “tour_ennemi”: Play like a computer (AI) on the enemy unit, with the tags of the enemies to aim at (“joueur”).
+- The unit picks the best square by itself and goes there. Choose its style: aggressive, careful or defensive.
+- When it has arrived, the chosen target becomes the involved object: connect Attack (the unit attacks the involved object), then Go to the next turn.
+- The unit needs a sheet (Give a unit sheet): the computer uses its movement and its range.
+
+Q: How do I make a fog of war?
+- Update the fog of war: the squares your team can't see become dark, and hidden enemies disappear.
+- Write the tag of your team (“joueur”) and the tag of the enemies to hide (“ennemi”). Each unit sees 3 squares around it (you can change it).
+- Run this node again at the start of each turn and after each move.
+- Remove the fog of war shows the whole map (at the end of the game, for example).
+
+Q: How do I give stats to units (attack, defense, ammo)?
+- Give a unit sheet (under On Start): life, attack, defense, movement and range. You can read them anywhere, for example `=archer.attaque`.
+- A stat of your own (ammo, mana, armor…): Change a statistic adds to it, removes from it or sets it. It is created on its own.
+- To test it: If the statistic… (for example “ammo greater than 0” before shooting).
+- Attack uses these sheets by itself: damage = the attacker's attack minus the target's defense.
+
+Q: How do I make hexagon or isometric (diamond) tiles?
+- With a Tile decor: tap it, then in the Inspector Configure Tiles → Cell shape: Squares, Hexagons (flat top), Hexagons (pointy top) or Diamonds (isometric view).
+- Without a tile decor: On Start → Grid shape (hexagons, isometric), and place the images of your squares yourself.
+- Then all the grid nodes follow the chosen shape: Show reachable cells, Go to the cell (path), Move the piece one cell, Place on a cell (column, row)…
+
+### Questions about scenes, the HUD and game menus
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html)
+
+Q: What is a HUD?
+- A HUD is a scene laid over the game, like a window pane: score, lives, pause button, joystick… It has its own Blueprint.
+- It does not move with the camera, it stays open when you change scenes, and it still works while the game is paused. It also works over a 3D scene.
+- To make one: New scene → 2D scene, name it HUD. In the Blueprint of the game scene: On Start → Open a HUD (Scene HUD). Close the HUD closes it.
+- One HUD at a time: opening another one closes the first. Full example: A pause menu.
+
+Q: How do I make a “Replay” button?
+- Add a button (Object → Interactive → Button with text) named replay. Blueprint: On Object Click (Object replay) → Modify Variable (Variable score, Value 0) → Restart the scene.
+- Restart the scene puts the objects back in place, but not the game variables (score, lives…): reset them yourself first, as above.
+- If the button is in a pause menu, put Resume the game first: otherwise the scene starts again… still paused.
+- To replay from the first level: Go to scene (Scene Level1) instead of Restart the scene.
+
+Q: How do I make a “Quit” button?
+- On Object Click (Object quit) → Quit the game. The created game (APK, Google Play) closes.
+- When you try it with Play, it only stops the game, like the ■ button: Yop2D stays open.
+- In a web game, a page cannot close itself: the game starts again from the beginning. No need for a Quit button there.
+
+Q: How do I react to the phone's back button?
+- If you do nothing: the back button stops the game (the created game closes).
+- To choose what happens: the Back button pressed event, in the Blueprint of the scene or of the HUD. Example: Back button pressed → Pause the game, then show your pause menu (A pause menu).
+- As soon as this event exists, the back button no longer closes the game: add a Quit the game button to your menu.
+- If a story window (history, saves…) is open, it closes first. In a web game, the Esc key on the keyboard does the same.
+
+Q: How do I make a level menu (with levels to unlock)?
+- One scene per level: Level1, Level2, Level3. Create a game variable level_max that is 1 at the start (Create a variable).
+- In the menu scene: Object → Interface elements → Scrolling list, named menu. Settings and style… → The choices (one per line): Level1, Level2, Level3 (the exact names of the scenes).
+- Blueprint of the menu: On Start → Load variables from a file.
+- When an interface element changes (Object menu) → If a variable… (Variable level_max, Comparison is greater than, Value `=menu.progression`) → True: Go to scene (by name) (Scene name `=menu.texte`). False: Show an alert window (“Not unlocked yet!”).
+- At the end of level 1: If a variable… (level_max is less than 2) → True: Modify Variable (level_max, 2) → Save variables to a file. Same with 3 at the end of level 2.
+
+Q: How do I make end-of-level stars (★★★)?
+- In the end scene: Object → Interface elements → Stars, named stars.
+- Settings and style…: Number of stars 3, Stars lit at the start 0, and untick The player can tap the stars (to rate).
+- Blueprint: On Start → Set Progress (Object stars, New progress `=score / 10`).
+- Here, 10 points = 1 star, 30 points = 3 stars (never more than the number of stars). Change the 10 for your game.
+
+Q: How do I make a drop-down list (difficulty, language)?
+- Object → Interface elements → Drop-down list. In the game, the player taps it: the list opens big, they pick one.
+- Settings and style… → The choices (one per line): Easy, Normal, Hard. Choice at the start (0 = the 1st, -1 = none): the one shown at the start.
+- The simplest: Variable that receives the value (optional) → New variable… (e.g. mode). It receives the chosen text. To react: By value (Value to test `=mode`, Case 1 Easy, Case 2 Normal, Case 3 Hard).
+- For the game's language: choices fr, en, es… and the variable langue: sentences written in several languages follow this choice (Write a text in several languages).
+- To change the list during the game: Change the choices of a list (choices separated by commas).
+
+Q: How do I make tabs (Options / Sound / Controls)?
+- Object → Interface elements → Tabs. Settings and style… → The choices (one per line): Options, Sound, Controls.
+- Place one Panel per tab (same category), named p_options, p_sound, p_controls.
+- Put your buttons and texts in their panel: in the object list of the left panel, long-press the object, then drag it onto the panel (it becomes its child).
+- In the tabs' Settings and style… → The panel of each tab (one object name per line, in the same order): p_options, p_sound, p_controls.
+- In the game, tapping a tab shows its panel and hides the others. No node to add.
+
+Q: How do I make a checkbox or a single choice?
+- Checkbox: yes / no (e.g. “Music”). Single choice: several choices, only one lit (Easy / Normal / Hard). Both are in Object → Interface elements.
+- In Settings and style…: Variable that receives the value (optional). The checkbox puts 1 (ticked) or 0 in it; the single choice puts the text of the choice (written in The choices (one per line)).
+- To react: If a variable… (checkbox: equals 1), By value (single choice), or the When an interface element changes event.
+- The variable changes when the player taps the element: give it the same starting value as the element. Same with a switch: An ON / OFF switch.
+
+Q: How do I make a round gauge (cooldown)?
+- Object → Interface elements → Round gauge, named cooldown. Settings and style…: Minimum value 0, Maximum value 100.
+- Blueprint: Every frame → Add to Variable (Variable charge, Value to add 1) → Set Progress (Object cooldown, New progress `=charge`).
+- When shooting: On Object Click (your button) → If a variable… (charge is at least 100) → True: shoot, then Modify Variable (charge, 0).
+- The gauge never goes above its maximum value. For a faster cooldown, add 2 instead of 1.
+
+Q: How do I grey out a button (not available yet)?
+- The Enable / disable an element node: Object buy, The element becomes Disable (greyed out). Enable makes it usable again, The opposite of now switches it.
+- Example: When Variable Changes (coins) → If a variable… (coins is less than 10) → True: disable; False: enable.
+- Greyed from the start: Settings and style… → Disabled (greyed out, doesn't react). A Button with text can also have an Image when disabled.
+- Careful: when greyed, it no longer plays its sound or vibration, but On Object Click still starts. Keep the coin test in the click chain.
+
+Q: How do I show a message window (alert)? And for Yes / No?
+- The Show an alert window node: a title, a message and only one button (OK at the start, you can change its text).
+- The game pauses while the window is shown (a setting of the node). The rest of the chain starts when the player taps the button.
+- For Yes / No: Ask a choice (two answers, one path for each), see Ask a question with 2 answers. Or your own window with two Button with text in a HUD, like the pause menu.
+
+Q: How do I make the phone vibrate?
+- The Vibration node: the duration in milliseconds (100 = a small bump, 1000 = 1 second). Example: If object touches Tag (hero, enemy) → Vibration (200).
+- For an interface element: Settings and style… → Vibration when tapped.
+- In Menu → Create the game, the Allow the game's vibrations box must stay ticked (it is at the start). A phone without a vibrator does nothing.
+
+Q: How do I slow down time (slow motion)?
+- The Game speed (slow motion) node: 0.5 = twice as slow, 1 = normal, 2 = twice as fast.
+- Example: Game speed (slow motion) (0.3) → Wait (1) → Game speed (slow motion) (1).
+- Always set it back to 1 afterwards: the speed stays until the end of the game, even after a scene change.
+- For a very short hit (a blow, an explosion): Hit stop, for example 0.06 second. The game gets its speed back by itself.
+
+Q: How do I change the game's start screen?
+- Object → Tools → Game start screen. Or Menu → Create the game → the Game start screen part → Create or edit….
+- You choose: Image (background, logo), Title and text, Entry, exit and filter, Sound and duration (music), Made with Yop2D (optional). Everything saves by itself.
+- It shows when the created game starts (APK, Google Play, web game), before the first scene, but not with Play: to see it, the ▶ Play button. None removes it.
+- It is not the title screen with a Play button: for that one, see A title screen.
+
+### Questions about sounds, music and video
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-sons.html)
+
+Q: How do I make my own music?
+- Tap Object → Tools → Create music.
+- Tap Block (+ icon): ready-made blocks (calm, action, mystery…) for the Melody, the Chords, the Bass line and the Drums. Tap ▶ to listen, then tap a block's name to take it: it goes into My blocks, already chosen.
+- Tap a square on its track: the block is placed there. To place another one, tap it in My blocks. Tap Listen to hear the result.
+- Want to write your own notes? Create my own block…, or Edit the block to change a block (the Give me an idea button helps).
+- Tap Create the sound: give it a name, and the music goes into the project's sounds. Play it with the Play music node (see Looping background music).
+
+Q: How do I use the ready-made music?
+- In Create music: Open button → Ready-made music (to edit)…. You need internet the first time.
+- Tap ▶ to listen, or tap a piece of music to open it. Change what you like, then tap Create the sound.
+- Without internet: Object → Files → Sounds and music → Yop2D library, Music family.
+- Your own music (.ogg, .mp3, .wav): Sounds and music → Import sounds.
+
+Q: How do I stop or change the music?
+- To stop it: Stop music node (for example on the game over screen).
+- To change it: another Play music with another piece of music. Only one music plays at a time: the new one replaces the old one.
+- The music keeps playing when you change scenes. If the next scene keeps the same music, don't add Play music again: it would start over from the beginning.
+- Pause the game also pauses the music; Resume the game starts it again from the same place.
+
+Q: How do I make a "Sound off" button?
+- Place a Switch (Object → Interface elements) and store its value in a variable, for example sound.
+- Nodes: When an interface element changes → If a variable… (sound is at least 1) → Play music; otherwise → Stop music.
+- To mute the sound effects too: put If a variable… (sound is at least 1) before each Play sound.
+- Step-by-step recipe: An ON / OFF switch. For an options screen: A settings screen.
+
+Q: How do I make a sound effect (laser, jump, explosion)?
+- Tap Object → Tools → Create a sound effect.
+- On the left, Ready-made (fully adjustable): Laser, Jump, Coin, Explosion… Tap a sound: you hear it right away. At random makes one up.
+- On the right, change the settings (pitch, length, echo…): the sound plays again after each change.
+- Tap Save and give it a name: the sound effect goes into the project's sounds. Play it with Play sound (see A sound effect on contact).
+
+Q: How do I make a sound that gets louder up close?
+- In 3D, a looping sound (waterfall, campfire): tap the object, then in the Inspector, SOUND AROUND IT section, choose a Looping sound and set Heard up to (meters).
+- In 3D, a sound played once (a distant explosion, a creaking door): Play a sound at this spot (3D) node. It is louder when the camera is close.
+- In 2D, Yop2D Next can't do it on its own yet: just set the volume of the Play sound node (lower for a faraway sound).
+
+Q: How do I put a video in my game?
+- In a 2D scene, tap Object → Decor → Video.
+- In the Inspector, tap the Video line → Import a video from the tablet… (.mp4 recommended). Yop2D prepares it: this can take a moment.
+- The Starts on its own when the scene begins box is already ticked. You can also tick Loop or Without sound. For a cutscene, stretch the object over the whole game screen.
+- Nodes: Play the video, Pause the video, Stop the video. After the intro: When the video ends → Go to scene.
+
+### Questions about variables, texts and data
+(https://zinzin66.github.io/Yop2d-web/guides/en/questions-variables.html)
+
+Q: How do I stop a variable from going past a limit?
+- Node Keep a variable between two values (category Variables & Inventory): choose the Variable, then the Minimum and the Maximum. Example: life stays between 0 and 100.
+- It works at the moment it runs: connect it right after each Add to Variable that changes this variable.
+- For a counter that goes back to 0 (a padlock digit), Add to Variable also has the setting Back to 0 after.
+
+Q: How do I pick a random number?
+- Node Random number: it puts a random number in the chosen Variable. The setting Between (min, max) contains `random(1, 6)` (a dice): change the two numbers, for example `random(1, 100)`. The first and the last number can both come out.
+- In any formula: `=random(1, 6)` (for example in Modify Variable, or for a random X position).
+- Random number is different: it is a green node (category Values (green wires)) that stores nothing. You connect it to another node's setting with the 🔗 button; it picks a new number every time.
+
+Q: How do I make an inventory?
+- Create a game variable (GAME VARIABLES → New variable), for example sac, of type Inventory list.
+- When the hero touches an object: If object touches Tag → Add to inventory (Object The involved object (the touched object), Variable sac). The object's name goes into the bag, only once.
+- To check: If in inventory (outputs True / False). To remove: Remove from inventory.
+- To show it: Object → Interface elements → Inventory grid, then Settings and style… → Or the choices of a list variable (inventory), read during the game: choose sac. Each slot shows the project image that has the object's name, otherwise its name.
+
+Q: How do I combine two objects (stick + cloth = torch)?
+- Node Combine two objects: Object A, Object B and Result object name (for example torche). A and B disappear; a copy of the torch appears where A was.
+- The result object must exist in the scene, otherwise nothing changes: place a torch and untick Visible in the game in the Inspector. The copy itself is visible.
+- For two objects in the bag: two Remove from inventory (stick, cloth), then Add to inventory with the hidden torch.
+
+Q: How do I make the game react when a variable changes?
+- Event When Variable Changes: choose the variable. It starts at every change, wherever it comes from. Example: when vie changes → Modify Text `=vie`, then check if life is at 0.
+- It does not start when the game begins, only when the value changes.
+- It works with the GAME VARIABLES, not with an object's variables.
+
+Q: How do I make a shop (buy with coins)?
+- A game variable pieces (Whole number) and a Buy button (Object → Interactive → Button with text).
+- On Object Click (the button) → If a variable…: pieces, is at least, Value 10 (the price).
+- Output True → Add to Variable: pieces, -10 → Add to inventory (the sword, hidden in the scene) → Modify Text `=pieces`.
+- Output False → Small message at the bottom of the screen to say there are not enough coins.
+
+Q: How do I use a data table in a formula?
+- Write `=tableau("Monstres", "Orc", "Vie")`: the table name, then the row, then the column, in quotes. Capital letters and accents don't matter; if the cell does not exist, the result is 0.
+- It works in every setting that accepts a formula (Modify Variable, Modify Text, Condition…). The row can come from a variable, without quotes: `=tableau("Monstres", ligne_tableau, "Vie")`.
+- To give all the columns to an object at once: Give a row's values (table). How-to: Make a list of products.
+
+Q: How do I write the dialogues of my game?
+- Object → Tools → Texts and dialogues, then Open.
+- New sentence, then give it a Sentence name (for the nodes): intro.bonjour puts the sentence in the group intro.
+- Write the sentence in each language (button Languages to choose which ones are shown). Preview in the game shows the dialogue box.
+- In the Blueprint: Show dialogue writes the sentence in a text object; in Say a line, tap Take from the game texts.
+
+Q: How do I ask the player for their name?
+- The easiest way: node Ask the player for a text (name…) (Variable prenom, of type Text). A window with the keyboard opens; the next nodes start when the player taps OK.
+- In Say a line, write `{prenom}` in the sentence to show the name. In a text: Modify Text `=prenom`.
+- Or a field in your scene: Object → Interface elements → Text field. In Settings and style…, choose the Variable that receives the text, then use the event When the player has finished writing.
+
+Q: How do I change the font of a text?
+- Tap the text, then in the Inspector the line Font: choose a font from the library (each name is written in its own font). Normal font brings back the starting one.
+- For a button or an interface element: Settings and style… → Font.
+- Your own font (.ttf or .otf): FILES part of the left panel → Import (everything). It then shows up in the list of fonts.
+- During the game: node Change the text font.
+
+Q: How do I make a nice title?
+- Object → Texts → Styled title. In the Inspector, line Style: choose a ready-made style (with its font) or Create a new style….
+- The small pencil next to it (Edit this style…) sets the outline, shadow, neon, relief, gradient, curve…
+- All the styles of the project: Object → Tools → Title styles.
+
+Q: How do I show a small message at the bottom of the screen?
+- Node Small message at the bottom of the screen: write the Message. It stays about 2 seconds, then fades away by itself.
+- Start with = for a calculation: `="Score " + score`.
+- For a message that waits for the player to tap OK: Show an alert window. For a text that stays: a text object and Modify Text.
+
+Q: How do I make a text that writes itself letter by letter?
+- Node Say a line: the sentence is written letter by letter in a dialogue box. Tapping the screen while it writes shows the whole sentence; tapping again goes on.
+- The speed of the letters is set in Object → Tools → Dialogue style.
+- Show dialogue and Modify Text show the whole text at once. See Make a character talk.
+
+Q: How do I make a high score (record)?
+- Two game variables: score and record (Whole number, 0 at the start).
+- On Start → Load variables from a file: Save name record, Variables record.
+- At the end of the game → If a variable…: score, is greater than, Value `=record`.
+- Output True → Modify Variable: record, Value `=score` → Save variables to a file: Save name record, Variables record.
+- To show it: Modify Text `=record`.
+
+Q: How do I erase the save (New game)?
+- New game button → Delete a save: write the same Save name as in Save variables to a file (* erases all the saves of the game, the high score too).
+- The file is erased, but the variables keep their value during the current game: reset them with Modify Variable (score to 0, lives to 3…).
+- Continue button: On Start → If a save exists → output False → Visibility: no (the button stays hidden while there is nothing to continue).
+- "Save the state" or "to a file"? See What is the difference between…?.
 
 ## Node names in every language
 

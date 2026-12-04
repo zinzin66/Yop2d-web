@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions sur les variables, les textes et les données | Yop2D Next</title>
+<meta name="description" content="Hasard, inventaire, boutique, meilleur score, nouvelle partie, prénom du joueur, police, joli titre, dialogues : les réponses courtes de Yop2D Next.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/questions-variables.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-variables.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-variables.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-variables.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-variables.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-variables.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-variables.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-variables.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-variables.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-variables.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-variables.html">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Questions sur les variables, les textes et les données",
+ "description": "Hasard, inventaire, boutique, meilleur score, nouvelle partie, prénom du joueur, police, joli titre, dialogues : les réponses courtes de Yop2D Next.",
+ "inLanguage": "fr",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../fr/index.html">← Yop2D</a>
+<h1>Questions sur les variables, les textes et les données</h1>
+<p>Guide débutant · sans code</p>
+<p class="langues"><strong>Français</strong> · <a href="en/questions-variables.html" hreflang="en">English</a> · <a href="es/questions-variables.html" hreflang="es">Español</a> · <a href="de/questions-variables.html" hreflang="de">Deutsch</a> · <a href="it/questions-variables.html" hreflang="it">Italiano</a> · <a href="pt/questions-variables.html" hreflang="pt">Português</a> · <a href="ru/questions-variables.html" hreflang="ru">Русский</a> · <a href="zh/questions-variables.html" hreflang="zh">中文</a> · <a href="ja/questions-variables.html" hreflang="ja">日本語</a> · <a href="ar/questions-variables.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible). Les noms des boutons et des nœuds sont ceux de Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Comment faire ? Toutes les fiches courtes, avec une recherche</a></p>
+<p>Les questions qu'on pose le plus sur les variables (score, vies, argent…), les textes et les sauvegardes. Les noms en <strong>gras</strong> sont ceux que tu vois à l'écran.</p>
+<div class="tip">👉 Un mot que tu ne comprends pas ? Voir <a href="glossaire.html">Les mots de Yop2D</a>. Pour commencer : <a href="faire-variable.html">Créer et utiliser une variable</a>.</div>
+<h2 id="variable-limite">Comment empêcher une variable de dépasser une limite ?</h2>
+<div class="method">
+<ul><li>Nœud <strong>Garder une variable entre deux valeurs</strong> (catégorie <strong>Variables &amp; Inventaire</strong>) : choisis la <strong>Variable</strong>, puis le <strong>Minimum</strong> et le <strong>Maximum</strong>. Exemple : la vie reste entre 0 et 100.</li><li>Il agit <strong>au moment où il passe</strong> : branche-le juste après chaque <strong>Ajouter à Variable</strong> qui change cette variable.</li><li>Pour un compteur qui repart à 0 (un chiffre de cadenas), <strong>Ajouter à Variable</strong> a aussi le réglage <strong>Revenir à 0 après</strong>.</li></ul>
+</div>
+<h2 id="nombre-hasard">Comment tirer un nombre au hasard ?</h2>
+<div class="method">
+<ul><li>Nœud <strong>Nombre aléatoire</strong> : il met un nombre au hasard dans la <strong>Variable</strong> choisie. Le réglage <strong>Entre (min, max)</strong> contient <code>random(1, 6)</code> (un dé) : change les deux nombres, par exemple <code>random(1, 100)</code>. Le premier et le dernier nombre peuvent sortir.</li><li>Dans n'importe quelle formule : <code>=random(1, 6)</code> (par exemple dans <strong>Modifier Variable</strong>, ou pour une position X au hasard).</li><li><strong>Nombre au hasard</strong> est différent : c'est un nœud vert (catégorie <strong>Valeurs (fils verts)</strong>) qui ne range rien. On le branche sur le réglage d'un autre nœud avec le bouton 🔗 ; il tire un nouveau nombre à chaque fois.</li></ul>
+</div>
+<h2 id="inventaire">Comment faire un inventaire ?</h2>
+<div class="method">
+<ol><li>Crée une variable du jeu (<strong>VARIABLES DU JEU</strong> → <strong>Nouvelle variable</strong>), par exemple <strong>sac</strong>, de type <strong>Liste d'inventaire</strong>.</li><li>Quand le héros touche un objet : <strong>Si objet touche Tag</strong> → <strong>Ajouter à l'inventaire</strong> (Objet <strong>L'objet impliqué (l'objet touché)</strong>, Variable <strong>sac</strong>). Le nom de l'objet entre dans le sac, une seule fois.</li><li>Pour tester : <strong>Si dans l'inventaire</strong> (sorties <strong>Vrai</strong> / <strong>Faux</strong>). Pour enlever : <strong>Retirer de l'inventaire</strong>.</li><li>Pour le montrer : <strong>Objet</strong> → <strong>Éléments d'interface</strong> → <strong>Grille d'inventaire</strong>, puis <strong>Réglages et style…</strong> → <strong>Ou les choix d'une variable liste (inventaire), lue pendant le jeu</strong> : choisis <strong>sac</strong>. Chaque case montre l'image du projet qui porte le nom de l'objet, sinon son nom.</li></ol>
+</div>
+<div class="tip">👉 Ces nœuds lisent le <strong>nom</strong> de l'objet choisi : il doit encore être dans la scène. Après l'avoir ramassé, cache-le (<strong>Visibilité</strong> : non) au lieu de le détruire. Un exemple complet : <a href="faire-cle-porte.html">Une clé qui ouvre une porte</a>.</div>
+<h2 id="combiner-objets">Comment combiner deux objets (bâton + chiffon = torche) ?</h2>
+<div class="method">
+<ul><li>Nœud <strong>Combiner deux objets</strong> : <strong>Objet A</strong>, <strong>Objet B</strong> et <strong>Nom de l'objet résultat</strong> (par exemple <strong>torche</strong>). A et B disparaissent ; une copie de la torche apparaît à la place de A.</li><li>L'objet résultat doit exister dans la scène, sinon rien ne change : pose une torche et décoche <strong>Visible en jeu</strong> dans l'Inspecteur. La copie, elle, est visible.</li><li>Pour deux objets <strong>du sac</strong> : deux <strong>Retirer de l'inventaire</strong> (bâton, chiffon), puis <strong>Ajouter à l'inventaire</strong> avec la torche cachée.</li></ul>
+</div>
+<h2 id="quand-variable-change">Comment faire réagir le jeu quand une variable change ?</h2>
+<div class="method">
+<ul><li>Événement <strong>Quand Variable Change</strong> : choisis la variable. Il se lance à chaque changement, d'où qu'il vienne. Exemple : quand <strong>vie</strong> change → <strong>Modifier Texte</strong> <code>=vie</code>, puis tester si la vie est à 0.</li><li>Il ne se lance pas au démarrage du jeu, seulement quand la valeur change.</li><li>Il marche avec les <strong>VARIABLES DU JEU</strong>, pas avec les variables d'un objet.</li></ul>
+</div>
+<h2 id="boutique">Comment faire une boutique (acheter avec des pièces) ?</h2>
+<div class="method">
+<ol><li>Une variable du jeu <strong>pieces</strong> (<strong>Nombre entier</strong>) et un bouton <strong>Acheter</strong> (<strong>Objet</strong> → <strong>Interactifs</strong> → <strong>Bouton avec texte</strong>).</li><li><strong>Au Clic sur Objet</strong> (le bouton) → <strong>Si une variable…</strong> : <strong>pieces</strong>, <strong>est au moins</strong>, Valeur <strong>10</strong> (le prix).</li><li>Sortie <strong>Vrai</strong> → <strong>Ajouter à Variable</strong> : <strong>pieces</strong>, <strong>-10</strong> → <strong>Ajouter à l'inventaire</strong> (l'épée, cachée dans la scène) → <strong>Modifier Texte</strong> <code>=pieces</code>.</li><li>Sortie <strong>Faux</strong> → <strong>Petit message en bas de l'écran</strong> pour dire qu'il manque des pièces.</li></ol>
+</div>
+<div class="tip">👉 Beaucoup d'articles ? Range les prix dans un tableau : voir <a href="faire-tableau-produits.html">Faire une liste de produits</a>.</div>
+<h2 id="tableau-formule">Comment utiliser un tableau de données dans une formule ?</h2>
+<div class="method">
+<ul><li>Écris <code>=tableau("Monstres", "Orc", "Vie")</code> : le nom du tableau, puis la ligne, puis la colonne, entre guillemets. Les majuscules et les accents ne comptent pas ; si la case n'existe pas, le résultat est 0.</li><li>Ça marche dans tous les réglages qui acceptent une formule (<strong>Modifier Variable</strong>, <strong>Modifier Texte</strong>, <strong>Condition</strong>…). La ligne peut venir d'une variable, sans guillemets : <code>=tableau("Monstres", ligne_tableau, "Vie")</code>.</li><li>Pour donner d'un coup toutes les colonnes à un objet : <strong>Donner les valeurs d'une ligne (tableau)</strong>. Mode d'emploi : <a href="faire-tableau-produits.html">Faire une liste de produits</a>.</li></ul>
+</div>
+<h2 id="ecrire-dialogues">Comment écrire les dialogues de mon jeu ?</h2>
+<div class="method">
+<ol><li><strong>Objet</strong> → <strong>Outils</strong> → <strong>Textes et dialogues</strong>, puis <strong>Ouvrir</strong>.</li><li><strong>Nouvelle phrase</strong>, puis donne-lui un <strong>Nom de la phrase (pour les nœuds)</strong> : <strong>intro.bonjour</strong> range la phrase dans le groupe <strong>intro</strong>.</li><li>Écris la phrase dans chaque langue (bouton <strong>Langues</strong> pour choisir celles qui sont montrées). <strong>Aperçu dans le jeu</strong> montre la boîte de dialogue.</li><li>Dans le <strong>Blueprint</strong> : <strong>Afficher un dialogue</strong> écrit la phrase dans un objet texte ; dans <strong>Dire une phrase</strong>, touche <strong>Prendre dans les textes du jeu</strong>.</li></ol>
+</div>
+<div class="tip">👉 Voir aussi <a href="faire-langues.html">Écrire un texte en plusieurs langues</a> et <a href="faire-parler.html">Faire parler un personnage</a>.</div>
+<h2 id="demander-prenom">Comment demander son prénom au joueur ?</h2>
+<div class="method">
+<ul><li>Le plus simple : nœud <strong>Demander un texte au joueur (prénom…)</strong> (Variable <strong>prenom</strong>, de type <strong>Texte</strong>). Une fenêtre avec le clavier s'ouvre ; la suite part quand le joueur touche OK.</li><li>Dans <strong>Dire une phrase</strong>, écris <code>{prenom}</code> dans la phrase pour montrer le prénom. Dans un texte : <strong>Modifier Texte</strong> <code>=prenom</code>.</li><li>Ou un champ dans ta scène : <strong>Objet</strong> → <strong>Éléments d'interface</strong> → <strong>Champ de texte</strong>. Dans <strong>Réglages et style…</strong>, choisis la <strong>Variable qui reçoit le texte</strong>, puis utilise l'événement <strong>Quand le joueur a fini d'écrire</strong>.</li></ul>
+</div>
+<h2 id="changer-police">Comment changer la police d'un texte ?</h2>
+<div class="method">
+<ul><li>Touche le texte, puis dans l'Inspecteur la ligne <strong>Police</strong> : choisis une police de la bibliothèque (chaque nom est écrit dans sa police). <strong>Police normale</strong> remet celle de départ.</li><li>Pour un bouton ou un élément d'interface : <strong>Réglages et style…</strong> → <strong>Police</strong>.</li><li>Ta propre police (.ttf ou .otf) : partie <strong>FICHIERS</strong> du panneau de gauche → <strong>Importer (tout)</strong>. Elle apparaît ensuite dans la liste des polices.</li><li>Pendant le jeu : nœud <strong>Changer la police du texte</strong>.</li></ul>
+</div>
+<h2 id="joli-titre">Comment faire un joli titre ?</h2>
+<div class="method">
+<ul><li><strong>Objet</strong> → <strong>Textes</strong> → <strong>Titre stylisé</strong>. Dans l'Inspecteur, ligne <strong>Style</strong> : choisis un style tout prêt (avec sa police) ou <strong>Créer un nouveau style…</strong>.</li><li>Le petit crayon à côté (<strong>Modifier ce style…</strong>) règle le contour, l'ombre, le néon, le relief, le dégradé, la courbure…</li><li>Tous les styles du projet : <strong>Objet</strong> → <strong>Outils</strong> → <strong>Styles de titres</strong>.</li></ul>
+</div>
+<h2 id="petit-message">Comment afficher un petit message en bas de l'écran ?</h2>
+<div class="method">
+<ul><li>Nœud <strong>Petit message en bas de l'écran</strong> : écris le <strong>Message</strong>. Il reste environ 2 secondes, puis s'efface tout seul.</li><li>Commence par <strong>=</strong> pour un calcul : <code>="Score " + score</code>.</li><li>Pour un message qui attend que le joueur touche OK : <strong>Afficher une fenêtre d'alerte</strong>. Pour un texte qui reste : un objet texte et <strong>Modifier Texte</strong>.</li></ul>
+</div>
+<h2 id="lettre-par-lettre">Comment faire un texte qui s'écrit lettre par lettre ?</h2>
+<div class="method">
+<ul><li>Nœud <strong>Dire une phrase</strong> : la phrase s'écrit lettre par lettre dans une boîte de dialogue. Toucher l'écran pendant l'écriture montre toute la phrase ; toucher encore passe à la suite.</li><li>La vitesse des lettres se règle dans <strong>Objet</strong> → <strong>Outils</strong> → <strong>Style des dialogues</strong>.</li><li><strong>Afficher un dialogue</strong> et <strong>Modifier Texte</strong>, eux, affichent le texte d'un seul coup. Voir <a href="faire-parler.html">Faire parler un personnage</a>.</li></ul>
+</div>
+<h2 id="meilleur-score">Comment faire un meilleur score (record) ?</h2>
+<div class="method">
+<ol><li>Deux variables du jeu : <strong>score</strong> et <strong>record</strong> (<strong>Nombre entier</strong>, 0 au départ).</li><li><strong>Au Démarrage</strong> → <strong>Charger les variables depuis un fichier</strong> : Nom de la sauvegarde <strong>record</strong>, Variables <strong>record</strong>.</li><li>À la fin de la partie → <strong>Si une variable…</strong> : <strong>score</strong>, <strong>est plus grand que</strong>, Valeur <code>=record</code>.</li><li>Sortie <strong>Vrai</strong> → <strong>Modifier Variable</strong> : <strong>record</strong>, Valeur <code>=score</code> → <strong>Sauvegarder les variables dans un fichier</strong> : Nom de la sauvegarde <strong>record</strong>, Variables <strong>record</strong>.</li><li>Pour l'afficher : <strong>Modifier Texte</strong> <code>=record</code>.</li></ol>
+</div>
+<div class="tip">👉 N'oublie pas le <strong>=</strong> dans <code>=score</code> : sans lui, la variable reçoit le mot « score ». Plus de détails : <a href="faire-sauvegarde.html">Garder le score après avoir fermé le jeu</a>.</div>
+<h2 id="effacer-sauvegarde">Comment effacer la sauvegarde (Nouvelle partie) ?</h2>
+<div class="method">
+<ul><li>Bouton <strong>Nouvelle partie</strong> → <strong>Supprimer une sauvegarde</strong> : écris le même <strong>Nom de la sauvegarde</strong> que dans <strong>Sauvegarder les variables dans un fichier</strong> (* efface toutes les sauvegardes du jeu, le record aussi).</li><li>Le fichier est effacé, mais les variables gardent leur valeur pendant la partie en cours : remets-les avec <strong>Modifier Variable</strong> (score à 0, vies à 3…).</li><li>Bouton <strong>Continuer</strong> : <strong>Au Démarrage</strong> → <strong>Si une sauvegarde existe</strong> → sortie <strong>Faux</strong> → <strong>Visibilité</strong> : non (le bouton est caché tant qu'il n'y a rien à reprendre).</li><li>« Sauvegarder l'état » ou « dans un fichier » ? Voir <a href="differences.html">Quelle différence entre… ?</a>.</li></ul>
+</div>
+<div class="tip">👉 Tu ne trouves pas ta question ? Regarde <a href="ou-trouver.html">Où trouver… ?</a> et <a href="depannage.html">Mon jeu ne marche pas</a>.</div>
+
+<div class="nav">
+<a href="questions-ennemis.html">← Ennemis et combat</a>
+<a href="questions-scenes.html">Guide suivant : Scènes, HUD et menus →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, moteur de jeu 2D gratuit et sans code pour Android · <a href="../fr/index.html">Site officiel</a> · <a href="../noeuds/fr.html">Référence des nœuds</a></p>
+</footer>
+</body>
+</html>

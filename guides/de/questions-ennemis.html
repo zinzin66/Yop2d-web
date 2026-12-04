@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fragen zu Gegnern und Kämpfen | Yop2D Next</title>
+<meta name="description" content="Ein Leben verlieren, auf einen Gegner springen, Gegner, die schießen, fliehen oder einem Weg folgen, Lenkraketen, ein Boss, Kampfspiel, Tower Defense: Antworten.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-ennemis.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-ennemis.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-ennemis.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-ennemis.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-ennemis.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-ennemis.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-ennemis.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-ennemis.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-ennemis.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-ennemis.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-ennemis.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Fragen zu Gegnern und Kämpfen",
+ "description": "Ein Leben verlieren, auf einen Gegner springen, Gegner, die schießen, fliehen oder einem Weg folgen, Lenkraketen, ein Boss, Kampfspiel, Tower Defense: Antworten.",
+ "inLanguage": "de",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../de/index.html">← Yop2D</a>
+<h1>Fragen zu Gegnern und Kämpfen</h1>
+<p>Anleitung für Einsteiger · ohne Code</p>
+<p class="langues"><a href="../questions-ennemis.html" hreflang="fr">Français</a> · <a href="../en/questions-ennemis.html" hreflang="en">English</a> · <a href="../es/questions-ennemis.html" hreflang="es">Español</a> · <strong>Deutsch</strong> · <a href="../it/questions-ennemis.html" hreflang="it">Italiano</a> · <a href="../pt/questions-ennemis.html" hreflang="pt">Português</a> · <a href="../ru/questions-ennemis.html" hreflang="ru">Русский</a> · <a href="../zh/questions-ennemis.html" hreflang="zh">中文</a> · <a href="../ja/questions-ennemis.html" hreflang="ja">日本語</a> · <a href="../ar/questions-ennemis.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Für Yop2D Next, die neue 2D- + 3D-Version von Yop2D (bald verfügbar). Die Namen der Schaltflächen und Knoten sind die von Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Wie geht das? Alle kurzen Anleitungen, mit Suche</a></p>
+<p>Kurze Antworten auf Fragen zu <strong>Gegnern</strong>, zum <strong>Schießen</strong> und zum <strong>Kämpfen</strong> in Yop2D Next. Die Namen in <strong>Fettschrift</strong> siehst du so auf dem Bildschirm.</p>
+<div class="tip">👉 Ein Wort, das du nicht verstehst? Schau in <a href="../de/glossaire.html">Die Wörter von Yop2D</a>.</div>
+<h2 id="perdre-vie-ennemi">Wie verliere ich ein Leben, wenn ein Gegner den Helden berührt?</h2>
+<div class="method">
+<ul><li>Leg eine Spielvariable <strong>leben</strong> an (Knopf <strong>Neue Variable</strong>, Startwert 3) und gib deinen Gegnern den Tag <strong>gegner</strong> (Zeile <strong>Tag (Objektfamilie)</strong> im Inspektor).</li><li>Knoten: <strong>Wenn Objekt Tag berührt</strong> (Objekt <strong>held</strong>, Tag <strong>gegner</strong>) → <strong>Zu Variable hinzufügen</strong> (<strong>leben</strong>, <strong>-1</strong>) → <strong>Blinken</strong> (Objekt <strong>held</strong>, Dauer <strong>1500</strong>).</li><li>Dieses Ereignis startet nur einmal pro Berührung: Der Held verliert ein Leben, nicht alle, auch wenn er am Gegner kleben bleibt.</li><li>In 3D greift ein Gegner, der den Helden verfolgt, von selbst an, wenn er nah ist: Nimm das Ereignis <strong>Wenn ein Gegner angreift</strong>.</li><li>Das ganze Rezept, mit dem Text für die Leben und dem Spielende: <a href="../de/faire-vies.html">Wie bekomme ich 3 Leben?</a>.</li></ul>
+</div>
+<h2 id="sauter-sur-ennemi">Wie besiege ich einen Gegner, indem ich auf ihn springe?</h2>
+<div class="method">
+<ol><li>Der Held hat das Verhalten <strong>Plattform-Figur</strong>. Der Gegner hat den Tag <strong>gegner</strong> (zum Beispiel ein Gegner mit <strong>Patrouille (hin und her)</strong>).</li><li><strong>Wenn Objekt Tag berührt</strong>: Objekt <strong>held</strong>, Tag <strong>gegner</strong>, <strong>Berührte Seite</strong> = „Die Unterseite (steht darauf)“. Das Ereignis startet nur, wenn die Unterseite des Helden den Gegner berührt.</li><li>Dann: <strong>Objekt zerstören</strong> (Objekt = <strong>Das beteiligte Objekt (das berührte Objekt)</strong>, der plattgemachte Gegner) → <strong>Impuls (Sprung)</strong> (Objekt <strong>held</strong>, Kraft <strong>-12</strong>): Der Held federt hoch.</li><li>Um ein Leben zu verlieren, wenn der Gegner dich von der Seite berührt: noch zwei <strong>Wenn Objekt Tag berührt</strong>, eins für die linke Seite, eins für die rechte. Nicht „Überall“: Sonst würde auch ein Sprung auf seinen Kopf ein Leben kosten.</li></ol>
+</div>
+<h2 id="ennemi-qui-tire">Wie lasse ich einen Gegner von selbst schießen?</h2>
+<div class="method">
+<ol><li>Das Modell für den Schuss: ein kleines Objekt namens <strong>gegner_schuss</strong>, mit dem Tag <strong>gegner_schuss</strong>. Leg es außerhalb des Bildschirms hin und nimm den Haken bei <strong>Im Spiel sichtbar</strong> weg: Yop2D macht für jeden Schuss eine Kopie davon.</li><li><strong>Beim Start</strong> → <strong>Wiederholen</strong> (alle <strong>2</strong> Sekunden, Anzahl <strong>0</strong> = endlos).</li><li>Ausgang „Jedes Mal“ → <strong>Ein Objekt abfeuern</strong>: Objekt A <strong>gegner</strong>, <strong>Objekt B</strong> <strong>held</strong>, Modellname <strong>gegner_schuss</strong>, <strong>Richtung</strong> „Zu einem Objekt (in Objekt B gewählt)“. Der Schuss fliegt zum Helden.</li><li>Wenn der Schuss den Helden berührt: <strong>Wenn Objekt Tag berührt</strong> (<strong>held</strong>, <strong>gegner_schuss</strong>) → <strong>Objekt zerstören</strong> (das beteiligte Objekt: der Schuss) → <strong>Zu Variable hinzufügen</strong> (<strong>leben</strong>, <strong>-1</strong>).</li><li>Mehrere Gegner? Wähle in <strong>Ein Objekt abfeuern</strong> bei Objekt A „# gegner“: Jedes Objekt mit diesem Tag schießt. Mehr dazu: <a href="../de/faire-tirer.html">Wie schieße ich ein Geschoss ab?</a>.</li></ol>
+</div>
+<h2 id="ennemi-qui-fuit">Wie mache ich einen Gegner, der wegläuft?</h2>
+<div class="method">
+<ul><li><strong>Beim Start</strong> → <strong>Vor Objekt fliehen</strong>: Objekt A = der, der wegläuft (ein Huhn), <strong>Objekt B</strong> = der Held, Geschwindigkeit <strong>3</strong>.</li><li>Es entfernt sich von selbst vom Helden, ohne Ende, und bleibt an Wänden stehen.</li><li>Damit es nicht aus dem Bildschirm läuft: <strong>Im Bildschirm behalten</strong>. Um es anzuhalten (es wurde gefangen): <strong>Objekt stoppen</strong>.</li><li>Das Gegenteil, ein Gegner, der dir nachläuft: <strong>Objekt verfolgen</strong> (siehe <a href="../de/faire-poursuite.html">Ein Gegner, der den Helden verfolgt</a>).</li></ul>
+</div>
+<h2 id="ennemi-labyrinthe">Wie mache ich einen Gegner, der seinen Weg durch ein Labyrinth findet?</h2>
+<div class="method">
+<ul><li><strong>Beim Start</strong> → <strong>Zu einem Objekt gehen (Weg)</strong>: Objekt A = das Gespenst, <strong>Objekt B</strong> = der Held. Einmal reicht: Der Weg wird neu berechnet, wenn sich der Held bewegt.</li><li>Es findet von selbst den kürzesten Weg, Feld für Feld, und geht um Wände herum: Objekte mit <strong>Boden / Wand</strong> und die <strong>Feste Kacheln</strong> einer Kachel-Kulisse.</li><li>Der Ausgang „Angekommen“ startet, wenn es den Helden berührt. Diagonalen = ja: Es läuft auch schräg. Um es anzuhalten: <strong>Weg stoppen</strong>.</li><li>Um zu einer genauen Stelle zu gehen (nicht zu einem Objekt): <strong>Zu einem Punkt gehen (Weg)</strong>.</li></ul>
+</div>
+<h2 id="ennemi-suit-chemin">Wie lasse ich einen Gegner einem Weg folgen?</h2>
+<div class="method">
+<ol><li>Tippe auf <strong>Objekt</strong> → <strong>Werkzeuge</strong> → <strong>Weg erstellen</strong>. Gib einen <strong>Name des Wegs</strong> ein (zum Beispiel <strong>strasse</strong>).</li><li>Tippe mit <strong>Punkte setzen</strong> Punkt für Punkt in die Szene, vom Anfang bis zum Ende. ▶ <strong>Durchlaufen</strong> zeigt die Strecke. Ein Punkt mit mehreren Ausgängen ist eine Kreuzung.</li><li>Im Blueprint: <strong>Beim Start</strong> → <strong>Dem Weg folgen</strong> (Objekt = der Gegner, Weg <strong>strasse</strong>, Geschwindigkeit <strong>150</strong>). Er wird an den Anfang gesetzt und geht dann von Punkt zu Punkt.</li><li>Der Ausgang „Am Ende angekommen“ startet am Ende des Wegs. Um ihn früher anzuhalten: <strong>Weg abbrechen</strong>. In 3D: <strong>Einem Weg folgen (3D)</strong>.</li><li>Ein einfaches Hin und Her reicht? Siehe <a href="../de/faire-patrouille.html">Ein Gegner, der hin und her läuft</a>.</li></ol>
+</div>
+<h2 id="missile-guide">Wie mache ich eine Rakete, die ihrem Ziel folgt?</h2>
+<div class="method">
+<ul><li>Das Modell: ein verstecktes Objekt namens <strong>rakete</strong>, außerhalb des Bildschirms, dessen Bild nach <strong>rechts</strong> schaut. Gib ihm den Tag <strong>rakete</strong>.</li><li><strong>Lenkrakete abfeuern (Kurve)</strong>: Objekt A = der, der schießt, <strong>Objekt B</strong> = das Ziel, Modellname <strong>rakete</strong>. Die Rakete startet gerade und dreht sich dann nach und nach zum Ziel: eine echte Kurve.</li><li>Kleine Drehung (2) = weite Kurve; große Drehung (8) = sie dreht scharf. Am Ende ihrer Lebensdauer explodiert sie von selbst, wenn sie nichts getroffen hat.</li><li>Die Rakete tut nichts, wenn sie etwas berührt: Füge <strong>Wenn Objekt Tag berührt</strong> hinzu (das Ziel, Tag <strong>rakete</strong>) → <strong>Objekt zerstören</strong> (das beteiligte Objekt) → ein Leben verlieren.</li></ul>
+</div>
+<h2 id="boss-barre-vie">Wie mache ich einen Boss mit Lebensbalken?</h2>
+<div class="method">
+<ol><li>Der Boss heißt <strong>boss</strong>. Der Balken: <strong>Objekt</strong> → <strong>Oberfläche (HUD)</strong> → <strong>Fortschrittsbalken</strong>, mit dem Namen <strong>boss_balken</strong>, mit <strong>Höchstwert</strong> 20 und <strong>Startwert</strong> 20.</li><li><strong>Beim Start</strong> → <strong>Objekt Leben geben</strong> (Objekt <strong>boss</strong>, Lebenspunkte <strong>20</strong>).</li><li><strong>Wenn Objekt Tag berührt</strong> (Objekt <strong>boss</strong>, Tag <strong>kugel</strong>) → <strong>Objekt zerstören</strong> (das beteiligte Objekt: die Kugel) → <strong>Schaden zufügen</strong> (Objekt <strong>boss</strong>, Schaden <strong>1</strong>).</li><li>Ausgang „Noch am Leben“ → <strong>Fortschritt festlegen</strong> (Objekt <strong>boss_balken</strong>, Neuer Fortschritt <code>=boss.vie</code>). Ausgang „Keine Leben mehr“: Der Boss verschwindet → <strong>Zur Szene wechseln</strong> zu deinem Siegesbildschirm.</li><li>In 3D geht es kürzer: Im Inspektor des Bosses, Teil <strong>Leben</strong>, stell <strong>Lebenspunkte (0 = keine)</strong> ein und <strong>Darüber (im Spiel)</strong> = <strong>Lebensbalken</strong>. Dann <strong>Lebenspunkte abziehen</strong> und das Ereignis <strong>Wenn ein Objekt kein Leben mehr hat</strong>.</li></ol>
+</div>
+<h2 id="tirer-vers-doigt">Wie schieße ich zu der Stelle, die ich auf dem Bildschirm berühre?</h2>
+<div class="method">
+<ul><li><strong>Ende des Klicks</strong> → <strong>Ein Objekt abfeuern</strong>: Objekt A <strong>held</strong>, Modellname <strong>kugel</strong>, <strong>Richtung</strong> „Zum Finger (wo der Bildschirm berührt wird)“.</li><li>Die Kugel fliegt vom Helden zur zuletzt berührten Stelle. Ein Finger auf einem Joystick zählt nicht: Du kannst gleichzeitig laufen und zielen.</li><li>Das geht auch in 3D: Der Schuss fliegt flach zur berührten Stelle auf dem Boden.</li><li>Das Modell der Kugel, die Geschwindigkeit, die anderen Richtungen: <a href="../de/faire-tirer.html">Wie schieße ich ein Geschoss ab?</a>.</li></ul>
+</div>
+<h2 id="jeu-de-combat">Wie mache ich ein Kampfspiel (Schläge, Trefferzonen)?</h2>
+<div class="method">
+<ol><li>Der Gegner hat den Tag <strong>gegner</strong>. <strong>Beim Start</strong> → <strong>Objekt Leben geben</strong> (Objekt <strong>gegner</strong>, Lebenspunkte <strong>100</strong>).</li><li>Ein Knopf <strong>Schlag</strong> (<strong>Schaltfläche mit Text</strong>): <strong>Bei Objektklick</strong> (<strong>Schlag</strong>) → <strong>Animation abspielen</strong> (der Held, seine Angriffsanimation) → <strong>Trefferzone (Kampf)</strong> (Objekt <strong>held</strong>).</li><li>Einstellungen der Zone: Wer getroffen wird <strong>gegner</strong>, Schaden <strong>0</strong> (der nächste Knoten zieht das Leben ab). Stell „Zone im Spiel zeigen“ auf Ja, um ihre Größe zu sehen und sie anzupassen. Die Zone erscheint vor dem Helden, nur für die Zeit des Schlags.</li><li>Ausgang „Getroffen“ → <strong>Schaden zufügen</strong> (Objekt = das beteiligte Objekt, der getroffene Gegner; Schaden <strong>10</strong>). „Noch am Leben“ → <strong>Trefferstopp</strong> und <strong>Sound abspielen</strong>. „Keine Leben mehr“ → der K.o.: zum Beispiel <strong>Zur Szene wechseln</strong>.</li><li>Der Gegner schlägt zurück? Dasselbe bei ihm, gestartet von einem <strong>Wiederholen</strong>, mit Wer getroffen wird = der Tag des Helden (und der Held bekommt auch Leben).</li></ol>
+</div>
+<h2 id="tower-defense">Wie mache ich ein Tower-Defense-Spiel?</h2>
+<div class="method">
+<ol><li>Der Weg der Gegner: <strong>Objekt</strong> → <strong>Werkzeuge</strong> → <strong>Weg erstellen</strong>, mit dem Namen <strong>strasse</strong> (siehe „einem Weg folgen“ weiter oben).</li><li>Zwei Modelle außerhalb des Bildschirms, ohne Haken bei <strong>Im Spiel sichtbar</strong>: <strong>gegner</strong> (Tag <strong>gegner</strong>) und <strong>kugel</strong> (Tag <strong>kugel</strong>).</li><li>Die Wellen: <strong>Beim Start</strong> → <strong>Wiederholen</strong> (alle 2 s) → <strong>Klon erzeugen (Spawner)</strong> (Objekt A und <strong>Objekt B</strong> = <strong>gegner</strong>) → <strong>Dem Weg folgen</strong> (das beteiligte Objekt = die Kopie, <strong>strasse</strong>). Ausgang „Am Ende angekommen“ → <strong>Zu Variable hinzufügen</strong> (<strong>leben</strong>, <strong>-1</strong>) → <strong>Objekt zerstören</strong> (das beteiligte Objekt).</li><li>Ein Turm: <strong>Beim Start</strong> → <strong>Wiederholen</strong> (alle 1 s) → <strong>Ziel wählen</strong> (Objekt <strong>turm</strong>, Tag <strong>gegner</strong>, der nächste, Reichweite in Pixeln <strong>300</strong>) → „Ziel gefunden“ → <strong>Ein Objekt abfeuern</strong> (Objekt A <strong>turm</strong>, <strong>Objekt B</strong> = das beteiligte Objekt, Modell <strong>kugel</strong>, Richtung „Zu einem Objekt“).</li><li>Die Kugel trifft: <strong>Wenn Objekt Tag berührt</strong> (Objekt „# gegner“, Tag <strong>kugel</strong>) → <strong>Objekt zerstören</strong> (das beteiligte Objekt: die Kugel) → <strong>Objekt zerstören</strong> (<strong>Das Objekt des Ereignisses</strong>: der Gegner).</li></ol>
+</div>
+<div class="tip">👉 Für Gegner, die von selbst erscheinen, siehe <a href="../de/faire-apparitions.html">Gegner, die erscheinen</a>; für den Lebensbalken des Helden <a href="../de/faire-barre-vie.html">Ein Lebensbalken</a>.</div>
+
+<div class="nav">
+<a href="../de/questions-personnage.html">← Fragen zur Figur</a>
+<a href="../de/questions-variables.html">Nächste Anleitung: Variablen, Texte und Daten →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, kostenlose 2D-Spiel-Engine ohne Code für Android · <a href="../../de/index.html">Offizielle Website</a> · <a href="../../noeuds/de.html">Knotenreferenz</a></p>
+</footer>
+</body>
+</html>

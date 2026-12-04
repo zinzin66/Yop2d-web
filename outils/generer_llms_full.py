@@ -282,7 +282,9 @@ def questions():
     import re as _re
     propre = lambda t: _re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t.replace("**", ""))
     sortie = []
-    for nom in ["ou-trouver", "differences", "depannage", "glossaire"]:
+    import glob as _glob
+    pages_q = sorted(os.path.basename(os.path.dirname(f)) for f in _glob.glob(os.path.join(RACINE, "guides", "source", "questions-*", "en.json")))
+    for nom in ["ou-trouver", "differences", "depannage", "glossaire"] + pages_q:
         chemin = os.path.join(RACINE, "guides", "source", nom, "en.json")
         if not os.path.exists(chemin): continue
         g = json.load(open(chemin, encoding="utf-8"))

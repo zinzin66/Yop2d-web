@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions about variables, texts and data | Yop2D Next</title>
+<meta name="description" content="Random numbers, inventory, shop, high score, new game, player name, fonts, nice titles, dialogues: short answers for Yop2D Next, one question at a time.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-variables.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-variables.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-variables.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-variables.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-variables.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-variables.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-variables.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-variables.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-variables.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-variables.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-variables.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Questions about variables, texts and data",
+ "description": "Random numbers, inventory, shop, high score, new game, player name, fonts, nice titles, dialogues: short answers for Yop2D Next, one question at a time.",
+ "inLanguage": "en",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>Questions about variables, texts and data</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../questions-variables.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/questions-variables.html" hreflang="es">Español</a> · <a href="../de/questions-variables.html" hreflang="de">Deutsch</a> · <a href="../it/questions-variables.html" hreflang="it">Italiano</a> · <a href="../pt/questions-variables.html" hreflang="pt">Português</a> · <a href="../ru/questions-variables.html" hreflang="ru">Русский</a> · <a href="../zh/questions-variables.html" hreflang="zh">中文</a> · <a href="../ja/questions-variables.html" hreflang="ja">日本語</a> · <a href="../ar/questions-variables.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>The most common questions about variables (score, lives, money…), texts and saves. The names in <strong>bold</strong> are the ones you see on the screen.</p>
+<div class="tip">👉 A word you don't understand? See <a href="../en/glossaire.html">Yop2D words</a>. To start: <a href="../en/faire-variable.html">Create and use a variable</a>.</div>
+<h2 id="variable-limite">How do I stop a variable from going past a limit?</h2>
+<div class="method">
+<ul><li>Node <strong>Keep a variable between two values</strong> (category <strong>Variables &amp; Inventory</strong>): choose the <strong>Variable</strong>, then the <strong>Minimum</strong> and the <strong>Maximum</strong>. Example: life stays between 0 and 100.</li><li>It works <strong>at the moment it runs</strong>: connect it right after each <strong>Add to Variable</strong> that changes this variable.</li><li>For a counter that goes back to 0 (a padlock digit), <strong>Add to Variable</strong> also has the setting <strong>Back to 0 after</strong>.</li></ul>
+</div>
+<h2 id="nombre-hasard">How do I pick a random number?</h2>
+<div class="method">
+<ul><li>Node <strong>Random number</strong>: it puts a random number in the chosen <strong>Variable</strong>. The setting <strong>Between (min, max)</strong> contains <code>random(1, 6)</code> (a dice): change the two numbers, for example <code>random(1, 100)</code>. The first and the last number can both come out.</li><li>In any formula: <code>=random(1, 6)</code> (for example in <strong>Modify Variable</strong>, or for a random X position).</li><li><strong>Random number</strong> is different: it is a green node (category <strong>Values (green wires)</strong>) that stores nothing. You connect it to another node's setting with the 🔗 button; it picks a new number every time.</li></ul>
+</div>
+<h2 id="inventaire">How do I make an inventory?</h2>
+<div class="method">
+<ol><li>Create a game variable (<strong>GAME VARIABLES</strong> → <strong>New variable</strong>), for example <strong>sac</strong>, of type <strong>Inventory list</strong>.</li><li>When the hero touches an object: <strong>If object touches Tag</strong> → <strong>Add to inventory</strong> (Object <strong>The involved object (the touched object)</strong>, Variable <strong>sac</strong>). The object's name goes into the bag, only once.</li><li>To check: <strong>If in inventory</strong> (outputs <strong>True</strong> / <strong>False</strong>). To remove: <strong>Remove from inventory</strong>.</li><li>To show it: <strong>Object</strong> → <strong>Interface elements</strong> → <strong>Inventory grid</strong>, then <strong>Settings and style…</strong> → <strong>Or the choices of a list variable (inventory), read during the game</strong>: choose <strong>sac</strong>. Each slot shows the project image that has the object's name, otherwise its name.</li></ol>
+</div>
+<div class="tip">👉 These nodes read the <strong>name</strong> of the chosen object: it must still be in the scene. After picking it up, hide it (<strong>Visibility</strong>: no) instead of destroying it. A full example: <a href="../en/faire-cle-porte.html">A key that opens a door</a>.</div>
+<h2 id="combiner-objets">How do I combine two objects (stick + cloth = torch)?</h2>
+<div class="method">
+<ul><li>Node <strong>Combine two objects</strong>: <strong>Object A</strong>, <strong>Object B</strong> and <strong>Result object name</strong> (for example <strong>torche</strong>). A and B disappear; a copy of the torch appears where A was.</li><li>The result object must exist in the scene, otherwise nothing changes: place a torch and untick <strong>Visible in the game</strong> in the Inspector. The copy itself is visible.</li><li>For two objects <strong>in the bag</strong>: two <strong>Remove from inventory</strong> (stick, cloth), then <strong>Add to inventory</strong> with the hidden torch.</li></ul>
+</div>
+<h2 id="quand-variable-change">How do I make the game react when a variable changes?</h2>
+<div class="method">
+<ul><li>Event <strong>When Variable Changes</strong>: choose the variable. It starts at every change, wherever it comes from. Example: when <strong>vie</strong> changes → <strong>Modify Text</strong> <code>=vie</code>, then check if life is at 0.</li><li>It does not start when the game begins, only when the value changes.</li><li>It works with the <strong>GAME VARIABLES</strong>, not with an object's variables.</li></ul>
+</div>
+<h2 id="boutique">How do I make a shop (buy with coins)?</h2>
+<div class="method">
+<ol><li>A game variable <strong>pieces</strong> (<strong>Whole number</strong>) and a <strong>Buy</strong> button (<strong>Object</strong> → <strong>Interactive</strong> → <strong>Button with text</strong>).</li><li><strong>On Object Click</strong> (the button) → <strong>If a variable…</strong>: <strong>pieces</strong>, <strong>is at least</strong>, Value <strong>10</strong> (the price).</li><li>Output <strong>True</strong> → <strong>Add to Variable</strong>: <strong>pieces</strong>, <strong>-10</strong> → <strong>Add to inventory</strong> (the sword, hidden in the scene) → <strong>Modify Text</strong> <code>=pieces</code>.</li><li>Output <strong>False</strong> → <strong>Small message at the bottom of the screen</strong> to say there are not enough coins.</li></ol>
+</div>
+<div class="tip">👉 Lots of items? Put the prices in a table: see <a href="../en/faire-tableau-produits.html">Make a list of products</a>.</div>
+<h2 id="tableau-formule">How do I use a data table in a formula?</h2>
+<div class="method">
+<ul><li>Write <code>=tableau("Monstres", "Orc", "Vie")</code>: the table name, then the row, then the column, in quotes. Capital letters and accents don't matter; if the cell does not exist, the result is 0.</li><li>It works in every setting that accepts a formula (<strong>Modify Variable</strong>, <strong>Modify Text</strong>, <strong>Condition</strong>…). The row can come from a variable, without quotes: <code>=tableau("Monstres", ligne_tableau, "Vie")</code>.</li><li>To give all the columns to an object at once: <strong>Give a row's values (table)</strong>. How-to: <a href="../en/faire-tableau-produits.html">Make a list of products</a>.</li></ul>
+</div>
+<h2 id="ecrire-dialogues">How do I write the dialogues of my game?</h2>
+<div class="method">
+<ol><li><strong>Object</strong> → <strong>Tools</strong> → <strong>Texts and dialogues</strong>, then <strong>Open</strong>.</li><li><strong>New sentence</strong>, then give it a <strong>Sentence name (for the nodes)</strong>: <strong>intro.bonjour</strong> puts the sentence in the group <strong>intro</strong>.</li><li>Write the sentence in each language (button <strong>Languages</strong> to choose which ones are shown). <strong>Preview in the game</strong> shows the dialogue box.</li><li>In the <strong>Blueprint</strong>: <strong>Show dialogue</strong> writes the sentence in a text object; in <strong>Say a line</strong>, tap <strong>Take from the game texts</strong>.</li></ol>
+</div>
+<div class="tip">👉 See also <a href="../en/faire-langues.html">Write a text in several languages</a> and <a href="../en/faire-parler.html">Make a character talk</a>.</div>
+<h2 id="demander-prenom">How do I ask the player for their name?</h2>
+<div class="method">
+<ul><li>The easiest way: node <strong>Ask the player for a text (name…)</strong> (Variable <strong>prenom</strong>, of type <strong>Text</strong>). A window with the keyboard opens; the next nodes start when the player taps OK.</li><li>In <strong>Say a line</strong>, write <code>{prenom}</code> in the sentence to show the name. In a text: <strong>Modify Text</strong> <code>=prenom</code>.</li><li>Or a field in your scene: <strong>Object</strong> → <strong>Interface elements</strong> → <strong>Text field</strong>. In <strong>Settings and style…</strong>, choose the <strong>Variable that receives the text</strong>, then use the event <strong>When the player has finished writing</strong>.</li></ul>
+</div>
+<h2 id="changer-police">How do I change the font of a text?</h2>
+<div class="method">
+<ul><li>Tap the text, then in the Inspector the line <strong>Font</strong>: choose a font from the library (each name is written in its own font). <strong>Normal font</strong> brings back the starting one.</li><li>For a button or an interface element: <strong>Settings and style…</strong> → <strong>Font</strong>.</li><li>Your own font (.ttf or .otf): <strong>FILES</strong> part of the left panel → <strong>Import (everything)</strong>. It then shows up in the list of fonts.</li><li>During the game: node <strong>Change the text font</strong>.</li></ul>
+</div>
+<h2 id="joli-titre">How do I make a nice title?</h2>
+<div class="method">
+<ul><li><strong>Object</strong> → <strong>Texts</strong> → <strong>Styled title</strong>. In the Inspector, line <strong>Style</strong>: choose a ready-made style (with its font) or <strong>Create a new style…</strong>.</li><li>The small pencil next to it (<strong>Edit this style…</strong>) sets the outline, shadow, neon, relief, gradient, curve…</li><li>All the styles of the project: <strong>Object</strong> → <strong>Tools</strong> → <strong>Title styles</strong>.</li></ul>
+</div>
+<h2 id="petit-message">How do I show a small message at the bottom of the screen?</h2>
+<div class="method">
+<ul><li>Node <strong>Small message at the bottom of the screen</strong>: write the <strong>Message</strong>. It stays about 2 seconds, then fades away by itself.</li><li>Start with <strong>=</strong> for a calculation: <code>="Score " + score</code>.</li><li>For a message that waits for the player to tap OK: <strong>Show an alert window</strong>. For a text that stays: a text object and <strong>Modify Text</strong>.</li></ul>
+</div>
+<h2 id="lettre-par-lettre">How do I make a text that writes itself letter by letter?</h2>
+<div class="method">
+<ul><li>Node <strong>Say a line</strong>: the sentence is written letter by letter in a dialogue box. Tapping the screen while it writes shows the whole sentence; tapping again goes on.</li><li>The speed of the letters is set in <strong>Object</strong> → <strong>Tools</strong> → <strong>Dialogue style</strong>.</li><li><strong>Show dialogue</strong> and <strong>Modify Text</strong> show the whole text at once. See <a href="../en/faire-parler.html">Make a character talk</a>.</li></ul>
+</div>
+<h2 id="meilleur-score">How do I make a high score (record)?</h2>
+<div class="method">
+<ol><li>Two game variables: <strong>score</strong> and <strong>record</strong> (<strong>Whole number</strong>, 0 at the start).</li><li><strong>On Start</strong> → <strong>Load variables from a file</strong>: Save name <strong>record</strong>, Variables <strong>record</strong>.</li><li>At the end of the game → <strong>If a variable…</strong>: <strong>score</strong>, <strong>is greater than</strong>, Value <code>=record</code>.</li><li>Output <strong>True</strong> → <strong>Modify Variable</strong>: <strong>record</strong>, Value <code>=score</code> → <strong>Save variables to a file</strong>: Save name <strong>record</strong>, Variables <strong>record</strong>.</li><li>To show it: <strong>Modify Text</strong> <code>=record</code>.</li></ol>
+</div>
+<div class="tip">👉 Don't forget the <strong>=</strong> in <code>=score</code>: without it, the variable gets the word "score". More details: <a href="../en/faire-sauvegarde.html">Keep the score after closing the game</a>.</div>
+<h2 id="effacer-sauvegarde">How do I erase the save (New game)?</h2>
+<div class="method">
+<ul><li><strong>New game</strong> button → <strong>Delete a save</strong>: write the same <strong>Save name</strong> as in <strong>Save variables to a file</strong> (* erases all the saves of the game, the high score too).</li><li>The file is erased, but the variables keep their value during the current game: reset them with <strong>Modify Variable</strong> (score to 0, lives to 3…).</li><li><strong>Continue</strong> button: <strong>On Start</strong> → <strong>If a save exists</strong> → output <strong>False</strong> → <strong>Visibility</strong>: no (the button stays hidden while there is nothing to continue).</li><li>"Save the state" or "to a file"? See <a href="../en/differences.html">What is the difference between…?</a>.</li></ul>
+</div>
+<div class="tip">👉 Can't find your question? Look at <a href="../en/ou-trouver.html">Where is…?</a> and <a href="../en/depannage.html">My game doesn't work</a>.</div>
+
+<div class="nav">
+<a href="../en/questions-ennemis.html">← Enemies and fighting</a>
+<a href="../en/questions-scenes.html">Next guide: Scenes, HUD and menus →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>

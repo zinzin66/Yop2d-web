@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perguntas sobre as cenas, o HUD e os menus do jogo | Yop2D Next</title>
+<meta name="description" content="HUD, botões Jogar de novo e Sair, botão voltar, menu de níveis, listas, abas, estrelas, medidores, câmera lenta, vibração: as respostas no Yop2D Next.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-scenes.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/questions-scenes.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/questions-scenes.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/questions-scenes.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/questions-scenes.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/questions-scenes.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/questions-scenes.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/questions-scenes.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/questions-scenes.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/questions-scenes.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/questions-scenes.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Perguntas sobre as cenas, o HUD e os menus do jogo",
+ "description": "HUD, botões Jogar de novo e Sair, botão voltar, menu de níveis, listas, abas, estrelas, medidores, câmera lenta, vibração: as respostas no Yop2D Next.",
+ "inLanguage": "pt",
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Yop2D"
+ }
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../pt/index.html">← Yop2D</a>
+<h1>Perguntas sobre as cenas, o HUD e os menus do jogo</h1>
+<p>Guia para iniciantes · sem código</p>
+<p class="langues"><a href="../questions-scenes.html" hreflang="fr">Français</a> · <a href="../en/questions-scenes.html" hreflang="en">English</a> · <a href="../es/questions-scenes.html" hreflang="es">Español</a> · <a href="../de/questions-scenes.html" hreflang="de">Deutsch</a> · <a href="../it/questions-scenes.html" hreflang="it">Italiano</a> · <strong>Português</strong> · <a href="../ru/questions-scenes.html" hreflang="ru">Русский</a> · <a href="../zh/questions-scenes.html" hreflang="zh">中文</a> · <a href="../ja/questions-scenes.html" hreflang="ja">日本語</a> · <a href="../ar/questions-scenes.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para o Yop2D Next, a nova versão 2D + 3D do Yop2D (em breve). Os nomes dos botões e dos nós são os do Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">Como fazer? Todas as fichas curtas, com busca</a></p>
+<p>As telas do seu jogo (menus, níveis, o fim) e os elementos de interface: HUD, botões Jogar de novo e Sair, listas, abas, estrelas, medidores… Os nomes em <strong>negrito</strong> são os que você vê no Yop2D Next.</p>
+<div class="tip">👉 Uma palavra que você não entende? Veja <a href="../pt/glossaire.html">As palavras do Yop2D</a>.</div>
+<h2 id="c-est-quoi-hud">O que é um HUD?</h2>
+<div class="method">
+<ul><li>Um <strong>HUD</strong> é uma <strong>cena colocada por cima do jogo</strong>, como um vidro: pontuação, vidas, botão de pausa, joystick… Ele tem o seu próprio <strong>Blueprint</strong>.</li><li>Ele não se mexe com a câmera, continua aberto quando você muda de cena e funciona até com o jogo pausado. Ele também funciona por cima de uma cena 3D.</li><li>Para fazer um: <strong>Nova cena</strong> → <strong>Cena 2D</strong>, chame de <strong>HUD</strong>. No Blueprint da cena do jogo: <strong>Ao Iniciar</strong> → <strong>Abrir um HUD</strong> (Cena <strong>HUD</strong>). <strong>Fechar o HUD</strong> fecha o HUD.</li><li>Um HUD por vez: abrir outro fecha o primeiro. Exemplo completo: <a href="../pt/faire-pause.html">Um menu de pausa</a>.</li></ul>
+</div>
+<h2 id="bouton-rejouer">Como faço um botão “Jogar de novo”?</h2>
+<div class="method">
+<ul><li>Coloque um botão (<strong>Objeto</strong> → <strong>Interativos</strong> → <strong>Botão com texto</strong>) chamado <strong>de_novo</strong>. Blueprint: <strong>Ao Clicar no Objeto</strong> (Objeto <strong>de_novo</strong>) → <strong>Modificar Variável</strong> (Variável <strong>score</strong>, Valor <strong>0</strong>) → <strong>Reiniciar a cena</strong>.</li><li><strong>Reiniciar a cena</strong> coloca os objetos de volta no lugar, mas <strong>não as variáveis do jogo</strong> (pontuação, vidas…): zere elas antes, como acima.</li><li>Se o botão estiver em um menu de pausa, coloque <strong>Retomar o jogo</strong> primeiro: senão a cena recomeça… ainda pausada.</li><li>Para jogar de novo desde o primeiro nível: <strong>Ir para a cena</strong> (Cena <strong>Nivel1</strong>) no lugar de <strong>Reiniciar a cena</strong>.</li></ul>
+</div>
+<h2 id="bouton-quitter">Como faço um botão “Sair”?</h2>
+<div class="method">
+<ul><li><strong>Ao Clicar no Objeto</strong> (Objeto <strong>sair</strong>) → <strong>Sair do jogo</strong>. O jogo criado (APK, Google Play) fecha.</li><li>Quando você testa com <strong>Jogar</strong>, ele só para o jogo, como o botão <strong>■</strong>: o Yop2D continua aberto.</li><li>Em um <strong>jogo web</strong>, uma página não consegue se fechar sozinha: o jogo recomeça do início. Lá não precisa de botão Sair.</li></ul>
+</div>
+<h2 id="bouton-retour-telephone">Como reajo ao botão voltar do celular?</h2>
+<div class="method">
+<ul><li>Se você não fizer nada: o botão voltar <strong>para o jogo</strong> (o jogo criado fecha).</li><li>Para escolher o que acontece: o evento <strong>Botão voltar pressionado</strong>, no Blueprint da cena ou do HUD. Exemplo: <strong>Botão voltar pressionado</strong> → <strong>Pausar o jogo</strong>, depois mostre o seu menu de pausa (<a href="../pt/faire-pause.html">Um menu de pausa</a>).</li><li>Assim que esse evento existe, o botão voltar <strong>não fecha mais</strong> o jogo: coloque um botão <strong>Sair do jogo</strong> no seu menu.</li><li>Se uma janela da história (histórico, salvamentos…) estiver aberta, ela fecha primeiro. Em um jogo web, a tecla <strong>Esc</strong> do teclado faz a mesma coisa.</li></ul>
+</div>
+<h2 id="menu-niveaux">Como faço um menu de níveis (com níveis para desbloquear)?</h2>
+<div class="method">
+<ol><li>Uma cena por nível: <strong>Nivel1</strong>, <strong>Nivel2</strong>, <strong>Nivel3</strong>. Crie uma variável do jogo <strong>nivel_max</strong> que vale <strong>1</strong> no começo (<a href="../pt/faire-variable.html">Criar uma variável</a>).</li><li>Na cena do menu: <strong>Objeto</strong> → <strong>Elementos de interface</strong> → <strong>Lista rolável</strong>, chamada <strong>menu</strong>. <strong>Ajustes e estilo…</strong> → <strong>As opções (uma por linha)</strong>: Nivel1, Nivel2, Nivel3 (os nomes exatos das cenas).</li><li>Blueprint do menu: <strong>Ao Iniciar</strong> → <strong>Carregar variáveis de um arquivo</strong>.</li><li><strong>Quando um elemento de interface muda</strong> (Objeto <strong>menu</strong>) → <strong>Se uma variável…</strong> (Variável <strong>nivel_max</strong>, Comparação <strong>é maior que</strong>, Valor <code>=menu.progression</code>) → Verdadeiro: <strong>Ir para a cena (pelo nome)</strong> (Nome da cena <code>=menu.texte</code>). Falso: <strong>Mostrar uma janela de alerta</strong> (“Ainda não desbloqueado!”).</li><li>No fim do nível 1: <strong>Se uma variável…</strong> (<strong>nivel_max</strong> é menor que <strong>2</strong>) → Verdadeiro: <strong>Modificar Variável</strong> (<strong>nivel_max</strong>, <strong>2</strong>) → <strong>Salvar variáveis em um arquivo</strong>. A mesma coisa com <strong>3</strong> no fim do nível 2.</li></ol>
+</div>
+<div class="tip">👉 <code>=menu.progression</code> é o número da linha tocada (0 para a primeira), <code>=menu.texte</code> é o texto dela. Veja também <a href="../pt/faire-sauvegarde.html">Guardar a pontuação depois de fechar o jogo</a>.</div>
+<h2 id="etoiles-fin-niveau">Como faço as estrelas de fim de nível (★★★)?</h2>
+<div class="method">
+<ol><li>Na cena do fim: <strong>Objeto</strong> → <strong>Elementos de interface</strong> → <strong>Estrelas</strong>, chamado <strong>estrelas</strong>.</li><li><strong>Ajustes e estilo…</strong>: <strong>Número de estrelas</strong> <strong>3</strong>, <strong>Estrelas acesas no início</strong> <strong>0</strong>, e desmarque <strong>O jogador pode tocar nas estrelas (para avaliar)</strong>.</li><li>Blueprint: <strong>Ao Iniciar</strong> → <strong>Definir o Progresso</strong> (Objeto <strong>estrelas</strong>, Novo progresso <code>=score / 10</code>).</li><li>Aqui, 10 pontos = 1 estrela, 30 pontos = 3 estrelas (nunca mais que o número de estrelas). Mude o 10 para o seu jogo.</li></ol>
+</div>
+<h2 id="liste-deroulante">Como faço uma lista que abre (dificuldade, idioma)?</h2>
+<div class="method">
+<ul><li><strong>Objeto</strong> → <strong>Elementos de interface</strong> → <strong>Lista de opções</strong>. No jogo, o jogador toca nela: a lista abre grande e ele escolhe uma opção.</li><li><strong>Ajustes e estilo…</strong> → <strong>As opções (uma por linha)</strong>: Fácil, Normal, Difícil. <strong>Opção no início (0 = a 1ª, -1 = nenhuma)</strong>: a opção mostrada no começo.</li><li>O mais simples: <strong>Variável que recebe o valor (opcional)</strong> → <strong>Nova variável…</strong> (por exemplo <strong>mode</strong>). Ela recebe o texto escolhido. Para reagir: <strong>Conforme o valor</strong> (Valor a testar <code>=mode</code>, Caso 1 <strong>Fácil</strong>, Caso 2 <strong>Normal</strong>, Caso 3 <strong>Difícil</strong>).</li><li>Para o idioma do jogo: opções <strong>fr</strong>, <strong>en</strong>, <strong>es</strong>… e a variável <strong>langue</strong>: as frases escritas em vários idiomas seguem essa escolha (<a href="../pt/faire-langues.html">Escrever um texto em vários idiomas</a>).</li><li>Para mudar a lista durante o jogo: <strong>Mudar as opções de uma lista</strong> (opções separadas por vírgulas).</li></ul>
+</div>
+<h2 id="onglets">Como faço abas (Opções / Som / Controles)?</h2>
+<div class="method">
+<ol><li><strong>Objeto</strong> → <strong>Elementos de interface</strong> → <strong>Abas</strong>. <strong>Ajustes e estilo…</strong> → <strong>As opções (uma por linha)</strong>: Opções, Som, Controles.</li><li>Coloque um <strong>Painel</strong> por aba (mesma categoria), chamados <strong>p_opcoes</strong>, <strong>p_som</strong>, <strong>p_controles</strong>.</li><li>Coloque os seus botões e textos no painel deles: na lista de objetos do painel da esquerda, faça um toque longo no objeto e depois arraste-o para cima do painel (ele vira filho do painel).</li><li>Nos <strong>Ajustes e estilo…</strong> das abas → <strong>O painel de cada aba (um nome de objeto por linha, na mesma ordem)</strong>: p_opcoes, p_som, p_controles.</li><li>No jogo, tocar em uma aba mostra o painel dela e esconde os outros. Não precisa de nenhum nó.</li></ol>
+</div>
+<h2 id="case-a-cocher-choix-unique">Como faço uma caixa de marcar ou uma escolha única?</h2>
+<div class="method">
+<ul><li><strong>Caixa de seleção</strong>: sim / não (por exemplo “Música”). <strong>Escolha única</strong>: várias opções, só uma acesa (Fácil / Normal / Difícil). Os dois ficam em <strong>Objeto</strong> → <strong>Elementos de interface</strong>.</li><li>Em <strong>Ajustes e estilo…</strong>: <strong>Variável que recebe o valor (opcional)</strong>. A caixa de marcar coloca <strong>1</strong> (marcada) ou <strong>0</strong> nela; a escolha única coloca o texto da opção (escrito em <strong>As opções (uma por linha)</strong>).</li><li>Para reagir: <strong>Se uma variável…</strong> (caixa de marcar: é igual a <strong>1</strong>), <strong>Conforme o valor</strong> (escolha única), ou o evento <strong>Quando um elemento de interface muda</strong>.</li><li>A variável muda quando o jogador toca no elemento: dê a ela o mesmo valor de começo que o elemento. A mesma coisa com um interruptor: <a href="../pt/faire-interrupteur.html">Um interruptor LIGA / DESLIGA</a>.</li></ul>
+</div>
+<h2 id="jauge-ronde">Como faço um medidor redondo (recarga)?</h2>
+<div class="method">
+<ol><li><strong>Objeto</strong> → <strong>Elementos de interface</strong> → <strong>Medidor circular</strong>, chamado <strong>recarga</strong>. <strong>Ajustes e estilo…</strong>: <strong>Valor mínimo</strong> <strong>0</strong>, <strong>Valor máximo</strong> <strong>100</strong>.</li><li>Blueprint: <strong>A cada frame</strong> → <strong>Adicionar à Variável</strong> (Variável <strong>charge</strong>, Valor a adicionar <strong>1</strong>) → <strong>Definir o Progresso</strong> (Objeto <strong>recarga</strong>, Novo progresso <code>=charge</code>).</li><li>Na hora de atirar: <strong>Ao Clicar no Objeto</strong> (o seu botão) → <strong>Se uma variável…</strong> (<strong>charge</strong> é pelo menos <strong>100</strong>) → Verdadeiro: atire e depois <strong>Modificar Variável</strong> (<strong>charge</strong>, <strong>0</strong>).</li><li>O medidor nunca passa do valor máximo dele. Para recarregar mais rápido, adicione <strong>2</strong> no lugar de <strong>1</strong>.</li></ol>
+</div>
+<h2 id="griser-bouton">Como deixo um botão cinza (ainda não disponível)?</h2>
+<div class="method">
+<ul><li>O nó <strong>Ativar / desativar um elemento</strong>: Objeto <strong>comprar</strong>, O elemento fica <strong>Desativar (cinza)</strong>. <strong>Ativar</strong> deixa ele usável de novo, <strong>O contrário de agora</strong> inverte.</li><li>Exemplo: <strong>Quando Variável Muda</strong> (<strong>moedas</strong>) → <strong>Se uma variável…</strong> (<strong>moedas</strong> é menor que <strong>10</strong>) → Verdadeiro: desativar; Falso: ativar.</li><li>Cinza desde o começo: <strong>Ajustes e estilo…</strong> → <strong>Desativado (cinza, não reage)</strong>. Um <strong>Botão com texto</strong> também pode ter uma <strong>Imagem quando desativado</strong>.</li><li>Cuidado: cinza, ele não toca mais o som nem a vibração dele, mas <strong>Ao Clicar no Objeto</strong> continua funcionando. Deixe o teste das moedas na corrente do clique.</li></ul>
+</div>
+<h2 id="fenetre-alerte">Como mostro uma janela de mensagem (alerta)? E para Sim / Não?</h2>
+<div class="method">
+<ul><li>O nó <strong>Mostrar uma janela de alerta</strong>: um título, uma mensagem e <strong>um botão só</strong> (OK no começo, você pode mudar o texto dele).</li><li>O jogo fica pausado enquanto a janela aparece (é um ajuste do nó). O resto da corrente começa quando o jogador toca no botão.</li><li>Para <strong>Sim / Não</strong>: <strong>Propor uma escolha</strong> (duas respostas, um caminho para cada uma), veja <a href="../pt/faire-question.html">Fazer uma pergunta com 2 respostas</a>. Ou a sua própria janela com dois <strong>Botão com texto</strong> em um HUD, como <a href="../pt/faire-pause.html">o menu de pausa</a>.</li></ul>
+</div>
+<h2 id="vibrer">Como faço o celular vibrar?</h2>
+<div class="method">
+<ul><li>O nó <strong>Vibração</strong>: a duração em milissegundos (<strong>100</strong> = um tremidinho, <strong>1000</strong> = 1 segundo). Exemplo: <strong>Se o objeto tocar no Tag</strong> (<strong>heroi</strong>, <strong>inimigo</strong>) → <strong>Vibração</strong> (<strong>200</strong>).</li><li>Para um elemento de interface: <strong>Ajustes e estilo…</strong> → <strong>Vibração ao tocar</strong>.</li><li>Em <strong>Menu</strong> → <strong>Criar o jogo</strong>, a caixa <strong>Permitir as vibrações do jogo</strong> precisa continuar marcada (ela já vem marcada). Um celular sem vibração não faz nada.</li></ul>
+</div>
+<h2 id="ralenti">Como deixo o tempo mais lento (câmera lenta)?</h2>
+<div class="method">
+<ul><li>O nó <strong>Velocidade do jogo (câmera lenta)</strong>: <strong>0.5</strong> = duas vezes mais lento, <strong>1</strong> = normal, <strong>2</strong> = duas vezes mais rápido.</li><li>Exemplo: <strong>Velocidade do jogo (câmera lenta)</strong> (<strong>0.3</strong>) → <strong>Esperar</strong> (<strong>1</strong>) → <strong>Velocidade do jogo (câmera lenta)</strong> (<strong>1</strong>).</li><li>Sempre volte para <strong>1</strong> depois: a velocidade fica até o fim do jogo, mesmo depois de mudar de cena.</li><li>Para um impacto bem curtinho (um golpe, uma explosão): <strong>Pausa de impacto</strong>, por exemplo <strong>0.06</strong> segundo. O jogo volta à velocidade normal sozinho.</li></ul>
+</div>
+<h2 id="ecran-demarrage">Como mudo a tela de abertura do jogo?</h2>
+<div class="method">
+<ul><li><strong>Objeto</strong> → <strong>Ferramentas</strong> → <strong>Tela de início do jogo</strong>. Ou <strong>Menu</strong> → <strong>Criar o jogo</strong> → a parte <strong>Tela de início do jogo</strong> → <strong>Criar ou editar…</strong>.</li><li>Você escolhe: <strong>Imagem</strong> (fundo, logo), <strong>Título e texto</strong>, <strong>Entrada, saída e filtro</strong>, <strong>Som e duração</strong> (música), <strong>Feito com Yop2D (opcional)</strong>. Tudo é salvo sozinho.</li><li>Ela aparece quando o <strong>jogo criado</strong> começa (APK, Google Play, jogo web), antes da primeira cena, mas não com <strong>Jogar</strong>: para ver, use o botão <strong>▶ Ver</strong>. <strong>Não ter</strong> tira ela.</li><li>Não é a tela de título com um botão Jogar: para essa, veja <a href="../pt/faire-ecran-titre.html">Uma tela de título</a>.</li></ul>
+</div>
+<div class="tip">👉 Para ir de uma tela para outra: <a href="../pt/faire-changer-scene.html">Mudar de cena</a>, <a href="../pt/faire-transition.html">Uma transição entre duas cenas</a>, <a href="../pt/faire-niveau-suivant.html">Passar para o próximo nível</a>, <a href="../pt/faire-reglages.html">Uma tela de ajustes</a>, <a href="../pt/faire-curseur.html">Um controle deslizante e o valor dele</a>.</div>
+
+<div class="nav">
+<a href="../pt/questions-variables.html">← Variáveis, textos e dados</a>
+<a href="../pt/questions-sons.html">Próximo guia: Sons, música e vídeo →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, motor de jogos 2D gratuito e sem código para Android · <a href="../../pt/index.html">Site oficial</a> · <a href="../../noeuds/pt.html">Referência de nós</a></p>
+</footer>
+</body>
+</html>
