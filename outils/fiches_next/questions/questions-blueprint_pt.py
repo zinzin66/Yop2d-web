@@ -31,7 +31,7 @@ T = {
   ["h2", "Como organizo um Blueprint bagunçado?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Toque em **{N:Ranger}** na barra do alto: cada evento e o que vem depois dele ficam alinhados, da esquerda para a direita.",
-   "Não gostou do resultado? **{N:Annuler}** coloca os nós de volta como estavam.",
+   "Não gostou do resultado? **{N:Annuler|geste}** coloca os nós de volta como estavam.",
    "**{N:Tout voir}** mostra todos os nós de uma vez. Para juntar nós debaixo de um título: **{N:Cadre}** (veja a pergunta sobre o post-it, mais abaixo)."]]]],
 
   ["h2", "Como copio nós para outra cena?", "copier-autre-scene"],

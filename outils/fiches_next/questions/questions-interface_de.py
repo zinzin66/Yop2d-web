@@ -36,7 +36,7 @@ T = {
     "**Hinzufügen**: das **+** der Titelleiste → **{N:Scène 2D}** oder **{N:Scène 3D}** → ein Name → **{N:Créer}**.",
     "Eine andere Szene **öffnen**: Tippe auf ihren Namen.",
     "Tippe auf die Szene, die **schon offen** ist, für ihr Menü: **{N:Renommer la scène}**, **{N:Dupliquer la scène}**, **{N:Scène de départ du jeu}**, **{N:Supprimer la scène}**. Die Knoten, die die Szene nennen, übernehmen ihren neuen Namen.",
-    "Achtung: Wenn du eine Szene löschst, sind auch ihre Objekte weg, und **{N:Annuler}** holt sie nicht zurück. Um im Spiel von einer Szene zur anderen zu gehen: [Die Szene wechseln](guide:faire-changer-scene)."]]]],
+    "Achtung: Wenn du eine Szene löschst, sind auch ihre Objekte weg, und **{N:Annuler|geste}** holt sie nicht zurück. Um im Spiel von einer Szene zur anderen zu gehen: [Die Szene wechseln](guide:faire-changer-scene)."]]]],
 
   ["h2", "Wie wähle ich die Szene, mit der das Spiel beginnt?", "scene-depart"],
   ["bloc", [["ul", [
@@ -72,9 +72,9 @@ T = {
 
   ["h2", "Wie mache ich einen Fehler rückgängig?", "annuler"],
   ["bloc", [["ul", [
-    "Der Knopf **{N:Annuler}** oben im Editor; **{N:Refaire}** holt zurück, was du gerade rückgängig gemacht hast. Der **{N:Blueprint}** hat auch eigene Knöpfe **{N:Annuler}** und **{N:Refaire}**.",
+    "Der Knopf **{N:Annuler|geste}** oben im Editor; **{N:Refaire}** holt zurück, was du gerade rückgängig gemacht hast. Der **{N:Blueprint}** hat auch eigene Knöpfe **{N:Annuler|geste}** und **{N:Refaire}**.",
     "Yop2D merkt sich die **letzten 60 Änderungen**, solange du in derselben Szene bleibst. Wenn du die Szene wechselst oder in den **{N:Blueprint}** gehst, fängt die Liste wieder bei null an.",
-    "**{N:Annuler}** holt keine gelöschte Szene zurück."]]]],
+    "**{N:Annuler|geste}** holt keine gelöschte Szene zurück."]]]],
 
   ["h2", "Wie klebe ich einen Notizzettel in meine Szene?", "post-it"],
   ["bloc", [["ul", [

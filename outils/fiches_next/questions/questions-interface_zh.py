@@ -33,7 +33,7 @@ T = {
    "**添加**：标题栏上的 **+** → **{N:Scène 2D}** 或 **{N:Scène 3D}** → 起个名字 → **{N:Créer}**。",
    "**打开**另一个场景：点它的名字。",
    "点**已经打开**的那个场景，会出现它的菜单：**{N:Renommer la scène}**、**{N:Dupliquer la scène}**、**{N:Scène de départ du jeu}**、**{N:Supprimer la scène}**。写着这个场景名字的节点会跟着用新名字。",
-   "小心：删除场景也会删除它的对象，而且 **{N:Annuler}** 不能把它找回来。要在游戏中从一个场景去另一个场景：请看 [切换场景](guide:faire-changer-scene)。"]]]],
+   "小心：删除场景也会删除它的对象，而且 **{N:Annuler|geste}** 不能把它找回来。要在游戏中从一个场景去另一个场景：请看 [切换场景](guide:faire-changer-scene)。"]]]],
   ["h2", "怎样选择游戏从哪个场景开始？", "scene-depart"],
   ["bloc", [["ul", [
    "打开你想要的场景，然后在 **{N:SCÈNES}** 部分再点它一下 → **{N:Scène de départ du jeu}**。它会移到列表最上面，带一个 ★。",
@@ -63,9 +63,9 @@ T = {
    "再点一次 **{N:Grille aimantée}** 就能关掉它。"]]]],
   ["h2", "做错了怎样撤销？", "annuler"],
   ["bloc", [["ul", [
-   "编辑器最上面的 **{N:Annuler}** 按钮；**{N:Refaire}** 会把你刚撤销的东西找回来。**{N:Blueprint}** 里也有自己的 **{N:Annuler}** 和 **{N:Refaire}** 按钮。",
+   "编辑器最上面的 **{N:Annuler|geste}** 按钮；**{N:Refaire}** 会把你刚撤销的东西找回来。**{N:Blueprint}** 里也有自己的 **{N:Annuler|geste}** 和 **{N:Refaire}** 按钮。",
    "只要你一直在同一个场景里，Yop2D 会记住**最近 60 次修改**。如果你换了场景，或者去了 **{N:Blueprint}**，记录就从零开始。",
-   "**{N:Annuler}** 不能找回被删除的场景。"]]]],
+   "**{N:Annuler|geste}** 不能找回被删除的场景。"]]]],
   ["h2", "怎样在场景里贴一张便利贴？", "post-it"],
   ["bloc", [["ul", [
    "在 2D 场景里：**{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**。在检查器里（**{N:Texte}**）写下你的文字。",

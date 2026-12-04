@@ -82,7 +82,7 @@
 <p class="exemple"><b>Exemple :</b> Un dé : « Téléphone secoué » → « Modifier une propriété » du texte du dé avec random(1, 6).</p>
 </div>
 <div class="fiche"><h3>À chaque nouvelle scène</h3>
-<p>Se lance chaque fois qu'une nouvelle scène s'ouvre. Fait pour la « Logique globale » (qui tourne dans toutes les scènes) : par exemple placer l'armée choisie sur chaque carte. Dans une scène ordinaire, « Au démarrage » suffit.</p>
+<p>Se lance chaque fois qu'une nouvelle scène s'ouvre. Surtout utile dans le HUD (il reste d'une scène à l'autre) et dans les prefabs : par exemple écrire le nom du niveau à chaque scène. Dans une scène ordinaire, « Au Démarrage » suffit.</p>
 </div>
 <div class="fiche"><h3>Début de Glisser</h3>
 <div class="schema"><b>Entrée :</b> Objet</div>
@@ -129,8 +129,8 @@
 <p>Un événement à toi, avec le nom que tu choisis. Il se lance avec le nœud « Appeler un événement » placé dans le même Blueprint.</p>
 <p class="exemple"><b>Exemple :</b> un événement « GameOver » appelé depuis plusieurs endroits.</p>
 </div>
-<div class="fiche"><h3>Au Clic Action (Aventure)</h3>
-<p>Se lance quand le joueur appuie sur l'objet « BtnAction » (bouton d'action) de la scène.</p>
+<div class="fiche"><h3>Au bouton Action</h3>
+<p>Se lance quand le joueur appuie sur le bouton Action : celui des commandes toutes prêtes du héros 3D, un bouton du HUD nommé « Action », ou le bouton d'action d'une manette.</p>
 <p class="exemple"><b>Exemple :</b> parler à un personnage ou ouvrir une porte dans un jeu d'aventure.</p>
 </div>
 <div class="fiche"><h3>Si objet touche Tag</h3>
@@ -143,7 +143,7 @@
 <p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Se déclenche quand un objet arrive à zéro point de vie (nœud « Enlever des points de vie »). Choisis l'objet, ou « # tag ». Par exemple : ajouter 10 au score, lancer une explosion.</p>
 </div>
 <div class="fiche"><h3>Quand le héros tombe</h3>
-<p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Se déclenche quand le héros 3D tombe dans le vide : il revient tout seul au dernier point de passage touché (Objets -&gt; Formes -&gt; Point de passage), ou à sa place de départ. Par exemple : relier à « Ajouter à une variable » (vies, -1).</p>
+<p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Se déclenche quand le héros 3D tombe dans le vide : il revient tout seul au dernier point de passage touché (bouton Objet → Formes 3D → Point de passage), ou à sa place de départ. Par exemple : relier à « Ajouter à une variable » (vies, -1).</p>
 </div>
 <div class="fiche"><h3>Quand un ennemi attaque</h3>
 <div class="schema"><b>Entrée :</b> Objet</div>
@@ -218,7 +218,7 @@
 </div>
 <div class="fiche"><h3>Quitter le jeu</h3>
 <div class="schema"><b>Sortie :</b> aucune (fin du script)</div>
-<p>Ferme le jeu exporté. Dans l'éditeur, il ne ferme rien : utilise le bouton stop.</p>
+<p>Ferme le jeu exporté. Dans l'éditeur (▶), la partie s'arrête comme avec le bouton ■ ; dans un jeu web, le jeu recommence au début.</p>
 <p class="exemple"><b>Exemple :</b> un bouton « Quitter » dans le menu principal.</p>
 </div>
 <div class="fiche"><h3>Remettre l'inclinaison à zéro</h3>
@@ -247,12 +247,12 @@
 <p class="exemple"><b>Exemple :</b> afficher « Perdu ! », attendre 2 secondes, puis recommencer la scène.</p>
 </div>
 <div class="fiche"><h3>Répéter</h3>
-<div class="schema"><b>Entrées :</b> Toutes les (secondes), Nombre de fois (0 = sans fin), Nom du minuteur (facultatif) &nbsp;→&nbsp; <b>Sorties :</b> Tout de suite / À chaque fois / Coup terminé</div>
+<div class="schema"><b>Entrées :</b> Toutes les (secondes), Nombre de fois (0 = sans fin), Nom du minuteur (facultatif) &nbsp;→&nbsp; <b>Sorties :</b> Tout de suite / À chaque fois / Terminé</div>
 <p>Lance la sortie « À chaque fois » toutes les X secondes, un certain nombre de fois (0 = sans fin), puis « Coup terminé ». « Tout de suite » part dès le début. S'il tourne déjà, il ne se relance pas.</p>
 <p class="exemple"><b>Exemple :</b> faire apparaître un ennemi toutes les 3 secondes.</p>
 </div>
 <div class="fiche"><h3>Compte à rebours</h3>
-<div class="schema"><b>Entrées :</b> Objet, Variable, Départ (facultatif), Nom du minuteur (facultatif) &nbsp;→&nbsp; <b>Sorties :</b> Chaque seconde / Coup terminé</div>
+<div class="schema"><b>Entrées :</b> Objet, Variable, Départ (facultatif), Nom du minuteur (facultatif) &nbsp;→&nbsp; <b>Sorties :</b> Chaque seconde / Terminé</div>
 <p>Enlève 1 à la variable choisie (un nombre) chaque seconde jusqu'à 0. « Chaque seconde » se lance à chaque tic, « Coup terminé » à 0. « Départ (facultatif) » donne la valeur de départ.</p>
 <p class="exemple"><b>Exemple :</b> un chrono de 60 secondes : à 0, Game Over.</p>
 </div>
@@ -299,7 +299,7 @@
 </div>
 <div class="fiche"><h3>Jouer le mouvement (étapes)</h3>
 <div class="schema"><b>Entrées :</b> Objet, Nom du mouvement</div>
-<p>Fait jouer à l'objet un mouvement créé dans Assets → Mouvement (étapes : position, rotation, taille, transparence). Le moteur calcule l'entre-deux. Pendant le mouvement, la gravité et les commandes de l'objet sont coupées. La suite continue sans attendre.</p>
+<p>Fait jouer à l'objet un mouvement créé avec l'outil « Créer un mouvement » (bouton Objet → Outils), fait d'étapes : position, rotation, taille, transparence. Le moteur calcule l'entre-deux. Pendant le mouvement, la gravité et les commandes de l'objet sont coupées. La suite continue sans attendre.</p>
 <p class="exemple"><b>Exemple :</b> une passerelle qui monte et descend en boucle, ou une porte qui coulisse.</p>
 </div>
 <div class="fiche"><h3>Arrêter le mouvement</h3>
@@ -313,8 +313,8 @@
 <p class="exemple"><b>Exemple :</b> Une scie qui tourne : « Au démarrage » → ce nœud sur la scie, vitesse 360.</p>
 </div>
 <div class="fiche"><h3>Suivre le parcours</h3>
-<div class="schema"><b>Entrées :</b> Objet, Nom du parcours, Vitesse (pixels par seconde), Tourner dans le sens de la marche (oui / non), Écart de côté au hasard (pixels, ± : chacun marche sur sa voie), Éviter les autres : se décaler pour ne pas se superposer et dépasser les plus lents (oui / non), Largeur utilisable pour s'écarter (pixels de chaque côté du centre de la route), Angle de l'image (0 = elle regarde vers la droite, 90 = vers le bas) &nbsp;→&nbsp; <b>Sorties :</b> Tout de suite / Arrivé</div>
-<p>Fait suivre à l'objet un parcours dessiné avec l'outil « Parcours » des Assets : il est posé sur le point de départ, puis avance de point en point à la vitesse choisie. À un carrefour il choisit sa sortie comme tu l'as réglé (au hasard, chacun son tour, selon une variable). La sortie « Arrivé au bout » part quand il atteint un point sans sortie. Avec « Écart de côté », chaque objet marche sur sa propre voie (décalage au hasard) : plusieurs ennemis avancent côte à côte au lieu de se superposer. Avec « Éviter les autres », un objet qui en rattrape un plus lent se décale sur le côté, le dépasse puis revient sur sa voie ; si la route est trop étroite, il le suit.</p>
+<div class="schema"><b>Entrées :</b> Objet, Nom du parcours, Vitesse (pixels par seconde), Tourner dans le sens de la marche (oui / non), Écart de côté au hasard (pixels, ± : chacun marche sur sa voie), Éviter les autres : se décaler pour ne pas se superposer et dépasser les plus lents (oui / non), Largeur utilisable pour s'écarter (pixels de chaque côté du centre de la route), Angle de l'image (0 = elle regarde vers la droite, 90 = vers le bas) &nbsp;→&nbsp; <b>Sorties :</b> Tout de suite / Arrivé au bout</div>
+<p>Fait suivre à l'objet un parcours dessiné avec l'outil « Créer un parcours » (bouton Objet → Outils) : il est posé sur le point de départ, puis avance de point en point à la vitesse choisie. À un carrefour il choisit sa sortie comme tu l'as réglé (au hasard, chacun son tour, selon une variable). La sortie « Arrivé au bout » part quand il atteint un point sans sortie. Avec « Écart de côté », chaque objet marche sur sa propre voie (décalage au hasard) : plusieurs ennemis avancent côte à côte au lieu de se superposer. Avec « Éviter les autres », un objet qui en rattrape un plus lent se décale sur le côté, le dépasse puis revient sur sa voie ; si la route est trop étroite, il le suit.</p>
 <p class="exemple"><b>Exemple :</b> Un ennemi qui apparaît : Suivre le parcours « Chemin_ennemis », vitesse 150. Sortie « Arrivé au bout » → Infliger des dégâts à la base, puis Détruire l'objet.</p>
 </div>
 <div class="fiche"><h3>Arrêter le parcours</h3>
@@ -329,7 +329,7 @@
 </div>
 <div class="fiche"><h3>Stopper les mouvements</h3>
 <div class="schema"><b>Entrée :</b> Objet</div>
-<p>Coupe les déplacements automatiques de l'objet : avancer en continu, poursuivre et fuir.</p>
+<p>Arrête tout ce qui fait bouger l'objet : sa vitesse, avancer en continu, poursuivre et fuir, le chemin suivi, la rotation continue et le mouvement en étapes. Pour seulement l'arrêter net sans couper le reste, utilise « Arrêter l'objet ».</p>
 <p class="exemple"><b>Exemple :</b> l'ennemi arrête de poursuivre quand le joueur se cache.</p>
 </div>
 <div class="fiche"><h3>Avancer en continu</h3>
@@ -403,8 +403,8 @@
 <p class="exemple"><b>Exemple :</b> un saut : force -15.</p>
 </div>
 <div class="fiche"><h3>Changer le comportement</h3>
-<div class="schema"><b>Entrées :</b> Objet, Comment il bouge, Vitesse, Hauteur de saut, Est une échelle, Ramassable</div>
-<p>Change ce que fait l'objet pendant le jeu, avec les mêmes choix que la fenêtre « Comportement de l'objet » de l'Inspecteur : Décor, Sol / mur, Tombe et rebondit, Personnage de plateforme, Patrouille (va-et-vient), Personnage vu de dessus, Glissé avec le doigt. On peut aussi changer la vitesse, la hauteur de saut, « est une échelle » et « ramassable ». Chaque réglage laissé sur « (ne pas changer) » garde sa valeur.</p>
+<div class="schema"><b>Entrées :</b> Objet, Comment il bouge, Vitesse, Hauteur de saut, Est une échelle</div>
+<p>Change ce que fait l'objet pendant le jeu, avec les mêmes choix que la fenêtre « Comportement de l'objet » de l'Inspecteur : Décor, Sol / mur, Tombe et rebondit, Personnage de plateforme, Patrouille (va-et-vient), Personnage vu de dessus, Glissé avec le doigt. On peut aussi changer la vitesse, la hauteur de saut et « est une échelle ». Chaque réglage laissé sur « (ne pas changer) » garde sa valeur.</p>
 <p class="exemple"><b>Exemple :</b> une caisse posée (Sol / mur) se met à tomber quand on tire un levier : Changer le comportement → Tombe et rebondit.</p>
 </div>
 <div class="fiche"><h3>Sautiller</h3>
@@ -569,12 +569,12 @@
 <p>Lance ses sorties l'une après l'autre : 1, puis 2, puis 3, puis 4. Une sortie sans lien est ignorée.</p>
 <p class="exemple"><b>Exemple :</b> au démarrage : 1 = placer le joueur, 2 = lancer la musique, 3 = afficher le score.</p>
 </div>
-<div class="fiche"><h3>Cooldown</h3>
+<div class="fiche"><h3>Pas plus d'une fois toutes les…</h3>
 <div class="schema"><b>Entrées :</b> Objet, Délai (secondes) &nbsp;→&nbsp; <b>Sorties :</b> Prêt / Pas encore</div>
 <p>Laisse passer par « Prêt » au maximum une fois par délai (en secondes) ; sinon, c'est « Pas encore ». Avec un objet choisi, chaque objet a son propre délai.</p>
 <p class="exemple"><b>Exemple :</b> tirer au maximum une fois toutes les 0.5 seconde.</p>
 </div>
-<div class="fiche"><h3>Si hors écran</h3>
+<div class="fiche"><h3>Si l'objet sort de l'écran</h3>
 <div class="schema"><b>Entrées :</b> Objet, Marge (pixels) &nbsp;→&nbsp; <b>Sorties :</b> Vrai / Faux / Ensuite</div>
 <p>Vrai si l'objet est entièrement sorti de l'écran (plus la marge), Faux sinon.</p>
 <p class="exemple"><b>Exemple :</b> détruire les balles qui sortent de l'écran.</p>
@@ -641,7 +641,7 @@
 </div>
 <div class="fiche"><h3>Tirer un objet</h3>
 <div class="schema"><b>Entrées :</b> Objet A, Objet B, Nom du modèle, Direction, Vitesse, Détruire hors de l'écran (oui / non), Durée de vie du tir (secondes, 0 = sans limite)</div>
-<p>Crée un projectile (l'objet nommé dans « Nom du modèle ») à l'endroit de l'objet A, et le lance à la vitesse choisie : 0°, 90°, 180°, 270°, vers l'objet B (« Vers la cible ») ou selon l'angle de A.</p>
+<p>Crée un projectile (l'objet nommé dans « Nom du modèle ») à l'endroit de l'objet A, et le lance à la vitesse choisie : 0°, 90°, 180°, 270°, vers l'objet B (« Vers un objet (choisi dans Objet B) ») ou selon l'angle de A.</p>
 <p class="exemple"><b>Exemple :</b> un vaisseau qui tire des lasers vers le haut (270).</p>
 </div>
 <div class="fiche"><h3>Lancer un missile guidé (courbe)</h3>
@@ -666,7 +666,7 @@
 </div>
 <div class="fiche"><h3>Enlever des points de vie</h3>
 <div class="schema"><b>Entrées :</b> Objet, Points enlevés (négatif = soigner), Disparaît à zéro</div>
-<p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Enlève des points de vie à l'objet (réglage « Points de vie » de son Inspecteur). À zéro, l'événement « Quand un objet n'a plus de vie » part, puis l'objet disparaît (sauf si « Disparaît à zéro » = non). Un nombre négatif soigne. Exemple : « Si # balle touche # ennemi » -&gt; Enlever des points de vie (Objet impliqué, 1).</p>
+<p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Enlève des points de vie à l'objet : ses « Points de vie » de l'Inspecteur (objet 3D), ou la vie donnée par « Donner de la vie à l'objet » (2D et 3D). À zéro, l'événement « Quand un objet n'a plus de vie » part, puis l'objet disparaît (sauf si « Disparaît à zéro » = non). Un nombre négatif soigne. Exemple : « Si # balle touche # ennemi » -&gt; Enlever des points de vie (Objet impliqué, 1).</p>
 </div>
 </div>
 <h2 id="c9-apparence-objets">Apparence &amp; Objets</h2>
@@ -693,7 +693,7 @@
 </div>
 <div class="fiche"><h3>Changer Image</h3>
 <div class="schema"><b>Entrées :</b> Objet, Image</div>
-<p>Remplace l'image de l'objet par une autre image des Assets. Vide = pas d'image.</p>
+<p>Remplace l'image de l'objet par une autre image du projet. Vide = pas d'image.</p>
 <p class="exemple"><b>Exemple :</b> le personnage regarde à gauche ou à droite selon le bouton.</p>
 </div>
 <div class="fiche"><h3>Changer la police du texte</h3>
@@ -746,7 +746,7 @@
 </div>
 <div class="fiche"><h3>Ombre sous l'objet</h3>
 <div class="schema"><b>Entrées :</b> Objet, Ombre, Force de l'ombre (%), Largeur de l'ombre (% de l'objet), Décalage vertical (pixels, négatif = vers le haut)</div>
-<p>Pose une ombre douce sous l'objet (ou l'enlève avec « Non »). Elle suit l'objet quand il bouge ; on règle sa force et sa largeur. Elle donne tout de suite du volume aux personnages posés sur un décor. Elle se pose aussi avec la case « Ombre sous l'objet » de l'Inspecteur, sans aucun nœud.</p>
+<p>Pose une ombre douce sous l'objet (ou l'enlève avec « Non »). Elle suit l'objet quand il bouge ; on règle sa force et sa largeur. Elle donne tout de suite du volume aux personnages posés sur un décor.</p>
 <p class="exemple"><b>Exemple :</b> une ombre sous le héros : force 50, largeur 70.</p>
 </div>
 <div class="fiche"><h3>Fondu</h3>
@@ -909,7 +909,7 @@
 <p class="exemple"><b>Exemple :</b> une boule de feu : rayon 2, force 6, baisse 30 % par case, sur les unités « ennemi ».</p>
 </div>
 <div class="fiche"><h3>Gagner de l'expérience</h3>
-<div class="schema"><b>Entrées :</b> Objet, Expérience gagnée, Expérience pour passer au niveau 2 (x niveau ensuite), Gains à chaque niveau (ex. vie=2, attaque=1) &nbsp;→&nbsp; <b>Sorties :</b> Niveau gagné / Rien à annuler</div>
+<div class="schema"><b>Entrées :</b> Objet, Expérience gagnée, Expérience pour passer au niveau 2 (x niveau ensuite), Gains à chaque niveau (ex. vie=2, attaque=1) &nbsp;→&nbsp; <b>Sorties :</b> Niveau gagné / Pas de niveau</div>
 <p>Donne de l'expérience à l'unité. Quand elle atteint le palier (palier × niveau actuel), l'unité passe au niveau suivant, l'expérience en trop est gardée, et les gains sont ajoutés (« vie=2, attaque=1 » ; la vie maximum monte avec la vie). L'unité garde les statistiques « xp » et « niveau » (1 au départ). Sorties « Niveau gagné » / « Pas de niveau » : une fanfare ou un message quand elle monte.</p>
 <p class="exemple"><b>Exemple :</b> un héros qui gagne 30 d'expérience à chaque ennemi vaincu.</p>
 </div>
@@ -924,7 +924,7 @@
 <p class="exemple"><b>Exemple :</b> un bouton « Annuler » dans le menu d'action de l'unité.</p>
 </div>
 <div class="fiche"><h3>Jouer comme un ordinateur (IA)</h3>
-<div class="schema"><b>Entrées :</b> Objet, Tags des ennemis (ex. joueur), Style de jeu, Vitesse du déplacement, Autres tags qui bloquent le chemin (ex. ennemi : ses propres alliés) &nbsp;→&nbsp; <b>Sorties :</b> Arrivé / Aucune carte</div>
+<div class="schema"><b>Entrées :</b> Objet, Tags des ennemis (ex. joueur), Style de jeu, Vitesse du déplacement, Autres tags qui bloquent le chemin (ex. ennemi : ses propres alliés) &nbsp;→&nbsp; <b>Sorties :</b> Arrivé (cible choisie = objet impliqué) / Aucun ennemi</div>
 <p>Fait jouer une unité toute seule, comme un ordinateur. Elle regarde où elle peut aller (mouvement, murs, terrains, unités qui bloquent), cherche les ennemis (leurs tags) et choisit la meilleure case d'où attaquer selon son STYLE : agressif (le plus de dégâts, achever une cible en priorité), prudent (évite la riposte) ou défensif (aime les cases à forte défense). Personne à portée : elle se rapproche de l'ennemi le plus proche. Une fois arrivée, la sortie « Arrivé » part : l'objet impliqué est la cible choisie et la statistique « cible_ia » de l'unité vaut 1 (on peut attaquer) ou 0 (juste rapprochée). Utilise son mouvement, sa portée (et « portee_min ») et sa fiche d'unité. Sortie « Aucun ennemi » s'il n'y en a plus.</p>
 <p class="exemple"><b>Exemple :</b> tour des monstres : pour chaque monstre, Jouer comme un ordinateur (ennemis = joueur) → à l'arrivée, si cible_ia = 1, Attaquer.</p>
 </div>
@@ -963,7 +963,7 @@
 <p class="exemple"><b>Exemple :</b> Avant de tirer : Si la statistique « munitions » de l'archer est plus grande que 0 → tirer ; sinon → afficher « Plus de flèches ».</p>
 </div>
 <div class="fiche"><h3>Choisir une cible</h3>
-<div class="schema"><b>Entrées :</b> Objet, Tags des cibles possibles (séparés par une virgule), Quelle cible choisir ?, Portée en cases (0 = sans limite ; ex. =monstre.portee), Portée minimale (0 = aucune), Forme de la portée, Mes positions (colonne,ligne ; ex. 2,1 ; -2,1), Statistique (pour les règles « statistique », ex. defense), Portée en pixels, en cercle (0 = utiliser la portée en cases) &nbsp;→&nbsp; <b>Sorties :</b> Cible trouvée / Aucune carte</div>
+<div class="schema"><b>Entrées :</b> Objet, Tags des cibles possibles (séparés par une virgule), Quelle cible choisir ?, Portée en cases (0 = sans limite ; ex. =monstre.portee), Portée minimale (0 = aucune), Forme de la portée, Mes positions (colonne,ligne ; ex. 2,1 ; -2,1), Statistique (pour les règles « statistique », ex. defense), Portée en pixels, en cercle (0 = utiliser la portée en cases) &nbsp;→&nbsp; <b>Sorties :</b> Cible trouvée / Aucune cible</div>
 <p>L'objet A cherche, parmi les objets qui portent un des tags demandés, ceux qui sont DANS SA PORTÉE (mêmes formes que « Montrer les cases accessibles »), puis en choisit un : la plus proche, celle qui a le moins ou le plus de vie, ou la plus basse / haute valeur d'une statistique. Sortie « Cible trouvée » : elle devient « l'objet impliqué » (pour Attaquer, Aller vers…). Sortie « Aucune cible » : personne à portée. Parfait pour l'intelligence d'un monstre ou d'une tourelle.</p>
 <p class="exemple"><b>Exemple :</b> un monstre : « Choisir une cible » (tag « heros », la plus proche, portée =monstre.portee), puis « Attaquer » sur « Cible trouvée ».</p>
 </div>
@@ -1068,7 +1068,7 @@
 <p class="exemple"><b>Exemple :</b> au démarrage, une grille 8 x 8 de bonbons « red, orange, yellow, green, blue, pink ».</p>
 </div>
 <div class="fiche"><h3>Relier les points</h3>
-<div class="schema"><b>Entrées :</b> Objet, Colonnes, Lignes, Tag des points, Épaisseur du fil (% de la case), Doigt : X, Doigt : Y &nbsp;→&nbsp; <b>Sorties :</b> Paire reliée / Fini</div>
+<div class="schema"><b>Entrées :</b> Objet, Colonnes, Lignes, Tag des points, Épaisseur du fil (% de la case), Doigt : X, Doigt : Y &nbsp;→&nbsp; <b>Sorties :</b> Paire reliée / Tout est relié</div>
 <p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Jeu de fils à relier (à mettre sous « Doigt appuyé ») : la grille = l'objet choisi, découpé en colonnes x lignes ; les points = objets du tag choisi, leur variable « couleur » (#rrggbb) forme les paires. Le doigt tire un fil de case en case depuis un point jusqu'à son jumeau ; revenir en arrière raccourcit le fil ; passer sur un autre fil le coupe. Sorties « Paire reliée » et « Tout est relié » ; variables « fils_relies » et « cases_remplies » (%). Exemple : Doigt appuyé -&gt; Relier les points (Grille, 5 x 5) -&gt; Tout est relié -&gt; niveau suivant.</p>
 </div>
 <div class="fiche"><h3>Jouer sur la grille (aligner 3)</h3>
@@ -1116,7 +1116,7 @@
 <p>Active (ou coupe) le défilement de l'écran au doigt : en glissant dans la scène, on déplace la caméra. Un simple toucher reste un toucher (une tour, un bouton). Les boutons du HUD ne font jamais défiler. La caméra ne sort pas des limites réglées avec « Limites de la caméra ».</p>
 <p class="exemple"><b>Exemple :</b> Au démarrage : Limites de la caméra (0, 3840, 0, 1080), puis Faire défiler la caméra au doigt : le joueur fait glisser la carte de deux écrans de large.</p>
 </div>
-<div class="fiche"><h3>Élasticité de la caméra</h3>
+<div class="fiche"><h3>Douceur de la caméra</h3>
 <div class="schema"><b>Entrée :</b> Vitesse de suivi (0.01 à 1)</div>
 <p>Règle la vitesse à laquelle la caméra rattrape l'objet suivi : 0.01 = très souple, 1 = collée à l'objet.</p>
 <p class="exemple"><b>Exemple :</b> 0.1 pour une caméra douce qui suit avec un léger retard.</p>
@@ -1261,7 +1261,7 @@
 <div class="method">
 <div class="fiche"><h3>Dire une phrase</h3>
 <div class="schema"><b>Entrées :</b> Qui parle, Émotion, La phrase, Place à l'écran, Entrée du personnage, Effet, Son ou voix, La suite vient &nbsp;→&nbsp; <b>Sortie :</b> Ensuite</div>
-<p>Jeu de dialogue : le personnage choisi dit la phrase dans une boîte de dialogue, lettre par lettre, et le joueur touche l'écran pour passer à la suite. Le personnage apparaît avec son émotion (sa fiche Personnage : images, couleur, voix). Mots spéciaux : [c]couleur[/c], [t]tremble[/t], [o]ondule[/o], [p] pour une pause, {score} pour une variable ; bouton « 🌐 9 langues » pour traduire.</p>
+<p>Jeu de dialogue : le personnage choisi dit la phrase dans une boîte de dialogue, lettre par lettre, et le joueur touche l'écran pour passer à la suite. Le personnage apparaît avec son émotion (sa fiche Personnage : images, couleur, voix). Mots spéciaux : [c]couleur[/c], [t]tremble[/t], [o]ondule[/o], [p] pour une pause, {score} pour une variable ; pour traduire, ajoute sous la phrase des lignes [en] …, [es] … (une par langue).</p>
 <p class="exemple"><b>Exemple :</b> Hana (contente) dit « Bonjour ! », puis « Poser un choix » propose deux réponses.</p>
 </div>
 <div class="fiche"><h3>Poser un choix</h3>
@@ -1276,7 +1276,7 @@
 </div>
 <div class="fiche"><h3>Passage dans le décor</h3>
 <div class="schema"><b>Entrées :</b> Image qui passe, Mouvement (étapes), Où passe-t-elle ?, Hauteur de l'image (pixels), Animation de l'image (nom, facultatif), Vitesse de l'animation (images par seconde)</div>
-<p>Fait traverser le décor d'une histoire à une image (oiseau, nuage, moustique…) en suivant un mouvement créé dans Assets → Mouvement. Au choix : derrière ou devant les personnages (la boîte de texte reste toujours au-dessus). « Hauteur » règle la taille de l'image. Si l'image est une animation (oiseau qui bat des ailes), écris son nom dans « Animation de l'image » et la vitesse dans « Vitesse (images par seconde) ».</p>
+<p>Fait traverser le décor d'une histoire à une image (oiseau, nuage, moustique…) en suivant un mouvement créé avec l'outil « Créer un mouvement » (bouton Objet → Outils). Au choix : derrière ou devant les personnages (la boîte de texte reste toujours au-dessus). « Hauteur » règle la taille de l'image. Si l'image est une animation (oiseau qui bat des ailes), écris son nom dans « Animation de l'image » et la vitesse dans « Vitesse (images par seconde) ».</p>
 <p class="exemple"><b>Exemple :</b> un oiseau qui traverse le ciel pendant que Hana parle.</p>
 </div>
 <div class="fiche"><h3>Arrêter les passages dans le décor</h3>
@@ -1305,7 +1305,7 @@
 </div>
 <div class="fiche"><h3>Débloquer un succès</h3>
 <div class="schema"><b>Entrées :</b> Nom du succès, Description (montrée dans la liste), Image du succès (vide = une étoile), Indice tant qu'il est caché (vide = aucun)</div>
-<p>Débloque un succès : un bandeau « Succès débloqué ! » glisse en haut de l'écran (la première fois seulement dans le jeu publié ; à chaque essai dans l'éditeur, pour que tu puisses le voir). Le succès entre dans l'onglet « Succès » de « Fins et galerie » de l'« Écran titre de l'histoire » : il reste caché derrière « ??? » (avec un indice si tu en écris un) tant qu'il n'est pas gagné. Mets-en un à la fin d'une histoire, dans une branche secrète, après « Amitié (cœurs) »… Le bandeau se règle dans le Style des dialogues : couleurs, image du cadre, durée, place (haut ou bas), son.</p>
+<p>Débloque un succès : un bandeau « Succès débloqué ! » glisse en haut de l'écran (la première fois seulement dans le jeu publié ; à chaque essai dans l'éditeur, pour que tu puisses le voir). Le succès entre dans l'onglet « Succès » de « Fins et galerie » de l'« Écran titre de l'histoire » : il reste caché derrière « ??? » (avec un indice si tu en écris un) tant qu'il n'est pas gagné. Mets-en un à la fin d'une histoire, dans une branche secrète, après « Amitié (cœurs) »… Le bandeau se règle dans le Style des dialogues : couleur du bord, taille, durée, en haut ou en bas.</p>
 <p class="exemple"><b>Exemple :</b> Terminer l'histoire (fin « La chaussette perdue ») → Débloquer un succès (nom « La chaussette perdue », description « Fin secrète trouvée »).</p>
 </div>
 <div class="fiche"><h3>Scène à rejouer (galerie)</h3>
@@ -1378,7 +1378,7 @@
 </div>
 <div class="fiche"><h3>Poser un corps (pantin, voiture…)</h3>
 <div class="schema"><b>Entrées :</b> Quel corps ? (créé dans Assets → Corps), Position X du centre (vide = milieu de l'écran), Position Y du centre (vide = milieu de l'écran), Nom de cette copie (vide = le nom du corps)</div>
-<p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Pose dans la scène un corps fabriqué avec l'outil « Corps » des Assets : un pantin, une voiture, une grue… Toutes ses pièces arrivent d'un coup, déjà reliées (charnières, ressorts, roues…), et tombent ou roulent en physique réaliste. Chaque pièce s'appelle « nom du corps_nom de la pièce » et porte le tag du corps ; chaque liaison s'appelle « nom du corps_nom de la liaison » (pour la régler avec « Régler une liaison »). Poser deux fois le même corps donne « Voiture » puis « Voiture_2 ».</p>
+<p>Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Pose dans la scène un corps fabriqué avec l'outil « Créer un corps » (bouton Objet → Outils) : un pantin, une voiture, une grue… Toutes ses pièces arrivent d'un coup, déjà reliées (charnières, ressorts, roues…), et tombent ou roulent en physique réaliste. Chaque pièce s'appelle « nom du corps_nom de la pièce » et porte le tag du corps ; chaque liaison s'appelle « nom du corps_nom de la liaison » (pour la régler avec « Régler une liaison »). Poser deux fois le même corps donne « Voiture » puis « Voiture_2 ».</p>
 </div>
 <div class="fiche"><h3>Assembler les pièces</h3>
 <div class="schema"><b>Entrées :</b> Tag des pièces, Tag des roues, Moteur des roues (degrés par seconde, 0 = roue libre), Force du moteur, Roues avec suspension</div>

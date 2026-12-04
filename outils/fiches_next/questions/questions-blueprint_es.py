@@ -30,7 +30,7 @@ T = {
   ["h2", "¿Cómo ordeno un Blueprint desordenado?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Toca **{N:Ranger}** en la barra de arriba: cada evento y lo que le sigue quedan alineados, de izquierda a derecha.",
-   "¿No te gusta el resultado? **{N:Annuler}** devuelve los nodos a su sitio.",
+   "¿No te gusta el resultado? **{N:Annuler|geste}** devuelve los nodos a su sitio.",
    "**{N:Tout voir}** muestra todos los nodos a la vez. Para agrupar nodos bajo un título: **{N:Cadre}** (mira la pregunta sobre las notas adhesivas, más abajo)."]]]],
 
   ["h2", "¿Cómo copio nodos a otra escena?", "copier-autre-scene"],

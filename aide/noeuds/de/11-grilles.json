@@ -122,7 +122,7 @@
     },
     {
       "nom": "Erfahrung gewinnen",
-      "schema": "<b>Eingänge:</b> Objekt, Gewonnene Erfahrung, Erfahrung für Stufe 2 (danach x Stufe), Zuwachs pro Stufe (z. B. vie=2, attaque=1) &nbsp;→&nbsp; <b>Ausgänge:</b> Stufe aufgestiegen / Nichts rückgängig",
+      "schema": "<b>Eingänge:</b> Objekt, Gewonnene Erfahrung, Erfahrung für Stufe 2 (danach x Stufe), Zuwachs pro Stufe (z. B. vie=2, attaque=1) &nbsp;→&nbsp; <b>Ausgänge:</b> Stufe aufgestiegen / Kein Aufstieg",
       "role": "Gibt der Einheit Erfahrung. Erreicht sie die Schwelle (Schwelle × aktuelle Stufe), steigt die Einheit eine Stufe auf, überschüssige Erfahrung bleibt erhalten und die Zuwächse werden addiert („vie=2, attaque=1“; das maximale Leben steigt mit dem Leben). Die Einheit behält die Statistiken „xp“ und „niveau“ (anfangs 1). Ausgänge „Stufe aufgestiegen“ / „Kein Aufstieg“: eine Fanfare oder Nachricht beim Aufstieg.",
       "exemple": "ein Held, der für jeden besiegten Gegner 30 Erfahrung bekommt."
     },
@@ -140,7 +140,7 @@
     },
     {
       "nom": "Wie ein Computer spielen (KI)",
-      "schema": "<b>Eingänge:</b> Objekt, Tags der Gegner (z. B. Spieler), Spielstil, Bewegungsgeschwindigkeit, Weitere Tags, die den Weg blockieren (z. B. eigene Verbündete) &nbsp;→&nbsp; <b>Ausgänge:</b> Angekommen / Keine Karte",
+      "schema": "<b>Eingänge:</b> Objekt, Tags der Gegner (z. B. Spieler), Spielstil, Bewegungsgeschwindigkeit, Weitere Tags, die den Weg blockieren (z. B. eigene Verbündete) &nbsp;→&nbsp; <b>Ausgänge:</b> Angekommen (gewähltes Ziel = beteiligtes Objekt) / Kein Gegner",
       "role": "Lässt eine Einheit wie ein Computer von allein spielen. Sie prüft, wohin sie gehen kann (Bewegung, Wände, Gelände, blockierende Einheiten), sucht die Gegner (ihre Tags) und wählt je nach STIL das beste Feld zum Angreifen: aggressiv (meister Schaden, ein Ziel zuerst erledigen), vorsichtig (meidet den Gegenangriff) oder defensiv (mag Felder mit hoher Verteidigung). Niemand in Reichweite: Sie nähert sich dem nächsten Gegner. Nach der Ankunft kommt der Ausgang „Angekommen“: Das beteiligte Objekt ist das gewählte Ziel und die Statistik „cible_ia“ der Einheit ist 1 (kann angreifen) oder 0 (nur genähert). Sie nutzt Bewegung, Reichweite (und „portee_min“) und das Einheitenblatt. Ausgang „Kein Gegner“, wenn keiner mehr da ist.",
       "exemple": "Zug der Monster: für jedes Monster Wie ein Computer spielen (Gegner = Spieler) → bei Ankunft, wenn cible_ia = 1, Angreifen."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Ziel wählen",
-      "schema": "<b>Eingänge:</b> Objekt, Tags möglicher Ziele (durch Komma getrennt), Welches Ziel wählen?, Reichweite in Feldern (0 = unbegrenzt; z. B. =monster.portee), Mindestreichweite (0 = keine), Form der Reichweite, Meine Positionen (Spalte,Zeile; z. B. 2,1 ; -2,1), Statistik (für die Statistik-Regeln, z. B. defense), Reichweite in Pixeln als Kreis (0 = Reichweite in Feldern nutzen) &nbsp;→&nbsp; <b>Ausgänge:</b> Ziel gefunden / Keine Karte",
+      "schema": "<b>Eingänge:</b> Objekt, Tags möglicher Ziele (durch Komma getrennt), Welches Ziel wählen?, Reichweite in Feldern (0 = unbegrenzt; z. B. =monster.portee), Mindestreichweite (0 = keine), Form der Reichweite, Meine Positionen (Spalte,Zeile; z. B. 2,1 ; -2,1), Statistik (für die Statistik-Regeln, z. B. defense), Reichweite in Pixeln als Kreis (0 = Reichweite in Feldern nutzen) &nbsp;→&nbsp; <b>Ausgänge:</b> Ziel gefunden / Kein Ziel",
       "role": "Objekt A sucht unter den Objekten mit einem der gewünschten Tags diejenigen IN SEINER REICHWEITE (gleiche Formen wie bei „Erreichbare Felder zeigen“) und wählt eines aus: das nächste, das mit den wenigsten oder meisten Leben oder den niedrigsten / höchsten Wert einer Statistik. Ausgang „Ziel gefunden“: es wird zum „beteiligten Objekt“ (für Angreifen, Gehe zu…). Ausgang „Kein Ziel“: niemand in Reichweite. Perfekt für die Intelligenz eines Monsters oder Turms.",
       "exemple": "ein Monster: „Ziel wählen“ (Tag „held“, der nächste), dann „Angreifen“ bei „Ziel gefunden“."
     },

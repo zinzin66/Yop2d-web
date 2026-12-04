@@ -34,7 +34,7 @@ T["fr"] = {
   ["h2", "Comment ranger un Blueprint en désordre ?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Touche **{N:Ranger}** dans la barre du haut : chaque événement et sa suite sont rangés en ligne, de gauche à droite.",
-   "Le résultat ne te plaît pas ? **{N:Annuler}** remet les nœuds comme avant.",
+   "Le résultat ne te plaît pas ? **{N:Annuler|geste}** remet les nœuds comme avant.",
    "**{N:Tout voir}** montre tous les nœuds d'un coup. Pour regrouper des nœuds sous un titre : **{N:Cadre}** (voir la question sur le post-it plus bas)."]]]],
 
   ["h2", "Comment copier des nœuds dans une autre scène ?", "copier-autre-scene"],
@@ -152,7 +152,7 @@ T["en"] = {
   ["h2", "How do I tidy up a messy Blueprint?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Tap **{N:Ranger}** in the top bar: each event and what follows it are lined up, from left to right.",
-   "Don't like the result? **{N:Annuler}** puts the nodes back the way they were.",
+   "Don't like the result? **{N:Annuler|geste}** puts the nodes back the way they were.",
    "**{N:Tout voir}** shows all the nodes at once. To group nodes under a title: **{N:Cadre}** (see the sticky note question below)."]]]],
 
   ["h2", "How do I copy nodes to another scene?", "copier-autre-scene"],

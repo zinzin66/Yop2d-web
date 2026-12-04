@@ -122,7 +122,7 @@
     },
     {
       "nom": "Guadagna esperienza",
-      "schema": "<b>Ingressi:</b> Oggetto, Esperienza guadagnata, Esperienza per il livello 2 (poi x livello), Guadagni per livello (es. vie=2, attaque=1) &nbsp;→&nbsp; <b>Uscite:</b> Sale di livello / Niente da annullare",
+      "schema": "<b>Ingressi:</b> Oggetto, Esperienza guadagnata, Esperienza per il livello 2 (poi x livello), Guadagni per livello (es. vie=2, attaque=1) &nbsp;→&nbsp; <b>Uscite:</b> Sale di livello / Nessun livello",
       "role": "Dà esperienza all'unità. Raggiunta la soglia (soglia × livello attuale), l'unità sale di livello, l'esperienza in più viene conservata e i guadagni si sommano («vie=2, attaque=1»; la vita massima sale con la vita). L'unità conserva le statistiche «xp» e «niveau» (1 all'inizio). Uscite «Sale di livello» / «Nessun livello»: una fanfara o un messaggio quando sale.",
       "exemple": "un eroe che guadagna 30 di esperienza per ogni nemico sconfitto."
     },
@@ -140,7 +140,7 @@
     },
     {
       "nom": "Gioca come un computer (IA)",
-      "schema": "<b>Ingressi:</b> Oggetto, Tag dei nemici (es. giocatore), Stile di gioco, Velocità di movimento, Altri tag che bloccano il percorso (es. i suoi alleati) &nbsp;→&nbsp; <b>Uscite:</b> Arrivato / Nessuna carta",
+      "schema": "<b>Ingressi:</b> Oggetto, Tag dei nemici (es. giocatore), Stile di gioco, Velocità di movimento, Altri tag che bloccano il percorso (es. i suoi alleati) &nbsp;→&nbsp; <b>Uscite:</b> Arrivato (bersaglio scelto = oggetto coinvolto) / Nessun nemico",
       "role": "Fa giocare un'unità da sola, come un computer. Guarda dove può andare (movimento, muri, terreni, unità che bloccano), cerca i nemici (i loro tag) e sceglie la migliore casella da cui attaccare in base al suo STILE: aggressivo (più danni, finire prima un bersaglio), prudente (evita il contrattacco) o difensivo (ama le caselle ad alta difesa). Nessuno a portata: si avvicina al nemico più vicino. All'arrivo parte l'uscita «Arrivato»: l'oggetto coinvolto è il bersaglio scelto e la statistica «cible_ia» dell'unità vale 1 (può attaccare) o 0 (solo avvicinata). Usa movimento, portata (e «portee_min») e scheda dell'unità. Uscita «Nessun nemico» se non ce ne sono più.",
       "exemple": "turno dei mostri: per ogni mostro, Gioca come un computer (nemici = giocatore) → all'arrivo, se cible_ia = 1, Attacca."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Scegli un bersaglio",
-      "schema": "<b>Ingressi:</b> Oggetto, Tag dei bersagli possibili (separati da virgola), Quale bersaglio scegliere?, Portata in caselle (0 = illimitata; es. =mostro.portee), Portata minima (0 = nessuna), Forma della portata, Le mie posizioni (colonna,riga; es. 2,1 ; -2,1), Statistica (per le regole «statistica», es. defense), Portata in pixel, a cerchio (0 = usa la portata in caselle) &nbsp;→&nbsp; <b>Uscite:</b> Bersaglio trovato / Nessuna carta",
+      "schema": "<b>Ingressi:</b> Oggetto, Tag dei bersagli possibili (separati da virgola), Quale bersaglio scegliere?, Portata in caselle (0 = illimitata; es. =mostro.portee), Portata minima (0 = nessuna), Forma della portata, Le mie posizioni (colonna,riga; es. 2,1 ; -2,1), Statistica (per le regole «statistica», es. defense), Portata in pixel, a cerchio (0 = usa la portata in caselle) &nbsp;→&nbsp; <b>Uscite:</b> Bersaglio trovato / Nessun bersaglio",
       "role": "L'oggetto A cerca, tra gli oggetti con uno dei tag richiesti, quelli NELLA SUA PORTATA (stesse forme di «Mostra le caselle raggiungibili») e ne sceglie uno: il più vicino, quello con meno o più vita, o il valore più basso / alto di una statistica. Uscita «Bersaglio trovato»: diventa «l'oggetto coinvolto» (per Attacca, Vai verso…). Uscita «Nessun bersaglio»: nessuno a tiro. Perfetto per l'intelligenza di un mostro o di una torretta.",
       "exemple": "un mostro: «Scegli un bersaglio» (tag «eroe», il più vicino), poi «Attacca» su «Bersaglio trovato»."
     },
