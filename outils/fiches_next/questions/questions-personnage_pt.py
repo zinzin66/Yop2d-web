@@ -60,7 +60,7 @@ T = {
   ["bloc", [["ul", [
     "Para um personagem do **{N:Atelier personnage}** colocado na cena (não uma imagem simples).",
     "**{N:Regarder vers (personnage)}**: ele vira a cabeça para o dedo ou para um objeto (**{N:Objet B}**), sem parar de andar.",
-    "**{N:Viser avec le bras (personnage)}**: ele aponta o braço da frente para o dedo ou para o objeto, para atirar ou para mostrar. Coloque “On” em não para parar.",
+    "**{N:Viser avec le bras (personnage)}**: ele aponta o braço da frente para o dedo ou para o objeto, para atirar ou para mostrar. Coloque “Ligado” em não para parar.",
     "Para uma imagem simples, o objeto inteiro gira: **{N:Orienter vers}** (uma torre que mira no jogador)."]]]],
   ["h2", "Como sei se o herói está no chão ou se mexendo?", "au-sol-en-mouvement"],
   ["bloc", [["ul", [
