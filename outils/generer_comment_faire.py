@@ -38,6 +38,17 @@ THEMES = {
                      "ru": "Эффекты", "zh": "特效", "ja": "エフェクト", "ar": "المؤثرات"}),
     "partager": ("📱", {"fr": "Partager son jeu", "en": "Sharing your game", "es": "Compartir tu juego", "de": "Dein Spiel teilen", "it": "Condividere il gioco",
                        "pt": "Compartilhar o jogo", "ru": "Поделиться игрой", "zh": "分享游戏", "ja": "ゲームを共有", "ar": "مشاركة لعبتك"}),
+    "blueprint": ("🧠", {"fr": "Nœuds", "en": "Nodes", "es": "Nodos", "de": "Knoten", "it": "Nodi", "pt": "Nós",
+                        "ru": "Узлы", "zh": "节点", "ja": "ノード", "ar": "العقد"}),
+    "images": ("🎨", {"fr": "Images et animations", "en": "Images and animations", "es": "Imágenes y animaciones", "de": "Bilder und Animationen",
+                     "it": "Immagini e animazioni", "pt": "Imagens e animações", "ru": "Картинки и анимации", "zh": "图片和动画", "ja": "画像とアニメ",
+                     "ar": "الصور والرسوم المتحركة"}),
+    "physique": ("🪨", {"fr": "Physique", "en": "Physics", "es": "Física", "de": "Physik", "it": "Fisica", "pt": "Física",
+                       "ru": "Физика", "zh": "物理", "ja": "物理", "ar": "الفيزياء"}),
+    "3d": ("🧊", {"fr": "3D", "en": "3D", "es": "3D", "de": "3D", "it": "3D", "pt": "3D", "ru": "3D", "zh": "3D", "ja": "3D", "ar": "ثلاثي الأبعاد"}),
+    "puzzles": ("🃏", {"fr": "Puzzles et tour par tour", "en": "Puzzles and turn-based", "es": "Puzles y por turnos", "de": "Rätsel und Runden",
+                      "it": "Puzzle e a turni", "pt": "Quebra-cabeças e turnos", "ru": "Головоломки и пошаговые", "zh": "益智和回合制",
+                      "ja": "パズルとターン制", "ar": "الألغاز والأدوار"}),
     "donnees": ("📊", {"fr": "Données", "en": "Data", "es": "Datos", "de": "Daten", "it": "Dati", "pt": "Dados",
                       "ru": "Данные", "zh": "数据", "ja": "データ", "ar": "البيانات"}),
 }
@@ -201,6 +212,18 @@ FICHES = [
      "comportement choisir décor sol mur plateforme patrouille ascenseur physique vu de dessus behaviour behavior choose decor ground wall platform patrol lift physics top-down comportamiento elegir suelo pared plataforma patrulla ascensor física verhalten wählen boden wand plattform aufzug physik comportamento scegliere suolo muro piattaforma ascensore fisica comportamento escolher chão parede plataforma elevador física поведение выбрать пол стена платформа лифт физика 行为 选择 地面 墙 平台 巡逻 电梯 物理 動き方 選ぶ 地面 壁 足場 エレベーター 物理 سلوك اختيار أرض جدار منصة مصعد فيزياء"),
 ]
 
+# pages de questions (04/12/2026, construire9.py) : (page, thème, icône) ; chaque question y est aussi cherchable une par une
+PAGES_Q = [("questions-interface", "interface", "🎛"), ("questions-blueprint", "blueprint", "🧠"), ("questions-objets", "objets", "🧩"),
+           ("questions-comportement", "objets", "⚙️"), ("questions-personnage", "perso", "🦸"), ("questions-ennemis", "ennemis", "👾"),
+           ("questions-variables", "donnees", "🔢"), ("questions-scenes", "scenes", "🎬"), ("questions-sons", "sons", "🔊"),
+           ("questions-images", "images", "🎨"), ("questions-effets", "effets", "✨"), ("questions-physique", "physique", "🪨"),
+           ("questions-3d", "3d", "🧊"), ("questions-histoires", "dialogues", "💬"), ("questions-puzzles", "puzzles", "🃏"),
+           ("questions-export", "partager", "📱")]
+# pages dont les questions sont cherchables (elles n'ont pas de carte : liens en haut de la page)
+PAGES_SEULES = [("ou-trouver", "interface"), ("differences", "blueprint"), ("depannage", "interface")]
+QUESTIONS = {"fr": "{n} questions", "en": "{n} questions", "es": "{n} preguntas", "de": "{n} Fragen", "it": "{n} domande", "pt": "{n} perguntas",
+             "ru": "Вопросов: {n}", "zh": "{n} 个问题", "ja": "質問 {n} 件", "ar": "{n} أسئلة"}
+
 BIENTOT = []   # (thème, icône, {langue: titre}) : fiche annoncée seulement
 
 # liens du haut vers le dictionnaire et le dépannage (02/12/2026)
@@ -272,7 +295,7 @@ main{padding:0 16px 30px}.sec{color:var(--or);font-weight:700;margin:18px 0 6px;
  color:var(--texte);text-decoration:none}.carte:hover{border-color:var(--neon)}
 .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;background:var(--fond)}
 .carte b{font-size:16px;display:block}.carte small{color:var(--gris);font-size:13px}.fl{margin-inline-start:auto;color:var(--gris);font-size:22px}
-.carte.bientot{opacity:.55}.compte,.note{color:var(--gris);font-size:14px;text-align:center;margin:16px 0}
+.carte.bientot{opacity:.55}.carte.q{display:none}.carte.q b{font-size:15px;font-weight:600}.compte,.note{color:var(--gris);font-size:14px;text-align:center;margin:16px 0}
 footer{color:var(--gris);font-size:14px;text-align:center;padding:20px 16px;border-top:1px solid var(--bord)}
 """
 
@@ -302,6 +325,29 @@ def page(langue):
         cartes[theme].append(f'<a class="carte" href="{lien_fiche(fiche, langue)}" data-theme="{theme}" data-mots="{html.escape(cherche)}">'
                              f'<span class="ic">{ic}</span><span><b>{html.escape(titre)}</b><small>{html.escape(resume[langue])}</small></span>'
                              f'<span class="fl">{"‹" if langue == "ar" else "›"}</span></a>')
+    def src_de(g):
+        f = os.path.join(RACINE, "guides", "source", g, f"{langue}.json")
+        return json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+    for g, theme, ic in PAGES_Q:
+        src = src_de(g)
+        if not src: continue
+        n = sum(1 for b in src["blocs"] if b[0] == "h2")
+        titre, resume = src["carte"][0], src["carte"][1] + " · " + QUESTIONS[langue].replace("{n}", str(n))
+        cherche = " ".join([titre, src["h1"], resume]).lower()
+        cartes[theme].append(f'<a class="carte" href="{g}.html" data-theme="{theme}" data-mots="{html.escape(cherche)}">'
+                             f'<span class="ic">{ic}</span><span><b>{html.escape(titre)}</b><small>{html.escape(resume)}</small></span>'
+                             f'<span class="fl">{"‹" if langue == "ar" else "›"}</span></a>')
+    # chaque question des pages de questions : carte cachée tant que la case de recherche est vide
+    for g, theme in PAGES_SEULES + [(g, t) for g, t, _ in PAGES_Q]:
+        src = src_de(g)
+        if not src: continue
+        for b in src["blocs"]:
+            if b[0] != "h2": continue
+            q = b[1].replace("**", "")
+            lien = f"{g}.html" + (f"#{b[2]}" if len(b) > 2 else "")
+            cartes[theme].append(f'<a class="carte q" href="{lien}" data-theme="{theme}" data-mots="{html.escape((q + " " + src["carte"][0]).lower())}">'
+                                 f'<span class="ic">❓</span><span><b>{html.escape(q)}</b><small>{html.escape(src["carte"][0])}</small></span>'
+                                 f'<span class="fl">{"‹" if langue == "ar" else "›"}</span></a>')
     for theme, ic, titres in BIENTOT:
         t = titres[langue]
         cartes[theme].append(f'<div class="carte bientot" data-theme="{theme}" data-mots="{html.escape(t.lower())}">'
@@ -317,10 +363,10 @@ const q=document.getElementById('q'),cartes=[...document.querySelectorAll('.cart
  chips=[...document.querySelectorAll('.chip')],compte=document.getElementById('compte');let theme='';
 const sans=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
 function maj(){const mots=sans(q.value.trim()).split(/\\s+/).filter(Boolean);let n=0;
- cartes.forEach(c=>{const ok=(!theme||c.dataset.theme===theme)&&mots.every(m=>sans(c.dataset.mots).includes(m));c.style.display=ok?'':'none';if(ok&&!c.classList.contains('bientot'))n++});
+ cartes.forEach(c=>{const ok=(!theme||c.dataset.theme===theme)&&(mots.length||theme||!c.classList.contains('q'))&&mots.every(m=>sans(c.dataset.mots).includes(m));c.style.display=ok?(c.classList.contains('q')?'flex':''):'none';if(ok&&!c.classList.contains('bientot'))n++});
  secs.forEach(s=>s.style.display=[...s.querySelectorAll('.carte')].some(c=>c.style.display!=='none')?'':'none');
  compte.textContent=mots.length?(n===0?AUCUNE:(n===1?UNE:PLUSIEURS.replace('{n}',n))):'';}
-q.addEventListener('input',maj);chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));b.classList.add('on');theme=b.dataset.t;maj()}));
+q.addEventListener('input',maj);maj();chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));b.classList.add('on');theme=b.dataset.t;maj()}));
 """
     script = (f"const AUCUNE={json.dumps(ui['aucune'])},UNE={json.dumps(ui['une'])},PLUSIEURS={json.dumps(ui['plusieurs'])};" + script)
     return f"""<!doctype html>

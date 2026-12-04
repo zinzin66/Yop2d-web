@@ -26,7 +26,9 @@ import sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
-GUIDES = ["plateforme", "deplacer-personnage", "sauter", "comportements", "pieces-score", "vie-game-over", "casse-briques", "pong", "tower-defense", "jeu-tactique", "niveau-suivant", "particules-effets", "lumieres", "histoire-choix", "prefabs", "musique", "atelier-personnage", "capteurs", "deux-joueurs", "jeu-web", "interface-demarrage", "interface-editeur", "interface-assets", "interface-bibliotheque", "interface-comportement", "interface-mouvement", "interface-blueprint", "aide-ia", "glossaire", "depannage", "faire-curseur", "faire-score", "faire-changer-scene", "faire-interrupteur", "faire-pause", "faire-barre-vie", "faire-minuteur", "faire-camera", "faire-animations", "faire-sauter-bouton", "faire-patrouille", "faire-poursuite", "faire-tirer", "faire-bruitage", "faire-musique", "faire-sauvegarde", "faire-gagner", "faire-perdre", "faire-vies", "faire-niveau-suivant", "faire-apparitions", "faire-fleches", "faire-garder-ecran", "faire-vue-dessus", "faire-cle-porte", "faire-glisser", "faire-plateforme-mobile", "faire-chute", "faire-cacher-montrer", "faire-parler", "faire-question", "faire-langues", "faire-ecran-titre", "faire-transition", "faire-reglages", "faire-explosion", "faire-trembler", "faire-nuit-lampe", "faire-apk", "faire-jeu-web", "faire-icone", "faire-hauteur-saut", "faire-tableau-produits", "ou-trouver", "differences", "faire-plusieurs-objets", "faire-variable", "faire-sur-quoi", "faire-choisir-comportement"]
+# pages de questions de Yop2D Next (04/12/2026, outils/fiches_next/construire9.py), en fin de liste
+PAGES_QUESTIONS = ["questions-interface", "questions-blueprint", "questions-objets", "questions-comportement", "questions-personnage", "questions-ennemis", "questions-variables", "questions-scenes", "questions-sons", "questions-images", "questions-effets", "questions-physique", "questions-3d", "questions-histoires", "questions-puzzles", "questions-export"]
+GUIDES = ["plateforme", "deplacer-personnage", "sauter", "comportements", "pieces-score", "vie-game-over", "casse-briques", "pong", "tower-defense", "jeu-tactique", "niveau-suivant", "particules-effets", "lumieres", "histoire-choix", "prefabs", "musique", "atelier-personnage", "capteurs", "deux-joueurs", "jeu-web", "interface-demarrage", "interface-editeur", "interface-assets", "interface-bibliotheque", "interface-comportement", "interface-mouvement", "interface-blueprint", "aide-ia", "glossaire", "depannage", "faire-curseur", "faire-score", "faire-changer-scene", "faire-interrupteur", "faire-pause", "faire-barre-vie", "faire-minuteur", "faire-camera", "faire-animations", "faire-sauter-bouton", "faire-patrouille", "faire-poursuite", "faire-tirer", "faire-bruitage", "faire-musique", "faire-sauvegarde", "faire-gagner", "faire-perdre", "faire-vies", "faire-niveau-suivant", "faire-apparitions", "faire-fleches", "faire-garder-ecran", "faire-vue-dessus", "faire-cle-porte", "faire-glisser", "faire-plateforme-mobile", "faire-chute", "faire-cacher-montrer", "faire-parler", "faire-question", "faire-langues", "faire-ecran-titre", "faire-transition", "faire-reglages", "faire-explosion", "faire-trembler", "faire-nuit-lampe", "faire-apk", "faire-jeu-web", "faire-icone", "faire-hauteur-saut", "faire-tableau-produits", "ou-trouver", "differences", "faire-plusieurs-objets", "faire-variable", "faire-sur-quoi", "faire-choisir-comportement"] + PAGES_QUESTIONS
 
 spec = importlib.util.spec_from_file_location("gen", os.path.join(RACINE, "outils", "generer_aide_noeuds.py"))
 gen = importlib.util.module_from_spec(spec)
@@ -220,7 +222,9 @@ class Rendu:
             if t == "p":
                 h.append(f"<p>{self.texte(b[1])}</p>")
             elif t == "h2":
-                h.append(f"<h2>{self.texte(b[1])}</h2>")
+                # ["h2", "titre", "identifiant"] : l'identifiant (facultatif) permet un lien direct page.html#identifiant
+                ancre = f' id="{b[2]}"' if len(b) > 2 else ""
+                h.append(f"<h2{ancre}>{self.texte(b[1])}</h2>")
             elif t in ("ol", "ul"):
                 h.append(f"<{t}>" + "".join(f"<li>{self.texte(x)}</li>" for x in b[1]) + f"</{t}>")
             elif t == "tip":
