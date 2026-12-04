@@ -49,10 +49,12 @@ T = {
     "**{N:Mettre le jeu en pause}**: Die Szene hält an (Bewegungen, Timer, Musik) bis **{N:Reprendre le jeu}** (oder einem Szenenwechsel). Die Pause-Knöpfe kommen in ein HUD. Zum Beispiel: ein Pausenmenü, sieh dir [Ein Pausenmenü](guide:faire-pause) an.",
     "**{N:Vitesse du jeu (ralenti)}**: Das ganze Spiel läuft langsamer oder schneller (1 = normal, 0.5 = Zeitlupe, 2 = doppelt so schnell) und **bleibt so**, bis du wieder 1 einstellst oder die Szene wechselt. Zum Beispiel: Zeitlupe, wenn der Held über den Boss springt.",
     "**{N:Arrêt sur image (impact)}**: friert (fast) das ganze Spiel für einen **ganz kurzen Moment** ein, dann geht das Spiel **von selbst** weiter. Zum Beispiel: 0.06 Sekunden, wenn ein Gegner explodiert, damit der Treffer mehr Wucht hat."]]]],
-  ["h2", "Spielvariable oder Objektvariable?", "variable-jeu-objet"],
+  ["h2", "Spiel-, Szenen- oder Objektvariable?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Spielvariable** (**{N:VARIABLES DU JEU}**, oder **{N:Nouvelle variable…}** in den Einstellungen eines Knotens): **ein einziger Wert** für das ganze Spiel, der von einer Szene zur nächsten bleibt. Zum Beispiel: `score`, `vies`.",
+    "**Szenenvariable** (**{N:Nouvelle variable}** → **{N:De cette scène}**): Es gibt sie nur in dieser Szene, und sie **bekommt bei jedem Öffnen der Szene wieder ihren Startwert**. Zum Beispiel: die Zahl der Gegner, die in diesem Level besiegt werden müssen.",
     "**Objektvariable**: **Jedes Objekt hat seine eigene**, und jede Kopie auch. Zum Beispiel: das Leben (`vie`) jedes Gegners. Man erstellt sie mit einem Knoten: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (ein Name, wie du willst) oder **{N:Donner les valeurs d'une ligne (tableau)}**.",
+    "Ohne Knoten anlegen: Tippe auf das Objekt, dann im Inspektor **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}** (Name, Typ, Startwert).",
     "Um sie in einer Formel zu lesen: der Name des Objekts, ein Punkt, dann die Variable: `=ennemi.vie`, oder `=implique.vie` für das beteiligte Objekt (das berührte Objekt).",
     "Um sie zu ändern: **{N:Modifier une statistique}**; um sie zu prüfen: **{N:Si la statistique…}**. Sieh dir auch [Eine Variable erstellen und benutzen](guide:faire-variable) an.",
     "**{N:Ajouter à une variable}** und **{N:Modifier une variable}** ändern sie auch: Wähle sie in der Liste **{N:Variable}** in der Gruppe **{N:Variables des objets (colonnes des tableaux…)}** und ziele in **{N:①  Sur quoi ?}** auf das Objekt."]]]],

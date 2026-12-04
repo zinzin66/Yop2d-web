@@ -116,8 +116,8 @@ T = {
   ["h2", "怎样让 prefab 的每个复制品有不同的数值？", "prefab-valeurs"],
   ["bloc", [["ul", [
     "在 prefab 的检查器里，**{N:VALEURS DE CET EXEMPLAIRE}** 部分可以改变**它自己场景里**变量的起始值。",
-    "但是 Yop2D Next 现在还不能**创建**这种场景变量：只有从旧版 Yop2D 导入、本来就有这种变量的项目，才会出现这个部分。",
-    "在那之前：想要一个真正不一样的复制品（更快、别的颜色），用 **{N:Dupliquer la scène}** 复制它的场景，修改复制出来的场景，再放这个新的 prefab。"]]]],
+    "这些变量在它的场景里创建：**{N:Modifier sa scène}**，然后 **{N:Nouvelle variable}** → **{N:De cette scène}**。之后它们会出现在每个复制品的 **{N:VALEURS DE CET EXEMPLAIRE}** 里。",
+    "想要差别更大的复制品（别的图片、别的节点）：用 **{N:Dupliquer la scène}** 复制它的场景，修改复制出来的场景，再放这个新的 prefab。"]]]],
 
   ["h2", "怎样在游戏中创建对象的复制品？", "creer-copies"],
   ["bloc", [["ul", [

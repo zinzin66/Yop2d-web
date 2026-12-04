@@ -1452,9 +1452,11 @@ Q: Pause the game, Game speed (slow motion) or Hit stop?
 - Game speed (slow motion): the whole game goes slower or faster (1 = normal, 0.5 = slow motion, 2 = twice as fast) and stays that way until you set 1 again, or until the scene changes. For example: slow motion when the hero jumps over the boss.
 - Hit stop: freezes (almost) the whole game for a very short moment, then the game goes on by itself. For example: 0.06 second when an enemy explodes, to give the hit more power.
 
-Q: Game variable or object variable?
+Q: Game, scene or object variable?
 - Game variable (GAME VARIABLES, or New variable… in a node's settings): a single value for the whole game, kept from one scene to the next. For example: `score`, `vies`.
+- Scene variable (New variable → This scene): it only exists in this scene and goes back to its starting value each time the scene opens. For example: the number of enemies to beat in this level.
 - Object variable: each object has its own, and each copy too. For example: the `vie` (life) of each enemy. It is created with a node: Give health to the object (`vie`), Change a statistic (any name you like) or Give a row's values (table).
+- To create it without a node: tap the object, then in the Inspector, For the nodes (tag, parent) → OBJECT VARIABLES → Add a variable (name, type, starting value).
 - To read it in a formula: the object's name, a dot, then the variable: `=ennemi.vie`, or `=implique.vie` for the involved object (the touched object).
 - To change it: Change a statistic; to test it: If the statistic…. See also Creating and using a variable.
 - Add to Variable and Modify Variable change it too: in the Variable list, pick it in the Object variables (table columns…) group, and target the object in ①  On what?.
@@ -2488,13 +2490,12 @@ Q: What is a prefab?
 
 Q: How do I give different values to each copy of a prefab?
 - In a prefab's Inspector, the VALUES OF THIS COPY part lets you change the starting value of the variables of its own scene.
-- But Yop2D Next can't create these scene variables yet: this part only appears for a project imported from the old Yop2D that had some.
-- Meanwhile: for a really different copy (faster, other color), copy its scene with Duplicate the scene, change the copy, and place this new prefab.
+- These variables are created in its scene: Edit its scene, then New variable → This scene. They then appear in VALUES OF THIS COPY of each copy.
+- For an even more different copy (other image, other nodes): copy its scene with Duplicate the scene, change the copy, and place this new prefab.
 
 Q: How do I create copies of an object during the game?
 - Place a model object (often hidden: Visible in the game off), then choose one of these 4 nodes:
 - Create object: copies the object of the Object line and places it at position X, Y. Handy to copy The involved object (the touched object).
-- Create a copy of the object: the same, but the model is chosen in Object B. Example: a stone that falls at a random place, X = `random(0, 800)`.
 - Generate clone (Spawner): no X, Y. The copy of Object B (the model) appears in the middle of object A (a cannon, a door), turned like it.
 - Place a copy of a scene: copies a whole scene (a prefab) with its objects and its nodes, at X, Y. Remove them with Destroy the copies of a scene.
 - With the first 3, the copy becomes The involved object (the touched object): the next node can set it up (speed, animation…). It is visible and in front of the others.

@@ -50,10 +50,12 @@ T = {
     "**{N:Mettre le jeu en pause}**：シーンが止まるよ（動き、タイマー、音楽）。**{N:Reprendre le jeu}**（またはシーンが変わる）までずっと。ポーズのボタンは HUD に置いてね。たとえば：ポーズメニュー。[ポーズメニュー](guide:faire-pause) を見てね。",
     "**{N:Vitesse du jeu (ralenti)}**：ゲームぜんたいがおそく、または速くなるよ（1 = ふつう、0.5 = スローモーション、2 = 2倍の速さ）。もう一度 1 にするか、シーンが変わるまで**そのまま**だよ。たとえば：主人公がボスの上をとびこえるときのスローモーション。",
     "**{N:Arrêt sur image (impact)}**：ゲームを（ほぼ）ぜんぶ**ほんの一瞬**止めて、そのあとゲームは**自分で**つづくよ。たとえば：敵がばくはつしたとき 0.06 秒止めて、一撃を強く見せる。"]]]],
-  ["h2", "ゲームの変数？オブジェクトの変数？", "variable-jeu-objet"],
+  ["h2", "ゲームの変数？シーンの変数？オブジェクトの変数？", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**ゲームの変数**（**{N:VARIABLES DU JEU}**、またはノードの設定の **{N:Nouvelle variable…}**）：ゲームぜんたいで**値は1つだけ**。シーンからシーンへのこるよ。たとえば：`score`、`vies`。",
+    "**シーンの変数**（**{N:Nouvelle variable}** → **{N:De cette scène}**）：このシーンの中だけにあり、**シーンが開くたびに最初の値に戻ります**。たとえば：このレベルで倒す敵の数。",
     "**オブジェクトの変数**：**オブジェクトごとに1つずつ**あって、コピーにもそれぞれあるよ。たとえば：敵それぞれの `vie`（ライフ）。ノードで作るよ：**{N:Donner de la vie à l'objet}**（`vie`）、**{N:Modifier une statistique}**（好きな名前）、**{N:Donner les valeurs d'une ligne (tableau)}**。",
+    "ノードなしで作るには：オブジェクトをタップし、インスペクターで **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}**（名前、種類、最初の値）。",
     "式で読むには：オブジェクトの名前、点、それから変数：`=ennemi.vie`。かかわったオブジェクト（さわったオブジェクト）なら `=implique.vie`。",
     "変えるには：**{N:Modifier une statistique}**。たしかめるには：**{N:Si la statistique…}**。[変数を作って使う](guide:faire-variable) も見てね。",
     "**{N:Ajouter à une variable}** と **{N:Modifier une variable}** でも変えられるよ：**{N:Variable}** のリストで **{N:Variables des objets (colonnes des tableaux…)}** のグループからえらんで、**{N:①  Sur quoi ?}** でそのオブジェクトをねらってね。"]]]],
