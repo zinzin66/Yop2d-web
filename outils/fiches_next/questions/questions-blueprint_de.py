@@ -30,7 +30,7 @@ T = {
   ["h2", "Wie räume ich einen unordentlichen Blueprint auf?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Tippe in der oberen Leiste auf **{N:Ranger}**: Jedes Ereignis und alles, was danach kommt, wird von links nach rechts in eine Reihe gebracht.",
-   "Gefällt dir das Ergebnis nicht? **{N:Annuler}** setzt die Knoten wieder dahin, wo sie waren.",
+   "Gefällt dir das Ergebnis nicht? **{N:Annuler|geste}** setzt die Knoten wieder dahin, wo sie waren.",
    "**{N:Tout voir}** zeigt alle Knoten auf einmal. Um Knoten unter einem Titel zu sammeln: **{N:Cadre}** (siehe die Frage zum Notizzettel weiter unten)."]]]],
 
   ["h2", "Wie kopiere ich Knoten in eine andere Szene?", "copier-autre-scene"],

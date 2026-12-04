@@ -122,7 +122,7 @@
     },
     {
       "nom": "Gain experience",
-      "schema": "<b>Inputs:</b> Object, Experience gained, Experience to reach level 2 (x level afterwards), Gains at each level (e.g. vie=2, attaque=1) &nbsp;→&nbsp; <b>Outputs:</b> Level up / Nothing to cancel",
+      "schema": "<b>Inputs:</b> Object, Experience gained, Experience to reach level 2 (x level afterwards), Gains at each level (e.g. vie=2, attaque=1) &nbsp;→&nbsp; <b>Outputs:</b> Level up / No level up",
       "role": "Gives the unit experience. When it reaches the threshold (threshold × current level) the unit moves up a level, spare experience is kept, and the gains are added (“vie=2, attaque=1”; maximum health rises along with health). The unit keeps the “xp” and “niveau” statistics (1 at the start). Exits “Level up” / “No level up”: play a fanfare or a message when it levels.",
       "exemple": "a hero who gains 30 experience for every enemy defeated."
     },
@@ -140,7 +140,7 @@
     },
     {
       "nom": "Play like a computer (AI)",
-      "schema": "<b>Inputs:</b> Object, Enemy tags (e.g. player), Play style, Movement speed, Other tags that block the path (e.g. its own allies) &nbsp;→&nbsp; <b>Outputs:</b> Arrived / No card",
+      "schema": "<b>Inputs:</b> Object, Enemy tags (e.g. player), Play style, Movement speed, Other tags that block the path (e.g. its own allies) &nbsp;→&nbsp; <b>Outputs:</b> Arrived (chosen target = involved object) / No enemy",
       "role": "Makes a unit play by itself, like a computer. It looks at where it can go (movement, walls, terrain, blocking units), finds the enemies (their tags) and picks the best tile to attack from according to its STYLE: aggressive (most damage, finishing a target first), cautious (avoids the counterattack) or defensive (likes high-defense tiles). Nobody in range: it moves toward the nearest enemy. Once it arrives, the “Arrived” exit fires: the involved object is the chosen target and the unit's “cible_ia” statistic is 1 (can attack) or 0 (just moved closer). It uses the unit's movement, range (and “portee_min”) and unit sheet. Exit “No enemy” if there are none left.",
       "exemple": "monsters' turn: for each monster, Play like a computer (enemies = player) → on arrival, if cible_ia = 1, Attack."
     },
@@ -187,7 +187,7 @@
     },
     {
       "nom": "Choose a target",
-      "schema": "<b>Inputs:</b> Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells) &nbsp;→&nbsp; <b>Outputs:</b> Target found / No card",
+      "schema": "<b>Inputs:</b> Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells) &nbsp;→&nbsp; <b>Outputs:</b> Target found / No target",
       "role": "Object A looks among the objects that carry one of the requested tags for those WITHIN ITS RANGE (same shapes as “Show reachable cells”), then picks one: the closest, the one with the least or the most health, or the lowest / highest value of a statistic. “Target found” output: it becomes “the involved object” (for Attack, Go to…). “No target” output: nobody in range. Perfect for the intelligence of a monster or a turret.",
       "exemple": "a monster: “Choose a target” (tag “hero”, the closest, range =monster.range), then “Attack” on “Target found”."
     },

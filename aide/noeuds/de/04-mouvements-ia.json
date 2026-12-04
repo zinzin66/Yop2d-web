@@ -22,7 +22,7 @@
     {
       "nom": "Bewegung abspielen (Etappen)",
       "schema": "<b>Eingänge:</b> Objekt, Name der Bewegung",
-      "role": "Spielt auf dem Objekt eine Bewegung ab, die unter Assets → Bewegung erstellt wurde (Schritte: Position, Drehung, Größe, Transparenz). Das Dazwischen berechnet die Engine. Während der Bewegung sind Schwerkraft und Steuerung des Objekts abgeschaltet. Es geht sofort weiter, ohne zu warten.",
+      "role": "Spielt auf dem Objekt eine Bewegung ab, die mit dem Werkzeug „Bewegung erstellen“ (Knopf Objekt → Werkzeuge) erstellt wurde, aus Schritten: Position, Drehung, Größe, Transparenz. Das Dazwischen berechnet die Engine. Während der Bewegung sind Schwerkraft und Steuerung des Objekts abgeschaltet. Es geht sofort weiter, ohne zu warten.",
       "exemple": "eine Brücke, die in Schleife auf und ab fährt, oder eine Schiebetür."
     },
     {
@@ -39,8 +39,8 @@
     },
     {
       "nom": "Dem Weg folgen",
-      "schema": "<b>Eingänge:</b> Objekt, Name des Wegs, Geschwindigkeit (Pixel pro Sekunde), In Laufrichtung drehen (ja / nein), Seitlicher Zufallsversatz (Pixel, ±: jeder geht auf seiner Spur), Anderen ausweichen: zur Seite gehen, um nicht zu überlappen, und langsamere überholen (ja / nein), Nutzbare Breite zum Ausweichen (Pixel auf jeder Seite der Wegmitte), Bildwinkel (0 = schaut nach rechts, 90 = nach unten) &nbsp;→&nbsp; <b>Ausgänge:</b> Sofort / Angekommen",
-      "role": "Lässt das Objekt einem Weg folgen, der mit dem Werkzeug „Weg“ in den Assets gezeichnet wurde: Es wird auf den Startpunkt gesetzt und geht dann mit der gewählten Geschwindigkeit von Punkt zu Punkt. An einer Kreuzung wählt es den Ausgang so, wie du es eingestellt hast (zufällig, reihum, nach einer Variable). Der Ausgang „Am Ende angekommen“ läuft, sobald es einen Punkt ohne Ausgang erreicht. Mit „Seitlicher Zufallsversatz“ geht jedes Objekt auf seiner eigenen Spur (zufällig verschoben): mehrere Gegner laufen nebeneinander statt übereinander. Mit „Anderen ausweichen“ geht ein Objekt, das ein langsameres einholt, zur Seite, überholt es und kehrt auf seine Spur zurück; ist der Weg zu schmal, folgt es.",
+      "schema": "<b>Eingänge:</b> Objekt, Name des Wegs, Geschwindigkeit (Pixel pro Sekunde), In Laufrichtung drehen (ja / nein), Seitlicher Zufallsversatz (Pixel, ±: jeder geht auf seiner Spur), Anderen ausweichen: zur Seite gehen, um nicht zu überlappen, und langsamere überholen (ja / nein), Nutzbare Breite zum Ausweichen (Pixel auf jeder Seite der Wegmitte), Bildwinkel (0 = schaut nach rechts, 90 = nach unten) &nbsp;→&nbsp; <b>Ausgänge:</b> Sofort / Am Ende angekommen",
+      "role": "Lässt das Objekt einem Weg folgen, der mit dem Werkzeug „Weg erstellen“ (Knopf Objekt → Werkzeuge) gezeichnet wurde: Es wird auf den Startpunkt gesetzt und geht dann mit der gewählten Geschwindigkeit von Punkt zu Punkt. An einer Kreuzung wählt es den Ausgang so, wie du es eingestellt hast (zufällig, reihum, nach einer Variable). Der Ausgang „Am Ende angekommen“ läuft, sobald es einen Punkt ohne Ausgang erreicht. Mit „Seitlicher Zufallsversatz“ geht jedes Objekt auf seiner eigenen Spur (zufällig verschoben): mehrere Gegner laufen nebeneinander statt übereinander. Mit „Anderen ausweichen“ geht ein Objekt, das ein langsameres einholt, zur Seite, überholt es und kehrt auf seine Spur zurück; ist der Weg zu schmal, folgt es.",
       "exemple": "Ein Gegner erscheint: Dem Weg „Gegnerweg“ folgen, Geschwindigkeit 150. Ausgang „Am Ende angekommen“ → der Basis Schaden zufügen, dann das Objekt zerstören."
     },
     {
@@ -58,7 +58,7 @@
     {
       "nom": "Bewegungen stoppen",
       "schema": "<b>Eingang:</b> Objekt",
-      "role": "Schaltet die automatischen Bewegungen des Objekts ab: ständig vorwärts, verfolgen und fliehen.",
+      "role": "Stoppt alles, was das Objekt bewegt: seine Geschwindigkeit, ständig vorwärts, verfolgen und fliehen, den Weg, dem es folgt, die Dauerdrehung und die Bewegung in Schritten. Um es nur sofort anzuhalten, ohne den Rest abzuschalten, nimm „Objekt stoppen“.",
       "exemple": "der Gegner hört auf zu verfolgen, wenn sich der Spieler versteckt."
     },
     {
@@ -147,8 +147,8 @@
     },
     {
       "nom": "Verhalten ändern",
-      "schema": "<b>Eingänge:</b> Objekt, Wie es sich bewegt, Tempo, Sprunghöhe, Ist eine Leiter, Aufsammelbar",
-      "role": "Ändert während des Spiels, was das Objekt tut – mit denselben Möglichkeiten wie das Fenster „Verhalten des Objekts“ im Inspektor: Deko, Boden / Wand, Fällt und springt, Plattform-Figur, Patrouille (hin und her), Figur von oben, Mit dem Finger ziehen. Auch Tempo, Sprunghöhe, „ist eine Leiter“ und „aufsammelbar“ lassen sich ändern. Jede Einstellung auf „(nicht ändern)“ behält ihren Wert.",
+      "schema": "<b>Eingänge:</b> Objekt, Wie es sich bewegt, Tempo, Sprunghöhe, Ist eine Leiter",
+      "role": "Ändert während des Spiels, was das Objekt tut – mit denselben Möglichkeiten wie das Fenster „Verhalten des Objekts“ im Inspektor: Deko, Boden / Wand, Fällt und springt, Plattform-Figur, Patrouille (hin und her), Figur von oben, Mit dem Finger ziehen. Auch Tempo, Sprunghöhe und „ist eine Leiter“ lassen sich ändern. Jede Einstellung auf „(nicht ändern)“ behält ihren Wert.",
       "exemple": "eine stehende Kiste (Boden / Wand) fällt herunter, wenn ein Hebel gezogen wird: Verhalten ändern → Fällt und springt."
     },
     {

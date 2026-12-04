@@ -30,7 +30,7 @@ T = {
   ["h2", "Come metto in ordine un Blueprint pasticciato?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Tocca **{N:Ranger}** nella barra in alto: ogni evento e quello che lo segue vengono allineati, da sinistra a destra.",
-   "Il risultato non ti piace? **{N:Annuler}** rimette i nodi com'erano.",
+   "Il risultato non ti piace? **{N:Annuler|geste}** rimette i nodi com'erano.",
    "**{N:Tout voir}** mostra tutti i nodi insieme. Per raggruppare dei nodi sotto un titolo: **{N:Cadre}** (guarda la domanda sul post-it più sotto)."]]]],
 
   ["h2", "Come copio dei nodi in un'altra scena?", "copier-autre-scene"],

@@ -36,7 +36,7 @@ T = {
     "**Aggiungere**: il **+** della barra del titolo → **{N:Scène 2D}** o **{N:Scène 3D}** → un nome → **{N:Créer}**.",
     "**Aprire** un'altra scena: tocca il suo nome.",
     "Tocca la scena **già aperta** per il suo menu: **{N:Renommer la scène}**, **{N:Dupliquer la scène}**, **{N:Scène de départ du jeu}**, **{N:Supprimer la scène}**. I nodi che nominano la scena seguono il suo nuovo nome.",
-    "Attenzione: cancellare una scena cancella anche i suoi oggetti, e **{N:Annuler}** non la fa tornare. Per passare da una scena all'altra durante il gioco: [Cambiare scena](guide:faire-changer-scene)."]]]],
+    "Attenzione: cancellare una scena cancella anche i suoi oggetti, e **{N:Annuler|geste}** non la fa tornare. Per passare da una scena all'altra durante il gioco: [Cambiare scena](guide:faire-changer-scene)."]]]],
 
   ["h2", "Come scelgo la scena dove comincia il gioco?", "scene-depart"],
   ["bloc", [["ul", [
@@ -72,9 +72,9 @@ T = {
 
   ["h2", "Come annullo un errore?", "annuler"],
   ["bloc", [["ul", [
-    "Il pulsante **{N:Annuler}** in alto nell'editor; **{N:Refaire}** rimette quello che hai appena annullato. Anche il **{N:Blueprint}** ha i suoi pulsanti **{N:Annuler}** e **{N:Refaire}**.",
+    "Il pulsante **{N:Annuler|geste}** in alto nell'editor; **{N:Refaire}** rimette quello che hai appena annullato. Anche il **{N:Blueprint}** ha i suoi pulsanti **{N:Annuler|geste}** e **{N:Refaire}**.",
     "Yop2D si ricorda gli **ultimi 60 cambiamenti**, finché resti nella stessa scena. Se cambi scena o vai nel **{N:Blueprint}**, la lista riparte da zero.",
-    "**{N:Annuler}** non fa tornare una scena cancellata."]]]],
+    "**{N:Annuler|geste}** non fa tornare una scena cancellata."]]]],
 
   ["h2", "Come metto un post-it nella mia scena?", "post-it"],
   ["bloc", [["ul", [
