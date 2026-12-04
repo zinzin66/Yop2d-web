@@ -86,6 +86,214 @@
    ]
   ],
   [
+   "h2",
+   "All'Avvio, Ogni frame o A ogni nuova scena?",
+   "demarrage-chaque-image"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**All'Avvio**: **una volta**, quando la scena parte (e di nuovo dopo **Ricomincia la scena**). Per esempio: punteggio a 0, musica, posizionare i nemici.",
+      "**Ogni frame**: **senza sosta**, circa 60 volte al secondo. Per esempio: un testo che segue il dito, controllare se `vies <= 0`. Non metterci mai un suono, una musica o la creazione di oggetti.",
+      "**A ogni nuova scena**: ogni volta che si apre una scena, anche nell'**HUD**, che resta aperto da una scena all'altra. Per esempio: nell'HUD, azzerare il cronometro a ogni livello. In una scena normale basta **All'Avvio**.",
+      "Per fare qualcosa ogni tanto (ogni 2 secondi): **Ripeti**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Condizione, Se una variabile… o Se / Altrimenti?",
+   "condition-si-variable-si-sinon"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Se una variabile…**: il più semplice. Scegli la variabile, il confronto in un elenco (è almeno, è al massimo, è uguale a…) e il numero: niente da scrivere. Per esempio: se `vies` è al massimo 0 → **Vero** → hai perso. Confronta solo numeri.",
+      "**Condizione**: **scrivi** tu il confronto, con tutto quello che una formula permette: `score >= 10`, `player.x > 500`, `prenom = \"Léa\"`. Uscite **Vero**, **Falso** e **Poi** (dopo, in entrambi i casi).",
+      "**Se / Altrimenti**: **due** condizioni di fila: **Se** la 1ª è vera, altrimenti **Altrimenti se** la 2ª è vera, altrimenti **Altrimenti**. Per esempio: medaglia d'oro, d'argento o di bronzo in base al punteggio.",
+      "Un'uscita per ogni numero (1, 2, 3…), fino a 6 casi: **In base al valore**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Sposta Oggetto, Scivola verso, Spingi l'oggetto, Spingi con un angolo o Spingere (forza fisica)?",
+   "deplacer-glisser-pousser"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Sposta Oggetto**: **teletrasporta** subito l'oggetto in X, Y. Per esempio: rimettere il giocatore alla partenza.",
+      "**Scivola verso**: lo porta **dolcemente** in X, Y, nel tempo scelto; i nodi seguenti non aspettano. Per esempio: un menu che scivola dentro lo schermo. Questi due attraversano i muri.",
+      "**Spingi l'oggetto**: lo sposta di un **piccolo passo** (X e Y si aggiungono alla sua posizione); un personaggio si ferma contro i muri. Ripetilo (**Oggetto Tenuto Premuto**, **Ogni frame**) per avanzare. Per esempio: una freccia sullo schermo che muove l'eroe.",
+      "**Spingi con un angolo**: gli dà una **spinta** in una direzione (0 = destra, 90 = giù, 180 = sinistra, 270 = su); poi continua da solo. Per esempio: una molla che lancia il giocatore in diagonale.",
+      "**Spingere (forza fisica)**: solo per un oggetto **Fisica realistica**: una vera forza. «Un colpo» = una spinta istantanea (un calcio); «Spinta continua» = da ripetere a ogni frame (razzo, vento)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Ferma l'oggetto, Ferma i movimenti o Fermare il movimento?",
+   "arreter-stopper"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Ferma l'oggetto**: azzera subito la sua velocità e le spinte, e ferma anche **Avanza continuamente**, **Insegui un oggetto** e **Fuggi da un oggetto**. Per esempio: un nemico congelato da un incantesimo di ghiaccio.",
+      "**Ferma i movimenti**: tutto questo, **più** **Andare verso un oggetto (percorso)**, **Far girare l'oggetto di continuo** e **Riprodurre il movimento (tappe)**. Il più completo. Per esempio: bloccare tutto quando la partita è persa.",
+      "**Fermare il movimento**: ferma **solo** **Riprodurre il movimento (tappe)** (un movimento fatto con **Crea un movimento**). Per esempio: fermare un ponte mobile quando si tocca un pulsante.",
+      "Nessuno dei tre ferma **Seguire il percorso** (usa **Fermare il percorso**) o **Scivola verso**. Il comportamento (joystick, **Pattuglia (avanti e indietro)**…) continua: per cambiarlo, **Cambia il comportamento**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Numero casuale (nodo), Numero a caso (filo verde) o random()?",
+   "nombre-aleatoire-hasard"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Numero casuale** (categoria **Variabili e Inventario**): un nodo che mette un numero a caso **in una variabile**. Per esempio: un tiro di dado, `random(1, 6)` nella variabile `de`.",
+      "`random(1, 6)`: da scrivere **in qualsiasi formula**, con il segno =: `=random(1, 6)`. Per esempio: la X di una moneta, `=random(0, 800)`.",
+      "**Numero a caso** (categoria **Valori (fili verdi)**): un nodo verde (un valore) da collegare a un'impostazione con **Collega un valore**, senza scrivere niente. Viene estratto di nuovo ogni volta.",
+      "Tutti e tre danno **numeri interi**, compresi i due limiti: `random(1, 6)` dà 1, 2, 3, 4, 5 o 6."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Trasparenza, Dissolvenza o Dissolvenza dello schermo?",
+   "transparence-fondu"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Trasparenza**: cambia la trasparenza di un oggetto **subito** (0 = invisibile, 1 = normale). Per esempio: un fantasma a 0.5.",
+      "**Dissolvenza**: la stessa cosa, ma **dolcemente**, nel tempo scelto; i nodi seguenti non aspettano. Per esempio: un titolo che sparisce in 1 secondo.",
+      "**Dissolvenza dello schermo**: **tutto lo schermo** sfuma verso un colore, o ritorna; continua da una scena all'altra. Per esempio: una dissolvenza al nero tra due livelli.",
+      "Un oggetto reso invisibile con **Trasparenza** o **Dissolvenza** **riceve ancora i tocchi**: per nasconderlo davvero, **Visibilità**.",
+      "Con una forma (cerchio, stella…): **Transizione dello schermo (cerchio, stella…)** o **Vai alla scena con transizione**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Oggetto padre, Collega due oggetti, Collega due oggetti (fisica) o Attacca due oggetti (3D)?",
+   "parent-lier-relier-attacher"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Oggetto padre** (Ispettore, parte **Per i nodi (tag, genitore)**): l'oggetto diventa il **figlio** di un altro e lo segue dappertutto, nell'editor e nel gioco; viene nascosto insieme a lui. Si può anche tenere premuto il suo nome nell'elenco degli oggetti, poi trascinarlo sul genitore. Per esempio: un cappello su un personaggio.",
+      "**Collega due oggetti** (categoria **Oggetti (creare, distruggere, sparare)**): la stessa cosa, **durante il gioco**: l'oggetto A diventa il figlio di B. Per esempio: l'eroe raccoglie una spada, che poi lo segue.",
+      "**Collega due oggetti** (categoria **Fisica**): un vero collegamento **fisico**, in 2D (cerniera, asta, molla, corda, ruota…), tra oggetti **Fisica realistica**: oscillano, tirano, rimbalzano. Per esempio: un pendolo, un ponte di assi. **Taglia un collegamento** lo scioglie.",
+      "**Attacca due oggetti (3D)**: la stessa cosa in **3D** (cerniera, snodo sferico, molla, saldato), con oggetti fisici 3D; **Stacca (3D)** li separa. Per esempio: una porta che oscilla. Per tenere un oggetto in mano: **Attacca a una mano (3D)**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Metti in pausa il gioco, Velocità del gioco (rallentatore) o Pausa d'impatto?",
+   "pause-ralenti-arret"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Metti in pausa il gioco**: la scena si ferma (movimenti, timer, musica) fino a **Riprendi il gioco**. I pulsanti di pausa vanno in un HUD. Per esempio: un menu di pausa, guarda [Un menu di pausa](guide:faire-pause).",
+      "**Velocità del gioco (rallentatore)**: tutto il gioco va più piano o più veloce (1 = normale, 0.5 = rallentatore, 2 = due volte più veloce) e **resta così** finché non rimetti 1. Per esempio: il rallentatore quando l'eroe salta sopra il boss.",
+      "**Pausa d'impatto**: blocca (quasi) tutto il gioco per un **attimo brevissimo**, poi il gioco riparte **da solo**. Per esempio: 0.06 secondi quando un nemico esplode, per dare più forza al colpo."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Variabile del gioco o variabile dell'oggetto?",
+   "variable-jeu-objet"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Variabile del gioco** (**VARIABILI DEL GIOCO**, o **Nuova variabile…** nelle impostazioni di un nodo): **un solo valore** per tutto il gioco, che resta da una scena all'altra. Per esempio: `score`, `vies`.",
+      "**Variabile dell'oggetto**: **ogni oggetto ha la sua**, e anche ogni copia. Per esempio: la vita (`vie`) di ogni nemico. Si crea con un nodo: **Dai vita all'oggetto** (`vie`), **Cambia una statistica** (il nome che vuoi) o **Dare i valori di una riga (tabella)**.",
+      "Per leggerla in una formula: il nome dell'oggetto, un punto, poi la variabile: `=ennemi.vie`, o `=implique.vie` per l'oggetto coinvolto (l'oggetto toccato).",
+      "Per cambiarla: **Cambia una statistica**; per controllarla: **Se la statistica…**. Guarda anche [Creare e usare una variabile](guide:faire-variable)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Salva stato o Salva le variabili in un file?",
+   "sauvegarder-etat-fichier"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Salva stato**: un **checkpoint** durante il gioco. Tiene in memoria gli oggetti della scena e le variabili del gioco; **Ripristina stato** rimette tutto com'era in quel momento. Un solo checkpoint alla volta, e tutto si perde quando il gioco viene chiuso. Per esempio: una bandiera a metà livello.",
+      "**Salva le variabili in un file**: scrive le variabili **sul telefono**: ci sono ancora quando il giocatore riapre il gioco. **Carica le variabili da un file** le recupera. La posizione degli oggetti non viene tenuta. Per esempio: il punteggio migliore, il livello raggiunto.",
+      "Come fare: [Tenere il punteggio (salvataggio)](guide:faire-sauvegarde)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Cade e rimbalza o Fisica realistica?",
+   "tombe-physique-realiste"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Cade e rimbalza** (in **⚙ Comportamento dell'oggetto**): semplice e leggero. L'oggetto cade dritto, rimbalza più o meno (**Rimbalzo**, **Gravità**) e si ferma sugli oggetti **Suolo / muro**. Non gira e non rotola. Per esempio: un frutto che cade, una moneta che rimbalza.",
+      "**Fisica realistica**: come nella vita vera. L'oggetto rotola, gira, si impila, spinge gli altri. Impostazioni: **Tipo di oggetto**, **Materiale** (legno, ghiaccio, gomma…), **Peso**, **Rimbalzo**… Per esempio: una pila di casse che crolla.",
+      "Solo gli oggetti **Fisica realistica** funzionano con **Collega due oggetti**, **Spingere (forza fisica)**, **Esplosione (soffio fisico)** e **All'Impatto (Fisica)**."
+     ]
+    ]
+   ]
+  ],
+  [
    "tip",
    "Per i dettagli di ogni nodo: pulsante **Aiuto** del **Blueprint** → **Tutti i nodi spiegati**."
   ]
