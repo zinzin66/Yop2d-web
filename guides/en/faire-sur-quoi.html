@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is “On what?” for in a node&#x27;s settings? | Yop2D Next</title>
+<meta name="description" content="In Yop2D Next: choose the object a node acts on. An object by its name, the involved object (the touched object), the event&#x27;s object or all the objects with a tag.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-sur-quoi.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/guides/faire-sur-quoi.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/guides/en/faire-sur-quoi.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/guides/es/faire-sur-quoi.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/guides/de/faire-sur-quoi.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/guides/it/faire-sur-quoi.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/guides/pt/faire-sur-quoi.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/guides/ru/faire-sur-quoi.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/guides/zh/faire-sur-quoi.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/guides/ja/faire-sur-quoi.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/guides/ar/faire-sur-quoi.html">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "What is “On what?” for in a node's settings?",
+ "description": "In Yop2D Next: choose the object a node acts on. An object by its name, the involved object (the touched object), the event's object or all the objects with a tag.",
+ "inLanguage": "en",
+ "tool": [
+  {
+   "@type": "HowToTool",
+   "name": "Yop2D (no-code 2D game engine for Android)"
+  }
+ ],
+ "step": [
+  {
+   "@type": "HowToStep",
+   "name": "Open",
+   "text": "Tap the node's frame in the Blueprint."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "On what?",
+   "text": "Object line: choose the target object."
+  },
+  {
+   "@type": "HowToStep",
+   "name": "Settings",
+   "text": "Set what the node does."
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+<a href="../../index.html">← Yop2D</a>
+<h1>What is “On what?” for in a node's settings?</h1>
+<p>Beginner guide · no code</p>
+<p class="langues"><a href="../faire-sur-quoi.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/faire-sur-quoi.html" hreflang="es">Español</a> · <a href="../de/faire-sur-quoi.html" hreflang="de">Deutsch</a> · <a href="../it/faire-sur-quoi.html" hreflang="it">Italiano</a> · <a href="../pt/faire-sur-quoi.html" hreflang="pt">Português</a> · <a href="../ru/faire-sur-quoi.html" hreflang="ru">Русский</a> · <a href="../zh/faire-sur-quoi.html" hreflang="zh">中文</a> · <a href="../ja/faire-sur-quoi.html" hreflang="ja">日本語</a> · <a href="../ar/faire-sur-quoi.html" hreflang="ar">العربية</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For Yop2D Next, the new 2D + 3D version of Yop2D (coming soon). Button and node names are those of Yop2D Next.</p>
+<p>🔍 <a href="comment-faire.html">How do I…? All short recipes, with a search</a></p>
+<p>When you tap a node's frame in the <strong>Blueprint</strong>, a window opens in two parts: <strong>①  On what?</strong> (the object the node acts on) and <strong>②  Settings</strong> (what the node does: speed, duration, text…). If the node acts on no object (for example <strong>Wait</strong>), there are only the settings.</p>
+<h2>The choices of the “Object” line</h2>
+<div class="method">
+<ul><li><strong>An object by its name</strong>: the node acts on that object, and that object only.</li><li><strong>The involved object (the touched object)</strong>: the object the event has just touched, or that the player has just touched with a finger. Example: the coin the hero picks up, the enemy hit by a shot.</li><li><strong>The event's object</strong>: the object chosen in the event itself. In <strong>If object touches Tag</strong>, it is the one doing the touching (often the hero).</li><li><strong>The selected object (chosen unit)</strong>: in a turn-based game, the unit the player has chosen.</li><li><strong>Tags (every object with this tag)</strong>: “# ennemi” = the node acts on <strong>all</strong> the objects with that tag.</li><li>Objects from <strong>other scenes</strong> (the HUD, for example) are listed further down, by scene.</li></ul>
+</div>
+<p>In an <strong>event</strong>, the list only offers names and tags: the involved object doesn't exist yet.</p>
+<h2>The nodes</h2>
+<p>Example: a single node for <strong>all</strong> the coins. Thanks to the involved object, only the touched coin disappears.</p>
+<div class="chaine">
+<div class="noeud evenement"><b>If object touches Tag</b><span>Hero · piece</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Destroy Object</b><span>The involved object (the touched object)</span></div>
+<div class="fleche">→</div>
+<div class="noeud"><b>Add to Variable</b><span>score · 1</span></div>
+</div>
+<p>Some nodes have a second line, <strong>Object B</strong>: for example the model to copy, or the target to aim at.</p>
+<h2>Try it</h2>
+<p>Place several coins with the <strong>piece</strong> tag, tap <strong>Play</strong> and pick them up: each one disappears in turn.</p>
+<div class="tip">👉 A tag must be written exactly the same everywhere (capitals, accents, spaces): see <a href="../en/depannage.html">My game doesn't work</a>.</div>
+
+<div class="nav">
+<a href="../en/faire-variable.html">← Creating and using a variable</a>
+<a href="../en/faire-choisir-comportement.html">Next guide: Which behaviour to choose? →</a>
+</div>
+</main>
+<footer>
+<p>Yop2D, free no-code 2D game engine for Android · <a href="../../index.html">Official website</a> · <a href="../../noeuds/en.html">Node reference</a></p>
+</footer>
+</body>
+</html>
