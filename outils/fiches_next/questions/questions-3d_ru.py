@@ -151,7 +151,7 @@ T = {
     "Проще всего: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Она становится героем, если героя ещё нет: джойстик вверх = газ, вниз = тормоз, потом задний ход, влево / вправо = руль. Камера встаёт позади неё.",
     "Инспектор: **{N:Vitesse maxi (mètres par seconde)}** и **{N:Maniabilité (%)}**. Своя модель машины: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Добавь **{N:Terrain}** с холмами, несколько **{N:Caisse qui tombe}** и **{N:Ballon qui rebondit}**: машина их толкает.",
-    "Примеры, которые можно открыть: начальный экран → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
+    "Примеры, которые можно открыть: начальный экран → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Гран-при деревни**.",
     "Чтобы управлять чем-то другим (шариком, космическим кораблём): **{N:Déplacer au joystick (3D)}** и **{N:Caméra qui suit un objet (3D)}**, с **{N:Joystick}** в HUD."]]]],
 
   ["h2", "Как сделать 3D-игру плавнее на маленьком телефоне?", "jeu-3d-fluide"],

@@ -130,7 +130,7 @@ T = {
    "الطريقة الأسهل: **{N:Ajouter}** ← **{N:Modèles 3D}** ← **{N:Voiture}**. تصبح البطل إن لم يكن هناك بطل بعد: عصا التحكم إلى الأعلى = تسريع، إلى الأسفل = فرملة ثم رجوع، يسار / يمين = توجيه. تعود الكاميرا خلفها.",
    "المفتش: **{N:Vitesse maxi (mètres par seconde)}** و**{N:Maniabilité (%)}**. نموذج سيارتك الخاص: **{N:Comment il bouge}** ← **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
    "أضف **{N:Terrain}** فيه تلال، وبعض **{N:Caisse qui tombe}** و**{N:Ballon qui rebondit}**: تدفعها السيارة.",
-   "أمثلة لتفتحها: شاشة البداية ← **{N:Exemples de jeux}** ← **{N:Slalom en voiture}**، **{N:Course dans les collines}**.",
+   "أمثلة لتفتحها: شاشة البداية ← **{N:Exemples de jeux}** ← **{N:Slalom en voiture}**، **سباق القرية الكبير**.",
    "لتقود شيئًا آخر (كرة زجاجية، سفينة فضاء): **{N:Déplacer au joystick (3D)}** و**{N:Caméra qui suit un objet (3D)}**، مع **{N:Joystick}** في HUD."]]]],
   ["h2", "كيف أجعل لعبتي الثلاثية الأبعاد أسلس على هاتف صغير؟", "jeu-3d-fluide"],
   ["bloc", [["ul", [

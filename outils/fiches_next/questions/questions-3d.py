@@ -152,7 +152,7 @@ T["fr"] = {
     "Le plus simple : **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Elle devient le héros s'il n'y en a pas encore : joystick vers le haut = accélérer, vers le bas = freiner puis reculer, gauche / droite = tourner. La caméra se replace derrière elle.",
     "Inspecteur : **{N:Vitesse maxi (mètres par seconde)}** et **{N:Maniabilité (%)}**. Ton propre modèle de voiture : **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Ajoute un **{N:Terrain}** à collines, des **{N:Caisse qui tombe}** et des **{N:Ballon qui rebondit}** : la voiture les pousse.",
-    "Exemples à ouvrir : accueil → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
+    "Exemples à ouvrir : accueil → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Grand Prix du village**.",
     "Piloter autre chose (une bille, un vaisseau) : **{N:Déplacer au joystick (3D)}** et **{N:Caméra qui suit un objet (3D)}**, avec un **{N:Joystick}** dans le HUD."]]]],
 
   ["h2", "Comment rendre mon jeu 3D plus fluide sur un petit téléphone ?", "jeu-3d-fluide"],
@@ -318,7 +318,7 @@ T["en"] = {
     "The easiest way: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. It becomes the hero if there isn't one yet: joystick up = speed up, down = brake then reverse, left / right = steer. The camera moves back behind it.",
     "Inspector: **{N:Vitesse maxi (mètres par seconde)}** and **{N:Maniabilité (%)}**. Your own car model: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Add a **{N:Terrain}** with hills, some **{N:Caisse qui tombe}** and **{N:Ballon qui rebondit}**: the car pushes them.",
-    "Examples to open: home screen → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
+    "Examples to open: home screen → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Village Grand Prix**.",
     "To drive something else (a marble, a spaceship): **{N:Déplacer au joystick (3D)}** and **{N:Caméra qui suit un objet (3D)}**, with a **{N:Joystick}** in the HUD."]]]],
 
   ["h2", "How do I make my 3D game smoother on a small phone?", "jeu-3d-fluide"],

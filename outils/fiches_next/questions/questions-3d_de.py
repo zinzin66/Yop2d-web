@@ -150,7 +150,7 @@ T = {
     "Am einfachsten: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Es wird der Held, wenn es noch keinen gibt: Joystick nach oben = Gas geben, nach unten = bremsen und dann rückwärts, links / rechts = lenken. Die Kamera geht hinter das Auto.",
     "Inspektor: **{N:Vitesse maxi (mètres par seconde)}** und **{N:Maniabilité (%)}**. Dein eigenes Automodell: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Füge ein **{N:Terrain}** mit Hügeln hinzu, ein paar **{N:Caisse qui tombe}** und **{N:Ballon qui rebondit}**: Das Auto schiebt sie weg.",
-    "Beispiele zum Öffnen: Startbildschirm → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
+    "Beispiele zum Öffnen: Startbildschirm → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Großer Preis des Dorfes**.",
     "Um etwas anderes zu steuern (eine Murmel, ein Raumschiff): **{N:Déplacer au joystick (3D)}** und **{N:Caméra qui suit un objet (3D)}**, mit einem **{N:Joystick}** im HUD."]]]],
 
   ["h2", "Wie läuft mein 3D-Spiel auf einem kleinen Handy flüssiger?", "jeu-3d-fluide"],

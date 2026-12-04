@@ -151,7 +151,7 @@ T = {
     "O jeito mais fácil: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Ele vira o herói se ainda não tiver um: joystick para cima = acelerar, para baixo = frear e depois dar ré, esquerda / direita = virar. A câmera vai para trás dele.",
     "Inspetor: **{N:Vitesse maxi (mètres par seconde)}** e **{N:Maniabilité (%)}**. O seu próprio modelo de carro: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Coloque um **{N:Terrain}** com morros, algumas **{N:Caisse qui tombe}** e **{N:Ballon qui rebondit}**: o carro empurra eles.",
-    "Exemplos para abrir: tela inicial → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
+    "Exemplos para abrir: tela inicial → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Grande Prêmio da vila**.",
     "Para dirigir outra coisa (uma bolinha, uma nave): **{N:Déplacer au joystick (3D)}** e **{N:Caméra qui suit un objet (3D)}**, com um **{N:Joystick}** no HUD."]]]],
 
   ["h2", "Como deixo o meu jogo 3D mais leve num celular pequeno?", "jeu-3d-fluide"],

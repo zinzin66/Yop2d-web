@@ -151,7 +151,7 @@ T = {
     "いちばんかんたんなのは：**{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**。まだ主人公がいなければ、主人公になるよ：ジョイスティック上 = はやくなる、下 = ブレーキ、それからバック、左 / 右 = 曲がる。カメラは車のうしろにさがるよ。",
     "インスペクター：**{N:Vitesse maxi (mètres par seconde)}** と **{N:Maniabilité (%)}**。自分の車のモデルなら：**{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**。",
     "丘のある **{N:Terrain}**、**{N:Caisse qui tombe}** と **{N:Ballon qui rebondit}** をいくつか入れてね：車がおしていくよ。",
-    "開いてみるれい：さいしょの画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**{N:Course dans les collines}**。",
+    "開いてみるれい：さいしょの画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**村のグランプリ**。",
     "ほかのものを動かすなら（ビー玉、うちゅうせん）：**{N:Déplacer au joystick (3D)}** と **{N:Caméra qui suit un objet (3D)}**、HUD に **{N:Joystick}** をおいてね。"]]]],
 
   ["h2", "小さなスマホで 3D ゲームをなめらかにするには？", "jeu-3d-fluide"],

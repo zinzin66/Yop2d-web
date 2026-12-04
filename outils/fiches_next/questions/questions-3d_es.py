@@ -150,7 +150,7 @@ T = {
     "Lo más fácil: **{N:Ajouter}** → **{N:Modèles 3D}** → **{N:Voiture}**. Se convierte en el héroe si todavía no hay uno: joystick arriba = acelerar, abajo = frenar y luego marcha atrás, izquierda / derecha = girar. La cámara se pone detrás de él.",
     "Inspector: **{N:Vitesse maxi (mètres par seconde)}** y **{N:Maniabilité (%)}**. Tu propio modelo de coche: **{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**.",
     "Añade un **{N:Terrain}** con colinas y algunos objetos **{N:Caisse qui tombe}** y **{N:Ballon qui rebondit}**: el coche los empuja.",
-    "Ejemplos para abrir: pantalla de inicio → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **{N:Course dans les collines}**.",
+    "Ejemplos para abrir: pantalla de inicio → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**, **Gran Premio del pueblo**.",
     "Para conducir otra cosa (una canica, una nave espacial): **{N:Déplacer au joystick (3D)}** y **{N:Caméra qui suit un objet (3D)}**, con un **{N:Joystick}** en el HUD."]]]],
 
   ["h2", "¿Cómo hago mi juego 3D más fluido en un móvil pequeño?", "jeu-3d-fluide"],
