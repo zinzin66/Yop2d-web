@@ -216,7 +216,7 @@ T8 = {
    ["h2", "在 3D 中"],
    ["p", "点对象。在检查器的 **{N:Comportement}** 部分，**{N:Comment il bouge}** 这一行：**{N:Décor (solide)}**、**{N:Traversable (pièce à ramasser, zone…)}**、**{N:Personnage à la 3e personne}**、**{N:Ennemi qui patrouille (va-et-vient)}**、**{N:Ennemi qui poursuit le héros}**、**{N:Véhicule (voiture, kart… conduit au joystick)}**、**{N:Objet physique (tombe, roule, rebondit)}**、**{N:Plateforme qui bouge (va-et-vient, ascenseur)}**。"],
    ["h2", "节点"],
-   ["p", "想在**游戏进行中**改变行为（速度、跳跃、操作方式）：用 **{N:Changer le comportement}** 节点。"],
+   ["p", "想在**游戏进行中**改变行为（速度、跳跃等）：用 **{N:Changer le comportement}** 节点。"],
    ["tip", "{N:Les nœuds sont prioritaires : si un nœud déplace l'objet (Déplacer, Pousser, Glisser vers, Impulsion, Modifier x / y), il fait ce que le nœud dit, même si le comportement ou l'ascenseur dit autre chose.}"]]},
 
  "_dep": [

@@ -216,7 +216,7 @@ T8 = {
    ["h2", "En 3D"],
    ["p", "Toca el objeto. En el Inspector, parte **{N:Comportement}**, línea **{N:Comment il bouge}**: **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],
    ["h2", "Los nodos"],
-   ["p", "Para cambiar el comportamiento **durante el juego** (velocidad, salto, controles): el nodo **{N:Changer le comportement}**."],
+   ["p", "Para cambiar el comportamiento **durante el juego** (velocidad, salto…): el nodo **{N:Changer le comportement}**."],
    ["tip", "{N:Les nœuds sont prioritaires : si un nœud déplace l'objet (Déplacer, Pousser, Glisser vers, Impulsion, Modifier x / y), il fait ce que le nœud dit, même si le comportement ou l'ascenseur dit autre chose.}"]]},
 
  "_dep": [
