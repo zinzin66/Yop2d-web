@@ -2,7 +2,7 @@
 T = {}
 T["fr"] = {
  "titre_page": "Questions sur le personnage et les commandes | Yop2D Next",
- "description": "Joystick, bouton d'action, courir, double saut, deux joueurs, manette, personnage en morceaux, portrait qui parle, checkpoint, trampoline : réponses pour Yop2D Next.",
+ "description": "Joystick, bouton d'action, courir, double saut, deux joueurs, manette, personnage en morceaux, portrait qui parle, checkpoint, trampoline : Yop2D Next.",
  "h1": "Questions sur le personnage et les commandes",
  "carte": ["Questions sur le personnage", "Joystick, boutons, double saut, manette, checkpoint…"],
  "blocs": [
@@ -70,7 +70,7 @@ T["fr"] = {
     "Mets-les après **{N:À chaque image}** ou après un clic : sauter seulement au sol, un bruit de pas seulement quand il marche…"]]]],
   ["h2", "Comment faire réapparaître le héros au dernier drapeau (checkpoint) ?", "checkpoint"],
   ["bloc", [["ol", [
-    "Crée 2 variables **posx** et **posy** (**{N:Nombre à virgule}**).",
+    "Ton héros s'appelle **heros**. Crée 2 variables **posx** et **posy** (**{N:Nombre à virgule}**).",
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "Un drapeau avec le tag **drapeau** : **{N:Si objet touche Tag}** (heros, drapeau) → les deux mêmes **{N:Modifier Variable}**.",
     "Une **{N:Zone}** tout en bas du niveau, avec le tag **vide** : **{N:Si objet touche Tag}** (heros, vide) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
@@ -81,7 +81,7 @@ T["fr"] = {
     "**{N:Si objet touche Tag}** (heros, trampoline) → **{N:Impulsion (saut)}** (heros, -28).",
     "Un nombre négatif fait monter : plus il est grand, plus le saut est haut (un saut **{N:Moyen}** vaut environ -18).",
     "Pour ne rebondir que quand il tombe dessus : réglage **{N:Côté touché}** du même nœud, sur le bas."]]]],
-  ["tip", "Déjà expliqué pas à pas : [Sauter avec un bouton](guide:faire-sauter-bouton), [Changer la hauteur de saut](guide:faire-hauteur-saut), [L'animation selon le mouvement](guide:faire-animations), [La caméra qui suit](guide:faire-camera), [Un jeu vu de dessus](guide:faire-vue-dessus), [Un objet qui tombe](guide:faire-chute)."]
+  ["tip", "Déjà expliqué pas à pas : [Sauter avec un bouton](guide:faire-sauter-bouton), [Changer la hauteur de saut](guide:faire-hauteur-saut), [L'animation selon le mouvement](guide:faire-animations), [Une caméra qui suit le héros](guide:faire-camera), [Un jeu vu de dessus](guide:faire-vue-dessus), [Un objet qui tombe](guide:faire-chute)."]
  ]
 }
 T["en"] = {
@@ -154,7 +154,7 @@ T["en"] = {
     "Put them after **{N:À chaque image}** or after a tap: jump only on the ground, footstep sounds only when it walks…"]]]],
   ["h2", "How do I make the hero come back at the last flag (checkpoint)?", "checkpoint"],
   ["bloc", [["ol", [
-    "Create 2 variables **posx** and **posy** (**{N:Nombre à virgule}**).",
+    "Your hero is named **heros**. Create 2 variables **posx** and **posy** (**{N:Nombre à virgule}**).",
     "**{N:Au Démarrage}** → **{N:Modifier Variable}** (posx, `=heros.x`) → **{N:Modifier Variable}** (posy, `=heros.y`).",
     "A flag with the tag **flag**: **{N:Si objet touche Tag}** (heros, flag) → the same two **{N:Modifier Variable}**.",
     "A **{N:Zone}** at the very bottom of the level, with the tag **void**: **{N:Si objet touche Tag}** (heros, void) → **{N:Déplacer Objet}** (heros, X `=posx`, Y `=posy`).",
@@ -165,6 +165,6 @@ T["en"] = {
     "**{N:Si objet touche Tag}** (hero, trampoline) → **{N:Impulsion (saut)}** (hero, -28).",
     "A negative number goes up: the bigger it is, the higher the jump (a **{N:Moyen}** jump is about -18).",
     "To bounce only when it falls onto it: the **{N:Côté touché}** setting of the same node, set to the bottom."]]]],
-  ["tip", "Already explained step by step: [Jumping with a button](guide:faire-sauter-bouton), [Change the jump height](guide:faire-hauteur-saut), [Animation that follows the movement](guide:faire-animations), [The camera that follows](guide:faire-camera), [A top-down game](guide:faire-vue-dessus), [An object that falls](guide:faire-chute)."]
+  ["tip", "Already explained step by step: [Jumping with a button](guide:faire-sauter-bouton), [Change the jump height](guide:faire-hauteur-saut), [Animation that follows the movement](guide:faire-animations), [A camera that follows the hero](guide:faire-camera), [A top-down game](guide:faire-vue-dessus), [An object that falls](guide:faire-chute)."]
  ]
 }
