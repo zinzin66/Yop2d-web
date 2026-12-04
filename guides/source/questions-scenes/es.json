@@ -1,0 +1,313 @@
+{
+ "titre_page": "Preguntas sobre escenas, el HUD y los menús del juego | Yop2D Next",
+ "description": "HUD, botones Jugar otra vez y Salir, botón atrás, menú de niveles, listas, pestañas, estrellas, indicadores, cámara lenta, vibración: las respuestas paso a paso.",
+ "h1": "Preguntas sobre escenas, el HUD y los menús del juego",
+ "carte": [
+  "Escenas, HUD y menús",
+  "HUD, Jugar otra vez, Salir, listas, pestañas, estrellas…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Las pantallas de tu juego (menús, niveles, el final) y los elementos de interfaz: HUD, botones Jugar otra vez y Salir, listas, pestañas, estrellas, indicadores… Los nombres en **negrita** son los que ves en Yop2D Next."
+  ],
+  [
+   "tip",
+   "¿Una palabra que no entiendes? Mira [Las palabras de Yop2D](guide:glossaire)."
+  ],
+  [
+   "h2",
+   "¿Qué es un HUD?",
+   "c-est-quoi-hud"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Un **HUD** es una **escena puesta encima del juego**, como un cristal de ventana: puntos, vidas, botón de pausa, joystick… Tiene su propio **Blueprint**.",
+      "No se mueve con la cámara, sigue abierto cuando cambias de escena y sigue funcionando mientras el juego está en pausa. También funciona encima de una escena 3D.",
+      "Para hacer uno: **Nueva escena** → **Escena 2D**, llámala **HUD**. En el Blueprint de la escena del juego: **Al Iniciar** → **Abrir un HUD** (Escena **HUD**). **Cerrar el HUD** lo cierra.",
+      "Un HUD a la vez: si abres otro, se cierra el primero. Ejemplo completo: [Un menú de pausa](guide:faire-pause)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago un botón «Jugar otra vez»?",
+   "bouton-rejouer"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Añade un botón (**Objeto** → **Interactivos** → **Botón con texto**) llamado **rejugar**. Blueprint: **Al Clic en Objeto** (Objeto **rejugar**) → **Modificar Variable** (Variable **score**, Valor **0**) → **Reiniciar la escena**.",
+      "**Reiniciar la escena** vuelve a poner los objetos en su sitio, pero **no las variables del juego** (puntos, vidas…): ponlas tú a cero antes, como arriba.",
+      "Si el botón está en un menú de pausa, pon antes **Reanudar el juego**: si no, la escena vuelve a empezar… todavía en pausa.",
+      "Para volver a jugar desde el primer nivel: **Ir a la escena** (Escena **Nivel1**) en lugar de **Reiniciar la escena**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago un botón «Salir»?",
+   "bouton-quitter"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Al Clic en Objeto** (Objeto **salir**) → **Salir del juego**. El juego creado (APK, Google Play) se cierra.",
+      "Cuando lo pruebas con **Jugar**, solo para el juego, como el botón **■**: Yop2D sigue abierto.",
+      "En un **juego web**, una página no se puede cerrar sola: el juego vuelve a empezar desde el principio. Ahí no hace falta un botón Salir."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo reacciono al botón atrás del teléfono?",
+   "bouton-retour-telephone"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Si no haces nada: el botón atrás **para el juego** (el juego creado se cierra).",
+      "Para elegir qué pasa: el evento **Botón atrás pulsado**, en el Blueprint de la escena o del HUD. Ejemplo: **Botón atrás pulsado** → **Pausar el juego** y luego muestra tu menú de pausa ([Un menú de pausa](guide:faire-pause)).",
+      "En cuanto existe este evento, el botón atrás **ya no cierra** el juego: añade un botón **Salir del juego** a tu menú.",
+      "Si hay abierta una ventana de la historia (historial, partidas guardadas…), se cierra primero. En un juego web, la tecla **Esc** del teclado hace lo mismo."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago un menú de niveles (con niveles que desbloquear)?",
+   "menu-niveaux"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Una escena por nivel: **Nivel1**, **Nivel2**, **Nivel3**. Crea una variable del juego **nivel_max** que vale **1** al principio ([Crear una variable](guide:faire-variable)).",
+      "En la escena del menú: **Objeto** → **Elementos de interfaz** → **Lista desplazable**, llamada **menu**. **Ajustes y estilo…** → **Las opciones (una por línea)**: Nivel1, Nivel2, Nivel3 (los nombres exactos de las escenas).",
+      "Blueprint del menú: **Al Iniciar** → **Cargar variables desde un archivo**.",
+      "**Cuando cambia un elemento de interfaz** (Objeto **menu**) → **Si una variable…** (Variable **nivel_max**, Comparación **es mayor que**, Valor `=menu.progression`) → Verdadero: **Ir a la escena (por nombre)** (Nombre de la escena `=menu.texte`). Falso: **Mostrar una ventana de alerta** («¡Todavía no está desbloqueado!»).",
+      "Al final del nivel 1: **Si una variable…** (**nivel_max** es menor que **2**) → Verdadero: **Modificar Variable** (**nivel_max**, **2**) → **Guardar variables en un archivo**. Lo mismo con **3** al final del nivel 2."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "`=menu.progression` es el número de la línea tocada (0 para la primera), `=menu.texte` su texto. Mira también [Guardar los puntos al cerrar el juego](guide:faire-sauvegarde)."
+  ],
+  [
+   "h2",
+   "¿Cómo hago las estrellas de fin de nivel (★★★)?",
+   "etoiles-fin-niveau"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "En la escena del final: **Objeto** → **Elementos de interfaz** → **Estrellas**, llamado **estrellas**.",
+      "**Ajustes y estilo…**: **Número de estrellas** **3**, **Estrellas encendidas al inicio** **0**, y desmarca **El jugador puede tocar las estrellas (para puntuar)**.",
+      "Blueprint: **Al Iniciar** → **Definir el Progreso** (Objeto **estrellas**, Nuevo progreso `=score / 10`).",
+      "Aquí, 10 puntos = 1 estrella, 30 puntos = 3 estrellas (nunca más que el número de estrellas). Cambia el 10 para tu juego."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago una lista desplegable (dificultad, idioma)?",
+   "liste-deroulante"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Objeto** → **Elementos de interfaz** → **Lista desplegable**. En el juego, el jugador la toca: la lista se abre en grande y elige una opción.",
+      "**Ajustes y estilo…** → **Las opciones (una por línea)**: Fácil, Normal, Difícil. **Opción al inicio (0 = la 1.ª, -1 = ninguna)**: la que se ve al principio.",
+      "Lo más sencillo: **Variable que recibe el valor (opcional)** → **Nueva variable…** (p. ej. **mode**). Recibe el texto elegido. Para reaccionar: **Según el valor** (Valor a comprobar `=mode`, Caso 1 **Fácil**, Caso 2 **Normal**, Caso 3 **Difícil**).",
+      "Para el idioma del juego: opciones **fr**, **en**, **es**… y la variable **langue**: las frases escritas en varios idiomas siguen esta elección ([Escribir un texto en varios idiomas](guide:faire-langues)).",
+      "Para cambiar la lista durante el juego: **Cambiar las opciones de una lista** (opciones separadas por comas)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago pestañas (Opciones / Sonido / Controles)?",
+   "onglets"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Objeto** → **Elementos de interfaz** → **Pestañas**. **Ajustes y estilo…** → **Las opciones (una por línea)**: Opciones, Sonido, Controles.",
+      "Pon un **Panel** por pestaña (misma categoría), llamados **p_opciones**, **p_sonido**, **p_controles**.",
+      "Mete tus botones y textos en su panel: en la lista de objetos del panel de la izquierda, mantén pulsado el objeto y luego arrástralo sobre el panel (se convierte en su hijo).",
+      "En las **Ajustes y estilo…** de las pestañas → **El panel de cada pestaña (un nombre de objeto por línea, en el mismo orden)**: p_opciones, p_sonido, p_controles.",
+      "En el juego, al tocar una pestaña se ve su panel y se esconden los demás. No hace falta añadir ningún nodo."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago una casilla para marcar o una opción única?",
+   "case-a-cocher-choix-unique"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Casilla**: sí / no (p. ej. «Música»). **Opción única**: varias opciones, solo una encendida (Fácil / Normal / Difícil). Las dos están en **Objeto** → **Elementos de interfaz**.",
+      "En **Ajustes y estilo…**: **Variable que recibe el valor (opcional)**. La casilla pone **1** (marcada) o **0**; la opción única pone el texto de la opción (escrito en **Las opciones (una por línea)**).",
+      "Para reaccionar: **Si una variable…** (casilla: igual a **1**), **Según el valor** (opción única), o el evento **Cuando cambia un elemento de interfaz**.",
+      "La variable cambia cuando el jugador toca el elemento: dale el mismo valor de inicio que el elemento. Lo mismo con un interruptor: [Un interruptor ON / OFF](guide:faire-interrupteur)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago un indicador redondo (tiempo de recarga)?",
+   "jauge-ronde"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Objeto** → **Elementos de interfaz** → **Indicador circular**, llamado **recarga**. **Ajustes y estilo…**: **Valor mínimo** **0**, **Valor máximo** **100**.",
+      "Blueprint: **Cada fotograma** → **Añadir a Variable** (Variable **charge**, Valor a sumar **1**) → **Definir el Progreso** (Objeto **recarga**, Nuevo progreso `=charge`).",
+      "Al disparar: **Al Clic en Objeto** (tu botón) → **Si una variable…** (**charge** vale al menos **100**) → Verdadero: dispara y luego **Modificar Variable** (**charge**, **0**).",
+      "El indicador nunca pasa de su valor máximo. Para una recarga más rápida, suma **2** en vez de **1**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo pongo un botón en gris (todavía no disponible)?",
+   "griser-bouton"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "El nodo **Activar / desactivar un elemento**: Objeto **comprar**, El elemento pasa a **Desactivar (gris)**. **Activar** hace que se pueda usar otra vez, **Lo contrario de ahora** lo cambia.",
+      "Ejemplo: **Cuando Variable Cambia** (**monedas**) → **Si una variable…** (**monedas** es menor que **10**) → Verdadero: desactivar; Falso: activar.",
+      "En gris desde el principio: **Ajustes y estilo…** → **Desactivado (gris, no reacciona)**. Un **Botón con texto** también puede tener una **Imagen cuando está desactivado**.",
+      "Cuidado: en gris ya no hace su sonido ni su vibración, pero **Al Clic en Objeto** sigue arrancando. Deja la comprobación de las monedas en la cadena del clic."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo muestro una ventana de mensaje (alerta)? ¿Y para Sí / No?",
+   "fenetre-alerte"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "El nodo **Mostrar una ventana de alerta**: un título, un mensaje y **un solo botón** (OK al principio, puedes cambiar su texto).",
+      "El juego se pausa mientras se ve la ventana (es un ajuste del nodo). El resto de la cadena arranca cuando el jugador toca el botón.",
+      "Para **Sí / No**: **Proponer una elección** (dos respuestas, un camino para cada una), mira [Hacer una pregunta con 2 respuestas](guide:faire-question). O tu propia ventana con dos **Botón con texto** en un HUD, como [el menú de pausa](guide:faire-pause)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago vibrar el teléfono?",
+   "vibrer"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "El nodo **Vibración**: la duración en milisegundos (**100** = un toquecito, **1000** = 1 segundo). Ejemplo: **Si el objeto toca el Tag** (**heroe**, **enemigo**) → **Vibración** (**200**).",
+      "Para un elemento de interfaz: **Ajustes y estilo…** → **Vibración al tocarlo**.",
+      "En **Menú** → **Crear el juego**, la casilla **Permitir las vibraciones del juego** tiene que seguir marcada (lo está al principio). Un teléfono sin vibrador no hace nada."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo hago que el tiempo vaya más lento (cámara lenta)?",
+   "ralenti"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "El nodo **Velocidad del juego (cámara lenta)**: **0.5** = el doble de lento, **1** = normal, **2** = el doble de rápido.",
+      "Ejemplo: **Velocidad del juego (cámara lenta)** (**0.3**) → **Esperar** (**1**) → **Velocidad del juego (cámara lenta)** (**1**).",
+      "Vuelve a ponerlo siempre a **1** después: la velocidad se queda hasta el final del juego, incluso después de cambiar de escena.",
+      "Para un golpe muy corto (un puñetazo, una explosión): **Pausa de impacto**, por ejemplo **0.06** segundos. El juego recupera su velocidad solo."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "¿Cómo cambio la pantalla de inicio del juego?",
+   "ecran-demarrage"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Objeto** → **Herramientas** → **Pantalla de inicio del juego**. O **Menú** → **Crear el juego** → la parte **Pantalla de inicio del juego** → **Crear o editar…**.",
+      "Tú eliges: **Imagen** (fondo, logo), **Título y texto**, **Entrada, salida y filtro**, **Sonido y duración** (música), **Hecho con Yop2D (opcional)**. Todo se guarda solo.",
+      "Se ve cuando arranca el **juego creado** (APK, Google Play, juego web), antes de la primera escena, pero no con **Jugar**: para verla, el botón **▶ Ver**. **No tener** la quita.",
+      "No es la pantalla de título con un botón Jugar: para esa, mira [Una pantalla de título](guide:faire-ecran-titre)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Para pasar de una pantalla a otra: [Cambiar de escena](guide:faire-changer-scene), [Una transición entre dos escenas](guide:faire-transition), [Pasar al nivel siguiente](guide:faire-niveau-suivant), [Una pantalla de ajustes](guide:faire-reglages), [Un deslizador y su valor](guide:faire-curseur)."
+  ]
+ ],
+ "next": true
+}

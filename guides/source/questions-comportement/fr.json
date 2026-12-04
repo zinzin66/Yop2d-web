@@ -1,0 +1,251 @@
+{
+ "titre_page": "Questions sur le Comportement de l'objet (⚙) | Yop2D Next",
+ "description": "Échelle, plateforme traversable, ascenseur, objet à ramasser, boutons, zone de contact, animations, téléphone penché : la fenêtre ⚙ de Yop2D Next expliquée.",
+ "h1": "Questions sur le Comportement de l'objet (⚙)",
+ "carte": [
+  "Questions sur le Comportement (⚙)",
+  "Échelle, ascenseur, boutons, zone de contact…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "La fenêtre **⚙ Comportement de l'objet** s'ouvre depuis l'Inspecteur : touche un objet, puis ce bouton. Voici les questions les plus posées sur ses réglages. Pour choisir le bon comportement, voir [Quel comportement choisir ?](guide:faire-choisir-comportement)."
+  ],
+  [
+   "tip",
+   "Un mot que tu ne comprends pas ? Voir [Les mots de Yop2D](guide:glossaire)."
+  ],
+  [
+   "h2",
+   "Comment faire une échelle ?",
+   "echelle"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose l'échelle (une image ou un **Carré**). Touche-la, puis **⚙ Comportement de l'objet** : garde **Décor** et coche **Une échelle**, dans la partie **③ IL EST AUSSI… (plusieurs choix)**.",
+      "Ton héros doit être un **Personnage de plateforme**, avec **Peut grimper aux échelles** sur **oui** (c'est déjà le cas au départ).",
+      "En jeu : mets le héros devant l'échelle et pousse le joystick vers le haut ou vers le bas. Avec des boutons : **Bouton haut** et **Bouton bas**.",
+      "Pour lâcher l'échelle : saute, ou pousse le joystick sur le côté. L'animation **Sur l'échelle** se joue toute seule si ton personnage en a une (un nom avec « grimpe » ou « climb »)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire une plateforme qu'on traverse par dessous ?",
+   "traversable-par-dessous"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Touche la plateforme → **⚙ Comportement de l'objet** → **Sol / mur**, puis coche **Traversable par dessous**.",
+      "Le héros saute à travers depuis le dessous et retombe dessus, comme dans beaucoup de jeux de plateforme.",
+      "Cette case n'apparaît que pour **Sol / mur**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un ascenseur ?",
+   "ascenseur"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Choisis **Ascenseur (va et vient)** : la plateforme bouge toute seule et emporte ce qui est posé dessus. Elle part de sa place dans la scène.",
+      "**Il part vers** : **Le haut**, **Le bas**, **La droite** ou **La gauche**. **Distance** : de **Courte** à **Très longue**. Règle aussi **Vitesse** et **Pause à chaque bout**.",
+      "**Il part** : **Tout de suite**, ou **Quand on monte dessus**.",
+      "**Si quelqu'un est écrasé** : **Le repousse**, **Recommence la scène** ou **Retire une vie** (il faut une variable « vies »).",
+      "Pas à pas : [Une plateforme qui bouge](guide:faire-plateforme-mobile)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment rendre un objet ramassable ?",
+   "ramassable"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "La case **Ramassable** ne suffit pas : dans Yop2D Next, ce sont les nœuds qui ramassent.",
+      "Donne un tag à l'objet (par exemple **piece**), puis : **Si objet touche Tag** (ton héros, tag **piece**) → **Détruire Objet** (**L'objet impliqué (l'objet touché)**) → **Ajouter à Variable** (le score, +1).",
+      "Pour un inventaire : **Ajouter à l'inventaire** (une variable de type **Liste d'inventaire**), puis cache l'objet avec **Visibilité** au lieu de le détruire : **Si dans l'inventaire** a besoin de le retrouver.",
+      "Exemples complets : [Afficher un score](guide:faire-score), [Une porte et une clé](guide:faire-cle-porte)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment jouer en penchant le téléphone ?",
+   "pencher-telephone"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Une bille qui roule : **⚙ Comportement de l'objet** → **Physique réaliste**, **Type d'objet** sur **Normal (tombe, est poussé)**, puis coche **Bille : roule quand on penche le téléphone**. Elle roule sans tomber (vue de dessus) et rebondit sur les objets **Sol / mur**.",
+      "Un personnage : mets-le en **Personnage vu de dessus**, **Commandes** sur **Aucune**. Puis dans le **Blueprint** : **À chaque image** → **Pousser objet** avec Ajout X `=inclinaison.x * 6` et Ajout Y `=inclinaison.y * 6`.",
+      "`inclinaison.x` et `inclinaison.y` vont de -1 à 1. Le « zéro », c'est la façon dont le joueur tient le téléphone au lancement du jeu. **Remettre l'inclinaison à zéro** le refait (par exemple avec un bouton « Recentrer »).",
+      "Il faut un vrai téléphone ou une tablette : essaie avec **Jouer**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment déplacer le héros avec des boutons au lieu du joystick ?",
+   "commandes-boutons"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose tes boutons : **Objet** → **Interactifs** → **Bouton d'action** (ou n'importe quelle image). Donne-leur des noms clairs : gauche, droite, saut…",
+      "Touche le héros → **⚙ Comportement de l'objet** → **Commandes** : **Boutons**.",
+      "Choisis l'objet de chaque ligne : **Bouton gauche**, **Bouton droite** ; pour un héros vu de dessus ou qui grimpe, aussi **Bouton haut** et **Bouton bas** ; pour un héros de plateforme, **Bouton pour sauter**.",
+      "En jeu, le héros avance tant que le doigt reste sur le bouton. Plusieurs doigts à la fois, ça marche."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "À quoi sert la zone de contact (« Où il se cogne ») ?",
+   "zone-contact"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "C'est la partie de l'objet qui se cogne aux murs et qui touche les autres objets (aussi pour **Si objet touche Tag**).",
+      "**Tout l'objet** : toute l'image. **Sur mesure** : un rectangle que tu règles, plus petit que l'image.",
+      "Où : partie **④ ZONE DE CONTACT**, ligne **Où il se cogne** → **Sur mesure**, puis **Largeur de la zone**, **Hauteur de la zone**, **Décalage X de la zone**, **Décalage Y de la zone**. Tu peux aussi tirer les poignées sur l'objet.",
+      "Utile quand l'image a du vide autour, des cheveux ou une épée : le héros reste coincé, ou se fait toucher de trop loin."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment choisir les animations jouées toutes seules ?",
+   "animations-auto"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Pour un **Personnage de plateforme** ou un **Personnage vu de dessus** : partie **ANIMATIONS JOUÉES TOUTES SEULES**, ligne **Animations automatiques** sur **oui**.",
+      "Yop2D trouve chaque animation par son nom : « marche » (ou walk), « repos » (idle), « saut » (jump), « grimpe » (climb), « accroupi » (crouch). Plusieurs personnages ? Commence par le nom de l'objet : « heros_marche ».",
+      "Pour en choisir une autre, touche la ligne (**Immobile**, **Marche**, **En l'air**, **Sur l'échelle**, **Bas au sol**) puis l'animation. **Vitesse des animations** règle leur vitesse.",
+      "Sur **non**, c'est toi qui choisis avec le nœud **Jouer l'animation**. Pas à pas : [L'animation selon le mouvement](guide:faire-animations)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "À quoi sert « La vitesse suit une variable (en %) » ?",
+   "vitesse-variable"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "La vitesse de l'objet suit une variable, en pourcentage : 100 = la vitesse réglée, 50 = deux fois moins vite, 0 = il ne bouge plus, 200 = deux fois plus vite.",
+      "Où : sous **Vitesse**, ligne **La vitesse suit une variable (en %)** → choisis ta variable. Crée-la avant (par exemple **energie**, valeur de départ 100).",
+      "Ensuite, tes nœuds changent la variable : dans la boue, **Modifier Variable** energie = 50 ; avec un bonus, 150. Voir [Créer et utiliser une variable](guide:faire-variable)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "À quoi sert « Emporte ce qui est posé dessus » ?",
+   "emporte"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Pour un **Sol / mur** que tu fais bouger toi-même : le héros posé dessus bouge avec lui, au lieu de rester sur place et de tomber.",
+      "Où : **Sol / mur**, puis coche **Emporte ce qui est posé dessus**.",
+      "Fais bouger ce sol avec **Jouer le mouvement (étapes)** (outil **Créer un mouvement**) ou **Suivre le parcours** (outil **Créer un parcours**).",
+      "Plus simple : **Ascenseur (va et vient)** bouge tout seul et emporte déjà ce qui est dessus."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment changer le comportement pendant le jeu ?",
+   "changer-en-jeu"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nœud **Changer le comportement** (catégorie **Mouvements & IA**).",
+      "Il change **Comment il bouge** (de **Décor** à **Glissé avec le doigt**), la **Vitesse**, la **Hauteur de saut**, l'échelle et **Ramassable**. **(ne pas changer)** garde la valeur.",
+      "Exemple : on tire un levier → la caisse passe en **Tombe et rebondit** et tombe.",
+      "Il ne change pas les **Commandes**, et ne propose ni **Ascenseur (va et vient)** ni **Physique réaliste**. Pour une vitesse qui varie finement : **La vitesse suit une variable (en %)** (plus haut)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "À quoi servent les directions (4, vue iso, gauche / droite) ?",
+   "directions"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "C'est un réglage du **Personnage vu de dessus**, ligne **Directions**. Le héros va toujours dans tous les sens : ce choix dit quelles **animations** il utilise.",
+      "**4 (haut bas gauche droite)** : une animation par direction, par exemple « marche_haut », « marche_bas », « marche_gauche », « marche_droite » (et « repos_haut »…).",
+      "**Vue iso** : pour un décor en losanges. 4 directions en biais (« marche_ne », « marche_no », « marche_se », « marche_so ») et il monte ou descend moins vite, comme sur un losange.",
+      "**Gauche / droite** : une seule animation, retournée quand il va à gauche. Pas à pas : [Un jeu vu de dessus](guide:faire-vue-dessus)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Pour la vitesse et la hauteur de saut, voir [Changer la hauteur de saut](guide:faire-hauteur-saut) et [Où trouver… ?](guide:ou-trouver). Le personnage et ses commandes : [Questions sur le personnage](guide:questions-personnage)."
+  ]
+ ],
+ "next": true
+}

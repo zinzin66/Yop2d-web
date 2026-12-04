@@ -1,0 +1,317 @@
+{
+ "titre_page": "Questions sur les variables, les textes et les données | Yop2D Next",
+ "description": "Hasard, inventaire, boutique, meilleur score, nouvelle partie, prénom du joueur, police, joli titre, dialogues : les réponses courtes de Yop2D Next.",
+ "h1": "Questions sur les variables, les textes et les données",
+ "carte": [
+  "Variables, textes et données",
+  "Hasard, inventaire, boutique, record, polices…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Les questions qu'on pose le plus sur les variables (score, vies, argent…), les textes et les sauvegardes. Les noms en **gras** sont ceux que tu vois à l'écran."
+  ],
+  [
+   "tip",
+   "Un mot que tu ne comprends pas ? Voir [Les mots de Yop2D](guide:glossaire). Pour commencer : [Créer et utiliser une variable](guide:faire-variable)."
+  ],
+  [
+   "h2",
+   "Comment empêcher une variable de dépasser une limite ?",
+   "variable-limite"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nœud **Garder une variable entre deux valeurs** (catégorie **Variables & Inventaire**) : choisis la **Variable**, puis le **Minimum** et le **Maximum**. Exemple : la vie reste entre 0 et 100.",
+      "Il agit **au moment où il passe** : branche-le juste après chaque **Ajouter à Variable** qui change cette variable.",
+      "Pour un compteur qui repart à 0 (un chiffre de cadenas), **Ajouter à Variable** a aussi le réglage **Revenir à 0 après**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment tirer un nombre au hasard ?",
+   "nombre-hasard"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nœud **Nombre aléatoire** : il met un nombre au hasard dans la **Variable** choisie. Le réglage **Entre (min, max)** contient `random(1, 6)` (un dé) : change les deux nombres, par exemple `random(1, 100)`. Le premier et le dernier nombre peuvent sortir.",
+      "Dans n'importe quelle formule : `=random(1, 6)` (par exemple dans **Modifier Variable**, ou pour une position X au hasard).",
+      "**Nombre au hasard** est différent : c'est un nœud vert (catégorie **Valeurs (fils verts)**) qui ne range rien. On le branche sur le réglage d'un autre nœud avec le bouton 🔗 ; il tire un nouveau nombre à chaque fois."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un inventaire ?",
+   "inventaire"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Crée une variable du jeu (**VARIABLES DU JEU** → **Nouvelle variable**), par exemple **sac**, de type **Liste d'inventaire**.",
+      "Quand le héros touche un objet : **Si objet touche Tag** → **Ajouter à l'inventaire** (Objet **L'objet impliqué (l'objet touché)**, Variable **sac**). Le nom de l'objet entre dans le sac, une seule fois.",
+      "Pour tester : **Si dans l'inventaire** (sorties **Vrai** / **Faux**). Pour enlever : **Retirer de l'inventaire**.",
+      "Pour le montrer : **Objet** → **Éléments d'interface** → **Grille d'inventaire**, puis **Réglages et style…** → **Ou les choix d'une variable liste (inventaire), lue pendant le jeu** : choisis **sac**. Chaque case montre l'image du projet qui porte le nom de l'objet, sinon son nom."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Ces nœuds lisent le **nom** de l'objet choisi : il doit encore être dans la scène. Après l'avoir ramassé, cache-le (**Visibilité** : non) au lieu de le détruire. Un exemple complet : [Une clé qui ouvre une porte](guide:faire-cle-porte)."
+  ],
+  [
+   "h2",
+   "Comment combiner deux objets (bâton + chiffon = torche) ?",
+   "combiner-objets"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nœud **Combiner deux objets** : **Objet A**, **Objet B** et **Nom de l'objet résultat** (par exemple **torche**). A et B disparaissent ; une copie de la torche apparaît à la place de A.",
+      "L'objet résultat doit exister dans la scène, sinon rien ne change : pose une torche et décoche **Visible en jeu** dans l'Inspecteur. La copie, elle, est visible.",
+      "Pour deux objets **du sac** : deux **Retirer de l'inventaire** (bâton, chiffon), puis **Ajouter à l'inventaire** avec la torche cachée."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire réagir le jeu quand une variable change ?",
+   "quand-variable-change"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Événement **Quand Variable Change** : choisis la variable. Il se lance à chaque changement, d'où qu'il vienne. Exemple : quand **vie** change → **Modifier Texte** `=vie`, puis tester si la vie est à 0.",
+      "Il ne se lance pas au démarrage du jeu, seulement quand la valeur change.",
+      "Il marche avec les **VARIABLES DU JEU**, pas avec les variables d'un objet."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire une boutique (acheter avec des pièces) ?",
+   "boutique"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Une variable du jeu **pieces** (**Nombre entier**) et un bouton **Acheter** (**Objet** → **Interactifs** → **Bouton avec texte**).",
+      "**Au Clic sur Objet** (le bouton) → **Si une variable…** : **pieces**, **est au moins**, Valeur **10** (le prix).",
+      "Sortie **Vrai** → **Ajouter à Variable** : **pieces**, **-10** → **Ajouter à l'inventaire** (l'épée, cachée dans la scène) → **Modifier Texte** `=pieces`.",
+      "Sortie **Faux** → **Petit message en bas de l'écran** pour dire qu'il manque des pièces."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Beaucoup d'articles ? Range les prix dans un tableau : voir [Faire une liste de produits](guide:faire-tableau-produits)."
+  ],
+  [
+   "h2",
+   "Comment utiliser un tableau de données dans une formule ?",
+   "tableau-formule"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Écris `=tableau(\"Monstres\", \"Orc\", \"Vie\")` : le nom du tableau, puis la ligne, puis la colonne, entre guillemets. Les majuscules et les accents ne comptent pas ; si la case n'existe pas, le résultat est 0.",
+      "Ça marche dans tous les réglages qui acceptent une formule (**Modifier Variable**, **Modifier Texte**, **Condition**…). La ligne peut venir d'une variable, sans guillemets : `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
+      "Pour donner d'un coup toutes les colonnes à un objet : **Donner les valeurs d'une ligne (tableau)**. Mode d'emploi : [Faire une liste de produits](guide:faire-tableau-produits)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment écrire les dialogues de mon jeu ?",
+   "ecrire-dialogues"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Objet** → **Outils** → **Textes et dialogues**, puis **Ouvrir**.",
+      "**Nouvelle phrase**, puis donne-lui un **Nom de la phrase (pour les nœuds)** : **intro.bonjour** range la phrase dans le groupe **intro**.",
+      "Écris la phrase dans chaque langue (bouton **Langues** pour choisir celles qui sont montrées). **Aperçu dans le jeu** montre la boîte de dialogue.",
+      "Dans le **Blueprint** : **Afficher un dialogue** écrit la phrase dans un objet texte ; dans **Dire une phrase**, touche **Prendre dans les textes du jeu**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Voir aussi [Écrire un texte en plusieurs langues](guide:faire-langues) et [Faire parler un personnage](guide:faire-parler)."
+  ],
+  [
+   "h2",
+   "Comment demander son prénom au joueur ?",
+   "demander-prenom"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Le plus simple : nœud **Demander un texte au joueur (prénom…)** (Variable **prenom**, de type **Texte**). Une fenêtre avec le clavier s'ouvre ; la suite part quand le joueur touche OK.",
+      "Dans **Dire une phrase**, écris `{prenom}` dans la phrase pour montrer le prénom. Dans un texte : **Modifier Texte** `=prenom`.",
+      "Ou un champ dans ta scène : **Objet** → **Éléments d'interface** → **Champ de texte**. Dans **Réglages et style…**, choisis la **Variable qui reçoit le texte**, puis utilise l'événement **Quand le joueur a fini d'écrire**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment changer la police d'un texte ?",
+   "changer-police"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Touche le texte, puis dans l'Inspecteur la ligne **Police** : choisis une police de la bibliothèque (chaque nom est écrit dans sa police). **Police normale** remet celle de départ.",
+      "Pour un bouton ou un élément d'interface : **Réglages et style…** → **Police**.",
+      "Ta propre police (.ttf ou .otf) : partie **FICHIERS** du panneau de gauche → **Importer (tout)**. Elle apparaît ensuite dans la liste des polices.",
+      "Pendant le jeu : nœud **Changer la police du texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un joli titre ?",
+   "joli-titre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Objet** → **Textes** → **Titre stylisé**. Dans l'Inspecteur, ligne **Style** : choisis un style tout prêt (avec sa police) ou **Créer un nouveau style…**.",
+      "Le petit crayon à côté (**Modifier ce style…**) règle le contour, l'ombre, le néon, le relief, le dégradé, la courbure…",
+      "Tous les styles du projet : **Objet** → **Outils** → **Styles de titres**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment afficher un petit message en bas de l'écran ?",
+   "petit-message"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nœud **Petit message en bas de l'écran** : écris le **Message**. Il reste environ 2 secondes, puis s'efface tout seul.",
+      "Commence par **=** pour un calcul : `=\"Score \" + score`.",
+      "Pour un message qui attend que le joueur touche OK : **Afficher une fenêtre d'alerte**. Pour un texte qui reste : un objet texte et **Modifier Texte**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un texte qui s'écrit lettre par lettre ?",
+   "lettre-par-lettre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nœud **Dire une phrase** : la phrase s'écrit lettre par lettre dans une boîte de dialogue. Toucher l'écran pendant l'écriture montre toute la phrase ; toucher encore passe à la suite.",
+      "La vitesse des lettres se règle dans **Objet** → **Outils** → **Style des dialogues**.",
+      "**Afficher un dialogue** et **Modifier Texte**, eux, affichent le texte d'un seul coup. Voir [Faire parler un personnage](guide:faire-parler)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un meilleur score (record) ?",
+   "meilleur-score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Deux variables du jeu : **score** et **record** (**Nombre entier**, 0 au départ).",
+      "**Au Démarrage** → **Charger les variables depuis un fichier** : Nom de la sauvegarde **record**, Variables **record**.",
+      "À la fin de la partie → **Si une variable…** : **score**, **est plus grand que**, Valeur `=record`.",
+      "Sortie **Vrai** → **Modifier Variable** : **record**, Valeur `=score` → **Sauvegarder les variables dans un fichier** : Nom de la sauvegarde **record**, Variables **record**.",
+      "Pour l'afficher : **Modifier Texte** `=record`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "N'oublie pas le **=** dans `=score` : sans lui, la variable reçoit le mot « score ». Plus de détails : [Garder le score après avoir fermé le jeu](guide:faire-sauvegarde)."
+  ],
+  [
+   "h2",
+   "Comment effacer la sauvegarde (Nouvelle partie) ?",
+   "effacer-sauvegarde"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Bouton **Nouvelle partie** → **Supprimer une sauvegarde** : écris le même **Nom de la sauvegarde** que dans **Sauvegarder les variables dans un fichier** (* efface toutes les sauvegardes du jeu, le record aussi).",
+      "Le fichier est effacé, mais les variables gardent leur valeur pendant la partie en cours : remets-les avec **Modifier Variable** (score à 0, vies à 3…).",
+      "Bouton **Continuer** : **Au Démarrage** → **Si une sauvegarde existe** → sortie **Faux** → **Visibilité** : non (le bouton est caché tant qu'il n'y a rien à reprendre).",
+      "« Sauvegarder l'état » ou « dans un fichier » ? Voir [Quelle différence entre… ?](guide:differences)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Tu ne trouves pas ta question ? Regarde [Où trouver… ?](guide:ou-trouver) et [Mon jeu ne marche pas](guide:depannage)."
+  ]
+ ],
+ "next": true
+}

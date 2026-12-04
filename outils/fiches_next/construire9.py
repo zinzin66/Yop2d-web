@@ -25,7 +25,9 @@ def charge(f):
 
 def textes(page, l):
     """textes d'une page dans une langue (None si pas encore traduite)"""
-    if l in ("fr", "en"): return charge(os.path.join(Q, page + ".py")).get(l)
+    if l in ("fr", "en"):
+        f = os.path.join(Q, page + ".py")
+        return charge(f).get(l) if os.path.exists(f) else None
     f = os.path.join(Q, "%s_%s.py" % (page, l))
     return charge(f) if os.path.exists(f) else None
 

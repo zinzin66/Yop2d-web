@@ -1,0 +1,317 @@
+{
+ "titre_page": "Domande su variabili, testi e dati | Yop2D Next",
+ "description": "Numeri a caso, inventario, negozio, record, nuova partita, nome del giocatore, font, titoli belli, dialoghi: risposte brevi per Yop2D Next, una domanda alla volta.",
+ "h1": "Domande su variabili, testi e dati",
+ "carte": [
+  "Variabili, testi e dati",
+  "A caso, inventario, negozio, record, font…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Le domande più frequenti sulle variabili (punteggio, vite, soldi…), sui testi e sui salvataggi. I nomi in **grassetto** sono quelli che vedi sullo schermo."
+  ],
+  [
+   "tip",
+   "Una parola che non capisci? Guarda [Le parole di Yop2D](guide:glossaire). Per cominciare: [Creare e usare una variabile](guide:faire-variable)."
+  ],
+  [
+   "h2",
+   "Come impedisco a una variabile di superare un limite?",
+   "variable-limite"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nodo **Tenere una variabile tra due valori** (categoria **Variabili e Inventario**): scegli la **Variabile**, poi il **Minimo** e il **Massimo**. Esempio: la vita resta tra 0 e 100.",
+      "Funziona **nel momento in cui parte**: collegalo subito dopo ogni **Aggiungi alla Variabile** che cambia questa variabile.",
+      "Per un contatore che torna a 0 (una cifra di un lucchetto), **Aggiungi alla Variabile** ha anche l'impostazione **Torna a 0 dopo**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come scelgo un numero a caso?",
+   "nombre-hasard"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nodo **Numero casuale**: mette un numero a caso nella **Variabile** scelta. L'impostazione **Tra (min, max)** contiene `random(1, 6)` (un dado): cambia i due numeri, per esempio `random(1, 100)`. Possono uscire anche il primo e l'ultimo numero.",
+      "In qualsiasi formula: `=random(1, 6)` (per esempio in **Modifica Variabile**, o per una posizione X a caso).",
+      "**Numero a caso** è diverso: è un nodo verde (categoria **Valori (fili verdi)**) che non tiene niente in memoria. Lo colleghi all'impostazione di un altro nodo con il pulsante 🔗; sceglie un numero nuovo ogni volta."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un inventario?",
+   "inventaire"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Crea una variabile del gioco (**VARIABILI DEL GIOCO** → **Nuova variabile**), per esempio **sac**, di tipo **Lista inventario**.",
+      "Quando l'eroe tocca un oggetto: **Se l'oggetto tocca il Tag** → **Aggiungi all'inventario** (Oggetto **L'oggetto coinvolto (l'oggetto toccato)**, Variabile **sac**). Il nome dell'oggetto va nella borsa, una volta sola.",
+      "Per verificare: **Se è nell'inventario** (uscite **Vero** / **Falso**). Per togliere: **Rimuovi dall'inventario**.",
+      "Per mostrarlo: **Oggetto** → **Elementi di interfaccia** → **Griglia inventario**, poi **Impostazioni e stile…** → **Oppure le scelte di una variabile lista (inventario), letta durante il gioco**: scegli **sac**. Ogni casella mostra l'immagine del progetto che ha il nome dell'oggetto, altrimenti il suo nome."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Questi nodi leggono il **nome** dell'oggetto scelto: deve essere ancora nella scena. Dopo averlo raccolto, nascondilo (**Visibilità**: no) invece di distruggerlo. Un esempio completo: [Una chiave che apre una porta](guide:faire-cle-porte)."
+  ],
+  [
+   "h2",
+   "Come combino due oggetti (bastone + stoffa = torcia)?",
+   "combiner-objets"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nodo **Combina due oggetti**: **Oggetto A**, **Oggetto B** e **Nome dell'oggetto risultato** (per esempio **torche**). A e B spariscono; una copia della torcia appare dove c'era A.",
+      "L'oggetto risultato deve esistere nella scena, altrimenti non cambia niente: metti una torcia e togli la spunta a **Visibile nel gioco** nell'Ispettore. La copia invece è visibile.",
+      "Per due oggetti **nella borsa**: due **Rimuovi dall'inventario** (bastone, stoffa), poi **Aggiungi all'inventario** con la torcia nascosta."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio reagire il gioco quando una variabile cambia?",
+   "quand-variable-change"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Evento **Quando la Variabile Cambia**: scegli la variabile. Parte a ogni cambiamento, da qualunque parte venga. Esempio: quando **vie** cambia → **Modifica Testo** `=vie`, poi verifica se la vita è a 0.",
+      "Non parte quando il gioco comincia, solo quando il valore cambia.",
+      "Funziona con le **VARIABILI DEL GIOCO**, non con le variabili di un oggetto."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un negozio (comprare con le monete)?",
+   "boutique"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Una variabile del gioco **pieces** (**Numero intero**) e un pulsante **Compra** (**Oggetto** → **Interattivi** → **Pulsante con testo**).",
+      "**Al Clic sull'Oggetto** (il pulsante) → **Se una variabile…**: **pieces**, **è almeno**, Valore **10** (il prezzo).",
+      "Uscita **Vero** → **Aggiungi alla Variabile**: **pieces**, **-10** → **Aggiungi all'inventario** (la spada, nascosta nella scena) → **Modifica Testo** `=pieces`.",
+      "Uscita **Falso** → **Messaggio breve in fondo allo schermo** per dire che le monete non bastano."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Tanti oggetti da vendere? Metti i prezzi in una tabella: guarda [Fare una lista di prodotti](guide:faire-tableau-produits)."
+  ],
+  [
+   "h2",
+   "Come uso una tabella di dati in una formula?",
+   "tableau-formule"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Scrivi `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: il nome della tabella, poi la riga, poi la colonna, tra virgolette. Maiuscole e accenti non contano; se la casella non esiste, il risultato è 0.",
+      "Funziona in ogni impostazione che accetta una formula (**Modifica Variabile**, **Modifica Testo**, **Condizione**…). La riga può venire da una variabile, senza virgolette: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
+      "Per dare tutte le colonne a un oggetto in una volta: **Dare i valori di una riga (tabella)**. Come fare: [Fare una lista di prodotti](guide:faire-tableau-produits)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come scrivo i dialoghi del mio gioco?",
+   "ecrire-dialogues"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "**Oggetto** → **Strumenti** → **Testi e dialoghi**, poi **Apri**.",
+      "**Nuova frase**, poi dalle un **Nome della frase (per i nodi)**: **intro.bonjour** mette la frase nel gruppo **intro**.",
+      "Scrivi la frase in ogni lingua (pulsante **Lingue** per scegliere quali si vedono). **Anteprima nel gioco** mostra il riquadro del dialogo.",
+      "Nel **Blueprint**: **Mostra dialogo** scrive la frase in un oggetto di testo; in **Dire una frase**, tocca **Prendi dai testi del gioco**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Guarda anche [Scrivere un testo in più lingue](guide:faire-langues) e [Far parlare un personaggio](guide:faire-parler)."
+  ],
+  [
+   "h2",
+   "Come chiedo al giocatore il suo nome?",
+   "demander-prenom"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Il modo più facile: nodo **Chiedere un testo al giocatore (nome…)** (Variabile **prenom**, di tipo **Testo**). Si apre una finestra con la tastiera; i nodi dopo partono quando il giocatore tocca OK.",
+      "In **Dire una frase**, scrivi `{prenom}` nella frase per mostrare il nome. In un testo: **Modifica Testo** `=prenom`.",
+      "Oppure un campo nella tua scena: **Oggetto** → **Elementi di interfaccia** → **Campo di testo**. In **Impostazioni e stile…**, scegli la **Variabile che riceve il testo**, poi usa l'evento **Quando il giocatore ha finito di scrivere**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come cambio il font di un testo?",
+   "changer-police"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Tocca il testo, poi nell'Ispettore la riga **Font**: scegli un font della biblioteca (ogni nome è scritto nel suo font). **Font normale** rimette quello di partenza.",
+      "Per un pulsante o un elemento dell'interfaccia: **Impostazioni e stile…** → **Font**.",
+      "Un tuo font (.ttf o .otf): parte **FILE** del pannello di sinistra → **Importa (tutto)**. Poi appare nella lista dei font.",
+      "Durante il gioco: nodo **Cambiare il carattere del testo**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un bel titolo?",
+   "joli-titre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Oggetto** → **Testi** → **Titolo stilizzato**. Nell'Ispettore, riga **Stile**: scegli uno stile già pronto (con il suo font) oppure **Crea un nuovo stile…**.",
+      "La piccola matita accanto (**Modifica questo stile…**) regola il contorno, l'ombra, il neon, il rilievo, la sfumatura, la curva…",
+      "Tutti gli stili del progetto: **Oggetto** → **Strumenti** → **Stili dei titoli**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come mostro un piccolo messaggio in fondo allo schermo?",
+   "petit-message"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nodo **Messaggio breve in fondo allo schermo**: scrivi il **Messaggio**. Resta circa 2 secondi, poi sparisce da solo.",
+      "Comincia con **=** per un calcolo: `=\"Score \" + score`.",
+      "Per un messaggio che aspetta che il giocatore tocchi OK: **Mostra una finestra di avviso**. Per un testo che resta: un oggetto di testo e **Modifica Testo**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un testo che si scrive da solo, lettera per lettera?",
+   "lettre-par-lettre"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Nodo **Dire una frase**: la frase si scrive lettera per lettera in un riquadro di dialogo. Se tocchi lo schermo mentre scrive, appare tutta la frase; se tocchi di nuovo, si va avanti.",
+      "La velocità delle lettere si regola in **Oggetto** → **Strumenti** → **Stile dei dialoghi**.",
+      "**Mostra dialogo** e **Modifica Testo** mostrano tutto il testo subito. Guarda [Far parlare un personaggio](guide:faire-parler)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Come faccio un record (miglior punteggio)?",
+   "meilleur-score"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Due variabili del gioco: **score** e **record** (**Numero intero**, 0 all'inizio).",
+      "**All'Avvio** → **Carica le variabili da un file**: Nome del salvataggio **record**, Variabili **record**.",
+      "Alla fine della partita → **Se una variabile…**: **score**, **è maggiore di**, Valore `=record`.",
+      "Uscita **Vero** → **Modifica Variabile**: **record**, Valore `=score` → **Salva le variabili in un file**: Nome del salvataggio **record**, Variabili **record**.",
+      "Per mostrarlo: **Modifica Testo** `=record`."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Non dimenticare il **=** in `=score`: senza, la variabile riceve la parola \"score\". Più dettagli: [Tenere il punteggio dopo aver chiuso il gioco](guide:faire-sauvegarde)."
+  ],
+  [
+   "h2",
+   "Come cancello il salvataggio (Nuova partita)?",
+   "effacer-sauvegarde"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Pulsante **Nuova partita** → **Elimina un salvataggio**: scrivi lo stesso **Nome del salvataggio** che in **Salva le variabili in un file** (* cancella tutti i salvataggi del gioco, anche il record).",
+      "Il file viene cancellato, ma le variabili tengono il loro valore durante la partita in corso: rimettile a posto con **Modifica Variabile** (score a 0, vite a 3…).",
+      "Pulsante **Continua**: **All'Avvio** → **Se esiste un salvataggio** → uscita **Falso** → **Visibilità**: no (il pulsante resta nascosto finché non c'è niente da continuare).",
+      "\"Salva stato\" o \"in un file\"? Guarda [Che differenza c'è tra…?](guide:differences)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Non trovi la tua domanda? Guarda [Dove trovo…?](guide:ou-trouver) e [Il mio gioco non funziona](guide:depannage)."
+  ]
+ ],
+ "next": true
+}

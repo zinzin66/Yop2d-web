@@ -1,0 +1,230 @@
+{
+ "titre_page": "Questions sur les puzzles, les cartes et le tour par tour | Yop2D Next",
+ "description": "Aligner 3, memory, jeu de cartes, relier les points, lancer un dé, tour par tour, ordinateur qui joue, brouillard de guerre, cases hexagonales : les nœuds de Yop2D Next.",
+ "h1": "Questions sur les puzzles, les cartes et le tour par tour",
+ "carte": [
+  "Puzzles, cartes et tour par tour",
+  "Aligner 3, memory, cartes, dé, stratégie…"
+ ],
+ "blocs": [
+  [
+   "p",
+   "Yop2D Next a des nœuds tout prêts pour les jeux de réflexion, les jeux de cartes et les jeux de stratégie. Les noms en **gras** sont ceux que tu vois à l'écran."
+  ],
+  [
+   "tip",
+   "Un mot que tu ne comprends pas ? Voir [Les mots de Yop2D](guide:glossaire)."
+  ],
+  [
+   "h2",
+   "Comment faire un jeu « aligner 3 » (comme Candy Crush) ?",
+   "aligner-3"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet qui sert de plateau (un **Carré** par exemple), et quelques objets modèles : les pièces (au moins 3, une par couleur), hors de l'écran.",
+      "**Au Démarrage** → **Remplir la grille** : Objet = le plateau, le nombre de colonnes et de lignes, et les noms des pièces séparés par des virgules. Il n'y a jamais d'alignement au départ.",
+      "**Doigt appuyé** → **Jouer sur la grille (aligner 3)** (Objet = le plateau). Le joueur échange deux pièces voisines ; les pièces alignées disparaissent, les autres tombent.",
+      "Une sortie part pour chaque pièce alignée (pour ajouter des points), une autre quand le coup est fini (pour compter les coups). Bouton « Mélanger » : **Mélanger la grille**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Pour voir un jeu complet : **Accueil** → **Exemples de jeux** → « Candy match »."
+  ],
+  [
+   "h2",
+   "Comment faire un jeu de memory (retrouver les paires) ?",
+   "memory"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Chaque carte = une image (la face) avec le tag « carte ». Pose dessus une image de dos, avec le tag « dos », et choisis la carte comme **Objet Parent** (Inspecteur, partie **Pour les nœuds (tag, parent)**).",
+      "**Au Démarrage** → **Mélanger les places** sur « # carte » : les cartes changent de place, leur dos les suit.",
+      "**Au Clic sur Objet** sur « # dos » → **Visibilité** (l'objet impliqué, non) : la carte se retourne. Ensuite, des variables retiennent la première carte pour la comparer à la deuxième.",
+      "Le plus simple : ouvre l'exemple tout fait **Accueil** → **Exemples de jeux** → « Memory cards » et regarde son **Blueprint**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un jeu de cartes (poker, piocher, choisir des cartes) ?",
+   "jeu-cartes"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Chaque carte = une image avec le tag du paquet (« paquet »). Donne-lui sa **valeur** (2 à 14, l'As vaut 14) et sa **couleur** (un nombre par famille) avec **Modifier une statistique**.",
+      "**Piocher des cartes** complète la main du joueur jusqu'au nombre voulu et range les cartes en rangée.",
+      "**Ranger les cartes** remet la main en ordre ; les cartes choisies (tag « choisie ») sont un peu levées.",
+      "**Combinaison de cartes (poker)** regarde les cartes choisies et part par la bonne sortie : paire, brelan, suite, couleur, full…",
+      "Exemple complet : **Exemples de jeux** → « As et jokers »."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un jeu « relie les points » ?",
+   "relier-points"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un objet qui sert de grille (un **Carré**), et des points dessus : des **Rond** avec le tag « point ». Deux points de la **même couleur** forment une paire.",
+      "**Doigt appuyé** → **Relier les points** : Objet = la grille, le nombre de colonnes et de lignes.",
+      "Le joueur tire un fil d'un point à son jumeau, de case en case. Une sortie part à chaque paire reliée, une autre quand tout est relié (niveau suivant !)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Exemple complet : **Exemples de jeux** → « Relie les points »."
+  ],
+  [
+   "h2",
+   "Comment lancer un dé ?",
+   "lancer-de"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Crée une variable « dice » (**Nouvelle variable**).",
+      "Bouton « Lancer » : **Au Clic sur Objet** → **Modifier Variable** « dice » = `=random(1, 6)` : un nombre de 1 à 6, 6 compris.",
+      "**Modifier Texte** = `=dice` pour montrer le résultat.",
+      "Pour avancer un pion de ce nombre de cases : **Répéter** (nombre de fois `=dice`) → à chaque fois → **Déplacer le pion d'une case**."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Un modèle tout fait : **Accueil** → **Comment faire ?** → « Si / Sinon : lancer un dé »."
+  ],
+  [
+   "h2",
+   "Comment faire un jeu au tour par tour (stratégie) ?",
+   "tour-par-tour"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ol",
+     [
+      "Pose un **Décor en tuiles** (la carte) et tes unités : tag « joueur » pour les tiennes, « ennemi » pour les autres.",
+      "**Au Démarrage** → **Donner une fiche d'unité** pour chaque unité (vie, attaque, mouvement…), puis **Passer au tour suivant** (équipes « joueur,ennemi »).",
+      "Toucher une unité : **Si c'est le tour de…** « joueur » → **Sélectionner l'objet** → **Montrer les cases accessibles**.",
+      "Toucher la carte : **Si la case est accessible** → **Aller à la case (chemin)**. Puis **Attaquer**, **Marquer comme ayant joué**, et **Passer au tour suivant**.",
+      "Au début de chaque tour, l'**Événement Local** « tour_joueur » ou « tour_ennemi » part tout seul : c'est là que tu fais jouer chaque équipe."
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Tous ces nœuds sont dans la catégorie **Tour par tour (stratégie)**. Exemple pas à pas : **Exemples de jeux** → « Tactics tutorial »."
+  ],
+  [
+   "h2",
+   "Comment faire jouer l'ordinateur en tour par tour ?",
+   "ordinateur-joue"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Dans l'**Événement Local** « tour_ennemi » : **Jouer comme un ordinateur (IA)** sur l'unité ennemie, avec les tags des ennemis à viser (« joueur »).",
+      "L'unité choisit toute seule la meilleure case et va s'y placer. Choisis son style : agressif, prudent ou défensif.",
+      "Quand elle est arrivée, la cible choisie devient l'objet impliqué : branche **Attaquer** (l'unité attaque l'objet impliqué), puis **Passer au tour suivant**.",
+      "L'unité doit avoir une fiche (**Donner une fiche d'unité**) : l'ordinateur utilise son mouvement et sa portée."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un brouillard de guerre ?",
+   "brouillard"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Mettre à jour le brouillard de guerre** : les cases que ton équipe ne voit pas deviennent sombres, et les ennemis cachés disparaissent.",
+      "Écris le tag de ton équipe (« joueur ») et celui des ennemis à cacher (« ennemi »). Chaque unité voit à 3 cases autour d'elle (réglable).",
+      "Relance ce nœud au début de chaque tour et après chaque déplacement.",
+      "**Enlever le brouillard de guerre** montre toute la carte (à la fin de la partie, par exemple)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment donner des statistiques aux unités (attaque, défense, munitions) ?",
+   "statistiques"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "**Donner une fiche d'unité** (sous **Au Démarrage**) : vie, attaque, défense, mouvement et portée. Elles se lisent partout, par exemple `=archer.attaque`.",
+      "Une statistique à toi (munitions, mana, armure…) : **Modifier une statistique** l'ajoute, la retire ou la change. Elle est créée toute seule.",
+      "Pour tester : **Si la statistique…** (par exemple « munitions plus grand que 0 » avant de tirer).",
+      "**Attaquer** utilise ces fiches tout seul : dégâts = attaque de l'attaquant moins défense de la cible."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire des cases hexagonales ou isométriques (en losange) ?",
+   "hexagones"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Avec un **Décor en tuiles** : touche-le, puis dans l'Inspecteur **Configurer les tuiles** → **Forme des cases** : **Carrées**, **Hexagones (plat en haut)**, **Hexagones (pointe en haut)** ou **Losanges (vue iso)**.",
+      "Sans décor en tuiles : **Au Démarrage** → **Forme de la grille (hexagones, isométrique)**, et pose toi-même les images de tes cases.",
+      "Ensuite, tous les nœuds de grille suivent la forme choisie : **Montrer les cases accessibles**, **Aller à la case (chemin)**, **Déplacer le pion d'une case**, **Placer sur une case (colonne, ligne)**…"
+     ]
+    ]
+   ]
+  ],
+  [
+   "tip",
+   "Tu ne trouves pas un nœud ? Dans le **Blueprint**, regarde les catégories **Puzzles et cartes** et **Tour par tour (stratégie)**, ou lis [Mon jeu ne marche pas](guide:depannage)."
+  ]
+ ],
+ "next": true
+}
