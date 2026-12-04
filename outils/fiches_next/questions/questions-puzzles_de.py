@@ -41,7 +41,7 @@ T = {
   ["tip", "Eine fertige Vorlage: **{N:Accueil}** → **{N:Comment faire ?}** → „Wenn / Sonst: würfeln“."],
   ["h2", "Wie mache ich ein rundenbasiertes Spiel (Strategie)?", "tour-par-tour"],
   ["bloc", [["ol", [
-   "Leg ein **{N:Décor en tuiles}** (die Karte) und deine Einheiten hin: Tag „joueur“ für deine, „ennemi“ für die anderen.",
+   "Leg eine **{N:Décor en tuiles}** (die Karte) und deine Einheiten hin: Tag „joueur“ für deine, „ennemi“ für die anderen.",
    "**{N:Au Démarrage}** → **{N:Donner une fiche d'unité}** für jede Einheit (Leben, Angriff, Bewegung…), dann **{N:Passer au tour suivant}** (Teams „joueur,ennemi“).",
    "Antippen einer Einheit: **{N:Si c'est le tour de…}** „joueur“ → **{N:Sélectionner l'objet}** → **{N:Montrer les cases accessibles}**.",
    "Antippen der Karte: **{N:Si la case est accessible}** → **{N:Aller à la case (chemin)}**. Dann **{N:Attaquer}**, **{N:Marquer comme ayant joué}** und **{N:Passer au tour suivant}**.",
@@ -67,7 +67,7 @@ T = {
    "**{N:Attaquer}** benutzt diese Datenblätter von selbst: Schaden = Angriff des Angreifers minus Verteidigung des Ziels."]]]],
   ["h2", "Wie mache ich Sechseck- oder isometrische (Rauten-)Felder?", "hexagones"],
   ["bloc", [["ul", [
-   "Mit einem **{N:Décor en tuiles}**: Tippe darauf, dann im Inspektor **{N:Configurer les tuiles}** → **{N:Forme des cases}**: **{N:Carrées}**, **{N:Hexagones (plat en haut)}**, **{N:Hexagones (pointe en haut)}** oder **{N:Losanges (vue iso)}**.",
+   "Mit einer **{N:Décor en tuiles}**: Tippe darauf, dann im Inspektor **{N:Configurer les tuiles}** → **{N:Forme des cases}**: **{N:Carrées}**, **{N:Hexagones (plat en haut)}**, **{N:Hexagones (pointe en haut)}** oder **{N:Losanges (vue iso)}**.",
    "Ohne Kachel-Kulisse: **{N:Au Démarrage}** → **{N:Forme de la grille (hexagones, isométrique)}**, und leg die Bilder deiner Felder selbst hin.",
    "Danach folgen alle Gitter-Knoten der gewählten Form: **{N:Montrer les cases accessibles}**, **{N:Aller à la case (chemin)}**, **{N:Déplacer le pion d'une case}**, **{N:Placer sur une case (colonne, ligne)}**…"]]]],
   ["tip", "Du findest einen Knoten nicht? Schau im **{N:Blueprint}** in die Kategorien **{N:Puzzles et cartes}** und **{N:Tour par tour (stratégie)}** oder lies [Mein Spiel funktioniert nicht](guide:depannage)."]

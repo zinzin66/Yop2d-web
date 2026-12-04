@@ -1,10 +1,10 @@
 T = {
  "titre_page": "Fragen zu Szenen, HUD und Spielmenüs | Yop2D Next",
- "description": "HUD, Knöpfe Nochmal und Beenden, Zurück-Taste, Level-Menü, Listen, Tabs, Sterne, Anzeigen, Zeitlupe, Vibration: die Antworten für Yop2D Next, Schritt für Schritt.",
+ "description": "HUD, Knöpfe Nochmal und Beenden, Zurück-Taste, Level-Menü, Listen, Reiter, Sterne, Anzeigen, Zeitlupe, Vibration: die Antworten für Yop2D Next, Schritt für Schritt.",
  "h1": "Fragen zu Szenen, HUD und Spielmenüs",
- "carte": ["Szenen, HUD und Menüs", "HUD, Nochmal, Beenden, Listen, Tabs, Sterne…"],
+ "carte": ["Szenen, HUD und Menüs", "HUD, Nochmal, Beenden, Listen, Reiter, Sterne…"],
  "blocs": [
-  ["p", "Die Bildschirme deines Spiels (Menüs, Level, das Ende) und die Oberflächenelemente: HUD, Knöpfe Nochmal und Beenden, Listen, Tabs, Sterne, Anzeigen… Die Namen in **Fettschrift** siehst du so in Yop2D Next."],
+  ["p", "Die Bildschirme deines Spiels (Menüs, Level, das Ende) und die Oberflächenelemente: HUD, Knöpfe Nochmal und Beenden, Listen, Reiter, Sterne, Anzeigen… Die Namen in **Fettschrift** siehst du so in Yop2D Next."],
   ["tip", "Ein Wort, das du nicht verstehst? Schau in [Die Wörter von Yop2D](guide:glossaire)."],
 
   ["h2", "Was ist ein HUD?", "c-est-quoi-hud"],
@@ -58,13 +58,13 @@ T = {
    "Für die Sprache des Spiels: Auswahl **fr**, **en**, **es**… und die Variable **langue**: Sätze, die in mehreren Sprachen geschrieben sind, folgen dieser Wahl ([Einen Text in mehreren Sprachen schreiben](guide:faire-langues)).",
    "Um die Liste während des Spiels zu ändern: **{N:Changer les choix d'une liste}** (Auswahlmöglichkeiten durch Kommas getrennt)."]]]],
 
-  ["h2", "Wie mache ich Tabs (Optionen / Ton / Steuerung)?", "onglets"],
+  ["h2", "Wie mache ich Reiter (Optionen / Ton / Steuerung)?", "onglets"],
   ["bloc", [["ol", [
    "**{N:Objet}** → **{N:Éléments d'interface}** → **{N:Onglets}**. **{N:Réglages et style…}** → **{N:Les choix (un par ligne)}**: Optionen, Ton, Steuerung.",
-   "Leg ein **{N:Panneau}** pro Tab hin (gleiche Kategorie) mit den Namen **p_optionen**, **p_ton**, **p_steuerung**.",
+   "Leg ein **{N:Panneau}** pro Reiter hin (gleiche Kategorie) mit den Namen **p_optionen**, **p_ton**, **p_steuerung**.",
    "Leg deine Knöpfe und Texte in ihr Feld: In der Objektliste des linken Felds drückst du lange auf das Objekt und ziehst es dann auf das Feld (es wird sein Kind).",
-   "In den **{N:Réglages et style…}** der Tabs → **{N:Le panneau de chaque onglet (un nom d'objet par ligne, dans le même ordre)}**: p_optionen, p_ton, p_steuerung.",
-   "Im Spiel zeigt ein Tippen auf einen Tab sein Feld und versteckt die anderen. Du musst keinen Knoten hinzufügen."]]]],
+   "In den **{N:Réglages et style…}** der Reiter → **{N:Le panneau de chaque onglet (un nom d'objet par ligne, dans le même ordre)}**: p_optionen, p_ton, p_steuerung.",
+   "Im Spiel zeigt ein Tippen auf einen Reiter sein Feld und versteckt die anderen. Du musst keinen Knoten hinzufügen."]]]],
 
   ["h2", "Wie mache ich ein Kästchen zum Ankreuzen oder eine Einzelauswahl?", "case-a-cocher-choix-unique"],
   ["bloc", [["ul", [
@@ -84,7 +84,7 @@ T = {
   ["bloc", [["ul", [
    "Der Knoten **{N:Activer / désactiver un élément}**: Objekt **kaufen**, Das Element wird **{N:Désactiver (grisé)}**. **{N:Activer}** macht es wieder benutzbar, **{N:L'inverse de maintenant}** schaltet es um.",
    "Beispiel: **{N:Quand Variable Change}** (**muenzen**) → **{N:Si une variable…}** (**muenzen** ist kleiner als **10**) → Wahr: ausschalten; Falsch: einschalten.",
-   "Grau von Anfang an: **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. Ein **{N:Bouton avec texte}** kann auch ein **{N:Image quand il est désactivé}** haben.",
+   "Grau von Anfang an: **{N:Réglages et style…}** → **{N:Désactivé (grisé, ne réagit pas)}**. Eine **{N:Bouton avec texte}** kann auch ein eigenes Bild dafür haben: **{N:Image quand il est désactivé}**.",
    "Achtung: Wenn er grau ist, spielt er sein Geräusch und seine Vibration nicht mehr, aber **{N:Au Clic sur Objet}** startet trotzdem. Lass die Prüfung der Münzen in der Klick-Kette."]]]],
 
   ["h2", "Wie zeige ich ein Meldungsfenster (Warnung)? Und für Ja / Nein?", "fenetre-alerte"],

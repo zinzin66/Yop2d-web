@@ -19,7 +19,7 @@ T = {
    "Stell **{N:Colonnes}** und **{N:Lignes}** ein: Yop2D schlägt schon eine Zahl vor. Leere Kästchen werden übersprungen.",
    "Wähle **{N:Une animation par ligne}** (Yop2D schlägt Namen wie walk_down, walk_left vor; tippe auf ✎, um sie zu ändern) oder **{N:Choisir les images à la main}** (tippe die Kästchen der Reihe nach an).",
    "Tippe auf den Knopf **Erstellen…** (die Anzahl der Animationen steht darauf): Die Animationen erscheinen in **{N:Animations}** und im Knoten **{N:Jouer l'animation}**.",
-   "Auch so: Feld **{N:RESSOURCES}**, Tab **{N:Fichiers}**, tippe auf das Bild → **{N:Découper en animations}**."]]]],
+   "Auch so: Feld **{N:RESSOURCES}**, Reiter **{N:Fichiers}**, tippe auf das Bild → **{N:Découper en animations}**."]]]],
   ["h2", "Wie benenne ich Animationen, damit sie von selbst abgespielt werden?", "noms-animations"],
   ["bloc", [["ul", [
    "Mit **{N:Personnage de plateforme}**: Schreib **idle**, **walk**, **jump**, **climb** oder **crouch** in den Namen (die französischen Wörter repos, marche, saut, grimpe, accroupi gehen auch).",
@@ -65,7 +65,7 @@ T = {
   ["bloc", [["ul", [
    "Pack das Level (.tmx oder .tmj) und seine Kachelbilder in eine **.zip**-Datei.",
    "In einer 2D-Szene: **{N:Objet}** → **{N:Fichiers}** → **{N:Niveau Tiled}**, dann wähle die Zip-Datei.",
-   "Jede Kachelebene wird zu einem **{N:Décor en tuiles}**. Kacheln mit der Eigenschaft „solid“ oder „collision“ werden fest. Objektebenen werden zu Zonen, mit ihrem Typ als Tag."]]]],
+   "Jede Kachelebene wird zu einer **{N:Décor en tuiles}**. Kacheln mit der Eigenschaft „solid“ oder „collision“ werden fest. Objektebenen werden zu Zonen, mit ihrem Typ als Tag."]]]],
   ["h2", "Wie lasse ich ein Objekt in Schritten bewegen (Bewegung)?", "mouvement-etapes"],
   ["bloc", [["ol", [
    "Tippe auf **{N:Objet}** → **{N:Outils}** → **{N:Créer un mouvement}** und wähle dann das **{N:Objet de la scène}**, das sich bewegen soll.",

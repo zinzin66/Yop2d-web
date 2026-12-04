@@ -39,7 +39,7 @@ T = {
    "Tippe auf **{N:Enregistrer}** und gib ihm einen Namen: Das Geräusch kommt zu den Geräuschen des Projekts. Spiel es mit **{N:Jouer un son}** ab (siehe [Ein Geräusch bei Berührung](guide:faire-bruitage))."]]]],
   ["h2", "Wie mache ich ein Geräusch, das aus der Nähe lauter wird?", "son-plus-fort-de-pres"],
   ["bloc", [["ul", [
-   "**In 3D**, ein Geräusch in Schleife (Wasserfall, Lagerfeuer): Tippe auf das Objekt, dann im Inspektor, Teil **{N:SON AUTOUR DE LUI}**, wähle ein **{N:Son en boucle}** und stell **{N:S'entend jusqu'à (mètres)}** ein.",
+   "**In 3D**, ein Geräusch in Schleife (Wasserfall, Lagerfeuer): Tippe auf das Objekt, dann im Inspektor, Teil **{N:SON AUTOUR DE LUI}**, wähle bei **{N:Son en boucle}** ein Geräusch und stell **{N:S'entend jusqu'à (mètres)}** ein.",
    "**In 3D**, ein Geräusch, das einmal spielt (eine ferne Explosion, eine knarrende Tür): Knoten **{N:Jouer un son à cet endroit (3D)}**. Es ist lauter, wenn die Kamera nah ist.",
    "**In 2D** kann Yop2D Next das noch nicht von selbst: Stell einfach die Lautstärke des Knotens **{N:Jouer un son}** ein (leiser für ein fernes Geräusch)."]]]],
   ["h2", "Wie füge ich ein Video in mein Spiel ein?", "mettre-video"],

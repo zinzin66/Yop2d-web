@@ -8,7 +8,7 @@ T = {
   ["tip", "Ein Wort, das du nicht verstehst? Schau in [Die Wörter von Yop2D](guide:glossaire)."],
   ["h2", "Wie baue ich eine Leiter?", "echelle"],
   ["bloc", [["ol", [
-    "Leg die Leiter hin (ein Bild oder ein **{N:Carré}**). Tippe darauf und dann auf **{N:⚙ Comportement de l'objet}**: Lass **{N:Décor}** stehen und hak **{N:Une échelle}** an, im Teil **{N:③ IL EST AUSSI… (plusieurs choix)}**.",
+    "Leg die Leiter hin (ein Bild oder ein **{N:Carré}**). Tippe darauf und dann auf **{N:⚙ Comportement de l'objet}**: Lass **{N:Décor}** gewählt und hak **{N:Une échelle}** an, im Teil **{N:③ IL EST AUSSI… (plusieurs choix)}**.",
     "Dein Held muss eine **{N:Personnage de plateforme}** sein, mit **{N:Peut grimper aux échelles}** auf **{N:oui}** (das ist am Anfang schon so).",
     "Im Spiel: Stell den Helden vor die Leiter und drück den Joystick nach oben oder unten. Mit Knöpfen: **{N:Bouton haut}** und **{N:Bouton bas}**.",
     "Um die Leiter loszulassen: Spring, oder drück den Joystick zur Seite. Die Animation **{N:Sur l'échelle}** läuft von selbst, wenn deine Figur eine hat (ein Name mit „climb“ oder „grimpe“)."]]]],
@@ -61,14 +61,14 @@ T = {
     "Dann ändern deine Knoten die Variable: im Schlamm **{N:Modifier Variable}** energie = 50; mit einem Bonus 150. Siehe [Eine Variable anlegen und benutzen](guide:faire-variable)."]]]],
   ["h2", "Wofür ist „{N:Emporte ce qui est posé dessus}“ da?", "emporte"],
   ["bloc", [["ul", [
-    "Für einen **{N:Sol / mur}**, den du selbst bewegst: Der Held, der darauf steht, fährt mit, statt stehen zu bleiben und herunterzufallen.",
+    "Für ein Objekt **{N:Sol / mur}**, das du selbst bewegst: Der Held, der darauf steht, fährt mit, statt stehen zu bleiben und herunterzufallen.",
     "Wo: **{N:Sol / mur}**, dann hak **{N:Emporte ce qui est posé dessus}** an.",
     "Beweg diesen Boden mit **{N:Jouer le mouvement (étapes)}** (Werkzeug **{N:Créer un mouvement}**) oder **{N:Suivre le parcours}** (Werkzeug **{N:Créer un parcours}**).",
     "Einfacher: **{N:Ascenseur (va et vient)}** bewegt sich von selbst und trägt schon mit, was darauf steht."]]]],
   ["h2", "Wie ändere ich das Verhalten während des Spiels?", "changer-en-jeu"],
   ["bloc", [["ul", [
     "Mit dem Knoten **{N:Changer le comportement}** (Kategorie **{N:Mouvements & IA}**).",
-    "Er ändert **{N:Comment il bouge}** (von **{N:Décor}** bis **{N:Glissé avec le doigt}**), die **{N:Vitesse}**, die **{N:Hauteur de saut}**, die Leiter und **{N:Ramassable}**. **{N:(ne pas changer)}** lässt den Wert, wie er ist.",
+    "Er ändert **{N:Comment il bouge}** (von **{N:Décor}** bis **{N:Glissé avec le doigt}**), das **{N:Vitesse}**, die **{N:Hauteur de saut}**, die Leiter und **{N:Ramassable}**. **{N:(ne pas changer)}** lässt den Wert, wie er ist.",
     "Beispiel: Der Spieler zieht an einem Hebel → die Kiste wechselt zu **{N:Tombe et rebondit}** und fällt herunter.",
     "Er ändert nicht die **{N:Commandes}** und bietet weder **{N:Ascenseur (va et vient)}** noch **{N:Physique réaliste}** an. Für eine Geschwindigkeit, die sich sanft ändert: **{N:La vitesse suit une variable (en %)}** (siehe oben)."]]]],
   ["h2", "Wofür sind die Richtungen da (4, Iso-Ansicht, links / rechts)?", "directions"],
