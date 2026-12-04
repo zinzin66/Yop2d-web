@@ -17,6 +17,10 @@ mène à une page itch.io avec tous les packs (gratuits et payants).
       "vignette": "foret.png",             // image 16:9 (ex. 480 x 270) posée dans ce dossier packs_itch/
       "lien": "https://VOTRE-NOM.itch.io/foret"
     }
+    // PACK DU SITE (04/12/2026) : ajouter "zip": "<id>-<empreinte>.zip" (posé dans ce dossier), "taille" (octets), "id_pack"
+    // (dossier de Mes packs = nom du pack sans accents, ex. "village_medieval") et "version" : Yop2D Next montre alors
+    // « Télécharger » et installe le pack tout seul (« Ouvrir » s'il est déjà là, « Mettre à jour » si la version augmente).
+    // "lien" = l'adresse du zip : les anciens essais de Next l'ouvrent dans le navigateur, puis « Charger mon pack ».
   ]
 }
 ```
@@ -40,3 +44,8 @@ Dans le zip, Yop2D range tout seul selon le type de fichier et quelques noms de 
 | `.glb`, `.gltf` | Modèle 3D | modèles 3D du projet |
 
 Conseils : noms de fichiers sans espaces ni accents ; une animation = un dossier ; mettre la licence dans `Licence.txt`.
+
+## Packs 3D du site (04/12/2026)
+`python3 outils/creer_packs_quaternius.py <dossier des kits dézippés> <sortie> --site` : Village médiéval, Nature stylisée,
+Objets médiévaux (Quaternius, CC0). Modèles `.glb` autonomes (couleurs seules, 512 px) rangés par dossier (Murs, Toits…) :
+dans Yop2D Next, chaque pack 3D installé est un onglet de la fenêtre « Modèles 3D » d'une scène 3D.
