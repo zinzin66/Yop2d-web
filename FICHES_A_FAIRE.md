@@ -15,6 +15,8 @@ generer_comment_faire.py, generer_llms_full.py, generer_aide_next.py), en 10 lan
   chemin dans un labyrinthe ? » (#ennemi-labyrinthe) : ajouter une phrase « En 3D : les murs et les objets solides
   bloquent le chemin ; un sol, une route ou un objet traversable ne le bloque pas. » + entrée possible dans
   `depannage` (« Mon ennemi 3D ne bouge pas / ne trouve pas son chemin »). Attendre que l'essai 320 soit sorti.
+  Essai 322 (04/12/2026) : un objet SOLIDE qui suit lui-même un chemin (ex. une voiture rivale) ne bloque plus le chemin des autres ;
+  on peut donc faire des concurrents solides (on ne passe pas à travers). Phrase à ajouter au même endroit.
 
 - [ ] **Packs 3D de la Bibliothèque** (04/12/2026) : aucune fiche ne parle encore des 4 packs 3D à télécharger
   (Village médiéval, Nature stylisée, Objets médiévaux, et le nouveau pack **Course** : piste, voitures, moto, stands).
