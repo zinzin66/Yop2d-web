@@ -1,6 +1,6 @@
 T = {
  "titre_page": "Fragen zu Export, Teilen und Spieleinstellungen | Yop2D Next",
- "description": "Auf Google Play veröffentlichen, Spiele im Hochformat, schwarze Balken, Auflösung, ein Projekt teilen, Versionsnummer, dein Spiel verkaufen: Antworten für Yop2D Next.",
+ "description": "Auf Google Play veröffentlichen, Spiele im Hochformat, schwarze Balken, Auflösung, Projekt teilen, Versionsnummer, Spiel verkaufen: die Antworten für Yop2D Next.",
  "h1": "Fragen zu Export, Teilen und Spieleinstellungen",
  "carte": ["Export, Teilen und Spieleinstellungen", "Google Play, Hochformat, schwarze Balken, Version…"],
  "blocs": [
