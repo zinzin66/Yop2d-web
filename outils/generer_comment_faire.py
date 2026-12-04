@@ -187,6 +187,18 @@ FICHES = [
     ("faire-tableau-produits", "donnees", "📋",
      {"fr": "Tableau de données · 8 nœuds", "en": "Data table · 8 nodes", "es": "Tabla de datos · 8 nodos", "de": "Datentabelle · 8 Knoten", "it": "Tabella dati · 8 nodi", "pt": "Tabela de dados · 8 nós", "ru": "Таблица данных · 8 узлов", "zh": "数据表 · 8 个节点", "ja": "データ表 · ノード8つ", "ar": "جدول بيانات · 8 عقد"},
      "tableau tableaux données liste produits magasin boutique inventaire prix stock simulation array arrays list table data products shop store inventory price tabla datos lista productos tienda precio tabelle daten liste produkte laden preis tabella dati lista prodotti negozio prezzo tabela dados lista produtos loja preço таблица данные список товары магазин цена 数据表 数组 列表 商品 商店 价格 库存 データ表 配列 リスト 商品 お店 値段 在庫 جدول بيانات قائمة منتجات متجر سعر مخزون"),
+    ("faire-plusieurs-objets", "interface", "🔲",
+     {"fr": "Choisir · aucun nœud", "en": "Choose · no node", "es": "Elegir · ningún nodo", "de": "Wählen · kein Knoten", "it": "Scegli · nessun nodo", "pt": "Escolher · nenhum nó", "ru": "Выбрать · без узлов", "zh": "选择 · 无需节点", "ja": "選ぶ · ノードなし", "ar": "اختيار · بلا عقد"},
+     "plusieurs objets groupe sélection multiple choisir cadre déplacer ensemble copier dupliquer several objects group multiple selection select move together copy duplicate varios objetos grupo selección mover juntos mehrere objekte gruppe auswahl zusammen verschieben più oggetti gruppo selezione spostare insieme vários objetos grupo seleção mover juntos несколько объектов группа выделение переместить вместе 多个对象 一组 多选 一起移动 複数 オブジェクト まとめて 選択 移動 عدة كائنات مجموعة تحديد نقل معا"),
+    ("faire-variable", "donnees", "🔢",
+     {"fr": "Variable · 3 nœuds", "en": "Variable · 3 nodes", "es": "Variable · 3 nodos", "de": "Variable · 3 Knoten", "it": "Variabile · 3 nodi", "pt": "Variável · 3 nós", "ru": "Переменная · 3 узла", "zh": "变量 · 3 个节点", "ja": "変数 · ノード3つ", "ar": "المتغير · 3 عقد"},
+     "variable variables créer score vies argent nombre compteur valeur create lives money number counter value crear vidas dinero número contador erstellen leben geld zahl zähler creare vite soldi numero contatore criar vidas dinheiro número contador переменная создать счёт жизни деньги число 变量 创建 分数 生命 金钱 数字 変数 作る スコア ライフ お金 متغير إنشاء نقاط أرواح مال رقم"),
+    ("faire-sur-quoi", "interface", "🎯",
+     {"fr": "Réglages · 3 nœuds", "en": "Settings · 3 nodes", "es": "Ajustes · 3 nodos", "de": "Einstellungen · 3 Knoten", "it": "Impostazioni · 3 nodi", "pt": "Configurações · 3 nós", "ru": "Настройки · 3 узла", "zh": "设置 · 3 个节点", "ja": "設定 · ノード3つ", "ar": "الإعدادات · 3 عقد"},
+     "sur quoi objet visé cible objet impliqué objet touché tag réglage nœud on what target involved object touched object node setting sobre qué objetivo objeto implicado worauf ziel beteiligtes objekt su cosa bersaglio oggetto coinvolto sobre o quê alvo objeto envolvido на что цель задействованный объект 作用对象 目标 相关对象 対象 関係するオブジェクト على ماذا الهدف الكائن المعني"),
+    ("faire-choisir-comportement", "objets", "⚙️",
+     {"fr": "Comportement · aucun nœud", "en": "Behaviour · no node", "es": "Comportamiento · ningún nodo", "de": "Verhalten · kein Knoten", "it": "Comportamento · nessun nodo", "pt": "Comportamento · nenhum nó", "ru": "Поведение · без узлов", "zh": "行为 · 无需节点", "ja": "ふるまい · ノードなし", "ar": "السلوك · بلا عقد"},
+     "comportement choisir décor sol mur plateforme patrouille ascenseur physique vu de dessus behaviour behavior choose decor ground wall platform patrol lift physics top-down comportamiento elegir suelo pared plataforma patrulla ascensor física verhalten wählen boden wand plattform aufzug physik comportamento scegliere suolo muro piattaforma ascensore fisica comportamento escolher chão parede plataforma elevador física поведение выбрать пол стена платформа лифт физика 行为 选择 地面 墙 平台 巡逻 电梯 物理 動き方 選ぶ 地面 壁 足場 エレベーター 物理 سلوك اختيار أرض جدار منصة مصعد فيزياء"),
 ]
 
 BIENTOT = []   # (thème, icône, {langue: titre}) : fiche annoncée seulement
@@ -265,6 +277,15 @@ footer{color:var(--gris);font-size:14px;text-align:center;padding:20px 16px;bord
 """
 
 
+def plus_aides(langue):
+    """liens du haut vers « Où trouver… ? » et « Quelle différence… ? » (04/12/2026) : titre = carte de la page dans la langue"""
+    r = ""
+    for gid, ic in [("ou-trouver", "🔎"), ("differences", "⚖")]:
+        f = os.path.join(RACINE, "guides", "source", gid, langue + ".json")
+        if os.path.exists(f): r += f' · <a href="{gid}.html">{ic} {html.escape(json.load(open(f, encoding="utf-8"))["carte"][0])}</a>'
+    return r
+
+
 def lien_fiche(fiche, langue):
     return f"{fiche}.html"
 
@@ -315,7 +336,7 @@ q.addEventListener('input',maj);chips.forEach(b=>b.addEventListener('click',()=>
 </head>
 <body>
 <header><div class="w">
-<a href="{accueil}">{"→" if langue == "ar" else "←"} Yop2D</a> · <a href="index.html">{ui["guides"]}</a> · <a href="glossaire.html">📖 {html.escape(AIDES[langue][0])}</a> · <a href="depannage.html">🛠 {html.escape(AIDES[langue][1])}</a>
+<a href="{accueil}">{"→" if langue == "ar" else "←"} Yop2D</a> · <a href="index.html">{ui["guides"]}</a> · <a href="glossaire.html">📖 {html.escape(AIDES[langue][0])}</a> · <a href="depannage.html">🛠 {html.escape(AIDES[langue][1])}</a>{plus_aides(langue)}
 <h1>{html.escape(ui["titre"])}</h1>
 <p class="sous">{html.escape(ui["sous"])}</p>
 <input id="q" class="cherche" type="search" placeholder="{html.escape(ui["cherche"])}" autocomplete="off" aria-label="{html.escape(ui["cherche"])}">

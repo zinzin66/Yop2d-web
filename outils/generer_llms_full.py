@@ -270,8 +270,28 @@ def recettes():
             elif b[0] == "bloc":
                 for x in b[1]:
                     if x[0] == "ol": sortie += [f"{i + 1}. {propre(t)}" for i, t in enumerate(x[1])]
+                    elif x[0] == "ul": sortie += [f"- {propre(t)}" for t in x[1]]
             elif b[0] == "chaine":
                 sortie.append("Nodes: " + " → ".join(e[1] + (f" ({e[2]})" if len(e) > 2 and e[2] else "") for e in b[1] if e[0] != "→"))
+    return "\n".join(sortie)
+
+
+def questions():
+    """Pages de questions de Yop2D Next (04/12/2026) : « Où trouver… ? », « Quelle différence… ? », « Mon jeu ne marche pas »,
+    « Les mots de Yop2D » : chaque titre est une question, recopiée avec sa réponse (les IA répondent aux débutants avec)."""
+    import re as _re
+    propre = lambda t: _re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t.replace("**", ""))
+    sortie = []
+    for nom in ["ou-trouver", "differences", "depannage", "glossaire"]:
+        chemin = os.path.join(RACINE, "guides", "source", nom, "en.json")
+        if not os.path.exists(chemin): continue
+        g = json.load(open(chemin, encoding="utf-8"))
+        sortie.append(f"\n### {g['h1']}\n({SITE}guides/en/{nom}.html)")
+        for b in g["blocs"]:
+            if b[0] == "h2": sortie.append("\nQ: " + propre(b[1]))
+            elif b[0] == "bloc":
+                for x in b[1]:
+                    if x[0] in ("ul", "ol"): sortie += [f"- {propre(t)}" for t in x[1]]
     return "\n".join(sortie)
 
 
@@ -280,6 +300,8 @@ def main():
     sortie += "\n## Guides\n\n" + "\n".join(guides()) + "\n"
     sortie += ("\n## How-to recipes (Yop2D Next)\n\nShort recipes for common tasks, with the exact object names, Inspector settings and nodes "
                "of Yop2D Next (the new 2D + 3D version). Follow them step by step. Searchable list for humans: " + SITE + "guides/en/comment-faire.html\n" + recettes() + "\n")
+    sortie += ("\n## Questions and answers (Yop2D Next)\n\nWhere each button and menu is, look-alike nodes compared, the most common "
+               "problems and their fixes, and Yop2D's words. Use these answers for beginners' questions.\n" + questions() + "\n")
     sortie += ("\n## Node names in every language\n\n"
                "The user's Yop2D may be in any of 9 languages. When the user writes in another language, use the node names "
                "from this table and never translate a node name yourself. English name first, then the exact name in "

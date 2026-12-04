@@ -423,3 +423,13 @@ les fichiers locaux, puis envoyer des captures à l'utilisateur.
   stock : Au Clic sur Objet # produit → Ajouter à Variable (variable du jeu « stock » créée avec Nouvelle variable…, l'objet impliqué). Recette
   jouée dans Next (test Godot temporaire). Nouveau thème « donnees » (📊 Données) dans generer_comment_faire.py ; fin de GUIDES ; sitemap ;
   llms-full.txt. 2 remarques notées dans A_FAIRE.md de Next (noms de copies identiques, colonnes absentes du choix de variable).
+- 04/12/2026 : PROPOSITION_FICHES.md (275 fiches proposées, inventaire, défauts vus dans Next ; l'utilisateur : « il faut tout faire, commence par le plus pertinent »).
+  LOT 1 FAIT par `outils/fiches_next/construire8.py` (textes8.py fr/en + textes8_<langue>.py ; `{N:texte français}` = nom exact de Next lu
+  AUTOMATIQUEMENT dans donnees/textes/<langue>.json de Next et dans aide/noeuds/<langue>/ du site ; un nom inconnu arrête le script ;
+  « Blueprint » gardé tel quel) : pages `ou-trouver` (« Où trouver… ? », 13 questions) et `differences` (« Quelle différence entre… ? »,
+  4 comparaisons), 5 problèmes de plus dans `depannage` (ajoutés à la fin par construire8, sans toucher textes5), fiches
+  faire-plusieurs-objets, faire-variable, faire-sur-quoi, faire-choisir-comportement. generer_comment_faire.py : liens du haut 🔎 / ⚖
+  (`plus_aides`). generer_llms_full.py : listes « ul » des fiches recopiées + section « Questions and answers (Yop2D Next) ».
+  generer_guides.py se lance avec un clone du moteur à la branche `claude/engine-html-export-compat-wzk0ms` (sparse : app/src/main/assets suffit).
+  Suite : lots 2 et 3 de PROPOSITION_FICHES.md (partie « 0. Suivi » tenue à jour).
+

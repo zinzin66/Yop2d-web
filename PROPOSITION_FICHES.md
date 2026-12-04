@@ -16,6 +16,27 @@ Les noms entre « » sont ceux de Yop2D Next (lus dans ses fichiers de textes et
 
 ---
 
+## 0. Suivi (ce qui est écrit)
+
+**Lot 1, écrit le 04/12/2026** (10 langues, bandeau « Pour Yop2D Next », recettes et questions dans `llms-full.txt`) :
+
+| Page | Fiches de cette liste qu'elle couvre |
+|---|---|
+| `ou-trouver` « Où trouver… ? Les boutons de Yop2D » (13 questions) | I-1, I-2, I-3, I-4, I-5, I-6, I-9, I-10, I-12, I-13, I-19, I-20, I-21, I-28, B-21, C-1, DC-3 |
+| `differences` « Quelle différence entre… ? » (4 comparaisons) | Q-1, Q-7, Q-8, Q-10 |
+| `depannage` (5 problèmes ajoutés + 1 ligne) | D-1, D-2, D-3, D-13, DC-2 (+ « Jouer lance la scène ouverte ») |
+| `faire-plusieurs-objets` | DC-1 |
+| `faire-variable` | V-1, V-3 |
+| `faire-sur-quoi` « À quoi sert « Sur quoi ? » » | B-4, B-5 |
+| `faire-choisir-comportement` | C-2 |
+
+Déjà couvert avant : D-7 (« Le texte affiche « score » », dans `depannage`), B-1 (glossaire + guide « Comprendre les nœuds » de Next).
+Méthode pour les lots suivants : `outils/fiches_next/construire8.py` (noms de Next lus automatiquement dans les 10 langues ;
+un nom inconnu arrête le script). Questions courtes « Où… ? », « Pourquoi… ? », « Quelle différence… ? » = une entrée de plus
+dans les pages `ou-trouver`, `depannage`, `differences` ; « Comment faire ? » = une fiche.
+
+---
+
 ## 1. Ce qui existe déjà (inventaire)
 
 | Sorte d'aide | Combien | Détail |
@@ -95,7 +116,7 @@ défilement, inventaire…), la **physique**, le **tour par tour**, et les **dif
 | B-5 | C'est quoi « l'objet impliqué » ? | L'objet touché ou cliqué par l'événement (la pièce ramassée, l'ennemi touché). | M | Sert | 1 |
 | B-6 | Comment ranger un Blueprint en désordre ? | Bouton « Ranger » (« Annuler » pour revenir comme avant). | D | Faire | 2 |
 | B-7 | Comment copier des nœuds d'une scène à l'autre ? | « Choisir » les nœuds, « Copier », changer de scène avec « Scène : ▾ », « Coller ». | M | Faire | 2 |
-| B-8 | Comment désactiver un nœud sans l'effacer ? | Menu du nœud → « Désactiver (grisé) ». | M | Faire | 2 |
+| B-8 | ~~Comment désactiver un nœud sans l'effacer ?~~ | **Retirée** : vérifié le 04/12, Next ne sait pas désactiver un nœud (« Désactiver (grisé) » sert aux éléments d'interface). Voir « Défauts vus ». | — | — | — |
 | B-9 | À quoi sert un post-it dans le Blueprint ? | Écrire une note pour soi à côté des nœuds. | D | Sert | 3 |
 | B-10 | Comment créer mon propre nœud ? | « Créer mon nœud… » : des nœuds rangés sous un nom, rangés dans « MES NŒUDS », lancés par « Lancer un de mes nœuds ». | A | Faire | 2 |
 | B-11 | C'est quoi les fils verts (valeurs) ? | « Brancher une valeur » : un nombre calculé (« Valeur d'un objet », « Calcul », « Distance entre 2 objets »…) remplace un réglage. | A | Sert | 2 |
@@ -150,7 +171,7 @@ défilement, inventaire…), la **physique**, le **tour par tour**, et les **dif
 | C-4 | Comment faire une plateforme qu'on traverse par dessous ? | ⚙ → « Traversable par dessous ». | D | Faire | 1 |
 | C-5 | Comment faire un ascenseur ? | ⚙ → « Ascenseur (va et vient) » : « Il part vers », « Distance », « Pause à chaque bout », « Quand on monte dessus ». | D | Faire | 2 |
 | C-6 | Comment rendre un objet ramassable ? | ⚙ → « Ramassable ». | D | Faire | 1 |
-| C-7 | Comment jouer en penchant le téléphone ? | ⚙ → « Commandes » → « Incliner » (ou « Bille : roule quand on penche le téléphone »). | M | Faire | 2 |
+| C-7 | Comment jouer en penchant le téléphone ? | **À revoir** : vérifié le 04/12, la fenêtre ⚙ de Next ne propose que Joystick / Boutons / Aucune (pas « Incliner » ni « Bille ») ; passer par les nœuds de l'inclinaison. | M | Faire | 3 |
 | C-8 | Comment déplacer le héros avec des boutons au lieu du joystick ? | ⚙ → « Commandes » → « Boutons » (Bouton gauche / droite / haut / bas, « Bouton pour sauter »). | D | Faire | 1 |
 | C-9 | À quoi sert « Zone de contact » (« Où il se cogne ») ? | « Sur mesure » : un rectangle plus petit que l'image pour que le héros ne se cogne pas avec ses cheveux. | M | Sert | 1 |
 | C-10 | Comment choisir les animations jouées toutes seules ? | ⚙ → « ANIMATIONS JOUÉES TOUTES SEULES » : repos, marche, saut, grimpe, accroupi. | M | Faire | 1 |
@@ -439,3 +460,5 @@ Les fiches « Comment faire ? » restent une page chacune.
 9. **Caméra 3D sans héros** : les réglages « CAMÉRA DU HÉROS » ne font rien sans héros ; le message existe dans « Réglages de la scène 3D », mais une ligne grise sous ces choix aiderait.
 10. **Le bouton d'ajout s'appelle « Objet »**, mais il ouvre aussi « Fichiers » et « Outils » (Créer une musique, Tableaux de données…) : un débutant qui cherche la musique ne pense pas à toucher « Objet ».
 11. **Faute d'accent** : le décor en tuiles s'appelle « Decor » (sans accent) dans le nom donné à l'objet (`nom_sorte` de projet.gd), alors que la fenêtre d'ajout dit « Décor en tuiles ».
+12. **On ne peut pas désactiver un nœud** pour essayer sans lui (il faut le débrancher ou le supprimer). Une option « Désactiver » dans le menu d'un nœud aiderait à chercher une panne.
+13. **Textes « Incliner » et « Bille : roule quand on penche le téléphone »** présents dans `textes_comportement.gd`, mais absents de la fenêtre ⚙ Comportement de Next (choix : Joystick / Boutons / Aucune ; 9 comportements sans « Bille ») : oubli lors du passage à Next, ou retiré exprès ?
