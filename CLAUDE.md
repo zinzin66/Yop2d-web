@@ -109,6 +109,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   (retirée de source.json) : course 3D, 3 tours contre 3 rivales ; piste / voitures / sons = Starter Kit Racing de Kenney (CC0), décors = les 3 packs
   Quaternius ; fabriqué par outils/creer_grand_prix.gd de Next (argument : les zips de packs_itch/ dézippés). Fiche questions-3d : nom écrit en clair
   dans chaque langue (pas de {N:…} : le nom d'un exemple n'est pas dans les textes de Next).
+  04/12/2026 (soir) : Grand Prix refait (`essai_min` 322) : rivales solides chacune dans sa file, scène allégée (192 000 triangles au lieu de
+  344 000 : plantage « Cannot allocate descriptor sets » sur un Galaxy A25 à l'ouverture, jauge à 87 % ; en qualité Bas ça marchait).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
@@ -348,6 +350,7 @@ les fichiers locaux, puis envoyer des captures à l'utilisateur.
 
 ## Reste à faire
 - FAIT (15/11/2026, demande de l'utilisateur du 09/11) : formulations positives sur le TÉLÉPHONE (« tout fonctionne au doigt, sur téléphone comme sur tablette ; la tablette est simplement plus confortable ») : accueil 10 langues (bloc vitrine « Sur tablette et téléphone » + FAQ « Sur quels appareils »), llms.txt et llms-full.txt (consigne aux IA : ne jamais dire que Yop2D est inadapté au téléphone), README.md de ce dépôt et du dépôt public zinzin66/yop2d. RÈGLE pour tout nouveau texte : ne jamais présenter le téléphone comme une limite.
+- **`FICHES_A_FAIRE.md`** (04/12/2026, demande de l'utilisateur) : changements de Yop2D Next qui demandent une fiche d'aide (les changements internes du moteur n'y vont pas). À compléter à chaque changement visible du moteur ; cocher quand la fiche est écrite.
 - **`DEFAUTS.md`** (04/12/2026) : liste unique des 85 défauts trouvés en écrivant les fiches (D1…D85, site / aides / Next, priorités ★). L'utilisateur dit « corrige D12 » : corriger, cocher la case avec la date, et mettre à jour la fiche d'aide qui en parle.
 - **Deux fichiers à la racine du dépôt à lire en premier** : `SORTIE.md` (liste unique des gestes à faire le jour de la publication de la prochaine version du moteur : générateurs, compteurs, exemples, Android 8+, PostHog, décisions) et `DEMANDES.md` (demandes des utilisateurs : ouvertes, en cours, faites ; modèle Pong, notes dans la scène, jeu de combat, règles pour « Vérifier mon jeu »…). Ils remplacent la liste « à la sortie » éparpillée plus bas.
 - EN ATTENTE (09/10/2026) : réponse d'un joueur sur des objets « pas collés aux bords de l'écran » (bandes noires quand
