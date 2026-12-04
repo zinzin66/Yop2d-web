@@ -41,7 +41,7 @@ T["fr"] = {
    "**{N:Menu}** → **{N:Créer le jeu}** → choisis APK, Google Play ou jeu web : la case **{N:Numéro de version du jeu}** est dans la fenêtre qui s'ouvre.",
    "La première fois : 1.0. Puis monte-le à chaque nouvelle version : 1.1, 1.2…",
    "APK : Android sait alors que c'est une mise à jour et l'installe par-dessus l'ancienne. Google Play refuse deux envois avec le même numéro."]]]],
-  ["h2", "À quoi sert « Garder l'écran allumé pendant le jeu » ?", "ecran-allume"],
+  ["h2", "À quoi sert « {N:Garder l'écran allumé pendant le jeu} » ?", "ecran-allume"],
   ["bloc", [["ul", [
    "Ce réglage est dans la fenêtre de **{N:Créer le jeu}** (APK, Google Play, jeu web). Il est coché au départ.",
    "Coché : l'écran du joueur ne s'éteint pas pendant la partie, même s'il ne touche pas l'écran (histoire à lire, minuteur, jeu où l'on regarde).",
@@ -51,12 +51,12 @@ T["fr"] = {
    "Yop2D est gratuit, sans publicité. Les jeux que tu crées sont **à toi** : tu peux les donner ou les vendre.",
    "Il n'y a **aucun logo ni filigrane** Yop2D dans tes jeux. Seule exception : si tu ne choisis pas d'**{N:Icône du jeu}**, l'application prend l'icône de Yop2D ; choisis la tienne avec **{N:Choisir l'icône du jeu…}**.",
    "Les images, sons et musiques de la **{N:Bibliothèque Yop2D}** peuvent être utilisés dans tes jeux. Ceux que tu importes doivent être à toi ou libres de droits."]]]],
-  ["h2", "À quoi sert « Cadence du jeu » ?", "cadence"],
+  ["h2", "À quoi sert « {N:Cadence du jeu (pas par seconde)} » ?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}** : combien de fois par seconde le jeu fait avancer les objets.",
    "**60** (le réglage de départ) : le jeu va à la même vitesse sur tous les écrans. **Garde 60.**",
    "**{N:Auto}** suit l'écran : le jeu va plus vite sur un écran rapide (90 ou 120 Hz). 30 le rend plus lent ; 90 et 120, plus rapide."]]]],
-  ["h2", "À quoi sert « Prévenir le joueur si son appareil a du mal » ?", "appareil-lent"],
+  ["h2", "À quoi sert « {N:Prévenir le joueur si son appareil a du mal} » ?", "appareil-lent"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}** : la case **{N:Prévenir le joueur si son appareil a du mal}** (cochée au départ). Elle sert aussi pour les jeux 2D.",
    "Dans le jeu créé, si le jeu reste vraiment trop lent sur le téléphone du joueur (pendant 8 secondes), un petit message poli lui conseille, **une seule fois**, de fermer les autres applications.",
@@ -105,7 +105,7 @@ T["en"] = {
    "**{N:Menu}** → **{N:Créer le jeu}** → choose APK, Google Play or web game: the **{N:Numéro de version du jeu}** box is in the window that opens.",
    "The first time: 1.0. Then raise it with each new version: 1.1, 1.2…",
    "APK: Android then knows it is an update and installs it over the old one. Google Play refuses two uploads with the same number."]]]],
-  ["h2", "What is “Keep the screen on while playing” for?", "ecran-allume"],
+  ["h2", "What is “{N:Garder l'écran allumé pendant le jeu}” for?", "ecran-allume"],
   ["bloc", [["ul", [
    "This setting is in the **{N:Créer le jeu}** window (APK, Google Play, web game). It is ticked at the start.",
    "Ticked: the player's screen doesn't turn off during the game, even if they don't touch it (a story to read, a timer, a game you watch).",
@@ -115,12 +115,12 @@ T["en"] = {
    "Yop2D is free, with no ads. The games you make are **yours**: you can give them away or sell them.",
    "There is **no Yop2D logo or watermark** in your games. Only exception: if you don't choose an **{N:Icône du jeu}**, the app uses the Yop2D icon; choose your own with **{N:Choisir l'icône du jeu…}**.",
    "The images, sounds and music of the **{N:Bibliothèque Yop2D}** can be used in your games. The ones you import must be yours or free to use."]]]],
-  ["h2", "What is “Game speed” for?", "cadence"],
+  ["h2", "What is “{N:Cadence du jeu (pas par seconde)}” for?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: how many times per second the game moves the objects forward.",
    "**60** (the starting setting): the game runs at the same speed on every screen. **Keep 60.**",
    "**{N:Auto}** follows the screen: the game runs faster on a fast screen (90 or 120 Hz). 30 makes it slower; 90 and 120, faster."]]]],
-  ["h2", "What is “Warn the player if their device struggles” for?", "appareil-lent"],
+  ["h2", "What is “{N:Prévenir le joueur si son appareil a du mal}” for?", "appareil-lent"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**: the **{N:Prévenir le joueur si son appareil a du mal}** box (ticked at the start). It also works for 2D games.",
    "In the created game, if the game stays really too slow on the player's phone (for 8 seconds), a small polite message advises them, **only once**, to close the other apps.",

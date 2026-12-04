@@ -20,7 +20,7 @@ T["fr"] = {
    "Touche **{N:Objet}** → **{N:Outils}** → **{N:Découper une planche}**, puis choisis la grande image (ou importe-la).",
    "Règle **{N:Colonnes}** et **{N:Lignes}** : Yop2D propose déjà un nombre. Les cases vides sont ignorées.",
    "Choisis **{N:Une animation par ligne}** (Yop2D propose des noms comme marche_bas, marche_gauche ; touche ✎ pour les changer) ou **{N:Choisir les images à la main}** (touche les cases dans l'ordre).",
-   "Touche le bouton **Créer…** en bas : les animations arrivent dans **{N:Animations}** et dans le nœud **{N:Jouer l'animation}**.",
+   "Touche le bouton **Créer…** (le nombre d'animations est écrit dessus) : les animations arrivent dans **{N:Animations}** et dans le nœud **{N:Jouer l'animation}**.",
    "Aussi : panneau **{N:RESSOURCES}**, onglet **{N:Fichiers}**, touche l'image → **{N:Découper en animations}**."]]]],
   ["h2", "Comment nommer les animations pour qu'elles se jouent toutes seules ?", "noms-animations"],
   ["bloc", [["ul", [
@@ -80,7 +80,7 @@ T["fr"] = {
    "Il faut une caméra qui bouge : [Une caméra qui suit le héros](guide:faire-camera).",
    "Puis **{N:Au Démarrage}** → **{N:Défilement du décor (profondeur)}** : choisis l'objet du fond (montagnes, ciel) et écris **0.5**. Il défile deux fois plus lentement : il paraît loin.",
    "**1** = normal ; plus petit = plus loin (**0** = collé à l'écran) ; plus grand que 1 = devant, au premier plan.",
-   "Un nœud par objet : mets-en un pour chaque couche du fond (par exemple 0.2 pour le ciel, 0.5 pour les montagnes)."]]]],
+   "Mets un nœud pour chaque couche du fond (par exemple 0.2 pour le ciel, 0.5 pour les montagnes)."]]]],
   ["h2", "Comment mettre une ombre sous un objet ?", "ombre-objet"],
   ["bloc", [["ul", [
    "Nœud **{N:Ombre sous l'objet}** : une ombre douce sous l'objet, qui le suit quand il bouge. Exemple : **{N:Au Démarrage}** → **{N:Ombre sous l'objet}** sur le héros.",
@@ -113,7 +113,7 @@ T["en"] = {
    "Tap **{N:Objet}** → **{N:Outils}** → **{N:Découper une planche}**, then choose the big image (or import it).",
    "Set **{N:Colonnes}** and **{N:Lignes}**: Yop2D already suggests a number. Empty squares are skipped.",
    "Choose **{N:Une animation par ligne}** (Yop2D suggests names like walk_down, walk_left; tap ✎ to change them) or **{N:Choisir les images à la main}** (tap the squares in order).",
-   "Tap the **Create…** button at the bottom: the animations appear in **{N:Animations}** and in the **{N:Jouer l'animation}** node.",
+   "Tap the **Create…** button (the number of animations is written on it): the animations appear in **{N:Animations}** and in the **{N:Jouer l'animation}** node.",
    "Also: **{N:RESSOURCES}** panel, **{N:Fichiers}** tab, tap the image → **{N:Découper en animations}**."]]]],
   ["h2", "How do I name animations so they play on their own?", "noms-animations"],
   ["bloc", [["ul", [
@@ -173,7 +173,7 @@ T["en"] = {
    "You need a camera that moves: [A camera that follows the hero](guide:faire-camera).",
    "Then **{N:Au Démarrage}** → **{N:Défilement du décor (profondeur)}**: choose the background object (mountains, sky) and write **0.5**. It scrolls half as fast: it looks far away.",
    "**1** = normal; smaller = farther (**0** = stuck to the screen); bigger than 1 = in front, in the foreground.",
-   "One node per object: add one for each background layer (for example 0.2 for the sky, 0.5 for the mountains)."]]]],
+   "Add one node for each background layer (for example 0.2 for the sky, 0.5 for the mountains)."]]]],
   ["h2", "How do I put a shadow under an object?", "ombre-objet"],
   ["bloc", [["ul", [
    "**{N:Ombre sous l'objet}** node: a soft shadow under the object, which follows it when it moves. Example: **{N:Au Démarrage}** → **{N:Ombre sous l'objet}** on the hero.",

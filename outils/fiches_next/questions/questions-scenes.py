@@ -39,11 +39,11 @@ T["fr"] = {
   ["h2", "Comment faire un menu des niveaux (avec des niveaux à débloquer) ?", "menu-niveaux"],
   ["bloc", [["ol", [
    "Une scène par niveau : **Niveau1**, **Niveau2**, **Niveau3**. Crée une variable du jeu **niveau_max** qui vaut **1** au départ ([Créer une variable](guide:faire-variable)).",
-   "Dans la scène du menu : **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Liste qui défile}**, nommée **niveaux**. **{N:Réglages et style…}** → **{N:Les choix (un par ligne)}** : Niveau1, Niveau2, Niveau3 (les noms exacts des scènes).",
+   "Dans la scène du menu : **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Liste qui défile}**, nommée **menu**. **{N:Réglages et style…}** → **{N:Les choix (un par ligne)}** : Niveau1, Niveau2, Niveau3 (les noms exacts des scènes).",
    "Blueprint du menu : **{N:Au Démarrage}** → **{N:Charger les variables depuis un fichier}**.",
-   "**{N:Quand un élément d'interface change}** (Objet **niveaux**) → **{N:Si une variable…}** (Variable **niveau_max**, Comparaison **est plus grand que**, Valeur `=niveaux.progression`) → Vrai : **{N:Aller à la scène (par son nom)}** (Nom de la scène `=niveaux.texte`). Faux : **{N:Afficher une fenêtre d'alerte}** (« Pas encore débloqué ! »).",
+   "**{N:Quand un élément d'interface change}** (Objet **menu**) → **{N:Si une variable…}** (Variable **niveau_max**, Comparaison **est plus grand que**, Valeur `=menu.progression`) → Vrai : **{N:Aller à la scène (par son nom)}** (Nom de la scène `=menu.texte`). Faux : **{N:Afficher une fenêtre d'alerte}** (« Pas encore débloqué ! »).",
    "À la fin du niveau 1 : **{N:Si une variable…}** (**niveau_max** est plus petit que **2**) → Vrai : **{N:Modifier Variable}** (**niveau_max**, **2**) → **{N:Sauvegarder les variables dans un fichier}**. Pareil avec **3** à la fin du niveau 2."]]]],
-  ["tip", "`=niveaux.progression` est le numéro de la ligne touchée (0 pour la première), `=niveaux.texte` son texte. Voir aussi [Garder le score après avoir fermé le jeu](guide:faire-sauvegarde)."],
+  ["tip", "`=menu.progression` est le numéro de la ligne touchée (0 pour la première), `=menu.texte` son texte. Voir aussi [Garder le score après avoir fermé le jeu](guide:faire-sauvegarde)."],
 
   ["h2", "Comment faire des étoiles de fin de niveau (★★★) ?", "etoiles-fin-niveau"],
   ["bloc", [["ol", [
@@ -56,7 +56,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "**{N:Objet}** → **{N:Éléments d'interface}** → **{N:Liste de choix}**. En jeu, le joueur la touche : la liste s'ouvre en grand, il choisit.",
    "**{N:Réglages et style…}** → **{N:Les choix (un par ligne)}** : Facile, Normal, Difficile. **{N:Choix au départ (0 = le 1er, -1 = aucun)}** : celui montré au début.",
-   "Le plus simple : **{N:Variable qui reçoit la valeur (facultatif)}** → **{N:Nouvelle variable…}** (ex. **difficulte**). Elle reçoit le texte choisi. Pour réagir : **{N:Selon la valeur}** (Valeur à tester `=difficulte`, Cas 1 **Facile**, Cas 2 **Normal**, Cas 3 **Difficile**).",
+   "Le plus simple : **{N:Variable qui reçoit la valeur (facultatif)}** → **{N:Nouvelle variable…}** (ex. **mode**). Elle reçoit le texte choisi. Pour réagir : **{N:Selon la valeur}** (Valeur à tester `=mode`, Cas 1 **Facile**, Cas 2 **Normal**, Cas 3 **Difficile**).",
    "Pour la langue du jeu : choix **fr**, **en**, **es**… et variable **langue** : les phrases écrites en plusieurs langues suivent ce choix ([Écrire un texte en plusieurs langues](guide:faire-langues)).",
    "Changer la liste pendant le jeu : **{N:Changer les choix d'une liste}** (choix séparés par des virgules)."]]]],
 
@@ -158,11 +158,11 @@ T["en"] = {
   ["h2", "How do I make a level menu (with levels to unlock)?", "menu-niveaux"],
   ["bloc", [["ol", [
    "One scene per level: **Level1**, **Level2**, **Level3**. Create a game variable **level_max** that is **1** at the start ([Create a variable](guide:faire-variable)).",
-   "In the menu scene: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Liste qui défile}**, named **levels**. **{N:Réglages et style…}** → **{N:Les choix (un par ligne)}**: Level1, Level2, Level3 (the exact names of the scenes).",
+   "In the menu scene: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Liste qui défile}**, named **menu**. **{N:Réglages et style…}** → **{N:Les choix (un par ligne)}**: Level1, Level2, Level3 (the exact names of the scenes).",
    "Blueprint of the menu: **{N:Au Démarrage}** → **{N:Charger les variables depuis un fichier}**.",
-   "**{N:Quand un élément d'interface change}** (Object **levels**) → **{N:Si une variable…}** (Variable **level_max**, Comparison **is greater than**, Value `=niveaux.progression`) → True: **{N:Aller à la scène (par son nom)}** (Scene name `=niveaux.texte`). False: **{N:Afficher une fenêtre d'alerte}** (“Not unlocked yet!”).",
+   "**{N:Quand un élément d'interface change}** (Object **menu**) → **{N:Si une variable…}** (Variable **level_max**, Comparison **is greater than**, Value `=menu.progression`) → True: **{N:Aller à la scène (par son nom)}** (Scene name `=menu.texte`). False: **{N:Afficher une fenêtre d'alerte}** (“Not unlocked yet!”).",
    "At the end of level 1: **{N:Si une variable…}** (**level_max** is less than **2**) → True: **{N:Modifier Variable}** (**level_max**, **2**) → **{N:Sauvegarder les variables dans un fichier}**. Same with **3** at the end of level 2."]]]],
-  ["tip", "`=niveaux.progression` is the number of the line tapped (0 for the first), `=niveaux.texte` its text (here the list is named niveaux: use your own list's name). See also [Keep the score after closing the game](guide:faire-sauvegarde)."],
+  ["tip", "`=menu.progression` is the number of the line tapped (0 for the first), `=menu.texte` its text. See also [Keep the score after closing the game](guide:faire-sauvegarde)."],
 
   ["h2", "How do I make end-of-level stars (★★★)?", "etoiles-fin-niveau"],
   ["bloc", [["ol", [
@@ -175,7 +175,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "**{N:Objet}** → **{N:Éléments d'interface}** → **{N:Liste de choix}**. In the game, the player taps it: the list opens big, they pick one.",
    "**{N:Réglages et style…}** → **{N:Les choix (un par ligne)}**: Easy, Normal, Hard. **{N:Choix au départ (0 = le 1er, -1 = aucun)}**: the one shown at the start.",
-   "The simplest: **{N:Variable qui reçoit la valeur (facultatif)}** → **{N:Nouvelle variable…}** (e.g. **difficulty**). It receives the chosen text. To react: **{N:Selon la valeur}** (Value to test `=difficulte`, Case 1 **Easy**, Case 2 **Normal**, Case 3 **Hard**).",
+   "The simplest: **{N:Variable qui reçoit la valeur (facultatif)}** → **{N:Nouvelle variable…}** (e.g. **mode**). It receives the chosen text. To react: **{N:Selon la valeur}** (Value to test `=mode`, Case 1 **Easy**, Case 2 **Normal**, Case 3 **Hard**).",
    "For the game's language: choices **fr**, **en**, **es**… and the variable **langue**: sentences written in several languages follow this choice ([Write a text in several languages](guide:faire-langues)).",
    "To change the list during the game: **{N:Changer les choix d'une liste}** (choices separated by commas)."]]]],
 
