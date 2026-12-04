@@ -11,21 +11,21 @@ T = {
   ["h2", "Как не дать переменной выйти за предел?", "variable-limite"],
   ["bloc", [["ul", [
    "Узел **{N:Garder une variable entre deux valeurs}** (категория **{N:Variables & Inventaire}**): выбери **{N:Variable}**, потом **Минимум** и **Максимум**. Пример: жизнь остаётся между 0 и 100.",
-   "Он работает **в тот момент, когда срабатывает**: связывай его сразу после каждого **{N:Ajouter à Variable}**, который меняет эту переменную.",
-   "Для счётчика, который возвращается к 0 (цифра на замке), у **{N:Ajouter à Variable}** есть ещё настройка **Вернуться к 0 после**."]]]],
+   "Он работает **в тот момент, когда срабатывает**: связывай его сразу после каждого **{N:Ajouter à une variable}**, который меняет эту переменную.",
+   "Для счётчика, который возвращается к 0 (цифра на замке), у **{N:Ajouter à une variable}** есть ещё настройка **Вернуться к 0 после**."]]]],
 
   ["h2", "Как выбрать случайное число?", "nombre-hasard"],
   ["bloc", [["ul", [
    "Узел **{N:Nombre aléatoire}**: он кладёт случайное число в выбранную **{N:Variable}**. В настройке **Между (мин, макс)** написано `random(1, 6)` (кубик): поменяй два числа, например `random(1, 100)`. Может выпасть и первое, и последнее число.",
-   "В любой формуле: `=random(1, 6)` (например в **{N:Modifier Variable}** или для случайного места по X).",
+   "В любой формуле: `=random(1, 6)` (например в **{N:Modifier une variable}** или для случайного места по X).",
    "**{N:Nombre au hasard}** — это другое: это зелёный узел (категория **{N:Valeurs (fils verts)}**), который ничего не хранит. Его подключают к настройке другого узла кнопкой 🔗; он каждый раз выбирает новое число."]]]],
 
   ["h2", "Как сделать инвентарь?", "inventaire"],
   ["bloc", [["ol", [
    "Создай переменную игры (**{N:VARIABLES DU JEU}** → **{N:Nouvelle variable}**), например **sac**, типа **{N:Liste d'inventaire}**.",
-   "Когда герой касается предмета: **{N:Si objet touche Tag}** → **{N:Ajouter à l'inventaire}** (Объект **{N:L'objet impliqué (l'objet touché)}**, Переменная **sac**). Имя предмета попадает в сумку, только один раз.",
+   "Когда герой касается предмета: **{N:Quand un objet touche un tag}** → **{N:Ajouter à l'inventaire}** (Объект **{N:L'objet impliqué (l'objet touché)}**, Переменная **sac**). Имя предмета попадает в сумку, только один раз.",
    "Чтобы проверить: **{N:Si dans l'inventaire}** (выходы **Истина** / **Ложь**). Чтобы убрать: **{N:Retirer de l'inventaire}**.",
-   "Чтобы показать его: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Grille d'inventaire}**, потом **{N:Réglages et style…}** → **{N:Ou les choix d'une variable liste (inventaire), lue pendant le jeu}**: выбери **sac**. В каждой ячейке видна картинка проекта с именем предмета, а если её нет — само имя."]]]],
+   "Чтобы показать его: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Grille d'inventaire}**, потом **{N:Réglages et style…}** → **{N:Ou les choix d'une variable liste (inventaire), lue pendant le jeu}**: выбери **sac**. В каждой ячейке видна картинка проекта с именем предмета, а если её нет — само имя."]]]],
   ["tip", "Эти узлы читают **имя** выбранного объекта: он должен оставаться в сцене. Когда его подобрали, спрячь его (**{N:Visibilité}**: нет), а не уничтожай. Полный пример: [Ключ, который открывает дверь](guide:faire-cle-porte)."],
 
   ["h2", "Как соединить два предмета (палка + тряпка = факел)?", "combiner-objets"],
@@ -36,27 +36,28 @@ T = {
 
   ["h2", "Как сделать, чтобы игра отвечала на изменение переменной?", "quand-variable-change"],
   ["bloc", [["ul", [
-   "Событие **{N:Quand Variable Change}**: выбери переменную. Оно срабатывает при каждом изменении, откуда бы оно ни пришло. Пример: когда меняется **vie** → **{N:Modifier Texte}** `=vie`, потом проверь, не стала ли жизнь равна 0.",
+   "Событие **{N:Quand une variable change}**: выбери переменную. Оно срабатывает при каждом изменении, откуда бы оно ни пришло. Пример: когда меняется **vie** → **{N:Modifier un texte}** `=vie`, потом проверь, не стала ли жизнь равна 0.",
    "Оно не срабатывает в начале игры, только когда значение меняется.",
    "Оно работает с **{N:VARIABLES DU JEU}**, а не с переменными объекта."]]]],
 
   ["h2", "Как сделать магазин (покупать за монеты)?", "boutique"],
   ["bloc", [["ol", [
-   "Переменная игры **pieces** (**{N:Nombre entier}**) и кнопка **Купить** (**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton avec texte}**).",
-   "**{N:Au Clic sur Objet}** (кнопка) → **{N:Si une variable…}**: **pieces**, **не меньше**, Значение **10** (цена).",
-   "Выход **Истина** → **{N:Ajouter à Variable}**: **pieces**, **-10** → **{N:Ajouter à l'inventaire}** (меч, спрятанный в сцене) → **{N:Modifier Texte}** `=pieces`.",
+   "Переменная игры **pieces** (**{N:Nombre entier}**) и кнопка **Купить** (**{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton avec texte}**).",
+   "**{N:Au clic sur un objet}** (кнопка) → **{N:Si une variable…}**: **pieces**, **не меньше**, Значение **10** (цена).",
+   "Выход **Истина** → **{N:Ajouter à une variable}**: **pieces**, **-10** → **{N:Ajouter à l'inventaire}** (меч, спрятанный в сцене) → **{N:Modifier un texte}** `=pieces`.",
    "Выход **Ложь** → **{N:Petit message en bas de l'écran}**, чтобы сказать, что монет не хватает."]]]],
   ["tip", "Много товаров? Запиши цены в таблицу: смотри [Сделать список товаров](guide:faire-tableau-produits)."],
 
   ["h2", "Как использовать таблицу данных в формуле?", "tableau-formule"],
   ["bloc", [["ul", [
    "Напиши `=tableau(\"Monstres\", \"Orc\", \"Vie\")`: имя таблицы, потом строка, потом столбец, в кавычках. Большие буквы и значки над буквами не важны; если такой ячейки нет, получится 0.",
-   "Это работает в любой настройке, где можно писать формулу (**{N:Modifier Variable}**, **{N:Modifier Texte}**, **{N:Condition}**…). Строка может браться из переменной, без кавычек: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
-   "Чтобы сразу дать объекту все столбцы: **{N:Donner les valeurs d'une ligne (tableau)}**. Как это сделать: [Сделать список товаров](guide:faire-tableau-produits)."]]]],
+   "Это работает в любой настройке, где можно писать формулу (**{N:Modifier une variable}**, **{N:Modifier un texte}**, **{N:Condition}**…). Строка может браться из переменной, без кавычек: `=tableau(\"Monstres\", ligne_tableau, \"Vie\")`.",
+   "Чтобы сразу дать объекту все столбцы: **{N:Donner les valeurs d'une ligne (tableau)}**. Как это сделать: [Сделать список товаров](guide:faire-tableau-produits).",
+   "После этого каждый столбец — переменная объекта: чтобы её изменить, **{N:Ajouter à une variable}** или **{N:Modifier une variable}** предлагают её в группе **{N:Variables des objets (colonnes des tableaux…)}**. Создавать переменную игры с тем же именем не нужно."]]]],
 
   ["h2", "Как написать диалоги моей игры?", "ecrire-dialogues"],
   ["bloc", [["ol", [
-   "**{N:Objet}** → **{N:Outils}** → **{N:Textes et dialogues}**, потом **{N:Ouvrir}**.",
+   "**{N:Ajouter}** → **{N:Outils}** → **{N:Textes et dialogues}**, потом **{N:Ouvrir}**.",
    "**{N:Nouvelle phrase}**, потом дай ей **{N:Nom de la phrase (pour les nœuds)}**: **intro.bonjour** кладёт фразу в группу **intro**.",
    "Напиши фразу на каждом языке (кнопка **{N:Langues}** выбирает, какие языки видны). **{N:Aperçu dans le jeu}** показывает окно диалога.",
    "В **{N:Blueprint}**: **{N:Afficher un dialogue}** пишет фразу в текстовый объект; в **{N:Dire une phrase}** нажми **{N:Prendre dans les textes du jeu}**."]]]],
@@ -65,8 +66,8 @@ T = {
   ["h2", "Как спросить у игрока его имя?", "demander-prenom"],
   ["bloc", [["ul", [
    "Самый простой способ: узел **{N:Demander un texte au joueur (prénom…)}** (Переменная **prenom**, типа **{N:Texte}**). Откроется окно с клавиатурой; следующие узлы сработают, когда игрок нажмёт OK.",
-   "В **{N:Dire une phrase}** напиши `{prenom}` во фразе, чтобы показать имя. В тексте: **{N:Modifier Texte}** `=prenom`.",
-   "Или поле в твоей сцене: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Champ de texte}**. В **{N:Réglages et style…}** выбери **{N:Variable qui reçoit le texte}**, потом используй событие **{N:Quand le joueur a fini d'écrire}**."]]]],
+   "В **{N:Dire une phrase}** напиши `{prenom}` во фразе, чтобы показать имя. В тексте: **{N:Modifier un texte}** `=prenom`.",
+   "Или поле в твоей сцене: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Champ de texte}**. В **{N:Réglages et style…}** выбери **{N:Variable qui reçoit le texte}**, потом используй событие **{N:Quand le joueur a fini d'écrire}**."]]]],
 
   ["h2", "Как поменять шрифт текста?", "changer-police"],
   ["bloc", [["ul", [
@@ -77,36 +78,36 @@ T = {
 
   ["h2", "Как сделать красивый заголовок?", "joli-titre"],
   ["bloc", [["ul", [
-   "**{N:Objet}** → **{N:Textes}** → **{N:Titre stylisé}**. В Инспекторе, строка **{N:Style}**: выбери готовый стиль (со своим шрифтом) или **{N:Créer un nouveau style…}**.",
+   "**{N:Ajouter}** → **{N:Textes}** → **{N:Titre stylisé}**. В Инспекторе, строка **{N:Style}**: выбери готовый стиль (со своим шрифтом) или **{N:Créer un nouveau style…}**.",
    "Маленький карандаш рядом (**{N:Modifier ce style…}**) настраивает обводку, тень, неон, объём, градиент, изгиб…",
-   "Все стили проекта: **{N:Objet}** → **{N:Outils}** → **{N:Styles de titres}**."]]]],
+   "Все стили проекта: **{N:Ajouter}** → **{N:Outils}** → **{N:Styles de titres}**."]]]],
 
   ["h2", "Как показать короткое сообщение внизу экрана?", "petit-message"],
   ["bloc", [["ul", [
    "Узел **{N:Petit message en bas de l'écran}**: напиши **Сообщение**. Оно держится около 2 секунд, потом само исчезает.",
    "Начни с **=** для расчёта: `=\"Score \" + score`.",
-   "Для сообщения, которое ждёт, пока игрок нажмёт OK: **{N:Afficher une fenêtre d'alerte}**. Для текста, который остаётся: текстовый объект и **{N:Modifier Texte}**."]]]],
+   "Для сообщения, которое ждёт, пока игрок нажмёт OK: **{N:Afficher une fenêtre d'alerte}**. Для текста, который остаётся: текстовый объект и **{N:Modifier un texte}**."]]]],
 
   ["h2", "Как сделать текст, который пишется сам буква за буквой?", "lettre-par-lettre"],
   ["bloc", [["ul", [
    "Узел **{N:Dire une phrase}**: фраза пишется буква за буквой в окне диалога. Если нажать на экран, пока она пишется, появится вся фраза; ещё одно нажатие — дальше.",
-   "Скорость букв задаётся в **{N:Objet}** → **{N:Outils}** → **{N:Style des dialogues}**.",
-   "**{N:Afficher un dialogue}** и **{N:Modifier Texte}** показывают весь текст сразу. Смотри [Заставить персонажа говорить](guide:faire-parler)."]]]],
+   "Скорость букв задаётся в **{N:Ajouter}** → **{N:Outils}** → **{N:Style des dialogues}**.",
+   "**{N:Afficher un dialogue}** и **{N:Modifier un texte}** показывают весь текст сразу. Смотри [Заставить персонажа говорить](guide:faire-parler)."]]]],
 
   ["h2", "Как сделать рекорд (лучший счёт)?", "meilleur-score"],
   ["bloc", [["ol", [
    "Две переменные игры: **score** и **record** (**{N:Nombre entier}**, 0 в начале).",
-   "**{N:Au Démarrage}** → **{N:Charger les variables depuis un fichier}**: Имя сохранения **record**, Переменные **record**.",
+   "**{N:Au démarrage}** → **{N:Charger les variables depuis un fichier}**: Имя сохранения **record**, Переменные **record**.",
    "В конце игры → **{N:Si une variable…}**: **score**, **больше чем**, Значение `=record`.",
-   "Выход **Истина** → **{N:Modifier Variable}**: **record**, Значение `=score` → **{N:Sauvegarder les variables dans un fichier}**: Имя сохранения **record**, Переменные **record**.",
-   "Чтобы показать его: **{N:Modifier Texte}** `=record`."]]]],
+   "Выход **Истина** → **{N:Modifier une variable}**: **record**, Значение `=score` → **{N:Sauvegarder les variables dans un fichier}**: Имя сохранения **record**, Переменные **record**.",
+   "Чтобы показать его: **{N:Modifier un texte}** `=record`."]]]],
   ["tip", "Не забудь **=** в `=score`: без него переменная получит слово «score». Подробнее: [Сохранить очки после закрытия игры](guide:faire-sauvegarde)."],
 
   ["h2", "Как стереть сохранение (Новая игра)?", "effacer-sauvegarde"],
   ["bloc", [["ul", [
    "Кнопка **Новая игра** → **{N:Supprimer une sauvegarde}**: напиши то же **Имя сохранения**, что и в **{N:Sauvegarder les variables dans un fichier}** (* стирает все сохранения игры, и рекорд тоже).",
-   "Файл стирается, но переменные сохраняют своё значение в текущей игре: верни их с помощью **{N:Modifier Variable}** (очки на 0, жизни на 3…).",
-   "Кнопка **Продолжить**: **{N:Au Démarrage}** → **{N:Si une sauvegarde existe}** → выход **Ложь** → **{N:Visibilité}**: нет (кнопка остаётся спрятанной, пока нечего продолжать).",
+   "Файл стирается, но переменные сохраняют своё значение в текущей игре: верни их с помощью **{N:Modifier une variable}** (очки на 0, жизни на 3…).",
+   "Кнопка **Продолжить**: **{N:Au démarrage}** → **{N:Si une sauvegarde existe}** → выход **Ложь** → **{N:Visibilité}**: нет (кнопка остаётся спрятанной, пока нечего продолжать).",
    "«Сохранить состояние» или «в файл»? Смотри [Какая разница между…?](guide:differences)."]]]],
 
   ["tip", "Не нашёл свой вопрос? Смотри [Где найти…?](guide:ou-trouver) и [Моя игра не работает](guide:depannage)."]

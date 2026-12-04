@@ -12,8 +12,14 @@ T = {
    "在编辑器里：**{N:Menu}** → **{N:Créer le jeu}** → **{N:Google Play (AAB)}**。",
    "输入游戏的名字，选它的图标，检查 **{N:Numéro de version du jeu}**，然后点 **{N:Continuer}**。AAB 文件会放进**下载**（Downloads）文件夹。",
    "把这个文件上传到 Google Play Console（play.google.com/console）。你需要一个 Google 开发者账号：Google 会收一小笔费用，只收一次。",
-   "这个文件是用你平板的密钥签名的：以后的上传都要用**同一台设备**来做。"]]]],
+   "文件用**你的签名密钥**签名：这就是你在 Google Play 的“上传密钥”。每次更新都必须用同一个密钥：请保存它（见下一个问题）。"]]]],
   ["tip", "想先在你的手机上试玩游戏，就先做 APK：[做出你的游戏的 APK](guide:faire-apk)。"],
+  ["h2", "如何保管我的签名密钥？", "cle-signature"],
+  ["p", "签名密钥是你游戏的“身份证”：一个游戏的每次更新（APK 或 Google Play）都必须使用同一个密钥。这是**你自己的**密钥，在你第一次导出时于平板上创建，不是 Yop2D Next 的密钥。"],
+  ["bloc", [["ul", [
+   "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**。文件 **ma-cle-yop2d.p12** 会放进**下载**文件夹；**{N:Envoyer…}** 可以把它放到安全的地方（Google 云端硬盘、U 盘……）。",
+   "重新安装 Yop2D Next 后或在新平板上：走同样的路径，点 **{N:Reprendre ma clé}**，然后选择这个文件。你的游戏会像以前一样更新。"]]]],
+  ["attention", "永远不要把这个文件交给任何人：有了它，别人就能发布你游戏的假更新。"],
   ["h2", "怎样做竖屏（直着拿）的游戏？", "portrait"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Format du jeu}**：选 **{N:Portrait}**，然后点 **{N:Valider}**。",
@@ -49,7 +55,7 @@ T = {
   ["bloc", [["ul", [
    "Yop2D 是免费的，没有广告。你做的游戏是**你的**：你可以送给别人，也可以卖。",
    "你的游戏里**没有 Yop2D 的标志，也没有水印**。只有一个例外：如果你不选 **{N:Icône du jeu}**，应用会用 Yop2D 的图标；用 **{N:Choisir l'icône du jeu…}** 选你自己的图标。",
-   "**{N:Bibliothèque Yop2D}** 里的图片、声音和音乐都可以用在你的游戏里。你导入的东西必须是你自己的，或者是可以免费使用的。"]]]],
+   "**{N:Bibliothèque Yop2D Next}** 里的图片、声音和音乐都可以用在你的游戏里。你导入的东西必须是你自己的，或者是可以免费使用的。"]]]],
   ["h2", "“{N:Cadence du jeu (pas par seconde)}”是做什么用的？", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：游戏每秒让对象往前走几次。",
@@ -57,7 +63,7 @@ T = {
    "**{N:Auto}** 跟着屏幕走：在很快的屏幕（90 或 120 Hz）上，游戏会跑得更快。30 会让它变慢；90 和 120 会让它变快。"]]]],
   ["h2", "“{N:Prévenir le joueur si son appareil a du mal}”是做什么用的？", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**：**{N:Prévenir le joueur si son appareil a du mal}** 这个框（一开始就是勾着的）。它对 2D 游戏也有用。",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：**{N:Prévenir le joueur si son appareil a du mal}** 这个框（一开始就是勾着的）。它对 2D 游戏也有用。",
    "在做好的游戏里，如果游戏在玩家的手机上一直太慢（8 秒），会出现一条礼貌的小消息，**只出现一次**，建议玩家关掉别的应用。",
    "如果你永远不想要这条消息，就把勾去掉。你用 **{N:Jouer}** 试玩游戏时，Yop2D 也会提醒你，还会给你建议（少一些对象、小一些的图片）。"]]]],
   ["tip", "做出你的游戏：[做出 APK](guide:faire-apk)、[做一个网页游戏](guide:faire-jeu-web)、[换图标和名字](guide:faire-icone)。"]

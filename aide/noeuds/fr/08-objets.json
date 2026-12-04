@@ -14,19 +14,19 @@
       "exemple": "un ennemi vaincu prend le tag « inoffensif »."
     },
     {
-      "nom": "Détruire Objet",
+      "nom": "Détruire un objet",
       "schema": "<b>Entrée :</b> Objet",
       "role": "Supprime l'objet choisi de la scène.",
       "exemple": "choisir « Objet Impliqué » pour détruire la pièce que le joueur vient de toucher."
     },
     {
-      "nom": "Détruire par Tag",
+      "nom": "Détruire par tag",
       "schema": "<b>Entrée :</b> Tag à détruire",
       "role": "Supprime tous les objets qui portent ce tag.",
       "exemple": "une bombe détruit tous les objets « Ennemi »."
     },
     {
-      "nom": "Générer un clone (Spawner)",
+      "nom": "Faire apparaître une copie sur un objet",
       "schema": "<b>Entrées :</b> Objet A, Objet B",
       "role": "Crée une copie de l'objet B (le modèle) à l'endroit de l'objet A (le point d'apparition).",
       "exemple": "un canon (A) qui fait apparaître des boulets (B)."
@@ -38,20 +38,19 @@
     },
     {
       "nom": "Lier deux objets",
-      "schema": "<b>Entrées :</b> Objet A, Objet B",
-      "role": "Attache l'objet A (l'enfant) à l'objet B (le parent) : A suit B quand il bouge.",
+      "schema": "<b>Entrées :</b> Objet A, Objet B, Action",
+      "role": "Attache l'objet A (l'enfant) à l'objet B (le parent) : A suit B quand il bouge et tourne autour de lui quand il tourne. Réglage « Détacher » : A ne suit plus personne (une épée qui tombe de la main…).",
       "exemple": "une épée qui suit la main du personnage."
     },
     {
       "nom": "Créer une copie de l'objet",
       "schema": "<b>Entrées :</b> Objet B, Position X, Position Y",
-      "role": "Crée une copie de l'objet B (le modèle) à la position X, Y. La copie devient l'« Objet Impliqué ».",
-      "exemple": "faire tomber une pierre à une position au hasard : X = random(0, 800)."
+      "role": "Ancienne version de « Créer un objet » : elle fait la même chose (le modèle se choisit dans l'objet B). Elle n'est plus proposée dans la liste des nœuds ; les projets qui l'utilisent marchent toujours."
     },
     {
       "nom": "Tirer un objet",
       "schema": "<b>Entrées :</b> Objet A, Objet B, Nom du modèle, Direction, Vitesse, Détruire hors de l'écran (oui / non), Durée de vie du tir (secondes, 0 = sans limite)",
-      "role": "Crée un projectile (l'objet nommé dans « Nom du modèle ») à l'endroit de l'objet A, et le lance à la vitesse choisie : 0°, 90°, 180°, 270°, vers l'objet B (« Vers la cible ») ou selon l'angle de A.",
+      "role": "Crée un projectile (l'objet nommé dans « Nom du modèle ») à l'endroit de l'objet A, et le lance à la vitesse choisie : 0°, 90°, 180°, 270°, vers l'objet B (« Vers un objet (choisi dans Objet B) ») ou selon l'angle de A.",
       "exemple": "un vaisseau qui tire des lasers vers le haut (270)."
     },
     {
@@ -64,10 +63,10 @@
       "nom": "Détruire l'objet après un délai (secondes)",
       "schema": "<b>Entrées :</b> Objet, Délai (secondes)",
       "role": "Supprime l'objet choisi après un délai (en secondes). Pratique pour faire disparaître une explosion une fois son animation terminée.",
-      "exemple": "après « Générer un clone (Spawner) » et « Jouer l'animation », l'image d'explosion est détruite 0,4 seconde plus tard."
+      "exemple": "après « Faire apparaître une copie sur un objet » et « Jouer l'animation », l'image d'explosion est détruite 0,4 seconde plus tard."
     },
     {
-      "nom": "Définir la Progression",
+      "nom": "Définir la progression",
       "schema": "<b>Entrées :</b> Objet, Nouvelle progression",
       "role": "Règle le remplissage d'une barre de progression, entre son minimum et son maximum.",
       "exemple": "« Nouvelle progression » = vie, pour une barre de vie."
@@ -75,13 +74,13 @@
     {
       "nom": "Créer un objet",
       "schema": "<b>Entrées :</b> Objet, Position X, Position Y",
-      "role": "Crée une copie de l'objet choisi (le modèle) à la position X, Y.",
+      "role": "Crée une copie de l'objet choisi (le modèle) à la position X, Y. La copie devient l'« Objet Impliqué ».",
       "exemple": "ajouter une caisse à un endroit précis."
     },
     {
       "nom": "Enlever des points de vie",
       "schema": "<b>Entrées :</b> Objet, Points enlevés (négatif = soigner), Disparaît à zéro",
-      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Enlève des points de vie à l'objet (réglage « Points de vie » de son Inspecteur). À zéro, l'événement « Quand un objet n'a plus de vie » part, puis l'objet disparaît (sauf si « Disparaît à zéro » = non). Un nombre négatif soigne. Exemple : « Si # balle touche # ennemi » -> Enlever des points de vie (Objet impliqué, 1).",
+      "role": "Version Next : seulement dans Yop2D Next, la nouvelle version 2D + 3D de Yop2D (bientôt disponible) : ce nœud n'existe pas encore dans la version actuelle. Enlève des points de vie à l'objet : ses « Points de vie » de l'Inspecteur (objet 3D), ou la vie donnée par « Donner de la vie à l'objet » (2D et 3D). À zéro, l'événement « Quand un objet n'a plus de vie » part, puis l'objet disparaît (sauf si « Disparaît à zéro » = non). Un nombre négatif soigne. Exemple : « Si # balle touche # ennemi » -> Enlever des points de vie (Objet impliqué, 1).",
       "next": true
     }
   ]

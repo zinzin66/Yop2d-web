@@ -36,7 +36,7 @@ def nom(l, fr):
     if not _T: charger()
     if fr in GARDES: return fr
     if not existe(fr): raise SystemExit("Nom inconnu de Next : " + fr)
-    if l == "fr": return fr
+    if l == "fr": return fr.split("|")[0]       # « Annuler|geste » : même mot français, sens précis (Txt.t2 de Next)
     ui, nd = _T[l]
     v = ui.get(fr) or nd.get(fr)
     if not v: raise SystemExit("Pas de traduction (%s) : %s" % (l, fr))

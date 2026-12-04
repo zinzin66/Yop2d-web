@@ -35,6 +35,10 @@
    ]
   ],
   [
+   "tip",
+   "Un héros piloté par les nœuds (**Commandes** sur **Aucune**) : mets **Peut grimper aux échelles** sur **oui**. Quand tes nœuds le font monter sur l'échelle, il s'y accroche et ne retombe pas."
+  ],
+  [
    "h2",
    "Comment faire une plateforme qu'on traverse par dessous ?",
    "traversable-par-dessous"
@@ -47,7 +51,7 @@
      [
       "Touche la plateforme → **⚙ Comportement de l'objet** → **Sol / mur**, puis coche **Traversable par dessous**.",
       "Le héros saute à travers depuis le dessous et retombe dessus, comme dans beaucoup de jeux de plateforme.",
-      "Cette case n'apparaît que pour **Sol / mur**."
+      "Cette case existe pour **Sol / mur** et pour **Ascenseur (va et vient)**."
      ]
     ]
    ]
@@ -83,9 +87,8 @@
     [
      "ul",
      [
-      "La case **Ramassable** ne suffit pas : dans Yop2D Next, ce sont les nœuds qui ramassent.",
-      "Donne un tag à l'objet (par exemple **piece**), puis : **Si objet touche Tag** (ton héros, tag **piece**) → **Détruire Objet** (**L'objet impliqué (l'objet touché)**) → **Ajouter à Variable** (le score, +1).",
-      "Pour un inventaire : **Ajouter à l'inventaire** (une variable de type **Liste d'inventaire**), puis cache l'objet avec **Visibilité** au lieu de le détruire : **Si dans l'inventaire** a besoin de le retrouver.",
+      "Donne un tag à l'objet (par exemple **piece**), puis : **Quand un objet touche un tag** (ton héros, tag **piece**) → **Détruire un objet** (**L'objet impliqué (l'objet touché)**) → **Ajouter à une variable** (le score, +1).",
+      "Pour un inventaire : **Ajouter à l'inventaire** (une variable de type **Liste d'inventaire**), puis détruis l'objet ou cache-le avec **Visibilité** : **Si dans l'inventaire** le retrouve dans les deux cas.",
       "Exemples complets : [Afficher un score](guide:faire-score), [Une porte et une clé](guide:faire-cle-porte)."
      ]
     ]
@@ -103,8 +106,8 @@
      "ul",
      [
       "Une bille qui roule : **⚙ Comportement de l'objet** → **Physique réaliste**, **Type d'objet** sur **Normal (tombe, est poussé)**, puis coche **Bille : roule quand on penche le téléphone**. Elle roule sans tomber (vue de dessus) et rebondit sur les objets **Sol / mur**.",
-      "Un personnage : mets-le en **Personnage vu de dessus**, **Commandes** sur **Aucune**. Puis dans le **Blueprint** : **À chaque image** → **Pousser objet** avec Ajout X `=inclinaison.x * 6` et Ajout Y `=inclinaison.y * 6`.",
-      "`inclinaison.x` et `inclinaison.y` vont de -1 à 1. Le « zéro », c'est la façon dont le joueur tient le téléphone au lancement du jeu. **Remettre l'inclinaison à zéro** le refait (par exemple avec un bouton « Recentrer »).",
+      "Un personnage : **⚙ Comportement de l'objet** → **Personnage vu de dessus** ou **Personnage de plateforme**, puis **Commandes** sur **Incliner**. Pour qu'un personnage de plateforme saute, choisis un **Bouton pour sauter**.",
+      "Pour tes propres nœuds : `inclinaison.x` et `inclinaison.y` vont de -1 à 1 (par exemple **À chaque image** → **Pousser un objet** avec Ajout X `=inclinaison.x * 6`). Le « zéro », c'est la façon dont le joueur tient le téléphone au lancement du jeu. **Remettre l'inclinaison à zéro** le refait (par exemple avec un bouton « Recentrer »).",
       "Il faut un vrai téléphone ou une tablette : essaie avec **Jouer**."
      ]
     ]
@@ -121,7 +124,7 @@
     [
      "ol",
      [
-      "Pose tes boutons : **Objet** → **Interactifs** → **Bouton d'action** (ou n'importe quelle image). Donne-leur des noms clairs : gauche, droite, saut…",
+      "Pose tes boutons : **Ajouter** → **Interactifs** → **Bouton d'action** (ou n'importe quelle image). Donne-leur des noms clairs : gauche, droite, saut…",
       "Touche le héros → **⚙ Comportement de l'objet** → **Commandes** : **Boutons**.",
       "Choisis l'objet de chaque ligne : **Bouton gauche**, **Bouton droite** ; pour un héros vu de dessus ou qui grimpe, aussi **Bouton haut** et **Bouton bas** ; pour un héros de plateforme, **Bouton pour sauter**.",
       "En jeu, le héros avance tant que le doigt reste sur le bouton. Plusieurs doigts à la fois, ça marche."
@@ -140,7 +143,7 @@
     [
      "ul",
      [
-      "C'est la partie de l'objet qui se cogne aux murs et qui touche les autres objets (aussi pour **Si objet touche Tag**).",
+      "C'est la partie de l'objet qui se cogne aux murs et qui touche les autres objets (aussi pour **Quand un objet touche un tag**).",
       "**Tout l'objet** : toute l'image. **Sur mesure** : un rectangle que tu règles, plus petit que l'image.",
       "Où : partie **④ ZONE DE CONTACT**, ligne **Où il se cogne** → **Sur mesure**, puis **Largeur de la zone**, **Hauteur de la zone**, **Décalage X de la zone**, **Décalage Y de la zone**. Tu peux aussi tirer les poignées sur l'objet.",
       "Utile quand l'image a du vide autour, des cheveux ou une épée : le héros reste coincé, ou se fait toucher de trop loin."
@@ -180,7 +183,7 @@
      [
       "La vitesse de l'objet suit une variable, en pourcentage : 100 = la vitesse réglée, 50 = deux fois moins vite, 0 = il ne bouge plus, 200 = deux fois plus vite.",
       "Où : sous **Vitesse**, ligne **La vitesse suit une variable (en %)** → choisis ta variable. Crée-la avant (par exemple **energie**, valeur de départ 100).",
-      "Ensuite, tes nœuds changent la variable : dans la boue, **Modifier Variable** energie = 50 ; avec un bonus, 150. Voir [Créer et utiliser une variable](guide:faire-variable)."
+      "Ensuite, tes nœuds changent la variable : dans la boue, **Modifier une variable** energie = 50 ; avec un bonus, 150. Voir [Créer et utiliser une variable](guide:faire-variable)."
      ]
     ]
    ]
@@ -216,9 +219,9 @@
      "ul",
      [
       "Nœud **Changer le comportement** (catégorie **Mouvements & IA**).",
-      "Il change **Comment il bouge** (de **Décor** à **Glissé avec le doigt**), la **Vitesse**, la **Hauteur de saut**, l'échelle et **Ramassable**. **(ne pas changer)** garde la valeur.",
+      "Il change **Comment il bouge** (de **Décor** à **Glissé avec le doigt**, et aussi **Ascenseur (va et vient)** et **Physique réaliste**), la **Vitesse**, la **Hauteur de saut** et l'échelle. **(ne pas changer)** garde la valeur.",
       "Exemple : on tire un levier → la caisse passe en **Tombe et rebondit** et tombe.",
-      "Il ne change pas les **Commandes**, et ne propose ni **Ascenseur (va et vient)** ni **Physique réaliste**. Pour une vitesse qui varie finement : **La vitesse suit une variable (en %)** (plus haut)."
+      "Il change aussi les **Commandes** du héros : **Joystick**, **Boutons** ou **Aucune** (ce sont alors les nœuds qui le pilotent). Pour une vitesse qui varie finement : **La vitesse suit une variable (en %)** (plus haut)."
      ]
     ]
    ]
@@ -238,6 +241,24 @@
       "**4 (haut bas gauche droite)** : une animation par direction, par exemple « marche_haut », « marche_bas », « marche_gauche », « marche_droite » (et « repos_haut »…).",
       "**Vue iso** : pour un décor en losanges. 4 directions en biais (« marche_ne », « marche_no », « marche_se », « marche_so ») et il monte ou descend moins vite, comme sur un losange.",
       "**Gauche / droite** : une seule animation, retournée quand il va à gauche. Pas à pas : [Un jeu vu de dessus](guide:faire-vue-dessus)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Comment faire un jeu à 2 joueurs avec 2 joysticks ?",
+   "deux-joysticks"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Pose **2 Joystick** (un à gauche, un à droite) et **2 héros**, par exemple 2 **Personnage vu de dessus**.",
+      "Touche le 1er joystick → Inspecteur → **Objet piloté** : choisis le 1er héros. Fais pareil avec le 2e joystick et le 2e héros.",
+      "En jeu, chaque joueur déplace son héros avec son joystick. Un héros qu'aucun joystick n'a choisi suit le premier joystick libre."
      ]
     ]
    ]

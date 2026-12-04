@@ -18,8 +18,8 @@ T = {
   ["bloc", [["ul", [
    "Arrastra el dedo desde el **círculo derecho** de un nodo (su salida) hasta el círculo **{N:Entrer}** a la izquierda del nodo siguiente. Aparece un cable: el 2.º nodo se ejecutará después del 1.º.",
    "Una salida tiene **un solo cable**: si la conectas a otro sitio, el cable viejo desaparece. Para hacer varias cosas, pon los nodos uno detrás de otro, o usa **{N:Séquence}**.",
-   "Para cortar un cable: agarra su punta, del lado de **{N:Entrer}**, y suéltala en un sitio vacío. Si se abre la lista **{N:Et ensuite ?}**, ciérrala con ✕.",
-   "Un nodo que ningún cable une a un evento (como **{N:Au Démarrage}**) nunca se ejecuta."]]]],
+   "Para cortar un cable: saca su punta del círculo **{N:Entrer}** donde está enchufado y suéltala en un sitio vacío. Aparece el mensaje **{N:Fil coupé}**.",
+   "Un nodo que ningún cable une a un evento (como **{N:Au démarrage}**) nunca se ejecuta."]]]],
 
   ["h2", "¿Por qué algunos nodos están en «{N:Nœuds 3D seulement}»?", "noeuds-3d"],
   ["bloc", [["ul", [
@@ -30,7 +30,7 @@ T = {
   ["h2", "¿Cómo ordeno un Blueprint desordenado?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Toca **{N:Ranger}** en la barra de arriba: cada evento y lo que le sigue quedan alineados, de izquierda a derecha.",
-   "¿No te gusta el resultado? **{N:Annuler}** devuelve los nodos a su sitio.",
+   "¿No te gusta el resultado? **{N:Annuler|geste}** devuelve los nodos a su sitio.",
    "**{N:Tout voir}** muestra todos los nodos a la vez. Para agrupar nodos bajo un título: **{N:Cadre}** (mira la pregunta sobre las notas adhesivas, más abajo)."]]]],
 
   ["h2", "¿Cómo copio nodos a otra escena?", "copier-autre-scene"],
@@ -64,7 +64,7 @@ T = {
 
   ["h2", "¿Cómo hago algo cada 2 segundos?", "toutes-les-2-secondes"],
   ["bloc", [["ol", [
-   "Conecta **{N:Au Démarrage}** → **{N:Répéter}**.",
+   "Conecta **{N:Au démarrage}** → **{N:Répéter}**.",
    "Ajusta **{N:Répéter}**: 2 segundos entre cada vez, y el número de veces (0 = sin fin). Dale un nombre (por ejemplo «lluvia») si quieres pararlo más tarde.",
    "Conecta su salida del medio («Cada vez») a tu acción: **{N:Créer un objet}**, **{N:Jouer un son}**…",
    "Para pararlo: **{N:Arrêter un minuteur}** con el mismo nombre (vacío = todos los temporizadores).",
@@ -73,7 +73,7 @@ T = {
   ["h2", "¿Para qué sirve el nodo «{N:Séquence}»?", "sequence"],
   ["bloc", [["ul", [
    "Ejecuta sus salidas **1, 2, 3, 4** una detrás de otra, a partir de un solo evento.",
-   "Ejemplo: **{N:Au Démarrage}** → **{N:Séquence}**: 1 = colocar al jugador, 2 = poner la música, 3 = mostrar la puntuación.",
+   "Ejemplo: **{N:Au démarrage}** → **{N:Séquence}**: 1 = colocar al jugador, 2 = poner la música, 3 = mostrar la puntuación.",
    "Es útil porque una salida tiene un solo cable: **{N:Séquence}** te da 4 puntos de partida bien ordenados. Una salida sin cable se salta.",
    "Cuidado: un **{N:Attendre}** en la rama 1 no retrasa la rama 2. Para esperar, pon los nodos uno detrás de otro."]]]],
 
@@ -84,10 +84,10 @@ T = {
    "El nodo sigue la salida del primer caso que coincide: 1 = espada, 2 = arco, 3 = varita. Si ningún caso coincide, sigue **{N:Aucun}**.",
    "Después, continúa por su última salida («Después»), sea cual sea el caso."]]]],
 
-  ["h2", "¿Para qué sirve «{N:Cooldown}» (que algo no se repita demasiado rápido)?", "cooldown"],
+  ["h2", "¿Para qué sirve «{N:Pas plus d'une fois toutes les…}» (que algo no se repita demasiado rápido)?", "cooldown"],
   ["bloc", [["ul", [
    "Deja pasar una acción **como mucho una vez** por cada espera, en segundos. Perfecto para un disparo o un salto que no se puede repetir sin parar.",
-   "Ejemplo: **{N:Au Clic sur Objet}** (botón de disparo) → **{N:Cooldown}** 0.5 → salida **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Ejemplo: **{N:Au clic sur un objet}** (botón de disparo) → **{N:Pas plus d'une fois toutes les…}** 0.5 → salida **{N:Prêt}** → **{N:Tirer un objet}**.",
    "¿Demasiado pronto? El nodo sigue la otra salida («Aún no»): déjala vacía, o pon un sonidito.",
    "Si eliges un objeto en **{N:①  Sur quoi ?}**, cada objeto tiene su propia espera (cada enemigo dispara a su ritmo). Mira también [Disparar](guide:faire-tirer)."]]]],
 
@@ -101,14 +101,14 @@ T = {
   ["h2", "¿Cómo envío un «mensaje» para ejecutar los mismos nodos desde varios sitios?", "message-evenement"],
   ["bloc", [["ul", [
    "En Yop2D, los objetos no tienen cada uno sus propios nodos: cada escena tiene **un solo Blueprint** para todos sus objetos.",
-   "Coloca un evento **{N:Événement Local}** y dale un nombre (perdido). Pon debajo los nodos que quieres ejecutar.",
+   "Coloca un evento **{N:Quand un événement est appelé}** y dale un nombre (perdido). Pon debajo los nodos que quieres ejecutar.",
    "En cualquier sitio del mismo **{N:Blueprint}**, **{N:Appeler un événement}** con el mismo nombre ejecuta esos nodos. Los prefabs colocados en la escena también lo oyen.",
-   "Entre la escena y el HUD (dos Blueprints): cambia una variable del juego y atrápala con **{N:Quand Variable Change}**. Para nodos que puedes usar en **todas** las escenas: mira la pregunta siguiente."]]]],
+   "Entre la escena y el HUD (dos Blueprints): cambia una variable del juego y atrápala con **{N:Quand une variable change}**. Para nodos que puedes usar en **todas** las escenas: mira la pregunta siguiente."]]]],
 
   ["h2", "¿Cómo creo mi propio nodo?", "mon-noeud"],
   ["bloc", [["ol", [
    "En el **{N:Blueprint}**, toca el botón que muestra el **nombre de la escena** (▾), luego **{N:Créer mon nœud…}** y dale un nombre (PerderVida). También en el panel **{N:RESSOURCES}** del editor, parte **{N:MES NŒUDS}**.",
-   "Se abre un Blueprint nuevo, con **{N:Au Démarrage}**: ahí empieza tu nodo. Pon debajo los nodos que quieres ejecutar.",
+   "Se abre un Blueprint nuevo, con **{N:Au démarrage}**: ahí empieza tu nodo. Pon debajo los nodos que quieres ejecutar.",
    "Si quieres: **{N:Réglages de mon nœud}** → **{N:Ajouter une entrée}** (por ejemplo «points»). En tu nodo, escribe `=points`.",
    "Vuelve a tu escena (el mismo botón ▾). Usa **{N:Lancer un de mes nœuds}** y elige tu nodo: funciona en todas las escenas del proyecto."]]]],
 

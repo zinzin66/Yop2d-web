@@ -31,7 +31,7 @@ T["fr"] = {
     "Touche un nom pour **choisir** l'objet : ses réglages s'ouvrent dans l'Inspecteur. À partir de 6 objets, **{N:Filtrer les objets}** retrouve un objet par son nom.",
     "À droite de chaque objet : l'**œil** (**{N:Visible en jeu}**) et le **cadenas** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Appui long** sur un objet, puis glisse-le sur un autre : il devient son **enfant** (il le suit partout). Lâché dans le vide : il n'a plus de parent.",
-    "Le **+** du bandeau ouvre la fenêtre **{N:Objet}** pour en ajouter un."]]]],
+    "Le **+** du bandeau ouvre la fenêtre **{N:Ajouter}** pour en ajouter un."]]]],
 
   ["h2", "Comment ajouter, renommer, copier ou supprimer une scène ?", "scenes"],
   ["bloc", [["ul", [
@@ -39,7 +39,7 @@ T["fr"] = {
     "**Ajouter** : le **+** du bandeau → **{N:Scène 2D}** ou **{N:Scène 3D}** → un nom → **{N:Créer}**.",
     "**Ouvrir** une autre scène : touche son nom.",
     "Touche la scène **déjà ouverte** pour son menu : **{N:Renommer la scène}**, **{N:Dupliquer la scène}**, **{N:Scène de départ du jeu}**, **{N:Supprimer la scène}**. Les nœuds qui citent la scène suivent son nouveau nom.",
-    "Attention : supprimer une scène efface aussi ses objets, et **{N:Annuler}** ne la fait pas revenir. Pour passer d'une scène à l'autre en jeu : [Changer de scène](guide:faire-changer-scene)."]]]],
+    "Attention : supprimer une scène efface aussi ses objets, et **{N:Annuler|geste}** ne la fait pas revenir. Pour passer d'une scène à l'autre en jeu : [Changer de scène](guide:faire-changer-scene)."]]]],
 
   ["h2", "Comment choisir la scène où commence le jeu ?", "scene-depart"],
   ["bloc", [["ul", [
@@ -75,13 +75,13 @@ T["fr"] = {
 
   ["h2", "Comment annuler une erreur ?", "annuler"],
   ["bloc", [["ul", [
-    "Bouton **{N:Annuler}** en haut de l'éditeur ; **{N:Refaire}** remet ce que tu viens d'annuler. Le **{N:Blueprint}** a aussi ses boutons **{N:Annuler}** et **{N:Refaire}**.",
+    "Bouton **{N:Annuler|geste}** en haut de l'éditeur ; **{N:Refaire}** remet ce que tu viens d'annuler. Le **{N:Blueprint}** a aussi ses boutons **{N:Annuler|geste}** et **{N:Refaire}**.",
     "Yop2D se souvient des **60 derniers changements**, tant que tu restes dans la même scène. Si tu changes de scène ou passes au **{N:Blueprint}**, la liste repart de zéro.",
-    "**{N:Annuler}** ne fait pas revenir une scène supprimée."]]]],
+    "**{N:Annuler|geste}** ne fait pas revenir une scène supprimée."]]]],
 
   ["h2", "Comment poser un post-it dans ma scène ?", "post-it"],
   ["bloc", [["ul", [
-    "Dans une scène 2D : **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Écris ton texte dans l'Inspecteur (**{N:Texte}**).",
+    "Dans une scène 2D : **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Écris ton texte dans l'Inspecteur (**{N:Texte}**).",
     "La note est **visible seulement dans l'éditeur** : le joueur ne la voit jamais. Idéal pour te laisser un rappel (« ici, mettre une porte »).",
     "Dans le **{N:Blueprint}**, le bouton **{N:Post-it}** pose une note au milieu des nœuds, et **{N:Cadre}** entoure un groupe de nœuds."]]]],
 
@@ -141,7 +141,7 @@ T["en"] = {
     "Tap a name to **choose** the object: its settings open in the Inspector. From 6 objects on, **{N:Filtrer les objets}** finds an object by its name.",
     "On the right of each object: the **eye** (**{N:Visible en jeu}**) and the **padlock** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Long press** an object, then drag it onto another one: it becomes its **child** (it follows it everywhere). Dropped on empty space: it has no parent any more.",
-    "The **+** of the title bar opens the **{N:Objet}** window to add one."]]]],
+    "The **+** of the title bar opens the **{N:Ajouter}** window to add one."]]]],
 
   ["h2", "How do I add, rename, copy or delete a scene?", "scenes"],
   ["bloc", [["ul", [
@@ -149,7 +149,7 @@ T["en"] = {
     "**Add**: the **+** of the title bar → **{N:Scène 2D}** or **{N:Scène 3D}** → a name → **{N:Créer}**.",
     "**Open** another scene: tap its name.",
     "Tap the scene that is **already open** for its menu: **{N:Renommer la scène}**, **{N:Dupliquer la scène}**, **{N:Scène de départ du jeu}**, **{N:Supprimer la scène}**. The nodes that name the scene follow its new name.",
-    "Careful: deleting a scene also deletes its objects, and **{N:Annuler}** does not bring it back. To go from one scene to another during the game: [Change scene](guide:faire-changer-scene)."]]]],
+    "Careful: deleting a scene also deletes its objects, and **{N:Annuler|geste}** does not bring it back. To go from one scene to another during the game: [Change scene](guide:faire-changer-scene)."]]]],
 
   ["h2", "How do I choose the scene where the game starts?", "scene-depart"],
   ["bloc", [["ul", [
@@ -185,13 +185,13 @@ T["en"] = {
 
   ["h2", "How do I undo a mistake?", "annuler"],
   ["bloc", [["ul", [
-    "The **{N:Annuler}** button at the top of the editor; **{N:Refaire}** brings back what you just undid. The **{N:Blueprint}** has its own **{N:Annuler}** and **{N:Refaire}** buttons too.",
+    "The **{N:Annuler|geste}** button at the top of the editor; **{N:Refaire}** brings back what you just undid. The **{N:Blueprint}** has its own **{N:Annuler|geste}** and **{N:Refaire}** buttons too.",
     "Yop2D remembers the **last 60 changes**, as long as you stay in the same scene. If you change scene or go to the **{N:Blueprint}**, the list starts again from zero.",
-    "**{N:Annuler}** does not bring back a deleted scene."]]]],
+    "**{N:Annuler|geste}** does not bring back a deleted scene."]]]],
 
   ["h2", "How do I put a sticky note in my scene?", "post-it"],
   ["bloc", [["ul", [
-    "In a 2D scene: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Type your text in the Inspector (**{N:Texte}**).",
+    "In a 2D scene: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Type your text in the Inspector (**{N:Texte}**).",
     "The note is **only visible in the editor**: the player never sees it. Great to leave yourself a reminder (« put a door here »).",
     "In the **{N:Blueprint}**, the **{N:Post-it}** button puts a note among the nodes, and **{N:Cadre}** draws a frame around a group of nodes."]]]],
 

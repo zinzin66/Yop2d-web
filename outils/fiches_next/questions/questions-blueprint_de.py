@@ -18,8 +18,8 @@ T = {
   ["bloc", [["ul", [
    "Zieh deinen Finger vom **rechten Kreis** eines Knotens (seinem Ausgang) zum Kreis **{N:Entrer}** links am nächsten Knoten. Ein Kabel erscheint: Der 2. Knoten läuft nach dem 1.",
    "Ein Ausgang hat **nur ein Kabel**: Wenn du ihn woanders anschließt, verschwindet das alte Kabel. Um mehrere Dinge zu tun, setz die Knoten hintereinander oder nimm **{N:Séquence}**.",
-   "Um ein Kabel durchzuschneiden: Pack sein Ende auf der Seite von **{N:Entrer}** und lass es an einer leeren Stelle los. Wenn sich die Liste **{N:Et ensuite ?}** öffnet, schließ sie mit ✕.",
-   "Ein Knoten, den kein Kabel mit einem Ereignis (wie **{N:Au Démarrage}**) verbindet, läuft nie."]]]],
+   "Um ein Kabel durchzuschneiden: Zieh sein Ende aus dem Kreis **{N:Entrer}**, in dem es steckt, und lass es an einer leeren Stelle los. Die Meldung **{N:Fil coupé}** erscheint.",
+   "Ein Knoten, den kein Kabel mit einem Ereignis (wie **{N:Au démarrage}**) verbindet, läuft nie."]]]],
 
   ["h2", "Warum stehen manche Knoten unter „{N:Nœuds 3D seulement}“?", "noeuds-3d"],
   ["bloc", [["ul", [
@@ -30,7 +30,7 @@ T = {
   ["h2", "Wie räume ich einen unordentlichen Blueprint auf?", "ranger-blueprint"],
   ["bloc", [["ul", [
    "Tippe in der oberen Leiste auf **{N:Ranger}**: Jedes Ereignis und alles, was danach kommt, wird von links nach rechts in eine Reihe gebracht.",
-   "Gefällt dir das Ergebnis nicht? **{N:Annuler}** setzt die Knoten wieder dahin, wo sie waren.",
+   "Gefällt dir das Ergebnis nicht? **{N:Annuler|geste}** setzt die Knoten wieder dahin, wo sie waren.",
    "**{N:Tout voir}** zeigt alle Knoten auf einmal. Um Knoten unter einem Titel zu sammeln: **{N:Cadre}** (siehe die Frage zum Notizzettel weiter unten)."]]]],
 
   ["h2", "Wie kopiere ich Knoten in eine andere Szene?", "copier-autre-scene"],
@@ -64,7 +64,7 @@ T = {
 
   ["h2", "Wie mache ich etwas alle 2 Sekunden?", "toutes-les-2-secondes"],
   ["bloc", [["ol", [
-   "Verbinde **{N:Au Démarrage}** → **{N:Répéter}**.",
+   "Verbinde **{N:Au démarrage}** → **{N:Répéter}**.",
    "Stell **{N:Répéter}** ein: 2 Sekunden zwischen jedem Mal und die Anzahl der Male (0 = endlos). Gib ihm einen Namen (zum Beispiel „regen“), wenn du ihn später stoppen willst.",
    "Verbinde seinen mittleren Ausgang („Jedes Mal“) mit deiner Aktion: **{N:Créer un objet}**, **{N:Jouer un son}**…",
    "Zum Stoppen: **{N:Arrêter un minuteur}** mit demselben Namen (leer = alle Timer).",
@@ -73,7 +73,7 @@ T = {
   ["h2", "Wofür ist der Knoten „{N:Séquence}“?", "sequence"],
   ["bloc", [["ul", [
    "Er lässt seine Ausgänge **1, 2, 3, 4** nacheinander laufen, ausgehend von einem einzigen Ereignis.",
-   "Beispiel: **{N:Au Démarrage}** → **{N:Séquence}**: 1 = den Spieler hinsetzen, 2 = die Musik starten, 3 = den Punktestand zeigen.",
+   "Beispiel: **{N:Au démarrage}** → **{N:Séquence}**: 1 = den Spieler hinsetzen, 2 = die Musik starten, 3 = den Punktestand zeigen.",
    "Praktisch, weil ein Ausgang nur ein Kabel hat: **{N:Séquence}** gibt dir 4 ordentliche Startpunkte. Ein Ausgang ohne Kabel wird übersprungen.",
    "Achtung: Ein **{N:Attendre}** in Zweig 1 hält Zweig 2 nicht auf. Um zu warten, setz die Knoten hintereinander."]]]],
 
@@ -84,10 +84,10 @@ T = {
    "Der Knoten folgt dem Ausgang des ersten passenden Falls: 1 = Schwert, 2 = Bogen, 3 = Zauberstab. Wenn kein Fall passt, folgt er **{N:Aucun}**.",
    "Danach geht es über seinen letzten Ausgang („Danach“) weiter, egal welcher Fall es war."]]]],
 
-  ["h2", "Wofür ist „{N:Cooldown}“ (damit sich etwas nicht zu schnell wiederholt)?", "cooldown"],
+  ["h2", "Wofür ist „{N:Pas plus d'une fois toutes les…}“ (damit sich etwas nicht zu schnell wiederholt)?", "cooldown"],
   ["bloc", [["ul", [
    "Er lässt eine Aktion **höchstens einmal** pro Wartezeit (in Sekunden) durch. Perfekt für einen Schuss oder einen Sprung, den man nicht dauernd drücken soll.",
-   "Beispiel: **{N:Au Clic sur Objet}** (Feuerknopf) → **{N:Cooldown}** 0.5 → Ausgang **{N:Prêt}** → **{N:Tirer un objet}**.",
+   "Beispiel: **{N:Au clic sur un objet}** (Feuerknopf) → **{N:Pas plus d'une fois toutes les…}** 0.5 → Ausgang **{N:Prêt}** → **{N:Tirer un objet}**.",
    "Zu früh? Der Knoten folgt dem anderen Ausgang („Noch nicht“): Lass ihn leer oder spiel einen kleinen Ton.",
    "Wenn du ein Objekt in **{N:①  Sur quoi ?}** wählst, hat jedes Objekt seine eigene Wartezeit (jeder Gegner schießt in seinem eigenen Takt). Sieh dir auch [Schießen](guide:faire-tirer) an."]]]],
 
@@ -101,14 +101,14 @@ T = {
   ["h2", "Wie schicke ich eine „Nachricht“, um dieselben Knoten von mehreren Stellen aus zu starten?", "message-evenement"],
   ["bloc", [["ul", [
    "In Yop2D hat nicht jedes Objekt seine eigenen Knoten: Jede Szene hat **einen Blueprint** für alle ihre Objekte.",
-   "Setz ein Ereignis **{N:Événement Local}** und gib ihm einen Namen (verloren). Setz die Knoten, die laufen sollen, darunter.",
+   "Setz ein Ereignis **{N:Quand un événement est appelé}** und gib ihm einen Namen (verloren). Setz die Knoten, die laufen sollen, darunter.",
    "Überall im selben **{N:Blueprint}** startet **{N:Appeler un événement}** mit demselben Namen diese Knoten. Prefabs, die in der Szene stehen, hören es auch.",
-   "Zwischen der Szene und dem HUD (zwei Blueprints): Ändere eine Spielvariable und fang sie mit **{N:Quand Variable Change}** auf. Für Knoten, die du in **jeder** Szene benutzen kannst: siehe die nächste Frage."]]]],
+   "Zwischen der Szene und dem HUD (zwei Blueprints): Ändere eine Spielvariable und fang sie mit **{N:Quand une variable change}** auf. Für Knoten, die du in **jeder** Szene benutzen kannst: siehe die nächste Frage."]]]],
 
   ["h2", "Wie baue ich meinen eigenen Knoten?", "mon-noeud"],
   ["bloc", [["ol", [
    "Tippe im **{N:Blueprint}** auf den Knopf, der den **Namen der Szene** (▾) zeigt, dann auf **{N:Créer mon nœud…}** und gib ihm einen Namen (LebenVerlieren). Das geht auch im Feld **{N:RESSOURCES}** des Editors, Teil **{N:MES NŒUDS}**.",
-   "Ein neuer Blueprint öffnet sich, mit **{N:Au Démarrage}**: Dort beginnt dein Knoten. Setz die Knoten, die laufen sollen, darunter.",
+   "Ein neuer Blueprint öffnet sich, mit **{N:Au démarrage}**: Dort beginnt dein Knoten. Setz die Knoten, die laufen sollen, darunter.",
    "Wenn du willst: **{N:Réglages de mon nœud}** → **{N:Ajouter une entrée}** (zum Beispiel „points“). Schreib in deinem Knoten `=points`.",
    "Geh zurück zu deiner Szene (derselbe Knopf ▾). Nimm **{N:Lancer un de mes nœuds}** und wähle deinen Knoten: Er funktioniert in jeder Szene des Projekts."]]]],
 

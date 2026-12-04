@@ -1,10 +1,10 @@
 T = {
  "blocs": [
-  ["h2", "{N:Au Démarrage}, {N:À chaque image} oder {N:À chaque nouvelle scène}?", "demarrage-chaque-image"],
+  ["h2", "{N:Au démarrage}, {N:À chaque image} oder {N:À chaque nouvelle scène}?", "demarrage-chaque-image"],
   ["bloc", [["ul", [
-    "**{N:Au Démarrage}**: **einmal**, wenn die Szene startet (und wieder nach **{N:Recommencer la scène}**). Zum Beispiel: Punktestand auf 0, Musik, Gegner aufstellen.",
+    "**{N:Au démarrage}**: **einmal**, wenn die Szene startet (und wieder nach **{N:Recommencer la scène}**). Zum Beispiel: Punktestand auf 0, Musik, Gegner aufstellen.",
     "**{N:À chaque image}**: **ununterbrochen**, etwa 60-mal pro Sekunde. Zum Beispiel: ein Text, der dem Finger folgt, prüfen, ob `vies <= 0`. Setz nie einen Sound, eine Musik oder das Erstellen von Objekten hinein.",
-    "**{N:À chaque nouvelle scène}**: jedes Mal, wenn sich eine Szene öffnet, auch im **HUD**, das von einer Szene zur nächsten offen bleibt. Zum Beispiel: im HUD die Stoppuhr bei jedem Level zurücksetzen. In einer normalen Szene reicht **{N:Au Démarrage}**.",
+    "**{N:À chaque nouvelle scène}**: jedes Mal, wenn sich eine Szene öffnet, auch im **HUD**, das von einer Szene zur nächsten offen bleibt. Zum Beispiel: im HUD die Stoppuhr bei jedem Level zurücksetzen. In einer normalen Szene reicht **{N:Au démarrage}**.",
     "Um ab und zu etwas zu tun (alle 2 Sekunden): **{N:Répéter}**."]]]],
   ["h2", "{N:Condition}, {N:Si une variable…} oder {N:Si / Sinon}?", "condition-si-variable-si-sinon"],
   ["bloc", [["ul", [
@@ -12,12 +12,12 @@ T = {
     "**{N:Condition}**: Du **schreibst** den Vergleich, mit allem, was eine Formel kann: `score >= 10`, `player.x > 500`, `prenom = \"Léa\"`. Ausgänge **Wahr**, **Falsch** und **Danach** (hinterher, in beiden Fällen).",
     "**{N:Si / Sinon}**: **zwei** Bedingungen hintereinander: **Wenn** die 1. wahr ist, sonst **Sonst wenn** die 2. wahr ist, sonst **Sonst**. Zum Beispiel: Gold-, Silber- oder Bronzemedaille je nach Punktestand.",
     "Ein Ausgang pro Zahl (1, 2, 3…), bis zu 6 Fälle: **{N:Selon la valeur}**."]]]],
-  ["h2", "{N:Déplacer Objet}, {N:Glisser vers}, {N:Pousser objet}, {N:Pousser selon un angle} oder {N:Pousser (force physique)}?", "deplacer-glisser-pousser"],
+  ["h2", "{N:Déplacer un objet}, {N:Glisser vers}, {N:Pousser un objet}, {N:Pousser selon un angle} oder {N:Pousser (force physique)}?", "deplacer-glisser-pousser"],
   ["bloc", [["ul", [
-    "**{N:Déplacer Objet}**: **teleportiert** das Objekt sofort nach X, Y. Zum Beispiel: den Spieler zurück an den Start setzen.",
+    "**{N:Déplacer un objet}**: **teleportiert** das Objekt sofort nach X, Y. Zum Beispiel: den Spieler zurück an den Start setzen.",
     "**{N:Glisser vers}**: bringt es **sanft** nach X, Y, in der gewählten Zeit; die nächsten Knoten warten nicht. Zum Beispiel: ein Menü, das in den Bildschirm gleitet. Diese beiden gehen durch Wände.",
-    "**{N:Pousser objet}**: bewegt es um einen **kleinen Schritt** (X und Y werden zu seiner Position addiert); eine Figur bleibt an Wänden stehen. Wiederhole ihn (**{N:Maintenu sur Objet}**, **{N:À chaque image}**), um voranzukommen. Zum Beispiel: ein Pfeil auf dem Bildschirm, der den Helden bewegt.",
-    "**{N:Pousser selon un angle}**: gibt ihm einen **Schubs** in eine Richtung (0 = rechts, 90 = unten, 180 = links, 270 = oben); es bewegt sich von allein weiter. Zum Beispiel: eine Feder, die den Spieler schräg wegschleudert.",
+    "**{N:Pousser un objet}**: bewegt es um einen **kleinen Schritt** (X und Y werden zu seiner Position addiert); eine Figur bleibt an Wänden stehen. Wiederhole ihn (**{N:Doigt maintenu sur un objet}**, **{N:À chaque image}**), um voranzukommen. Zum Beispiel: ein Pfeil auf dem Bildschirm, der den Helden bewegt.",
+    "**{N:Pousser selon un angle}**: **schickt** es in eine Richtung (0 = rechts, 90 = unten, 180 = links, 270 = oben): Es gleitet, wird langsamer und bleibt dann stehen; eine Wand hält es auch an. Ein Objekt, das nicht gefallen ist, fängt nicht an zu fallen. Zum Beispiel: eine Feder, die den Spieler schräg wegschleudert.",
     "**{N:Pousser (force physique)}**: nur für ein Objekt mit **{N:Physique réaliste}**: eine echte Kraft. „Ein Stoß“ = ein sofortiger Schubs (ein Tritt); „Dauerschub“ = in jedem Frame wiederholen (Rakete, Wind)."]]]],
   ["h2", "{N:Arrêter l'objet}, {N:Stopper les mouvements} oder {N:Arrêter le mouvement}?", "arreter-stopper"],
   ["bloc", [["ul", [
@@ -41,20 +41,23 @@ T = {
   ["h2", "{N:Objet Parent}, {N:Lier deux objets}, {N:Relier deux objets} (Physik) oder {N:Attacher deux objets (3D)}?", "parent-lier-relier-attacher"],
   ["bloc", [["ul", [
     "**{N:Objet Parent}** (Inspektor, Bereich **{N:Pour les nœuds (tag, parent)}**): Das Objekt wird das **Kind** eines anderen und folgt ihm überallhin, im Editor und im Spiel; es wird mit ihm versteckt. Es geht auch so: lange auf seinen Namen in der Objektliste drücken und ihn dann auf das Elternobjekt ziehen. Zum Beispiel: ein Hut auf einer Figur.",
-    "**{N:Lier deux objets}** (Kategorie **{N:Objets (créer, détruire, tirer)}**): dasselbe **während des Spiels**: Objekt A wird das Kind von B. Zum Beispiel: Der Held hebt ein Schwert auf, das ihm dann folgt.",
+    "**{N:Lier deux objets}** (Kategorie **{N:Objets (créer, détruire, tirer)}**): dasselbe **während des Spiels**: Objekt A wird das Kind von B (es folgt B und dreht sich mit). Zum Beispiel: Der Held hebt ein Schwert auf, das ihm dann folgt. Einstellung **Aktion** „Lösen: A folgt niemandem mehr“ zum Loslassen.",
     "**{N:Relier deux objets}** (Kategorie **{N:Physique}**): eine echte **physikalische** Verbindung in 2D (Scharnier, Stange, Feder, Seil, Rad…) zwischen Objekten mit **{N:Physique réaliste}**: Sie schwingen, ziehen, federn. Zum Beispiel: ein Pendel, eine Brücke aus Brettern. **{N:Couper une liaison}** löst sie wieder.",
     "**{N:Attacher deux objets (3D)}**: dasselbe in **3D** (Scharnier, Kugelgelenk, Feder, verschweißt), mit 3D-Physik-Objekten; **{N:Détacher (3D)}** trennt sie. Zum Beispiel: eine Tür, die schwingt. Um ein Objekt in der Hand zu halten: **{N:Accrocher à une main (3D)}**."]]]],
   ["h2", "{N:Mettre le jeu en pause}, {N:Vitesse du jeu (ralenti)} oder {N:Arrêt sur image (impact)}?", "pause-ralenti-arret"],
   ["bloc", [["ul", [
-    "**{N:Mettre le jeu en pause}**: Die Szene hält an (Bewegungen, Timer, Musik) bis **{N:Reprendre le jeu}**. Die Pause-Knöpfe kommen in ein HUD. Zum Beispiel: ein Pausenmenü, sieh dir [Ein Pausenmenü](guide:faire-pause) an.",
-    "**{N:Vitesse du jeu (ralenti)}**: Das ganze Spiel läuft langsamer oder schneller (1 = normal, 0.5 = Zeitlupe, 2 = doppelt so schnell) und **bleibt so**, bis du wieder 1 einstellst. Zum Beispiel: Zeitlupe, wenn der Held über den Boss springt.",
+    "**{N:Mettre le jeu en pause}**: Die Szene hält an (Bewegungen, Timer, Musik) bis **{N:Reprendre le jeu}** (oder einem Szenenwechsel). Die Pause-Knöpfe kommen in ein HUD. Zum Beispiel: ein Pausenmenü, sieh dir [Ein Pausenmenü](guide:faire-pause) an.",
+    "**{N:Vitesse du jeu (ralenti)}**: Das ganze Spiel läuft langsamer oder schneller (1 = normal, 0.5 = Zeitlupe, 2 = doppelt so schnell) und **bleibt so**, bis du wieder 1 einstellst oder die Szene wechselt. Zum Beispiel: Zeitlupe, wenn der Held über den Boss springt.",
     "**{N:Arrêt sur image (impact)}**: friert (fast) das ganze Spiel für einen **ganz kurzen Moment** ein, dann geht das Spiel **von selbst** weiter. Zum Beispiel: 0.06 Sekunden, wenn ein Gegner explodiert, damit der Treffer mehr Wucht hat."]]]],
-  ["h2", "Spielvariable oder Objektvariable?", "variable-jeu-objet"],
+  ["h2", "Spiel-, Szenen- oder Objektvariable?", "variable-jeu-objet"],
   ["bloc", [["ul", [
     "**Spielvariable** (**{N:VARIABLES DU JEU}**, oder **{N:Nouvelle variable…}** in den Einstellungen eines Knotens): **ein einziger Wert** für das ganze Spiel, der von einer Szene zur nächsten bleibt. Zum Beispiel: `score`, `vies`.",
+    "**Szenenvariable** (**{N:Nouvelle variable}** → **{N:De cette scène}**): Es gibt sie nur in dieser Szene, und sie **bekommt bei jedem Öffnen der Szene wieder ihren Startwert**. Zum Beispiel: die Zahl der Gegner, die in diesem Level besiegt werden müssen.",
     "**Objektvariable**: **Jedes Objekt hat seine eigene**, und jede Kopie auch. Zum Beispiel: das Leben (`vie`) jedes Gegners. Man erstellt sie mit einem Knoten: **{N:Donner de la vie à l'objet}** (`vie`), **{N:Modifier une statistique}** (ein Name, wie du willst) oder **{N:Donner les valeurs d'une ligne (tableau)}**.",
+    "Ohne Knoten anlegen: Tippe auf das Objekt, dann im Inspektor **{N:Pour les nœuds (tag, parent)}** → **{N:VARIABLES DE L'OBJET}** → **{N:Ajouter une variable}** (Name, Typ, Startwert).",
     "Um sie in einer Formel zu lesen: der Name des Objekts, ein Punkt, dann die Variable: `=ennemi.vie`, oder `=implique.vie` für das beteiligte Objekt (das berührte Objekt).",
-    "Um sie zu ändern: **{N:Modifier une statistique}**; um sie zu prüfen: **{N:Si la statistique…}**. Sieh dir auch [Eine Variable erstellen und benutzen](guide:faire-variable) an."]]]],
+    "Um sie zu ändern: **{N:Modifier une statistique}**; um sie zu prüfen: **{N:Si la statistique…}**. Sieh dir auch [Eine Variable erstellen und benutzen](guide:faire-variable) an.",
+    "**{N:Ajouter à une variable}** und **{N:Modifier une variable}** ändern sie auch: Wähle sie in der Liste **{N:Variable}** in der Gruppe **{N:Variables des objets (colonnes des tableaux…)}** und ziele in **{N:①  Sur quoi ?}** auf das Objekt."]]]],
   ["h2", "{N:Sauvegarder l'état} oder {N:Sauvegarder les variables dans un fichier}?", "sauvegarder-etat-fichier"],
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**: ein **Checkpoint** während des Spiels. Er merkt sich die Objekte der Szene und die Spielvariablen; **{N:Restaurer l'état}** stellt alles wieder so her, wie es in diesem Moment war. Nur ein Checkpoint auf einmal, und alles ist weg, wenn das Spiel geschlossen wird. Zum Beispiel: eine Fahne in der Mitte des Levels.",
@@ -64,6 +67,6 @@ T = {
   ["bloc", [["ul", [
     "**{N:Tombe et rebondit}** (in **{N:⚙ Comportement de l'objet}**): einfach und leicht. Das Objekt fällt gerade nach unten, prallt mehr oder weniger ab (**{N:Rebond}**, **{N:Gravité}**) und bleibt auf Objekten mit **{N:Sol / mur}** liegen. Es dreht sich nicht und rollt nicht. Zum Beispiel: eine fallende Frucht, eine hüpfende Münze.",
     "**{N:Physique réaliste}**: wie im echten Leben. Das Objekt rollt, dreht sich, stapelt sich, schiebt die anderen. Einstellungen: **{N:Type d'objet}**, **{N:Matière}** (Holz, Eis, Gummi…), **{N:Poids}**, **{N:Rebond}**… Zum Beispiel: ein Kistenstapel, der einstürzt.",
-    "Nur Objekte mit **{N:Physique réaliste}** funktionieren mit **{N:Relier deux objets}**, **{N:Pousser (force physique)}**, **{N:Explosion (souffle physique)}** und **{N:Au Choc (Physique)}**."]]]],
+    "Nur Objekte mit **{N:Physique réaliste}** funktionieren mit **{N:Relier deux objets}**, **{N:Pousser (force physique)}**, **{N:Explosion (souffle physique)}** und **{N:Au choc (physique)}**."]]]],
  ],
 }

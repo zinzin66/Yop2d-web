@@ -66,7 +66,7 @@ F5 = dict(
    ["地面には **{N:comp_sol}** の動き方が必要だよ（**{N:comp_bouton}** の中）。",
     "キャラクターには地面がわかる動き方が必要：**{N:comp_plateforme}**。"]],
   ["キャラクターがジョイスティックで動かない",
-   ["シーンに **{N:fa_joystick}** オブジェクトが必要だよ（**{N:Objet}** → **{N:Interactifs}** → **{N:fa_joystick}**）。",
+   ["シーンに **{N:fa_joystick}** オブジェクトが必要だよ（**{N:Ajouter}** → **{N:Interactifs}** → **{N:fa_joystick}**）。",
     "キャラクターには **{N:comp_plateforme}** か **{N:comp_dessus}** の動き方をつけて、**{N:comp_commandes}** の行を **{N:comp_joystick}** にしよう。"]],
   ["コピーが出てこない",
    ["「{N:generer_clone}」では、**{N:Objet}** がコピーの出てくる場所、**{N:Objet B}** がコピーするお手本だよ。",

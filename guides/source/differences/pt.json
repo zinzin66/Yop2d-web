@@ -137,7 +137,7 @@
       "**Mover Objeto**: **teletransporta** o objeto na hora para X, Y. Por exemplo: colocar o jogador de volta no início.",
       "**Deslizar para**: leva ele **suavemente** até X, Y, durante o tempo escolhido; os próximos nós não esperam. Por exemplo: um menu que entra deslizando na tela. Esses dois atravessam as paredes.",
       "**Empurrar objeto**: move ele **um passinho** (X e Y são somados à posição dele); um personagem para contra as paredes. Repita (**Objeto Mantido Pressionado**, **A cada frame**) para avançar. Por exemplo: uma seta na tela que move o herói.",
-      "**Empurrar em um ângulo**: dá a ele um **empurrão** numa direção (0 = direita, 90 = baixo, 180 = esquerda, 270 = cima); ele continua sozinho. Por exemplo: uma mola que joga o jogador na diagonal.",
+      "**Empurrar em um ângulo**: **manda** o objeto numa direção (0 = direita, 90 = baixo, 180 = esquerda, 270 = cima): ele desliza, vai mais devagar e depois para; uma parede também o para. Um objeto que não caía não começa a cair. Por exemplo: uma mola que joga o jogador na diagonal.",
       "**Empurrar (força física)**: só para um objeto **Física realista**: uma força de verdade. “Uma pancada” = um empurrão na hora (um chute); “Empurrão contínuo” = para repetir a cada frame (foguete, vento)."
      ]
     ]
@@ -145,7 +145,7 @@
   ],
   [
    "h2",
-   "Parar o objeto, Parar movimentos ou Parar o movimento?",
+   "Parar o objeto, Parar movimentos ou Parar o movimento (etapas)?",
    "arreter-stopper"
   ],
   [
@@ -156,7 +156,7 @@
      [
       "**Parar o objeto**: corta na hora a velocidade e os empurrões dele, e também **Avançar continuamente**, **Perseguir um objeto** e **Fugir de um objeto**. Por exemplo: um inimigo congelado por um feitiço de gelo.",
       "**Parar movimentos**: tudo isso, **mais** **Ir até um objeto (caminho)**, **Girar o objeto sem parar** e **Reproduzir movimento (etapas)**. O mais completo. Por exemplo: congelar tudo quando o jogo é perdido.",
-      "**Parar o movimento**: para **só** **Reproduzir movimento (etapas)** (um movimento feito com **Criar um movimento**). Por exemplo: parar uma ponte que se move quando um botão é tocado.",
+      "**Parar o movimento (etapas)**: para **só** **Reproduzir movimento (etapas)** (um movimento feito com **Criar um movimento**). Por exemplo: parar uma ponte que se move quando um botão é tocado.",
       "Nenhum dos três para **Seguir o percurso** (use **Parar o percurso**) nem **Deslizar para**. O comportamento (joystick, **Patrulha (vai e volta)**…) continua: para mudar, **Mudar o comportamento**."
      ]
     ]
@@ -164,7 +164,7 @@
   ],
   [
    "h2",
-   "Número aleatório (nó), Número aleatório (fio verde) ou random()?",
+   "Número aleatório (nó), Número ao acaso (fio verde) ou random()?",
    "nombre-aleatoire-hasard"
   ],
   [
@@ -175,7 +175,7 @@
      [
       "**Número aleatório** (categoria **Variáveis e Inventário**): um nó que coloca um número sorteado **numa variável**. Por exemplo: jogar um dado, `random(1, 6)` na variável `de`.",
       "`random(1, 6)`: para escrever **em qualquer fórmula**, com o sinal =: `=random(1, 6)`. Por exemplo: o X de uma moeda, `=random(0, 800)`.",
-      "**Número aleatório** (categoria **Valores (fios verdes)**): um nó verde (um valor) que você liga a um ajuste com **Ligar um valor**, sem escrever nada. Ele sorteia de novo a cada vez.",
+      "**Número ao acaso** (categoria **Valores (fios verdes)**): um nó verde (um valor) que você liga a um ajuste com **Ligar um valor**, sem escrever nada. Ele sorteia de novo a cada vez.",
       "Os três dão **números inteiros**, com os dois limites incluídos: `random(1, 6)` dá 1, 2, 3, 4, 5 ou 6."
      ]
     ]
@@ -213,7 +213,7 @@
      "ul",
      [
       "**Objeto pai** (Inspetor, parte **Para os nós (tag, pai)**): o objeto vira **filho** de outro e segue ele para todo lado, no editor e no jogo; ele é escondido junto. Também dá: segure o nome dele na lista de objetos e arraste até o pai. Por exemplo: um chapéu num personagem.",
-      "**Vincular dois objetos** (categoria **Objetos (criar, destruir, atirar)**): a mesma coisa, **durante o jogo**: o objeto A vira filho de B. Por exemplo: o herói pega uma espada, que depois segue ele.",
+      "**Vincular dois objetos** (categoria **Objetos (criar, destruir, atirar)**): a mesma coisa, **durante o jogo**: o objeto A vira filho de B (segue B e gira com ele). Por exemplo: o herói pega uma espada, que depois segue ele. Ajuste **Ação** “Soltar: A não segue mais ninguém” para soltar.",
       "**Ligar dois objetos** (categoria **Física**): uma ligação **física** de verdade, em 2D (dobradiça, haste, mola, corda, roda…), entre objetos **Física realista**: eles balançam, puxam, quicam. Por exemplo: um pêndulo, uma ponte de tábuas. **Cortar uma ligação** desfaz a ligação.",
       "**Prender dois objetos (3D)**: a mesma coisa em **3D** (dobradiça, rótula, mola, soldado), com objetos físicos 3D; **Soltar (3D)** separa eles. Por exemplo: uma porta que balança. Para segurar um objeto na mão: **Prender a uma mão (3D)**."
      ]
@@ -231,8 +231,8 @@
     [
      "ul",
      [
-      "**Pausar o jogo**: a cena para (movimentos, cronômetros, música) até **Retomar o jogo**. Os botões de pausa ficam num HUD. Por exemplo: um menu de pausa, veja [Um menu de pausa](guide:faire-pause).",
-      "**Velocidade do jogo (câmera lenta)**: o jogo todo fica mais lento ou mais rápido (1 = normal, 0.5 = câmera lenta, 2 = duas vezes mais rápido) e **fica assim** até você colocar 1 de novo. Por exemplo: câmera lenta quando o herói pula por cima do chefão.",
+      "**Pausar o jogo**: a cena para (movimentos, cronômetros, música) até **Retomar o jogo** (ou uma mudança de cena). Os botões de pausa ficam num HUD. Por exemplo: um menu de pausa, veja [Um menu de pausa](guide:faire-pause).",
+      "**Velocidade do jogo (câmera lenta)**: o jogo todo fica mais lento ou mais rápido (1 = normal, 0.5 = câmera lenta, 2 = duas vezes mais rápido) e **fica assim** até você colocar 1 de novo, ou até mudar de cena. Por exemplo: câmera lenta quando o herói pula por cima do chefão.",
       "**Pausa de impacto**: congela (quase) o jogo todo por um **momento bem curto**, e depois o jogo continua **sozinho**. Por exemplo: 0.06 segundo quando um inimigo explode, para dar mais força ao golpe."
      ]
     ]
@@ -240,7 +240,7 @@
   ],
   [
    "h2",
-   "Variável do jogo ou variável do objeto?",
+   "Variável do jogo, da cena ou do objeto?",
    "variable-jeu-objet"
   ],
   [
@@ -250,9 +250,12 @@
      "ul",
      [
       "**Variável do jogo** (**VARIÁVEIS DO JOGO**, ou **Nova variável…** nos ajustes de um nó): **um só valor** para o jogo todo, guardado de uma cena para outra. Por exemplo: `score`, `vies`.",
+      "**Variável da cena** (**Nova variável** → **Desta cena**): só existe nesta cena e **volta ao seu valor inicial sempre que a cena abre**. Por exemplo: o número de inimigos a vencer neste nível.",
       "**Variável do objeto**: **cada objeto tem a sua**, e cada cópia também. Por exemplo: a `vie` (vida) de cada inimigo. Ela é criada com um nó: **Dar vida ao objeto** (`vie`), **Mudar uma estatística** (o nome que você quiser) ou **Dar os valores de uma linha (tabela)**.",
+      "Para criá-la sem nó: toque no objeto e, no Inspetor, **Para os nós (tag, pai)** → **VARIÁVEIS DO OBJETO** → **Adicionar uma variável** (nome, tipo, valor inicial).",
       "Para ler numa fórmula: o nome do objeto, um ponto e depois a variável: `=ennemi.vie`, ou `=implique.vie` para o objeto envolvido (o objeto tocado).",
-      "Para mudar: **Mudar uma estatística**; para testar: **Se a estatística…**. Veja também [Criar e usar uma variável](guide:faire-variable)."
+      "Para mudar: **Mudar uma estatística**; para testar: **Se a estatística…**. Veja também [Criar e usar uma variável](guide:faire-variable).",
+      "**Adicionar à Variável** e **Modificar Variável** também a mudam: na lista **Variável**, escolha-a no grupo **Variáveis dos objetos (colunas das tabelas…)** e mire o objeto em **①  Em quê?**."
      ]
     ]
    ]

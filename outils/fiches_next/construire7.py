@@ -11,10 +11,10 @@ SITE = os.path.join(os.path.dirname(__file__), "..", "..", "guides", "source")
 N = {
  "fr": dict(objet="Objet", outils="Outils", tabl="Tableaux de données", ouvrir="Ouvrir", nouveau="Nouveau tableau", ajligne="Ajouter une ligne",
             nom="Nom", sorte="Sorte : image", nombre="nombre", termine="Terminé", tag="Tag (famille d'objets)", carre="Carré",
-            texte_obj="**Objet** → **Textes** → **Texte**", start="Au Démarrage", clic="Au Clic sur Objet", pcl="Pour chaque ligne du tableau",
+            texte_obj="**Objet** → **Textes** → **Texte**", start="Au démarrage", clic="Au clic sur un objet", pcl="Pour chaque ligne du tableau",
             chacune="Pour chacune", dl="Donner les valeurs d'une ligne (tableau)", tabd="Tableau de données", ligne="Ligne (vide = le nom de l'objet)",
-            trouve="Trouvé", creer="Créer un objet", px="Position X", py="Position Y", mt="Modifier Texte", mtv="Nouveau texte",
-            av="Ajouter à Variable", avv="Valeur à ajouter", imp="l'objet impliqué", var="Variable", nv="Nouvelle variable…", entier="Nombre entier",
+            trouve="Trouvé", creer="Créer un objet", px="Position X", py="Position Y", mt="Modifier un texte", mtv="Nouveau texte",
+            av="Ajouter à une variable", avv="Valeur à ajouter", imp="l'objet impliqué", var="Variable", nv="Nouvelle variable…", entier="Nombre entier",
             jouer="Jouer", modele="Tableau de monstres", modeles="Modèles", nodes="Les nœuds", essaie="Essaie",
             P="Produits", Po="Pomme", Pa="Pain", La="Lait", Ba="Banane", Pr="Prix", Im="Image", St="Stock", C="Carte"),
  "en": dict(objet="Object", outils="Tools", tabl="Data tables", ouvrir="Open", nouveau="New table", ajligne="Add a row",
@@ -90,6 +90,13 @@ N = {
             jouer="تشغيل", modele="جدول الوحوش", modeles="قوالب", nodes="العقد", essaie="جرّب",
             P="Produits", Po="Pomme", Pa="Pain", La="Lait", Ba="Banane", Pr="Prix", Im="Image", St="Stock", C="Carte"),
 }
+# groupe « Variables des objets » de la liste « Variable » (Next, 04/12/2026 : les colonnes d'un tableau s'y choisissent directement)
+_VO = {"fr": "Variables des objets (colonnes des tableaux…)", "en": "Object variables (table columns…)",
+       "es": "Variables de los objetos (columnas de las tablas…)", "de": "Variablen der Objekte (Tabellenspalten…)",
+       "it": "Variabili degli oggetti (colonne delle tabelle…)", "pt": "Variáveis dos objetos (colunas das tabelas…)",
+       "ru": "Переменные объектов (столбцы таблиц…)", "zh": "对象的变量（表格的列…）", "ja": "オブジェクトの変数（表の列…）",
+       "ar": "متغيرات الكائنات (أعمدة الجداول…)"}
+for _l in N: N[_l]["vo"] = _VO[_l]
 # arabe : noms du tableau gardés en lettres latines (les formules et les noms de variables se lisent mieux de gauche à droite)
 N["ar"].update(P="Produits", Po="Pomme", Pa="Pain", La="Lait", Ba="Banane", Pr="Prix", Im="Image", St="Stock", C="Carte")
 
@@ -130,7 +137,7 @@ T = {
   h4s="Étape 4 : changer le stock",
   p4="Le tableau garde les **valeurs de départ**. Pendant le jeu, on change la variable **{vst}** de la carte :",
   l4=["**{clic}** : Objet **# produit** → **{av}** : Objet **{imp}**, {avv} **-1**.",
-      "Ligne **{var}** : touche **{nv}** et crée **{vst}** ({entier}). Comme le nœud vise la carte, c'est le stock **de la carte touchée** qui baisse."],
+      "Ligne **{var}** : dans le groupe **{vo}**, choisis **{vst}** (la colonne du tableau, pas besoin de créer de variable). Comme le nœud vise la carte, c'est le stock **de la carte touchée** qui baisse."],
   essai="Touche **{jouer}** : trois cartes apparaissent, chacune avec son image et son prix. Ajoute une ligne **{Ba}** au tableau : une 4e carte apparaît, sans toucher aux nœuds.",
   tip="Cartes posées à la main ? Nomme-les **{Po}**, **{Pa}**, **{La}** et laisse **Ligne** vide : chaque carte prend la ligne qui porte son nom. Le modèle **{modele}** (onglet **{modeles}**) fait ainsi."),
  "en": dict(
@@ -168,7 +175,7 @@ T = {
   h4s="Step 4: change the stock",
   p4="The table keeps the **starting values**. During the game, you change the card's **{vst}** variable:",
   l4=["**{clic}**: Object **# produit** → **{av}**: Object **{imp}**, {avv} **-1**.",
-      "Line **{var}**: tap **{nv}** and create **{vst}** ({entier}). Because the node targets the card, it is **the tapped card's** stock that goes down."],
+      "Line **{var}**: in the **{vo}** group, choose **{vst}** (the table column, no need to create a variable). Because the node targets the card, it is **the tapped card's** stock that goes down."],
   essai="Tap **{jouer}**: three cards appear, each with its image and price. Add a **{Ba}** row to the table: a 4th card appears, without touching the nodes.",
   tip="Cards placed by hand? Name them **{Po}**, **{Pa}**, **{La}** and leave **Row** empty: each card takes the row with its name. The **{modele}** template (**{modeles}** tab) works this way."),
  "es": dict(
@@ -206,7 +213,7 @@ T = {
   h4s="Paso 4: cambiar el stock",
   p4="La tabla guarda los **valores de inicio**. Durante el juego, cambias la variable **{vst}** de la tarjeta:",
   l4=["**{clic}**: Objeto **# produit** → **{av}**: Objeto **{imp}**, {avv} **-1**.",
-      "Línea **{var}**: toca **{nv}** y crea **{vst}** ({entier}). Como el nodo apunta a la tarjeta, baja el stock **de la tarjeta tocada**."],
+      "Línea **{var}**: en el grupo **{vo}**, elige **{vst}** (la columna de la tabla, no hace falta crear una variable). Como el nodo apunta a la tarjeta, baja el stock **de la tarjeta tocada**."],
   essai="Toca **{jouer}**: aparecen tres tarjetas, cada una con su imagen y su precio. Añade una fila **{Ba}** a la tabla: aparece una 4.ª tarjeta, sin tocar los nodos.",
   tip="¿Tarjetas puestas a mano? Llámalas **{Po}**, **{Pa}**, **{La}** y deja **Fila** vacía: cada tarjeta toma la fila con su nombre. La plantilla **{modele}** (pestaña **{modeles}**) lo hace así."),
  "de": dict(
@@ -244,7 +251,7 @@ T = {
   h4s="Schritt 4: den Bestand ändern",
   p4="Die Tabelle behält die **Startwerte**. Während des Spiels änderst du die Variable **{vst}** der Karte:",
   l4=["**{clic}**: Objekt **# produit** → **{av}**: Objekt **{imp}**, {avv} **-1**.",
-      "Zeile **{var}**: Tippe auf **{nv}** und erstelle **{vst}** ({entier}). Da der Knoten die Karte betrifft, sinkt der Bestand **der angetippten Karte**."],
+      "Zeile **{var}**: Wähle in der Gruppe **{vo}** den Eintrag **{vst}** (die Tabellenspalte, du musst keine Variable erstellen). Da der Knoten die Karte betrifft, sinkt der Bestand **der angetippten Karte**."],
   essai="Tippe auf **{jouer}**: Drei Karten erscheinen, jede mit ihrem Bild und Preis. Füge der Tabelle eine Zeile **{Ba}** hinzu: Eine 4. Karte erscheint, ohne die Knoten anzufassen.",
   tip="Karten von Hand platziert? Nenne sie **{Po}**, **{Pa}**, **{La}** und lass **Zeile** leer: Jede Karte nimmt die Zeile mit ihrem Namen. Die Vorlage **{modele}** (Reiter **{modeles}**) macht es so."),
  "it": dict(
@@ -282,7 +289,7 @@ T = {
   h4s="Passo 4: cambiare la scorta",
   p4="La tabella tiene i **valori di partenza**. Durante il gioco, cambi la variabile **{vst}** della carta:",
   l4=["**{clic}**: Oggetto **# produit** → **{av}**: Oggetto **{imp}**, {avv} **-1**.",
-      "Riga **{var}**: tocca **{nv}** e crea **{vst}** ({entier}). Dato che il nodo punta alla carta, scende la scorta **della carta toccata**."],
+      "Riga **{var}**: nel gruppo **{vo}**, scegli **{vst}** (la colonna della tabella, non serve creare una variabile). Dato che il nodo punta alla carta, scende la scorta **della carta toccata**."],
   essai="Tocca **{jouer}**: compaiono tre carte, ognuna con la sua immagine e il suo prezzo. Aggiungi una riga **{Ba}** alla tabella: compare una 4ª carta, senza toccare i nodi.",
   tip="Carte messe a mano? Chiamale **{Po}**, **{Pa}**, **{La}** e lascia **Riga** vuota: ogni carta prende la riga con il suo nome. Il modello **{modele}** (scheda **{modeles}**) fa così."),
  "pt": dict(
@@ -320,7 +327,7 @@ T = {
   h4s="Passo 4: mudar o estoque",
   p4="A tabela guarda os **valores iniciais**. Durante o jogo, você muda a variável **{vst}** do cartão:",
   l4=["**{clic}**: Objeto **# produit** → **{av}**: Objeto **{imp}**, {avv} **-1**.",
-      "Linha **{var}**: toque em **{nv}** e crie **{vst}** ({entier}). Como o nó visa o cartão, é o estoque **do cartão tocado** que diminui."],
+      "Linha **{var}**: no grupo **{vo}**, escolha **{vst}** (a coluna da tabela, não precisa criar variável). Como o nó visa o cartão, é o estoque **do cartão tocado** que diminui."],
   essai="Toque em **{jouer}**: aparecem três cartões, cada um com sua imagem e seu preço. Adicione uma linha **{Ba}** à tabela: aparece um 4º cartão, sem mexer nos nós.",
   tip="Cartões colocados à mão? Chame-os de **{Po}**, **{Pa}**, **{La}** e deixe **Linha** vazia: cada cartão pega a linha com o seu nome. O modelo **{modele}** (aba **{modeles}**) faz assim."),
  "ru": dict(
@@ -358,7 +365,7 @@ T = {
   h4s="Шаг 4: изменить запас",
   p4="Таблица хранит **начальные значения**. Во время игры меняется переменная **{vst}** карточки:",
   l4=["**{clic}**: Объект **# produit** → **{av}**: Объект **{imp}**, {avv} **-1**.",
-      "Строка **{var}**: нажми **{nv}** и создай **{vst}** ({entier}). Узел направлен на карточку, поэтому уменьшается запас **нажатой карточки**."],
+      "Строка **{var}**: в группе **{vo}** выбери **{vst}** (столбец таблицы, создавать переменную не нужно). Узел направлен на карточку, поэтому уменьшается запас **нажатой карточки**."],
   essai="Нажми **{jouer}**: появятся три карточки, у каждой своя картинка и цена. Добавь в таблицу строку **{Ba}**: появится 4-я карточка, узлы трогать не нужно.",
   tip="Карточки расставлены вручную? Назови их **{Po}**, **{Pa}**, **{La}** и оставь **Строку** пустой: каждая карточка возьмёт строку со своим именем. Так сделан шаблон **{modele}** (вкладка **{modeles}**)."),
  "zh": dict(
@@ -396,7 +403,7 @@ T = {
   h4s="第 4 步：改变库存",
   p4="数据表保存的是**初始值**。游戏中改变的是卡片的变量 **{vst}**：",
   l4=["**{clic}**：对象 **# produit** → **{av}**：对象 **{imp}**，{avv} **-1**。",
-      "**{var}** 一行：点 **{nv}**，创建 **{vst}**（{entier}）。因为节点作用于卡片，减少的是**被点的那张卡片**的库存。"],
+      "**{var}** 一行：在 **{vo}** 这一组里选 **{vst}**（数据表的列，不用新建变量）。因为节点作用于卡片，减少的是**被点的那张卡片**的库存。"],
   essai="点 **{jouer}**：出现三张卡片，各有自己的图片和价格。在表里添加一行 **{Ba}**：不用改节点，就会出现第 4 张卡片。",
   tip="卡片是手动摆放的？把它们命名为 **{Po}**、**{Pa}**、**{La}**，**行** 留空：每张卡片会取同名的那一行。模板 **{modele}**（**{modeles}** 标签页）就是这样做的。"),
  "ja": dict(
@@ -434,7 +441,7 @@ T = {
   h4s="ステップ4：在庫を変える",
   p4="表が持っているのは**はじめの値**です。ゲーム中は、カードの変数 **{vst}** を変えます：",
   l4=["**{clic}**：オブジェクト **# produit** → **{av}**：オブジェクト **{imp}**、{avv} **-1**。",
-      "**{var}** の行：**{nv}** をタップして **{vst}**（{entier}）を作る。ノードがカードに向いているので、減るのは**タップしたカード**の在庫です。"],
+      "**{var}** の行：**{vo}** のグループから **{vst}**（表の列。変数を作らなくていい）を選ぶ。ノードがカードに向いているので、減るのは**タップしたカード**の在庫です。"],
   essai="**{jouer}** をタップ：3枚のカードが、それぞれの画像と値段つきであらわれます。表に **{Ba}** の行を足すと、ノードはそのままで4枚目のカードが出ます。",
   tip="カードを手で置いた？ 名前を **{Po}**、**{Pa}**、**{La}** にして、**行** を空にしておくと、カードは自分の名前の行をとります。テンプレート **{modele}**（**{modeles}** タブ）はこの方法です。"),
  "ar": dict(
@@ -472,7 +479,7 @@ T = {
   h4s="الخطوة 4: تغيير المخزون",
   p4="يحفظ الجدول **القيم الأولية**. أثناء اللعب، تغيّر متغير البطاقة **{vst}**:",
   l4=["**{clic}**: الكائن **# produit** ← **{av}**: الكائن **{imp}**، {avv} **-1**.",
-      "سطر **{var}**: المس **{nv}** وأنشئ **{vst}** ({entier}). لأن العقدة تستهدف البطاقة، ينقص مخزون **البطاقة الملموسة**."],
+      "سطر **{var}**: في مجموعة **{vo}**، اختر **{vst}** (عمود الجدول، لا حاجة إلى إنشاء متغير). لأن العقدة تستهدف البطاقة، ينقص مخزون **البطاقة الملموسة**."],
   essai="المس **{jouer}**: تظهر ثلاث بطاقات، لكل منها صورتها وسعرها. أضف صف **{Ba}** إلى الجدول: تظهر بطاقة رابعة دون لمس العقد.",
   tip="بطاقات موضوعة باليد؟ سمّها **{Po}** و**{Pa}** و**{La}** واترك **الصف** فارغًا: تأخذ كل بطاقة الصف الذي يحمل اسمها. القالب **{modele}** (تبويب **{modeles}**) يعمل هكذا."),
 }

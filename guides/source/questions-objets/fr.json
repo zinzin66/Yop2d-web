@@ -28,7 +28,7 @@
      [
       "Allumé, le **joueur** peut attraper l'objet et le faire glisser au doigt **pendant la partie** (une pièce de puzzle, une carte, un aimant…).",
       "C'est la même chose que le comportement **Glissé avec le doigt** de **⚙ Comportement de l'objet**. L'objet s'arrête contre les murs.",
-      "Pour réagir quand le joueur le prend ou le lâche : événements **Début de Glisser** et **Fin de Glisser**. Voir [Faire glisser un objet au doigt](guide:faire-glisser)."
+      "Pour réagir quand le joueur le prend ou le lâche : événements **Début du glissement** et **Fin du glissement**. Voir [Faire glisser un objet au doigt](guide:faire-glisser)."
      ]
     ]
    ]
@@ -81,7 +81,7 @@
      "ul",
      [
       "Un **mot** que tu donnes à plusieurs objets pour les viser **tous d'un coup** : « ennemi », « piece », « mur ». Il se règle dans l'Inspecteur, partie **Pour les nœuds (tag, parent)**, ligne **Tag (famille d'objets)**.",
-      "Dans les nœuds, choisis « # ennemi » au lieu d'un objet : **Si objet touche Tag**, **Détruire par Tag**, **Pour chaque objet (d'un tag)**…",
+      "Dans les nœuds, choisis « # ennemi » au lieu d'un objet : **Quand un objet touche un tag**, **Détruire par tag**, **Pour chaque objet (d'un tag)**…",
       "Un objet peut avoir plusieurs tags, séparés par des virgules : « ennemi, volant ». Les **copies** gardent le tag de leur modèle.",
       "Pendant le jeu, **Donner un tag (famille d'objets)** en donne un nouveau. Voir [Comprendre « Sur quoi ? »](guide:faire-sur-quoi)."
      ]
@@ -157,7 +157,7 @@
      "ul",
      [
       "Dans l'éditeur : touche l'objet image, puis dans l'Inspecteur, partie **Réglages de l'objet** : **Changer l'image…**. **Retoucher l'image…** ouvre l'outil de retouche (gomme, fond transparent…).",
-      "Pendant le jeu : nœud **Changer Image** (par exemple une porte fermée qui devient ouverte).",
+      "Pendant le jeu : nœud **Changer l'image** (par exemple une porte fermée qui devient ouverte).",
       "Pour une image qui bouge (marche, saut) : des animations. Voir [Animer selon le mouvement](guide:faire-animations)."
      ]
     ]
@@ -213,7 +213,7 @@
      "ul",
      [
       "**En 3D** : Inspecteur, partie **Vie** → **Points de vie (0 = aucun)**. **Au-dessus de lui (pendant le jeu)** peut montrer sa **Barre de vie**, **Son nom**, ou **Son nom et sa barre de vie**. Le nœud **Enlever des points de vie** les fait baisser ; à zéro, **Quand un objet n'a plus de vie** part et l'objet disparaît.",
-      "**En 2D** : il n'y a pas cette ligne dans l'Inspecteur. Au démarrage, mets **Donner de la vie à l'objet**, puis **Infliger des dégâts** à chaque coup (sorties « encore en vie » et « plus de vie ») et **Soigner** pour une potion.",
+      "**En 2D** : il n'y a pas cette ligne dans l'Inspecteur. Au démarrage, mets **Donner de la vie à l'objet**, puis **Infliger des dégâts** à chaque coup (sorties « encore en vie » et « plus de vie ») et **Soigner** pour une potion. **Enlever des points de vie** marche aussi sur cette vie. Il n'y a qu'une seule vie : quand elle tombe à zéro, **Quand un objet n'a plus de vie** part aussi (avec **Infliger des dégâts** ou **Zone de coup (combat)** aussi).",
       "Pour la vie du **héros** avec une barre à l'écran : [Faire une barre de vie](guide:faire-barre-vie) ou [3 vies](guide:faire-vies)."
      ]
     ]
@@ -232,7 +232,7 @@
      [
       "**En 3D** : Inspecteur, partie **SON AUTOUR DE LUI** → **Son en boucle** : choisis un son du projet. Règle **S'entend jusqu'à (mètres)** et **Volume (%)**.",
       "Pendant le jeu, le son tourne en boucle à la place de l'objet : plus fort quand on s'approche. Pour un son joué une seule fois au même endroit : **Jouer un son à cet endroit (3D)**.",
-      "**En 2D**, ce réglage n'existe pas : utilise les nœuds **Jouer un son** et **Jouer la musique**. Voir [Une musique en boucle](guide:faire-musique)."
+      "**En 2D** aussi : touche l'objet, puis dans l'Inspecteur, partie **Avancé (contour, écran)** → **Son en boucle**, et règle **S'entend jusqu'à (pixels)**. Le son est plus fort quand l'objet est près du milieu de l'écran."
      ]
     ]
    ]
@@ -266,9 +266,9 @@
     [
      "ul",
      [
-      "Un rectangle **invisible dans le jeu** qui sert à **détecter un contact** : une ligne d'arrivée, un piège, une porte de sortie. Bouton **Objet** → **Formes de base** → **Zone**.",
-      "Quand un objet y entre : événement **Collision A/B** (A = le héros, B = la zone). Quand il en sort : **Sortie de zone**.",
-      "Donne un tag à plusieurs zones (« piege ») pour toutes les surveiller avec **Si objet touche Tag**.",
+      "Un rectangle **invisible dans le jeu** qui sert à **détecter un contact** : une ligne d'arrivée, un piège, une porte de sortie. Bouton **Ajouter** → **Formes de base** → **Zone**.",
+      "Quand un objet y entre : événement **Quand un objet en touche un autre** (A = le héros, B = la zone). Quand il en sort : **Sortie de zone**.",
+      "Donne un tag à plusieurs zones (« piege ») pour toutes les surveiller avec **Quand un objet touche un tag**.",
       "Elle ne bloque personne. Pour un mur de forme libre, voir la question suivante."
      ]
     ]
@@ -285,9 +285,9 @@
     [
      "ul",
      [
-      "Un **mur** ou un **enclos** de la forme que tu veux (une colline, une grotte, le bord d'un lac). **Objet** → **Formes de base** → **Zone à plusieurs points**.",
+      "Un **mur** ou un **enclos** de la forme que tu veux (une colline, une grotte, le bord d'un lac). **Ajouter** → **Formes de base** → **Zone à plusieurs points**.",
       "Tire les ronds pour changer la forme ; touche le petit rond entre deux points pour en ajouter un. Éteins **Déplacer** dans la barre du haut pour voir les ronds.",
-      "Le bouton du mode change de sorte : **Mode : interdit d'entrer (mur)** ou **Mode : interdit de sortir (enclos)**. Le héros et les ennemis respectent la limite.",
+      "Le bouton du mode change de sorte : **Mode : interdit d'entrer (mur)** ou **Mode : interdit de sortir (enclos)**. Le héros et les ennemis respectent la limite. On peut aussi se poser et marcher dessus, comme sur un sol (une colline) ; la **Patrouille (va-et-vient)** fait demi-tour à son bord au lieu de tomber.",
       "Elle est invisible en jeu. Pour en faire un sol que l'on voit : **Terrain : invisible en jeu  (touche pour le remplir)**."
      ]
     ]
@@ -305,7 +305,7 @@
      "ul",
      [
       "Une **scène posée comme un seul objet** dans une autre scène : un ennemi, un bouton, une maison… fait **une fois**, posé **partout**.",
-      "**Objet** → **Prefabs** → **Prefab (une scène posée ici)** : choisis la scène à poser, ou **Nouvelle scène vide pour ce prefab**.",
+      "**Ajouter** → **Prefabs** → **Prefab (une scène posée ici)** : choisis la scène à poser, ou **Nouvelle scène vide pour ce prefab**.",
       "**Modifier sa scène** (Inspecteur) ouvre sa scène : **Ce que tu changes dans sa scène change tous ses exemplaires.** Ses nœuds marchent dans chaque exemplaire.",
       "Pendant le jeu : **Placer une copie d'une scène** en pose un nouveau, **Détruire les copies d'une scène** les enlève."
      ]
@@ -324,8 +324,8 @@
      "ul",
      [
       "Dans l'Inspecteur d'un prefab, la partie **VALEURS DE CET EXEMPLAIRE** permet de changer la valeur de départ des variables **propres à sa scène**.",
-      "Mais Yop2D Next ne sait pas encore **créer** ces variables de scène : cette partie n'apparaît que pour un projet importé de l'ancien Yop2D qui en avait.",
-      "En attendant : pour un exemplaire vraiment différent (plus rapide, autre couleur), copie sa scène avec **Dupliquer la scène**, change la copie, et pose ce nouveau prefab."
+      "Ces variables se créent dans sa scène : **Modifier sa scène**, puis **Nouvelle variable** → **De cette scène**. Elles apparaissent ensuite dans **VALEURS DE CET EXEMPLAIRE** de chaque exemplaire.",
+      "Pour un exemplaire encore plus différent (autre image, autres nœuds) : copie sa scène avec **Dupliquer la scène**, change la copie, et pose ce nouveau prefab."
      ]
     ]
    ]
@@ -341,17 +341,16 @@
     [
      "ul",
      [
-      "Pose un objet **modèle** (souvent caché : **Visible en jeu** éteint), puis choisis un de ces 4 nœuds :",
+      "Pose un objet **modèle** (souvent caché : **Visible en jeu** éteint), puis choisis un de ces 3 nœuds :",
       "**Créer un objet** : copie l'objet de la ligne **Objet** et la pose à la position X, Y. Pratique pour copier **L'objet impliqué (l'objet touché)**.",
-      "**Créer une copie de l'objet** : pareil, mais le modèle se choisit dans **Objet B**. Exemple : une pierre qui tombe à un endroit au hasard, X = `random(0, 800)`.",
-      "**Générer un clone (Spawner)** : pas de X, Y. La copie de **Objet B** (le modèle) apparaît au **milieu** de l'objet A (un canon, une porte), tournée comme lui.",
+      "**Faire apparaître une copie sur un objet** : pas de X, Y. La copie de **Objet B** (le modèle) apparaît au **milieu** de l'objet A (un canon, une porte), tournée comme lui.",
       "**Placer une copie d'une scène** : copie toute une **scène** (un prefab) avec ses objets et ses nœuds, à X, Y. On les enlève avec **Détruire les copies d'une scène**."
      ]
     ],
     [
      "ul",
      [
-      "Avec les 3 premiers, la copie devient **L'objet impliqué (l'objet touché)** : le nœud suivant peut la régler (vitesse, animation…). Elle est visible et devant les autres.",
+      "Avec les 2 premiers, la copie devient **L'objet impliqué (l'objet touché)** : le nœud suivant peut la régler (vitesse, animation…). Elle est visible et devant les autres.",
       "La copie a un **autre nom** que le modèle mais garde son **tag** : pour la faire réagir (contact, toucher), vise le tag (« # ennemi »), pas le nom.",
       "Pour lancer un projectile, il y a aussi **Tirer un objet** : voir [Tirer](guide:faire-tirer). Pour des ennemis qui arrivent sans arrêt : [Faire apparaître des ennemis](guide:faire-apparitions)."
      ]
@@ -369,8 +368,8 @@
     [
      "ul",
      [
-      "Un seul objet : **Détruire Objet**. Après un contact, choisis **L'objet impliqué (l'objet touché)** pour détruire la pièce ou l'ennemi touché.",
-      "Tous les objets d'une famille : **Détruire par Tag** (par exemple le tag « ennemi » pour une bombe).",
+      "Un seul objet : **Détruire un objet**. Après un contact, choisis **L'objet impliqué (l'objet touché)** pour détruire la pièce ou l'ennemi touché.",
+      "Tous les objets d'une famille : **Détruire par tag** (par exemple le tag « ennemi » pour une bombe).",
       "Plus tard : **Détruire l'objet après un délai (secondes)** (une explosion qui disparaît après 0,5 seconde).",
       "Ses enfants (**Objet Parent**) disparaissent avec lui. Les copies d'un prefab : **Détruire les copies d'une scène**."
      ]
@@ -406,8 +405,8 @@
     [
      "ul",
      [
-      "Une **forme** (carré, rond), un **texte** ou un bouton : nœud **Modifier Couleur**. Écris un nom (rouge, vert, bleu, jaune, noir, blanc…) ou un code comme `#FF8800`.",
-      "Une **image** : **Modifier Couleur** ne change pas ses couleurs. Utilise **Filtre Couleur** (noir et blanc, sépia, inversion ; « Aucun » pour revenir), ou **Couleur d'équipe (remplace le rose du dessin)** pour colorer une partie du dessin.",
+      "Une **forme** (carré, rond), un **texte** ou un bouton : nœud **Modifier la couleur**. Écris un nom (rouge, vert, bleu, jaune, noir, blanc…) ou un code comme `#FF8800`.",
+      "Une **image** : **Modifier la couleur** la teinte de la couleur choisie (blanc = ses vraies couleurs). Utilise **Filtre de couleur** (noir et blanc, sépia, inversion ; « Aucun » pour revenir), ou **Couleur d'équipe (remplace le rose du dessin)** pour colorer une partie du dessin.",
       "Pour qu'elle devienne transparente : **Fondu** ou **Transparence**."
      ]
     ]
@@ -443,7 +442,7 @@
      "ul",
      [
       "Un **personnage** qui bouge avec **⚙ Comportement de l'objet** (**Personnage de plateforme**, **Patrouille (va-et-vient)**, **Personnage vu de dessus**) se retourne **tout seul**. Dis seulement de quel côté regarde ton dessin : **Son image regarde** **à gauche** ou **à droite**.",
-      "Sinon : nœud **Effet Miroir / Inverser** (Horizontal = gauche / droite, Vertical = haut / bas). Attention : **à chaque fois** qu'il part, l'image se retourne ; deux fois = retour au départ.",
+      "Sinon : nœud **Effet miroir (retourner)** (Horizontal = gauche / droite, Vertical = haut / bas). Réglage **Sens** : « Inverser (change à chaque fois) » retourne l'image à chaque passage (deux fois = retour au départ) ; « Retourné » la met toujours à l'envers ; « À l'endroit (normal) » la remet comme au départ.",
       "Pour choisir un côté précis, **Modifier une propriété** : la taille horizontale à -1 (retournée) ou à 1 (normale)."
      ]
     ]
@@ -460,7 +459,7 @@
     [
      "ul",
      [
-      "Nœud **Faire tourner l'objet en continu**, par exemple dans **Au Démarrage** : vitesse en degrés par seconde (360 = un tour par seconde, négatif = dans l'autre sens, 0 = arrêter). Une scie, une roue, une hélice.",
+      "Nœud **Faire tourner l'objet en continu**, par exemple dans **Au démarrage** : vitesse en degrés par seconde (360 = un tour par seconde, négatif = dans l'autre sens, 0 = arrêter). Une scie, une roue, une hélice.",
       "**En 3D**, pour une pièce ou un bonus : Inspecteur → **Tourne sur lui-même (degrés par seconde)** (objet décor ou traversable). Pour tourner d'un angle précis : **Tourner (3D)**.",
       "La rotation s'arrête quand le jeu est en pause."
      ]
@@ -478,7 +477,7 @@
     [
      "ul",
      [
-      "Pour qu'un objet en **suive** un autre : **Lier deux objets** (A = celui qui suit, B = celui qu'il suit). C'est l'**Objet Parent** de l'Inspecteur, mais pendant le jeu.",
+      "Pour qu'un objet en **suive** un autre : **Lier deux objets** (A = celui qui suit, B = celui qu'il suit). C'est l'**Objet Parent** de l'Inspecteur, mais pendant le jeu. A suit B quand il bouge **et quand il tourne**. Pour le lâcher : le même nœud, réglage **Action** = « Détacher : A ne suit plus personne ».",
       "Avec la **physique** (pendule, pont, corde, voiture) : **Relier deux objets** en 2D (les deux objets ont le comportement physique), **Attacher deux objets (3D)** en 3D ; **Couper une liaison** ou **Détacher (3D)** pour décrocher.",
       "**En 3D**, une épée ou une torche dans la main d'un personnage animé : **Accrocher à une main (3D)**."
      ]

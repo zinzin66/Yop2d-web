@@ -41,7 +41,7 @@ EVENEMENTS = [
     ("noeud_au_choc_physique", "NoeudEventChoc"),
     ("noeud_quand_variable_change", "NoeudEventVariableChange"),
     ("noeud_evenement_local", "NoeudEventPersonnalise"),
-    ("noeud_au_clic_action_aventure", "NoeudEventBoutonAction"),
+    ("noeud_event_bouton_action", "NoeudEventBoutonAction"),
     ("noeud_si_objet_touche_tag", "NoeudEventCollisionTag"),
     # Propres à Yop2D Next (noms dans aide/source/noeuds_next.json, fabriqué par importer_noeuds_next.py)
     ("noeud_event_plus_de_vie", "NoeudEventPlusDeVie"),
@@ -109,12 +109,18 @@ class Traductions:
             self._secours("option." + valeur, noms)
         for cle, noms in catalogue.get("categories", {}).items():
             self._secours(cle, noms)
+        # Comme Yop2D Next (noeuds_yop2d.gd) : un nœud sans « nomCle » montre le nom du CATALOGUE (pas celui de lang_*.json,
+        # parfois vieux : « Cooldown ») ; une sortie décrite dans le catalogue montre SON nom (deux nœuds peuvent avoir
+        # une sortie de même clé avec des noms différents : « Aucune cible » / « Aucune carte »).
+        self.force = {}
         for n in catalogue["noeuds"]:
             if not n.get("nomCle"):
                 self._secours("noeud_" + n["cle"], n.get("nom"))
+                self._force("noeud_" + n["cle"], n.get("nom"))
             for s in n.get("sorties", []):
                 if isinstance(s, dict):
                     self._secours("port_" + s["cle"], s.get("nom"))
+                    self._force(n["cle"] + ">port_" + s["cle"], s.get("nom"))
             for c in n.get("champs", []):
                 self._secours(n["cle"] + "." + c["cle"], c.get("nom"))
 
@@ -124,8 +130,17 @@ class Traductions:
         if isinstance(noms, dict) and noms:
             self.secours[cle] = noms
 
+    def _force(self, cle, noms):
+        if isinstance(noms, str):
+            noms = {"fr": noms}
+        if isinstance(noms, dict) and noms:
+            self.force[cle] = noms
+
     def get(self, cle, langue):
         """Même ordre que Traducteur.get : fichier de langue, puis catalogue (langue, en, fr)."""
+        f = self.force.get(cle)
+        if f:
+            return f.get(langue) or f.get("en") or f.get("fr")
         if cle in self.lang[langue]:
             return self.lang[langue][cle]
         s = self.secours.get(cle)
@@ -295,7 +310,7 @@ def main():
                 sorties = None
                 # Sorties affichées seulement quand elles ne sont pas la simple « suite » habituelle.
                 if n["sorties"] is not None and n["sorties"] != ["suivant"]:
-                    sorties = [tr.get("port_" + s, l) or s for s in n["sorties"]]
+                    sorties = [tr.get(n["id"] + ">port_" + s, l) or tr.get("port_" + s, l) or s for s in n["sorties"]]
                 entree = {"nom": nom}
                 s = schema(l, n["cibles"], reglages, sorties, tr)
                 if s:

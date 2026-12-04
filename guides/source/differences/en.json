@@ -1,6 +1,6 @@
 {
  "titre_page": "What's the difference between…? Nodes that look alike | Yop2D Next",
- "description": "Change scene or Next scene? Collision A/B or If object touches Tag? On Object Click or Held on Object? Yop2D Next's look-alike nodes, compared simply.",
+ "description": "Change scene or Next scene? When one object touches another or If object touches Tag? On Object Click or Held on Object? Yop2D Next's look-alike nodes, compared simply.",
  "h1": "What's the difference between…?",
  "carte": [
   "What's the difference between…?",
@@ -32,7 +32,7 @@
   ],
   [
    "h2",
-   "Collision A/B, If object touches Tag or Zone exit?"
+   "When one object touches another, If object touches Tag or Zone exit?"
   ],
   [
    "bloc",
@@ -40,7 +40,7 @@
     [
      "ul",
      [
-      "**Collision A/B**: two specific objects. Fires once, when A starts touching B. It is also the event for “entering a zone”.",
+      "**When one object touches another**: two specific objects. Fires once, when A starts touching B. It is also the event for “entering a zone”.",
       "**If object touches Tag**: one object against **a whole family** of objects (all the coins, all the enemies). The touched object becomes **The involved object (the touched object)**: the next node can act on it alone (destroy it, for example). A setting limits the contact to one side (top, bottom, left, right).",
       "**Exit Zone**: the opposite: fires when A **stops** touching B.",
       "The most used: **If object touches Tag**, for coins, enemies, spikes."
@@ -137,7 +137,7 @@
       "**Move Object**: **teleports** the object at once to X, Y. For example: putting the player back at the start.",
       "**Glide to**: takes it **smoothly** to X, Y, during the chosen time; the next nodes don't wait. For example: a menu that slides into the screen. These two go through walls.",
       "**Push object**: moves it by a **small step** (X and Y are added to its position); a character stops against walls. Repeat it (**Object Held Down**, **Every frame**) to move forward. For example: an on-screen arrow that moves the hero.",
-      "**Push at an angle**: gives it a **push** in a direction (0 = right, 90 = down, 180 = left, 270 = up); it keeps going on its own. For example: a spring that sends the player diagonally.",
+      "**Push at an angle**: **sends** it in a direction (0 = right, 90 = down, 180 = left, 270 = up): it slides, slows down, then stops; a wall stops it too. An object that was not falling does not start falling. For example: a spring that sends the player diagonally.",
       "**Push (physics force)**: only for a **Realistic physics** object: a real force. \"A hit\" = an instant push (a kick); \"Steady push\" = to repeat every frame (rocket, wind)."
      ]
     ]
@@ -145,7 +145,7 @@
   ],
   [
    "h2",
-   "Stop the object, Stop movements or Stop the movement?",
+   "Stop the object, Stop movements or Stop movement (steps)?",
    "arreter-stopper"
   ],
   [
@@ -156,7 +156,7 @@
      [
       "**Stop the object**: cuts its speed and pushes at once, and also **Move forward continuously**, **Chase an object** and **Flee an object**. For example: an enemy frozen by an ice spell.",
       "**Stop movements**: all of that, **plus** **Go to an object (path)**, **Spin the object continuously** and **Play movement (steps)**. The most complete. For example: freezing everything when the game is lost.",
-      "**Stop the movement**: stops **only** **Play movement (steps)** (a movement made with **Create a movement**). For example: stopping a moving bridge when a button is touched.",
+      "**Stop movement (steps)**: stops **only** **Play movement (steps)** (a movement made with **Create a movement**). For example: stopping a moving bridge when a button is touched.",
       "None of the three stops **Follow the path** (use **Stop following the path**) or **Glide to**. The behaviour (joystick, **Patrol (back and forth)**…) goes on: to change it, **Change the behavior**."
      ]
     ]
@@ -164,7 +164,7 @@
   ],
   [
    "h2",
-   "Random number (node), Random number (green wire) or random()?",
+   "Random number (node), Random number (value) (green wire) or random()?",
    "nombre-aleatoire-hasard"
   ],
   [
@@ -175,7 +175,7 @@
      [
       "**Random number** (**Variables & Inventory** category): a node that puts a random number **into a variable**. For example: a dice roll, `random(1, 6)` into the variable `de`.",
       "`random(1, 6)`: to write **in any formula**, with the = sign: `=random(1, 6)`. For example: the X of a coin, `=random(0, 800)`.",
-      "**Random number** (**Values (green wires)** category): a green node (a value) to plug into a setting with **Connect a value**, without writing anything. It is drawn again each time.",
+      "**Random number (value)** (**Values (green wires)** category): a green node (a value) to plug into a setting with **Connect a value**, without writing anything. It is drawn again each time.",
       "All three give **whole numbers**, both limits included: `random(1, 6)` gives 1, 2, 3, 4, 5 or 6."
      ]
     ]
@@ -203,7 +203,7 @@
   ],
   [
    "h2",
-   "Parent Object, Link two objects, Link two objects (physics) or Attach two objects (3D)?",
+   "Parent Object, Link two objects, Join two objects (physics) (physics) or Attach two objects (3D)?",
    "parent-lier-relier-attacher"
   ],
   [
@@ -213,8 +213,8 @@
      "ul",
      [
       "**Parent Object** (Inspector, **For the nodes (tag, parent)** part): the object becomes the **child** of another and follows it everywhere, in the editor and in the game; it is hidden with it. Also: long-press its name in the object list, then drag it onto the parent. For example: a hat on a character.",
-      "**Link two objects** (**Objects (create, destroy, shoot)** category): the same thing, **during the game**: object A becomes the child of B. For example: the hero picks up a sword, which then follows him.",
-      "**Link two objects** (**Physics** category): a real **physical** link, in 2D (hinge, rod, spring, rope, wheel…), between **Realistic physics** objects: they swing, pull, bounce. For example: a pendulum, a bridge of planks. **Cut a link** undoes it.",
+      "**Link two objects** (**Objects (create, destroy, shoot)** category): the same thing, **during the game**: object A becomes the child of B (it follows B and turns with it). For example: the hero picks up a sword, which then follows him. **Action** setting “Detach: A no longer follows anything” to let go.",
+      "**Join two objects (physics)** (**Physics** category): a real **physical** link, in 2D (hinge, rod, spring, rope, wheel…), between **Realistic physics** objects: they swing, pull, bounce. For example: a pendulum, a bridge of planks. **Cut a link** undoes it.",
       "**Attach two objects (3D)**: the same in **3D** (hinge, ball joint, spring, welded), with 3D physics objects; **Detach (3D)** separates them. For example: a door that swings. To hold an object in the hand: **Attach to a hand (3D)**."
      ]
     ]
@@ -231,8 +231,8 @@
     [
      "ul",
      [
-      "**Pause the game**: the scene stops (movements, timers, music) until **Resume the game**. The pause buttons go in a HUD. For example: a pause menu, see [A pause menu](guide:faire-pause).",
-      "**Game speed (slow motion)**: the whole game goes slower or faster (1 = normal, 0.5 = slow motion, 2 = twice as fast) and **stays that way** until you set 1 again. For example: slow motion when the hero jumps over the boss.",
+      "**Pause the game**: the scene stops (movements, timers, music) until **Resume the game** (or a scene change). The pause buttons go in a HUD. For example: a pause menu, see [A pause menu](guide:faire-pause).",
+      "**Game speed (slow motion)**: the whole game goes slower or faster (1 = normal, 0.5 = slow motion, 2 = twice as fast) and **stays that way** until you set 1 again, or until the scene changes. For example: slow motion when the hero jumps over the boss.",
       "**Hit stop**: freezes (almost) the whole game for a **very short moment**, then the game goes on **by itself**. For example: 0.06 second when an enemy explodes, to give the hit more power."
      ]
     ]
@@ -240,7 +240,7 @@
   ],
   [
    "h2",
-   "Game variable or object variable?",
+   "Game, scene or object variable?",
    "variable-jeu-objet"
   ],
   [
@@ -250,9 +250,12 @@
      "ul",
      [
       "**Game variable** (**GAME VARIABLES**, or **New variable…** in a node's settings): **a single value** for the whole game, kept from one scene to the next. For example: `score`, `vies`.",
+      "**Scene variable** (**New variable** → **This scene**): it only exists in this scene and **goes back to its starting value each time the scene opens**. For example: the number of enemies to beat in this level.",
       "**Object variable**: **each object has its own**, and each copy too. For example: the `vie` (life) of each enemy. It is created with a node: **Give health to the object** (`vie`), **Change a statistic** (any name you like) or **Give a row's values (table)**.",
+      "To create it without a node: tap the object, then in the Inspector, **For the nodes (tag, parent)** → **OBJECT VARIABLES** → **Add a variable** (name, type, starting value).",
       "To read it in a formula: the object's name, a dot, then the variable: `=ennemi.vie`, or `=implique.vie` for the involved object (the touched object).",
-      "To change it: **Change a statistic**; to test it: **If the statistic…**. See also [Creating and using a variable](guide:faire-variable)."
+      "To change it: **Change a statistic**; to test it: **If the statistic…**. See also [Creating and using a variable](guide:faire-variable).",
+      "**Add to Variable** and **Modify Variable** change it too: in the **Variable** list, pick it in the **Object variables (table columns…)** group, and target the object in **①  On what?**."
      ]
     ]
    ]
@@ -288,7 +291,7 @@
      [
       "**Falls and bounces** (in **⚙ Object behavior**): simple and light. The object falls straight down, bounces more or less (**Bounce**, **Gravity**) and stops on **Ground / wall** objects. It does not turn or roll. For example: a falling fruit, a bouncing coin.",
       "**Realistic physics**: like in real life. The object rolls, turns, stacks up, pushes the others. Settings: **Object type**, **Material** (wood, ice, rubber…), **Weight**, **Bounce**… For example: a pile of crates that collapses.",
-      "Only **Realistic physics** objects work with **Link two objects**, **Push (physics force)**, **Explosion (physics blast)** and **On Impact (Physics)**."
+      "Only **Realistic physics** objects work with **Join two objects (physics)**, **Push (physics force)**, **Explosion (physics blast)** and **On Impact (Physics)**."
      ]
     ]
    ]

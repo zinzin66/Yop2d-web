@@ -13,8 +13,14 @@ T["fr"] = {
    "Dans l'éditeur : **{N:Menu}** → **{N:Créer le jeu}** → **{N:Google Play (AAB)}**.",
    "Écris le nom du jeu, choisis son icône, vérifie le **{N:Numéro de version du jeu}**, puis **{N:Continuer}**. Le fichier AAB arrive dans le dossier **Téléchargements**.",
    "Envoie ce fichier dans la console Google Play (play.google.com/console). Il faut un compte développeur Google : Google demande un petit paiement, une seule fois.",
-   "Le fichier est signé avec la clé de ta tablette : fais tes prochains envois depuis le **même appareil**."]]]],
+   "Le fichier est signé avec **ta clé de signature** : c'est ta « clé d'importation » pour Google Play. Chaque mise à jour doit avoir la même : sauvegarde-la (question suivante)."]]]],
   ["tip", "Pour essayer ton jeu sur ton téléphone avant, fabrique plutôt l'APK : [Créer l'APK de son jeu](guide:faire-apk)."],
+  ["h2", "Comment garder ma clé de signature ?", "cle-signature"],
+  ["p", "Ta clé de signature est la « carte d'identité » de tes jeux : chaque mise à jour d'un jeu (APK ou Google Play) doit avoir la même clé. C'est **ta** clé, créée sur ta tablette à ton premier export : ce n'est pas celle de Yop2D Next."],
+  ["bloc", [["ul", [
+   "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. Le fichier **ma-cle-yop2d.p12** arrive dans le dossier **Téléchargements** ; **{N:Envoyer…}** le met à l'abri (Google Drive, clé USB…).",
+   "Après une réinstallation de Yop2D Next ou sur une nouvelle tablette : même chemin, **{N:Reprendre ma clé}**, puis choisis ce fichier. Tes jeux se mettent à jour comme avant."]]]],
+  ["attention", "Ne donne jamais ce fichier à personne : avec lui, quelqu'un pourrait publier de fausses mises à jour de tes jeux."],
   ["h2", "Comment faire un jeu en mode portrait (vertical) ?", "portrait"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Format du jeu}** : choisis **{N:Portrait}**, puis **{N:Valider}**.",
@@ -50,7 +56,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Yop2D est gratuit, sans publicité. Les jeux que tu crées sont **à toi** : tu peux les donner ou les vendre.",
    "Il n'y a **aucun logo ni filigrane** Yop2D dans tes jeux. Seule exception : si tu ne choisis pas d'**{N:Icône du jeu}**, l'application prend l'icône de Yop2D ; choisis la tienne avec **{N:Choisir l'icône du jeu…}**.",
-   "Les images, sons et musiques de la **{N:Bibliothèque Yop2D}** peuvent être utilisés dans tes jeux. Ceux que tu importes doivent être à toi ou libres de droits."]]]],
+   "Les images, sons et musiques de la **{N:Bibliothèque Yop2D Next}** peuvent être utilisés dans tes jeux. Ceux que tu importes doivent être à toi ou libres de droits."]]]],
   ["h2", "À quoi sert « {N:Cadence du jeu (pas par seconde)} » ?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}** : combien de fois par seconde le jeu fait avancer les objets.",
@@ -58,7 +64,7 @@ T["fr"] = {
    "**{N:Auto}** suit l'écran : le jeu va plus vite sur un écran rapide (90 ou 120 Hz). 30 le rend plus lent ; 90 et 120, plus rapide."]]]],
   ["h2", "À quoi sert « {N:Prévenir le joueur si son appareil a du mal} » ?", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}** : la case **{N:Prévenir le joueur si son appareil a du mal}** (cochée au départ). Elle sert aussi pour les jeux 2D.",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}** : la case **{N:Prévenir le joueur si son appareil a du mal}** (cochée au départ). Elle sert aussi pour les jeux 2D.",
    "Dans le jeu créé, si le jeu reste vraiment trop lent sur le téléphone du joueur (pendant 8 secondes), un petit message poli lui conseille, **une seule fois**, de fermer les autres applications.",
    "Décoche-la si tu ne veux jamais de ce message. Quand tu essaies ton jeu avec **{N:Jouer}**, Yop2D te prévient aussi, avec des conseils (moins d'objets, images plus petites)."]]]],
   ["tip", "Pour fabriquer ton jeu : [Créer l'APK](guide:faire-apk), [Créer un jeu web](guide:faire-jeu-web), [Changer l'icône et le nom](guide:faire-icone)."]
@@ -77,8 +83,14 @@ T["en"] = {
    "In the editor: **{N:Menu}** → **{N:Créer le jeu}** → **{N:Google Play (AAB)}**.",
    "Type the name of the game, choose its icon, check the **{N:Numéro de version du jeu}**, then **{N:Continuer}**. The AAB file goes into the **Downloads** folder.",
    "Upload this file in the Google Play Console (play.google.com/console). You need a Google developer account: Google asks for a small payment, only once.",
-   "The file is signed with your tablet's key: make your next uploads from the **same device**."]]]],
+   "The file is signed with **your signing key**: it is your “upload key” for Google Play. Every update must have the same one: save it (next question)."]]]],
   ["tip", "To try your game on your phone first, make the APK instead: [Create your game's APK](guide:faire-apk)."],
+  ["h2", "How do I keep my signing key?", "cle-signature"],
+  ["p", "Your signing key is the “ID card” of your games: every update of a game (APK or Google Play) must have the same key. It is **your** key, created on your tablet at your first export: it is not Yop2D Next's key."],
+  ["bloc", [["ul", [
+   "**{N:Menu}** → **{N:Créer le jeu}** → **{N:Ma clé de signature}** → **{N:Sauvegarder ma clé}**. The file **ma-cle-yop2d.p12** goes into the **Downloads** folder; **{N:Envoyer…}** puts it somewhere safe (Google Drive, USB stick…).",
+   "After reinstalling Yop2D Next or on a new tablet: same path, **{N:Reprendre ma clé}**, then choose that file. Your games update just like before."]]]],
+  ["attention", "Never give this file to anyone: with it, someone could publish fake updates of your games."],
   ["h2", "How do I make a game in portrait mode (vertical)?", "portrait"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Format du jeu}**: choose **{N:Portrait}**, then **{N:Valider}**.",
@@ -114,7 +126,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "Yop2D is free, with no ads. The games you make are **yours**: you can give them away or sell them.",
    "There is **no Yop2D logo or watermark** in your games. Only exception: if you don't choose an **{N:Icône du jeu}**, the app uses the Yop2D icon; choose your own with **{N:Choisir l'icône du jeu…}**.",
-   "The images, sounds and music of the **{N:Bibliothèque Yop2D}** can be used in your games. The ones you import must be yours or free to use."]]]],
+   "The images, sounds and music of the **{N:Bibliothèque Yop2D Next}** can be used in your games. The ones you import must be yours or free to use."]]]],
   ["h2", "What is “{N:Cadence du jeu (pas par seconde)}” for?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: how many times per second the game moves the objects forward.",
@@ -122,7 +134,7 @@ T["en"] = {
    "**{N:Auto}** follows the screen: the game runs faster on a fast screen (90 or 120 Hz). 30 makes it slower; 90 and 120, faster."]]]],
   ["h2", "What is “{N:Prévenir le joueur si son appareil a du mal}” for?", "appareil-lent"],
   ["bloc", [["ul", [
-   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Qualité de l'image 3D}**: the **{N:Prévenir le joueur si son appareil a du mal}** box (ticked at the start). It also works for 2D games.",
+   "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: the **{N:Prévenir le joueur si son appareil a du mal}** box (ticked at the start). It also works for 2D games.",
    "In the created game, if the game stays really too slow on the player's phone (for 8 seconds), a small polite message advises them, **only once**, to close the other apps.",
    "Untick it if you never want this message. When you try your game with **{N:Jouer}**, Yop2D warns you too, with tips (fewer objects, smaller images)."]]]],
   ["tip", "To make your game: [Create the APK](guide:faire-apk), [Create a web game](guide:faire-jeu-web), [Change the icon and the name](guide:faire-icone)."]

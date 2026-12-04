@@ -25,21 +25,21 @@ T8 = {
     "Um zur Szene zurückzugehen: Knopf **{N:Scène}**."]]]],
    ["h2", "Wie füge ich ein Objekt in die Szene ein?"],
    ["bloc", [["ul", [
-    "Knopf **{N:Objet}** (Symbol **+**) oben im Editor.",
-    "Wähle eine Kategorie: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. In einer 3D-Szene gibt es auch **{N:Formes 3D}** und **{N:Modèles 3D}**.",
+    "Knopf **{N:Ajouter}** (Symbol **+**) oben im Editor.",
+    "Wähle eine Kategorie: **{N:Formes de base}**, **{N:Textes}**, **{N:Interactifs}**, **{N:Interface (HUD)}**, **{N:Éléments d'interface}**, **{N:Effets}**, **{N:Décors}**, **{N:Prefabs}**, **{N:Fichiers}**, **{N:Outils}**. In einer 3D-Szene gibt es auch **{N:Formes 3D}**, **{N:Modèles 3D}** und **{N:Lumières}** (Gelände, Wasser, Auto, Lampen…).",
     "Du kannst auch ein Wort in die Suche schreiben (Knopf, Joystick, Text…). Tippe auf das Objekt, dann auf **{N:Ajouter}**.",
     "Die zuletzt hinzugefügten Objekte sind unter **{N:Récents}**. Tippe auf ☆, um ein Objekt zu den **{N:Favoris}** zu legen."]]]],
    ["h2", "Wo sind die Werkzeuge (Musik, Geräusche, Tabellen, Animationen…)?"],
    ["bloc", [["ul", [
-    "Knopf **{N:Objet}** → Kategorie **{N:Outils}**: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
-    "Um deine eigenen Bilder und Töne zu importieren: Kategorie **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
+    "Knopf **{N:Ajouter}** → Kategorie **{N:Outils}**: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
+    "Um deine eigenen Bilder und Töne zu importieren: Kategorie **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "Wo sind die Spieleinstellungen, „Spiel erstellen“ und „Teilen“?"],
    ["bloc", [["ul", [
     "Knopf **{N:Menu}** oben im Editor: **{N:Réglages du jeu}** (Hochformat oder Querformat, Symbol, Bildqualität…), **{N:Vérifier mon jeu}**, **{N:Journal}**, **{N:Demander à une IA}**, **{N:Créer le jeu}** (APK, Google Play, Web-Spiel), **{N:Partager le projet (.zip)}**, **{N:Mes projets}**."]]]],
    ["h2", "Wo stelle ich das Tempo und den Sprung meiner Figur ein?"],
    ["bloc", [["ul", [
     "**In 2D**: Tippe auf die Figur, dann im Inspektor auf den Knopf **{N:⚙ Comportement de l'objet}**: Zeilen **{N:Vitesse}** und **{N:Hauteur de saut}**.",
-    "**In 3D**: Tippe auf die Figur. Im Inspektor, Teil **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** und **{N:Force du saut}**.",
+    "**In 3D**: Tippe auf die Figur. Im Inspektor, Teil **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** und **{N:Hauteur de saut}**.",
     "Während des Spiels: Knoten **{N:Changer le comportement}**. Siehe auch [Die Sprunghöhe ändern](guide:faire-hauteur-saut)."]]]],
    ["h2", "Wo sind die Knoten, um die Partie zu speichern?"],
    ["bloc", [["ul", [
@@ -49,7 +49,7 @@ T8 = {
    ["h2", "Wo sind die Variablen des Spiels?"],
    ["bloc", [["ul", [
     "Im Feld **{N:RESSOURCES}** des Editors, Teil **{N:VARIABLES DU JEU}**. **{N:Nouvelle variable}** erstellt eine neue.",
-    "Du kannst auch eine in den Einstellungen eines Knotens erstellen (**{N:Ajouter à Variable}**, **{N:Modifier Variable}**…): **{N:Nouvelle variable…}**.",
+    "Du kannst auch eine in den Einstellungen eines Knotens erstellen (**{N:Ajouter à une variable}**, **{N:Modifier une variable}**…): **{N:Nouvelle variable…}**.",
     "Anleitung: [Eine Variable erstellen und benutzen](guide:faire-variable)."]]]],
    ["h2", "Wo finde ich meine Projekte?"],
    ["bloc", [["ul", [
@@ -57,7 +57,7 @@ T8 = {
     "Dein Projekt wird nach jeder Änderung **von selbst** gespeichert. Der Knopf **{N:Enregistrer}** speichert auch, wann du willst."]]]],
    ["h2", "Wo finde ich fertige Bilder, Töne und Musik?"],
    ["bloc", [["ul", [
-    "Startbildschirm → **{N:Bibliothèque}**, oder im Editor: **{N:Objet}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Du darfst sie frei in deinen Spielen benutzen."]]]],
+    "Startbildschirm → **{N:Bibliothèque}**, oder im Editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**. Du darfst sie frei in deinen Spielen benutzen."]]]],
    ["h2", "Wo finde ich die Erklärung eines Knotens?"],
    ["bloc", [["ul", [
     "Im **{N:Blueprint}**: Knopf **{N:Aide}** → **{N:Tous les nœuds expliqués}**.",
@@ -82,19 +82,19 @@ T8 = {
     "**{N:Aller à la scène (par son nom)}**: Du **schreibst** den Namen der Szene, oder eine Formel, die diesen Namen ergibt (zum Beispiel einen Namen, der in einer Variable steht).",
     "**{N:Scène suivante}** und **{N:Scène précédente}**: die Szene direkt danach (oder direkt davor) in der Liste der Szenen. Praktisch, um Level nacheinander zu spielen: Ordne sie in der richtigen Reihenfolge.",
     "**{N:Changer de scène avec transition}**: wie **{N:Changer de scène}**, mit einem Effekt (Kreis, Stern, Vorhang…).",
-    "Diese Knoten beenden die Kette: Was danach passieren soll, stellst du in **{N:Au Démarrage}** der neuen Szene ein."]]]],
+    "Diese Knoten beenden die Kette: Was danach passieren soll, stellst du in **{N:Au démarrage}** der neuen Szene ein."]]]],
    ["h2", "Kollision A/B, Wenn Objekt Tag berührt oder Zone verlassen?"],
    ["bloc", [["ul", [
-    "**{N:Collision A/B}**: zwei bestimmte Objekte. Löst einmal aus, wenn A anfängt, B zu berühren. Das ist auch das Ereignis für „in eine Zone gehen“.",
-    "**{N:Si objet touche Tag}**: ein Objekt gegen **eine ganze Familie** von Objekten (alle Münzen, alle Gegner). Das berührte Objekt wird zu **{N:L'objet impliqué (l'objet touché)}**: Der nächste Knoten kann nur auf dieses Objekt wirken (es zum Beispiel zerstören). Eine Einstellung begrenzt die Berührung auf eine Seite (oben, unten, links, rechts).",
+    "**{N:Quand un objet en touche un autre}**: zwei bestimmte Objekte. Löst einmal aus, wenn A anfängt, B zu berühren. Das ist auch das Ereignis für „in eine Zone gehen“.",
+    "**{N:Quand un objet touche un tag}**: ein Objekt gegen **eine ganze Familie** von Objekten (alle Münzen, alle Gegner). Das berührte Objekt wird zu **{N:L'objet impliqué (l'objet touché)}**: Der nächste Knoten kann nur auf dieses Objekt wirken (es zum Beispiel zerstören). Eine Einstellung begrenzt die Berührung auf eine Seite (oben, unten, links, rechts).",
     "**{N:Sortie de zone}**: das Gegenteil: löst aus, wenn A **aufhört**, B zu berühren.",
-    "Am meisten benutzt: **{N:Si objet touche Tag}**, für Münzen, Gegner, Stacheln."]]]],
+    "Am meisten benutzt: **{N:Quand un objet touche un tag}**, für Münzen, Gegner, Stacheln."]]]],
    ["h2", "Beim Tippen auf Objekt, Ende des Tippens auf Objekt, Gedrückt auf Objekt oder Finger gedrückt?"],
    ["bloc", [["ul", [
-    "**{N:Au Clic sur Objet}**: sobald der Finger das Objekt berührt. Für einen Knopf.",
-    "**{N:Fin de Clic sur Objet}**: wenn der Finger über dem Objekt **hochgehoben** wird.",
-    "**{N:Maintenu sur Objet}**: wiederholt sich bei jedem Bild, **solange** der Finger auf dem Objekt bleibt. Für einen Knopf, den man gedrückt hält (schneller werden, rennen).",
-    "**{N:Doigt appuyé}** und **{N:Fin de Clic}**: genauso, aber **irgendwo** auf dem Bildschirm.",
+    "**{N:Au clic sur un objet}**: sobald der Finger das Objekt berührt. Für einen Knopf.",
+    "**{N:Fin de clic sur un objet}**: wenn der Finger über dem Objekt **hochgehoben** wird.",
+    "**{N:Doigt maintenu sur un objet}**: wiederholt sich bei jedem Bild, **solange** der Finger auf dem Objekt bleibt. Für einen Knopf, den man gedrückt hält (schneller werden, rennen).",
+    "**{N:Doigt appuyé}** und **{N:Fin de clic}**: genauso, aber **irgendwo** auf dem Bildschirm.",
     "Nur das Objekt, das **ganz vorne** unter dem Finger ist, bekommt die Berührung: siehe [Mein Spiel funktioniert nicht](guide:depannage)."]]]],
    ["h2", "Kleine Nachricht, Hinweisfenster, Dialog anzeigen oder Einen Satz sagen?"],
    ["bloc", [["ul", [
@@ -134,7 +134,7 @@ T8 = {
   "description": "In Yop2D Next, ohne Code: eine Variable erstellen (Punkte, Leben, Geld, Vorname), sie mit Knoten ändern, sie auf dem Bildschirm zeigen und sie prüfen.",
   "h1": "Wie erstelle und benutze ich eine Variable?",
   "carte": ["Eine Variable erstellen und benutzen", "Punkte, Leben, Geld: erstellen, ändern, zeigen."],
-  "etapes": [["Erstellen", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Ändern", "{N:Ajouter à Variable} oder {N:Modifier Variable}."], ["Zeigen", "{N:Modifier Texte} mit =score."], ["Prüfen", "{N:Si une variable…}."]],
+  "etapes": [["Erstellen", "{N:VARIABLES DU JEU} → {N:Nouvelle variable}."], ["Ändern", "{N:Ajouter à une variable} oder {N:Modifier une variable}."], ["Zeigen", "{N:Modifier un texte} mit =score."], ["Prüfen", "{N:Si une variable…}."]],
   "blocs": [
    ["p", "Eine **Variable** ist eine Kiste mit einem Namen, die während der Partie eine Zahl oder einen Text behält: die Punkte, die Leben, das Geld, den Vornamen des Spielers."],
    ["besoin", ["ein offenes Projekt in Yop2D Next."]],
@@ -147,20 +147,20 @@ T8 = {
    ["tip", "Du kannst die Variable auch erstellen, während du einen Knoten einstellst: **{N:Nouvelle variable…}**, unten in der Liste der Variablen."],
    ["h2", "Schritt 2: sie ändern"],
    ["bloc", [["ul", [
-    "**{N:Ajouter à Variable}**: zählt eine Zahl dazu (1 zu den Punkten) oder zieht eine ab (−1 bei den Leben).",
-    "**{N:Modifier Variable}**: setzt einen genauen Wert (Leben = 3 am Anfang eines Levels)."]]]],
+    "**{N:Ajouter à une variable}**: zählt eine Zahl dazu (1 zu den Punkten) oder zieht eine ab (−1 bei den Leben).",
+    "**{N:Modifier une variable}**: setzt einen genauen Wert (Leben = 3 am Anfang eines Levels)."]]]],
    ["h2", "Schritt 3: sie zeigen"],
-   ["p", "Setz ein Text-Objekt in die Szene und benutze dann **{N:Modifier Texte}** mit `=score`. Das Zeichen **=** muss sein: Ohne es zeigt der Text das Wort „score“."],
+   ["p", "Setz ein Text-Objekt in die Szene und benutze dann **{N:Modifier un texte}** mit `=score`. Das Zeichen **=** muss sein: Ohne es zeigt der Text das Wort „score“."],
    ["h2", "Schritt 4: sie prüfen"],
    ["bloc", [["ul", [
     "**{N:Si une variable…}**: zum Beispiel, wenn **vies** (Leben) kleiner oder gleich 0 ist → verloren.",
-    "**{N:Quand Variable Change}**: ein Ereignis, das auslöst, sobald sich die Variable ändert."]]]],
+    "**{N:Quand une variable change}**: ein Ereignis, das auslöst, sobald sich die Variable ändert."]]]],
    ["h2", "Die Knoten"],
    ["p", "Beispiel: Der Held sammelt eine Münze auf, die Punkte steigen um 1 und werden angezeigt."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Held · piece"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"], ["→"], ["n", "{N:Modifier Texte}", "PunkteText · =score"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Held · piece"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"], ["→"], ["n", "{N:Modifier un texte}", "PunkteText · =score"]]],
    ["h2", "Probier es aus"],
    ["p", "Tippe auf **{N:Jouer}** und sammle Münzen: Die Zahl steigt."],
-   ["tip", "„{N:Recommencer la scène}“ setzt die Variablen **nicht** auf ihren Startwert zurück: Füge „{N:Modifier Variable}“ direkt davor hinzu (siehe [Mein Spiel funktioniert nicht](guide:depannage))."]]},
+   ["tip", "„{N:Recommencer la scène}“ setzt die Variablen **nicht** auf ihren Startwert zurück: Füge „{N:Modifier une variable}“ direkt davor hinzu (siehe [Mein Spiel funktioniert nicht](guide:depannage))."]]},
 
  "faire-sur-quoi": {
   "titre_page": "Wofür ist „Worauf?“ in den Einstellungen eines Knotens da? | Yop2D Next",
@@ -174,14 +174,14 @@ T8 = {
    ["bloc", [["ul", [
     "**Ein Objekt mit seinem Namen**: Der Knoten wirkt auf dieses Objekt, und nur auf dieses.",
     "**{N:L'objet impliqué (l'objet touché)}**: das Objekt, das das Ereignis gerade berührt hat, oder das der Spieler gerade mit dem Finger angetippt hat. Beispiel: die Münze, die der Held aufsammelt, der Gegner, den ein Schuss trifft.",
-    "**{N:L'objet de l'événement}**: das Objekt, das im Ereignis selbst gewählt ist. In **{N:Si objet touche Tag}** ist es das Objekt, das berührt (oft der Held).",
+    "**{N:L'objet de l'événement}**: das Objekt, das im Ereignis selbst gewählt ist. In **{N:Quand un objet touche un tag}** ist es das Objekt, das berührt (oft der Held).",
     "**{N:L'objet sélectionné (unité choisie)}**: in einem rundenbasierten Spiel die Einheit, die der Spieler gewählt hat.",
     "**{N:Tags (tous les objets de ce tag)}**: „# ennemi“ = Der Knoten wirkt auf **alle** Objekte mit diesem Tag.",
     "Die Objekte **anderer Szenen** (zum Beispiel das HUD) stehen weiter unten, nach Szene geordnet."]]]],
    ["p", "In einem **Ereignis** bietet die Liste nur Namen und Tags an: Das beteiligte Objekt gibt es noch nicht."],
    ["h2", "Die Knoten"],
    ["p", "Beispiel: ein einziger Knoten für **alle** Münzen. Dank des beteiligten Objekts verschwindet nur die berührte Münze."],
-   ["chaine", [["ev", "{N:Si objet touche Tag}", "Held · piece"], ["→"], ["n", "{N:Détruire Objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à Variable}", "score · 1"]]],
+   ["chaine", [["ev", "{N:Quand un objet touche un tag}", "Held · piece"], ["→"], ["n", "{N:Détruire un objet}", "{N:L'objet impliqué (l'objet touché)}"], ["→"], ["n", "{N:Ajouter à une variable}", "score · 1"]]],
    ["p", "Manche Knoten haben eine zweite Zeile, **{N:Objet B}**: zum Beispiel die Vorlage, die kopiert wird, oder das Ziel, auf das gezielt wird."],
    ["h2", "Probier es aus"],
    ["p", "Setz mehrere Münzen mit dem Tag **piece** in die Szene, tippe auf **{N:Jouer}** und sammle sie: Eine nach der anderen verschwindet."],
@@ -211,7 +211,7 @@ T8 = {
    ["h2", "Die Einstellungen und die Kästchen dazu"],
    ["bloc", [["ul", [
     "**{N:② SES RÉGLAGES}**: je nach Wahl **{N:Commandes}** (Joystick oder Knöpfe), **{N:Vitesse}**, **{N:Hauteur de saut}**…",
-    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**, **{N:Ramassable}**; für einen Boden auch **{N:Traversable par dessous}** und **{N:Emporte ce qui est posé dessus}**.",
+    "**{N:③ IL EST AUSSI… (plusieurs choix)}**: **{N:Une échelle}**; für einen Boden auch **{N:Traversable par dessous}** und **{N:Emporte ce qui est posé dessus}**.",
     "**{N:④ ZONE DE CONTACT}**: der Teil des Objekts, der irgendwo anstößt (nützlich, wenn dein Held stecken bleibt)."]]]],
    ["h2", "In 3D"],
    ["p", "Tippe auf das Objekt. Im Inspektor, Teil **{N:Comportement}**, Zeile **{N:Comment il bouge}**: **{N:Décor (solide)}**, **{N:Traversable (pièce à ramasser, zone…)}**, **{N:Personnage à la 3e personne}**, **{N:Ennemi qui patrouille (va-et-vient)}**, **{N:Ennemi qui poursuit le héros}**, **{N:Véhicule (voiture, kart… conduit au joystick)}**, **{N:Objet physique (tombe, roule, rebondit)}**, **{N:Plateforme qui bouge (va-et-vient, ascenseur)}**."],
@@ -224,14 +224,14 @@ T8 = {
    "Nur das Objekt, das **ganz vorne** unter dem Finger ist, bekommt die Berührung. Ein Text, ein Bild, eine Zone oder ein Feld darüber nimmt sie ihm weg: Hol dein Objekt nach vorne (**{N:Mettre devant}**) oder schieb das andere weg.",
    "Ein Objekt im **HUD** kommt immer vor den Objekten der Szene.",
    "Ein verstecktes Objekt (**{N:Visible en jeu}** ohne Häkchen, oder versteckt mit **{N:Visibilité}**) bekommt keine Berührung.",
-   "Prüfe in **{N:Au Clic sur Objet}** das gewählte Objekt: den richtigen Namen oder den richtigen **# Tag**.",
+   "Prüfe in **{N:Au clic sur un objet}** das gewählte Objekt: den richtigen Namen oder den richtigen **# Tag**.",
    "Ein Finger auf einem Joystick zählt nicht als Tippen."]],
   ["Meine Figur springt nicht", [
    "Sie muss das Verhalten **{N:Personnage de plateforme}** haben (Knopf **{N:⚙ Comportement de l'objet}**).",
    "Sie springt nur, wenn sie **auf einem Boden steht**: ein Objekt **{N:Sol / mur}**, feste Kacheln…",
    "Wenn **{N:Bouton pour sauter}** gewählt ist, lässt nur dieser Knopf sie springen. Sonst springt sie, wenn man den Joystick **nach oben** drückt.",
    "Wenn **{N:Commandes}** auf **{N:Aucune}** steht, steuern deine Knoten sie: Lass sie mit **{N:Impulsion (saut)}** springen.",
-   "In 3D: Teil **{N:Comportement}** auf **{N:Personnage à la 3e personne}**, und **{N:Force du saut}** größer als 0.",
+   "In 3D: Teil **{N:Comportement}** auf **{N:Personnage à la 3e personne}**, und **{N:Hauteur de saut}** größer als 0.",
    "Sprung zu klein? Siehe [Die Sprunghöhe ändern](guide:faire-hauteur-saut)."]],
   ["Meine Figur bleibt in Wänden oder Ecken stecken", [
    "Ihre Berührungszone ist wahrscheinlich zu groß (Haare, Schwert, leerer Platz um die Zeichnung).",

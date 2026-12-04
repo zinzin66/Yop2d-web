@@ -66,7 +66,7 @@ F5 = dict(
    ["地面必须有 **{N:comp_sol}** 行为（在 **{N:comp_bouton}** 里）。",
     "角色必须有一个认识地面的行为：**{N:comp_plateforme}**。"]],
   ["我的角色不跟着摇杆动",
-   ["场景里必须有一个 **{N:fa_joystick}** 对象（**{N:Objet}** → **{N:Interactifs}** → **{N:fa_joystick}**）。",
+   ["场景里必须有一个 **{N:fa_joystick}** 对象（**{N:Ajouter}** → **{N:Interactifs}** → **{N:fa_joystick}**）。",
     "角色必须有 **{N:comp_plateforme}** 或 **{N:comp_dessus}** 行为，并且 **{N:comp_commandes}** 一行设为 **{N:comp_joystick}**。"]],
   ["我的副本没有出现",
    ["在“{N:generer_clone}”里，**{N:Objet}** 是副本出现的位置，**{N:Objet B}** 是要复制的模板。",

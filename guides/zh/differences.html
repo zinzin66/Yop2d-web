@@ -68,15 +68,15 @@
 </div>
 <h2 id="deplacer-glisser-pousser">移动对象、滑向、推动对象、按角度推动 还是 推动（物理力）？</h2>
 <div class="method">
-<ul><li><strong>移动对象</strong>：把对象一下子<strong>瞬移</strong>到 X、Y。例如：把玩家放回起点。</li><li><strong>滑向</strong>：在选好的时间里，把它<strong>平滑地</strong>带到 X、Y；后面的节点不会等它。例如：滑进屏幕的菜单。这两个都会穿过墙。</li><li><strong>推动对象</strong>：让它移动<strong>一小步</strong>（把 X 和 Y 加到它的位置上）；角色碰到墙会停下。重复它（<strong>按住物体</strong>、<strong>每帧</strong>）就能往前走。例如：屏幕上移动英雄的箭头按钮。</li><li><strong>按角度推动</strong>：朝一个方向给它<strong>一推</strong>（0 = 右，90 = 下，180 = 左，270 = 上）；它会自己继续往前。例如：把玩家斜着弹出去的弹簧。</li><li><strong>推动（物理力）</strong>：只用于 <strong>真实物理</strong> 对象：真正的力。“一击”= 一下子推一把（踢一脚）；“持续推力”= 每一帧都要重复（火箭、风）。</li></ul>
+<ul><li><strong>移动对象</strong>：把对象一下子<strong>瞬移</strong>到 X、Y。例如：把玩家放回起点。</li><li><strong>滑向</strong>：在选好的时间里，把它<strong>平滑地</strong>带到 X、Y；后面的节点不会等它。例如：滑进屏幕的菜单。这两个都会穿过墙。</li><li><strong>推动对象</strong>：让它移动<strong>一小步</strong>（把 X 和 Y 加到它的位置上）；角色碰到墙会停下。重复它（<strong>按住物体</strong>、<strong>每帧</strong>）就能往前走。例如：屏幕上移动英雄的箭头按钮。</li><li><strong>按角度推动</strong>：把它朝一个方向<strong>送出去</strong>（0 = 右，90 = 下，180 = 左，270 = 上）：它会滑动、变慢，然后停下；碰到墙也会停。原本不会掉落的对象不会开始掉落。例如：把玩家斜着弹出去的弹簧。</li><li><strong>推动（物理力）</strong>：只用于 <strong>真实物理</strong> 对象：真正的力。“一击”= 一下子推一把（踢一脚）；“持续推力”= 每一帧都要重复（火箭、风）。</li></ul>
 </div>
-<h2 id="arreter-stopper">停止对象、停止移动 还是 停止动作？</h2>
+<h2 id="arreter-stopper">停止对象、停止移动 还是 停止动作（步骤）？</h2>
 <div class="method">
-<ul><li><strong>停止对象</strong>：马上去掉它的速度和推力，也会停下 <strong>持续前进</strong>、<strong>追踪对象</strong> 和 <strong>躲避对象</strong>。例如：被冰冻魔法冻住的敌人。</li><li><strong>停止移动</strong>：上面这些全部，<strong>再加上</strong> <strong>走向对象（寻路）</strong>、<strong>让对象持续旋转</strong> 和 <strong>播放动作（步骤）</strong>。最完整的一个。例如：输了的时候把一切都冻住。</li><li><strong>停止动作</strong>：<strong>只</strong>停下 <strong>播放动作（步骤）</strong>（用 <strong>制作动作</strong> 做的动作）。例如：点一个按钮时，让移动的桥停下来。</li><li>这三个都停不下 <strong>沿路线前进</strong>（用 <strong>停止路线</strong>）和 <strong>滑向</strong>。行为（摇杆、<strong>巡逻（来回走）</strong>……）会继续：要改它，用 <strong>改变行为</strong>。</li></ul>
+<ul><li><strong>停止对象</strong>：马上去掉它的速度和推力，也会停下 <strong>持续前进</strong>、<strong>追踪对象</strong> 和 <strong>躲避对象</strong>。例如：被冰冻魔法冻住的敌人。</li><li><strong>停止移动</strong>：上面这些全部，<strong>再加上</strong> <strong>走向对象（寻路）</strong>、<strong>让对象持续旋转</strong> 和 <strong>播放动作（步骤）</strong>。最完整的一个。例如：输了的时候把一切都冻住。</li><li><strong>停止动作（步骤）</strong>：<strong>只</strong>停下 <strong>播放动作（步骤）</strong>（用 <strong>制作动作</strong> 做的动作）。例如：点一个按钮时，让移动的桥停下来。</li><li>这三个都停不下 <strong>沿路线前进</strong>（用 <strong>停止路线</strong>）和 <strong>滑向</strong>。行为（摇杆、<strong>巡逻（来回走）</strong>……）会继续：要改它，用 <strong>改变行为</strong>。</li></ul>
 </div>
-<h2 id="nombre-aleatoire-hasard">随机数（节点）、随机数（绿线）还是 random()？</h2>
+<h2 id="nombre-aleatoire-hasard">随机数（节点）、随机数（数值）（绿线）还是 random()？</h2>
 <div class="method">
-<ul><li><strong>随机数</strong>（<strong>变量与背包</strong> 类别）：把一个随机数放<strong>进变量</strong>的节点。例如：掷骰子，把 <code>random(1, 6)</code> 放进变量 <code>de</code>。</li><li><code>random(1, 6)</code>：可以写<strong>在任何公式里</strong>，前面加 = 号：<code>=random(1, 6)</code>。例如：金币的 X，<code>=random(0, 800)</code>。</li><li><strong>随机数</strong>（<strong>数值（绿线）</strong> 类别）：一个绿色节点（一个值），用 <strong>接一个数值</strong> 接到某个设置上，什么都不用写。每次都会重新抽一次。</li><li>这三个都给出<strong>整数</strong>，两头的数都包括在内：<code>random(1, 6)</code> 会给出 1、2、3、4、5 或 6。</li></ul>
+<ul><li><strong>随机数</strong>（<strong>变量与背包</strong> 类别）：把一个随机数放<strong>进变量</strong>的节点。例如：掷骰子，把 <code>random(1, 6)</code> 放进变量 <code>de</code>。</li><li><code>random(1, 6)</code>：可以写<strong>在任何公式里</strong>，前面加 = 号：<code>=random(1, 6)</code>。例如：金币的 X，<code>=random(0, 800)</code>。</li><li><strong>随机数（数值）</strong>（<strong>数值（绿线）</strong> 类别）：一个绿色节点（一个值），用 <strong>接一个数值</strong> 接到某个设置上，什么都不用写。每次都会重新抽一次。</li><li>这三个都给出<strong>整数</strong>，两头的数都包括在内：<code>random(1, 6)</code> 会给出 1、2、3、4、5 或 6。</li></ul>
 </div>
 <h2 id="transparence-fondu">透明度、淡入淡出 还是 屏幕淡入淡出？</h2>
 <div class="method">
@@ -84,15 +84,15 @@
 </div>
 <h2 id="parent-lier-relier-attacher">父对象、链接两个对象、连接两个物体（物理）还是 连接两个对象（3D）？</h2>
 <div class="method">
-<ul><li><strong>父对象</strong>（检查器的 <strong>用于节点（标签、父对象）</strong> 部分）：对象变成另一个对象的<strong>子对象</strong>，在编辑器里和游戏中都到处跟着它；父对象藏起来，它也会一起藏起来。也可以：在对象列表里长按它的名字，再把它拖到父对象上。例如：角色头上的帽子。</li><li><strong>链接两个对象</strong>（<strong>对象（创建、销毁、射击）</strong> 类别）：一样的效果，但是在<strong>游戏中</strong>：对象 A 变成 B 的子对象。例如：英雄捡起一把剑，剑就跟着他走。</li><li><strong>连接两个物体</strong>（<strong>物理</strong> 类别）：真正的<strong>物理</strong>连接，2D 的（铰链、杆子、弹簧、绳子、轮子……），用在 <strong>真实物理</strong> 对象之间：它们会摆动、拉扯、弹跳。例如：钟摆、木板桥。<strong>切断连接</strong> 会把它断开。</li><li><strong>连接两个对象（3D）</strong>：同样的东西，但是在 <strong>3D</strong> 里（铰链、球形关节、弹簧、焊接），用在 3D 物理对象之间；<strong>分离（3D）</strong> 会把它们分开。例如：会摆动的门。要把东西拿在手里：用 <strong>挂到手上（3D）</strong>。</li></ul>
+<ul><li><strong>父对象</strong>（检查器的 <strong>用于节点（标签、父对象）</strong> 部分）：对象变成另一个对象的<strong>子对象</strong>，在编辑器里和游戏中都到处跟着它；父对象藏起来，它也会一起藏起来。也可以：在对象列表里长按它的名字，再把它拖到父对象上。例如：角色头上的帽子。</li><li><strong>链接两个对象</strong>（<strong>对象（创建、销毁、射击）</strong> 类别）：一样的效果，但是在<strong>游戏中</strong>：对象 A 变成 B 的子对象（跟着 B 走，也跟着它转）。例如：英雄捡起一把剑，剑就跟着他走。要放开：<strong>操作</strong>设置选“分离：A 不再跟随任何对象”。</li><li><strong>连接两个物体</strong>（<strong>物理</strong> 类别）：真正的<strong>物理</strong>连接，2D 的（铰链、杆子、弹簧、绳子、轮子……），用在 <strong>真实物理</strong> 对象之间：它们会摆动、拉扯、弹跳。例如：钟摆、木板桥。<strong>切断连接</strong> 会把它断开。</li><li><strong>连接两个对象（3D）</strong>：同样的东西，但是在 <strong>3D</strong> 里（铰链、球形关节、弹簧、焊接），用在 3D 物理对象之间；<strong>分离（3D）</strong> 会把它们分开。例如：会摆动的门。要把东西拿在手里：用 <strong>挂到手上（3D）</strong>。</li></ul>
 </div>
 <h2 id="pause-ralenti-arret">暂停游戏、游戏速度（慢动作） 还是 打击停顿？</h2>
 <div class="method">
-<ul><li><strong>暂停游戏</strong>：场景会停下（移动、计时器、音乐），直到 <strong>继续游戏</strong>。暂停按钮要放在 HUD 里。例如：暂停菜单，请看 <a href="../zh/faire-pause.html">暂停菜单</a>。</li><li><strong>游戏速度（慢动作）</strong>：整个游戏变慢或变快（1 = 正常，0.5 = 慢动作，2 = 快一倍），并且<strong>一直保持</strong>，直到你再设回 1。例如：英雄跳过大魔王时的慢动作。</li><li><strong>打击停顿</strong>：让（差不多）整个游戏定住<strong>很短的一会儿</strong>，然后游戏<strong>自己</strong>继续。例如：敌人爆炸时停 0.06 秒，让这一击更有力。</li></ul>
+<ul><li><strong>暂停游戏</strong>：场景会停下（移动、计时器、音乐），直到 <strong>继续游戏</strong>（或者换场景）。暂停按钮要放在 HUD 里。例如：暂停菜单，请看 <a href="../zh/faire-pause.html">暂停菜单</a>。</li><li><strong>游戏速度（慢动作）</strong>：整个游戏变慢或变快（1 = 正常，0.5 = 慢动作，2 = 快一倍），并且<strong>一直保持</strong>，直到你再设回 1，或者换场景为止。例如：英雄跳过大魔王时的慢动作。</li><li><strong>打击停顿</strong>：让（差不多）整个游戏定住<strong>很短的一会儿</strong>，然后游戏<strong>自己</strong>继续。例如：敌人爆炸时停 0.06 秒，让这一击更有力。</li></ul>
 </div>
-<h2 id="variable-jeu-objet">游戏变量还是对象的变量？</h2>
+<h2 id="variable-jeu-objet">游戏变量、场景变量还是对象变量？</h2>
 <div class="method">
-<ul><li><strong>游戏变量</strong>（<strong>游戏变量</strong>，或者节点设置里的 <strong>新变量…</strong>）：整个游戏<strong>只有一个值</strong>，从一个场景到下一个场景都会保留。例如：<code>score</code>、<code>vies</code>。</li><li><strong>对象的变量</strong>：<strong>每个对象都有自己的</strong>，每个副本也有。例如：每个敌人的 <code>vie</code>（生命）。它要用节点来创建：<strong>给物体生命值</strong>（<code>vie</code>）、<strong>修改属性</strong>（名字随你取）或者 <strong>赋予一行的数值（数据表）</strong>。</li><li>在公式里读取它：对象的名字、一个点，再加变量：<code>=ennemi.vie</code>，或者用 <code>=implique.vie</code> 表示相关对象（被碰到的对象）。</li><li>要改它：用 <strong>修改属性</strong>；要检查它：用 <strong>如果属性…</strong>。也请看 <a href="../zh/faire-variable.html">创建和使用变量</a>。</li></ul>
+<ul><li><strong>游戏变量</strong>（<strong>游戏变量</strong>，或者节点设置里的 <strong>新变量…</strong>）：整个游戏<strong>只有一个值</strong>，从一个场景到下一个场景都会保留。例如：<code>score</code>、<code>vies</code>。</li><li><strong>场景变量</strong>（<strong>新变量</strong> → <strong>此场景</strong>）：只存在于这个场景中，<strong>每次打开场景时都会恢复为初始值</strong>。例如：这一关要打败的敌人数量。</li><li><strong>对象的变量</strong>：<strong>每个对象都有自己的</strong>，每个副本也有。例如：每个敌人的 <code>vie</code>（生命）。它要用节点来创建：<strong>给物体生命值</strong>（<code>vie</code>）、<strong>修改统计值</strong>（名字随你取）或者 <strong>赋予一行的数值（数据表）</strong>。</li><li>不用节点创建：点一下对象，然后在检查器的 <strong>用于节点（标签、父对象）</strong> → <strong>对象变量</strong> → <strong>添加变量</strong>（名称、类型、初始值）。</li><li>在公式里读取它：对象的名字、一个点，再加变量：<code>=ennemi.vie</code>，或者用 <code>=implique.vie</code> 表示相关对象（被碰到的对象）。</li><li>要改它：用 <strong>修改统计值</strong>；要检查它：用 <strong>如果属性…</strong>。也请看 <a href="../zh/faire-variable.html">创建和使用变量</a>。</li><li><strong>增加变量值</strong> 和 <strong>修改变量</strong> 也能改它：在 <strong>变量</strong> 列表里，从 <strong>对象的变量（表格的列…）</strong> 这一组中选它，并在 <strong>①  作用于什么？</strong> 里对准这个对象。</li></ul>
 </div>
 <h2 id="sauvegarder-etat-fichier">保存状态 还是 把变量保存到文件？</h2>
 <div class="method">

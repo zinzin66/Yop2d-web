@@ -10,31 +10,31 @@ T = {
 
   ["h2", "ジョイスティックを入れるには？", "ajouter-joystick"],
   ["bloc", [["ul", [
-    "**{N:Objet}** ボタン（+）→ **{N:Interactifs}** → **{N:Joystick}**、それから **{N:Ajouter}**。画面の左下においてね。",
+    "**{N:Ajouter}** ボタン（+）→ **{N:Interactifs}** → **{N:Joystick}**、それから **{N:Ajouter}**。画面の左下においてね。",
     "主人公は **{N:Personnage de plateforme}** か **{N:Personnage vu de dessus}** で、**{N:Commandes}** を **{N:Joystick}** にしてね：ひとりでについていくから、ノードはいらないよ。",
     "3D では、**{N:Personnage à la 3e personne}** にはもう画面にジョイスティックがあるよ。ほかの 3D オブジェクトなら：**{N:Déplacer au joystick (3D)}** ノード。",
     "自分のノードで使うなら：**{N:Si joystick}**、または式 `=joystick.x` と `=joystick.y`（-1 から 1 まで）。"]]]],
 
   ["h2", "アクションボタン（うつ、ジャンプ）を入れるには？", "bouton-action"],
   ["bloc", [["ul", [
-    "**{N:Objet}** → **{N:Interactifs}** → **{N:Bouton d'action}**：ゲームパッドのような丸いボタンだよ。名前をつけてね。たとえば **shoot**。",
-    "**{N:Blueprint}** で：**{N:Au Clic sur Objet}**（オブジェクト **shoot**）→ したいこと：**{N:Tirer un objet}**、**{N:Jouer un son}**…",
-    "指をのせているあいだ、うちつづけるなら：**{N:Maintenu sur Objet}** → **{N:Cooldown}**（0.3 秒）→ **{N:Tirer un objet}**。",
+    "**{N:Ajouter}** → **{N:Interactifs}** → **{N:Bouton d'action}**：ゲームパッドのような丸いボタンだよ。名前をつけてね。たとえば **shoot**。",
+    "**{N:Blueprint}** で：**{N:Au clic sur un objet}**（オブジェクト **shoot**）→ したいこと：**{N:Tirer un objet}**、**{N:Jouer un son}**…",
+    "指をのせているあいだ、うちつづけるなら：**{N:Doigt maintenu sur un objet}** → **{N:Pas plus d'une fois toutes les…}**（0.3 秒）→ **{N:Tirer un objet}**。",
     "ジャンプならノードはいらないよ：[ボタンでジャンプ](guide:faire-sauter-bouton)。うつなら：[たまをうつ](guide:faire-tirer)。"]]]],
 
   ["h2", "ボタンをおしているあいだ主人公を走らせるには？", "courir"],
   ["bloc", [["ol", [
     "**{N:Bouton d'action}** をおいて、**run** という名前にしてね。",
-    "**{N:Maintenu sur Objet}**（run）→ **{N:Changer le comportement}**（主人公、**{N:Vitesse}**：**{N:Rapide}**）。",
-    "**{N:Fin de Clic}** → **{N:Changer le comportement}**（主人公、**{N:Vitesse}**：**{N:Normale}**）：指をはなすと、また歩くよ。",
+    "**{N:Doigt maintenu sur un objet}**（run）→ **{N:Changer le comportement}**（主人公、**{N:Vitesse}**：**{N:Rapide}**）。",
+    "**{N:Fin de clic}** → **{N:Changer le comportement}**（主人公、**{N:Vitesse}**：**{N:Normale}**）：指をはなすと、また歩くよ。",
     "もっとこまかいはやさ（どろ、ボーナス）なら：**{N:⚙ Comportement de l'objet}** の **{N:La vitesse suit une variable (en %)}**。"]]]],
 
   ["h2", "2 段ジャンプを作るには？", "double-saut"],
   ["bloc", [["ol", [
     "主人公（**hero**）：**{N:Personnage de plateforme}** で、**{N:Bouton pour sauter}** に **jump** ボタンを入れてね（[ボタンでジャンプ](guide:faire-sauter-bouton) を見てね）。この設定で 1 回目のジャンプができるよ。",
     "**jumps** という変数を作ってね：**{N:Nombre entier}**、さいしょの数は 0。",
-    "**{N:Au Clic sur Objet}**（jump）→ **{N:Si au sol}**（hero）→ False の出口 → **{N:Si une variable…}**（jumps が 0 と同じ）→ True の出口 → **{N:Impulsion (saut)}**（hero、-15）→ **{N:Modifier Variable}**（jumps = 1）。",
-    "**{N:À chaque image}** → **{N:Si au sol}**（hero）→ True の出口 → **{N:Modifier Variable}**（jumps = 0）：地面にもどると、また 2 回ジャンプできるよ。"]]]],
+    "**{N:Au clic sur un objet}**（jump）→ **{N:Si au sol}**（hero）→ False の出口 → **{N:Si une variable…}**（jumps が 0 と同じ）→ True の出口 → **{N:Impulsion (saut)}**（hero、-15）→ **{N:Modifier une variable}**（jumps = 1）。",
+    "**{N:À chaque image}** → **{N:Si au sol}**（hero）→ True の出口 → **{N:Modifier une variable}**（jumps = 0）：地面にもどると、また 2 回ジャンプできるよ。"]]]],
 
   ["h2", "1 つのタブレットで 2 人であそぶには？", "deux-joueurs"],
   ["bloc", [["ul", [
@@ -52,7 +52,7 @@ T = {
 
   ["h2", "パーツでできた歩くキャラクターを作るには？", "personnage-morceaux"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Outils}** → **{N:Atelier personnage}**。",
+    "**{N:Ajouter}** → **{N:Outils}** → **{N:Atelier personnage}**。",
     "**{N:Nouveau : découper mon image (une seule image)}**（横から見たキャラクター）、または **{N:Nouveau : j'ai déjà les morceaux (une image par morceau)}**。",
     "指でパーツを切りぬいてね（頭、体、うで、足）。それから、つなぎ目に丸をおいてね：**{N:Poser pour moi}** がかわりにやってくれるよ。",
     "**{N:3 Animer}**：ほしい **{N:Mouvements prêts}** にチェックしてね（歩く、ジャンプ、こうげき…）。",
@@ -60,7 +60,7 @@ T = {
 
   ["h2", "話してまばたきする顔を作るには？", "portrait"],
   ["bloc", [["ol", [
-    "**{N:Objet}** → **{N:Outils}** → **{N:Portrait animé}** → **{N:Nouveau portrait (une image d'un personnage vu de face)}**。",
+    "**{N:Ajouter}** → **{N:Outils}** → **{N:Portrait animé}** → **{N:Nouveau portrait (une image d'un personnage vu de face)}**。",
     "**{N:1 Visage}**：頭、目、口のまわりをなぞってね（または **{N:Trouver pour moi}**）。**{N:2 Expressions}**：**{N:Nouvelle expression}** で、うれしい、かなしい…をふやしてね。",
     "**{N:4 Dans le jeu}** → **{N:Poser dans la scène}**：ひとりでまばたきして、首をかしげて、息をするよ。",
     "ノード：**{N:Faire parler (portrait)}**（えらんだ時間だけ口が動くよ）、**{N:Changer l'expression (portrait)}**、**{N:Pencher la tête (portrait)}**。**{N:Dire une phrase}** なら、口はもうひとりで動くよ。"]]]],
@@ -81,15 +81,15 @@ T = {
   ["h2", "主人公を最後のはた（チェックポイント）にもどすには？", "checkpoint"],
   ["bloc", [["ol", [
     "主人公の名前は **heros** だよ。**posx** と **posy** という 2 つの変数を作ってね（**{N:Nombre à virgule}**）。",
-    "**{N:Au Démarrage}** → **{N:Modifier Variable}**（posx、`=heros.x`）→ **{N:Modifier Variable}**（posy、`=heros.y`）。",
-    "タグ **flag** のはた：**{N:Si objet touche Tag}**（heros、flag）→ 同じ 2 つの **{N:Modifier Variable}**。",
-    "ステージのいちばん下に、タグ **void** の **{N:Zone}** をおいてね：**{N:Si objet touche Tag}**（heros、void）→ **{N:Déplacer Objet}**（heros、X `=posx`、Y `=posy`）。",
-    "3D では、もうできあがっているよ：**{N:Point de passage}** をおいて（**{N:Objets}** パネル → **{N:Formes}**）、**{N:Réglages de la scène 3D}** で **{N:Vide autour des sols}** をえらんでね。落ちた主人公はひとりでそこにもどって、**{N:Quand le héros tombe}** がはじまるよ。"]]]],
+    "**{N:Au démarrage}** → **{N:Modifier une variable}**（posx、`=heros.x`）→ **{N:Modifier une variable}**（posy、`=heros.y`）。",
+    "タグ **flag** のはた：**{N:Quand un objet touche un tag}**（heros、flag）→ 同じ 2 つの **{N:Modifier une variable}**。",
+    "ステージのいちばん下に、タグ **void** の **{N:Zone}** をおいてね：**{N:Quand un objet touche un tag}**（heros、void）→ **{N:Déplacer un objet}**（heros、X `=posx`、Y `=posy`）。",
+    "3D では、もうできあがっているよ：**{N:Point de passage}** をおいて（**{N:Ajouter}** → **{N:Formes 3D}**）、**{N:Réglages de la scène 3D}** で **{N:Vide autour des sols}** をえらんでね。落ちた主人公はひとりでそこにもどって、**{N:Quand le héros tombe}** がはじまるよ。"]]]],
 
   ["h2", "主人公をすごく高くとばすトランポリンを作るには？", "trampoline"],
   ["bloc", [["ul", [
     "トランポリンをおいて、タグ **trampoline** と **{N:Sol / mur}** の動き方をつけてね：主人公がその上にのるよ。",
-    "**{N:Si objet touche Tag}**（主人公、trampoline）→ **{N:Impulsion (saut)}**（主人公、-28）。",
+    "**{N:Quand un objet touche un tag}**（主人公、trampoline）→ **{N:Impulsion (saut)}**（主人公、-28）。",
     "マイナスの数で上に行くよ：数が大きいほど、高くとぶよ（**{N:Moyen}** のジャンプは -18 くらい）。",
     "上から落ちてきたときだけはねるなら：同じノードの **{N:Côté touché}** の設定を、下にしてね。"]]]],
 

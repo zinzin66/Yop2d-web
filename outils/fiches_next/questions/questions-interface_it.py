@@ -28,7 +28,7 @@ T = {
     "Tocca un nome per **scegliere** l'oggetto: le sue impostazioni si aprono nell'Ispettore. Da 6 oggetti in su, **{N:Filtrer les objets}** trova un oggetto dal suo nome.",
     "A destra di ogni oggetto: l'**occhio** (**{N:Visible en jeu}**) e il **lucchetto** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Tieni premuto** un oggetto, poi trascinalo su un altro: diventa suo **figlio** (lo segue dappertutto). Lasciato nel vuoto: non ha più un genitore.",
-    "Il **+** della barra del titolo apre la finestra **{N:Objet}** per aggiungerne uno."]]]],
+    "Il **+** della barra del titolo apre la finestra **{N:Ajouter}** per aggiungerne uno."]]]],
 
   ["h2", "Come aggiungo, rinomino, copio o cancello una scena?", "scenes"],
   ["bloc", [["ul", [
@@ -36,7 +36,7 @@ T = {
     "**Aggiungere**: il **+** della barra del titolo → **{N:Scène 2D}** o **{N:Scène 3D}** → un nome → **{N:Créer}**.",
     "**Aprire** un'altra scena: tocca il suo nome.",
     "Tocca la scena **già aperta** per il suo menu: **{N:Renommer la scène}**, **{N:Dupliquer la scène}**, **{N:Scène de départ du jeu}**, **{N:Supprimer la scène}**. I nodi che nominano la scena seguono il suo nuovo nome.",
-    "Attenzione: cancellare una scena cancella anche i suoi oggetti, e **{N:Annuler}** non la fa tornare. Per passare da una scena all'altra durante il gioco: [Cambiare scena](guide:faire-changer-scene)."]]]],
+    "Attenzione: cancellare una scena cancella anche i suoi oggetti, e **{N:Annuler|geste}** non la fa tornare. Per passare da una scena all'altra durante il gioco: [Cambiare scena](guide:faire-changer-scene)."]]]],
 
   ["h2", "Come scelgo la scena dove comincia il gioco?", "scene-depart"],
   ["bloc", [["ul", [
@@ -72,13 +72,13 @@ T = {
 
   ["h2", "Come annullo un errore?", "annuler"],
   ["bloc", [["ul", [
-    "Il pulsante **{N:Annuler}** in alto nell'editor; **{N:Refaire}** rimette quello che hai appena annullato. Anche il **{N:Blueprint}** ha i suoi pulsanti **{N:Annuler}** e **{N:Refaire}**.",
+    "Il pulsante **{N:Annuler|geste}** in alto nell'editor; **{N:Refaire}** rimette quello che hai appena annullato. Anche il **{N:Blueprint}** ha i suoi pulsanti **{N:Annuler|geste}** e **{N:Refaire}**.",
     "Yop2D si ricorda gli **ultimi 60 cambiamenti**, finché resti nella stessa scena. Se cambi scena o vai nel **{N:Blueprint}**, la lista riparte da zero.",
-    "**{N:Annuler}** non fa tornare una scena cancellata."]]]],
+    "**{N:Annuler|geste}** non fa tornare una scena cancellata."]]]],
 
   ["h2", "Come metto un post-it nella mia scena?", "post-it"],
   ["bloc", [["ul", [
-    "In una scena 2D: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Scrivi il tuo testo nell'Ispettore (**{N:Texte}**).",
+    "In una scena 2D: **{N:Ajouter}** → **{N:Éléments d'interface}** → **{N:Note}**. Scrivi il tuo testo nell'Ispettore (**{N:Texte}**).",
     "La nota è **visibile solo nell'editor**: il giocatore non la vede mai. Perfetta per lasciarti un promemoria (« qui metti una porta »).",
     "Nel **{N:Blueprint}**, il pulsante **{N:Post-it}** mette una nota in mezzo ai nodi, e **{N:Cadre}** disegna una cornice intorno a un gruppo di nodi."]]]],
 
