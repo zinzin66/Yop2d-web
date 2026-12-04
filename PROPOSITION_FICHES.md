@@ -479,6 +479,8 @@ Les fiches « Comment faire ? » restent une page chacune.
 
 ## 22. Défauts vus dans Next (notés, PAS corrigés)
 
+> **Liste à jour, numérotée et classée : `DEFAUTS.md`** (racine du dépôt). C'est elle qu'on coche quand un défaut est corrigé.
+
 1. **Menu « Accueil de l'essai »** (bouton « Menu » de la scène) : le mot « essai » devra disparaître à la sortie.
 2. **Hauteur de saut à deux endroits** : en 2D dans « ⚙ Comportement de l'objet », en 3D dans l'Inspecteur (« Force du saut ») ; une fiche l'explique, mais le débutant ne le devine pas.
 3. **Noms anglais ou techniques** dans les nœuds : « Cooldown », « Générer un clone (Spawner) », « Collision A/B », « Événement Local ». Le Yop2D actuel avait remplacé « Cooldown » par un nom clair.
