@@ -109,7 +109,7 @@ T = {
   ["h2", "كيف أغيّر شاشة بداية اللعبة؟", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** ← **{N:Outils}** ← **{N:Écran de démarrage du jeu}**. أو **{N:Menu}** ← **{N:Créer le jeu}** ← جزء **{N:Écran de démarrage du jeu}** ← **{N:Créer ou modifier…}**.",
-   "أنت تختار: **{N:Image}** (خلفية، شعار)، **{N:Titre et texte}**، **{N:Entrée, sortie et filtre}**، **{N:Son et durée}** (موسيقى)، **{N:Fait avec Yop2D (au choix)}**. كل شيء يُحفظ وحده.",
+   "أنت تختار: **{N:Image}** (خلفية، شعار)، **{N:Titre et texte}**، **{N:Entrée, sortie et filtre}**، **{N:Son et durée}** (موسيقى)، **{N:Fait avec Yop2D Next (au choix)}**. كل شيء يُحفظ وحده.",
    "تظهر عندما تبدأ **اللعبة المصنوعة** (APK، Google Play، لعبة ويب)، قبل المشهد الأول، لكن ليس مع **{N:Jouer}**: لتراها، زر **▶ {N:Voir}**. **{N:Ne pas en avoir}** يزيلها.",
    "إنها ليست شاشة العنوان التي فيها زر «العب»: لتلك، انظر [شاشة عنوان](guide:faire-ecran-titre)."]]]],
 

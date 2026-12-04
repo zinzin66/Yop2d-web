@@ -56,7 +56,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Yop2D est gratuit, sans publicité. Les jeux que tu crées sont **à toi** : tu peux les donner ou les vendre.",
    "Il n'y a **aucun logo ni filigrane** Yop2D dans tes jeux. Seule exception : si tu ne choisis pas d'**{N:Icône du jeu}**, l'application prend l'icône de Yop2D ; choisis la tienne avec **{N:Choisir l'icône du jeu…}**.",
-   "Les images, sons et musiques de la **{N:Bibliothèque Yop2D}** peuvent être utilisés dans tes jeux. Ceux que tu importes doivent être à toi ou libres de droits."]]]],
+   "Les images, sons et musiques de la **{N:Bibliothèque Yop2D Next}** peuvent être utilisés dans tes jeux. Ceux que tu importes doivent être à toi ou libres de droits."]]]],
   ["h2", "À quoi sert « {N:Cadence du jeu (pas par seconde)} » ?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}** : combien de fois par seconde le jeu fait avancer les objets.",
@@ -126,7 +126,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "Yop2D is free, with no ads. The games you make are **yours**: you can give them away or sell them.",
    "There is **no Yop2D logo or watermark** in your games. Only exception: if you don't choose an **{N:Icône du jeu}**, the app uses the Yop2D icon; choose your own with **{N:Choisir l'icône du jeu…}**.",
-   "The images, sounds and music of the **{N:Bibliothèque Yop2D}** can be used in your games. The ones you import must be yours or free to use."]]]],
+   "The images, sounds and music of the **{N:Bibliothèque Yop2D Next}** can be used in your games. The ones you import must be yours or free to use."]]]],
   ["h2", "What is “{N:Cadence du jeu (pas par seconde)}” for?", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**: how many times per second the game moves the objects forward.",

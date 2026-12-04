@@ -11,7 +11,7 @@ T = {
    "المس **{N:Ajouter}** ← **{N:Outils}** ← **{N:Animations}**.",
    "المس **+** وأعطِ الرسم المتحرك اسمًا (مثلًا **hero_walk**).",
    "المس **{N:+ Ajouter des images (plusieurs d'un coup)}**: اختر الصور بالترتيب (في **{N:Projet}**، أو المكتبة، أو **{N:Importer depuis la tablette}**)، ثم **{N:Valider}**.",
-   "أسرع: شخصية من **{N:Bibliothèque Yop2D}** توضع «مع رسومها المتحركة»، أو لوحة صور مقصوصة (السؤال التالي) أو **{N:Atelier personnage}**.",
+   "أسرع: شخصية من **{N:Bibliothèque Yop2D Next}** توضع «مع رسومها المتحركة»، أو لوحة صور مقصوصة (السؤال التالي) أو **{N:Atelier personnage}**.",
    "لكي يُعرض: سلوك (سؤال «تسمية الرسوم المتحركة») أو عقدة **{N:Jouer l'animation}**."]]]],
   ["h2", "كيف أحوّل لوحة صور إلى رسم متحرك؟", "planche-animation"],
   ["bloc", [["ol", [

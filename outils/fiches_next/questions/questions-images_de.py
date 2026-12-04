@@ -11,7 +11,7 @@ T = {
    "Tippe auf **{N:Ajouter}** → **{N:Outils}** → **{N:Animations}**.",
    "Tippe auf **+** und gib der Animation einen Namen (zum Beispiel **hero_walk**).",
    "Tippe auf **{N:+ Ajouter des images (plusieurs d'un coup)}**: Wähle die Bilder der Reihe nach aus (in **{N:Projet}**, der Bibliothek oder **{N:Importer depuis la tablette}**), dann **{N:Valider}**.",
-   "Schneller: eine Figur aus der **{N:Bibliothèque Yop2D}**, die „mit ihren Animationen“ hingelegt wird, ein zerschnittenes Sprite-Sheet (nächste Frage) oder die **{N:Atelier personnage}**.",
+   "Schneller: eine Figur aus der **{N:Bibliothèque Yop2D Next}**, die „mit ihren Animationen“ hingelegt wird, ein zerschnittenes Sprite-Sheet (nächste Frage) oder die **{N:Atelier personnage}**.",
    "Damit sie abgespielt wird: ein Verhalten (Frage „Animationen benennen“) oder der Knoten **{N:Jouer l'animation}**."]]]],
   ["h2", "Wie mache ich aus einem Sprite-Sheet eine Animation?", "planche-animation"],
   ["bloc", [["ol", [

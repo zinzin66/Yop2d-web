@@ -32,7 +32,7 @@ T8 = {
    ["h2", "ツール（音楽、効果音、表、アニメーション…）はどこ？"],
    ["bloc", [["ul", [
     "**{N:Ajouter}** ボタン → **{N:Outils}** グループ：**{N:Animations}**、**{N:Créer une musique}**、**{N:Créer un bruitage}**、**{N:Tableaux de données}**、**{N:Retoucher une image}**、**{N:Découper une planche}**、**{N:Créer un mouvement}**、**{N:Créer un parcours}**、**{N:Créer un corps}**、**{N:Textes et dialogues}**、**{N:Journal}**…",
-    "自分の画像や音を入れるには：**{N:Fichiers}** グループ（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D}**）。"]]]],
+    "自分の画像や音を入れるには：**{N:Fichiers}** グループ（**{N:Importer des images}**、**{N:Sons et musiques}**、**{N:Bibliothèque Yop2D Next}**）。"]]]],
    ["h2", "ゲームの設定、「ゲームを作る」「シェア」はどこ？"],
    ["bloc", [["ul", [
     "エディターのいちばん上の **{N:Menu}** ボタン：**{N:Réglages du jeu}**（たて向きか横向きか、アイコン、画像の質…）、**{N:Vérifier mon jeu}**、**{N:Journal}**、**{N:Demander à une IA}**、**{N:Créer le jeu}**（APK、Google Play、Web ゲーム）、**{N:Partager le projet (.zip)}**、**{N:Mes projets}**。"]]]],
@@ -57,7 +57,7 @@ T8 = {
     "プロジェクトは、何かを変えるたびに**自動で**保存されるよ。**{N:Enregistrer}** ボタンで、好きなときに保存することもできるよ。"]]]],
    ["h2", "できあいの画像、音、音楽はどこ？"],
    ["bloc", [["ul", [
-    "ホーム → **{N:Bibliothèque}**、またはエディターで：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**。きみのゲームで自由に使えるよ。"]]]],
+    "ホーム → **{N:Bibliothèque}**、またはエディターで：**{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**。きみのゲームで自由に使えるよ。"]]]],
    ["h2", "ノードの説明はどこ？"],
    ["bloc", [["ul", [
     "**{N:Blueprint}** で：**{N:Aide}** ボタン → **{N:Tous les nœuds expliqués}**。",

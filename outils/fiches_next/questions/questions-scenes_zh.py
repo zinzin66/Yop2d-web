@@ -110,7 +110,7 @@ T = {
   ["h2", "怎样改变游戏的启动画面？", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**。或者 **{N:Menu}** → **{N:Créer le jeu}** → **{N:Écran de démarrage du jeu}** 部分 → **{N:Créer ou modifier…}**。",
-   "你可以选择：**{N:Image}**（背景、标志）、**{N:Titre et texte}**、**{N:Entrée, sortie et filtre}**、**{N:Son et durée}**（音乐）、**{N:Fait avec Yop2D (au choix)}**。一切都会自动保存。",
+   "你可以选择：**{N:Image}**（背景、标志）、**{N:Titre et texte}**、**{N:Entrée, sortie et filtre}**、**{N:Son et durée}**（音乐）、**{N:Fait avec Yop2D Next (au choix)}**。一切都会自动保存。",
    "它会在**做好的游戏**（APK、Google Play、网页游戏）启动时、第一个场景之前显示，但用 **{N:Jouer}** 试玩时不会显示：想看它，点 **▶ {N:Voir}** 按钮。**{N:Ne pas en avoir}** 会去掉它。",
    "它不是带“开始”按钮的标题画面：那个请看 [标题画面](guide:faire-ecran-titre)。"]]]],
 

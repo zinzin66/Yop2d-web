@@ -26,7 +26,7 @@ T = {
   ["bloc", [["ul", [
     "Nodo **{N:Changer le décor}**: la imagen elegida llena toda la pantalla, detrás de los personajes. Imagen vacía = ya no hay decorado.",
     "Ajuste **Transición**: fundido, de golpe, en círculo, en estrella, en cortina… Ajuste **Movimiento lento del decorado**: un zoom o un deslizamiento muy lento, como en el cine.",
-    "La imagen tiene que estar en tu proyecto: botón **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** o **{N:Bibliothèque Yop2D}**."]]]],
+    "La imagen tiene que estar en tu proyecto: botón **{N:Ajouter}** → **{N:Fichiers}** → **{N:Importer des images}** o **{N:Bibliothèque Yop2D Next}**."]]]],
   ["h2", "¿Cómo hago varios finales?", "plusieurs-fins"],
   ["bloc", [["ol", [
     "**{N:Au démarrage}** → **{N:Écran titre de l'histoire}** (el título y una imagen). Tu primera frase se conecta a su salida **{N:Nouvelle partie}**.",

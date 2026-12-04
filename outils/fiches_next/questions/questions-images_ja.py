@@ -13,7 +13,7 @@ T = {
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Animations}** をタッチしてね。",
    "**+** をタッチして、アニメーションに名前をつけてね（たとえば **hero_walk**）。",
    "**{N:+ Ajouter des images (plusieurs d'un coup)}** をタッチ：画像をじゅんばんにえらんで（**{N:Projet}**、ライブラリ、または **{N:Importer depuis la tablette}**）、**{N:Valider}**。",
-   "もっとはやく：**{N:Bibliothèque Yop2D}** のキャラクターを「アニメーションつき」でおく、切りわけたスプライトシート（つぎの質問）、または **{N:Atelier personnage}**。",
+   "もっとはやく：**{N:Bibliothèque Yop2D Next}** のキャラクターを「アニメーションつき」でおく、切りわけたスプライトシート（つぎの質問）、または **{N:Atelier personnage}**。",
    "動かすには：動き方（質問「アニメーションに名前をつける」）か、ノード **{N:Jouer l'animation}**。"]]]],
   ["h2", "スプライトシートをアニメーションにするには？", "planche-animation"],
   ["bloc", [["ol", [

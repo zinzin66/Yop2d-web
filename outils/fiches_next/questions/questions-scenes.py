@@ -111,7 +111,7 @@ T["fr"] = {
   ["h2", "Comment changer l'écran de démarrage du jeu ?", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**. Ou **{N:Menu}** → **{N:Créer le jeu}** → partie **{N:Écran de démarrage du jeu}** → **{N:Créer ou modifier…}**.",
-   "Tu choisis : **{N:Image}** (fond, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (musique), **{N:Fait avec Yop2D (au choix)}**. Tout s'enregistre seul.",
+   "Tu choisis : **{N:Image}** (fond, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (musique), **{N:Fait avec Yop2D Next (au choix)}**. Tout s'enregistre seul.",
    "Il s'affiche au lancement du **jeu créé** (APK, Google Play, jeu web), avant la première scène, mais pas avec **{N:Jouer}** : pour le voir, bouton **▶ {N:Voir}**. **{N:Ne pas en avoir}** l'enlève.",
    "Ce n'est pas l'écran titre avec un bouton Jouer : pour lui, voir [Un écran titre](guide:faire-ecran-titre)."]]]],
 
@@ -230,7 +230,7 @@ T["en"] = {
   ["h2", "How do I change the game's start screen?", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**. Or **{N:Menu}** → **{N:Créer le jeu}** → the **{N:Écran de démarrage du jeu}** part → **{N:Créer ou modifier…}**.",
-   "You choose: **{N:Image}** (background, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (music), **{N:Fait avec Yop2D (au choix)}**. Everything saves by itself.",
+   "You choose: **{N:Image}** (background, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (music), **{N:Fait avec Yop2D Next (au choix)}**. Everything saves by itself.",
    "It shows when the **created game** starts (APK, Google Play, web game), before the first scene, but not with **{N:Jouer}**: to see it, the **▶ {N:Voir}** button. **{N:Ne pas en avoir}** removes it.",
    "It is not the title screen with a Play button: for that one, see [A title screen](guide:faire-ecran-titre)."]]]],
 

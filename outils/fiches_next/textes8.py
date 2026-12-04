@@ -35,7 +35,7 @@ T8["fr"] = {
    ["h2", "Où sont les outils (musique, bruitages, tableaux, animations…) ?"],
    ["bloc", [["ul", [
     "Bouton **{N:Ajouter}** → catégorie **{N:Outils}** : **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
-    "Pour importer tes images et tes sons : catégorie **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
+    "Pour importer tes images et tes sons : catégorie **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "Où sont les réglages du jeu, « Créer le jeu » et « Partager » ?"],
    ["bloc", [["ul", [
     "Bouton **{N:Menu}** en haut de l'éditeur : **{N:Réglages du jeu}** (portrait ou paysage, icône, qualité de l'image…), **{N:Vérifier mon jeu}**, **{N:Journal}**, **{N:Demander à une IA}**, **{N:Créer le jeu}** (APK, Google Play, jeu web), **{N:Partager le projet (.zip)}**, **{N:Mes projets}**."]]]],
@@ -60,7 +60,7 @@ T8["fr"] = {
     "Ton projet s'enregistre **tout seul** à chaque changement. Le bouton **{N:Enregistrer}** le fait aussi quand tu veux."]]]],
    ["h2", "Où trouver des images, des sons et des musiques tout prêts ?"],
    ["bloc", [["ul", [
-    "Accueil → **{N:Bibliothèque}**, ou dans l'éditeur : **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Tu peux les utiliser librement dans tes jeux."]]]],
+    "Accueil → **{N:Bibliothèque}**, ou dans l'éditeur : **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**. Tu peux les utiliser librement dans tes jeux."]]]],
    ["h2", "Où trouver l'explication d'un nœud ?"],
    ["bloc", [["ul", [
     "Dans le **{N:Blueprint}** : bouton **{N:Aide}** → **{N:Tous les nœuds expliqués}**.",
@@ -286,7 +286,7 @@ T8["en"] = {
    ["h2", "Where are the tools (music, sound effects, tables, animations…)?"],
    ["bloc", [["ul", [
     "The **{N:Ajouter}** button → **{N:Outils}** category: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
-    "To import your own images and sounds: the **{N:Fichiers}** category (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
+    "To import your own images and sounds: the **{N:Fichiers}** category (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "Where are the game settings, “Create the game” and “Share”?"],
    ["bloc", [["ul", [
     "The **{N:Menu}** button at the top of the editor: **{N:Réglages du jeu}** (portrait or landscape, icon, image quality…), **{N:Vérifier mon jeu}**, **{N:Journal}**, **{N:Demander à une IA}**, **{N:Créer le jeu}** (APK, Google Play, web game), **{N:Partager le projet (.zip)}**, **{N:Mes projets}**."]]]],
@@ -311,7 +311,7 @@ T8["en"] = {
     "Your project saves **by itself** after every change. The **{N:Enregistrer}** button also saves whenever you want."]]]],
    ["h2", "Where do I find ready-made images, sounds and music?"],
    ["bloc", [["ul", [
-    "Home → **{N:Bibliothèque}**, or in the editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. You can use them freely in your games."]]]],
+    "Home → **{N:Bibliothèque}**, or in the editor: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**. You can use them freely in your games."]]]],
    ["h2", "Where do I find a node's explanation?"],
    ["bloc", [["ul", [
     "In the **{N:Blueprint}**: **{N:Aide}** button → **{N:Tous les nœuds expliqués}**.",

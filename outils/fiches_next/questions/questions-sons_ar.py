@@ -17,7 +17,7 @@ T = {
   ["bloc", [["ul", [
    "في **{N:Créer une musique}**: زر **{N:Ouvrir}** ← **{N:Musiques toutes faites (à modifier)…}**. تحتاج إلى الإنترنت في المرة الأولى.",
    "المس ▶ لتسمع، أو المس موسيقى لتفتحها. غيّر ما تحب، ثم المس **{N:Créer le son}**.",
-   "بدون إنترنت: **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Sons et musiques}** ← **{N:Bibliothèque Yop2D}**، عائلة **{N:Musiques}**.",
+   "بدون إنترنت: **{N:Ajouter}** ← **{N:Fichiers}** ← **{N:Sons et musiques}** ← **{N:Bibliothèque Yop2D Next}**، عائلة **{N:Musiques}**.",
    "موسيقاك الخاصة (.ogg، .mp3، .wav): **{N:Sons et musiques}** ← **{N:Importer des sons}**."]]]],
   ["h2", "كيف أوقف الموسيقى أو أغيّرها؟", "arreter-changer-musique"],
   ["bloc", [["ul", [

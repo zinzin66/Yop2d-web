@@ -19,7 +19,7 @@ T["fr"] = {
   ["bloc", [["ul", [
    "Dans **{N:Créer une musique}** : bouton **{N:Ouvrir}** → **{N:Musiques toutes faites (à modifier)…}**. Il faut internet la première fois.",
    "Touche ▶ pour écouter, ou touche une musique pour l'ouvrir. Change ce que tu veux, puis touche **{N:Créer le son}**.",
-   "Sans internet : **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, famille **{N:Musiques}**.",
+   "Sans internet : **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D Next}**, famille **{N:Musiques}**.",
    "Tes propres musiques (.ogg, .mp3, .wav) : **{N:Sons et musiques}** → **{N:Importer des sons}**."]]]],
   ["h2", "Comment arrêter ou changer la musique ?", "arreter-changer-musique"],
   ["bloc", [["ul", [
@@ -72,7 +72,7 @@ T["en"] = {
   ["bloc", [["ul", [
    "In **{N:Créer une musique}**: **{N:Ouvrir}** button → **{N:Musiques toutes faites (à modifier)…}**. You need internet the first time.",
    "Tap ▶ to listen, or tap a piece of music to open it. Change what you like, then tap **{N:Créer le son}**.",
-   "Without internet: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, **{N:Musiques}** family.",
+   "Without internet: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D Next}**, **{N:Musiques}** family.",
    "Your own music (.ogg, .mp3, .wav): **{N:Sons et musiques}** → **{N:Importer des sons}**."]]]],
   ["h2", "How do I stop or change the music?", "arreter-changer-musique"],
   ["bloc", [["ul", [

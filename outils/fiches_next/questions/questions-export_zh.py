@@ -55,7 +55,7 @@ T = {
   ["bloc", [["ul", [
    "Yop2D 是免费的，没有广告。你做的游戏是**你的**：你可以送给别人，也可以卖。",
    "你的游戏里**没有 Yop2D 的标志，也没有水印**。只有一个例外：如果你不选 **{N:Icône du jeu}**，应用会用 Yop2D 的图标；用 **{N:Choisir l'icône du jeu…}** 选你自己的图标。",
-   "**{N:Bibliothèque Yop2D}** 里的图片、声音和音乐都可以用在你的游戏里。你导入的东西必须是你自己的，或者是可以免费使用的。"]]]],
+   "**{N:Bibliothèque Yop2D Next}** 里的图片、声音和音乐都可以用在你的游戏里。你导入的东西必须是你自己的，或者是可以免费使用的。"]]]],
   ["h2", "“{N:Cadence du jeu (pas par seconde)}”是做什么用的？", "cadence"],
   ["bloc", [["ul", [
    "**{N:Menu}** → **{N:Réglages du jeu}** → **{N:Cadence du jeu (pas par seconde)}**：游戏每秒让对象往前走几次。",

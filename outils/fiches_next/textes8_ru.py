@@ -32,7 +32,7 @@ T8 = {
    ["h2", "Где инструменты (музыка, звуки, таблицы, анимации…)?"],
    ["bloc", [["ul", [
     "Кнопка **{N:Ajouter}** → категория **{N:Outils}**: **{N:Animations}**, **{N:Créer une musique}**, **{N:Créer un bruitage}**, **{N:Tableaux de données}**, **{N:Retoucher une image}**, **{N:Découper une planche}**, **{N:Créer un mouvement}**, **{N:Créer un parcours}**, **{N:Créer un corps}**, **{N:Textes et dialogues}**, **{N:Journal}**…",
-    "Чтобы добавить свои картинки и звуки: категория **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D}**)."]]]],
+    "Чтобы добавить свои картинки и звуки: категория **{N:Fichiers}** (**{N:Importer des images}**, **{N:Sons et musiques}**, **{N:Bibliothèque Yop2D Next}**)."]]]],
    ["h2", "Где настройки игры, «Создать игру» и «Поделиться»?"],
    ["bloc", [["ul", [
     "Кнопка **{N:Menu}** вверху редактора: **{N:Réglages du jeu}** (портрет или пейзаж, значок, качество картинки…), **{N:Vérifier mon jeu}**, **{N:Journal}**, **{N:Demander à une IA}**, **{N:Créer le jeu}** (APK, Google Play, веб-игра), **{N:Partager le projet (.zip)}**, **{N:Mes projets}**."]]]],
@@ -57,7 +57,7 @@ T8 = {
     "Твой проект сохраняется **сам** после каждого изменения. Кнопка **{N:Enregistrer}** тоже сохраняет, когда захочешь."]]]],
    ["h2", "Где найти готовые картинки, звуки и музыку?"],
    ["bloc", [["ul", [
-    "Главный экран → **{N:Bibliothèque}**, или в редакторе: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D}**. Их можно свободно использовать в своих играх."]]]],
+    "Главный экран → **{N:Bibliothèque}**, или в редакторе: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Bibliothèque Yop2D Next}**. Их можно свободно использовать в своих играх."]]]],
    ["h2", "Где найти объяснение узла?"],
    ["bloc", [["ul", [
     "В **{N:Blueprint}**: кнопка **{N:Aide}** → **{N:Tous les nœuds expliqués}**.",

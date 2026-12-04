@@ -110,7 +110,7 @@ T = {
   ["h2", "Como mudo a tela de abertura do jogo?", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**. Ou **{N:Menu}** → **{N:Créer le jeu}** → a parte **{N:Écran de démarrage du jeu}** → **{N:Créer ou modifier…}**.",
-   "Você escolhe: **{N:Image}** (fundo, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (música), **{N:Fait avec Yop2D (au choix)}**. Tudo é salvo sozinho.",
+   "Você escolhe: **{N:Image}** (fundo, logo), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (música), **{N:Fait avec Yop2D Next (au choix)}**. Tudo é salvo sozinho.",
    "Ela aparece quando o **jogo criado** começa (APK, Google Play, jogo web), antes da primeira cena, mas não com **{N:Jouer}**: para ver, use o botão **▶ {N:Voir}**. **{N:Ne pas en avoir}** tira ela.",
    "Não é a tela de título com um botão Jogar: para essa, veja [Uma tela de título](guide:faire-ecran-titre)."]]]],
 

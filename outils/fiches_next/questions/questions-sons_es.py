@@ -17,7 +17,7 @@ T = {
   ["bloc", [["ul", [
    "En **{N:Créer une musique}**: botón **{N:Ouvrir}** → **{N:Musiques toutes faites (à modifier)…}**. La primera vez necesitas internet.",
    "Toca ▶ para escuchar, o toca una música para abrirla. Cambia lo que quieras y luego toca **{N:Créer le son}**.",
-   "Sin internet: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D}**, familia **{N:Musiques}**.",
+   "Sin internet: **{N:Ajouter}** → **{N:Fichiers}** → **{N:Sons et musiques}** → **{N:Bibliothèque Yop2D Next}**, familia **{N:Musiques}**.",
    "Tu propia música (.ogg, .mp3, .wav): **{N:Sons et musiques}** → **{N:Importer des sons}**."]]]],
   ["h2", "¿Cómo paro o cambio la música?", "arreter-changer-musique"],
   ["bloc", [["ul", [

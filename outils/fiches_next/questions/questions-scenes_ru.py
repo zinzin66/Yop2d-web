@@ -110,7 +110,7 @@ T = {
   ["h2", "Как изменить экран запуска игры?", "ecran-demarrage"],
   ["bloc", [["ul", [
    "**{N:Ajouter}** → **{N:Outils}** → **{N:Écran de démarrage du jeu}**. Или **{N:Menu}** → **{N:Créer le jeu}** → часть **{N:Écran de démarrage du jeu}** → **{N:Créer ou modifier…}**.",
-   "Ты выбираешь: **{N:Image}** (фон, логотип), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (музыка), **{N:Fait avec Yop2D (au choix)}**. Всё сохраняется само.",
+   "Ты выбираешь: **{N:Image}** (фон, логотип), **{N:Titre et texte}**, **{N:Entrée, sortie et filtre}**, **{N:Son et durée}** (музыка), **{N:Fait avec Yop2D Next (au choix)}**. Всё сохраняется само.",
    "Он показывается, когда запускается **готовая игра** (APK, Google Play, веб-игра), перед первой сценой, но не при **{N:Jouer}**: чтобы его увидеть, есть кнопка **▶ {N:Voir}**. **{N:Ne pas en avoir}** убирает его.",
    "Это не заставка с кнопкой «Играть»: для неё смотри [Заставка игры](guide:faire-ecran-titre)."]]]],
 

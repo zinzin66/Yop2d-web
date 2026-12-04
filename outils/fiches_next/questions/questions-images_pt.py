@@ -12,7 +12,7 @@ T = {
    "Toque em **{N:Ajouter}** → **{N:Outils}** → **{N:Animations}**.",
    "Toque em **+** e dê um nome à animação (por exemplo **hero_walk**).",
    "Toque em **{N:+ Ajouter des images (plusieurs d'un coup)}**: escolha as imagens na ordem (em **{N:Projet}**, na Biblioteca ou em **{N:Importer depuis la tablette}**) e depois **{N:Valider}**.",
-   "Mais rápido: um personagem da **{N:Bibliothèque Yop2D}** colocado \"com as suas animações\", uma folha de sprites cortada (próxima pergunta) ou a **{N:Atelier personnage}**.",
+   "Mais rápido: um personagem da **{N:Bibliothèque Yop2D Next}** colocado \"com as suas animações\", uma folha de sprites cortada (próxima pergunta) ou a **{N:Atelier personnage}**.",
    "Para ela tocar: um comportamento (pergunta \"dar nome às animações\") ou o nó **{N:Jouer l'animation}**."]]]],
   ["h2", "Como transformo uma folha de sprites em animação?", "planche-animation"],
   ["bloc", [["ol", [
