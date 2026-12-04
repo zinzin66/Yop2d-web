@@ -1,8 +1,8 @@
 T = {
  "titre_page": "Domande sull'editor di Yop2D Next | Yop2D Next",
- "description": "Creare un gioco 2D o 3D, l'Inspector, le scene, i file, la vista, la griglia, annullare, il Registro, Controlla il mio gioco: l'editor di Yop2D Next spiegato.",
+ "description": "Creare un gioco 2D o 3D, l'Ispettore, le scene, i file, la vista, la griglia, annullare, il Registro, Controlla il mio gioco: l'editor di Yop2D Next spiegato.",
  "h1": "Domande sull'editor di Yop2D Next",
- "carte": ["Domande sull'editor", "Scene, Inspector, vista, annullare, Registro…"],
+ "carte": ["Domande sull'editor", "Scene, Ispettore, vista, annullare, Registro…"],
  "blocs": [
   ["p", "Come funziona lo schermo dove costruisci il tuo gioco? Ecco le domande più frequenti, ognuna con una risposta breve. I nomi in **grassetto** sono quelli che vedi sullo schermo."],
   ["tip", "Una parola che non capisci? Guarda [Le parole di Yop2D](guide:glossaire). Cerchi un pulsante? Guarda [Dove trovo…?](guide:ou-trouver)."],
@@ -15,17 +15,17 @@ T = {
     "Tocca questa scena 3D (già aperta) → **{N:Scène de départ du jeu}**. Poi puoi cancellare la prima scena 2D.",
     "Uno stesso gioco può mescolare scene 2D e scene 3D."]]]],
 
-  ["h2", "A cosa serve l'Inspector?", "inspecteur"],
+  ["h2", "A cosa serve l'Ispettore?", "inspecteur"],
   ["bloc", [["ul", [
-    "È il pannello **{N:INSPECTEUR}**, a destra. Tocca un oggetto nella scena: l'Inspector mostra **le sue impostazioni**.",
+    "È il pannello **{N:INSPECTEUR}**, a destra. Tocca un oggetto nella scena: l'Ispettore mostra **le sue impostazioni**.",
     "In alto c'è il suo nome (toccalo per rinominare l'oggetto). Poi **{N:⚙ Comportement de l'objet}** (come si muove), **{N:Position et taille}**, **{N:Devant / derrière (Z)}**, **{N:Pour les nœuds (tag, parent)}**, **{N:Réglages de l'objet}** (immagine, colore, testo…).",
-    "In una scena 3D, il pulsante ⚙ **{N:Scène}** in alto nell'Inspector apre le **{N:Réglages de la scène 3D…}**.",
+    "In una scena 3D, il pulsante ⚙ **{N:Scène}** in alto nell'Ispettore apre le **{N:Réglages de la scène 3D…}**.",
     "Pannello chiuso? Tocca la freccia in alto a destra dello schermo. Su un telefono piccolo si apre un solo pannello alla volta."]]]],
 
   ["h2", "A cosa serve la lista degli oggetti della scena?", "liste-objets"],
   ["bloc", [["ul", [
     "Nel pannello **{N:RESSOURCES}** (a sinistra), la parte « OGGETTI DI » con il nome della tua scena mostra **tutti gli oggetti** della scena, anche quelli nascosti dietro altri. Quello più davanti è in alto.",
-    "Tocca un nome per **scegliere** l'oggetto: le sue impostazioni si aprono nell'Inspector. Da 6 oggetti in su, **{N:Filtrer les objets}** trova un oggetto dal suo nome.",
+    "Tocca un nome per **scegliere** l'oggetto: le sue impostazioni si aprono nell'Ispettore. Da 6 oggetti in su, **{N:Filtrer les objets}** trova un oggetto dal suo nome.",
     "A destra di ogni oggetto: l'**occhio** (**{N:Visible en jeu}**) e il **lucchetto** (**{N:Verrouillé (ne bouge pas au doigt)}**).",
     "**Tieni premuto** un oggetto, poi trascinalo su un altro: diventa suo **figlio** (lo segue dappertutto). Lasciato nel vuoto: non ha più un genitore.",
     "Il **+** della barra del titolo apre la finestra **{N:Objet}** per aggiungerne uno."]]]],
@@ -78,7 +78,7 @@ T = {
 
   ["h2", "Come metto un post-it nella mia scena?", "post-it"],
   ["bloc", [["ul", [
-    "In una scena 2D: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Scrivi il tuo testo nell'Inspector (**{N:Texte}**).",
+    "In una scena 2D: **{N:Objet}** → **{N:Éléments d'interface}** → **{N:Note}**. Scrivi il tuo testo nell'Ispettore (**{N:Texte}**).",
     "La nota è **visibile solo nell'editor**: il giocatore non la vede mai. Perfetta per lasciarti un promemoria (« qui metti una porta »).",
     "Nel **{N:Blueprint}**, il pulsante **{N:Post-it}** mette una nota in mezzo ai nodi, e **{N:Cadre}** disegna una cornice intorno a un gruppo di nodi."]]]],
 
