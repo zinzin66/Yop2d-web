@@ -2,7 +2,7 @@
 T = {}
 T["fr"] = {
  "titre_page": "Questions sur les images, les animations et les outils de dessin | Yop2D Next",
- "description": "Créer une animation, découper une planche, effacer le fond d'une image, pixel art net, décor en tuiles, fond qui défile, ombre, flou : les réponses pour Yop2D Next.",
+ "description": "Créer une animation, découper une planche, effacer le fond d'une image, pixel art net, décor en tuiles, parallaxe, ombre, flou : les réponses pour Yop2D Next.",
  "h1": "Questions sur les images, les animations et les outils de dessin",
  "carte": ["Images et animations", "Animations, planches, fond d'image, tuiles, pixel art…"],
  "blocs": [
@@ -95,7 +95,7 @@ T["fr"] = {
 }
 T["en"] = {
  "titre_page": "Questions about images, animations and drawing tools | Yop2D Next",
- "description": "Make an animation, cut a sprite sheet, remove an image background, sharp pixel art, tile maps, slow scrolling background, shadow, blur: the answers for Yop2D Next.",
+ "description": "Make an animation, cut a sprite sheet, remove an image background, sharp pixel art, tile maps, parallax background, shadow, blur: the answers for Yop2D Next.",
  "h1": "Questions about images, animations and drawing tools",
  "carte": ["Images and animations", "Animations, sprite sheets, backgrounds, tiles, pixel art…"],
  "blocs": [
