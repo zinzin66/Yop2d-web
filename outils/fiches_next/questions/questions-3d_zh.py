@@ -151,7 +151,7 @@ T = {
     "最简单的办法：**{N:RESSOURCES}** → **{N:Objets}** → **{N:Personnages}** → **{N:Voiture}**。如果还没有主角，它就会成为主角：摇杆往上 = 加速，往下 = 刹车然后倒车，左 / 右 = 转弯。摄像机会移到它后面。",
     "检查器：**{N:Vitesse maxi (mètres par seconde)}** 和 **{N:Maniabilité (%)}**。用你自己的小车模型：**{N:Comment il bouge}** → **{N:Véhicule (voiture, kart… conduit au joystick)}**。",
     "加一块有小山的 **{N:Terrain}**，再放一些 **{N:Caisse qui tombe}** 和 **{N:Ballon qui rebondit}**：小车会推动它们。",
-    "可以打开看的例子：开始画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**{N:Course dans les collines}**。",
+    "可以打开看的例子：开始画面 → **{N:Exemples de jeux}** → **{N:Slalom en voiture}**、**村庄大奖赛**。",
     "想开别的东西（一颗弹珠、一艘飞船）：用 **{N:Déplacer au joystick (3D)}** 和 **{N:Caméra qui suit un objet (3D)}**，HUD 里放一个 **{N:Joystick}**。"]]]],
 
   ["h2", "怎样让我的 3D 游戏在小手机上更流畅？", "jeu-3d-fluide"],

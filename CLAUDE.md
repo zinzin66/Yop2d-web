@@ -104,9 +104,14 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   + « Mon Pico » (03/12/2026, compagnon virtuel : 4 jauges, manger / laver / dormir / jouer, sauvegarde, `essai_min` 266, aucun nœud nouveau).
   + « La fête des champignons » (03/12/2026, jeu de rythme : notes qui tombent sur 4 champignons, mélodie = tableau de données « Chanson », `essai_min` 266, aucun nœud nouveau).
   + « Mini-golf » (03/12/2026, 3D, 3 trous : tout droit, virage, champignons-rebonds + mare ; viser = tirer le doigt en arrière, `essai_min` 266, aucun nœud nouveau). Liste d'exemples demandée le 03/12 : TOUTE FAITE.
+  04/12/2026 : « Grand Prix du village » (id grand_prix, `essai_min` 320 : correction des chemins 3D dans Next) REMPLACE « Course dans les collines »
+  (retirée de source.json) : course 3D, 3 tours contre 3 rivales ; piste / voitures / sons = Starter Kit Racing de Kenney (CC0), décors = les 3 packs
+  Quaternius ; fabriqué par outils/creer_grand_prix.gd de Next (argument : les zips de packs_itch/ dézippés). Fiche questions-3d : nom écrit en clair
+  dans chaque langue (pas de {N:…} : le nom d'un exemple n'est pas dans les textes de Next).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
-  dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). Kits = version
+  dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
+  Racing de Kenney (CC0) : `python3 -I outils/creer_pack_course.py <kit dézippé> <sortie> --site`. Kits = version
   gratuite de la boutique Godot (`ASSETS_GODOT.md` de Next = liste triée des 1 804 paquets ; prochains candidats dedans).
 - `aide_next/` : **AIDE QU'ON CHERCHE DANS YOP2D NEXT** (04/12/2026, maquette validée par l'utilisateur) : `python3 outils/generer_aide_next.py`
   écrit `aide_next/<langue>.json` (12 langues ; fa / id = contenu anglais pour l'instant) depuis les fiches `guides/source/faire-*` (+ résumés et
