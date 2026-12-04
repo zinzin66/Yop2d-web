@@ -14,12 +14,13 @@ T = {
     "主人公は **{N:Personnage de plateforme}** で、**{N:Peut grimper aux échelles}** が **{N:oui}** になっていないといけないよ（さいしょからそうなっているよ）。",
     "ゲームの中で：主人公をはしごの前において、ジョイスティックを上か下にたおしてね。ボタンなら：**{N:Bouton haut}** と **{N:Bouton bas}**。",
     "はしごからはなれるには：ジャンプするか、ジョイスティックを横にたおしてね。キャラクターに **{N:Sur l'échelle}** のアニメーションがあれば（名前に「climb」か「grimpe」が入っているもの）、ひとりでに動くよ。"]]]],
+  ["tip", "ノードで動かす主人公（**{N:Commandes}** が **{N:Aucune}**）：**{N:Peut grimper aux échelles}** を **{N:oui}** にしてね。ノードがはしごの上へ動かすと、はしごにつかまって落ちないよ。"],
 
   ["h2", "下からジャンプですりぬけられる足場を作るには？", "traversable-par-dessous"],
   ["bloc", [["ul", [
     "足場をタッチ → **{N:⚙ Comportement de l'objet}** → **{N:Sol / mur}**、それから **{N:Traversable par dessous}** にチェックしてね。",
     "主人公は下からジャンプしてすりぬけて、上にのるよ。たくさんのアクションゲームと同じだよ。",
-    "このチェックは **{N:Sol / mur}** のときだけ出るよ。"]]]],
+    "このチェックは **{N:Sol / mur}** と **{N:Ascenseur (va et vient)}** にあるよ。"]]]],
 
   ["h2", "エレベーターを作るには？", "ascenseur"],
   ["bloc", [["ul", [
@@ -38,8 +39,8 @@ T = {
   ["h2", "スマホをかたむけてあそぶには？", "pencher-telephone"],
   ["bloc", [["ul", [
     "ころがるボール：**{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**、**{N:Type d'objet}** を **{N:Normal (tombe, est poussé)}** にして、**{N:Bille : roule quand on penche le téléphone}** にチェックしてね。落ちずにころがって（上から見た画面）、**{N:Sol / mur}** のオブジェクトではねかえるよ。",
-    "キャラクター：**{N:Personnage vu de dessus}** にして、**{N:Commandes}** を **{N:Aucune}** にしてね。それから **{N:Blueprint}** で：**{N:À chaque image}** → **{N:Pousser un objet}**、X に足す `=inclinaison.x * 6`、Y に足す `=inclinaison.y * 6`。",
-    "`inclinaison.x` と `inclinaison.y` は -1 から 1 まで動くよ。「0」は、ゲームがはじまったときのスマホの持ち方だよ。**{N:Remettre l'inclinaison à zéro}** で、もう一度 0 にできるよ（たとえば「まんなかにもどす」ボタンで）。",
+    "キャラクター：**{N:⚙ Comportement de l'objet}** → **{N:Personnage vu de dessus}** か **{N:Personnage de plateforme}**、それから **{N:Commandes}** を **{N:Incliner}** にしてね。プラットフォームのキャラクターをジャンプさせるには **{N:Bouton pour sauter}** を選んでね。",
+    "自分のノードで使うには：`inclinaison.x` と `inclinaison.y` は -1 から 1（たとえば **{N:À chaque image}** → **{N:Pousser un objet}** で X に加える `=inclinaison.x * 6`）。「ゼロ」は、ゲーム開始時にプレイヤーがスマホを持っている向きだよ。**{N:Remettre l'inclinaison à zéro}** でやり直せるよ（たとえば「中央に戻す」ボタンで）。",
     "ほんもののスマホかタブレットがいるよ：**{N:Jouer}** でためしてね。"]]]],
 
   ["h2", "ジョイスティックのかわりにボタンで主人公を動かすには？", "commandes-boutons"],
@@ -90,6 +91,11 @@ T = {
     "**{N:Vue iso}**：ひし形のマスのマップのため。ななめの 4 方向（「walk_ne」「walk_nw」「walk_se」「walk_sw」）で、ひし形の上のように、上や下にはゆっくり動くよ。",
     "**{N:Gauche / droite}**：アニメーションは 1 つだけで、左に行くときは左右がはんたいになるよ。1 つずつ見るなら：[上から見たゲーム](guide:faire-vue-dessus)。"]]]],
 
+  ["h2", "2つのジョイスティックで2人用ゲームを作るには？", "deux-joysticks"],
+  ["bloc", [["ul", [
+    "**{N:Joystick}** を **2つ**（左に1つ、右に1つ）と **主人公を2人**（たとえば **{N:Personnage vu de dessus}** を2つ）置いてね。",
+    "1つ目のジョイスティックをタップ → インスペクター → **{N:Objet piloté}**：1人目の主人公を選ぶ。2つ目のジョイスティックと2人目の主人公も同じようにしてね。",
+    "ゲームでは、それぞれのプレイヤーが自分のジョイスティックで自分の主人公を動かすよ。どのジョイスティックにも選ばれていない主人公は、最初の空いているジョイスティックについていくよ。"]]]],
   ["tip", "はやさやジャンプの高さは、[ジャンプの高さを変える](guide:faire-hauteur-saut) と [どこにあるの？](guide:ou-trouver) を見てね。キャラクターとそのそうさは：[キャラクターについての質問](guide:questions-personnage)。"]
  ]
 }

@@ -35,6 +35,10 @@
    ]
   ],
   [
+   "tip",
+   "Ein Held, den Knoten steuern (**Steuerung** auf **Keine**): Stelle **Kann Leitern klettern** auf **ja**. Wenn deine Knoten ihn die Leiter hinaufbewegen, hält er sich fest und fällt nicht herunter."
+  ],
+  [
    "h2",
    "Wie baue ich eine Plattform, durch die man von unten springen kann?",
    "traversable-par-dessous"
@@ -47,7 +51,7 @@
      [
       "Tippe auf die Plattform → **⚙ Verhalten des Objekts** → **Boden / Wand** und hak dann **Von unten durchspringbar** an.",
       "Der Held springt von unten durch sie hindurch und landet oben drauf, wie in vielen Jump-’n’-Run-Spielen.",
-      "Dieses Kästchen gibt es nur bei **Boden / Wand**."
+      "Dieses Kästchen gibt es bei **Boden / Wand** und bei **Aufzug (hin und her)**."
      ]
     ]
    ]
@@ -102,8 +106,8 @@
      "ul",
      [
       "Eine rollende Kugel: **⚙ Verhalten des Objekts** → **Realistische Physik**, **Objekttyp** auf **Normal (fällt, wird geschoben)**, dann hak **Murmel: rollt, wenn du das Handy neigst** an. Sie rollt, ohne zu fallen (Ansicht von oben), und prallt an **Boden / Wand**-Objekten ab.",
-      "Eine Figur: Mach sie zu einer **Figur von oben**, **Steuerung** auf **Keine**. Dann im **Blueprint**: **Jeden Frame** → **Objekt schieben** mit „X hinzufügen“ `=inclinaison.x * 6` und „Y hinzufügen“ `=inclinaison.y * 6`.",
-      "`inclinaison.x` und `inclinaison.y` gehen von -1 bis 1. Die „Null“ ist die Haltung, in der der Spieler das Handy beim Spielstart hält. **Neigung auf Null setzen** stellt sie neu ein (zum Beispiel mit einem Knopf „Neu ausrichten“).",
+      "Eine Figur: **⚙ Verhalten des Objekts** → **Figur von oben** oder **Plattform-Figur**, dann **Steuerung** auf **Neigen**. Damit eine Plattform-Figur springt, wähle einen **Sprungknopf**.",
+      "Für eigene Knoten: `inclinaison.x` und `inclinaison.y` gehen von -1 bis 1 (zum Beispiel **Jeden Frame** → **Objekt schieben** mit X hinzufügen `=inclinaison.x * 6`). Die „Null“ ist die Art, wie der Spieler das Handy beim Spielstart hält. **Neigung auf Null setzen** legt sie neu fest (zum Beispiel mit einem Knopf „Zentrieren“).",
       "Du brauchst ein echtes Handy oder Tablet: Probier es mit **Spielen** aus."
      ]
     ]
@@ -237,6 +241,24 @@
       "**4 (oben unten links rechts)**: eine Animation pro Richtung, zum Beispiel „walk_up“, „walk_down“, „walk_left“, „walk_right“ (und „idle_up“…).",
       "**Iso-Ansicht**: für eine Karte aus Rautenfeldern. 4 schräge Richtungen („walk_ne“, „walk_nw“, „walk_se“, „walk_sw“), und er läuft langsamer nach oben oder unten, wie auf einer Raute.",
       "**Links / rechts**: eine einzige Animation, gespiegelt, wenn er nach links läuft. Schritt für Schritt: [Ein Spiel mit Ansicht von oben](guide:faire-vue-dessus)."
+     ]
+    ]
+   ]
+  ],
+  [
+   "h2",
+   "Wie mache ich ein Spiel für 2 Spieler mit 2 Joysticks?",
+   "deux-joysticks"
+  ],
+  [
+   "bloc",
+   [
+    [
+     "ul",
+     [
+      "Setze **2 Joystick** (einen links, einen rechts) und **2 Helden**, zum Beispiel 2 **Figur von oben**.",
+      "Tippe auf den 1. Joystick → Inspektor → **Gesteuertes Objekt**: Wähle den 1. Helden. Mach dasselbe mit dem 2. Joystick und dem 2. Helden.",
+      "Im Spiel bewegt jeder Spieler seinen Helden mit seinem Joystick. Ein Held, den kein Joystick gewählt hat, folgt dem ersten freien Joystick."
      ]
     ]
    ]

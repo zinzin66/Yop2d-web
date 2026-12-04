@@ -12,11 +12,12 @@ T = {
    "يجب أن يكون بطلك **{N:Personnage de plateforme}**، مع **{N:Peut grimper aux échelles}** على **{N:oui}** (هو كذلك من البداية).",
    "في اللعبة: ضع البطل أمام السلّم وادفع عصا التحكم إلى الأعلى أو الأسفل. بالأزرار: **{N:Bouton haut}** و**{N:Bouton bas}**.",
    "لتترك السلّم: اقفز، أو ادفع عصا التحكم إلى الجانب. حركة **{N:Sur l'échelle}** تعمل وحدها إن كانت لشخصيتك واحدة (اسم فيه « climb » أو « grimpe »)."]]]],
+  ["tip", "بطل تحركه العقد (**{N:Commandes}** على **{N:Aucune}**): اجعل **{N:Peut grimper aux échelles}** على **{N:oui}**. عندما تحركه عقدك إلى أعلى السلم، يتمسك به ولا يسقط."],
   ["h2", "كيف أصنع منصة أعبرها بالقفز من الأسفل؟", "traversable-par-dessous"],
   ["bloc", [["ul", [
    "المس المنصة ← **{N:⚙ Comportement de l'objet}** ← **{N:Sol / mur}**، ثم ضع علامة على **{N:Traversable par dessous}**.",
    "يقفز البطل عبرها من الأسفل ويهبط فوقها، كما في كثير من ألعاب المنصات.",
-   "هذا المربع يظهر فقط مع **{N:Sol / mur}**."]]]],
+    "هذا المربع موجود في **{N:Sol / mur}** وفي **{N:Ascenseur (va et vient)}**."]]]],
   ["h2", "كيف أصنع مصعدًا؟", "ascenseur"],
   ["bloc", [["ul", [
    "اختر **{N:Ascenseur (va et vient)}**: تتحرك المنصة وحدها وتحمل ما يقف عليها. تبدأ من مكانها في المشهد.",
@@ -32,8 +33,8 @@ T = {
   ["h2", "كيف ألعب بإمالة الهاتف؟", "pencher-telephone"],
   ["bloc", [["ul", [
    "كرة تتدحرج: **{N:⚙ Comportement de l'objet}** ← **{N:Physique réaliste}**، و**{N:Type d'objet}** على **{N:Normal (tombe, est poussé)}**، ثم ضع علامة على **{N:Bille : roule quand on penche le téléphone}**. تتدحرج دون أن تسقط (منظر من الأعلى) وترتدّ عن كائنات **{N:Sol / mur}**.",
-   "شخصية: اجعلها **{N:Personnage vu de dessus}**، و**{N:Commandes}** على **{N:Aucune}**. ثم في **{N:Blueprint}**: **{N:À chaque image}** ← **{N:Pousser un objet}** مع إضافة X ‏`=inclinaison.x * 6` وإضافة Y ‏`=inclinaison.y * 6`.",
-   "‏`inclinaison.x` و‏`inclinaison.y` تتغيران من ‎-1 إلى 1. « الصفر » هو طريقة إمساك اللاعب للهاتف عند بدء اللعبة. **{N:Remettre l'inclinaison à zéro}** يضبطه من جديد (مثلًا بزر « إعادة التوسيط »).",
+    "شخصية: **{N:⚙ Comportement de l'objet}** ← **{N:Personnage vu de dessus}** أو **{N:Personnage de plateforme}**، ثم **{N:Commandes}** على **{N:Incliner}**. لكي تقفز شخصية المنصات، اختر **{N:Bouton pour sauter}**.",
+    "لعقدك الخاصة: `inclinaison.x` و`inclinaison.y` بين -1 و1 (مثلًا **{N:À chaque image}** ← **{N:Pousser un objet}** مع إضافة X `=inclinaison.x * 6`). «الصفر» هو طريقة إمساك اللاعب للهاتف عند بدء اللعبة. **{N:Remettre l'inclinaison à zéro}** يعيد ضبطه (مثلًا بزر «إعادة التوسيط»).",
    "تحتاج إلى هاتف أو جهاز لوحي حقيقي: جرّب بـ **{N:Jouer}**."]]]],
   ["h2", "كيف أحرّك البطل بالأزرار بدل عصا التحكم؟", "commandes-boutons"],
   ["bloc", [["ol", [
@@ -76,6 +77,11 @@ T = {
    "**{N:4 (haut bas gauche droite)}**: حركة لكل اتجاه، مثلًا « walk_up »، « walk_down »، « walk_left »، « walk_right » (و« idle_up »…).",
    "**{N:Vue iso}**: لخريطة من بلاطات على شكل معيّن. 4 اتجاهات مائلة (« walk_ne »، « walk_nw »، « walk_se »، « walk_sw ») ويتحرك إلى الأعلى أو الأسفل أبطأ، كما على معيّن.",
    "**{N:Gauche / droite}**: حركة واحدة فقط، تنقلب عندما يذهب يسارًا. خطوة بخطوة: [لعبة بمنظر من الأعلى](guide:faire-vue-dessus)."]]]],
+  ["h2", "كيف أصنع لعبة للاعبَين بعصوَي تحكم؟", "deux-joysticks"],
+  ["bloc", [["ul", [
+    "ضع **2 {N:Joystick}** (واحدة يسارًا وواحدة يمينًا) و**بطلَين**، مثلًا 2 **{N:Personnage vu de dessus}**.",
+    "المس عصا التحكم الأولى ← المفتش ← **{N:Objet piloté}**: اختر البطل الأول. افعل الشيء نفسه مع العصا الثانية والبطل الثاني.",
+    "في اللعبة، يحرك كل لاعب بطله بعصاه. البطل الذي لم تختره أي عصا يتبع أول عصا تحكم حرة."]]]],
   ["tip", "للسرعة وارتفاع القفز، انظر [تغيير ارتفاع القفز](guide:faire-hauteur-saut) و[أين أجد…؟](guide:ou-trouver). الشخصية وأزرار التحكم بها: [أسئلة عن الشخصية](guide:questions-personnage)."],
  ]
 }

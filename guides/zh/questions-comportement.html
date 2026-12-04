@@ -47,9 +47,10 @@
 <div class="method">
 <ol><li>放好梯子（一张图片或一个 <strong>方块</strong>）。点它，再点 <strong>⚙ 物体行为</strong>：保持 <strong>装饰</strong>，并在 <strong>③ 它还是……（多选）</strong> 那一部分勾选 <strong>梯子</strong>。</li><li>你的主角必须是 <strong>平台角色</strong>，并且 <strong>可以爬梯子</strong> 设为 <strong>是</strong>（一开始就已经是了）。</li><li>在游戏里：让主角站在梯子前面，把摇杆往上或往下推。用按钮的话：<strong>上按钮</strong> 和 <strong>下按钮</strong>。</li><li>想离开梯子：跳一下，或者把摇杆往旁边推。如果你的角色有 <strong>在梯子上</strong> 动画（名字里有“climb”或“grimpe”），它会自己播放。</li></ol>
 </div>
+<div class="tip">👉 由节点控制的主角（<strong>操控</strong> 设为 <strong>无</strong>）：把 <strong>可以爬梯子</strong> 设为 <strong>是</strong>。当你的节点让它沿梯子往上移动时，它会抓住梯子，不会掉下来。</div>
 <h2 id="traversable-par-dessous">怎样做一个能从下面跳穿过去的平台？</h2>
 <div class="method">
-<ul><li>点平台 → <strong>⚙ 物体行为</strong> → <strong>地面 / 墙</strong>，然后勾选 <strong>可从下方穿过</strong>。</li><li>主角从下面跳上来会穿过它，然后落在上面，就像很多平台游戏里一样。</li><li>这个勾选框只有 <strong>地面 / 墙</strong> 才有。</li></ul>
+<ul><li>点平台 → <strong>⚙ 物体行为</strong> → <strong>地面 / 墙</strong>，然后勾选 <strong>可从下方穿过</strong>。</li><li>主角从下面跳上来会穿过它，然后落在上面，就像很多平台游戏里一样。</li><li>这个勾选框在 <strong>地面 / 墙</strong> 和 <strong>电梯（来回移动）</strong> 中都有。</li></ul>
 </div>
 <h2 id="ascenseur">怎样做一个电梯？</h2>
 <div class="method">
@@ -61,7 +62,7 @@
 </div>
 <h2 id="pencher-telephone">怎样靠倾斜手机来玩？</h2>
 <div class="method">
-<ul><li>滚动的小球：<strong>⚙ 物体行为</strong> → <strong>真实物理</strong>，<strong>物体类型</strong> 设为 <strong>普通（会下落，可被推）</strong>，然后勾选 <strong>弹珠：倾斜手机时滚动</strong>。它会滚动但不会掉下去（俯视视角），碰到 <strong>地面 / 墙</strong> 对象会弹回来。</li><li>一个角色：把它设成 <strong>俯视角色</strong>，<strong>操控</strong> 设为 <strong>无</strong>。然后在 <strong>Blueprint</strong> 里：<strong>每帧</strong> → <strong>推动对象</strong>，加 X 填 <code>=inclinaison.x * 6</code>，加 Y 填 <code>=inclinaison.y * 6</code>。</li><li><code>inclinaison.x</code> 和 <code>inclinaison.y</code> 的值在 -1 到 1 之间。“零”就是游戏开始时玩家拿手机的样子。<strong>将倾斜归零</strong> 会重新设置它（比如用一个“回到中间”按钮）。</li><li>你需要一台真正的手机或平板：用 <strong>开始</strong> 来试。</li></ul>
+<ul><li>滚动的小球：<strong>⚙ 物体行为</strong> → <strong>真实物理</strong>，<strong>物体类型</strong> 设为 <strong>普通（会下落，可被推）</strong>，然后勾选 <strong>弹珠：倾斜手机时滚动</strong>。它会滚动但不会掉下去（俯视视角），碰到 <strong>地面 / 墙</strong> 对象会弹回来。</li><li>角色：<strong>⚙ 物体行为</strong> → <strong>俯视角色</strong> 或 <strong>平台角色</strong>，然后把 <strong>操控</strong> 设为 <strong>倾斜</strong>。想让平台角色跳跃，请选择一个 <strong>跳跃按钮</strong>。</li><li>用于你自己的节点：<code>inclinaison.x</code> 和 <code>inclinaison.y</code> 的范围是 -1 到 1（例如 <strong>每帧</strong> → <strong>推动对象</strong>，增加 X 为 <code>=inclinaison.x * 6</code>）。“零点”就是游戏开始时玩家拿手机的姿势。<strong>将倾斜归零</strong> 会重新设定它（例如用一个“重新校准”按钮）。</li><li>你需要一台真正的手机或平板：用 <strong>开始</strong> 来试。</li></ul>
 </div>
 <h2 id="commandes-boutons">怎样用按钮代替摇杆来移动主角？</h2>
 <div class="method">
@@ -90,6 +91,10 @@
 <h2 id="directions">方向（4 个、等距视角、左 / 右）是做什么用的？</h2>
 <div class="method">
 <ul><li>这是 <strong>俯视角色</strong> 的一个设置，在 <strong>方向</strong> 那一行。主角总是可以往所有方向走：这个选择决定它用哪些<strong>动画</strong>。</li><li><strong>4 个（上下左右）</strong>：每个方向一个动画，比如“walk_up”、“walk_down”、“walk_left”、“walk_right”（还有“idle_up”……）。</li><li><strong>等距视角</strong>：给菱形格子的地图用。4 个斜方向（“walk_ne”、“walk_nw”、“walk_se”、“walk_sw”），往上或往下走得慢一些，就像在菱形上一样。</li><li><strong>左 / 右</strong>：只有一个动画，往左走时会翻过来。一步一步来：<a href="../zh/faire-vue-dessus.html">俯视视角的游戏</a>。</li></ul>
+</div>
+<h2 id="deux-joysticks">怎样用 2 个摇杆做双人游戏？</h2>
+<div class="method">
+<ul><li>放 <strong>2 个 摇杆</strong>（一个在左，一个在右）和 <strong>2 个主角</strong>，例如 2 个 <strong>俯视角色</strong>。</li><li>点第 1 个摇杆 → 检查器 → <strong>控制的对象</strong>：选择第 1 个主角。对第 2 个摇杆和第 2 个主角做同样的事。</li><li>游戏中，每个玩家用自己的摇杆移动自己的主角。没有被任何摇杆选择的主角会跟随第一个空闲的摇杆。</li></ul>
 </div>
 <div class="tip">👉 速度和跳跃高度，请看 <a href="../zh/faire-hauteur-saut.html">改变跳跃高度</a> 和 <a href="../zh/ou-trouver.html">在哪里找到……？</a>。角色和它的操作：<a href="../zh/questions-personnage.html">关于角色的问题</a>。</div>
 

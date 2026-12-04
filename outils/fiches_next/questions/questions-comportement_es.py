@@ -12,11 +12,12 @@ T = {
     "Tu héroe tiene que ser un **{N:Personnage de plateforme}**, con **{N:Peut grimper aux échelles}** en **{N:oui}** (ya lo está al principio).",
     "En el juego: pon al héroe delante de la escalera y empuja el joystick hacia arriba o hacia abajo. Con botones: **{N:Bouton haut}** y **{N:Bouton bas}**.",
     "Para soltar la escalera: salta, o empuja el joystick hacia un lado. La animación **{N:Sur l'échelle}** se pone sola si tu personaje tiene una (un nombre con «climb» o «grimpe»)."]]]],
+  ["tip", "Un héroe movido por nodos (**{N:Commandes}** en **{N:Aucune}**): pon **{N:Peut grimper aux échelles}** en **{N:oui}**. Cuando tus nodos lo hacen subir por la escalera, se agarra y no se cae."],
   ["h2", "¿Cómo hago una plataforma que se cruza saltando desde abajo?", "traversable-par-dessous"],
   ["bloc", [["ul", [
     "Toca la plataforma → **{N:⚙ Comportement de l'objet}** → **{N:Sol / mur}** y marca **{N:Traversable par dessous}**.",
     "El héroe la atraviesa saltando desde abajo y cae encima, como en muchos juegos de plataformas.",
-    "Esta casilla solo aparece con **{N:Sol / mur}**."]]]],
+    "Esta casilla existe para **{N:Sol / mur}** y para **{N:Ascenseur (va et vient)}**."]]]],
   ["h2", "¿Cómo hago un ascensor?", "ascenseur"],
   ["bloc", [["ul", [
     "Elige **{N:Ascenseur (va et vient)}**: la plataforma se mueve sola y lleva lo que está encima. Sale desde su sitio en la escena.",
@@ -32,8 +33,8 @@ T = {
   ["h2", "¿Cómo juego inclinando el móvil?", "pencher-telephone"],
   ["bloc", [["ul", [
     "Una bola que rueda: **{N:⚙ Comportement de l'objet}** → **{N:Physique réaliste}**, **{N:Type d'objet}** en **{N:Normal (tombe, est poussé)}** y marca **{N:Bille : roule quand on penche le téléphone}**. Rueda sin caer (vista desde arriba) y rebota en los objetos **{N:Sol / mur}**.",
-    "Un personaje: hazlo **{N:Personnage vu de dessus}**, con **{N:Commandes}** en **{N:Aucune}**. Luego en el **{N:Blueprint}**: **{N:À chaque image}** → **{N:Pousser un objet}** con Añadir X `=inclinaison.x * 6` y Añadir Y `=inclinaison.y * 6`.",
-    "`inclinaison.x` e `inclinaison.y` van de -1 a 1. El «cero» es la forma en que el jugador sujeta el móvil cuando empieza el juego. **{N:Remettre l'inclinaison à zéro}** lo vuelve a fijar (por ejemplo con un botón «Centrar»).",
+    "Un personaje: **{N:⚙ Comportement de l'objet}** → **{N:Personnage vu de dessus}** o **{N:Personnage de plateforme}**, luego **{N:Commandes}** en **{N:Incliner}**. Para que un personaje de plataformas salte, elige un **{N:Bouton pour sauter}**.",
+    "Para tus propios nodos: `inclinaison.x` e `inclinaison.y` van de -1 a 1 (por ejemplo **{N:À chaque image}** → **{N:Pousser un objet}** con Añadir X `=inclinaison.x * 6`). El «cero» es la forma en que el jugador sostiene el teléfono al empezar el juego. **{N:Remettre l'inclinaison à zéro}** lo vuelve a fijar (por ejemplo con un botón «Recentrar»).",
     "Necesitas un móvil o una tableta de verdad: pruébalo con **{N:Jouer}**."]]]],
   ["h2", "¿Cómo muevo al héroe con botones en vez del joystick?", "commandes-boutons"],
   ["bloc", [["ol", [
@@ -76,6 +77,11 @@ T = {
     "**{N:4 (haut bas gauche droite)}**: una animación por dirección, por ejemplo «walk_up», «walk_down», «walk_left», «walk_right» (y «idle_up»…).",
     "**{N:Vue iso}**: para un mapa de casillas en rombo. 4 direcciones en diagonal («walk_ne», «walk_nw», «walk_se», «walk_sw») y sube o baja más despacio, como sobre un rombo.",
     "**{N:Gauche / droite}**: una sola animación, girada cuando va a la izquierda. Paso a paso: [Un juego con vista desde arriba](guide:faire-vue-dessus)."]]]],
+  ["h2", "¿Cómo hago un juego de 2 jugadores con 2 joysticks?", "deux-joysticks"],
+  ["bloc", [["ul", [
+    "Pon **2 {N:Joystick}** (uno a la izquierda, otro a la derecha) y **2 héroes**, por ejemplo 2 **{N:Personnage vu de dessus}**.",
+    "Toca el 1.er joystick → Inspector → **{N:Objet piloté}**: elige el 1.er héroe. Haz lo mismo con el 2.º joystick y el 2.º héroe.",
+    "En el juego, cada jugador mueve su héroe con su joystick. Un héroe que ningún joystick ha elegido sigue al primer joystick libre."]]]],
   ["tip", "Para la velocidad y la altura del salto, mira [Cambiar la altura del salto](guide:faire-hauteur-saut) y [¿Dónde está…?](guide:ou-trouver). El personaje y sus controles: [Preguntas sobre el personaje](guide:questions-personnage)."]
  ]
 }

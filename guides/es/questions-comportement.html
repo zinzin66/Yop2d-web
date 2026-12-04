@@ -47,9 +47,10 @@
 <div class="method">
 <ol><li>Coloca la escalera (una imagen o un <strong>Cuadrado</strong>). Tócala y luego <strong>⚙ Comportamiento del objeto</strong>: deja <strong>Decorado</strong> y marca <strong>Una escalera</strong>, en la parte <strong>③ TAMBIÉN ES… (varias opciones)</strong>.</li><li>Tu héroe tiene que ser un <strong>Personaje de plataformas</strong>, con <strong>Puede subir escaleras</strong> en <strong>sí</strong> (ya lo está al principio).</li><li>En el juego: pon al héroe delante de la escalera y empuja el joystick hacia arriba o hacia abajo. Con botones: <strong>Botón arriba</strong> y <strong>Botón abajo</strong>.</li><li>Para soltar la escalera: salta, o empuja el joystick hacia un lado. La animación <strong>En la escalera</strong> se pone sola si tu personaje tiene una (un nombre con «climb» o «grimpe»).</li></ol>
 </div>
+<div class="tip">👉 Un héroe movido por nodos (<strong>Controles</strong> en <strong>Ninguna</strong>): pon <strong>Puede subir escaleras</strong> en <strong>sí</strong>. Cuando tus nodos lo hacen subir por la escalera, se agarra y no se cae.</div>
 <h2 id="traversable-par-dessous">¿Cómo hago una plataforma que se cruza saltando desde abajo?</h2>
 <div class="method">
-<ul><li>Toca la plataforma → <strong>⚙ Comportamiento del objeto</strong> → <strong>Suelo / pared</strong> y marca <strong>Atravesable desde abajo</strong>.</li><li>El héroe la atraviesa saltando desde abajo y cae encima, como en muchos juegos de plataformas.</li><li>Esta casilla solo aparece con <strong>Suelo / pared</strong>.</li></ul>
+<ul><li>Toca la plataforma → <strong>⚙ Comportamiento del objeto</strong> → <strong>Suelo / pared</strong> y marca <strong>Atravesable desde abajo</strong>.</li><li>El héroe la atraviesa saltando desde abajo y cae encima, como en muchos juegos de plataformas.</li><li>Esta casilla existe para <strong>Suelo / pared</strong> y para <strong>Ascensor (ida y vuelta)</strong>.</li></ul>
 </div>
 <h2 id="ascenseur">¿Cómo hago un ascensor?</h2>
 <div class="method">
@@ -61,7 +62,7 @@
 </div>
 <h2 id="pencher-telephone">¿Cómo juego inclinando el móvil?</h2>
 <div class="method">
-<ul><li>Una bola que rueda: <strong>⚙ Comportamiento del objeto</strong> → <strong>Física realista</strong>, <strong>Tipo de objeto</strong> en <strong>Normal (cae, se empuja)</strong> y marca <strong>Canica: rueda al inclinar el teléfono</strong>. Rueda sin caer (vista desde arriba) y rebota en los objetos <strong>Suelo / pared</strong>.</li><li>Un personaje: hazlo <strong>Personaje visto desde arriba</strong>, con <strong>Controles</strong> en <strong>Ninguna</strong>. Luego en el <strong>Blueprint</strong>: <strong>Cada fotograma</strong> → <strong>Empujar objeto</strong> con Añadir X <code>=inclinaison.x * 6</code> y Añadir Y <code>=inclinaison.y * 6</code>.</li><li><code>inclinaison.x</code> e <code>inclinaison.y</code> van de -1 a 1. El «cero» es la forma en que el jugador sujeta el móvil cuando empieza el juego. <strong>Poner la inclinación a cero</strong> lo vuelve a fijar (por ejemplo con un botón «Centrar»).</li><li>Necesitas un móvil o una tableta de verdad: pruébalo con <strong>Jugar</strong>.</li></ul>
+<ul><li>Una bola que rueda: <strong>⚙ Comportamiento del objeto</strong> → <strong>Física realista</strong>, <strong>Tipo de objeto</strong> en <strong>Normal (cae, se empuja)</strong> y marca <strong>Canica: rueda al inclinar el teléfono</strong>. Rueda sin caer (vista desde arriba) y rebota en los objetos <strong>Suelo / pared</strong>.</li><li>Un personaje: <strong>⚙ Comportamiento del objeto</strong> → <strong>Personaje visto desde arriba</strong> o <strong>Personaje de plataformas</strong>, luego <strong>Controles</strong> en <strong>Inclinar</strong>. Para que un personaje de plataformas salte, elige un <strong>Botón para saltar</strong>.</li><li>Para tus propios nodos: <code>inclinaison.x</code> e <code>inclinaison.y</code> van de -1 a 1 (por ejemplo <strong>Cada fotograma</strong> → <strong>Empujar objeto</strong> con Añadir X <code>=inclinaison.x * 6</code>). El «cero» es la forma en que el jugador sostiene el teléfono al empezar el juego. <strong>Poner la inclinación a cero</strong> lo vuelve a fijar (por ejemplo con un botón «Recentrar»).</li><li>Necesitas un móvil o una tableta de verdad: pruébalo con <strong>Jugar</strong>.</li></ul>
 </div>
 <h2 id="commandes-boutons">¿Cómo muevo al héroe con botones en vez del joystick?</h2>
 <div class="method">
@@ -90,6 +91,10 @@
 <h2 id="directions">¿Para qué sirven las direcciones (4, vista iso, izquierda / derecha)?</h2>
 <div class="method">
 <ul><li>Es un ajuste del <strong>Personaje visto desde arriba</strong>, línea <strong>Direcciones</strong>. El héroe siempre se mueve en todas las direcciones: esta opción dice qué <strong>animaciones</strong> usa.</li><li><strong>4 (arriba abajo izq. der.)</strong>: una animación por dirección, por ejemplo «walk_up», «walk_down», «walk_left», «walk_right» (y «idle_up»…).</li><li><strong>Vista iso</strong>: para un mapa de casillas en rombo. 4 direcciones en diagonal («walk_ne», «walk_nw», «walk_se», «walk_sw») y sube o baja más despacio, como sobre un rombo.</li><li><strong>Izq. / der.</strong>: una sola animación, girada cuando va a la izquierda. Paso a paso: <a href="../es/faire-vue-dessus.html">Un juego con vista desde arriba</a>.</li></ul>
+</div>
+<h2 id="deux-joysticks">¿Cómo hago un juego de 2 jugadores con 2 joysticks?</h2>
+<div class="method">
+<ul><li>Pon <strong>2 Joystick</strong> (uno a la izquierda, otro a la derecha) y <strong>2 héroes</strong>, por ejemplo 2 <strong>Personaje visto desde arriba</strong>.</li><li>Toca el 1.er joystick → Inspector → <strong>Objeto controlado</strong>: elige el 1.er héroe. Haz lo mismo con el 2.º joystick y el 2.º héroe.</li><li>En el juego, cada jugador mueve su héroe con su joystick. Un héroe que ningún joystick ha elegido sigue al primer joystick libre.</li></ul>
 </div>
 <div class="tip">👉 Para la velocidad y la altura del salto, mira <a href="../es/faire-hauteur-saut.html">Cambiar la altura del salto</a> y <a href="../es/ou-trouver.html">¿Dónde está…?</a>. El personaje y sus controles: <a href="../es/questions-personnage.html">Preguntas sobre el personaje</a>.</div>
 
