@@ -166,7 +166,7 @@ T["en"] = {
     "A **text** in a formula goes **between quotes**: `=\"Bravo \" + prenom`. Without quotes, Bravo is taken for a variable name.",
     "In a formula, an object name is written **without spaces or accents**: rename the object \"My hero\" to `heros`.",
     "Only the objects of the open scene and of the HUD are found: not those of another scene."]]]],
-  ["h2", "I get the message \"Nodes go round in circles without Wait\"", "noeuds-tournent-en-rond"],
+  ["h2", "I get the message \"Nodes are looping without a Wait\"", "noeuds-tournent-en-rond"],
   ["bloc", [["ul", [
     "The full message: **{N:Des nœuds tournent en rond sans « Attendre » : la chaîne a été arrêtée.}** A wire goes back to an earlier node, with no **{N:Attendre}** in between: this chain would run forever and freeze the screen. Yop2D stops it, the rest of the game goes on.",
     "Add a **{N:Attendre}** in the loop, or better: use **{N:Répéter}** (see [A timer](guide:faire-minuteur)). To act all the time, **{N:À chaque image}** already exists.",
