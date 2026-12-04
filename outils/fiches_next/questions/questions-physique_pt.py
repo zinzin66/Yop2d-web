@@ -1,7 +1,7 @@
 # Perguntas sobre a física : português do Brasil (mesma forma que T["en"] em questions-physique.py ; os {N:...} ficam como estão).
 T = {
  "titre_page": "Perguntas sobre a física (objetos que caem, rolam, quebram) | Yop2D Next",
- "description": "Corda, corrente, porta que balança, carro, boneco de pano, lançar em arco, explosão, desenhos que caem, gravidade, material, peso, quique: respostas no Yop2D Next.",
+ "description": "Corda, corrente, porta que balança, carro, boneco, lançar em arco, explosão, desenhos que caem, gravidade, material, peso, quique: respostas no Yop2D Next.",
  "h1": "Perguntas sobre a física",
  "carte": ["Física", "Corda, porta, carro, lançar, explosão, gravidade, material…"],
  "blocs": [
