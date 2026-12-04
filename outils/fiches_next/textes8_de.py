@@ -39,7 +39,7 @@ T8 = {
    ["h2", "Wo stelle ich das Tempo und den Sprung meiner Figur ein?"],
    ["bloc", [["ul", [
     "**In 2D**: Tippe auf die Figur, dann im Inspektor auf den Knopf **{N:⚙ Comportement de l'objet}**: Zeilen **{N:Vitesse}** und **{N:Hauteur de saut}**.",
-    "**In 3D**: Tippe auf die Figur. Im Inspektor, Teil **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** und **{N:Force du saut}**.",
+    "**In 3D**: Tippe auf die Figur. Im Inspektor, Teil **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** und **{N:Hauteur de saut}**.",
     "Während des Spiels: Knoten **{N:Changer le comportement}**. Siehe auch [Die Sprunghöhe ändern](guide:faire-hauteur-saut)."]]]],
    ["h2", "Wo sind die Knoten, um die Partie zu speichern?"],
    ["bloc", [["ul", [
@@ -231,7 +231,7 @@ T8 = {
    "Sie springt nur, wenn sie **auf einem Boden steht**: ein Objekt **{N:Sol / mur}**, feste Kacheln…",
    "Wenn **{N:Bouton pour sauter}** gewählt ist, lässt nur dieser Knopf sie springen. Sonst springt sie, wenn man den Joystick **nach oben** drückt.",
    "Wenn **{N:Commandes}** auf **{N:Aucune}** steht, steuern deine Knoten sie: Lass sie mit **{N:Impulsion (saut)}** springen.",
-   "In 3D: Teil **{N:Comportement}** auf **{N:Personnage à la 3e personne}**, und **{N:Force du saut}** größer als 0.",
+   "In 3D: Teil **{N:Comportement}** auf **{N:Personnage à la 3e personne}**, und **{N:Hauteur de saut}** größer als 0.",
    "Sprung zu klein? Siehe [Die Sprunghöhe ändern](guide:faire-hauteur-saut)."]],
   ["Meine Figur bleibt in Wänden oder Ecken stecken", [
    "Ihre Berührungszone ist wahrscheinlich zu groß (Haare, Schwert, leerer Platz um die Zeichnung).",

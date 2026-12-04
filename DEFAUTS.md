@@ -83,15 +83,15 @@ Rien n'est encore corrigé.
 - [x] **D54** ★★★ Beaucoup d'objets 3D absents de la fenêtre Objet et de sa recherche (seulement dans RESSOURCES → onglet Objets) : Terrain, Rampe, Escalier, Eau, Point de passage, Caisse qui tombe, Ballon qui rebondit, Plateforme qui bouge, Ascenseur, Lampe, Torche, Projecteur, particules 3D, Voiture. — **Corrigé le 04/12/2026.**
 - [x] **D55** ★★★ Le bouton d'ajout s'appelle « Objet », mais il ouvre aussi « Fichiers » et « Outils » (Créer une musique, Tableaux de données…) : un débutant qui cherche la musique ne pense pas à toucher « Objet ». — *Corrigé le 04/12/2026 : le bouton s'appelle « Ajouter » (12 langues) ; fiches d'aide à jour.*
 - [ ] **D56** ★★ « Nouveau jeu » : pas de choix 2D / 3D (la Scène 1 est en 2D ; pour la 3D, il faut créer une scène 3D, la mettre en scène de départ, supprimer la Scène 1).
-- [ ] **D57** ★★ Hauteur de saut à deux endroits : en 2D dans « ⚙ Comportement de l'objet », en 3D dans l'Inspecteur (« Force du saut »).
+- [x] **D57** ★★ Hauteur de saut à deux endroits : en 2D dans « ⚙ Comportement de l'objet », en 3D dans l'Inspecteur (« Force du saut »). — FAIT le 04/12/2026 : Inspecteur 2D : ligne « Hauteur de saut » (même nom en 3D).
 - [ ] **D58** ★★ Aucun réglage pour relier un joystick à un héros précis (tous les héros « Joystick » suivent le premier).
 - [ ] **D59** ★★ L'Inspecteur ne permet pas de donner une variable à un objet (valeur d'une carte, « paire » du memory…) ; le choix « Variable » ne liste que les variables du jeu.
 - [ ] **D60** ★★ Aucun moyen de créer des variables propres à une scène (« VALEURS DE CET EXEMPLAIRE » ne sert qu'aux projets importés de l'ancien Yop2D).
 - [x] **D61** ★★ Colonnes des tableaux absentes du choix « Variable » de « Ajouter à Variable » (déjà dans A_FAIRE.md de Next). — **Corrigé le 04/12/2026 : groupe « Variables des objets (colonnes des tableaux…) » dans la liste (testé).**
-- [ ] **D62** ★★ On ne peut pas désactiver un nœud pour essayer sans lui (il faut le débrancher ou le supprimer).
+- [x] **D62** ★★ On ne peut pas désactiver un nœud pour essayer sans lui (il faut le débrancher ou le supprimer). — FAIT le 04/12/2026 : bouton « Pause » de la fenêtre du nœud : le jeu saute ce nœud.
 - [x] **D63** ★★ Couper un fil : glisser son bout dans le vide ouvre quand même « Et ensuite ? » ; pas de bouton « couper ». — **Corrigé le 04/12/2026 : tirer le fil hors de son entrée et le lâcher dans le vide le coupe (« Fil coupé ») ; testé.**
-- [ ] **D64** ★★ « VALEURS À INSÉRER » absente sur écran étroit (téléphone en portrait), sans rien à la place.
-- [ ] **D65** ★★ « Coller » n'apparaît qu'après une copie, « Copier » seulement dans la barre du mode Choisir : difficiles à trouver.
+- [x] **D64** ★★ « VALEURS À INSÉRER » absente sur écran étroit (téléphone en portrait), sans rien à la place. — FAIT le 04/12/2026 : bouton « ＋ Valeurs » dans l'en-tête de la fenêtre.
+- [x] **D65** ★★ « Coller » n'apparaît qu'après une copie, « Copier » seulement dans la barre du mode Choisir : difficiles à trouver. — FAIT le 04/12/2026 : Copier / Coller toujours visibles (Coller grisé quand vide), scène et Blueprint.
 - [x] **D66** ★★ Aucun moyen de couper tous les sons d'un coup (volume général seulement dans les réglages du joueur des histoires). — **Corrigé le 04/12/2026 : nouveau nœud « Volume général » (0 = muet) ; testé.**
 - [x] **D67** ★★ « Changer le comportement » ne peut pas changer les Commandes, ni passer à « Ascenseur » / « Physique réaliste ». — **Corrigé le 04/12/2026 : + Ascenseur, Physique réaliste et Commandes (joystick, boutons, aucune) ; testé.**
 - [x] **D68** ★★ « Régler le monde physique » n'agit que sur « Physique réaliste » ; le héros de plateforme n'a aucun réglage de gravité. — **Corrigé le 04/12/2026 : la gravité vers le bas vaut aussi pour les héros et objets qui tombent (testé).**

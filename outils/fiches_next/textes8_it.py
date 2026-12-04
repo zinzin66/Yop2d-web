@@ -39,7 +39,7 @@ T8 = {
    ["h2", "Dove regolo la velocità e il salto del mio personaggio?"],
    ["bloc", [["ul", [
     "**In 2D**: tocca il personaggio, poi nell'Ispettore il pulsante **{N:⚙ Comportement de l'objet}**: righe **{N:Vitesse}** e **{N:Hauteur de saut}**.",
-    "**In 3D**: tocca il personaggio. Nell'Ispettore, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** e **{N:Force du saut}**.",
+    "**In 3D**: tocca il personaggio. Nell'Ispettore, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** e **{N:Hauteur de saut}**.",
     "Durante il gioco: nodo **{N:Changer le comportement}**. Vedi anche [Cambiare l'altezza del salto](guide:faire-hauteur-saut)."]]]],
    ["h2", "Dove sono i nodi per salvare la partita?"],
    ["bloc", [["ul", [
@@ -231,7 +231,7 @@ T8 = {
    "Salta solo quando **sta su un suolo**: un oggetto **{N:Sol / mur}**, delle tessere solide…",
    "Se è scelto **{N:Bouton pour sauter}**, solo quel pulsante lo fa saltare. Altrimenti si salta spingendo il joystick **verso l'alto**.",
    "Se **{N:Commandes}** è su **{N:Aucune}**, sono i tuoi nodi a guidarlo: fallo saltare con **{N:Impulsion (saut)}**.",
-   "In 3D: parte **{N:Comportement}** su **{N:Personnage à la 3e personne}**, e **{N:Force du saut}** più grande di 0.",
+   "In 3D: parte **{N:Comportement}** su **{N:Personnage à la 3e personne}**, e **{N:Hauteur de saut}** più grande di 0.",
    "Salto troppo piccolo? Vedi [Cambiare l'altezza del salto](guide:faire-hauteur-saut)."]],
   ["Il mio personaggio resta incastrato nei muri o negli angoli", [
    "La sua zona di contatto è probabilmente troppo grande (capelli, spada, spazio vuoto intorno al disegno).",

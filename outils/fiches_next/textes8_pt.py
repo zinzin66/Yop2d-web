@@ -39,7 +39,7 @@ T8 = {
    ["h2", "Onde ajusto a velocidade e o pulo do meu personagem?"],
    ["bloc", [["ul", [
     "**Em 2D**: toque no personagem e depois, no Inspetor, no botão **{N:⚙ Comportement de l'objet}**: linhas **{N:Vitesse}** e **{N:Hauteur de saut}**.",
-    "**Em 3D**: toque no personagem. No Inspetor, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** e **{N:Force du saut}**.",
+    "**Em 3D**: toque no personagem. No Inspetor, parte **{N:Comportement}**: **{N:Vitesse (mètres par seconde)}** e **{N:Hauteur de saut}**.",
     "Durante o jogo: o nó **{N:Changer le comportement}**. Veja também [Mudar a altura do pulo](guide:faire-hauteur-saut)."]]]],
    ["h2", "Onde ficam os nós para salvar a partida?"],
    ["bloc", [["ul", [
@@ -231,7 +231,7 @@ T8 = {
    "Ele só pula quando está **em cima de um chão**: um objeto **{N:Sol / mur}**, blocos sólidos…",
    "Se **{N:Bouton pour sauter}** estiver escolhido, só esse botão faz ele pular. Se não, ele pula quando você empurra o joystick **para cima**.",
    "Se **{N:Commandes}** estiver em **{N:Aucune}**, são os seus nós que controlam: faça ele pular com **{N:Impulsion (saut)}**.",
-   "Em 3D: parte **{N:Comportement}** em **{N:Personnage à la 3e personne}**, e **{N:Force du saut}** maior que 0.",
+   "Em 3D: parte **{N:Comportement}** em **{N:Personnage à la 3e personne}**, e **{N:Hauteur de saut}** maior que 0.",
    "Pulo pequeno demais? Veja [Mudar a altura do pulo](guide:faire-hauteur-saut)."]],
   ["Meu personagem fica preso nas paredes ou nos cantos", [
    "A zona de contato dele deve estar grande demais (cabelo, espada, espaço vazio em volta do desenho).",
