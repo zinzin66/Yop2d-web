@@ -2,7 +2,7 @@
 T = {}
 T["fr"] = {
  "titre_page": "Questions sur le personnage et les commandes | Yop2D Next",
- "description": "Joystick, bouton d'action, courir, double saut, deux joueurs, manette, personnage en morceaux, portrait qui parle, checkpoint, trampoline : Yop2D Next.",
+ "description": "Joystick, bouton d'action, courir, double saut, deux joueurs, manette, personnage en morceaux, portrait qui parle, checkpoint et trampoline dans Yop2D Next.",
  "h1": "Questions sur le personnage et les commandes",
  "carte": ["Questions sur le personnage", "Joystick, boutons, double saut, manette, checkpoint…"],
  "blocs": [
