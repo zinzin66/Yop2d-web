@@ -1,6 +1,6 @@
 T = {
  "titre_page": "Domande sul 3D | Yop2D Next",
- "description": "Fare un gioco 3D con Yop2D Next: primo gioco, telecamera, cielo, scenario a blocchi, modelli importati e animati, nemici, luci, auto, un gioco più fluido sui telefoni.",
+ "description": "Fare un gioco 3D con Yop2D Next: primo gioco, telecamera, cielo, scenario a blocchi, modelli importati e animati, nemici, luci, auto, gioco più fluido sul telefono.",
  "h1": "Domande sul 3D",
  "carte": ["Domande sul 3D", "Telecamera, cielo, modelli, nemici, auto…"],
  "blocs": [
