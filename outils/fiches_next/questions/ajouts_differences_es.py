@@ -19,7 +19,7 @@ T = {
     "**{N:Glisser vers}**: lo lleva **con suavidad** a X, Y, durante el tiempo elegido; los nodos siguientes no esperan. Por ejemplo: un menú que entra deslizándose en la pantalla. Estos dos atraviesan las paredes.",
     "**{N:Pousser objet}**: lo mueve **un pasito** (X e Y se suman a su posición); un personaje se para contra las paredes. Repítelo (**{N:Maintenu sur Objet}**, **{N:À chaque image}**) para avanzar. Por ejemplo: una flecha en pantalla que mueve al héroe.",
     "**{N:Pousser selon un angle}**: le da un **empujón** en una dirección (0 = derecha, 90 = abajo, 180 = izquierda, 270 = arriba); sigue moviéndose solo. Por ejemplo: un muelle que lanza al jugador en diagonal.",
-    "**{N:Pousser (force physique)}**: solo para un objeto **{N:Physique réaliste}**: una fuerza de verdad. «Un golpe» = un empujón al instante (una patada); «Empuje continuo» = para repetir en cada imagen (cohete, viento)."]]]],
+    "**{N:Pousser (force physique)}**: solo para un objeto **{N:Physique réaliste}**: una fuerza de verdad. «Un golpe» = un empujón al instante (una patada); «Empuje continuo» = para repetir en cada fotograma (cohete, viento)."]]]],
   ["h2", "¿{N:Arrêter l'objet}, {N:Stopper les mouvements} o {N:Arrêter le mouvement}?", "arreter-stopper"],
   ["bloc", [["ul", [
     "**{N:Arrêter l'objet}**: corta de golpe su velocidad y sus empujones, y también **{N:Avancer en continu}**, **{N:Poursuivre un objet}** y **{N:Fuir un objet}**. Por ejemplo: un enemigo congelado por un hechizo de hielo.",

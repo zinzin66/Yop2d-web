@@ -6,7 +6,7 @@ T = {
     "在 **{N:Jouer l'animation}** 里，选好 **{N:Animation}**。不然，Yop2D 会在屏幕下方写：**{N:« Jouer l'animation » : aucune animation choisie.}** 动画被删掉或改了名字，会显示 **{N:Animation introuvable :}**",
     "它**只播放一次**，然后停在最后一张图上：把 **循环（是 / 否）** 设为 **是**（走路、火焰……）。",
     "两个节点**每一帧都各自开始一个不同的动画**，会让动画一直回到第一张图：只在动作改变的时候开始一次。也看看 **{N:①  Sur quoi ?}**：节点要对准正确的对象。",
-    "有行为的角色（平台、巡逻……）会按照动画的名字自己换动画（**{N:Animations automatiques}**）。你的动画在播放时优先。请看 [跟着动作变的动画](guide:faire-animations)。",
+    "有行为的角色（平台、巡逻……）会按照动画的名字自己换动画（**{N:Animations automatiques}**）。你的动画在播放时优先。请看 [根据动作切换动画](guide:faire-animations)。",
     "导入的 3D 模型：用 **{N:Jouer une animation du modèle (3D)}**。"]]]],
   ["h2", "我的音乐停不下来、重新开始或者播放了两次", "musique-ne-s-arrete-pas"],
   ["bloc", [["ul", [
@@ -27,7 +27,7 @@ T = {
     '你把一个**词**写成了值吗（在 **{N:Modifier Variable}** 里）？如果这个词也是一个变量的名字、一个对象的名字，或者 Yop2D 认识的词（比如 `jeu`），Yop2D 会**计算**它，而不是保留这个词。把文字放在引号里：`"fini"`。',
     "**{N:Nombre entier}** 变量会取整：2.5 会变成 3。要保留小数，选 **{N:Nombre à virgule}**（在 **{N:VARIABLES DU JEU}** 里点这个变量）。",
     "数字变量放不下一个词：它会保持 0，Yop2D 会在屏幕下方告诉你。名字或消息，请选 **{N:Texte}**。",
-    "游戏变量和对象的变量名字一样？对准对象的节点会改对象的那个。请看 [有什么区别……？](guide:differences) 里的“游戏变量还是对象的变量？”。",
+    "游戏变量和对象的变量名字一样？对准对象的节点会改对象的那个。请看 [……有什么不同？](guide:differences) 里的“游戏变量还是对象的变量？”。",
     "要在游戏中看它的值：用 **{N:Noter dans le journal (pour déboguer)}**，然后 **{N:Menu}** → **{N:Journal}**。"]]]],
   ["h2", "我的敌人掉进了空中", "ennemi-tombe-dans-le-vide"],
   ["bloc", [["ul", [
@@ -35,7 +35,7 @@ T = {
     "它在 **{N:Sol / mur}** 对象上找边缘：把它放在有这个行为的平台上。",
     "一开始就把它**放在地面上**：在空中时，它要落地后才开始走。",
     "用节点移动的敌人（**{N:Avancer en continu}**、**{N:Pousser objet}**、**{N:Glisser vers}**……）不会看脚下有没有空：它会掉下去。节点比行为优先。",
-    "怎么做：[来回走的敌人](guide:faire-patrouille)。"]]]],
+    "怎么做：[来回走动的敌人](guide:faire-patrouille)。"]]]],
   ["h2", "在别的手机上，我的对象位置不一样", "autre-telephone"],
   ["bloc", [["ul", [
     "屏幕的形状不都一样。打开 **{N:Menu}** → **{N:Réglages du jeu}** → **{N:Adapter à l'écran du joueur}**。",
@@ -93,7 +93,7 @@ T = {
     "Android 会让你**允许**打开这个文件的应用（文件、Chrome……）**安装应用**：同意就好，不是从 Google Play 来的游戏都会这样。Play Protect 也可能提醒你：选择仍然安装。",
     "更新被拒绝了？已经装好的游戏可能是在**另一台平板**上做的，或者是在重新安装 Yop2D 之前做的：每台设备给游戏签名的方式都不一样。先卸载旧的游戏（它的存档会丢失）。",
     "更新时，**{N:Numéro de version du jeu}** 绝不能比已安装的游戏小：每个新版本都把它调大（1.1、1.2……）。",
-    "怎么做：[制作 APK](guide:faire-apk)。"]]]],
+    "怎么做：[生成 APK](guide:faire-apk)。"]]]],
   ["h2", "我的网页游戏没有声音", "jeu-web-sans-son"],
   ["bloc", [["ul", [
     "浏览器会**等玩家点了屏幕**之后才播放声音。一开始就在 **{N:Au Démarrage}** 里开始的音乐，可能一直没声音。",

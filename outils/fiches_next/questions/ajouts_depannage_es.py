@@ -5,7 +5,7 @@ T = {
   ["bloc", [["ul", [
     "En **{N:Jouer l'animation}**, elige la **{N:Animation}**. Si no, Yop2D escribe abajo de la pantalla: **{N:« Jouer l'animation » : aucune animation choisie.}** Una animación borrada o con otro nombre da **{N:Animation introuvable :}**",
     "Se reproduce **una sola vez** y luego se queda en su última imagen: pon **En bucle (sí / no)** en **sí** (para caminar, una llama…).",
-    "Dos nodos que lanzan cada uno **una animación distinta en cada imagen** la hacen volver sin parar a su primera imagen: lánzala una vez, cuando cambia el movimiento. Mira también **{N:①  Sur quoi ?}**: el nodo debe apuntar al objeto correcto.",
+    "Dos nodos que lanzan cada uno **una animación distinta en cada fotograma** la hacen volver sin parar a su primera imagen: lánzala una vez, cuando cambia el movimiento. Mira también **{N:①  Sur quoi ?}**: el nodo debe apuntar al objeto correcto.",
     "Un personaje con un comportamiento (plataformas, patrulla…) cambia de animación solo, según sus nombres (**{N:Animations automatiques}**). Tu animación va primero mientras se reproduce. Mira [La animación según el movimiento](guide:faire-animations).",
     "Para un modelo 3D importado: **{N:Jouer une animation du modèle (3D)}**."]]]],
   ["h2", "Mi música no para, vuelve a empezar o suena dos veces", "musique-ne-s-arrete-pas"],

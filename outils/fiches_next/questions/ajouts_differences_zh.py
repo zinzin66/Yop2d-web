@@ -60,7 +60,7 @@ T = {
   ["bloc", [["ul", [
     "**{N:Sauvegarder l'état}**：游戏中的一个**检查点**。它把场景里的对象和游戏变量记在内存里；**{N:Restaurer l'état}** 会把一切恢复成那一刻的样子。一次只有一个检查点，关掉游戏就全没了。例如：关卡中间的旗子。",
     "**{N:Sauvegarder les variables dans un fichier}**：把变量写**在手机上**：玩家再次打开游戏时，它们还在。**{N:Charger les variables depuis un fichier}** 会把它们取回来。对象的位置不会保留。例如：最高分、到达的关卡。",
-    "怎么做：[保存分数（存档）](guide:faire-sauvegarde)。"]]]],
+    "怎么做：[保留分数（存档）](guide:faire-sauvegarde)。"]]]],
   ["h2", "{N:Tombe et rebondit} 还是 {N:Physique réaliste}？", "tombe-physique-realiste"],
   ["bloc", [["ul", [
     "**{N:Tombe et rebondit}**（在 **{N:⚙ Comportement de l'objet}** 里）：简单又轻巧。对象直直地往下掉，弹得高一点或低一点（**{N:Rebond}**、**{N:Gravité}**），落在 **{N:Sol / mur}** 对象上停下。它不会转，也不会滚。例如：掉下来的水果、弹跳的金币。",
