@@ -463,3 +463,8 @@ les fichiers locaux, puis envoyer des captures à l'utilisateur.
   = ancre `#identifiant`. Page « Comment faire ? » : cartes des pages de questions (PAGES_Q) + CHAQUE question en carte cachée, visible
   dès qu'on cherche un mot ou qu'on touche un thème ; 5 thèmes ajoutés (Nœuds, Images, Physique, 3D, Puzzles). Défauts de Next vus en
   vérifiant : fin de PROPOSITION_FICHES.md.
+- 06/12/2026 : FICHE « faire-bord-a-bord » (« Comment coller deux images bord à bord ? », 10 langues ; demande Discord : deux morceaux de route
+  posés au doigt se chevauchaient, l'un étiré, l'utilisateur croyait à un bug) par `outils/fiches_next/construire10.py` (autonome, noms par
+  `{N:…}` / noms_next.py) : même Taille (ou Choisir → Dupliquer), Position = coin haut gauche donc X2 = X1 + largeur, ou Vue → Grille aimantée
+  (largeur multiple de la Taille de la grille), dépannage (image étirée, Devant / derrière (Z), chaîne Garder les proportions). Thème « objets ».
+  RÈGLE : une nouvelle fiche se met TOUT À LA FIN de GUIDES, APRÈS `+ PAGES_QUESTIONS` (sinon tous les aide/guides/*.json sont renumérotés).
