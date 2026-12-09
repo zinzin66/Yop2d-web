@@ -41,9 +41,10 @@ T = {
     "Knoten **{N:Limites de la caméra}**, direkt nach **{N:Fixer la caméra}**: Die Kamera folgt dem Helden, zeigt aber nie die leere Fläche hinter den Rändern.",
     "Schreib die Ränder deines Levels in Pixeln: **Minimales X** 0 (der linke Rand), **Maximales X** = die Breite des Levels (ein Bildschirm im Querformat ist 1920 Pixel breit: ein Level aus 3 Bildschirmen = 5760), dann **Minimales Y** und **Maximales Y** genauso.",
     "Alles auf 0 = keine Grenzen mehr. Sieh dir [Eine Kamera, die dem Helden folgt](guide:faire-camera) an."]]]],
-  ["h2", "Wie zoome ich während des Spiels?", "zoomer"],
+  ["h2", "Wie zoome ich während des Spiels heran oder heraus?", "zoomer"],
   ["bloc", [["ul", [
     "Knoten **{N:Zoomer l'écran}**: **Zoom** 150 = anderthalbmal so groß, 100 = wieder normal. Der Zoom ist sanft, über die Dauer, die du wählst.",
+    "**Mehr von der Szene sehen (herauszoomen)**: Schreib einen **Zoom** kleiner als 100. 50 = man sieht doppelt so viel von der Szene; das Minimum ist 30. Schreib keine negative Zahl (-50): sie bewirkt nichts. Das geht auch, wenn die Kamera dem Helden mit **{N:Fixer la caméra}** folgt.",
     "Einstellung **Richtung**: die Mitte, das Gesicht, links, rechts, oben oder unten.",
     "Die Knöpfe und Texte des HUD werden nicht größer."]]]],
   ["h2", "Wie scrolle ich die Kamera mit dem Finger, wie auf einer Karte?", "camera-doigt"],

@@ -43,9 +43,10 @@ T["fr"] = {
     "Nœud **{N:Limites de la caméra}**, juste après **{N:Fixer la caméra}** : la caméra suit le héros mais ne montre jamais le vide au-delà des bords.",
     "Écris les bords de ton niveau en pixels : **X minimum** 0 (le bord gauche), **X maximum** = la largeur du niveau (un écran paysage fait 1920 pixels de large : un niveau de 3 écrans = 5760), puis **Y minimum** et **Y maximum** de la même façon.",
     "Tout à 0 = plus de limites. Voir [Une caméra qui suit le héros](guide:faire-camera)."]]]],
-  ["h2", "Comment zoomer pendant le jeu ?", "zoomer"],
+  ["h2", "Comment zoomer ou voir plus large pendant le jeu ?", "zoomer"],
   ["bloc", [["ul", [
     "Nœud **{N:Zoomer l'écran}** : **Zoom** 150 = une fois et demie plus gros, 100 = revenir à la normale. Le zoom se fait en douceur, pendant la durée choisie.",
+    "**Voir plus large (dézoomer)** : écris un **Zoom** plus petit que 100. 50 = on voit deux fois plus de scène ; le minimum est 30. N'écris pas de nombre négatif (-50) : il ne fait rien. Ça marche aussi quand la caméra suit le héros avec **{N:Fixer la caméra}**.",
     "Réglage **Vers** : le centre, le visage, la gauche, la droite, le haut ou le bas.",
     "Les boutons et les textes du HUD ne grossissent pas."]]]],
   ["h2", "Comment faire défiler la caméra au doigt, comme sur une carte ?", "camera-doigt"],
@@ -109,9 +110,10 @@ T["en"] = {
     "**{N:Limites de la caméra}** node, right after **{N:Fixer la caméra}**: the camera follows the hero but never shows the empty space past the edges.",
     "Write the edges of your level in pixels: **Minimum X** 0 (the left edge), **Maximum X** = the width of the level (a landscape screen is 1920 pixels wide: a level of 3 screens = 5760), then **Minimum Y** and **Maximum Y** the same way.",
     "All at 0 = no more limits. See [A camera that follows the hero](guide:faire-camera)."]]]],
-  ["h2", "How do I zoom during the game?", "zoomer"],
+  ["h2", "How do I zoom in or out during the game?", "zoomer"],
   ["bloc", [["ul", [
     "**{N:Zoomer l'écran}** node: **Zoom** 150 = one and a half times bigger, 100 = back to normal. The zoom is smooth, over the duration you choose.",
+    "**See more of the scene (zoom out)**: write a **Zoom** smaller than 100. 50 = you see twice as much of the scene; the minimum is 30. Don't write a negative number (-50): it does nothing. It also works when the camera follows the hero with **{N:Fixer la caméra}**.",
     "**Towards** setting: the center, the face, the left, the right, the top or the bottom.",
     "The buttons and texts of the HUD don't get bigger."]]]],
   ["h2", "How do I scroll the camera with a finger, like on a map?", "camera-doigt"],

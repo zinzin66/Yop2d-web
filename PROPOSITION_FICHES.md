@@ -327,7 +327,7 @@ défilement, inventaire…), la **physique**, le **tour par tour**, et les **dif
 | F-5 | Comment faire un cycle jour / nuit ? | « Cycle jour et nuit ». | M | Faire | 2 |
 | F-6 | Comment faire une traînée derrière un objet ? | « Traînée derrière l'objet ». | D | Faire | 3 |
 | F-7 | Comment empêcher la caméra de sortir du niveau ? | « Limites de la caméra ». | M | Faire | 1 |
-| F-8 | Comment zoomer pendant le jeu ? | « Zoomer l'écran ». | D | Faire | 2 |
+| F-8 | Comment zoomer ou voir plus large pendant le jeu ? | « Zoomer l'écran ». | D | Faire | 2 |
 | F-9 | Comment faire défiler la caméra au doigt (carte) ? | « Faire défiler la caméra au doigt ». | M | Faire | 2 |
 | F-10 | À quoi sert « Élasticité de la caméra » ? | La caméra suit le héros en douceur au lieu d'être collée à lui. | M | Sert | 3 |
 | F-11 | Comment faire une décharge électrique ? | « Électrocution ». | D | Faire | 3 |

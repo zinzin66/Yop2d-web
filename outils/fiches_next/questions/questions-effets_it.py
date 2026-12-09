@@ -41,9 +41,10 @@ T = {
     "Nodo **{N:Limites de la caméra}**, subito dopo **{N:Fixer la caméra}**: la telecamera segue l'eroe ma non mostra mai lo spazio vuoto oltre i bordi.",
     "Scrivi i bordi del tuo livello in pixel: **X minimo** 0 (il bordo sinistro), **X massimo** = la larghezza del livello (uno schermo orizzontale è largo 1920 pixel: un livello di 3 schermi = 5760), poi **Y minimo** e **Y massimo** allo stesso modo.",
     "Tutto a 0 = niente più limiti. Guarda [Una telecamera che segue l'eroe](guide:faire-camera)."]]]],
-  ["h2", "Come faccio lo zoom durante il gioco?", "zoomer"],
+  ["h2", "Come avvicino o allontano la vista durante il gioco?", "zoomer"],
   ["bloc", [["ul", [
     "Nodo **{N:Zoomer l'écran}**: **Zoom** 150 = una volta e mezza più grande, 100 = di nuovo normale. Lo zoom è dolce, nella durata che scegli.",
+    "**Vedere più scena (allontanare)**: scrivi uno **Zoom** più piccolo di 100. 50 = si vede il doppio della scena; il minimo è 30. Non scrivere un numero negativo (-50): non fa niente. Funziona anche quando la camera segue l'eroe con **{N:Fixer la caméra}**.",
     "Impostazione **Verso**: il centro, il viso, la sinistra, la destra, l'alto o il basso.",
     "I pulsanti e i testi dell'HUD non diventano più grandi."]]]],
   ["h2", "Come faccio scorrere la telecamera col dito, come su una mappa?", "camera-doigt"],
