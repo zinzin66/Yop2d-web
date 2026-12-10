@@ -348,6 +348,7 @@ les fichiers locaux, puis envoyer des captures à l'utilisateur.
   PAS RELUES). Site : ACCUEIL seulement (`outils/accueil/fa.json`, `id.json` ; pages `fa/`, `id/` ; RTL / PAGES_EN de generer_accueil.py,
   `page_guides()` et `cartes_guides()` renvoient vers l'anglais ; « in » du navigateur = « id » ; sitemap). Guides, nœuds, exemples : en anglais.
   Phrase « bientôt dans Yop2D Next » ajoutée à `langues_interface` des 2 langues (l'appli actuelle n'a pas ces langues).
+- 03/12/2026 : LISTE DE SORTIE DE YOP2D NEXT SUR GOOGLE PLAY en tête de `SORTIE.md` (6 étapes : Next prêt, identité de l'appli, test fermé, fiche, déploiement progressif, site ; décisions à prendre). La partie « ancien moteur » de `SORTIE.md` est gardée pour mémoire.
 
 ## Moteurs de recherche
 - Google Search Console : propriété `https://zinzin66.github.io/Yop2d-web/`, fichiers
