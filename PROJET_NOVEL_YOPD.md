@@ -1,0 +1,84 @@
+# Projet : mode « Novel » de YopD (histoires à choix, façon visual novel)
+
+Idée discutée le 11/12/2026 avec l'utilisateur. **EN ATTENTE** : on commence quand les choses urgentes seront finies.
+Rien n'est encore construit dans YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`).
+
+Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
+(4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
+
+## Pourquoi
+
+- Dans Yop2D, on a ajouté beaucoup de fonctions visual novel très vite (Dire une phrase, Poser un choix, Changer le décor,
+  Amitié, écran titre, galerie…). Résultat : **le menu était devenu très chargé**.
+- Ren'Py est puissant mais il faut écrire un script : ce n'est pas visuel.
+- Pour le joueur, un visual novel est **une suite d'images avec du texte**. L'outil de création doit ressembler à ça :
+  on fabrique l'histoire comme une **bande dessinée**, pas avec des listes de menus.
+
+## Ce qui existe ailleurs (sources d'inspiration)
+
+- **Ren'Py** : on écrit un texte façon pièce de théâtre. Très puissant, pas visuel.
+- **TyranoBuilder**, **Visual Novel Maker** : une liste de commandes qu'on empile. Plus simple, mais toujours une liste.
+- **Twine** : l'histoire est une **carte** de cases reliées par des flèches (un choix = des flèches). Très apprécié.
+- **Applis de storyboard / bande dessinée** : une suite de **vignettes**, comme une pellicule de film.
+
+## Ce qu'on a décidé (idée validée par l'utilisateur : « J'aime beaucoup »)
+
+### Au démarrage
+Le menu de création de projet propose **3 choix : 2D, 3D, Novel**.
+
+### 3 niveaux, un écran par niveau
+1. **La carte de l'histoire** (vue façon nœuds, comme Twine)
+   - Une carte = un **moment** de l'histoire (« Rencontre au parc », « Dispute à l'école »), PAS une seule image :
+     sinon une histoire de 10 minutes (~150 phrases) ferait 150 cartes illisibles. Une histoire entière = 10 à 30 cartes.
+   - Les flèches ne partent que d'un **choix** (flèches orange, une par bouton) ou vers une **fin**.
+   - Condition (ex. « il faut 3 cœurs d'amitié ») = petit cadenas posé sur la flèche.
+   - Boutons de la carte choisie : Ouvrir, **Copier pour faire la suite**, Ajouter un choix, Renommer.
+   - Cartes spéciales : Écran titre (Départ), FIN.
+2. **La suite d'images d'un moment** (la « pellicule »)
+   - Une vignette = ce que le joueur verra : décor + personnages + bulle de texte. Une image par phrase.
+   - Un **« + » entre deux vignettes copie celle de gauche** : on ne change ensuite que ce qui bouge.
+   - Une petite étiquette sous la vignette dit ce qui change : « Décor : parc », « Léo arrive », « Musique : douce », « Expression ».
+   - La dernière vignette peut être un **choix** (2 ou 3 boutons).
+   - Bouton **▶ Jouer d'ici** sur n'importe quelle image.
+   - Mode **« Écrire »** (pour ceux qui préfèrent taper) : une ligne par image, façon pièce de théâtre (« Hana : Bonjour ! ») ;
+     les deux vues montrent toujours la même histoire.
+3. **Une image en grand** = l'éditeur de scène, **le même que pour la 2D mais allégé** en mode Novel
+   - Seulement 5 outils : **Décor, Personnages, Texte, Son, Choix**.
+   - On fait glisser un personnage au doigt ; on le touche → 4 visages au-dessus de lui (Content, Surpris, Gêné, Triste) :
+     on choisit l'expression en image, jamais dans une liste de noms de fichiers.
+   - On écrit la phrase directement dans la bulle.
+   - Pas de physique, pas de comportements, pas de Blueprint à l'écran. Réglages rares dans **« Plus… »**
+     (effets d'écran, voix, attendre, et en dernier « Blueprint de ce moment (avancé) »).
+
+### Navigation
+- Idée : **zoomer avec deux doigts** pour passer d'un niveau à l'autre (carte → pellicule → image), pincer pour ressortir.
+  Dans la maquette, remplacé par des boutons (« Ouvrir », « ◀ Carte », « ◀ Images ») : garder aussi les boutons.
+
+### Leçon de Yop2D (pour ne pas surcharger)
+- Un écran = un niveau.
+- Les options n'apparaissent que sur ce qu'on a touché ; le reste dans « Plus… ».
+- Les nœuds peuvent exister derrière, mais un débutant ne doit jamais en avoir besoin.
+
+### Bonus à prévoir dès le départ (pas tout de suite)
+- Une carte « mini-jeu 2D » au milieu de l'histoire (énigme, combat…) : on part dans une vraie scène 2D puis on revient.
+
+## Plan de construction (gros chantier, découpé en morceaux utilisables)
+
+1. **Le lecteur d'histoire** (invisible, le cœur) : jouer décor, personnages, bulle, avancer au toucher, boutons de choix.
+   Testable avec une petite histoire écrite à la main.
+2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt).
+3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
+4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
+5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre, sauvegardes, galerie, voix.
+6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
+
+Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
+
+## Avant de commencer (prochaine étape)
+
+- Lire le dépôt privé `zinzin66/yopd` (à ajouter à la session) pour voir ce qui peut servir (affichage d'images, de texte,
+  boutons, sauvegarde…) et écrire un plan précis, morceau par morceau, avec une idée du temps.
+- L'utilisateur a parlé d'un outil sous licence CC0 « pour faire du Ren'Py » repéré dans une liste de projets libres :
+  retrouver lequel et voir ce qu'on peut garder (lecture de l'histoire, sauvegarde) en mettant notre interface par-dessus.
+- À vérifier : combien de langues pour les textes de YopD (Yop2D Next en a 12). Tout ce qui est fabriqué pour YopD
+  peut aller dans `yopd/` de ce dépôt public (décision de l'utilisateur du 09/12/2026).
