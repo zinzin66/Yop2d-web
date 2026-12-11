@@ -103,3 +103,26 @@ Ce qu'on peut en faire (idées, à décider ensuite) :
    (sans passer par inklecate). Plus de travail au départ, mais on profite d'un lecteur déjà solide et testé.
 3. **Importer des histoires ink** écrites sur ordinateur (Inky) : bonus pour les auteurs qui connaissent déjà ink.
 Recommandation provisoire : commencer par 1 (notre format simple, pensé pour l'éditeur en images) et garder 3 pour plus tard.
+
+## DÉCISION DU 11/12/2026 : NOTRE PROPRE FORMAT D'HISTOIRE (pas inkcpp)
+
+Décision de l'utilisateur : on crée **notre propre format**, comme dans Yop2D. inkcpp n'est **pas** utilisé dans YopD ;
+ink sert seulement de **source d'idées** (façon de faire les conditions, les variables, les sauvegardes).
+
+Pourquoi :
+- Le gros du travail (l'éditeur en images : carte, pellicule, image en grand) est le même dans les deux cas.
+- ink ne connaît que du texte et des choix : décors, personnages (place, visage) et musique seraient à cacher dans des
+  étiquettes, donc une bonne partie du lecteur serait à écrire quand même.
+- Avec inkcpp il faudrait en plus un convertisseur (l'outil d'inkle ne marche pas sur tablette), le faire marcher sur
+  Android (non cité par le projet), suivre ses mises à jour et citer sa licence.
+- Notre format = exactement ce que montre l'éditeur, sans traduction ; on l'a déjà fait dans Yop2D (Dire une phrase,
+  Poser un choix, Amitié, sauvegardes).
+
+Forme prévue du format (à préciser au moment de construire) :
+- une histoire = une liste de **moments** (+ écran titre, fins) ;
+- un moment = une liste d'**images** ;
+- une image = décor, personnages (lesquels, place, visage), qui parle, la phrase, musique / bruitage, effets ;
+- un **choix** = une liste de boutons ; chaque bouton envoie vers un moment, avec en option un cadenas (ex. « 3 cœurs ») ;
+- variables de l'histoire (cœurs d'amitié, objets trouvés) et sauvegardes.
+
+Plus tard, seulement si des auteurs le demandent : un bouton « importer une histoire ink » (écrite sur ordinateur avec Inky).
