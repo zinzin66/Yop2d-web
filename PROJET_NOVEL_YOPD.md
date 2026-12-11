@@ -78,7 +78,28 @@ Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → 
 
 - Lire le dépôt privé `zinzin66/yopd` (à ajouter à la session) pour voir ce qui peut servir (affichage d'images, de texte,
   boutons, sauvegarde…) et écrire un plan précis, morceau par morceau, avec une idée du temps.
-- L'utilisateur a parlé d'un outil sous licence CC0 « pour faire du Ren'Py » repéré dans une liste de projets libres :
-  retrouver lequel et voir ce qu'on peut garder (lecture de l'histoire, sauvegarde) en mettant notre interface par-dessus.
+- Outil repéré par l'utilisateur : **inkcpp** (https://jbenda.github.io/inkcpp/html/pages.html , code : https://github.com/JBenda/inkcpp).
+  Voir la section « inkcpp » plus bas.
 - À vérifier : combien de langues pour les textes de YopD (Yop2D Next en a 12). Tout ce qui est fabriqué pour YopD
   peut aller dans `yopd/` de ce dépôt public (décision de l'utilisateur du 09/12/2026).
+
+## inkcpp (outil repéré par l'utilisateur, 11/12/2026)
+
+Lu sur la page GitHub du projet (le site jbenda.github.io ne s'ouvrait pas depuis la session) :
+- C'est un **lecteur d'histoires « ink »** écrit en C++ (comme Urho3D, donc il peut s'intégrer à YopD).
+  **ink** = langage d'écriture d'histoires à choix créé par le studio inkle (utilisé dans 80 Days, Heaven's Vault).
+- Licence : **MIT** (libre, on peut l'utiliser dans un logiciel fermé et gratuit ; il faut garder sa mention de licence
+  dans l'appli, par exemple dans « À propos »). Ce n'est pas du CC0. À relire dans LICENSE.txt avant de l'utiliser.
+- Il sait : les choix, les variables partagées, « toutes les fonctions d'ink 1.1 », des photos de l'état de l'histoire
+  (« snapshots ») qui peuvent servir de sauvegarde.
+- **Limite importante** : il ne lit pas directement le texte ink écrit à la main. Il faut d'abord le transformer avec
+  l'outil d'inkle (inklecate, programme pour ordinateur), puis avec le petit convertisseur d'inkcpp. Pas possible
+  tel quel sur une tablette Android. Android n'est pas cité dans sa page (Windows, Mac, Linux).
+
+Ce qu'on peut en faire (idées, à décider ensuite) :
+1. **S'en servir comme modèle** pour notre propre lecteur (morceau 1 du plan) : sa façon de ranger une histoire
+   (morceaux, choix, conditions, variables) correspond à nos « moments » et « images ».
+2. **L'utiliser vraiment comme lecteur** : notre éditeur visuel fabriquerait directement le fichier que lit inkcpp
+   (sans passer par inklecate). Plus de travail au départ, mais on profite d'un lecteur déjà solide et testé.
+3. **Importer des histoires ink** écrites sur ordinateur (Inky) : bonus pour les auteurs qui connaissent déjà ink.
+Recommandation provisoire : commencer par 1 (notre format simple, pensé pour l'éditeur en images) et garder 3 pour plus tard.
