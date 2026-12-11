@@ -120,6 +120,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   10/12/2026 : 44 projets ; 7 exemples passés en version 2 (plus aucune formule tapée, tout en nœuds verts : feu_artifice,
   pluie_asteroides, bestiaire, cartes_postales, sous_marin ; bivouac et arc_en_ciel demandent l'essai 136). Fabriqués par
   `outils_essai/exemples/creer_exemples.py` de YopD (`exemples_en_ligne/projets_en_plus.json` = les entrées à recopier ici).
+  11/12/2026 : 45 projets : + « Le menu du jeu » (menu_jeu, essai_min 142 : tous les éléments d'interface dans un menu à 3 onglets, aucune formule).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
