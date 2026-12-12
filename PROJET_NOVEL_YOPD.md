@@ -62,6 +62,20 @@ Le menu de création de projet propose **3 choix : 2D, 3D, Novel**.
 ### Bonus à prévoir dès le départ (pas tout de suite)
 - Une carte « mini-jeu 2D » au milieu de l'histoire (énigme, combat…) : on part dans une vraie scène 2D puis on revient.
 
+### Demandes d'un utilisateur russophone (Discord, 12/12/2026) : à prévoir dès le format et le lecteur
+Il trouve l'interface « très simple, et c'est très bien », mais 4 choses comptent pour lui. Réponse donnée (par l'utilisateur, texte
+préparé par Claude) : « le mode Novel n'est qu'un projet ; oui pour les 4, on en tiendra compte ». Il faut donc les prévoir :
+1. **Effets de fond** (feu, eau, poussière, vent…) dans une image : réutiliser les particules 2D de YopD (Feu, Fumée, Étincelles, Magie,
+   Pluie, Neige, Bulles, Traînée ; salves Explosion, Confettis, Poussière, Étoiles). Eau, vent, poussière qui vole : avec l'éditeur de
+   particules prévu (`OUTILS_LIBRES.md` de YopD, point 1). Dans l'éditeur : un 6e outil « Effets » ou une entrée de « Plus… ».
+2. **Objets cliquables dans l'image** (toucher une porte, un objet → avancer, ouvrir un secret, aller vers un autre moment) : YopD a déjà
+   « Au clic sur un objet » et les éléments d'interface (boutons, boutons avec texte, interrupteurs, cases, curseurs). Dans le format :
+   une zone ou un objet touchable dans une image, qui fait comme un bouton de choix (flèche vers un moment sur la carte).
+3. **Menu principal personnalisé** : l'écran titre = une vraie scène qu'on décore (fond, boutons, musique, effets), pas un écran figé ;
+   Blueprint accessible pour aller plus loin.
+4. **Éléments par-dessus l'écran et la fenêtre de dialogue** (images, boutons, effets) : comme le HUD de YopD (« Fixé à l'écran »).
+   Prévoir dans le format un « dessus » de l'image (ou du moment entier) placé AU-DESSUS de la bulle de dialogue.
+
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
 1. **Le lecteur d'histoire** (invisible, le cœur) : jouer décor, personnages, bulle, avancer au toucher, boutons de choix.
@@ -69,7 +83,8 @@ Le menu de création de projet propose **3 choix : 2D, 3D, Novel**.
 2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt).
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
-5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre, sauvegardes, galerie, voix.
+5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
+   + les 4 demandes ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue).
 6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
