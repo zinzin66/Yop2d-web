@@ -338,7 +338,10 @@ L'utilisateur : « Continue avec les effets et transitions ».
 - L'aperçu montre la couleur, et un cadre blanc pour ce qui restera à l'écran avec un zoom. La bande d'images écrit « Flash »,
   « Couleur », « Zoom » sous la vignette. L'apparition se voit en jouant (« ▶ Jouer d'ici ») ; elle ne se rejoue pas avec « ◀ »
   ni pendant « ▶▶ ».
-- Limites : pas encore d'effets de fond (pluie, neige, feu…) ni de couches dessous / dessus des personnages (les 2 pas suivants) ;
+- **Ambiance** (ajoutée ensuite : « Continue avec les effets de fond ») : 4e rangée du même outil : **Pluie, Neige, Feu, Fumée,
+  Magie** (lucioles). Elle dure d'image en image comme la couleur, et continue sans recommencer quand l'image suivante la garde.
+  L'aperçu en montre un dessin immobile ; les vraies particules bougent en jouant.
+- Limites : pas encore de couches dessous / dessus des personnages (l'ambiance est toujours devant) ; une seule ambiance à la fois ;
   on ne règle ni la durée ni la force ; l'écran part du noir sans fermer d'abord l'image d'avant ; le zoom ne vise pas un
   personnage choisi.
 
