@@ -116,7 +116,9 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt). **FAIT le 12/12/2026** (`NovelEditeurYop.inl` de YopD),
    voir « Ce qui a changé en construisant le morceau 2 » ci-dessous.
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
-4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
+4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel. **FAIT le 12/12/2026, AVANT le morceau 3**
+   (demande de l'utilisateur : « commence par la carte » ; `NovelCarteYop.inl` de YopD), voir « Ce qui a changé en construisant
+   le morceau 4 » ci-dessous. À essayer sur tablette dans l'essai 155 (pas encore fabriqué).
 5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
    + à peser : les 9 avis d'utilisateurs ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
    dialogue en image + texte réglable, effets au-dessus / en dessous des personnages, sauvegardes toutes faites, liste des succès, caméra image par image).
@@ -124,7 +126,8 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
 L'utilisateur attend surtout **la carte** (les vignettes reliées par des flèches, pour suivre l'histoire et la créer) : quand on
-annonce la suite, toujours rappeler où elle est dans le plan. Ordre des morceaux 3 et 4 : à confirmer avec lui.
+annonce la suite, toujours rappeler où elle est dans le plan. Ordre décidé le 12/12/2026 : la carte (4) d'abord, puis la suite
+d'images (3), les finitions (5), le choix Novel au démarrage (6).
 
 ### Ce qui a changé en construisant le morceau 2 (12/12/2026) : essayé dans l'essai 154
 L'écran est celui de la maquette (5 outils Décor, Personnages, Texte, Son, Choix ; aperçu de l'image ; « ▶ Jouer d'ici » ; « Plus… »).
@@ -146,6 +149,34 @@ Ce qui diffère de la maquette, et pourquoi :
   le moment, Supprimer l'histoire (2 touchers). Effets, voix, « attendre » et « Blueprint de ce moment » : pas encore.
 - **« ↩ Annuler »** (30 pas) : ajouté, la maquette ne l'avait pas.
 - **Fiche d'un personnage** (bouton « Fiche ») : nom, couleur du nom (8 couleurs), ses visages (ajouter, renommer, enlever).
+
+### Ce qui a changé en construisant le morceau 4 (12/12/2026) : la carte, à essayer dans l'essai 155
+L'onglet « Histoire » s'ouvre maintenant sur **la carte** : une vignette par moment (son décor et ses personnages en petit, son nom,
+« Images : 3 »), reliées par des flèches. L'image en grand (morceau 2) s'ouvre depuis la carte et on y revient par « ◀ Carte ».
+Ce qui a été décidé en la construisant :
+- **Les gestes** : toucher une carte = la choisir (son panneau s'ouvre en bas) ; la toucher encore, ou « Ouvrir » = entrer dans le moment ;
+  glisser une carte = la déplacer ; glisser le fond = promener la vue ; « − » / « + » = 4 tailles ; « Tout voir ».
+- **Les cartes se posent sur des cases** (une grille invisible) : deux cartes ne se chevauchent jamais, et une carte lâchée sur une case
+  prise échange sa place avec celle qui y était. Dans le format, `x` et `y` d'un moment sont donc des **numéros de case** (plus des pixels). « Ranger » remet tout
+  en ordre : le départ à gauche, puis une colonne par pas dans l'histoire.
+- **Les flèches** : blanche pour « ensuite, ce moment » ; **orange, une par bouton de choix**, avec le texte du bouton écrit dessus et un
+  **petit cadenas** si le bouton a une condition. Une flèche qui revient en arrière contourne les cartes. Le moment du départ a un « ▶ »
+  devant son nom ; une carte sans suite affiche « → ? » ; une fin affiche « Fin ».
+- **Relier** : dans le panneau, on touche « → moment » (ou la destination d'un bouton), un bandeau dit « Touchez le moment d'arrivée »,
+  et on touche la carte d'arrivée (ou « + Moment » pour en créer une toute neuve à cet endroit). Pas de fil à tirer au doigt entre deux cartes :
+  trop difficile sur un téléphone.
+- **Le panneau de la carte choisie** : Ouvrir, son nom (toucher = renommer), **« + Suite »** (nouveau moment à droite, qui reprend la
+  dernière image, déjà relié si le moment ne menait encore nulle part ; avec un choix, il prend le premier bouton libre :
+  c'est le « Copier pour faire la suite » et le « Ajouter un choix » de la maquette), « Départ » (l'histoire commence ici), Supprimer,
+  puis ce qui vient après : Fin / Un moment / Un choix, avec les boutons du choix (4 au plus).
+- **Le cadenas se règle en clair**, sans rien taper de compliqué : sur chaque bouton de choix, **« Il faut »** (une variable, un signe parmi
+  ≥ ≤ > < = ≠, une valeur : « amitié ≥ 3 ») et **« Donne »** (ce que le bouton change : « amitié + 1 » ou « clé = 1 »). On touche une variable
+  du jeu ou « + Variable » pour en créer une. Une seule condition et une seule variable changée par bouton réglables ici (une histoire
+  qui en a plusieurs les garde).
+- **« + Moment »** dans la barre : un moment neuf sur une case libre de la vue. **« ↩ Annuler »** marche aussi pour la carte.
+- **« ▶ Jouer d'ici »** joue le moment choisi sur la carte (sans moment choisi : du début).
+- **Pas encore** : les cartes spéciales « Écran titre » (morceau 5), zoomer avec deux doigts (les boutons suffisent pour l'instant),
+  la suite d'images d'un moment en vignettes (morceau 3 : dans l'image en grand on passe encore d'une image à l'autre avec ◀ ▶).
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
