@@ -305,6 +305,29 @@ sont construites sans essai (vérifiées par le robot et sur photos seulement), 
 
 ### Ce qui reste
 - Galerie (à peser : qu'est-ce qu'on y range ?), voix. Puis le morceau 6 : le choix « Novel » au démarrage de YopD.
+- DÉCISION (12/12, soir) : « on passe directement au choix « Novel » au démarrage » = pas de galerie (ni voix) pour l'instant.
+
+## Morceau 6 et menu du joueur (12/12/2026, sans APK) — à essayer dans l'essai 160
+
+### Morceau 6 : « Novel » dans « Nouveau projet »
+- Page d'accueil → « + Créer un projet... » : la ligne « Première scène » propose **2D**, **3D**, **Novel** (avec la phrase
+  « Une histoire à choix, en images »). « Créer » avec « Novel » ouvre directement la **carte d'une histoire toute neuve**
+  (un moment « Début », une image vide). Outils → « Histoire (Novel)... » reste pour un jeu 2D qui existe déjà.
+
+### Le menu du joueur (comme dans Ren'Py)
+L'utilisateur a demandé ce qui manquait face à Ren'Py, par urgence, puis : « commence par les sauvegardes, l'historique, l'avance
+auto et le volume ».
+- En haut à gauche pendant la lecture : **« Menu »** (l'ancien « Aa »), **« ◀ »**, **« Auto »** (les phrases avancent toutes
+  seules, plus longtemps pour une longue phrase ; attend devant un choix), **« ▶▶ »** (passe vite les images déjà lues ; s'arrête à
+  un choix, à une image jamais lue, à la fin, ou au premier toucher).
+- Le panneau « Menu » : vitesse du texte ; **volume de la musique et des sons** (− / + par 10 %, gardé pour les parties
+  suivantes) ; **« Historique »** (relire les phrases passées, en faisant défiler) ; **« Sauvegarder »** et **« Charger »**
+  (6 emplacements, chacun avec le nom du moment, la date et la phrase ; un emplacement plein demande « Remplacer ? ») ; Succès.
+- L'écran de départ propose **« Charger »** quand il y a des sauvegardes.
+- Limites : pas de petite image dans un emplacement ; l'historique repart de zéro quand on reprend une partie ; « Auto » n'a pas de
+  réglage de vitesse.
+- Reste, face à Ren'Py (liste par urgence) : essayer un vrai jeu exporté en APK ; effets et transitions ; traduire les phrases ;
+  texte en couleur / gras ; le joueur tape son prénom ; cacher la bulle ; galerie des fins.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
