@@ -122,6 +122,7 @@ Deux demandes (rien n'est promis, à décider par l'utilisateur) :
     chaque moment, et un bouton « Nœuds » sur le panneau d'une carte ouvrirait le Blueprint sur l'événement de ce moment. Des nœuds par
     carte, sans un deuxième Blueprint. (Les effets des nœuds — tremblement, flash… — marcheraient alors aussi.)
 Conseil : 10 d'abord (pour tous), puis 11 (pour aller plus loin). Ni l'un ni l'autre n'est urgent : rien ne casse.
+**FAITS le 12/12/2026, sans APK, pour l'essai 160 : 10 (effets, ambiances, couches) et 11 (bouton « Nœuds » d'un moment).**
 
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
@@ -347,6 +348,17 @@ L'utilisateur : « Continue avec les effets et transitions ».
 - Limites : la couleur (Nuit, Soir…) reste toujours par-dessus tout ; une seule ambiance à la fois ;
   on ne règle ni la durée ni la force ; l'écran part du noir sans fermer d'abord l'image d'avant ; le zoom ne vise pas un
   personnage choisi.
+
+### Des nœuds pour chaque carte de l'histoire
+
+- Demandé par le testeur russophone de l'essai 159 (« des nœuds pour chaque bloc, réglables à part ») : « Continue avec les nœuds
+  pour chaque carte ».
+- Sur la carte de l'histoire, un moment choisi a un bouton **Nœuds** (en bleu quand il a déjà des nœuds). Il ouvre l'onglet
+  « Nœuds » sur une carte **« Quand on appelle « nom du moment » »**, créée si besoin. On y branche ce qu'on veut : Tremblement,
+  Ajouter à une variable, Jouer un son… Ces nœuds partent chaque fois que l'histoire entre dans ce moment.
+- Renommer le moment renomme aussi sa carte. Pas de 2e Blueprint : c'est celui de la scène, qui tourne déjà pendant l'histoire.
+- Limites : les nœuds sont dans la scène ouverte quand on touche « Nœuds » ; deux moments du même nom partagent leurs nœuds ;
+  supprimer un moment laisse sa carte dans le Blueprint ; les nœuds partent juste après l'arrivée de la 1re image.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
