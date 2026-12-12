@@ -76,6 +76,20 @@ préparé par Claude) : « le mode Novel n'est qu'un projet ; oui pour les 4, on
 4. **Éléments par-dessus l'écran et la fenêtre de dialogue** (images, boutons, effets) : comme le HUD de YopD (« Fixé à l'écran »).
    Prévoir dans le format un « dessus » de l'image (ou du moment entier) placé AU-DESSUS de la bulle de dialogue.
 
+### Liste d'un 2e utilisateur russophone (Discord, 12/12/2026) : ce qui s'ajoute aux 4 demandes ci-dessus
+Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa liste rejoint les demandes ci-dessus) :
+5. **Fenêtre de dialogue remplacée par sa propre image** + **texte réglable** : vitesse d'apparition des lettres, couleur, police (et
+   « tout le reste » : taille, contour…). Base existante dans YopD : fenêtre « Style » des éléments d'interface (couleur du texte, police,
+   cadre, épaisseur, arrondi) et polices importées (dossier Polices des Assets).
+6. **Effets AU-DESSUS ou EN DESSOUS** de la fenêtre de dialogue ET des personnages (couches : décor < effets < personnages < effets <
+   bulle < dessus) + **ses propres animations dans la scène** : base existante = animations faites d'images (dossier Animations,
+   marche_1.png, marche_2.png…) et particules.
+7. **Système de sauvegarde tout fait** (sauvegarde automatique + plusieurs emplacements), pour ne pas le construire soi-même. ATTENTION :
+   dans YopD, « sauvegarder / charger » est encore dans le « reste à faire » du lot B (CLAUDE.md de YopD) : à faire avant ou avec le Novel.
+8. **Liste des succès à montrer** (dans le menu principal ou ailleurs). Base existante dans YopD : nœuds « Débloquer un succès »,
+   « Si succès débloqué », « Montrer les succès » (liste dans le panneau de « Dire »), succès gardés dans `<projet>.succes`. Manque :
+   un vrai écran / élément « liste des succès » qu'on place où on veut.
+
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
 1. **Le lecteur d'histoire** (invisible, le cœur) : jouer décor, personnages, bulle, avancer au toucher, boutons de choix.
@@ -84,7 +98,8 @@ préparé par Claude) : « le mode Novel n'est qu'un projet ; oui pour les 4, on
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
 5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
-   + les 4 demandes ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue).
+   + les 8 demandes ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
+   dialogue en image + texte réglable, effets au-dessus / en dessous des personnages, sauvegardes toutes faites, liste des succès).
 6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
