@@ -111,6 +111,18 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
    Douceur de la caméra (CLAUDE.md de YopD, section « Caméra »). Dans l'éditeur Novel : avec les « Effets d'écran » de « Plus… » ou
    un outil à part ; petite étiquette sur la vignette (« Zoom », « Tremblement »).
 
+### Retour d'un utilisateur russophone sur l'essai 159 (Discord, 12/12/2026)
+« L'interface ne sera pas compliquée, elle me plaît ; elle est très claire, un débutant s'y retrouvera facilement, tout est intuitif. »
+Deux demandes (rien n'est promis, à décider par l'utilisateur) :
+10. **Effets visuels** : il ne les a trouvés nulle part (c'est vrai : il n'y en a pas encore). C'est la 3e demande des effets (avis 1, 6
+    et 9 ci-dessus). Piste en 3 pas : d'abord « Effets... » dans « Plus… » d'une image (tremblement, flash, fondu au noir, teinte, zoom :
+    tout existe déjà dans les nœuds de YopD) ; puis les effets de fond (pluie, neige, feu…) ; puis les couches dessous / dessus.
+11. **Des nœuds pour chaque carte** de la carte de l'histoire, réglables à part. Prévu dans la maquette (« Blueprint de ce moment
+    (avancé) »). Piste : pendant une histoire, les nœuds de la scène tournent déjà ; l'histoire « appellerait » un événement au début de
+    chaque moment, et un bouton « Nœuds » sur le panneau d'une carte ouvrirait le Blueprint sur l'événement de ce moment. Des nœuds par
+    carte, sans un deuxième Blueprint. (Les effets des nœuds — tremblement, flash… — marcheraient alors aussi.)
+Conseil : 10 d'abord (pour tous), puis 11 (pour aller plus loin). Ni l'un ni l'autre n'est urgent : rien ne casse.
+
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
 1. **Le lecteur d'histoire** (invisible, le cœur) : jouer décor, personnages, bulle, avancer au toucher, boutons de choix.
