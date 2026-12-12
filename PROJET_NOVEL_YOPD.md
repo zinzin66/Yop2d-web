@@ -6,7 +6,9 @@ branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026** : dans
 dans l'essai 154, essayé sur tablette par l'utilisateur (« ça s'est bien passé, on dirait que tout va bien » ; une remarque : deux
 boutons pour jouer, corrigé). **MORCEAU 4 (la carte de l'histoire) FAIT le 12/12/2026** : essais 155 et 156, validé sur tablette
 (« on dirait que tout va bien » ; deux remarques corrigées : relier comme avec les nœuds, pouvoir enlever un fil).
-**MORCEAU 3 (la suite d'images d'un moment) FAIT le 12/12/2026**, sans APK : à essayer dans l'essai 157 (pas encore fabriqué).
+**MORCEAU 3 (la suite d'images d'un moment) FAIT le 12/12/2026** : essai 157, validé sur tablette (« on dirait que tout fonctionne ;
+comme je n'ai pas l'habitude de ce genre de jeu cela semble compliqué, mais c'est normal »), avec « Enlever le fil » de la carte.
+**MORCEAU 5 (les finitions) COMMENCÉ le 12/12/2026**, sans APK : le mode « Écrire » (une ligne par image), à essayer dans l'essai 158.
 L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
@@ -187,7 +189,7 @@ Ce qui a été décidé en la construisant :
 - **« ▶ Jouer d'ici »** joue le moment choisi sur la carte (sans moment choisi : du début).
 - **Pas encore** : les cartes spéciales « Écran titre » (morceau 5), zoomer avec deux doigts (les boutons suffisent pour l'instant).
 
-### Ce qui a changé en construisant le morceau 3 (12/12/2026) : la suite d'images, à essayer dans l'essai 157
+### Ce qui a changé en construisant le morceau 3 (12/12/2026) : la suite d'images, validée dans l'essai 157
 Entre la carte et l'image en grand, il y a maintenant **l'écran de la suite d'images** d'un moment (la « pellicule » de la maquette).
 Le chemin : carte → « Ouvrir » → suite d'images → « Modifier » → image en grand ; on revient par « ◀ Images » puis « ◀ Carte ».
 Ce qui a été décidé en le construisant :
@@ -206,8 +208,30 @@ Ce qui a été décidé en le construisant :
 - **« ▶ Jouer d'ici »** commence à l'image choisie. **« ↩ Annuler »** marche aussi sur cet écran.
 - Dans l'image en grand, rien n'est retiré : on peut toujours passer d'une image à l'autre avec ◀ ▶ et en ajouter une avec « + »
   pour écrire à la suite.
-- **Pas encore** : le mode « Écrire » de la maquette (une ligne de texte par image, morceau 5) ; glisser une vignette pour la
-  déplacer de plusieurs crans ; déplacer une image d'un moment à un autre.
+- **Pas encore** : glisser une vignette pour la déplacer de plusieurs crans ; déplacer une image d'un moment à un autre.
+  (Le mode « Écrire » de la maquette est fait au morceau 5 : section suivante.)
+
+### Morceau 5, première finition (12/12/2026) : le mode « Écrire », à essayer dans l'essai 158
+
+Pourquoi lui d'abord : après l'essai 157, l'utilisateur trouve que faire un visual novel « semble compliqué » (il n'a pas
+l'habitude du genre). Écrire son histoire ligne par ligne est la façon la plus simple de commencer ; le dessin vient après.
+
+- **En haut de la suite d'images, deux boutons : « Images » et « Écrire »**. Ce sont deux façons de voir LE MÊME moment : rien
+  n'est rangé à part, une ligne EST une image.
+- **« Écrire » : une ligne par image**, comme une pièce de théâtre : la petite image avec son numéro, qui parle (de sa couleur),
+  la phrase.
+- **Toucher une phrase** : le clavier s'ouvre et on écrit. **La touche Entrée passe à la ligne suivante** ; après la dernière ligne,
+  elle en ajoute une neuve (une image qui reprend tout de la précédente) : on écrit l'histoire d'une traite. « OK » ferme le clavier.
+- **« + Ligne »** au bout de la liste fait la même chose avec un bouton. **Une ligne neuve restée vide s'en va toute seule.**
+- **« Pen : Bonjour ! »** : si la phrase commence par le nom d'un personnage suivi de deux points, la ligne va chez lui et le nom
+  sort de la phrase (vrai aussi quand on écrit dans la bulle de l'image en grand). Une petite astuce le rappelle sous la liste.
+- **« Qui parle ? »** en haut (Personne, les personnages, « Autre... ») change celui qui parle sur la ligne choisie ; « Supprimer »
+  enlève la ligne (donc l'image).
+- Le décor, les personnages, les visages et les sons se règlent toujours en mode « Images » (puis « Modifier ») : « Écrire » ne
+  touche qu'aux phrases et à celui qui parle.
+- **À vérifier sur tablette** : la touche Entrée du clavier Android (elle marche sur ordinateur).
+- **Reste du morceau 5, ordre à choisir par l'utilisateur** : pour le joueur, sauvegarde automatique + « Continuer », retour en
+  arrière, vitesse du texte ; l'écran titre ; la bulle réglée par la fenêtre « Style » ; cœurs d'amitié, succès, galerie.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
