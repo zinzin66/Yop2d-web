@@ -162,9 +162,13 @@ Ce qui a été décidé en la construisant :
 - **Les flèches** : blanche pour « ensuite, ce moment » ; **orange, une par bouton de choix**, avec le texte du bouton écrit dessus et un
   **petit cadenas** si le bouton a une condition. Une flèche qui revient en arrière contourne les cartes. Le moment du départ a un « ▶ »
   devant son nom ; une carte sans suite affiche « → ? » ; une fin affiche « Fin ».
-- **Relier** : dans le panneau, on touche « → moment » (ou la destination d'un bouton), un bandeau dit « Touchez le moment d'arrivée »,
-  et on touche la carte d'arrivée (ou « + Moment » pour en créer une toute neuve à cet endroit). Pas de fil à tirer au doigt entre deux cartes :
-  trop difficile sur un téléphone.
+- **Relier, comme avec les nœuds** (retour de l'essai 155 : « les connecteurs ne sont pas très beaux », l'utilisateur s'attendait à
+  relier « par l'extérieur comme avec des nœuds ») : chaque carte a les mêmes petites flèches que les cartes de nœuds, une **entrée**
+  à gauche et une **sortie** à droite par suite (une par bouton de choix). On **tire un fil** d'une sortie : lâché sur une carte, les
+  deux moments sont reliés ; lâché dans le vide, un moment neuf est créé à cet endroit, déjà relié. Depuis la sortie d'une fin,
+  l'histoire continue. On peut aussi toucher la sortie puis la carte d'arrivée, ou passer par le panneau (« → moment »).
+  (La 1re version, sans fil à tirer, avait été jugée « trop difficile sur un téléphone » : c'était une erreur, les utilisateurs
+  connaissent déjà ce geste par les nœuds.)
 - **Le panneau de la carte choisie** : Ouvrir, son nom (toucher = renommer), **« + Suite »** (nouveau moment à droite, qui reprend la
   dernière image, déjà relié si le moment ne menait encore nulle part ; avec un choix, il prend le premier bouton libre :
   c'est le « Copier pour faire la suite » et le « Ajouter un choix » de la maquette), « Départ » (l'histoire commence ici), Supprimer,
