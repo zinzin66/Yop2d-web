@@ -252,8 +252,47 @@ Ce que le joueur d'une histoire attend toujours, et qui manquait : ne pas perdre
 - **Limites dites franchement** : une seule partie (pas d'emplacements de sauvegarde) ; après « Continuer », « ◀ » ne remonte pas
   plus haut que l'image où on a repris ; dans un jeu web, la partie ne survit pas à la fermeture de la page ; l'écran de départ est
   encore sobre (fond sombre et nom du jeu).
-- **Reste du morceau 5** : le vrai écran titre (image, musique) ; la bulle réglée par la fenêtre « Style » (à confirmer) ; cœurs
-  d'amitié, succès, galerie.
+- **Reste du morceau 5** : voir la section suivante (écran titre, succès et cœurs d'amitié sont faits).
+
+## Morceau 5, suite des finitions (12/12/2026) : écran titre, succès, cœurs d'amitié — à essayer dans l'essai 159
+
+Retour de l'utilisateur (12/12) : fabriquer un essai pour chaque petit ajout est trop long. **On regroupe** : ces trois finitions
+sont construites sans essai (vérifiées par le robot et sur photos seulement), et seront essayées ensemble dans l'essai 159.
+
+**Décision (12/12) : la bulle reste telle quelle pour l'instant** (pas de réglage par la fenêtre « Style » pour le moment).
+
+### L'écran titre
+- Sur la carte : **« Plus... » → « Écran titre »**. Un panneau s'ouvre en bas : **Non / Oui**, **une image** (parmi celles du projet)
+  et **une musique**. Choisir une image ou une musique met tout seul sur « Oui ».
+- Dans le jeu : l'image en fond, la musique, **le nom du projet**, et le bouton **« Commencer »** (ou « Continuer » et
+  « Nouvelle partie » s'il y a une partie gardée). « Recommencer » à la fin de l'histoire n'y repasse pas.
+- Réglé sur « Non » (le réglage de départ) : rien ne change, l'histoire commence tout de suite.
+- **Limites** : c'est un écran simple (pas « une vraie scène qu'on décore » : ni place ni style des boutons au choix, pas de logo) ;
+  on ne le voit qu'en jouant ; le nom affiché est celui du projet.
+
+### Les succès
+- Ce sont les mêmes succès que ceux du nœud « Débloquer un succès » : ils sont gardés d'une partie à l'autre.
+- **Poser un succès sur une image** : sur la bande d'images (ou l'image en grand), choisir l'image, **« Plus... » → « Succès... »**,
+  taper son nom. Sous la vignette : « ★ nom ». Un nom vide enlève le succès.
+- **Pour le joueur** : en arrivant sur l'image, un bandeau « Succès débloqué : nom » passe **en haut de l'écran** (avant, il était
+  écrit en bas, caché sous la bulle). Un bouton **« Succès 1 / 3 »** apparaît sur l'écran de départ, dans le panneau « Aa » et sur
+  l'écran « Fin » (seulement si l'histoire a au moins un succès) : il ouvre **la liste**, où les succès pas encore gagnés sont
+  écrits « ??? ».
+- **Limites** : un succès se pose sur une image (pas directement sur un bouton de choix ni sur une fin) ; juste un nom, pas
+  d'image ni de description ; dans YopD, un succès gagné en essayant reste gagné aux essais suivants.
+
+### Les cœurs d'amitié
+- **L'idée : les cœurs d'un personnage sont une variable du jeu.** Tout ce qui existe déjà sert donc tel quel : sur un bouton de
+  choix, **« Donne »** (cœurs + 1) et **« Il faut »** (le cadenas : cœurs ≥ 3).
+- **Donner des cœurs à un personnage** : image en grand → Personnages → toucher le personnage → « Fiche » → bouton **« ♡ Cœurs »**.
+  La variable est créée toute seule (« coeurs_Lucy ») et le bouton montre son nom, pour la retrouver dans « Donne » et « Il faut ».
+- **Pour le joueur** : quand ce personnage parle, **« ♥ 3 »** à côté de son nom ; quand ses cœurs changent, un bandeau en haut :
+  **« ♥ Lucy +1 »**. Revenir en arrière (« ◀ ») reprend le cœur, sans bandeau.
+- **Limites** : on voit un chiffre, pas une rangée de cœurs, et seulement quand le personnage parle (pas d'écran qui montre les
+  cœurs de tout le monde) ; renommer le personnage ne renomme pas sa variable.
+
+### Ce qui reste
+- Galerie (à peser : qu'est-ce qu'on y range ?), voix. Puis le morceau 6 : le choix « Novel » au démarrage de YopD.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
