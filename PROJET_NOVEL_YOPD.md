@@ -307,7 +307,7 @@ sont construites sans essai (vérifiées par le robot et sur photos seulement), 
 - Galerie (à peser : qu'est-ce qu'on y range ?), voix. Puis le morceau 6 : le choix « Novel » au démarrage de YopD.
 - DÉCISION (12/12, soir) : « on passe directement au choix « Novel » au démarrage » = pas de galerie (ni voix) pour l'instant.
 
-## Morceau 6 et menu du joueur (12/12/2026, sans APK) — à essayer dans l'essai 160
+## Morceau 6, menu du joueur et effets d'écran (12/12/2026, sans APK) — à essayer dans l'essai 160
 
 ### Morceau 6 : « Novel » dans « Nouveau projet »
 - Page d'accueil → « + Créer un projet... » : la ligne « Première scène » propose **2D**, **3D**, **Novel** (avec la phrase
@@ -326,8 +326,21 @@ auto et le volume ».
 - L'écran de départ propose **« Charger »** quand il y a des sauvegardes.
 - Limites : pas de petite image dans un emplacement ; l'historique repart de zéro quand on reprend une partie ; « Auto » n'a pas de
   réglage de vitesse.
-- Reste, face à Ren'Py (liste par urgence) : essayer un vrai jeu exporté en APK ; effets et transitions ; traduire les phrases ;
-  texte en couleur / gras ; le joueur tape son prénom ; cacher la bulle ; galerie des fins.
+- Reste, face à Ren'Py (liste par urgence) : essayer un vrai jeu exporté en APK ; ~~effets et transitions~~ (1er pas fait, voir
+  plus bas) ; traduire les phrases ; texte en couleur / gras ; le joueur tape son prénom ; cacher la bulle ; galerie des fins.
+
+### Les effets d'écran d'une image (demande 10 du testeur russophone, 1er pas)
+L'utilisateur : « Continue avec les effets et transitions ».
+- L'image en grand a un **6e outil « Effets »** (sous « Choix ») avec 3 rangées :
+  **Apparition** (cette image seulement, quand elle arrive) : Fondu, Fondu blanc, Rond, Rideau, Flash, Tremblement ;
+  **Couleur** (dure jusqu'à une image qui la change) : Nuit, Soir, Souvenir, Danger ;
+  **Zoom** (dure aussi) : Proche, Très proche ; la vue monte un peu vers les visages.
+- L'aperçu montre la couleur, et un cadre blanc pour ce qui restera à l'écran avec un zoom. La bande d'images écrit « Flash »,
+  « Couleur », « Zoom » sous la vignette. L'apparition se voit en jouant (« ▶ Jouer d'ici ») ; elle ne se rejoue pas avec « ◀ »
+  ni pendant « ▶▶ ».
+- Limites : pas encore d'effets de fond (pluie, neige, feu…) ni de couches dessous / dessus des personnages (les 2 pas suivants) ;
+  on ne règle ni la durée ni la force ; l'écran part du noir sans fermer d'abord l'image d'avant ; le zoom ne vise pas un
+  personnage choisi.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
