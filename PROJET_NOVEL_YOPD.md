@@ -89,6 +89,11 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 8. **Liste des succès à montrer** (dans le menu principal ou ailleurs). Base existante dans YopD : nœuds « Débloquer un succès »,
    « Si succès débloqué », « Montrer les succès » (liste dans le panneau de « Dire »), succès gardés dans `<projet>.succes`. Manque :
    un vrai écran / élément « liste des succès » qu'on place où on veut.
+9. **Caméra dans l'image** (ajouté par le même utilisateur, 12/12/2026) : tremblement, zoom avant / arrière, déplacement de la caméra
+   (aller vers un personnage, balayer le décor), réglés IMAGE PAR IMAGE (ex. tremblement au moment d'un choc, zoom lent sur un visage).
+   Base existante dans YopD : nœuds Caméra fixe, Placer la caméra, Zoom, Tremblement, Flash, Fondu de l'écran, Teinte de l'écran,
+   Douceur de la caméra (CLAUDE.md de YopD, section « Caméra »). Dans l'éditeur Novel : avec les « Effets d'écran » de « Plus… » ou
+   un outil à part ; petite étiquette sur la vignette (« Zoom », « Tremblement »).
 
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
@@ -98,8 +103,8 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
 5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
-   + les 8 demandes ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
-   dialogue en image + texte réglable, effets au-dessus / en dessous des personnages, sauvegardes toutes faites, liste des succès).
+   + les 9 demandes ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
+   dialogue en image + texte réglable, effets au-dessus / en dessous des personnages, sauvegardes toutes faites, liste des succès, caméra image par image).
 6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
