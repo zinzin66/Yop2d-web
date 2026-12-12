@@ -1,7 +1,8 @@
 # Projet : mode « Novel » de YopD (histoires à choix, façon visual novel)
 
-Idée discutée le 11/12/2026 avec l'utilisateur. **EN ATTENTE** : on commence quand les choses urgentes seront finies.
-Rien n'est encore construit dans YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`).
+Idée discutée le 11/12/2026 avec l'utilisateur. **COMMENCÉ le 12/12/2026** dans YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`,
+branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026**, sans APK : vérifié sur ordinateur et par le robot, pas encore
+essayé au doigt. L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
@@ -106,7 +107,9 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
 1. **Le lecteur d'histoire** (invisible, le cœur) : jouer décor, personnages, bulle, avancer au toucher, boutons de choix.
-   Testable avec une petite histoire écrite à la main.
+   Testable avec une petite histoire écrite à la main. **FAIT le 12/12/2026** (`NovelYop.inl` de YopD) : décor en fondu, personnages
+   qui entrent / sortent / changent de visage, bulle (lettres une à une), choix avec cadenas, variables, musique, écran « Fin ».
+   Histoire d'essai « Essai Novel » (`yopd/essai_novel-1.zip`, onglet « En ligne » de YopD à partir de l'essai qui contient le lecteur).
 2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt).
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
@@ -117,7 +120,7 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
 
-## Avant de commencer (prochaine étape)
+## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
 - Lire le dépôt privé `zinzin66/yopd` (à ajouter à la session) pour voir ce qui peut servir (affichage d'images, de texte,
   boutons, sauvegarde…) et écrire un plan précis, morceau par morceau, avec une idée du temps.
@@ -161,11 +164,29 @@ Pourquoi :
 - Notre format = exactement ce que montre l'éditeur, sans traduction ; on l'a déjà fait dans Yop2D (Dire une phrase,
   Poser un choix, Amitié, sauvegardes).
 
-Forme prévue du format (à préciser au moment de construire) :
-- une histoire = une liste de **moments** (+ écran titre, fins) ;
-- un moment = une liste d'**images** ;
-- une image = décor, personnages (lesquels, place, visage), qui parle, la phrase, musique / bruitage, effets ;
-- un **choix** = une liste de boutons ; chaque bouton envoie vers un moment, avec en option un cadenas (ex. « 3 cœurs ») ;
-- variables de l'histoire (cœurs d'amitié, objets trouvés) et sauvegardes.
+### LE FORMAT VALIDÉ (12/12/2026, accord de l'utilisateur ; version 1, écrit dans la clé `"histoire"` du `projet.json` de YopD)
+
+```
+histoire = { version, depart (numéro d'un moment),
+  personnages [ { id, nom, couleur, taille, visages [ { nom, image } ] } ],
+  moments [ { id, nom, x, y (place sur la carte), images [ image ], suite } ] }
+image = { id, decor, persos [ { qui, place, visage, taille, miroir, sort } ], parle (un personnage) ou nom (texte libre),
+          texte, musique, son, variables [ { nom, action « mettre » / « ajouter », valeur } ], succes }
+suite = { sorte « moment », vers } | { sorte « fin », nom }
+      | { sorte « choix », boutons [ { texte, vers, cadenas { variable, signe, valeur }, variables [ ... ] } ] }
+```
+- Une histoire = des **moments** ; un moment = une suite d'**images** (une par phrase) puis une **suite** : un autre moment, un choix
+  (4 boutons au plus) ou une fin.
+- **La 1re image d'un moment est complète** (décor, personnages, musique : ce qui n'y est pas écrit s'en va) ; les suivantes ne disent
+  que **ce qui change**. C'est ce que fait le « + » qui copie l'image de gauche, et cela permet d'entrer dans n'importe quel moment
+  (carte, sauvegarde) sans rejouer ce qui précède. Sauvegarde future = moment + numéro d'image + variables.
+- Un **cadenas** compare une variable du jeu (« coeurs >= 3 ») ; un bouton ou une image peut changer des variables (cœurs, objets trouvés).
+- Places et tailles en % du cadre du jeu : la même histoire sur tous les écrans. Un texte peut exister en plusieurs langues.
+- **Place gardée pour les 9 avis** (rien n'est promis, mais le fichier a déjà les cases, que le lecteur ignore pour l'instant) :
+  `titre` (menu principal décoré), `bulle` (fenêtre de dialogue en image, texte réglable), `effets` d'une image (en dessous / au-dessus
+  des personnages : 6 couches décor < effets dessous < personnages < effets dessus < bulle < par-dessus), `zones` (objets cliquables),
+  `dessus` (éléments par-dessus le dialogue), `camera` (image par image), `voix`, suite « scene » (aller dans une vraie scène de jeu) ;
+  `succes` d'une image débloque déjà un succès de YopD. Sauvegardes toutes faites et liste des succès : morceau 5.
+- YopD a **4 langues** pour ses textes (français, anglais, portugais, russe) : les textes du Novel sont écrits dans les 4.
 
 Plus tard, seulement si des auteurs le demandent : un bouton « importer une histoire ink » (écrite sur ordinateur avec Inky).
