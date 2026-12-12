@@ -3,7 +3,8 @@
 Idée discutée le 11/12/2026 avec l'utilisateur. **COMMENCÉ le 12/12/2026** dans YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`,
 branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026** : dans l'essai 153, essayé sur tablette par l'utilisateur
 (« ça marche bien » ; une phrase qui dépassait de la bulle : corrigé). **MORCEAU 2 (l'image en grand) FAIT le 12/12/2026**, sans APK :
-vérifié sur ordinateur et par le robot, pas encore essayé au doigt (sera dans l'essai 154).
+dans l'essai 154, essayé sur tablette par l'utilisateur (« ça s'est bien passé, on dirait que tout va bien » ; une remarque : deux
+boutons pour jouer, corrigé).
 L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
@@ -122,8 +123,10 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
+L'utilisateur attend surtout **la carte** (les vignettes reliées par des flèches, pour suivre l'histoire et la créer) : quand on
+annonce la suite, toujours rappeler où elle est dans le plan. Ordre des morceaux 3 et 4 : à confirmer avec lui.
 
-### Ce qui a changé en construisant le morceau 2 (12/12/2026) : à valider par l'utilisateur à l'essai
+### Ce qui a changé en construisant le morceau 2 (12/12/2026) : essayé dans l'essai 154
 L'écran est celui de la maquette (5 outils Décor, Personnages, Texte, Son, Choix ; aperçu de l'image ; « ▶ Jouer d'ici » ; « Plus… »).
 Ce qui diffère de la maquette, et pourquoi :
 - **L'entrée (provisoire)** : un 3e onglet **« Histoire »** dans la barre du haut de YopD, à côté de « Scène » et « Nœuds ». Un projet
@@ -137,7 +140,9 @@ Ce qui diffère de la maquette, et pourquoi :
   qui garde décor, personnages et musique). La bande de vignettes (morceau 3) et la carte (morceau 4) les remplaceront.
 - **L'outil Choix règle ce qui vient après le moment** : « Fin » (avec son nom), « Un moment » (lequel), ou « Un choix » (4 boutons au
   plus, chacun vers un moment). Le **cadenas** d'un bouton se réglera sur la carte (morceau 4) ; celui d'une histoire existante est gardé.
-- **« Plus… »** contient pour l'instant : Nouveau moment, Renommer le moment, L'histoire commence ici, Supprimer l'image, Supprimer
+- **Un seul bouton pour jouer** (retour de l'essai 154 : « deux boutons play, sur téléphone l'espace est compté ») : celui de la barre
+  du haut. Sur l'onglet « Histoire » il s'appelle « ▶ Jouer d'ici » et commence à l'image ouverte ; « Jouer du début » est dans « Plus… ».
+- **« Plus… »** contient pour l'instant : Jouer du début, Nouveau moment, Renommer le moment, L'histoire commence ici, Supprimer l'image, Supprimer
   le moment, Supprimer l'histoire (2 touchers). Effets, voix, « attendre » et « Blueprint de ce moment » : pas encore.
 - **« ↩ Annuler »** (30 pas) : ajouté, la maquette ne l'avait pas.
 - **Fiche d'un personnage** (bouton « Fiche ») : nom, couleur du nom (8 couleurs), ses visages (ajouter, renommer, enlever).
