@@ -211,7 +211,7 @@ Ce qui a été décidé en le construisant :
 - **Pas encore** : glisser une vignette pour la déplacer de plusieurs crans ; déplacer une image d'un moment à un autre.
   (Le mode « Écrire » de la maquette est fait au morceau 5 : section suivante.)
 
-### Morceau 5, première finition (12/12/2026) : le mode « Écrire », à essayer dans l'essai 158
+### Morceau 5, première finition (12/12/2026) : le mode « Écrire », validé dans l'essai 158
 
 Pourquoi lui d'abord : après l'essai 157, l'utilisateur trouve que faire un visual novel « semble compliqué » (il n'a pas
 l'habitude du genre). Écrire son histoire ligne par ligne est la façon la plus simple de commencer ; le dessin vient après.
@@ -229,9 +229,31 @@ l'habitude du genre). Écrire son histoire ligne par ligne est la façon la plus
   enlève la ligne (donc l'image).
 - Le décor, les personnages, les visages et les sons se règlent toujours en mode « Images » (puis « Modifier ») : « Écrire » ne
   touche qu'aux phrases et à celui qui parle.
-- **À vérifier sur tablette** : la touche Entrée du clavier Android (elle marche sur ordinateur).
-- **Reste du morceau 5, ordre à choisir par l'utilisateur** : pour le joueur, sauvegarde automatique + « Continuer », retour en
-  arrière, vitesse du texte ; l'écran titre ; la bulle réglée par la fenêtre « Style » ; cœurs d'amitié, succès, galerie.
+- **Validé dans l'essai 158** (« 158 ok tu peux continuer dans l'ordre qui te semble le mieux »).
+
+### Morceau 5, deuxième finition (12/12/2026) : pour le joueur, à essayer dans l'essai 159
+
+Ce que le joueur d'une histoire attend toujours, et qui manquait : ne pas perdre sa place, pouvoir relire, lire à sa vitesse.
+
+- **La partie est gardée toute seule**, à chaque image (l'endroit où on en est et les variables du jeu). Rien à faire pour l'auteur,
+  aucun nœud à poser.
+- **Au lancement suivant, un écran de départ** : le nom du jeu, **« Continuer »** (on reprend à la même image, avec les mêmes
+  variables) et **« Nouvelle partie »** (le bouton demande d'abord « Effacer la partie ? » : il faut le toucher deux fois).
+  Pas de partie gardée = pas d'écran de départ, l'histoire commence tout de suite.
+- **À la fin de l'histoire, la partie gardée est effacée** : la fois suivante, l'histoire recommence. « Recommencer » repart du
+  début sans rien demander.
+- **Bouton « ◀ » en haut à gauche : revenir à l'image d'avant**, autant de fois qu'on veut (200 images), même à travers un choix :
+  on se retrouve avant le choix, et ce que le bouton avait donné (un cœur, une clé) est repris.
+- **Bouton « Aa » : la vitesse du texte** (Lente, Normale, Rapide, Immédiate). Le choix reste pour toutes les parties.
+- **« Jouer d'ici »** (dans YopD) ne touche pas à la partie gardée : c'est un essai de l'auteur, pas une vraie partie.
+- **Un défaut des jeux exportés corrigé au passage** (il concernait tout YopD, pas seulement les histoires) : un jeu exporté
+  perdait tout ce qu'il gardait dès qu'on le fermait (le nœud « Garder la partie », les succès). Il range maintenant tout au même
+  endroit d'un lancement à l'autre.
+- **Limites dites franchement** : une seule partie (pas d'emplacements de sauvegarde) ; après « Continuer », « ◀ » ne remonte pas
+  plus haut que l'image où on a repris ; dans un jeu web, la partie ne survit pas à la fermeture de la page ; l'écran de départ est
+  encore sobre (fond sombre et nom du jeu).
+- **Reste du morceau 5** : le vrai écran titre (image, musique) ; la bulle réglée par la fenêtre « Style » (à confirmer) ; cœurs
+  d'amitié, succès, galerie.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
