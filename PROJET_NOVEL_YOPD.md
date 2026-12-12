@@ -1,8 +1,10 @@
 # Projet : mode « Novel » de YopD (histoires à choix, façon visual novel)
 
 Idée discutée le 11/12/2026 avec l'utilisateur. **COMMENCÉ le 12/12/2026** dans YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`,
-branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026**, sans APK : vérifié sur ordinateur et par le robot, pas encore
-essayé au doigt. L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
+branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026** : dans l'essai 153, essayé sur tablette par l'utilisateur
+(« ça marche bien » ; une phrase qui dépassait de la bulle : corrigé). **MORCEAU 2 (l'image en grand) FAIT le 12/12/2026**, sans APK :
+vérifié sur ordinateur et par le robot, pas encore essayé au doigt (sera dans l'essai 154).
+L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
@@ -110,7 +112,8 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
    Testable avec une petite histoire écrite à la main. **FAIT le 12/12/2026** (`NovelYop.inl` de YopD) : décor en fondu, personnages
    qui entrent / sortent / changent de visage, bulle (lettres une à une), choix avec cadenas, variables, musique, écran « Fin ».
    Histoire d'essai « Essai Novel » (`yopd/essai_novel-1.zip`, onglet « En ligne » de YopD à partir de l'essai qui contient le lecteur).
-2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt).
+2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt). **FAIT le 12/12/2026** (`NovelEditeurYop.inl` de YopD),
+   voir « Ce qui a changé en construisant le morceau 2 » ci-dessous.
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
 5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
@@ -119,6 +122,25 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
 
 Méthode habituelle : un morceau → test par l'utilisateur sur sa tablette → le suivant.
+
+### Ce qui a changé en construisant le morceau 2 (12/12/2026) : à valider par l'utilisateur à l'essai
+L'écran est celui de la maquette (5 outils Décor, Personnages, Texte, Son, Choix ; aperçu de l'image ; « ▶ Jouer d'ici » ; « Plus… »).
+Ce qui diffère de la maquette, et pourquoi :
+- **L'entrée (provisoire)** : un 3e onglet **« Histoire »** dans la barre du haut de YopD, à côté de « Scène » et « Nœuds ». Un projet
+  qui a une histoire s'ouvre dessus. Pour commencer une histoire dans un projet 2D : Outils → « Histoire (Novel)… ». Le choix
+  « Novel » de l'écran de démarrage reste le morceau 6.
+- **Les visages se choisissent dans le panneau du bas** (on touche le personnage : ses visages apparaissent en tuiles), pas en roue
+  autour de lui : sur un petit écran la roue cachait l'image. Toujours en image, jamais une liste de noms de fichiers.
+- **La phrase s'écrit dans une barre de saisie en haut de l'écran** (on touche la bulle, ou le grand bouton de l'outil Texte) : écrite
+  dans la bulle elle-même, elle aurait été cachée par le clavier de la tablette.
+- **Navigation provisoire** entre les images : un menu des moments et ◀ « Image 2 / 4 » ▶ avec un « + » (nouvelle image après celle-ci,
+  qui garde décor, personnages et musique). La bande de vignettes (morceau 3) et la carte (morceau 4) les remplaceront.
+- **L'outil Choix règle ce qui vient après le moment** : « Fin » (avec son nom), « Un moment » (lequel), ou « Un choix » (4 boutons au
+  plus, chacun vers un moment). Le **cadenas** d'un bouton se réglera sur la carte (morceau 4) ; celui d'une histoire existante est gardé.
+- **« Plus… »** contient pour l'instant : Nouveau moment, Renommer le moment, L'histoire commence ici, Supprimer l'image, Supprimer
+  le moment, Supprimer l'histoire (2 touchers). Effets, voix, « attendre » et « Blueprint de ce moment » : pas encore.
+- **« ↩ Annuler »** (30 pas) : ajouté, la maquette ne l'avait pas.
+- **Fiche d'un personnage** (bouton « Fiche ») : nom, couleur du nom (8 couleurs), ses visages (ajouter, renommer, enlever).
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
