@@ -62,9 +62,17 @@ Le menu de création de projet propose **3 choix : 2D, 3D, Novel**.
 ### Bonus à prévoir dès le départ (pas tout de suite)
 - Une carte « mini-jeu 2D » au milieu de l'histoire (énigme, combat…) : on part dans une vraie scène 2D puis on revient.
 
-### Demandes d'un utilisateur russophone (Discord, 12/12/2026) : à prévoir dès le format et le lecteur
+### AVIS D'UTILISATEURS (12/12/2026) : à peser au moment de construire, PAS des engagements
+Précision de l'utilisateur : il récupère les avis d'auteurs de visual novels pour partir dans la bonne direction ; « après nous ferons
+ou pas ». Les 9 demandes ci-dessous sont donc des AVIS À PESER, pas une liste de choses promises. À RETENIR DANS TOUS LES CAS : laisser
+la place dans le format d'histoire pour pouvoir les ajouter plus tard sans tout refaire (couches décor / personnages / bulle / dessus,
+zones qu'on peut toucher, écran titre = vraie scène, réglages de caméra et d'effets par image).
+Bon signe : deux personnes, sans se concerter, demandent les mêmes choses (menu personnalisé, objets cliquables, effets par-dessus ou
+dessous).
+
+### Demandes d'un utilisateur russophone (Discord, 12/12/2026)
 Il trouve l'interface « très simple, et c'est très bien », mais 4 choses comptent pour lui. Réponse donnée (par l'utilisateur, texte
-préparé par Claude) : « le mode Novel n'est qu'un projet ; oui pour les 4, on en tiendra compte ». Il faut donc les prévoir :
+préparé par Claude) : « le mode Novel n'est qu'un projet ; oui pour les 4, on en tiendra compte ». Pistes si on les fait :
 1. **Effets de fond** (feu, eau, poussière, vent…) dans une image : réutiliser les particules 2D de YopD (Feu, Fumée, Étincelles, Magie,
    Pluie, Neige, Bulles, Traînée ; salves Explosion, Confettis, Poussière, Étoiles). Eau, vent, poussière qui vole : avec l'éditeur de
    particules prévu (`OUTILS_LIBRES.md` de YopD, point 1). Dans l'éditeur : un 6e outil « Effets » ou une entrée de « Plus… ».
@@ -103,7 +111,7 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
 3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel.
 5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
-   + les 9 demandes ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
+   + à peser : les 9 avis d'utilisateurs ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
    dialogue en image + texte réglable, effets au-dessus / en dessous des personnages, sauvegardes toutes faites, liste des succès, caméra image par image).
 6. **Le choix Novel au démarrage** (écran 1) : le plus petit morceau, à la fin.
 
