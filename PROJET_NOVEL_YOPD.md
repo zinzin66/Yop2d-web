@@ -4,7 +4,9 @@ Idée discutée le 11/12/2026 avec l'utilisateur. **COMMENCÉ le 12/12/2026** da
 branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026** : dans l'essai 153, essayé sur tablette par l'utilisateur
 (« ça marche bien » ; une phrase qui dépassait de la bulle : corrigé). **MORCEAU 2 (l'image en grand) FAIT le 12/12/2026**, sans APK :
 dans l'essai 154, essayé sur tablette par l'utilisateur (« ça s'est bien passé, on dirait que tout va bien » ; une remarque : deux
-boutons pour jouer, corrigé).
+boutons pour jouer, corrigé). **MORCEAU 4 (la carte de l'histoire) FAIT le 12/12/2026** : essais 155 et 156, validé sur tablette
+(« on dirait que tout va bien » ; deux remarques corrigées : relier comme avec les nœuds, pouvoir enlever un fil).
+**MORCEAU 3 (la suite d'images d'un moment) FAIT le 12/12/2026**, sans APK : à essayer dans l'essai 157 (pas encore fabriqué).
 L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
@@ -115,10 +117,11 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
    Histoire d'essai « Essai Novel » (`yopd/essai_novel-1.zip`, onglet « En ligne » de YopD à partir de l'essai qui contient le lecteur).
 2. **L'image en grand** (écran 4) : le plus long (tout le travail au doigt). **FAIT le 12/12/2026** (`NovelEditeurYop.inl` de YopD),
    voir « Ce qui a changé en construisant le morceau 2 » ci-dessous.
-3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**.
+3. **La suite d'images** (écran 3) : à ce stade, on peut faire une histoire complète **sans choix**. **FAIT le 12/12/2026, APRÈS
+   le morceau 4** (`NovelBandeYop.inl` de YopD), voir « Ce qui a changé en construisant le morceau 3 » ci-dessous.
 4. **La carte de l'histoire** (écran 2) : choix, plusieurs fins = un vrai visual novel. **FAIT le 12/12/2026, AVANT le morceau 3**
    (demande de l'utilisateur : « commence par la carte » ; `NovelCarteYop.inl` de YopD), voir « Ce qui a changé en construisant
-   le morceau 4 » ci-dessous. À essayer sur tablette dans l'essai 155 (pas encore fabriqué).
+   le morceau 4 » ci-dessous. Essayé sur tablette dans les essais 155 et 156 : validé.
 5. **Finitions** déjà connues dans Yop2D : cœurs d'amitié + cadenas, mode « Écrire », écran titre personnalisable, sauvegardes, galerie, voix,
    + à peser : les 9 avis d'utilisateurs ci-dessus (effets de fond, objets cliquables, menu principal décoré, éléments par-dessus le dialogue, fenêtre de
    dialogue en image + texte réglable, effets au-dessus / en dessous des personnages, sauvegardes toutes faites, liste des succès, caméra image par image).
@@ -177,10 +180,34 @@ Ce qui a été décidé en la construisant :
   ≥ ≤ > < = ≠, une valeur : « amitié ≥ 3 ») et **« Donne »** (ce que le bouton change : « amitié + 1 » ou « clé = 1 »). On touche une variable
   du jeu ou « + Variable » pour en créer une. Une seule condition et une seule variable changée par bouton réglables ici (une histoire
   qui en a plusieurs les garde).
+- **Enlever un fil** (retour de l'essai 156 : « il n'existe rien pour supprimer une connexion ? Annuler supprime aussi la carte ») :
+  on touche la sortie d'où part le fil, puis **« Enlever le fil »** dans le bandeau du haut (ou on touche deux fois la sortie, comme
+  sur les nœuds). Le moment devient une fin ; pour un bouton de choix, le bouton ne mène plus nulle part.
 - **« + Moment »** dans la barre : un moment neuf sur une case libre de la vue. **« ↩ Annuler »** marche aussi pour la carte.
 - **« ▶ Jouer d'ici »** joue le moment choisi sur la carte (sans moment choisi : du début).
-- **Pas encore** : les cartes spéciales « Écran titre » (morceau 5), zoomer avec deux doigts (les boutons suffisent pour l'instant),
-  la suite d'images d'un moment en vignettes (morceau 3 : dans l'image en grand on passe encore d'une image à l'autre avec ◀ ▶).
+- **Pas encore** : les cartes spéciales « Écran titre » (morceau 5), zoomer avec deux doigts (les boutons suffisent pour l'instant).
+
+### Ce qui a changé en construisant le morceau 3 (12/12/2026) : la suite d'images, à essayer dans l'essai 157
+Entre la carte et l'image en grand, il y a maintenant **l'écran de la suite d'images** d'un moment (la « pellicule » de la maquette).
+Le chemin : carte → « Ouvrir » → suite d'images → « Modifier » → image en grand ; on revient par « ◀ Images » puis « ◀ Carte ».
+Ce qui a été décidé en le construisant :
+- **En haut, la rangée de vignettes** : toutes les images du moment côte à côte, en petit ; elle défile au doigt. Chaque vignette
+  montre le décor, les personnages, **le début de la phrase** (de la couleur de celui qui parle) et son numéro.
+- **Sous chaque vignette, ce qui change** par rapport à l'image d'avant, en un ou deux mots : « Décor », « + Pen » (elle arrive),
+  « − Pen » (elle sort), « Visage », « Place », « Musique », « Son ». Rien d'écrit = seule la phrase change.
+- **Un « + » après chaque vignette** : une image de plus à cet endroit, qui reprend tout de celle de gauche (décor, personnages,
+  musique) ; il ne reste qu'à écrire sa phrase. C'est le « copier pour faire la suivante » de la maquette : un seul bouton pour ça.
+- **Au bout de la rangée, la tuile « Ensuite : »** : les boutons du choix, « Fin » ou « → tel moment ». La toucher ouvre la dernière
+  image avec l'outil « Choix ».
+- **Dessous, l'image choisie en grand** (avec sa bulle entière) et ses boutons : **Modifier**, **◀ Avant / Après ▶** (changer sa
+  place dans le moment, d'un cran), **Supprimer**. Quand une image change de place, chaque image continue de montrer exactement la
+  même chose : seul l'ordre change.
+- **Les gestes, comme sur la carte** : toucher une vignette = la choisir ; la toucher encore (ou toucher la grande image) = l'ouvrir.
+- **« ▶ Jouer d'ici »** commence à l'image choisie. **« ↩ Annuler »** marche aussi sur cet écran.
+- Dans l'image en grand, rien n'est retiré : on peut toujours passer d'une image à l'autre avec ◀ ▶ et en ajouter une avec « + »
+  pour écrire à la suite.
+- **Pas encore** : le mode « Écrire » de la maquette (une ligne de texte par image, morceau 5) ; glisser une vignette pour la
+  déplacer de plusieurs crans ; déplacer une image d'un moment à un autre.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
