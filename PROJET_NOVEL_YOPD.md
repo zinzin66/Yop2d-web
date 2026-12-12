@@ -341,7 +341,10 @@ L'utilisateur : « Continue avec les effets et transitions ».
 - **Ambiance** (ajoutée ensuite : « Continue avec les effets de fond ») : 4e rangée du même outil : **Pluie, Neige, Feu, Fumée,
   Magie** (lucioles). Elle dure d'image en image comme la couleur, et continue sans recommencer quand l'image suivante la garde.
   L'aperçu en montre un dessin immobile ; les vraies particules bougent en jouant.
-- Limites : pas encore de couches dessous / dessus des personnages (l'ambiance est toujours devant) ; une seule ambiance à la fois ;
+- **Couches** (« Continue avec les couches derrière les personnages ») : quand une ambiance est choisie, 2 boutons de plus au bout
+  de la rangée : **Par-dessus** (comme avant) ou **Au fond** : l'ambiance passe entre le décor et les personnages (la pluie
+  tombe derrière Lucy). Ça dure comme l'ambiance ; changer seulement la couche ne fait pas recommencer la pluie.
+- Limites : la couleur (Nuit, Soir…) reste toujours par-dessus tout ; une seule ambiance à la fois ;
   on ne règle ni la durée ni la force ; l'écran part du noir sans fermer d'abord l'image d'avant ; le zoom ne vise pas un
   personnage choisi.
 
