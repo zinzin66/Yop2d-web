@@ -11,6 +11,18 @@ comme je n'ai pas l'habitude de ce genre de jeu cela semble compliqué, mais c'e
 **MORCEAU 5 (les finitions) COMMENCÉ le 12/12/2026**, sans APK : le mode « Écrire » (une ligne par image), à essayer dans l'essai 158.
 L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
+**NOUVELLE DIRECTION LE 13/12/2026 (maquette de l'utilisateur, elle remplace le plan en 5 étapes plus bas) : « UNE VIGNETTE = UNE SCÈNE ».**
+Un projet Novel = un projet 2D normal + un bouton **Histoire** (barre du haut, seulement dans les projets Novel) qui ouvre la **carte des
+scènes** : une vignette par scène (sa photo), des flèches entre les scènes (deux flèches qui partent d'une scène = un choix en Y), un
+panneau Nouvelle / Ouvrir / Dupliquer / Renommer / Départ / Supprimer ; toucher une vignette ouvre la scène dans l'éditeur normal.
+Dans la scène : une barre **Dialogue** (un tableau par scène : Qui parle / Texte / Durée en secondes ou « au toucher » ; à la fin le
+texte reste ou s'efface), **Suite** (les flèches et ce qui les déclenche : fin du dialogue, une réponse, un chrono, un toucher),
+**Ambiance** (musique, bruitage, effets), **Style** (fond, police, couleur, vitesse d'écriture). Plus tard, quelques **nœuds Novel**
+(« Quand le dialogue est fini », « Poser un choix », « Lancer le dialogue », « Aller à la ligne… ») que les flèches fabriquent toutes
+seules. Méthode décidée : **l'interface d'abord**, photos envoyées à l'utilisateur avant tout APK, puis on ajoute au fur et à mesure.
+**FAIT le 13/12, sans APK : la coquille de l'interface** (carte, flèches au doigt, barre et 4 fenêtres ; Ambiance et Style = maquettes ;
+rien ne se joue encore). En attente : l'avis de l'utilisateur sur les photos.
+
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
 
