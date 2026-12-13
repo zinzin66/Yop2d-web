@@ -14,6 +14,62 @@ L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
 
+## ⚠ ON S'ARRÊTE POUR RÉFLÉCHIR (13/12/2026) : L'IMAGE EN GRAND DOIT ÊTRE UNE VRAIE SCÈNE 2D
+
+**Ce que l'utilisateur a dit** : « La bulle actuelle, c'est réducteur. Il faudra pouvoir la régler : couleur du fond, opacité, y placer
+une image, la placer à un endroit précis. Exemple : un Novel style BD, le texte dans une bulle au-dessus ou à côté du personnage ;
+avec deux personnages, pareil. Depuis le début nous avions discuté d'une nouvelle façon d'aborder le projet et tu repars dans quelque
+chose de très fermé. Avant de finir quelque chose qui ne va pas correspondre à l'attente, il faut prendre le temps de réfléchir. »
+Règle liée (même jour) : **un moteur ouvert, pas un moule** : une base simple pour les débutants, puis tout réglable, comme
+l'éditeur de scène 2D ; jamais une petite liste fixe quand YopD a déjà mieux.
+
+### Où on s'est éloigné du plan
+Le plan validé disait (plus bas, « 3. Une image en grand ») : **« l'éditeur de scène, le même que pour la 2D mais allégé »**.
+Ce qui a été construit (morceaux 1 et 2) : un **dessin à part**, propre au Novel, avec SON décor, SES personnages et UNE bulle
+fixe en bas. Résultat : rien de la liberté de l'éditeur 2D n'y arrive (placer n'importe quoi n'importe où, fenêtre de couleur,
+style, opacité, images, animations, éléments d'interface, polices, ordre devant / derrière…). Chaque option doit être refaite à la
+main pour le Novel, et le Novel aura toujours un retard sur YopD. C'est la cause de toutes les limites de l'inventaire du 13/12.
+
+### La piste : le Novel ne dessine plus rien lui-même, il fait jouer une vraie scène 2D
+- **Ce qui reste propre au Novel** (et qui marche, validé sur tablette) : la carte des moments, la suite d'images (pellicule), le mode
+  « Écrire », les choix, « Si... », les variables, le lecteur pour le joueur (partie gardée, ◀, menu, sauvegardes, Auto, ▶▶, Cacher,
+  historique, succès, export).
+- **Ce qui change** : ce qu'on VOIT dans une image n'est plus « un décor + des personnages + une bulle » mais **des objets d'une vraie
+  scène 2D de YopD** : images, personnages, bulles, textes, boutons, effets, n'importe quel objet de YopD. Une image de la pellicule
+  = « ce qui change » sur ces objets (une position, une image / un visage, un texte, une opacité, visible ou non…), comme une
+  image clé. La 1re image d'un moment dit tout ; les suivantes seulement ce qui change (la même règle qu'aujourd'hui).
+- **L'image en grand = l'éditeur 2D**, avec une barre d'outils réduite pour le Novel (Décor, Personnages, Bulle, Son, Choix,
+  Effets) et « Plus… » pour tout le reste (tous les objets, l'Inspecteur complet, la fenêtre Style, la fenêtre de couleur, les nœuds).
+- **LA BULLE devient un objet de YopD** (utile aussi aux jeux 2D) : un fond (couleur + opacité, ou une IMAGE à soi), un texte (police,
+  couleur, taille : la fenêtre « Style » qui existe déjà), une pointe optionnelle vers un personnage, posée **où on veut** ou
+  **accrochée à un personnage** (au-dessus, à côté) : elle le suit. **Plusieurs bulles dans une image** (style BD). Pour les
+  débutants : une bulle « en bas de l'écran » toute prête, comme aujourd'hui.
+- **Effets** : une image peut lancer des **actions prises dans la même liste que le Blueprint** (Tremblement, Teinte de l'écran avec
+  n'importe quelle couleur, Filtre, Particules, Glisser vers, Jouer une animation…), avec leurs réglages (durée, force). Un effet
+  ajouté un jour à YopD arrive tout seul dans le Novel.
+- Ouvert ensuite naturellement : boutons de choix = vrais boutons stylés, placés où on veut ; **objets à toucher** (une porte mène
+  à un moment) ; écran titre = une vraie scène ; **mini-jeu** au milieu de l'histoire ; couches devant / derrière = l'ordre des objets.
+
+### Ce qu'on garde, ce qu'on refait
+- GARDÉ : carte, pellicule, « Écrire », choix / « Si... » / variables, tout le lecteur du joueur, le robot.
+- REFAIT : la façon de décrire une image dans le fichier, le dessin pendant le jeu, l'image en grand. Les histoires déjà faites
+  (« Essai Novel ») sont converties toutes seules (décor -> une image de décor ; personnages -> des objets ; phrase -> la bulle du bas).
+
+### Questions à trancher AVANT de construire (rien n'est décidé)
+1. Une **scène par moment**, ou **une seule scène pour toute l'histoire** dont chaque image change des objets ?
+2. Ce qu'une image peut changer « à la main » (position, image, texte, visible, opacité, couleur, taille, ordre, miroir…) et ce qui
+   passe par une action (« Glisser vers », « Grandir en douceur »…).
+3. Le texte qui s'écrit lettre par lettre : dans n'importe quelle bulle, ou seulement dans les bulles « qui parlent » ?
+4. Faire d'abord une **maquette à toucher** (comme celle du 11/12) de l'image en grand façon BD, avant d'écrire le code.
+
+### Ordre proposé (à valider)
+1. Maquette à toucher de l'image en grand « scène 2D + bulles BD » ; l'utilisateur la valide ou la corrige.
+2. L'objet « Bulle » dans YopD (2D aussi) : fond, image, opacité, style du texte, pointe, accrochée à un personnage.
+3. Le format « une image = ce qui change sur les objets » + le lecteur qui fait jouer la vraie scène + conversion des histoires.
+4. L'image en grand = l'éditeur 2D allégé (« Plus… » = tout YopD).
+5. Les actions par image (effets ouverts), puis boutons / objets à toucher, écran titre en scène, mini-jeu.
+L'essai 161 (jeu web réparé, « Cacher », « Si... ») peut sortir AVANT, sans attendre : rien de tout ça ne le change.
+
 ## Pourquoi
 
 - Dans Yop2D, on a ajouté beaucoup de fonctions visual novel très vite (Dire une phrase, Poser un choix, Changer le décor,
