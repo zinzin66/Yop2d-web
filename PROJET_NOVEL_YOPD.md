@@ -37,6 +37,7 @@ un aperçu. **FAIT ensuite (13/12, sans APK) : l'ancien onglet « Histoire » es
 sur sa scène, son histoire reste dans le fichier et se joue encore, mais ne se modifie plus (le projet en ligne `essai_novel` est
 dans ce cas : à remplacer un jour par un exemple nouvelle façon). Le code de l'ancien éditeur dort encore : grand ménage une fois
 décidé quels outils du joueur (essais 158-160) on reprend pour la nouvelle façon.
+**FAIT ensuite (13/12, sans APK) : bugs A23 et A24 corrigés** (ordre de l'utilisateur : « les bugs, puis les outils, puis l'exemple ») : un texte en Fondu lent apparaît enfin ; Projet → « Écran du jeu... » → « Adapter à l'écran du joueur » (Garder la forme = bandes noires, réglage de départ / Étirer / Remplir = l'ancienne façon), en 2D ; en jouant dans l'éditeur le jeu se place sous la barre du haut ; la bande de dialogue et les réponses du Novel restent dans le cadre. Prochaines étapes : choisir les outils du joueur à reprendre, puis refaire l'exemple `essai_novel`.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
