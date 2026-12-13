@@ -77,6 +77,10 @@ et épaisseur du cadre, arrondi, police, couleur du texte). La Bulle part de lui
    (vers quel objet ; triangle / petits ronds / aucune), « Accrochée à » (un objet ; au-dessus / à côté / libre : elle le suit pendant
    le jeu), la forme (arrondie, rectangle, nuage, cri, aucune), une image de fond (images du projet). Modèles tout prêts (bulle du
    bas, BD, pensée, cri, cartouche) + « Enregistrer comme modèle ». Nœuds : « Changer le texte » marche déjà ; à voir : « Pointe vers ».
+   **FAIT le 13/12 (nuit), dans le code de YopD, sans APK** : formes Arrondie / Nuage / Cri / Aucune (texte seul), pointe Triangle /
+   Petits ronds / Aucune, « Pointe vers », « Accrochée » (Non (libre) / Au-dessus / À droite / À gauche ; la déplacer au doigt la rend libre),
+   texte qui va à la ligne et rapetisse pour tenir, modèles BD / Pensée / Cri / Cartouche / Sombre (dans la fenêtre « Style... »).
+   PAS ENCORE : image de fond, « Enregistrer comme modèle ».
 2. **Images = scènes** : chaque image d'un moment pointe vers une scène du projet (cachée de la liste normale des scènes). « + Image » =
    copie de la scène d'avant. Toucher une image ouvre sa scène dans l'éditeur 2D + **barre Novel** (◀ Image n / N ▶, + Image, Suite
    d'images, Carte, Jouer d'ici, Ensuite). Vignettes de la pellicule et de la carte = petite photo de la scène.
