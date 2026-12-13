@@ -21,7 +21,11 @@ texte reste ou s'efface), **Suite** (les flèches et ce qui les déclenche : fin
 (« Quand le dialogue est fini », « Poser un choix », « Lancer le dialogue », « Aller à la ligne… ») que les flèches fabriquent toutes
 seules. Méthode décidée : **l'interface d'abord**, photos envoyées à l'utilisateur avant tout APK, puis on ajoute au fur et à mesure.
 **FAIT le 13/12, sans APK : la coquille de l'interface** (carte, flèches au doigt, barre et 4 fenêtres ; Ambiance et Style = maquettes ;
-rien ne se joue encore). En attente : l'avis de l'utilisateur sur les photos.
+disposition validée par l'utilisateur). **FAIT ensuite, sans APK : le dialogue se joue** : « ▶ Jouer » depuis la carte part de la
+scène de départ ; les lignes du tableau passent une à une (durée, ou « au toucher ») ; un personnage qui a sa Bulle dans la scène
+parle dedans, le Narrateur (ou un personnage sans Bulle) parle dans une bande de texte en bas de l'écran ; à la fin le texte reste
+ou s'efface et la flèche « fin du dialogue » mène à la scène suivante. Prochaine étape : les nœuds Novel et les flèches « une
+réponse / un chrono / un toucher ».
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
