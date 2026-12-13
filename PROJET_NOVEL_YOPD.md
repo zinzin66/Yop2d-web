@@ -50,6 +50,23 @@ main pour le Novel, et le Novel aura toujours un retard sur YopD. C'est la cause
 - Ouvert ensuite naturellement : boutons de choix = vrais boutons stylés, placés où on veut ; **objets à toucher** (une porte mène
   à un moment) ; écran titre = une vraie scène ; **mini-jeu** au milieu de l'histoire ; couches devant / derrière = l'ordre des objets.
 
+### IDÉE DE L'UTILISATEUR (13/12, après la maquette des bulles) : CHAQUE IMAGE = UNE VRAIE SCÈNE, OUVERTE DANS L'ÉDITEUR DE SCÈNE
+« Chaque vignette est une scène : pourquoi ne pas utiliser l'éditeur de scène ? On n'aurait pas à tout reconstruire, juste un ou deux
+menus propres à ce mode. » -> RETENU (c'est plus simple que « une image = ce qui change »). Vérifié dans le code : une scène est une entrée
+de `scenes_` (projet.json), `ChangerScene` / `ChargerScene` la remplacent vite ; rien n'empêche d'en avoir beaucoup.
+- « + Image » dans la pellicule = une COPIE de la scène de l'image d'avant (on ne change que ce qui bouge).
+- Ouvrir une image = ouvrir sa scène dans l'éditeur 2D habituel, avec une barre Novel en plus : « ◀ Image 4 / 6 ▶ », « + Image »,
+  « Pellicule », « Carte », « Jouer d'ici », et pour la dernière image : « Ensuite » (moment / choix / Si... / fin).
+- À ajouter à YopD (utile aussi aux jeux 2D) : l'objet « Bulle » (maquette écran 5) ; un « Personnage » avec ses visages si l'objet
+  animé ne suffit pas.
+- Ces scènes ne s'affichent pas dans la liste normale des scènes (la pellicule et la carte sont leur liste).
+- Le lecteur du joueur fait jouer ces scènes l'une après l'autre (texte lettre par lettre dans la bulle de qui parle, attendre le
+  toucher, menu, sauvegardes, historique… déjà faits). Les nœuds d'une scène marchent : mini-jeu, objets à toucher = gratuits.
+- Le mode « Écrire » modifie le texte de la bulle de qui parle de chaque scène.
+Points à trancher : (1) un objet qui porte le même nom dans 2 images qui se suivent glisse doucement vers sa nouvelle place (au lieu
+de sauter) ? (2) changer un objet « dans cette image et les suivantes » (ex. la tenue de Hana) : un bouton pour ça ?
+(3) les histoires déjà faites sont converties automatiquement en scènes.
+
 ### Ce qu'on garde, ce qu'on refait
 - GARDÉ : carte, pellicule, « Écrire », choix / « Si... » / variables, tout le lecteur du joueur, le robot.
 - REFAIT : la façon de décrire une image dans le fichier, le dessin pendant le jeu, l'image en grand. Les histoires déjà faites
