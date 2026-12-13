@@ -38,6 +38,7 @@ sur sa scène, son histoire reste dans le fichier et se joue encore, mais ne se 
 dans ce cas : à remplacer un jour par un exemple nouvelle façon). Le code de l'ancien éditeur dort encore : grand ménage une fois
 décidé quels outils du joueur (essais 158-160) on reprend pour la nouvelle façon.
 **FAIT ensuite (13/12, sans APK) : bugs A23 et A24 corrigés** (ordre de l'utilisateur : « les bugs, puis les outils, puis l'exemple ») : un texte en Fondu lent apparaît enfin ; Projet → « Écran du jeu... » → « Adapter à l'écran du joueur » (Garder la forme = bandes noires, réglage de départ / Étirer / Remplir = l'ancienne façon), en 2D ; en jouant dans l'éditeur le jeu se place sous la barre du haut ; la bande de dialogue et les réponses du Novel restent dans le cadre. Prochaines étapes : choisir les outils du joueur à reprendre, puis refaire l'exemple `essai_novel`.
+**FAIT ensuite (13/12, sans APK) : les pointes fines des flèches en 2D (A19) et le MENU DU JOUEUR nouvelle façon** : dans le jeu d'un projet Novel, « Menu » (le jeu se met en pause : volume de la musique et des sons, Historique, Sauvegarder / Charger dans 6 emplacements) et « Auto » (les phrases passent toutes seules). Une sauvegarde garde la scène, la phrase en cours et les variables du jeu. La partie est aussi gardée toute seule à chaque scène (pour un futur « Continuer » sur l'écran titre). Reste à choisir : ◀, ▶▶, écran titre, succès, cœurs.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
@@ -582,3 +583,5 @@ suite = { sorte « moment », vers } | { sorte « fin », nom }
 - YopD a **4 langues** pour ses textes (français, anglais, portugais, russe) : les textes du Novel sont écrits dans les 4.
 
 Plus tard, seulement si des auteurs le demandent : un bouton « importer une histoire ink » (écrite sur ordinateur avec Inky).
+
+- 13/12/2026, CONSIGNE DE L'UTILISATEUR : « Il faut utiliser les interfaces UI du moteur, ne pas perdre de temps à les dessiner ». Le menu du joueur de NovelMenuJeuYop.inl (boutons dessinés à la main) est À REFAIRE avec les objets d'interface du moteur (scène HUD « Menu du joueur » : ui_bouton, ui_panneau, ui_curseur, ui_defilement + nœuds). Garder : fichier projet.parties, 6 emplacements, sauvegarde auto, RepriseMj, volume. Proposition faite, en attente du « oui ». (dépôt yopd)
