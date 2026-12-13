@@ -328,7 +328,8 @@ auto et le volume ».
 - Limites : pas de petite image dans un emplacement ; l'historique repart de zéro quand on reprend une partie ; « Auto » n'a pas de
   réglage de vitesse.
 - Reste, face à Ren'Py (liste par urgence) : essayer un vrai jeu exporté en APK ; ~~effets et transitions~~ (1er pas fait, voir
-  plus bas) ; traduire les phrases ; texte en couleur / gras ; le joueur tape son prénom ; cacher la bulle ; galerie des fins.
+  plus bas) ; traduire les phrases ; texte en couleur / gras ; le joueur tape son prénom ; ~~cacher la bulle~~ (fait le 13/12,
+  voir plus bas) ; galerie des fins.
 
 ### Les effets d'écran d'une image (demande 10 du testeur russophone, 1er pas)
 L'utilisateur : « Continue avec les effets et transitions ».
@@ -359,6 +360,14 @@ L'utilisateur : « Continue avec les effets et transitions ».
 - Renommer le moment renomme aussi sa carte. Pas de 2e Blueprint : c'est celui de la scène, qui tourne déjà pendant l'histoire.
 - Limites : les nœuds sont dans la scène ouverte quand on touche « Nœuds » ; deux moments du même nom partagent leurs nœuds ;
   supprimer un moment laisse sa carte dans le Blueprint ; les nœuds partent juste après l'arrivée de la 1re image.
+
+## Le bouton « Cacher » (13/12/2026, après l'essai 160) — pour l'essai 161
+
+- L'utilisateur : « Continue avec le bouton pour cacher la bulle » (dans la liste face à Ren'Py).
+- Pendant l'histoire, en haut, après « ▶▶ » : un bouton **Cacher**. Il enlève la bulle, les choix et les boutons : on voit
+  l'image entière. Un toucher n'importe où fait tout revenir **sans faire avancer l'histoire** ; le toucher suivant avance.
+- Avec « Auto » : rien n'avance tant que c'est caché.
+- Limites : les bandeaux « Succès » et « cœurs » restent visibles ; pas encore essayé au doigt.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
