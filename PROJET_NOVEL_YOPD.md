@@ -66,6 +66,9 @@ de `scenes_` (projet.json), `ChangerScene` / `ChargerScene` la remplacent vite ;
 Points à trancher : (1) un objet qui porte le même nom dans 2 images qui se suivent glisse doucement vers sa nouvelle place (au lieu
 de sauter) ? (2) changer un objet « dans cette image et les suivantes » (ex. la tenue de Hana) : un bouton pour ça ?
 (3) les histoires déjà faites sont converties automatiquement en scènes.
+RÉPONSES DE L'UTILISATEUR (13/12) : (1) un RÉGLAGE avec plusieurs choix (sauter / glisser / fondu…) plutôt qu'un seul comportement ;
+(2) la nouvelle image est une copie : le personnage reste identique, PAS de bouton « changer dans les suivantes » (on règle la nouvelle
+scène si besoin) ; (3) PAS de conversion : « Essai Novel » (seul exemple) sera supprimé s'il ne marche plus, on en refera un.
 
 ### Ce qu'on garde, ce qu'on refait
 - GARDÉ : carte, pellicule, « Écrire », choix / « Si... » / variables, tout le lecteur du joueur, le robot.
