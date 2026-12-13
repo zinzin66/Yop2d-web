@@ -84,6 +84,10 @@ et épaisseur du cadre, arrondi, police, couleur du texte). La Bulle part de lui
 2. **Images = scènes** : chaque image d'un moment pointe vers une scène du projet (cachée de la liste normale des scènes). « + Image » =
    copie de la scène d'avant. Toucher une image ouvre sa scène dans l'éditeur 2D + **barre Novel** (◀ Image n / N ▶, + Image, Suite
    d'images, Carte, Jouer d'ici, Ensuite). Vignettes de la pellicule et de la carte = petite photo de la scène.
+   **FAIT le 13/12 (nuit), dans le code de YopD, sans APK** : « Modifier » ouvre l'image dans l'éditeur de scène ; une image d'avant
+   reçoit sa scène fabriquée d'après elle (décor, personnages, Bulle) ; barre Novel en bas (◀ Images, ◀ Image n / N ▶, +, Réglages...) ;
+   « + » = copie de la scène ; la phrase de l'image = le texte de sa Bulle ; vignettes = photo de la scène ; scènes cachées des listes.
+   PAS ENCORE : le jeu ne joue pas encore les scènes (étape 3).
 3. **Le lecteur** fait jouer les scènes l'une après l'autre : la bulle de qui parle s'écrit lettre par lettre, on attend le toucher ;
    réglage « Passage d'une image à l'autre » avec plusieurs choix (sauter, glisser, fondu… pour les objets du même nom).
    Menu, sauvegardes, historique, Auto, Cacher, Si..., choix : repris.
