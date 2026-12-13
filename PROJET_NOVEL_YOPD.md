@@ -70,6 +70,25 @@ RÉPONSES DE L'UTILISATEUR (13/12) : (1) un RÉGLAGE avec plusieurs choix (saute
 (2) la nouvelle image est une copie : le personnage reste identique, PAS de bouton « changer dans les suivantes » (on règle la nouvelle
 scène si besoin) ; (3) PAS de conversion : « Essai Novel » (seul exemple) sera supprimé s'il ne marche plus, on en refera un.
 
+### PLAN DE CONSTRUCTION « CHAQUE IMAGE = UNE SCÈNE » (13/12/2026, à valider)
+Vu dans le code : l'élément d'interface « Panneau » (ui_panneau) a déjà un texte, une couleur, l'opacité, la fenêtre « Style » (couleur
+et épaisseur du cadre, arrondi, police, couleur du texte). La Bulle part de lui.
+1. **L'objet « Bulle »** (ui_bulle, dans « + » de l'éditeur 2D, catégorie interface ; utile aussi aux jeux) = le Panneau + : la pointe
+   (vers quel objet ; triangle / petits ronds / aucune), « Accrochée à » (un objet ; au-dessus / à côté / libre : elle le suit pendant
+   le jeu), la forme (arrondie, rectangle, nuage, cri, aucune), une image de fond (images du projet). Modèles tout prêts (bulle du
+   bas, BD, pensée, cri, cartouche) + « Enregistrer comme modèle ». Nœuds : « Changer le texte » marche déjà ; à voir : « Pointe vers ».
+2. **Images = scènes** : chaque image d'un moment pointe vers une scène du projet (cachée de la liste normale des scènes). « + Image » =
+   copie de la scène d'avant. Toucher une image ouvre sa scène dans l'éditeur 2D + **barre Novel** (◀ Image n / N ▶, + Image, Suite
+   d'images, Carte, Jouer d'ici, Ensuite). Vignettes de la pellicule et de la carte = petite photo de la scène.
+3. **Le lecteur** fait jouer les scènes l'une après l'autre : la bulle de qui parle s'écrit lettre par lettre, on attend le toucher ;
+   réglage « Passage d'une image à l'autre » avec plusieurs choix (sauter, glisser, fondu… pour les objets du même nom).
+   Menu, sauvegardes, historique, Auto, Cacher, Si..., choix : repris.
+4. **Le mode « Écrire »** change le texte de la bulle de qui parle de chaque scène. « Nouveau projet → Novel » crée la 1re scène toute
+   prête (décor + un personnage + une bulle du bas).
+5. **On enlève** l'ancien dessin des images (décor / personnages / bulle propres au Novel) et l'éditeur d'image à part. Pas de
+   conversion : « Essai Novel » est supprimé s'il ne marche plus (décision de l'utilisateur), on en refera un.
+Chaque étape = des essais robot + photos, puis un essai sur tablette quand l'utilisateur le demande.
+
 ### Ce qu'on garde, ce qu'on refait
 - GARDÉ : carte, pellicule, « Écrire », choix / « Si... » / variables, tout le lecteur du joueur, le robot.
 - REFAIT : la façon de décrire une image dans le fichier, le dessin pendant le jeu, l'image en grand. Les histoires déjà faites
