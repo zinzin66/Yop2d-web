@@ -32,7 +32,11 @@ APK : Ambiance et Style pour de vrai** (des menus, pas des nœuds : choix de l'u
 même » = celle de la scène d'avant continue sans recommencer, silence, ou une musique importée), bruitage, pluie / neige / nuit /
 brouillard / coucher de soleil, effet d'écran. Style de toute l'histoire : fond, couleur du texte et du nom, taille, police,
 vitesse d'écriture (la phrase s'écrit lettre par lettre, dans la bande et dans les Bulles ; un toucher l'écrit d'un coup), avec
-un aperçu. Prochaine étape : retirer l'ancien onglet Histoire.
+un aperçu. **FAIT ensuite (13/12, sans APK) : l'ancien onglet « Histoire » est retiré** (demande de l'utilisateur) : le bouton
+« Histoire » n'existe plus que dans un projet Novel, Outils → « Histoire (Novel)... » a disparu ; un ancien projet à moments s'ouvre
+sur sa scène, son histoire reste dans le fichier et se joue encore, mais ne se modifie plus (le projet en ligne `essai_novel` est
+dans ce cas : à remplacer un jour par un exemple nouvelle façon). Le code de l'ancien éditeur dort encore : grand ménage une fois
+décidé quels outils du joueur (essais 158-160) on reprend pour la nouvelle façon.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
