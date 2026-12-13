@@ -64,6 +64,8 @@ main pour le Novel, et le Novel aura toujours un retard sur YopD. C'est la cause
 
 ### Ordre proposé (à valider)
 1. Maquette à toucher de l'image en grand « scène 2D + bulles BD » ; l'utilisateur la valide ou la corrige.
+   FAITE le 13/12 : écran « 5. Bulles façon BD » de la maquette https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
+   (bulles déplaçables, accrochées ou libres, modèles, fond / opacité / image / bord, police, pointe, apparition, « Jouer d'ici »). EN ATTENTE de l'avis de l'utilisateur.
 2. L'objet « Bulle » dans YopD (2D aussi) : fond, image, opacité, style du texte, pointe, accrochée à un personnage.
 3. Le format « une image = ce qui change sur les objets » + le lecteur qui fait jouer la vraie scène + conversion des histoires.
 4. L'image en grand = l'éditeur 2D allégé (« Plus… » = tout YopD).
