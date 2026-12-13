@@ -369,6 +369,16 @@ L'utilisateur : « Continue avec les effets et transitions ».
 - Avec « Auto » : rien n'avance tant que c'est caché.
 - Limites : les bandeaux « Succès » et « cœurs » restent visibles ; pas encore essayé au doigt.
 
+## La suite automatique « Si... » (13/12/2026, après l'essai 160) — pour l'essai 161
+
+- L'utilisateur : « Oui, commence par la suite automatique » (la base des histoires à plusieurs fins).
+- Dans « Ensuite : », un 4e choix **Si...** à côté de Fin / Un moment / Un choix. À la fin du moment, l'histoire choisit
+  **toute seule** où elle va, selon une variable du jeu. Exemple : **« Si ♥ Lucy ≥ 3 → Belle fin »**, **« Sinon → Fin triste »**.
+  Le joueur ne voit aucun bouton.
+- On peut avoir jusqu'à 4 cas : le premier qui est vrai gagne ; « Sinon » est le dernier. « + Si » ajoute un cas avant « Sinon ».
+- Chaque cas peut aussi donner quelque chose (« Donne »), comme un bouton de choix. Sur la carte, chaque cas a sa sortie et son fil.
+- Limites : une seule condition par cas ; pas encore essayé au doigt.
+
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
 - Lire le dépôt privé `zinzin66/yopd` (à ajouter à la session) pour voir ce qui peut servir (affichage d'images, de texte,
