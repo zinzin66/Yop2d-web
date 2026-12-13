@@ -111,6 +111,19 @@ Réponse donnée : « c'est noté » pour les 4 points suivants (le reste de sa 
    Douceur de la caméra (CLAUDE.md de YopD, section « Caméra »). Dans l'éditeur Novel : avec les « Effets d'écran » de « Plus… » ou
    un outil à part ; petite étiquette sur la vignette (« Zoom », « Tremblement »).
 
+### Retour d'un utilisateur russophone sur l'essai 159 (Discord, 12/12/2026)
+« L'interface ne sera pas compliquée, elle me plaît ; elle est très claire, un débutant s'y retrouvera facilement, tout est intuitif. »
+Deux demandes (rien n'est promis, à décider par l'utilisateur) :
+10. **Effets visuels** : il ne les a trouvés nulle part (c'est vrai : il n'y en a pas encore). C'est la 3e demande des effets (avis 1, 6
+    et 9 ci-dessus). Piste en 3 pas : d'abord « Effets... » dans « Plus… » d'une image (tremblement, flash, fondu au noir, teinte, zoom :
+    tout existe déjà dans les nœuds de YopD) ; puis les effets de fond (pluie, neige, feu…) ; puis les couches dessous / dessus.
+11. **Des nœuds pour chaque carte** de la carte de l'histoire, réglables à part. Prévu dans la maquette (« Blueprint de ce moment
+    (avancé) »). Piste : pendant une histoire, les nœuds de la scène tournent déjà ; l'histoire « appellerait » un événement au début de
+    chaque moment, et un bouton « Nœuds » sur le panneau d'une carte ouvrirait le Blueprint sur l'événement de ce moment. Des nœuds par
+    carte, sans un deuxième Blueprint. (Les effets des nœuds — tremblement, flash… — marcheraient alors aussi.)
+Conseil : 10 d'abord (pour tous), puis 11 (pour aller plus loin). Ni l'un ni l'autre n'est urgent : rien ne casse.
+**FAITS le 12/12/2026 : 10 (effets, ambiances, couches) et 11 (bouton « Nœuds » d'un moment) ; dans l'essai 160 (fabriqué le 13/12/2026).**
+
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
 1. **Le lecteur d'histoire** (invisible, le cœur) : jouer décor, personnages, bulle, avancer au toucher, boutons de choix.
@@ -293,6 +306,59 @@ sont construites sans essai (vérifiées par le robot et sur photos seulement), 
 
 ### Ce qui reste
 - Galerie (à peser : qu'est-ce qu'on y range ?), voix. Puis le morceau 6 : le choix « Novel » au démarrage de YopD.
+- DÉCISION (12/12, soir) : « on passe directement au choix « Novel » au démarrage » = pas de galerie (ni voix) pour l'instant.
+
+## Morceau 6, menu du joueur, effets d'écran et nœuds par carte (12/12/2026) — dans l'essai 160 (fabriqué le 13/12/2026, à essayer)
+
+### Morceau 6 : « Novel » dans « Nouveau projet »
+- Page d'accueil → « + Créer un projet... » : la ligne « Première scène » propose **2D**, **3D**, **Novel** (avec la phrase
+  « Une histoire à choix, en images »). « Créer » avec « Novel » ouvre directement la **carte d'une histoire toute neuve**
+  (un moment « Début », une image vide). Outils → « Histoire (Novel)... » reste pour un jeu 2D qui existe déjà.
+
+### Le menu du joueur (comme dans Ren'Py)
+L'utilisateur a demandé ce qui manquait face à Ren'Py, par urgence, puis : « commence par les sauvegardes, l'historique, l'avance
+auto et le volume ».
+- En haut à gauche pendant la lecture : **« Menu »** (l'ancien « Aa »), **« ◀ »**, **« Auto »** (les phrases avancent toutes
+  seules, plus longtemps pour une longue phrase ; attend devant un choix), **« ▶▶ »** (passe vite les images déjà lues ; s'arrête à
+  un choix, à une image jamais lue, à la fin, ou au premier toucher).
+- Le panneau « Menu » : vitesse du texte ; **volume de la musique et des sons** (− / + par 10 %, gardé pour les parties
+  suivantes) ; **« Historique »** (relire les phrases passées, en faisant défiler) ; **« Sauvegarder »** et **« Charger »**
+  (6 emplacements, chacun avec le nom du moment, la date et la phrase ; un emplacement plein demande « Remplacer ? ») ; Succès.
+- L'écran de départ propose **« Charger »** quand il y a des sauvegardes.
+- Limites : pas de petite image dans un emplacement ; l'historique repart de zéro quand on reprend une partie ; « Auto » n'a pas de
+  réglage de vitesse.
+- Reste, face à Ren'Py (liste par urgence) : essayer un vrai jeu exporté en APK ; ~~effets et transitions~~ (1er pas fait, voir
+  plus bas) ; traduire les phrases ; texte en couleur / gras ; le joueur tape son prénom ; cacher la bulle ; galerie des fins.
+
+### Les effets d'écran d'une image (demande 10 du testeur russophone, 1er pas)
+L'utilisateur : « Continue avec les effets et transitions ».
+- L'image en grand a un **6e outil « Effets »** (sous « Choix ») avec 3 rangées :
+  **Apparition** (cette image seulement, quand elle arrive) : Fondu, Fondu blanc, Rond, Rideau, Flash, Tremblement ;
+  **Couleur** (dure jusqu'à une image qui la change) : Nuit, Soir, Souvenir, Danger ;
+  **Zoom** (dure aussi) : Proche, Très proche ; la vue monte un peu vers les visages.
+- L'aperçu montre la couleur, et un cadre blanc pour ce qui restera à l'écran avec un zoom. La bande d'images écrit « Flash »,
+  « Couleur », « Zoom » sous la vignette. L'apparition se voit en jouant (« ▶ Jouer d'ici ») ; elle ne se rejoue pas avec « ◀ »
+  ni pendant « ▶▶ ».
+- **Ambiance** (ajoutée ensuite : « Continue avec les effets de fond ») : 4e rangée du même outil : **Pluie, Neige, Feu, Fumée,
+  Magie** (lucioles). Elle dure d'image en image comme la couleur, et continue sans recommencer quand l'image suivante la garde.
+  L'aperçu en montre un dessin immobile ; les vraies particules bougent en jouant.
+- **Couches** (« Continue avec les couches derrière les personnages ») : quand une ambiance est choisie, 2 boutons de plus au bout
+  de la rangée : **Par-dessus** (comme avant) ou **Au fond** : l'ambiance passe entre le décor et les personnages (la pluie
+  tombe derrière Lucy). Ça dure comme l'ambiance ; changer seulement la couche ne fait pas recommencer la pluie.
+- Limites : la couleur (Nuit, Soir…) reste toujours par-dessus tout ; une seule ambiance à la fois ;
+  on ne règle ni la durée ni la force ; l'écran part du noir sans fermer d'abord l'image d'avant ; le zoom ne vise pas un
+  personnage choisi.
+
+### Des nœuds pour chaque carte de l'histoire
+
+- Demandé par le testeur russophone de l'essai 159 (« des nœuds pour chaque bloc, réglables à part ») : « Continue avec les nœuds
+  pour chaque carte ».
+- Sur la carte de l'histoire, un moment choisi a un bouton **Nœuds** (en bleu quand il a déjà des nœuds). Il ouvre l'onglet
+  « Nœuds » sur une carte **« Quand on appelle « nom du moment » »**, créée si besoin. On y branche ce qu'on veut : Tremblement,
+  Ajouter à une variable, Jouer un son… Ces nœuds partent chaque fois que l'histoire entre dans ce moment.
+- Renommer le moment renomme aussi sa carte. Pas de 2e Blueprint : c'est celui de la scène, qui tourne déjà pendant l'histoire.
+- Limites : les nœuds sont dans la scène ouverte quand on touche « Nœuds » ; deux moments du même nom partagent leurs nœuds ;
+  supprimer un moment laisse sa carte dans le Blueprint ; les nœuds partent juste après l'arrivée de la 1re image.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
