@@ -122,7 +122,7 @@ Deux demandes (rien n'est promis, à décider par l'utilisateur) :
     chaque moment, et un bouton « Nœuds » sur le panneau d'une carte ouvrirait le Blueprint sur l'événement de ce moment. Des nœuds par
     carte, sans un deuxième Blueprint. (Les effets des nœuds — tremblement, flash… — marcheraient alors aussi.)
 Conseil : 10 d'abord (pour tous), puis 11 (pour aller plus loin). Ni l'un ni l'autre n'est urgent : rien ne casse.
-**FAITS le 12/12/2026, sans APK, pour l'essai 160 : 10 (effets, ambiances, couches) et 11 (bouton « Nœuds » d'un moment).**
+**FAITS le 12/12/2026 : 10 (effets, ambiances, couches) et 11 (bouton « Nœuds » d'un moment) ; dans l'essai 160 (fabriqué le 13/12/2026).**
 
 ## Plan de construction (gros chantier, découpé en morceaux utilisables)
 
@@ -308,7 +308,7 @@ sont construites sans essai (vérifiées par le robot et sur photos seulement), 
 - Galerie (à peser : qu'est-ce qu'on y range ?), voix. Puis le morceau 6 : le choix « Novel » au démarrage de YopD.
 - DÉCISION (12/12, soir) : « on passe directement au choix « Novel » au démarrage » = pas de galerie (ni voix) pour l'instant.
 
-## Morceau 6, menu du joueur et effets d'écran (12/12/2026, sans APK) — à essayer dans l'essai 160
+## Morceau 6, menu du joueur, effets d'écran et nœuds par carte (12/12/2026) — dans l'essai 160 (fabriqué le 13/12/2026, à essayer)
 
 ### Morceau 6 : « Novel » dans « Nouveau projet »
 - Page d'accueil → « + Créer un projet... » : la ligne « Première scène » propose **2D**, **3D**, **Novel** (avec la phrase
