@@ -27,8 +27,12 @@ parle dedans, le Narrateur (ou un personnage sans Bulle) parle dans une bande de
 ou s'efface et la flèche « fin du dialogue » mène à la scène suivante. **FAIT ensuite, sans APK : les flèches et les nœuds
 Novel** : une flèche part aussi sur « une réponse » (un bouton, son texte écrit dans la fenêtre Suite), « un chrono » (des secondes
 après le dialogue) ou « un toucher » (un objet de la scène) ; 3 nœuds proposés seulement dans un projet Novel : « Quand le dialogue
-est fini », « Lancer le dialogue », « Aller à la ligne du dialogue ». Les flèches marchent sans nœuds. Prochaine étape :
-Ambiance et Style pour de vrai, puis retirer l'ancien onglet Histoire.
+est fini », « Lancer le dialogue », « Aller à la ligne du dialogue ». Les flèches marchent sans nœuds. **FAIT ensuite, sans
+APK : Ambiance et Style pour de vrai** (des menus, pas des nœuds : choix de l'utilisateur). Ambiance d'une scène : musique (« la
+même » = celle de la scène d'avant continue sans recommencer, silence, ou une musique importée), bruitage, pluie / neige / nuit /
+brouillard / coucher de soleil, effet d'écran. Style de toute l'histoire : fond, couleur du texte et du nom, taille, police,
+vitesse d'écriture (la phrase s'écrit lettre par lettre, dans la bande et dans les Bulles ; un toucher l'écrit d'un coup), avec
+un aperçu. Prochaine étape : retirer l'ancien onglet Histoire.
 
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
