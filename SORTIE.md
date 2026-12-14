@@ -1,6 +1,7 @@
 # Listes de sortie (Google Play et site)
 
 À relire le jour de la publication, dans l'ordre. Les demandes des utilisateurs sont dans `DEMANDES.md`.
+Piste YopD (moteur plus léger) au lieu de Next, ou en appli séparée : `SORTIE_YOPD.md` (14/12/2026, rien de décidé).
 
 # SORTIE DE YOP2D NEXT SUR GOOGLE PLAY (liste préparée le 03/12/2026)
 
