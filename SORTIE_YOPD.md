@@ -58,9 +58,11 @@ Liste des problèmes = rapports Google (Android vitals) et Aptabase notés dans 
 2. ★★ **Nœud inconnu oublié en silence** (même défaut que le Yop2D actuel, noté le 24/10/2026) : un projet fait avec un YopD plus
    récent, ouvert dans un plus ancien, perd ses nœuds inconnus, et l'enregistrement les efface pour de bon (les 3 copies de secours
    limitent la casse). Garder le nœud tel quel, en gris « ⚠ inconnu ». Important aussi pour la compatibilité avec le Yop2D actuel.
-3. ★★ **Côté Android (MainActivity.kt)** : l'export APK, le téléchargement et l'ouverture d'un projet partagé n'attrapent que les
+3. ✅ **FAIT le 14/12/2026** (commit 2974ac2 de `yopd`, sans APK : à essayer dans le prochain essai). ★★ **Côté Android (MainActivity.kt)** : l'export APK, le téléchargement et l'ouverture d'un projet partagé n'attrapent que les
    « Exception » ; un manque de mémoire (OutOfMemoryError) dans ces tâches FERME YopD (c'est exactement le plantage Android 7 du
    Yop2D actuel). Attraper « Throwable ». L'export APK lit en plus tout le jeu en mémoire avant de l'écrire : lire fichier par fichier.
+   Résultat : export d'un jeu avec une musique de 60 Mo réussi avec 32 Mo de mémoire (avant : échec avec 128 Mo), APK identique à
+   l'ancien octet pour octet. Essai automatique : `outils_essai/export_apk/essai_memoire.sh` de YopD.
 4. ★★ **Version Android visée** : `targetSdk = 35`. Google relève l'exigence chaque année (fin août) : vérifier dans la console
    (Yop2D Next visait Android 16). Version minimale : `minSdk = 24` (Android 7) alors que le Yop2D actuel est passé à Android 8
    (le 05/11/2026) : décider.
