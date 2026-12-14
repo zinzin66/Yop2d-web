@@ -67,9 +67,14 @@ Liste des problèmes = rapports Google (Android vitals) et Aptabase notés dans 
    Yop2D actuel). Attraper « Throwable ». L'export APK lit en plus tout le jeu en mémoire avant de l'écrire : lire fichier par fichier.
    Résultat : export d'un jeu avec une musique de 60 Mo réussi avec 32 Mo de mémoire (avant : échec avec 128 Mo), APK identique à
    l'ancien octet pour octet. Essai automatique : `outils_essai/export_apk/essai_memoire.sh` de YopD.
-4. ★★ **Version Android visée** : `targetSdk = 35`. Google relève l'exigence chaque année (fin août) : vérifier dans la console
+4. ✅ **FAIT le 14/12/2026** (commit 482b4cd de `yopd`, sans APK : à essayer dans le prochain essai). ★★ **Version Android visée** : `targetSdk = 35`. Google relève l'exigence chaque année (fin août) : vérifier dans la console
    (Yop2D Next visait Android 16). Version minimale : `minSdk = 24` (Android 7) alors que le Yop2D actuel est passé à Android 8
    (le 05/11/2026) : décider.
+   **Ce qui a été fait** : YopD vise Android 16 (exigé par Google Play pour toute appli nouvelle ou mise à jour depuis le 31/08/2026)
+   et demande Android 8 minimum (décision de l'utilisateur, comme le Yop2D actuel). Viser Android 16 changeait 2 choses, neutralisées
+   (aussi dans les jeux exportés) : le bouton retour du téléphone arrive toujours au jeu, et le sens paysage / portrait est respecté sur
+   tablette. Ces 2 réglages sont « temporaires » pour Google : à refaire avant de viser Android 17 (sans doute exigé fin août 2027).
+   À essayer sur un appareil Android 16 : bouton retour dans un jeu, jeu en portrait sur tablette.
 5. ★ **Plantage pendant le jeu ou l'édition** : seul un plantage pendant l'ouverture d'un projet est repéré. Un repère « YopD est
    ouvert » effacé à la fermeture normale dirait aussi les autres plantages ; y joindre la mémoire de l'appareil (2 Go, 3 Go…) pour
    savoir si ce sont les appareils faibles.
