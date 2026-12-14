@@ -75,9 +75,15 @@ Liste des problèmes = rapports Google (Android vitals) et Aptabase notés dans 
    (aussi dans les jeux exportés) : le bouton retour du téléphone arrive toujours au jeu, et le sens paysage / portrait est respecté sur
    tablette. Ces 2 réglages sont « temporaires » pour Google : à refaire avant de viser Android 17 (sans doute exigé fin août 2027).
    À essayer sur un appareil Android 16 : bouton retour dans un jeu, jeu en portrait sur tablette.
-5. ★ **Plantage pendant le jeu ou l'édition** : seul un plantage pendant l'ouverture d'un projet est repéré. Un repère « YopD est
+5. ✅ **FAIT le 14/12/2026** (`PlantagesYop.inl` de `yopd`, sans APK : à essayer dans le prochain essai). ★ **Plantage pendant le jeu ou l'édition** : seul un plantage pendant l'ouverture d'un projet est repéré. Un repère « YopD est
    ouvert » effacé à la fermeture normale dirait aussi les autres plantages ; y joindre la mémoire de l'appareil (2 Go, 3 Go…) pour
    savoir si ce sont les appareils faibles.
+   **Ce qui a été fait** : un repère « YopD est ouvert » dit ce qu'on faisait (éditeur ou jeu, 2D ou 3D). Il est effacé quand YopD
+   se ferme normalement et quand il passe derrière (Android peut alors le fermer sans que ce soit un plantage). S'il est encore là au
+   démarrage suivant, YopD s'est fermé tout seul : un signal anonyme « error_occurred » part dans les statistiques (PostHog), avec la
+   mémoire de l'appareil en Go. Le signal « yopd_ouvert » emporte aussi la mémoire : en comparant les deux, on saura si ce sont les
+   appareils faibles qui plantent. À LA SORTIE : la page de confidentialité de YopD doit citer la mémoire de l'appareil (un nombre
+   en Go, rien de personnel).
 
 ### À savoir pour la piste A / B
 - Aujourd'hui YopD s'appelle `com.yopd.app` (= appli séparée, piste B). Piste A : il faudrait `com.ludexa.moteur`, la clé de
