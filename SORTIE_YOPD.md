@@ -48,13 +48,24 @@ Liste des problèmes = rapports Google (Android vitals) et Aptabase notés dans 
 - **Pages mémoire de 16 Ko** (exigence Google) : réglage présent.
 
 ### À corriger dans YopD avant Google Play
-1. ★★★ **LA MÉMOIRE DES IMAGES** (le vrai risque sur les appareils d'entrée de gamme) : à l'ouverture d'un projet, YopD charge
+1. ✅ **FAIT le 14/12/2026** (`MemoireImagesYop.inl`, commit 061f032 de `yopd`, sans APK : à essayer dans le prochain essai). ★★★ **LA MÉMOIRE DES IMAGES** (le vrai risque sur les appareils d'entrée de gamme) : à l'ouverture d'un projet, YopD charge
    TOUTES les images du projet (jusqu'à 2000), en taille réelle, avec leurs copies réduites (+33 %), et les garde jusqu'à la fermeture.
    Même chose dans un jeu exporté. Exemple : une histoire Novel avec 10 décors 1920 x 1080 et 30 poses de personnages ≈ 350 Mo
    de mémoire graphique, trop pour un téléphone de 2 ou 3 Go. Pistes : (a) pas de copies réduites pour les images 2D (-25 %) ;
    (b) charger seulement les images de la scène ouverte, libérer les autres au changement de scène ; (c) sur un appareil faible,
    réduire les grandes images (côté 2048 ou moins) ; (d) « Vérifier mon jeu » / Journal : « ce jeu utilise environ N Mo d'images ».
    Gros chantier : proposer le modèle Fable (règle de YopD).
+   **Ce qui a été fait** : à l'ouverture d'un projet (et d'un jeu exporté), YopD ne lit plus que la TAILLE de chaque image. Une image
+   est chargée seulement quand elle sert (un objet de la scène, un décor ou un personnage qui arrive). Quand les images chargées
+   dépassent une limite choisie selon la mémoire de l'appareil (96 Mo pour 2 Go, 144 Mo pour 3 Go, 224 Mo pour 4 Go…), YopD rend
+   celles que personne ne montre plus, les plus anciennes d'abord ; elles reviennent toutes seules si on en a de nouveau besoin.
+   Les grandes images (plus de 1024 px) n'ont plus de copies réduites (-25 %). La bande « Mes images », la carte de l'histoire et les
+   listes du mode Novel montrent de petites images au lieu des grandes. Fenêtre « Variables » pendant le jeu : nouvelle ligne
+   « Images en mémoire : N Mo » (piste d). Contrôlé par le robot (piège `memoire_images` : 12 images, seules celles de la scène montrée
+   restent chargées) et robot complet.
+   **À savoir** : une image se charge au moment où elle apparaît (un grand décor peut faire une toute petite pause en arrivant, au
+   lieu d'une longue attente à l'ouverture). **Pas fait** : réduire les grandes images sur un appareil faible (piste c, trop risqué
+   pour l'instant) ; le paquet d'un jeu exporté est encore préparé en mémoire. **Pas essayé** sur un vrai appareil de 2 ou 3 Go.
 2. ✅ **FAIT le 14/12/2026** (`NoeudsInconnusYop.inl` de `yopd`, sans APK : à essayer dans le prochain essai). ★★ **Nœud inconnu oublié en silence** (même défaut que le Yop2D actuel, noté le 24/10/2026) : un projet fait avec un YopD plus
    récent, ouvert dans un plus ancien, perd ses nœuds inconnus, et l'enregistrement les efface pour de bon (les 3 copies de secours
    limitent la casse). Garder le nœud tel quel, en gris « ⚠ inconnu ». Important aussi pour la compatibilité avec le Yop2D actuel.
