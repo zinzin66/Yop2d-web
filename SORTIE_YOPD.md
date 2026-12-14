@@ -55,9 +55,13 @@ Liste des problèmes = rapports Google (Android vitals) et Aptabase notés dans 
    (b) charger seulement les images de la scène ouverte, libérer les autres au changement de scène ; (c) sur un appareil faible,
    réduire les grandes images (côté 2048 ou moins) ; (d) « Vérifier mon jeu » / Journal : « ce jeu utilise environ N Mo d'images ».
    Gros chantier : proposer le modèle Fable (règle de YopD).
-2. ★★ **Nœud inconnu oublié en silence** (même défaut que le Yop2D actuel, noté le 24/10/2026) : un projet fait avec un YopD plus
+2. ✅ **FAIT le 14/12/2026** (`NoeudsInconnusYop.inl` de `yopd`, sans APK : à essayer dans le prochain essai). ★★ **Nœud inconnu oublié en silence** (même défaut que le Yop2D actuel, noté le 24/10/2026) : un projet fait avec un YopD plus
    récent, ouvert dans un plus ancien, perd ses nœuds inconnus, et l'enregistrement les efface pour de bon (les 3 copies de secours
    limitent la casse). Garder le nœud tel quel, en gris « ⚠ inconnu ». Important aussi pour la compatibilité avec le Yop2D actuel.
+   **Ce qui a été fait** : le nœud inconnu est gardé tel quel et réécrit à l'enregistrement, les fils vers lui aussi, son numéro est
+   réservé ; un bandeau prévient à l'ouverture de la scène et au lancement du jeu : « ⚠ 1 nœud vient d'une version plus récente de
+   YopD. Il est gardé, mais ne marche pas ici. Mettez YopD à jour. » (4 langues). Le nœud n'est pas dessiné (pas de carte grise : le
+   bandeau suffit pour l'instant) et le jeu s'arrête à lui. Contrôlé par le robot (piège `noeuds_inconnus`).
 3. ✅ **FAIT le 14/12/2026** (commit 2974ac2 de `yopd`, sans APK : à essayer dans le prochain essai). ★★ **Côté Android (MainActivity.kt)** : l'export APK, le téléchargement et l'ouverture d'un projet partagé n'attrapent que les
    « Exception » ; un manque de mémoire (OutOfMemoryError) dans ces tâches FERME YopD (c'est exactement le plantage Android 7 du
    Yop2D actuel). Attraper « Throwable ». L'export APK lit en plus tout le jeu en mémoire avant de l'écrire : lire fichier par fichier.
