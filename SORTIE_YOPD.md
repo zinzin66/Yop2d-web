@@ -28,6 +28,50 @@ le moment venu. La liste de sortie de Yop2D Next (prévue sur la même fiche Goo
 **Attention** : Next devait prendre la place de Yop2D sur la même fiche. Une seule appli peut le faire : si YopD prend la fiche
 (piste A), Next ne peut plus la prendre. Il faut choisir LE successeur avant de commencer.
 
+## Vérification du 14/12/2026 : les problèmes du Yop2D actuel sur Google Play, regardés dans le code de YopD
+
+Liste des problèmes = rapports Google (Android vitals) et Aptabase notés dans `CLAUDE.md` du dépôt `yop2d-moteur`
+(octobre-novembre 2026). Code de YopD lu sur la branche `yopd` (commit 696768e).
+
+### Déjà protégé dans YopD (rien à faire)
+- **Boucle de nœuds sans « Attendre »** (5 plantages « StackOverflowError » du Yop2D actuel) : YopD exécute les nœuds sans s'appeler
+  lui-même ; 2000 nœuds par suite et 30 000 par image au plus : le jeu ralentit mais ne plante pas.
+- **Scène qui se relance à son démarrage** (gel du Yop2D actuel) : le changement de scène est fait à l'image suivante, pas de gel.
+- **Fichiers abîmés ou piégés** (script collé qui n'est pas un script, projet coupé, image géante, faux son) : garde-fous du 09/12
+  (`ChargerJson`, images 4096 px au plus, import Android réduit à 2048 px, WAV « 4 Go » refusé, MODE SECOURS si YopD se ferme à
+  l'ouverture d'un projet).
+- **Vignettes et sons qui bloquaient l'écran** (« L'application ne répond plus ») : vignettes réduites à 96 px et gardées ;
+  musiques MP3 lues petit à petit. Et YopD fait son travail en dehors du fil qui reçoit les touchers (architecture SDL) : le message
+  « ne répond plus » de Google est beaucoup moins probable.
+- **Export APK sur Android 7** (plantage « Base64 ») : YopD signe les jeux avec son propre code, sans cette bibliothèque.
+- **Statistiques** : PostHog en place, avec un signal quand YopD s'est fermé tout seul pendant l'ouverture d'un projet.
+- **Pages mémoire de 16 Ko** (exigence Google) : réglage présent.
+
+### À corriger dans YopD avant Google Play
+1. ★★★ **LA MÉMOIRE DES IMAGES** (le vrai risque sur les appareils d'entrée de gamme) : à l'ouverture d'un projet, YopD charge
+   TOUTES les images du projet (jusqu'à 2000), en taille réelle, avec leurs copies réduites (+33 %), et les garde jusqu'à la fermeture.
+   Même chose dans un jeu exporté. Exemple : une histoire Novel avec 10 décors 1920 x 1080 et 30 poses de personnages ≈ 350 Mo
+   de mémoire graphique, trop pour un téléphone de 2 ou 3 Go. Pistes : (a) pas de copies réduites pour les images 2D (-25 %) ;
+   (b) charger seulement les images de la scène ouverte, libérer les autres au changement de scène ; (c) sur un appareil faible,
+   réduire les grandes images (côté 2048 ou moins) ; (d) « Vérifier mon jeu » / Journal : « ce jeu utilise environ N Mo d'images ».
+   Gros chantier : proposer le modèle Fable (règle de YopD).
+2. ★★ **Nœud inconnu oublié en silence** (même défaut que le Yop2D actuel, noté le 24/10/2026) : un projet fait avec un YopD plus
+   récent, ouvert dans un plus ancien, perd ses nœuds inconnus, et l'enregistrement les efface pour de bon (les 3 copies de secours
+   limitent la casse). Garder le nœud tel quel, en gris « ⚠ inconnu ». Important aussi pour la compatibilité avec le Yop2D actuel.
+3. ★★ **Côté Android (MainActivity.kt)** : l'export APK, le téléchargement et l'ouverture d'un projet partagé n'attrapent que les
+   « Exception » ; un manque de mémoire (OutOfMemoryError) dans ces tâches FERME YopD (c'est exactement le plantage Android 7 du
+   Yop2D actuel). Attraper « Throwable ». L'export APK lit en plus tout le jeu en mémoire avant de l'écrire : lire fichier par fichier.
+4. ★★ **Version Android visée** : `targetSdk = 35`. Google relève l'exigence chaque année (fin août) : vérifier dans la console
+   (Yop2D Next visait Android 16). Version minimale : `minSdk = 24` (Android 7) alors que le Yop2D actuel est passé à Android 8
+   (le 05/11/2026) : décider.
+5. ★ **Plantage pendant le jeu ou l'édition** : seul un plantage pendant l'ouverture d'un projet est repéré. Un repère « YopD est
+   ouvert » effacé à la fermeture normale dirait aussi les autres plantages ; y joindre la mémoire de l'appareil (2 Go, 3 Go…) pour
+   savoir si ce sont les appareils faibles.
+
+### À savoir pour la piste A / B
+- Aujourd'hui YopD s'appelle `com.yopd.app` (= appli séparée, piste B). Piste A : il faudrait `com.ludexa.moteur`, la clé de
+  Google Play de l'appli actuelle, et un numéro de version au-dessus de 1254 (aujourd'hui : numéro d'essai + 100, environ 260).
+
 ## Étape 1 : vérifier où en est YopD (à faire en premier, pour les deux pistes)
 
 ### Les nœuds
