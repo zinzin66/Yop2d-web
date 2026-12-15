@@ -162,6 +162,21 @@ modèle « Histoire à choix », projet du guide « Ma première histoire », et
 - [ ] Un nœud inconnu ne disparaît pas : il devient un nœud visible « ⚠ À refaire » qui garde son ancien nom et ses réglages.
 - [ ] Tester avec beaucoup de vrais projets (pas seulement les exemples), dont des histoires.
 
+### Filet de sécurité : l'ancien Yop2D reste téléchargeable (idée de l'utilisateur du 15/12/2026, À FAIRE si on choisit la piste A)
+S'il reste un risque qu'un projet passe mal dans YopD, l'aide de YopD propose un lien pour **télécharger l'ancien Yop2D**, en disant
+clairement : solution PROVISOIRE, pour ne pas perdre un projet existant ; cet ancien Yop2D n'aura plus de mise à jour.
+- [ ] Où mettre le lien : dans l'aide de YopD, dans le bilan affiché à l'ouverture d'un ancien projet (« 3 choses à refaire »), et
+      sur le site (FAQ).
+- [ ] ATTENTION, à préparer AVANT la sortie : deux applis qui portent le même nom de paquet (`com.ludexa.moteur`) ne peuvent pas être
+      installées ensemble, et Android refuse d'installer une version plus ancienne par-dessus une plus récente. Pour revenir à
+      l'ancien Yop2D il faudrait désinstaller YopD, ce qui EFFACE les projets. Il faut donc fabriquer une version spéciale de
+      l'ancien Yop2D avec un AUTRE nom de paquet (par exemple « Yop2D classique »), qui s'installe À CÔTÉ de YopD.
+- [ ] Où la ranger : fichier APK dans les Releases du dépôt public `zinzin66/yop2d` (hors Google Play), ou une deuxième fiche.
+- [ ] Comment le projet y arrive : YopD garde les projets d'origine intacts (voir plus bas) ; un bouton « Exporter le projet
+      d'origine (zip Yop2D) » dans YopD, puis « Importer » dans Yop2D classique.
+- [ ] Texte à écrire (12 langues) : provisoire, plus de mise à jour, et « dites-nous ce qui ne marche pas » (Discord) pour que
+      YopD soit corrigé.
+
 ### Sortie
 - [ ] Test fermé (1 à 2 semaines), puis production avec **déploiement progressif** : 5 %, 20 %, 50 %, 100 %, 2 ou 3 jours à
       chaque palier, en regardant Android vitals, les avis et Discord. Problème grave : « Arrêter le déploiement ».
@@ -192,6 +207,10 @@ modèle « Histoire à choix », projet du guide « Ma première histoire », et
 
 - [ ] Qui remplace Yop2D : Next ou YopD ?
 - [ ] Piste A ou piste B (après l'étape 1 : liste des nœuds et des histoires vérifiée).
+      DIT PAR L'UTILISATEUR le 14/12/2026 : si on arrive à rendre les projets compatibles, YopD remplace directement Yop2D sur la
+      même fiche (piste A) ; sinon appli séparée (piste B : plus long, classement à zéro). Travail en cours dans le dépôt `yopd` :
+      `COMPATIBILITE_YOP2D.md` (nœuds et réglages comparés, sac de réglages des cartes, « repère du Yop2D actuel » = un projet venu
+      de Yop2D garde ses pixels et son 0,0 en haut à gauche ; décision du 15/12 : façon B).
 - [ ] Histoires : garder les anciens nœuds d'histoire dans YopD (conseillé) ou transformer les projets ?
 - [ ] Nom de l'appli (piste B).
 - [ ] Langues de YopD (10 ou 12).
