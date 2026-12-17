@@ -60,6 +60,10 @@ Règles :
     redistribuer). Ils restent chez l'utilisateur ; le projet de la vidéo est gardé à part (dépôt privé ou tablette).
   - Rester honnête : le moteur montré est bien celui des utilisateurs (ils peuvent importer leurs propres .glb) ; écrire
     dans la description que les modèles 3D viennent d'artistes (liste et licences).
+  - RÈGLE DE L'UTILISATEUR (17/12/2026) : dès qu'un modèle (ou une texture, un son, une musique) n'est PAS en CC0, Claude
+    DONNE à l'utilisateur un FICHIER COMPLET, prêt à coller dans la description de la vidéo (pour chaque élément : titre,
+    auteur, lien de la page, licence avec son lien, « modifié » si on l'a allégé / converti / recoloré). Tenir la liste
+    au fur et à mesure dans la section « Crédits » plus bas, pour que le fichier soit juste le jour de la vidéo.
 - Format .glb (seul format accepté par YopD).
 
 Sources repérées :
@@ -97,6 +101,24 @@ Textes de la vidéo, titre et description YouTube : à écrire dans les 12 langu
 5. Pack « course réaliste » allégé (voitures inventées, route, bords de piste, arbres, ciel), CC0, mesuré sur tablette.
 6. Projet de la vidéo (circuit + rivales sur « Suivre le parcours ») en projet en ligne `yopd/`, puis tournage par l'utilisateur.
 7. Vidéo publiée : l'ajouter au site (voir CLAUDE.md, « Nouvelle vidéo YouTube »).
+
+## 7. Méthode de travail (décidée le 17/12/2026 avec l'utilisateur)
+On avance PAR PETITES ÉTAPES VISIBLES : on construit le projet de la vidéo DANS l'éditeur de YopD, comme le ferait un
+utilisateur, et on ajoute au moteur (réglages, nœuds, outils) ce qui manque AU MOMENT où on en a besoin. Chaque étape se
+termine par un essai (APK) que l'utilisateur regarde sur sa tablette. Avantages : on voit des résultats tout de suite, on
+découvre les vrais manques, et tout ce qu'on ajoute sert ensuite à tous les utilisateurs.
+SEULE EXCEPTION : les matériaux réalistes (section 3, ★★★) viennent EN PREMIER, avant de remplir la scène : sans eux,
+une belle voiture paraît plate et on jugerait mal tout le reste.
+Étapes visibles proposées :
+1. Une seule belle voiture dans la visionneuse 3D, avec reflets et relief (matériaux réalistes).
+2. La même voiture sur un bout de route, sous un vrai ciel de coucher de soleil.
+3. Le circuit entier (route, murets, grillages, lampadaires, arbres), mesuré en images par seconde.
+4. La course : la voiture du joueur + 3 rivales sur « Suivre le parcours ».
+5. La vie : fumée des pneus, traces, son du moteur, poussière.
+6. La finition « cinéma » : image propre, caméra de cinéma, ralenti ; puis tournage.
+
+## Crédits (éléments qui ne sont PAS en CC0 ; à recopier dans le fichier de la description)
+- (aucun pour l'instant)
 
 ## Suivi
 - 17/12/2026 : note écrite, inventaire fait. Rien de construit.
