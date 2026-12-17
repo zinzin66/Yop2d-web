@@ -193,3 +193,8 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   freinage, virage serré = les 4 roues), éclairée par le soleil. Idée reprise de la démo « véhicule » d'Urho. Import de modèles 3D :
   l'utilisateur n'y arrive pas (« format non reconnu ou trop gros ») : YopD n'accepte que les .glb de 50 Mo au plus ; le message le dit
   maintenant. À revoir après l'étape 4, avec le modèle du circuit. SUITE : traces de pneus.
+- 17/12/2026 (nuit, toujours) : **TRACES DE PNEUS** dans yopd (même mémoire `ROUES.md`), aussi pour l'essai 179 : le bouton devient
+  « Poussière et traces... » ; partie « Traces de pneus » (case, durée 5-120 s, foncées) ; « Faire déraper » dessine aussi 4 bandes derrière
+  l'objet. En jeu, une roue qui dérape fort laisse une bande sombre avec le dessin du pneu, sur n'importe quel sol (rayon sous la roue),
+  qui pâlit puis disparaît. **ÉTAPE 4 FINIE** (son du moteur, poussière / fumée, traces). PROCHAINE ÉTAPE = 5 (pack « course réaliste »),
+  avec l'import de modèles 3D (.glb seulement pour l'instant).
