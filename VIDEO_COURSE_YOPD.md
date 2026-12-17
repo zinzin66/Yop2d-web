@@ -47,7 +47,19 @@ Règles :
   Garder un œil sur le total de la scène (Next plantait à 344 000 triangles sur le Galaxy A25 ; Urho3D tient
   192 000 à plus de 180 images/s : MESURER avant de grossir).
 - **Aucune vraie marque** (Ferrari, Porsche…, logos) : voitures inventées seulement.
-- Licence CC0 de préférence ; CC-BY permis si l'auteur est cité (description de la vidéo + générique).
+- Licences (17/12/2026, question de l'utilisateur : « c'est seulement pour une vidéo, peut-on sortir du CC0 ? ») : OUI, la
+  vidéo ouvre plus de choix, car on ne redistribue pas les fichiers, on les montre :
+  - OK : CC0 ; CC-BY (citer l'auteur, le titre et la licence dans la description YouTube) ; modèle ACHETÉ avec une licence
+    « Standard » (Sketchfab Store, CGTrader… : usage commercial permis, lire quand même la licence).
+  - À ÉVITER : CC-BY-NC (« pas d'usage commercial » : une vidéo qui fait la promotion de YopD sur une chaîne peut être vue
+    comme commerciale), CC-BY-ND (« pas de modification » : convertir en .glb, alléger, changer une couleur = modifier),
+    CC-BY-SA (le partage à l'identique pourrait s'appliquer à la vidéo : flou), licence « Editorial » (actualités seulement),
+    « usage personnel seulement », modèle sans licence écrite, modèles « extraits » d'un jeu du commerce.
+  - Les licences ne protègent PAS contre les marques : une Ferrari CC-BY reste une Ferrari.
+  - ATTENTION : ces modèles ne vont JAMAIS dans un dépôt public ni dans les projets en ligne `yopd/` (ce serait les
+    redistribuer). Ils restent chez l'utilisateur ; le projet de la vidéo est gardé à part (dépôt privé ou tablette).
+  - Rester honnête : le moteur montré est bien celui des utilisateurs (ils peuvent importer leurs propres .glb) ; écrire
+    dans la description que les modèles 3D viennent d'artistes (liste et licences).
 - Format .glb (seul format accepté par YopD).
 
 Sources repérées :
