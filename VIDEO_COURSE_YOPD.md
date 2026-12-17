@@ -179,3 +179,10 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   courbe de cinéma, contraste, saturation, température, teinte), page « Lumières et objectif » (halo des lumières, vignettage, aberration
   chromatique, grain, flou de vitesse pendant le jeu). Pas de vrai HDR (téléphones OpenGL ES 2) : la courbe de cinéma donne l'effet. Vérifié
   sur ordinateur (robot, photos). À ESSAYER dans l'essai 177. PROCHAINE ÉTAPE = 4 (son du moteur, traces de pneus, fumée).
+- 17/12/2026 (nuit) : **ÉTAPE 4 COMMENCÉE : LE SON DU MOTEUR** dans yopd (commit 8d8f261, mémoire technique = `MOTEUR_SON.md` de yopd) :
+  Inspecteur → partie Comportement → bouton « Son du moteur... » (● quand l'objet en a un). Fenêtre : 7 moteurs (petite voiture, sport,
+  course, camion, moto, kart, électrique), volume, vitesse la plus haute, nombre de rapports, distance d'écoute, effet Doppler, « ▶ Écouter »
+  et « Accélérer » pour essayer sans lancer le jeu. En jeu, le son suit tout seul la vitesse de l'objet (régime, passages de vitesses, plus
+  faible au loin, gauche / droite, Doppler). Sons FABRIQUÉS par nous (CC0, `outils_essai/moteurs/creer_sons_moteur.py` de yopd) : les sons
+  du kit Kenney n'étaient pas téléchargeables d'ici. À ESSAYER dans l'essai 178 (et écouter les démos MP3). SUITE DE L'ÉTAPE 4 : poussière /
+  fumée des roues quand ça dérape (comme l'exemple « véhicule » d'Urho que l'utilisateur aime), puis traces de pneus.
