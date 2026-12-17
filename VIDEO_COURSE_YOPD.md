@@ -172,3 +172,9 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   couvert, Nuit étoilée ; HDR « puresky » de Poly Haven, CC0 : aucun crédit obligatoire). La lumière suit le ciel choisi, le ciel tourne
   avec la direction du soleil, les reflets du chrome et des peintures viennent de la photo, le nœud « Ambiance 3D » change de photo pendant
   le jeu. Vérifié sur ordinateur (robot, photos). À ESSAYER dans l'essai 176. PROCHAINE ÉTAPE = 3 (anti-crénelage / lumière plus belle).
+- 17/12/2026 (nuit, après l'essai 176) : **ÉTAPE 3 CONSTRUITE (l'étalonnage de l'image)** dans yopd (mémoire technique = `ETALONNAGE.md`
+  de yopd) : Réglages de la scène → 5e onglet « Image », réglages AVANCÉS (demande de l'utilisateur) : 8 styles tout prêts (Naturel, Cinéma,
+  Course, Coucher doré, Nuit froide, Rêve, Vieux film…), page « Couleurs et netteté » (bords lissés = anti-crénelage, netteté, exposition,
+  courbe de cinéma, contraste, saturation, température, teinte), page « Lumières et objectif » (halo des lumières, vignettage, aberration
+  chromatique, grain, flou de vitesse pendant le jeu). Pas de vrai HDR (téléphones OpenGL ES 2) : la courbe de cinéma donne l'effet. Vérifié
+  sur ordinateur (robot, photos). À ESSAYER dans l'essai 177. PROCHAINE ÉTAPE = 4 (son du moteur, traces de pneus, fumée).
