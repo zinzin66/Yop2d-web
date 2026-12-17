@@ -186,3 +186,10 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   faible au loin, gauche / droite, Doppler). Sons FABRIQUÉS par nous (CC0, `outils_essai/moteurs/creer_sons_moteur.py` de yopd) : les sons
   du kit Kenney n'étaient pas téléchargeables d'ici. À ESSAYER dans l'essai 178 (et écouter les démos MP3). SUITE DE L'ÉTAPE 4 : poussière /
   fumée des roues quand ça dérape (comme l'exemple « véhicule » d'Urho que l'utilisateur aime), puis traces de pneus.
+- 17/12/2026 (nuit, suite) : essai 177 (l'étalonnage) VALIDÉ (« impeccable »). **ÉTAPE 4, SUITE : LA POUSSIÈRE DES ROUES** dans yopd
+  (mémoire technique = `ROUES.md` de yopd), pour l'essai 179 (la 178 était déjà fabriquée) : Inspecteur → Comportement → « Poussière des
+  roues... » (3D) : Terre, Fumée de pneus, Sable, Neige, Boue ; quantité, sensibilité, taille des nuages, un peu en roulant ; « Faire
+  déraper » pour la voir dans l'éditeur. En jeu, elle sort toute seule quand l'objet dérape (démarrage à fond = roues arrière ; gros
+  freinage, virage serré = les 4 roues), éclairée par le soleil. Idée reprise de la démo « véhicule » d'Urho. Import de modèles 3D :
+  l'utilisateur n'y arrive pas (« format non reconnu ou trop gros ») : YopD n'accepte que les .glb de 50 Mo au plus ; le message le dit
+  maintenant. À revoir après l'étape 4, avec le modèle du circuit. SUITE : traces de pneus.
