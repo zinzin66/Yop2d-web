@@ -121,6 +121,18 @@ une belle voiture paraît plate et on jugerait mal tout le reste.
 5. La vie : fumée des pneus, traces, son du moteur, poussière.
 6. La finition « cinéma » : image propre, caméra de cinéma, ralenti ; puis tournage.
 
+## 8. Fenêtre des matières (maquette montrée à l'utilisateur le 17/12/2026, PAS ENCORE VALIDÉE)
+Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D › un modèle › « Modifier »), même style :
+- à gauche, l'APERÇU en grand (glisser = tourner, − / + = s'approcher) + « Lumière de l'aperçu : Jour / Coucher de soleil / Nuit »
+  (pour voir les reflets et les phares) ;
+- à droite, 2 onglets « Animations » (ce qui existe) et « Matières » (nouveau) : les matières du modèle en boutons (noms lus dans le
+  .glb : Carrosserie, Vitres, Pneus…), puis pour la matière choisie : « Modèle tout prêt » (Peinture de voiture, Chrome, Verre,
+  Caoutchouc, Plastique, Phare allumé…), Couleur (ou l'image du modèle), curseurs Brillance, Métal, Lumière propre, Transparence,
+  cases « Relief fin » (lu dans le modèle) et « Reflets du ciel » ; en bas « ↩ Comme dans le fichier » et « Placer dans la scène ».
+- PRINCIPE : un bon .glb arrive DÉJÀ réglé (YopD lit ses matières tout seul) ; la fenêtre sert à retoucher. Les retouches sont gardées
+  dans le projet (comme les rôles d'animation : clé par modèle), le fichier .glb n'est jamais modifié.
+- L'aperçu change en direct à chaque curseur.
+
 ## Crédits (éléments qui ne sont PAS en CC0 ; à recopier dans le fichier de la description)
 - (aucun pour l'instant)
 
