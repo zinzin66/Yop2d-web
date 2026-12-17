@@ -133,6 +133,22 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   dans le projet (comme les rôles d'animation : clé par modèle), le fichier .glb n'est jamais modifié.
 - L'aperçu change en direct à chaque curseur.
 
+## 9. Ce qu'Urho3D a DÉJÀ pour les matières (vérifié le 17/12/2026, question de l'utilisateur : « ne pas recommencer à zéro »)
+- Fenêtre « Material » de l'éditeur d'Urho3D (`bin/Data/Scripts/Editor/EditorMaterial.as`, 1 027 lignes + `UI/EditorMaterialWindow.xml`) :
+  aperçu en direct (petite scène : boule ou modèle, lumière, caméra), liste des réglages, techniques, enregistrer. MÊME CONSTAT que pour
+  l'éditeur de particules (OUTILS_LIBRES.md de yopd) : fait pour l'ordinateur et la souris, mots techniques anglais (« Shader parameters »,
+  « Techniques », « MatDiffColor »…), écrit en AngelScript alors que l'interface de YopD est en C++. ON NE LE REPREND PAS tel quel ; on garde
+  ses idées (aperçu, liste des réglages, « Revert »). L'aperçu de YopD existe déjà : la visionneuse 3D (`VisionneuseYop.inl`).
+- Démo `42_PBRMaterials` : EXACTEMENT nos curseurs (Roughness = notre « Brillance » à l'envers, Metallic = « Métal », lumière ambiante),
+  changés en direct avec `SetShaderParameter("Roughness" / "Metallic")`. On reprend sa façon de faire.
+- Tout le dessin réaliste est là : techniques `bin/CoreData/Techniques/PBR/` (PBRDiff, PBRNormal, PBRMetallicRough, Emissive, Alpha…),
+  shaders `PBR*.glsl`, `IBL.glsl` (reflets du ciel), `BRDF.glsl`, rendu `PBRDeferred.xml`, ciels `Materials/Skybox.xml` + cartes
+  d'environnement (`*EnvMap.xml`). Il ne manque que le PONT : `LireGlb` -> ces techniques (normal map, métal / rugosité, émissive, occlusion).
+- LIMITE TROUVÉE (IBL.glsl, PBRLitSolid.glsl) : sur téléphone (OpenGL ES), Urho3D prend le reflet du ciel SANS le flouter selon la
+  rugosité : une matière mate risque d'avoir des reflets trop nets. À ESSAYER sur tablette ; si c'est laid : YopD vise Android 8+,
+  donc OpenGL ES 3 (qui sait flouter, `textureLod`) : petite retouche du shader possible.
+- Autres démos utiles plus tard : `08_Decals` (traces de pneus), `19_VehicleDemo` et `46_RaycastVehicle` (vraie voiture), `30_LightAnimation`.
+
 ## Crédits (éléments qui ne sont PAS en CC0 ; à recopier dans le fichier de la description)
 - (aucun pour l'instant)
 
