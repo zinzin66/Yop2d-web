@@ -1,0 +1,86 @@
+# Vidéo « course de voitures » de YopD (note du 17/12/2026)
+
+But (demande de l'utilisateur) : une vidéo qui fait dire « ouf ! c'est un super moteur no code », à partir du circuit
+de voitures de course qui a servi à tester Urho3D. Rien n'est encore construit : cette note garde les idées, ce qui
+existe déjà dans YopD, ce qui manque, et l'ordre de travail proposé.
+
+## 1. L'idée principale
+Le « ouf » ne vient pas seulement de la beauté : il vient de **beau + fluide + fait sans code sur une tablette**.
+- La lumière compte plus que le nombre de triangles.
+- Une vidéo qui saccade tue l'effet : rester léger.
+- La vidéo doit MONTRER l'éditeur (pose de la piste, nœuds, bouton ▶), sinon on croit voir un jeu ordinaire.
+- Rester honnête : montrer aussi le jeu sur un téléphone ordinaire (but de YopD : les appareils d'entrée de gamme).
+
+## 2. Ce qui existe déjà (vérifié dans le dépôt `zinzin66/yopd`, branche `yopd`, le 17/12/2026)
+- Démo `Source/Samples/57_GrandPrixTest/` : la scène « Grand Prix du village » de Next (Kenney Starter Kit Racing
+  + packs Quaternius, CC0), 192 292 triangles, 4 voitures sur un chemin, ombres. MESURÉ (CLAUDE.md de yopd) :
+  Urho3D 180 à 251 images/s sur le Galaxy A25, 133 à 243 sur la tablette ; Godot nu 47 à 80 ; Yop2D Next 40 à 46.
+  Avec collisions (démo 59) : Urho3D environ 3 fois plus rapide que Godot. C'est notre meilleur argument.
+- Dans l'éditeur YopD (`Source/Samples/58_Yop2DMaquette/`) :
+  - objet tout prêt « Voiture » (`voiture3d`, conduite au joystick, vitesse 9) ;
+  - nœud « Suivre le parcours » (`suivre_parcours`) pour les voitures rivales ;
+  - effets 3D qui durent : feu, fumée, étincelles, pluie, neige, poussière, magie ;
+  - « Réglages de la scène » : couleur du ciel, brouillard (léger / moyen / épais), soleil (direction, force),
+    lumière générale, caméra (derrière / yeux / dessus, objet suivi), qualité 3D (ombres 1024 ou 2048) ;
+  - filtres d'écran : 32 filtres du Yop2D actuel + « Lueur » (Bloom d'Urho3D) ; « Bords assombris » ; « Teinte » ;
+  - « Vitesse du jeu (ralenti) », « Vibration », « Zoomer l'écran » ;
+  - modèles 3D importés en .glb (`LireGlb`, avec animations).
+
+## 3. Ce qui manque pour un rendu « ouf » (à construire dans YopD, par ordre d'importance)
+- ★★★ **Matériaux réalistes.** `LireGlb` ne lit que la COULEUR et l'IMAGE de base d'un modèle. Il ignore le relief fin
+  (normal map), le métal / la rugosité (reflets de la carrosserie), la lumière propre (phares, feux arrière) et
+  l'ombre des recoins (occlusion). Un modèle réaliste a donc l'air PLAT aujourd'hui. Urho3D sait pourtant les dessiner
+  (techniques PBR dans `bin/CoreData/Techniques/PBR/`, rendu `PBRDeferred`). C'est LE chantier qui change tout.
+- ★★★ **Vrai ciel** (image de ciel tout autour, avec reflets sur les voitures) : Urho3D a `DiffSkybox` ; YopD n'a
+  qu'une couleur de ciel.
+- ★★ **Image plus propre** : anti-crénelage (bords sans escaliers, `PostProcess/FXAA3.xml`), lumière HDR + Tonemap,
+  Bloom HDR (fichiers déjà dans `bin/Data/PostProcess/`, pas encore proposés dans YopD).
+- ★★ **Son du moteur qui monte avec la vitesse** (Urho3D : changer la fréquence du son ; rien dans YopD).
+- ★★ **Traces de pneus** sur la route (`DecalSet` d'Urho3D ; rien dans YopD).
+- ★ **Vraie physique de voiture** (suspensions, dérapages) : démo `19_VehicleDemo` d'Urho3D ; la « Voiture » de YopD
+  est un objet poussé au joystick.
+- ★ **Caméra de cinéma** pour la vidéo : plans fixes au bord de la piste, caméra basse qui suit, ralenti au virage.
+
+## 4. Modèles 3D : règles et sources
+Règles :
+- Modèles « faits pour les jeux » : environ 20 000 à 50 000 triangles par voiture, images de 1024 ou 2048 pixels.
+  Garder un œil sur le total de la scène (Next plantait à 344 000 triangles sur le Galaxy A25 ; Urho3D tient
+  192 000 à plus de 180 images/s : MESURER avant de grossir).
+- **Aucune vraie marque** (Ferrari, Porsche…, logos) : voitures inventées seulement.
+- Licence CC0 de préférence ; CC-BY permis si l'auteur est cité (description de la vidéo + générique).
+- Format .glb (seul format accepté par YopD).
+
+Sources repérées :
+- **Poly Haven** (polyhaven.com) : décors, rochers, arbres, ciels HDRI réalistes, CC0.
+- **ambientCG** (ambientcg.com) : textures réalistes (route, herbe, béton, terre), CC0.
+- **Sketchfab** (filtre de licence CC0 / CC-BY) : voitures réalistes. Candidat : « Free Concept Car 004 » de
+  Unity Fan, annoncé CC0 (à vérifier sur la page).
+- **Khronos glTF Sample Assets** (GitHub, accessible depuis une session) : « CarConcept » = la même voiture
+  nettoyée et optimisée par Eric Chadwick, très belle, MAIS en CC-BY 4.0 avec des logos Khronos à retirer ;
+  « ToyCar » (CC0) = petite voiture jouet, pas une voiture de course. Bon modèle de TEST pour les matériaux réalistes.
+- **Kenney** (Starter Kit Racing, Car Kit) et **Quaternius** : déjà utilisés, style « dessin animé », CC0.
+- Boutique Godot (`ASSETS_GODOT.md` de Next) : peu de voitures réalistes trouvées le 17/12.
+Accès réseau des sessions Claude : Poly Haven, ambientCG, Sketchfab, kenney.nl, quaternius.com BLOQUÉS le 17/12/2026
+(demande d'autorisation faite à l'utilisateur) ; GitHub et la boutique Godot passent.
+
+## 5. Scénario de la vidéo (60 à 90 secondes, proposition)
+1. 0-10 s : la course, filmée comme au cinéma (caméra basse, coucher de soleil, fumée des pneus, son du moteur).
+2. Texte à l'écran : « Fait sur une tablette. Sans une ligne de code. »
+3. 10-40 s en accéléré : poser la piste, ajouter une voiture, brancher 3 ou 4 nœuds, toucher ▶.
+4. 40-60 s, changements en direct : jour -> nuit (phares), pluie, changer de voiture.
+5. 60-75 s : le jeu sur un téléphone ordinaire, compteur d'images par seconde visible.
+6. Fin : logo, « Gratuit, sans publicité », lien Google Play.
+Textes de la vidéo, titre et description YouTube : à écrire dans les 12 langues de Next / YopD quand la vidéo sera prête.
+
+## 6. Ordre de travail proposé
+1. Matériaux réalistes dans `LireGlb` (normal map, métal / rugosité, lumière propre, occlusion) + techniques PBR,
+   testés avec ToyCar et CarConcept (Khronos).
+2. Vrai ciel (image de ciel) + reflets.
+3. Anti-crénelage + HDR / Tonemap / Bloom HDR dans « Réglages de la scène ».
+4. Son du moteur selon la vitesse, traces de pneus, fumée des pneus au freinage.
+5. Pack « course réaliste » allégé (voitures inventées, route, bords de piste, arbres, ciel), CC0, mesuré sur tablette.
+6. Projet de la vidéo (circuit + rivales sur « Suivre le parcours ») en projet en ligne `yopd/`, puis tournage par l'utilisateur.
+7. Vidéo publiée : l'ajouter au site (voir CLAUDE.md, « Nouvelle vidéo YouTube »).
+
+## Suivi
+- 17/12/2026 : note écrite, inventaire fait. Rien de construit.
