@@ -51,7 +51,11 @@ Règles :
 - Format .glb (seul format accepté par YopD).
 
 Sources repérées :
-- **Poly Haven** (polyhaven.com) : décors, rochers, arbres, ciels HDRI réalistes, CC0.
+- **Poly Haven** (polyhaven.com) : décors, rochers, arbres, ciels HDRI réalistes, CC0. Vérifié le 17/12 (522 modèles) :
+  PAS de voiture de course, mais des bords de piste : murets de béton (`concrete_road_barrier`, `_02`), grillage
+  (`modular_chainlink_fence`), lampadaires (`street_lamp_01`, `_02`), vieux pneu (`old_tyre`), voiture bâchée
+  (`covered_car`, décor de stand) ; 228 ciels « lever / coucher de soleil ». Les fichiers se téléchargent depuis
+  `dl.polyhaven.org` (pas encore autorisé : à ajouter au moment de télécharger).
 - **ambientCG** (ambientcg.com) : textures réalistes (route, herbe, béton, terre), CC0.
 - **Sketchfab** (filtre de licence CC0 / CC-BY) : voitures réalistes. Candidat : « Free Concept Car 004 » de
   Unity Fan, annoncé CC0 (à vérifier sur la page).
@@ -60,8 +64,8 @@ Sources repérées :
   « ToyCar » (CC0) = petite voiture jouet, pas une voiture de course. Bon modèle de TEST pour les matériaux réalistes.
 - **Kenney** (Starter Kit Racing, Car Kit) et **Quaternius** : déjà utilisés, style « dessin animé », CC0.
 - Boutique Godot (`ASSETS_GODOT.md` de Next) : peu de voitures réalistes trouvées le 17/12.
-Accès réseau des sessions Claude : Poly Haven, ambientCG, Sketchfab, kenney.nl, quaternius.com BLOQUÉS le 17/12/2026
-(demande d'autorisation faite à l'utilisateur) ; GitHub et la boutique Godot passent.
+Accès réseau des sessions Claude : api.polyhaven.com, ambientcg.com, sketchfab.com, kenney.nl, quaternius.com AUTORISÉS le 17/12/2026
+(environnement « Par défaut ») ; GitHub et la boutique Godot passaient déjà.
 
 ## 5. Scénario de la vidéo (60 à 90 secondes, proposition)
 1. 0-10 s : la course, filmée comme au cinéma (caméra basse, coucher de soleil, fumée des pneus, son du moteur).
