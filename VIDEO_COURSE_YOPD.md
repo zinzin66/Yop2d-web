@@ -166,3 +166,9 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   d'essai de Khronos). PAS ENCORE essayé sur tablette (rendu réel du téléphone, vitesse) : c'est le prochain geste. Modèles d'essai
   (jamais dans un dépôt) : ToyCar (CC0), CarConcept (CC-BY 4.0, Eric Chadwick / DGG : crédit obligatoire si on le montre dans la vidéo,
   logos à retirer), DamagedHelmet. PROCHAINE ÉTAPE = 2 (vrai ciel : il donnera aussi de beaux reflets aux carrosseries).
+- 17/12/2026 (nuit) : étape 1 VALIDÉE sur tablette (essais 172 à 175, avec les matières des formes 3D : cube, boule, plaque...).
+- 17/12/2026 (nuit, fin) : **ÉTAPE 2 CONSTRUITE (le vrai ciel)** dans yopd (mémoire technique = `CIEL.md` de yopd) : Réglages de la scène →
+  Ambiance → 8 vignettes (Couleur unie + 7 ciels photo : Jour nuageux, Grand soleil, Lever du soleil, Coucher de soleil, Crépuscule, Ciel
+  couvert, Nuit étoilée ; HDR « puresky » de Poly Haven, CC0 : aucun crédit obligatoire). La lumière suit le ciel choisi, le ciel tourne
+  avec la direction du soleil, les reflets du chrome et des peintures viennent de la photo, le nœud « Ambiance 3D » change de photo pendant
+  le jeu. Vérifié sur ordinateur (robot, photos). À ESSAYER dans l'essai 176. PROCHAINE ÉTAPE = 3 (anti-crénelage / lumière plus belle).
