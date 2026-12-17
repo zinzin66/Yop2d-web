@@ -108,6 +108,9 @@ On avance PAR PETITES ÉTAPES VISIBLES : on construit le projet de la vidéo DAN
 utilisateur, et on ajoute au moteur (réglages, nœuds, outils) ce qui manque AU MOMENT où on en a besoin. Chaque étape se
 termine par un essai (APK) que l'utilisateur regarde sur sa tablette. Avantages : on voit des résultats tout de suite, on
 découvre les vrais manques, et tout ce qu'on ajoute sert ensuite à tous les utilisateurs.
+RÈGLE DE L'UTILISATEUR (17/12/2026) : chaque outil nécessaire se fait DANS DES FENÊTRES DU MÊME STYLE QUE L'EXISTANT
+(éléments d'interface tout faits d'Urho3D, `UI/DefaultStyle.xml`, comme les fenêtres « Réglages de la scène », Visionneuse 3D…).
+Accès : le 17/12, l'utilisateur a autorisé Claude à écrire dans le dépôt `zinzin66/yopd`.
 SEULE EXCEPTION : les matériaux réalistes (section 3, ★★★) viennent EN PREMIER, avant de remplir la scène : sans eux,
 une belle voiture paraît plate et on jugerait mal tout le reste.
 Étapes visibles proposées :
