@@ -121,7 +121,7 @@ une belle voiture paraît plate et on jugerait mal tout le reste.
 5. La vie : fumée des pneus, traces, son du moteur, poussière.
 6. La finition « cinéma » : image propre, caméra de cinéma, ralenti ; puis tournage.
 
-## 8. Fenêtre des matières (maquette montrée à l'utilisateur le 17/12/2026, PAS ENCORE VALIDÉE)
+## 8. Fenêtre des matières (maquette du 17/12/2026 ; CONSTRUITE le 17/12, voir « Suivi » ; pas encore essayée sur tablette)
 Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D › un modèle › « Modifier »), même style :
 - à gauche, l'APERÇU en grand (glisser = tourner, − / + = s'approcher) + « Lumière de l'aperçu : Jour / Coucher de soleil / Nuit »
   (pour voir les reflets et les phares) ;
@@ -132,6 +132,10 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
 - PRINCIPE : un bon .glb arrive DÉJÀ réglé (YopD lit ses matières tout seul) ; la fenêtre sert à retoucher. Les retouches sont gardées
   dans le projet (comme les rôles d'animation : clé par modèle), le fichier .glb n'est jamais modifié.
 - L'aperçu change en direct à chaque curseur.
+- CE QUI A CHANGÉ EN CONSTRUISANT : les matières sont une LISTE (pas des boutons) avec « ‹ réaliste › » / « ‹ retouchée › » ; une case
+  « Vernis » en plus ; les modèles tout prêts sont : Peinture de voiture, Chrome, Métal brossé, Or, Plastique brillant, Plastique mat,
+  Caoutchouc, Verre, Néon (lumière) ; les 3 boutons de lumière sont sous l'aperçu ; pas de bouton « Placer dans la scène » ici (il est
+  déjà dans la fenêtre des Assets).
 
 ## 9. Ce qu'Urho3D a DÉJÀ pour les matières (vérifié le 17/12/2026, question de l'utilisateur : « ne pas recommencer à zéro »)
 - Fenêtre « Material » de l'éditeur d'Urho3D (`bin/Data/Scripts/Editor/EditorMaterial.as`, 1 027 lignes + `UI/EditorMaterialWindow.xml`) :
@@ -147,6 +151,9 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
 - LIMITE TROUVÉE (IBL.glsl, PBRLitSolid.glsl) : sur téléphone (OpenGL ES), Urho3D prend le reflet du ciel SANS le flouter selon la
   rugosité : une matière mate risque d'avoir des reflets trop nets. À ESSAYER sur tablette ; si c'est laid : YopD vise Android 8+,
   donc OpenGL ES 3 (qui sait flouter, `textureLod`) : petite retouche du shader possible.
+- DÉCISION PRISE EN CONSTRUISANT (17/12) : on n'utilise PAS les techniques PBR d'Urho3D (elles demandent le rendu différé / HDR, trop lourd
+  et pas prévu pour OpenGL ES 2 ni le jeu web). YopD a son propre dessin réaliste, plus léger, qui marche avec le rendu habituel :
+  `MatiereYop.glsl` (détail dans `MATIERES.md` du dépôt yopd). Les reflets sont floutés selon la brillance, même sur téléphone.
 - Autres démos utiles plus tard : `08_Decals` (traces de pneus), `19_VehicleDemo` et `46_RaycastVehicle` (vraie voiture), `30_LightAnimation`.
 
 ## Crédits (éléments qui ne sont PAS en CC0 ; à recopier dans le fichier de la description)
@@ -154,3 +161,8 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
 
 ## Suivi
 - 17/12/2026 : note écrite, inventaire fait. Rien de construit.
+- 17/12/2026 (suite) : **ÉTAPE 1 CONSTRUITE** (matières réalistes + onglet « Matières » de la visionneuse 3D) dans le dépôt yopd, branche
+  `yopd` ; mémoire technique = `MATIERES.md` de yopd. Vérifié sur ordinateur (robot complet, photos regardées, relief juste sur les modèles
+  d'essai de Khronos). PAS ENCORE essayé sur tablette (rendu réel du téléphone, vitesse) : c'est le prochain geste. Modèles d'essai
+  (jamais dans un dépôt) : ToyCar (CC0), CarConcept (CC-BY 4.0, Eric Chadwick / DGG : crédit obligatoire si on le montre dans la vidéo,
+  logos à retirer), DamagedHelmet. PROCHAINE ÉTAPE = 2 (vrai ciel : il donnera aussi de beaux reflets aux carrosseries).
