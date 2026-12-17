@@ -99,7 +99,8 @@ Textes de la vidéo, titre et description YouTube : à écrire dans les 12 langu
 3. Anti-crénelage + HDR / Tonemap / Bloom HDR dans « Réglages de la scène ».
 4. Son du moteur selon la vitesse, traces de pneus, fumée des pneus au freinage.
 5. Pack « course réaliste » allégé (voitures inventées, route, bords de piste, arbres, ciel), CC0, mesuré sur tablette.
-6. Projet de la vidéo (circuit + rivales sur « Suivre le parcours ») en projet en ligne `yopd/`, puis tournage par l'utilisateur.
+6. Projet de la vidéo (circuit + rivales sur « Suivre le parcours »), gardé chez l'utilisateur (PAS dans `yopd/` s'il contient des
+   modèles qui ne sont pas en CC0), puis tournage par l'utilisateur. Une version 100 % CC0 pourra devenir un projet en ligne.
 7. Vidéo publiée : l'ajouter au site (voir CLAUDE.md, « Nouvelle vidéo YouTube »).
 
 ## 7. Méthode de travail (décidée le 17/12/2026 avec l'utilisateur)
