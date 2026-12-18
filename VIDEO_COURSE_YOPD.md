@@ -202,4 +202,8 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   dans un dépôt : envoyé à l'utilisateur avec `CREDITS.txt`) : course avec dépassements, plans de cinéma, roues qui tournent, compte à
   rebours avec voix et musique, compteur de vitesse, mini-carte néon, route en relief, feux stop forts (185, validés). Essai 186 : fumée
   sans à-coups et plus basse après le grand nuage, **reflets du soleil dans l'objectif** (nouveau curseur « Reflets du soleil » de
-  l'onglet Image). Suivi détaillé : `REPRISE.md` de yopd. PROCHAINE ÉTAPE = son du moteur plus réaliste.
+  l'onglet Image). Suivi détaillé : `REPRISE.md` de yopd.
+  Essai 187 : voitures qui ne se rentrent plus dedans, vue « à la place du conducteur », travelling derrière le décor, musique plus forte
+  loin des moteurs. Puis (18/12, projet seulement, APK 187) : **faux menu de départ** (JOUER touché au doigt), **bandeau « RALENTI » et
+  barre à l'escargot** pendant le ralenti (dessins de l'utilisateur, `menu_course.py` de yopd), moins de fumée.
+  PROCHAINE ÉTAPE = son du moteur plus réaliste.
