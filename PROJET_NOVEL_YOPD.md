@@ -591,3 +591,21 @@ Plus tard, seulement si des auteurs le demandent : un bouton « importer une his
   captures dans `Doc/retours/`) : boutons de la carte de l'histoire hors charte et gênants (→ panneau déplaçable), carte pas sur tout
   l'écran et sans zoom à deux doigts, flèches qui ne suivent pas une vignette déplacée, boutons qui font défiler des choix (→ listes
   déroulantes, vérifier toutes les petites fenêtres), bouton « Narrateur » (personnages) à ajouter dans la barre du bas.
+- 13/12/2026 (soir) : RETOURS DE L'ESSAI 161 CORRIGÉS, sans APK (A25 de `URGENCES.md` du dépôt yopd) : la carte prend tout l'écran,
+  zoom à deux doigts, les 6 boutons sont dans une fenêtre « Scènes » flottante et repliable (boutons de la charte), les flèches suivent
+  la vignette qu'on glisse ; LISTES DÉROULANTES dans les fenêtres Dialogue, Suite, Ambiance et Style ; bouton **« Personnages »** à gauche de
+  « Dialogue » : le narrateur (nom ou « sans nom », couleur du nom) et les personnages de toute l'histoire (nom, couleur, image, « Placer »).
+- 13/12/2026 (nuit) : menu du joueur PLUS DISCRET (A26) : un seul bouton « ••• » en haut à gauche, qui montre ou cache Menu, ◀, Auto, ▶▶.
+  Sur la carte : toucher la flèche ▶ d'une vignette = « Enlever un fil » (avec confirmation).
+- 14/12/2026 (A27, signalé par un testeur russophone) : sur l'écran titre, « Charger » laissait voir les textes des boutons par-dessus la
+  liste des parties : corrigé pour tout YopD (le texte d'un bouton se range selon l'ordre des objets) ; « Scène 1 » traduit à la création.
+- 16/12/2026 (A28, même testeur) : l'image choisie pour un personnage n'était pas gardée, « Placer » restait gris : corrigé ; le bouton
+  « Suite » de la barre du bas était traduit comme la main de poker (« Стрит ») : maintenant « Дальше » / « Next ».
+- 18/12/2026 : **bouton « Cacher »** dans la barre ouverte par « ••• » (nouveau nœud Novel « Cacher le dialogue ») : la bande de texte,
+  les réponses, les Bulles et tous les boutons du menu disparaissent, on voit l'image en entier ; rien n'avance ; un toucher fait tout
+  revenir sans faire passer la phrase. Un projet « debout » : la barre passe sur deux rangées. Fenêtre « Personnages » en russe : le X
+  rouge n'est plus caché par la barre de défilement. Sans APK : pour l'ESSAI 189 (dernier essai fabriqué : 188).
+  Limite : un projet Novel créé avant n'a pas le bouton (le menu du joueur est ajouté une seule fois, à la création du projet).
+- POINTS EN ATTENTE (18/12, rien n'est choisi) : des fins différentes sans nœud (flèche « selon une variable » et « Donne » sur une
+  réponse, photos de la fenêtre « Suite » d'abord), succès et galerie, un exemple en ligne nouvelle façon qui remplace `essai_novel`,
+  essayer un vrai jeu Novel exporté (APK) sur un téléphone, puis le grand ménage du code de l'ancien éditeur.
