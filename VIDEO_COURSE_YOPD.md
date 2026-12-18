@@ -198,3 +198,8 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   l'objet. En jeu, une roue qui dérape fort laisse une bande sombre avec le dessin du pneu, sur n'importe quel sol (rayon sous la roue),
   qui pâlit puis disparaît. **ÉTAPE 4 FINIE** (son du moteur, poussière / fumée, traces). PROCHAINE ÉTAPE = 5 (pack « course réaliste »),
   avec l'import de modèles 3D (.glb seulement pour l'instant).
+- 17/12 au 18/12/2026 (essais 180 à 186) : **LE CLIP DE LA COURSE** (projet vidéo fabriqué par `outils_essai/video/` de yopd, jamais
+  dans un dépôt : envoyé à l'utilisateur avec `CREDITS.txt`) : course avec dépassements, plans de cinéma, roues qui tournent, compte à
+  rebours avec voix et musique, compteur de vitesse, mini-carte néon, route en relief, feux stop forts (185, validés). Essai 186 : fumée
+  sans à-coups et plus basse après le grand nuage, **reflets du soleil dans l'objectif** (nouveau curseur « Reflets du soleil » de
+  l'onglet Image). Suivi détaillé : `REPRISE.md` de yopd. PROCHAINE ÉTAPE = son du moteur plus réaliste.
