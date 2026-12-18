@@ -205,5 +205,9 @@ Dans la VISIONNEUSE 3D existante (`VisionneuseYop.inl` : Assets › Modèles 3D 
   l'onglet Image). Suivi détaillé : `REPRISE.md` de yopd.
   Essai 187 : voitures qui ne se rentrent plus dedans, vue « à la place du conducteur », travelling derrière le décor, musique plus forte
   loin des moteurs. Puis (18/12, projet seulement, APK 187) : **faux menu de départ** (JOUER touché au doigt), **bandeau « RALENTI » et
-  barre à l'escargot** pendant le ralenti (dessins de l'utilisateur, `menu_course.py` de yopd), moins de fumée.
-  PROCHAINE ÉTAPE = son du moteur plus réaliste.
+  barre à l'escargot** pendant le ralenti (dessins de l'utilisateur, `menu_course.py` de yopd), moins de fumée, **portique de départ en 3D**
+  d'après le dessin de l'utilisateur (logo YopD), **drone du départ** qui passe sous le portique au GO. Essai 188 (+ B15).
+- 18/12/2026 : **PROJET FINI** (« le résultat est satisfaisant »). Gardé à l'abri dans le dépôt PRIVÉ yopd : `projets_video/course/`
+  (zip du projet, CREDITS.txt, dessins de l'utilisateur ; son `LISEZMOI.md` = comment le refaire, licences de chaque fichier).
+  PLUS TARD, quand le moteur sera assez avancé : en faire un **MODÈLE de projet** en remplaçant ce qui n'a pas la bonne licence
+  (voitures CC-BY, musique Flow Music, voix CC-BY). Pas fait : conduire soi-même, son du moteur plus réaliste (étape 7).
