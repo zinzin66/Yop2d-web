@@ -11,8 +11,142 @@ comme je n'ai pas l'habitude de ce genre de jeu cela semble compliqué, mais c'e
 **MORCEAU 5 (les finitions) COMMENCÉ le 12/12/2026**, sans APK : le mode « Écrire » (une ligne par image), à essayer dans l'essai 158.
 L'état du code, les limites et le robot : `NOVEL.md` du dépôt `zinzin66/yopd`. Ici : le projet et les décisions.
 
+**NOUVELLE DIRECTION LE 13/12/2026 (maquette de l'utilisateur, elle remplace le plan en 5 étapes plus bas) : « UNE VIGNETTE = UNE SCÈNE ».**
+Un projet Novel = un projet 2D normal + un bouton **Histoire** (barre du haut, seulement dans les projets Novel) qui ouvre la **carte des
+scènes** : une vignette par scène (sa photo), des flèches entre les scènes (deux flèches qui partent d'une scène = un choix en Y), un
+panneau Nouvelle / Ouvrir / Dupliquer / Renommer / Départ / Supprimer ; toucher une vignette ouvre la scène dans l'éditeur normal.
+Dans la scène : une barre **Dialogue** (un tableau par scène : Qui parle / Texte / Durée en secondes ou « au toucher » ; à la fin le
+texte reste ou s'efface), **Suite** (les flèches et ce qui les déclenche : fin du dialogue, une réponse, un chrono, un toucher),
+**Ambiance** (musique, bruitage, effets), **Style** (fond, police, couleur, vitesse d'écriture). Plus tard, quelques **nœuds Novel**
+(« Quand le dialogue est fini », « Poser un choix », « Lancer le dialogue », « Aller à la ligne… ») que les flèches fabriquent toutes
+seules. Méthode décidée : **l'interface d'abord**, photos envoyées à l'utilisateur avant tout APK, puis on ajoute au fur et à mesure.
+**FAIT le 13/12, sans APK : la coquille de l'interface** (carte, flèches au doigt, barre et 4 fenêtres ; Ambiance et Style = maquettes ;
+disposition validée par l'utilisateur). **FAIT ensuite, sans APK : le dialogue se joue** : « ▶ Jouer » depuis la carte part de la
+scène de départ ; les lignes du tableau passent une à une (durée, ou « au toucher ») ; un personnage qui a sa Bulle dans la scène
+parle dedans, le Narrateur (ou un personnage sans Bulle) parle dans une bande de texte en bas de l'écran ; à la fin le texte reste
+ou s'efface et la flèche « fin du dialogue » mène à la scène suivante. **FAIT ensuite, sans APK : les flèches et les nœuds
+Novel** : une flèche part aussi sur « une réponse » (un bouton, son texte écrit dans la fenêtre Suite), « un chrono » (des secondes
+après le dialogue) ou « un toucher » (un objet de la scène) ; 3 nœuds proposés seulement dans un projet Novel : « Quand le dialogue
+est fini », « Lancer le dialogue », « Aller à la ligne du dialogue ». Les flèches marchent sans nœuds. **FAIT ensuite, sans
+APK : Ambiance et Style pour de vrai** (des menus, pas des nœuds : choix de l'utilisateur). Ambiance d'une scène : musique (« la
+même » = celle de la scène d'avant continue sans recommencer, silence, ou une musique importée), bruitage, pluie / neige / nuit /
+brouillard / coucher de soleil, effet d'écran. Style de toute l'histoire : fond, couleur du texte et du nom, taille, police,
+vitesse d'écriture (la phrase s'écrit lettre par lettre, dans la bande et dans les Bulles ; un toucher l'écrit d'un coup), avec
+un aperçu. **FAIT ensuite (13/12, sans APK) : l'ancien onglet « Histoire » est retiré** (demande de l'utilisateur) : le bouton
+« Histoire » n'existe plus que dans un projet Novel, Outils → « Histoire (Novel)... » a disparu ; un ancien projet à moments s'ouvre
+sur sa scène, son histoire reste dans le fichier et se joue encore, mais ne se modifie plus (le projet en ligne `essai_novel` est
+dans ce cas : à remplacer un jour par un exemple nouvelle façon). Le code de l'ancien éditeur dort encore : grand ménage une fois
+décidé quels outils du joueur (essais 158-160) on reprend pour la nouvelle façon.
+**FAIT ensuite (13/12, sans APK) : bugs A23 et A24 corrigés** (ordre de l'utilisateur : « les bugs, puis les outils, puis l'exemple ») : un texte en Fondu lent apparaît enfin ; Projet → « Écran du jeu... » → « Adapter à l'écran du joueur » (Garder la forme = bandes noires, réglage de départ / Étirer / Remplir = l'ancienne façon), en 2D ; en jouant dans l'éditeur le jeu se place sous la barre du haut ; la bande de dialogue et les réponses du Novel restent dans le cadre. Prochaines étapes : choisir les outils du joueur à reprendre, puis refaire l'exemple `essai_novel`.
+**FAIT ensuite (13/12, sans APK) : les pointes fines des flèches en 2D (A19) et le MENU DU JOUEUR nouvelle façon** : dans le jeu d'un projet Novel, « Menu » (le jeu se met en pause : volume de la musique et des sons, Historique, Sauvegarder / Charger dans 6 emplacements) et « Auto » (les phrases passent toutes seules). Une sauvegarde garde la scène, la phrase en cours et les variables du jeu. La partie est aussi gardée toute seule à chaque scène (pour un futur « Continuer » sur l'écran titre). Reste à choisir : ◀, ▶▶, écran titre, succès, cœurs.
+
 Maquette à toucher (rien n'est relié au moteur) : https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
 (4 écrans : Nouveau projet, Carte de l'histoire, Suite d'images, Une image en grand).
+
+## ⚠ ON S'ARRÊTE POUR RÉFLÉCHIR (13/12/2026) : L'IMAGE EN GRAND DOIT ÊTRE UNE VRAIE SCÈNE 2D
+
+**Ce que l'utilisateur a dit** : « La bulle actuelle, c'est réducteur. Il faudra pouvoir la régler : couleur du fond, opacité, y placer
+une image, la placer à un endroit précis. Exemple : un Novel style BD, le texte dans une bulle au-dessus ou à côté du personnage ;
+avec deux personnages, pareil. Depuis le début nous avions discuté d'une nouvelle façon d'aborder le projet et tu repars dans quelque
+chose de très fermé. Avant de finir quelque chose qui ne va pas correspondre à l'attente, il faut prendre le temps de réfléchir. »
+Règle liée (même jour) : **un moteur ouvert, pas un moule** : une base simple pour les débutants, puis tout réglable, comme
+l'éditeur de scène 2D ; jamais une petite liste fixe quand YopD a déjà mieux.
+
+### Où on s'est éloigné du plan
+Le plan validé disait (plus bas, « 3. Une image en grand ») : **« l'éditeur de scène, le même que pour la 2D mais allégé »**.
+Ce qui a été construit (morceaux 1 et 2) : un **dessin à part**, propre au Novel, avec SON décor, SES personnages et UNE bulle
+fixe en bas. Résultat : rien de la liberté de l'éditeur 2D n'y arrive (placer n'importe quoi n'importe où, fenêtre de couleur,
+style, opacité, images, animations, éléments d'interface, polices, ordre devant / derrière…). Chaque option doit être refaite à la
+main pour le Novel, et le Novel aura toujours un retard sur YopD. C'est la cause de toutes les limites de l'inventaire du 13/12.
+
+### La piste : le Novel ne dessine plus rien lui-même, il fait jouer une vraie scène 2D
+- **Ce qui reste propre au Novel** (et qui marche, validé sur tablette) : la carte des moments, la suite d'images (pellicule), le mode
+  « Écrire », les choix, « Si... », les variables, le lecteur pour le joueur (partie gardée, ◀, menu, sauvegardes, Auto, ▶▶, Cacher,
+  historique, succès, export).
+- **Ce qui change** : ce qu'on VOIT dans une image n'est plus « un décor + des personnages + une bulle » mais **des objets d'une vraie
+  scène 2D de YopD** : images, personnages, bulles, textes, boutons, effets, n'importe quel objet de YopD. Une image de la pellicule
+  = « ce qui change » sur ces objets (une position, une image / un visage, un texte, une opacité, visible ou non…), comme une
+  image clé. La 1re image d'un moment dit tout ; les suivantes seulement ce qui change (la même règle qu'aujourd'hui).
+- **L'image en grand = l'éditeur 2D**, avec une barre d'outils réduite pour le Novel (Décor, Personnages, Bulle, Son, Choix,
+  Effets) et « Plus… » pour tout le reste (tous les objets, l'Inspecteur complet, la fenêtre Style, la fenêtre de couleur, les nœuds).
+- **LA BULLE devient un objet de YopD** (utile aussi aux jeux 2D) : un fond (couleur + opacité, ou une IMAGE à soi), un texte (police,
+  couleur, taille : la fenêtre « Style » qui existe déjà), une pointe optionnelle vers un personnage, posée **où on veut** ou
+  **accrochée à un personnage** (au-dessus, à côté) : elle le suit. **Plusieurs bulles dans une image** (style BD). Pour les
+  débutants : une bulle « en bas de l'écran » toute prête, comme aujourd'hui.
+- **Effets** : une image peut lancer des **actions prises dans la même liste que le Blueprint** (Tremblement, Teinte de l'écran avec
+  n'importe quelle couleur, Filtre, Particules, Glisser vers, Jouer une animation…), avec leurs réglages (durée, force). Un effet
+  ajouté un jour à YopD arrive tout seul dans le Novel.
+- Ouvert ensuite naturellement : boutons de choix = vrais boutons stylés, placés où on veut ; **objets à toucher** (une porte mène
+  à un moment) ; écran titre = une vraie scène ; **mini-jeu** au milieu de l'histoire ; couches devant / derrière = l'ordre des objets.
+
+### IDÉE DE L'UTILISATEUR (13/12, après la maquette des bulles) : CHAQUE IMAGE = UNE VRAIE SCÈNE, OUVERTE DANS L'ÉDITEUR DE SCÈNE
+« Chaque vignette est une scène : pourquoi ne pas utiliser l'éditeur de scène ? On n'aurait pas à tout reconstruire, juste un ou deux
+menus propres à ce mode. » -> RETENU (c'est plus simple que « une image = ce qui change »). Vérifié dans le code : une scène est une entrée
+de `scenes_` (projet.json), `ChangerScene` / `ChargerScene` la remplacent vite ; rien n'empêche d'en avoir beaucoup.
+- « + Image » dans la pellicule = une COPIE de la scène de l'image d'avant (on ne change que ce qui bouge).
+- Ouvrir une image = ouvrir sa scène dans l'éditeur 2D habituel, avec une barre Novel en plus : « ◀ Image 4 / 6 ▶ », « + Image »,
+  « Pellicule », « Carte », « Jouer d'ici », et pour la dernière image : « Ensuite » (moment / choix / Si... / fin).
+- À ajouter à YopD (utile aussi aux jeux 2D) : l'objet « Bulle » (maquette écran 5) ; un « Personnage » avec ses visages si l'objet
+  animé ne suffit pas.
+- Ces scènes ne s'affichent pas dans la liste normale des scènes (la pellicule et la carte sont leur liste).
+- Le lecteur du joueur fait jouer ces scènes l'une après l'autre (texte lettre par lettre dans la bulle de qui parle, attendre le
+  toucher, menu, sauvegardes, historique… déjà faits). Les nœuds d'une scène marchent : mini-jeu, objets à toucher = gratuits.
+- Le mode « Écrire » modifie le texte de la bulle de qui parle de chaque scène.
+Points à trancher : (1) un objet qui porte le même nom dans 2 images qui se suivent glisse doucement vers sa nouvelle place (au lieu
+de sauter) ? (2) changer un objet « dans cette image et les suivantes » (ex. la tenue de Hana) : un bouton pour ça ?
+(3) les histoires déjà faites sont converties automatiquement en scènes.
+RÉPONSES DE L'UTILISATEUR (13/12) : (1) un RÉGLAGE avec plusieurs choix (sauter / glisser / fondu…) plutôt qu'un seul comportement ;
+(2) la nouvelle image est une copie : le personnage reste identique, PAS de bouton « changer dans les suivantes » (on règle la nouvelle
+scène si besoin) ; (3) PAS de conversion : « Essai Novel » (seul exemple) sera supprimé s'il ne marche plus, on en refera un.
+
+### PLAN DE CONSTRUCTION « CHAQUE IMAGE = UNE SCÈNE » (13/12/2026, à valider)
+Vu dans le code : l'élément d'interface « Panneau » (ui_panneau) a déjà un texte, une couleur, l'opacité, la fenêtre « Style » (couleur
+et épaisseur du cadre, arrondi, police, couleur du texte). La Bulle part de lui.
+1. **L'objet « Bulle »** (ui_bulle, dans « + » de l'éditeur 2D, catégorie interface ; utile aussi aux jeux) = le Panneau + : la pointe
+   (vers quel objet ; triangle / petits ronds / aucune), « Accrochée à » (un objet ; au-dessus / à côté / libre : elle le suit pendant
+   le jeu), la forme (arrondie, rectangle, nuage, cri, aucune), une image de fond (images du projet). Modèles tout prêts (bulle du
+   bas, BD, pensée, cri, cartouche) + « Enregistrer comme modèle ». Nœuds : « Changer le texte » marche déjà ; à voir : « Pointe vers ».
+   **FAIT le 13/12 (nuit), dans le code de YopD, sans APK** : formes Arrondie / Nuage / Cri / Aucune (texte seul), pointe Triangle /
+   Petits ronds / Aucune, « Pointe vers », « Accrochée » (Non (libre) / Au-dessus / À droite / À gauche ; la déplacer au doigt la rend libre),
+   texte qui va à la ligne et rapetisse pour tenir, modèles BD / Pensée / Cri / Cartouche / Sombre (dans la fenêtre « Style... »).
+   PAS ENCORE : image de fond, « Enregistrer comme modèle ».
+2. **Images = scènes** : chaque image d'un moment pointe vers une scène du projet (cachée de la liste normale des scènes). « + Image » =
+   copie de la scène d'avant. Toucher une image ouvre sa scène dans l'éditeur 2D + **barre Novel** (◀ Image n / N ▶, + Image, Suite
+   d'images, Carte, Jouer d'ici, Ensuite). Vignettes de la pellicule et de la carte = petite photo de la scène.
+   **FAIT le 13/12 (nuit), dans le code de YopD, sans APK** : « Modifier » ouvre l'image dans l'éditeur de scène ; une image d'avant
+   reçoit sa scène fabriquée d'après elle (décor, personnages, Bulle) ; barre Novel en bas (◀ Images, ◀ Image n / N ▶, +, Réglages...) ;
+   « + » = copie de la scène ; la phrase de l'image = le texte de sa Bulle ; vignettes = photo de la scène ; scènes cachées des listes.
+   PAS ENCORE : le jeu ne joue pas encore les scènes (étape 3).
+3. **Le lecteur** fait jouer les scènes l'une après l'autre : la bulle de qui parle s'écrit lettre par lettre, on attend le toucher ;
+   réglage « Passage d'une image à l'autre » avec plusieurs choix (sauter, glisser, fondu… pour les objets du même nom).
+   Menu, sauvegardes, historique, Auto, Cacher, Si..., choix : repris.
+4. **Le mode « Écrire »** change le texte de la bulle de qui parle de chaque scène. « Nouveau projet → Novel » crée la 1re scène toute
+   prête (décor + un personnage + une bulle du bas).
+5. **On enlève** l'ancien dessin des images (décor / personnages / bulle propres au Novel) et l'éditeur d'image à part. Pas de
+   conversion : « Essai Novel » est supprimé s'il ne marche plus (décision de l'utilisateur), on en refera un.
+Chaque étape = des essais robot + photos, puis un essai sur tablette quand l'utilisateur le demande.
+
+### Ce qu'on garde, ce qu'on refait
+- GARDÉ : carte, pellicule, « Écrire », choix / « Si... » / variables, tout le lecteur du joueur, le robot.
+- REFAIT : la façon de décrire une image dans le fichier, le dessin pendant le jeu, l'image en grand. Les histoires déjà faites
+  (« Essai Novel ») sont converties toutes seules (décor -> une image de décor ; personnages -> des objets ; phrase -> la bulle du bas).
+
+### Questions à trancher AVANT de construire (rien n'est décidé)
+1. Une **scène par moment**, ou **une seule scène pour toute l'histoire** dont chaque image change des objets ?
+2. Ce qu'une image peut changer « à la main » (position, image, texte, visible, opacité, couleur, taille, ordre, miroir…) et ce qui
+   passe par une action (« Glisser vers », « Grandir en douceur »…).
+3. Le texte qui s'écrit lettre par lettre : dans n'importe quelle bulle, ou seulement dans les bulles « qui parlent » ?
+4. Faire d'abord une **maquette à toucher** (comme celle du 11/12) de l'image en grand façon BD, avant d'écrire le code.
+
+### Ordre proposé (à valider)
+1. Maquette à toucher de l'image en grand « scène 2D + bulles BD » ; l'utilisateur la valide ou la corrige.
+   FAITE le 13/12 : écran « 5. Bulles façon BD » de la maquette https://claude.ai/artifact/Wb4V6xUgf8dak3P6HwpkaU
+   (bulles déplaçables, accrochées ou libres, modèles, fond / opacité / image / bord, police, pointe, apparition, « Jouer d'ici »). EN ATTENTE de l'avis de l'utilisateur.
+2. L'objet « Bulle » dans YopD (2D aussi) : fond, image, opacité, style du texte, pointe, accrochée à un personnage.
+3. Le format « une image = ce qui change sur les objets » + le lecteur qui fait jouer la vraie scène + conversion des histoires.
+4. L'image en grand = l'éditeur 2D allégé (« Plus… » = tout YopD).
+5. Les actions par image (effets ouverts), puis boutons / objets à toucher, écran titre en scène, mini-jeu.
+L'essai 161 (jeu web réparé, « Cacher », « Si... ») peut sortir AVANT, sans attendre : rien de tout ça ne le change.
 
 ## Pourquoi
 
@@ -328,7 +462,8 @@ auto et le volume ».
 - Limites : pas de petite image dans un emplacement ; l'historique repart de zéro quand on reprend une partie ; « Auto » n'a pas de
   réglage de vitesse.
 - Reste, face à Ren'Py (liste par urgence) : essayer un vrai jeu exporté en APK ; ~~effets et transitions~~ (1er pas fait, voir
-  plus bas) ; traduire les phrases ; texte en couleur / gras ; le joueur tape son prénom ; cacher la bulle ; galerie des fins.
+  plus bas) ; traduire les phrases ; texte en couleur / gras ; le joueur tape son prénom ; ~~cacher la bulle~~ (fait le 13/12,
+  voir plus bas) ; galerie des fins.
 
 ### Les effets d'écran d'une image (demande 10 du testeur russophone, 1er pas)
 L'utilisateur : « Continue avec les effets et transitions ».
@@ -359,6 +494,24 @@ L'utilisateur : « Continue avec les effets et transitions ».
 - Renommer le moment renomme aussi sa carte. Pas de 2e Blueprint : c'est celui de la scène, qui tourne déjà pendant l'histoire.
 - Limites : les nœuds sont dans la scène ouverte quand on touche « Nœuds » ; deux moments du même nom partagent leurs nœuds ;
   supprimer un moment laisse sa carte dans le Blueprint ; les nœuds partent juste après l'arrivée de la 1re image.
+
+## Le bouton « Cacher » (13/12/2026, après l'essai 160) — pour l'essai 161
+
+- L'utilisateur : « Continue avec le bouton pour cacher la bulle » (dans la liste face à Ren'Py).
+- Pendant l'histoire, en haut, après « ▶▶ » : un bouton **Cacher**. Il enlève la bulle, les choix et les boutons : on voit
+  l'image entière. Un toucher n'importe où fait tout revenir **sans faire avancer l'histoire** ; le toucher suivant avance.
+- Avec « Auto » : rien n'avance tant que c'est caché.
+- Limites : les bandeaux « Succès » et « cœurs » restent visibles ; pas encore essayé au doigt.
+
+## La suite automatique « Si... » (13/12/2026, après l'essai 160) — pour l'essai 161
+
+- L'utilisateur : « Oui, commence par la suite automatique » (la base des histoires à plusieurs fins).
+- Dans « Ensuite : », un 4e choix **Si...** à côté de Fin / Un moment / Un choix. À la fin du moment, l'histoire choisit
+  **toute seule** où elle va, selon une variable du jeu. Exemple : **« Si ♥ Lucy ≥ 3 → Belle fin »**, **« Sinon → Fin triste »**.
+  Le joueur ne voit aucun bouton.
+- On peut avoir jusqu'à 4 cas : le premier qui est vrai gagne ; « Sinon » est le dernier. « + Si » ajoute un cas avant « Sinon ».
+- Chaque cas peut aussi donner quelque chose (« Donne »), comme un bouton de choix. Sur la carte, chaque cas a sa sortie et son fil.
+- Limites : une seule condition par cas ; pas encore essayé au doigt.
 
 ## Avant de commencer (FAIT le 12/12/2026 : dépôt lu, plan écrit, format validé ; YopD a 4 langues)
 
@@ -430,3 +583,29 @@ suite = { sorte « moment », vers } | { sorte « fin », nom }
 - YopD a **4 langues** pour ses textes (français, anglais, portugais, russe) : les textes du Novel sont écrits dans les 4.
 
 Plus tard, seulement si des auteurs le demandent : un bouton « importer une histoire ink » (écrite sur ordinateur avec Inky).
+
+- 13/12/2026, CONSIGNE DE L'UTILISATEUR : « Il faut utiliser les interfaces UI du moteur, ne pas perdre de temps à les dessiner ». Le menu du joueur de NovelMenuJeuYop.inl (boutons dessinés à la main) est À REFAIRE avec les objets d'interface du moteur (scène HUD « Menu du joueur » : ui_bouton, ui_panneau, ui_curseur, ui_defilement + nœuds). Garder : fichier projet.parties, 6 emplacements, sauvegarde auto, RepriseMj, volume. Proposition faite, « oui » reçu : FAIT (dépôt yopd).
+- 13/12/2026 (suite) : LE MENU DU JOUEUR EST REFAIT EN VRAIE SCÈNE « Menu du joueur » (HUD) ajoutée à tout projet Novel, faite avec les objets d'interface du moteur (boutons, panneaux, curseurs, listes) et des nœuds ordinaires : l'auteur du jeu peut la modifier comme n'importe quelle scène. Contenu : boutons Menu et Auto, volume Musique et Sons (curseurs), Historique, Sauvegarder / Charger (6 emplacements), Fermer. 3 nœuds nouveaux : « Lecture auto », « Liste de l'histoire », « Partie dans un emplacement » ; « Volume général » peut viser Tout, la Musique ou les Sons. 4 corrections du moteur au passage (doigt déjà posé sous un élément qui apparaît, textes des boutons du HUD cachés, hauteur des lignes des listes dans le HUD, liste sans ligne choisie). Sur la carte de l'histoire, le menu est rangé à part (étiquette « HUD », sans flèche, jamais « Départ »). Sans APK, photos envoyées, pas encore validé. Détails : NOVEL.md du dépôt yopd.
+- 13/12/2026 (soir) : ◀ (phrase d'avant, même dans la scène d'avant), ▶▶ (passer vite ce qui est déjà lu, s'arrête sur une phrase nouvelle) et une scène « Écran titre » (nom du jeu, Continuer, Nouvelle partie, Charger, Quitter), devenue la scène de départ des projets Novel, tout avec les objets d'interface du moteur. ESSAI 161 FABRIQUÉ et envoyé (à essayer). Prochain essai : 162.
+- 13/12/2026 (soir) : RETOURS DE L'UTILISATEUR SUR L'ESSAI 161 (notés, à corriger dans un autre chat : A25 de `URGENCES.md` du dépôt yopd,
+  captures dans `Doc/retours/`) : boutons de la carte de l'histoire hors charte et gênants (→ panneau déplaçable), carte pas sur tout
+  l'écran et sans zoom à deux doigts, flèches qui ne suivent pas une vignette déplacée, boutons qui font défiler des choix (→ listes
+  déroulantes, vérifier toutes les petites fenêtres), bouton « Narrateur » (personnages) à ajouter dans la barre du bas.
+- 13/12/2026 (soir) : RETOURS DE L'ESSAI 161 CORRIGÉS, sans APK (A25 de `URGENCES.md` du dépôt yopd) : la carte prend tout l'écran,
+  zoom à deux doigts, les 6 boutons sont dans une fenêtre « Scènes » flottante et repliable (boutons de la charte), les flèches suivent
+  la vignette qu'on glisse ; LISTES DÉROULANTES dans les fenêtres Dialogue, Suite, Ambiance et Style ; bouton **« Personnages »** à gauche de
+  « Dialogue » : le narrateur (nom ou « sans nom », couleur du nom) et les personnages de toute l'histoire (nom, couleur, image, « Placer »).
+- 13/12/2026 (nuit) : menu du joueur PLUS DISCRET (A26) : un seul bouton « ••• » en haut à gauche, qui montre ou cache Menu, ◀, Auto, ▶▶.
+  Sur la carte : toucher la flèche ▶ d'une vignette = « Enlever un fil » (avec confirmation).
+- 14/12/2026 (A27, signalé par un testeur russophone) : sur l'écran titre, « Charger » laissait voir les textes des boutons par-dessus la
+  liste des parties : corrigé pour tout YopD (le texte d'un bouton se range selon l'ordre des objets) ; « Scène 1 » traduit à la création.
+- 16/12/2026 (A28, même testeur) : l'image choisie pour un personnage n'était pas gardée, « Placer » restait gris : corrigé ; le bouton
+  « Suite » de la barre du bas était traduit comme la main de poker (« Стрит ») : maintenant « Дальше » / « Next ».
+- 18/12/2026 : **bouton « Cacher »** dans la barre ouverte par « ••• » (nouveau nœud Novel « Cacher le dialogue ») : la bande de texte,
+  les réponses, les Bulles et tous les boutons du menu disparaissent, on voit l'image en entier ; rien n'avance ; un toucher fait tout
+  revenir sans faire passer la phrase. Un projet « debout » : la barre passe sur deux rangées. Fenêtre « Personnages » en russe : le X
+  rouge n'est plus caché par la barre de défilement. Sans APK : pour l'ESSAI 189 (dernier essai fabriqué : 188).
+  Limite : un projet Novel créé avant n'a pas le bouton (le menu du joueur est ajouté une seule fois, à la création du projet).
+- POINTS EN ATTENTE (18/12, rien n'est choisi) : des fins différentes sans nœud (flèche « selon une variable » et « Donne » sur une
+  réponse, photos de la fenêtre « Suite » d'abord), succès et galerie, un exemple en ligne nouvelle façon qui remplace `essai_novel`,
+  essayer un vrai jeu Novel exporté (APK) sur un téléphone, puis le grand ménage du code de l'ancien éditeur.
