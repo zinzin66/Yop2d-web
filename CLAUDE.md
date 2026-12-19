@@ -124,6 +124,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   12/12/2026 : 46 projets : + « Essai Novel » (essai_novel, thème « Mode Novel », essai_min 153 = le 1er essai de YopD qui contient le
   lecteur d'histoire ; À CORRIGER si le lecteur sort dans un autre essai). Fabriqué par `outils_essai/novel/creer_essai_novel.py` de YopD
   (Lucy et Pen du pack personnages_vn, décors aquarelle de Firefly Night, tout CC0 ; `exemples_en_ligne/projets_novel.json` = l'entrée).
+  19/12/2026 : 48 projets : + « Où est Pompon ? » (novel_pompon, thème « Mode Novel », essai_min 192 : histoire complète, Lina et Tom,
+  prénom, chrono, clé, coffre à code, nœud « Fouiller le pot », 4 fins). Fabriqué par `outils_essai/novel/creer_pompon_novel.py` de YopD
+  (images Perchance, IA : conditions d'utilisation acceptées par l'utilisateur ; `exemples_en_ligne/projets_pompon.json` = l'entrée).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
