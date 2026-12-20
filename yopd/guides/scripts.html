@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les scripts dans YopD | YopD</title>
+<meta name="description" content="Écrire de petits scripts dans YopD : créer un script, le lancer avec un nœud, variables, objets, joystick, caméra, et transformer un script en nœud.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="stylesheet" href="../../guides/guide.css">
+<style>
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<header>
+<a href="../../fr/index.html">← Yop2D</a>
+<h1>Les scripts dans YopD</h1>
+<p>Guide · pour aller plus loin que les nœuds</p>
+<p class="langues"><strong>Français</strong> · <a href="en/scripts.html" hreflang="en">English</a> · <a href="pt/scripts.html" hreflang="pt">Português</a> · <a href="ru/scripts.html" hreflang="ru">Русский</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour YopD, à partir de l'essai 202. Les scripts sont facultatifs : tout YopD s'utilise sans écrire une seule ligne.</p>
+<h2 id="quoi">C'est quoi, un script ?</h2>
+<p>Un script est un petit texte qui donne des ordres à YopD, ligne après ligne. Il fait le même travail que des nœuds, mais en quelques lignes au lieu de beaucoup de cartes. Les ordres s'écrivent <strong>en anglais</strong>, tels quels, dans toutes les langues.</p>
+<p>Les scripts et les nœuds travaillent <strong>ensemble</strong> : un nœud lance un script, le script lit et change les mêmes variables que les nœuds, et un script peut même devenir un nœud que tout le monde pose sans voir le texte.</p>
+<p class="tip">💡 Pas besoin de tout apprendre : dans YopD, Outils → Scripts (aide)... montre la liste de tous les ordres, avec une explication courte pour chacun.</p>
+<h2 id="creer">1. Créer son premier script</h2>
+<div class="method"><ol><li>Touche Outils → Scripts... : la fenêtre Assets s'ouvre sur le dossier <strong>Scripts</strong>.</li><li>Touche <strong>Créer</strong> : un script d'exemple apparaît dans la liste.</li><li>Touche <strong>Modifier</strong> : la fenêtre d'écriture s'ouvre, avec le clavier. Au-dessus du clavier, une rangée donne les signes utiles ( ) " = + − …</li><li>Efface l'exemple et écris la ligne ci-dessous, puis touche <strong>Enregistrer</strong>.</li></ol></div>
+<pre><code>message("Bonjour !")</code></pre>
+<p>Quand tu touches un script dans la liste, YopD le relit : il répond « Script bien écrit », ou il montre la faute et le numéro de sa ligne.</p>
+<h2 id="lancer">2. Le lancer avec un nœud</h2>
+<div class="method"><ol><li>Ouvre la page <strong>Nœuds</strong>.</li><li>Pose le nœud <strong>Au démarrage</strong>, puis le nœud <strong>Lancer un script</strong> (famille Jeu et scènes), et relie-les.</li><li>Sur la carte, le <strong>premier menu</strong> choisit un objet et le <strong>deuxième</strong> choisit le script.</li><li>Lance le jeu : le bandeau « Bonjour ! » apparaît.</li></ol></div>
+<p class="tip">💡 L'objet choisi dans le premier menu s'appelle <strong><code>self</code></strong> dans le script. C'est « l'objet sur lequel le script travaille ».</p>
+<h2 id="variables">3. Les variables</h2>
+<p>Une variable du jeu ou de la scène s'écrit <strong>par son nom</strong>, comme dans les nœuds. Si le script la change, les textes « Score : {score} » et les nœuds le voient tout de suite. Le mot <code>local</code> crée une variable qui n'existe que dans le script.</p>
+<pre><code>score = score + 1
+
+local bonus = 5
+score = score + bonus</code></pre>
+<p>Si le nom contient un espace ou un accent, passe par <code>get("mon nom")</code> et <code>set("mon nom", 5)</code>.</p>
+<h2 id="objets">4. Les objets</h2>
+<p><code>self</code> est l'objet du nœud. <code>object("Porte")</code> trouve un objet par son nom, et <code>objects("ennemi")</code> donne tous les objets qui portent ce tag. Après un point, on lit ou on change ce qu'on veut : place, angle, taille, visible, texte…</p>
+<pre><code>self.x = self.x + 1
+self.angle = 45
+self.size = 2
+
+local porte = object("Porte")
+porte.visible = false
+
+for i, e in ipairs(objects("ennemi")) do
+    e:destroy()
+end</code></pre>
+<p>Les places et les tailles sont en <strong>mètres</strong>, comme dans les nœuds (100 pixels d'image = 1 mètre).</p>
+<h2 id="dure">5. Un script court, ou un script qui dure</h2>
+<p>Un script ordinaire fait son travail <strong>d'un coup</strong>, puis c'est fini. Pour faire quelque chose <strong>à chaque image</strong> (faire tourner, faire avancer, surveiller), on écrit une fonction qui s'appelle <code>update</code>. YopD l'appelle sans arrêt ; <code>dt</code> est le temps passé depuis l'image d'avant.</p>
+<pre><code>function update(dt)
+    self.angle = self.angle + 180 * dt
+end</code></pre>
+<p>Un script qui dure s'arrête avec le nœud <strong>Arrêter un script</strong>, avec l'ordre <code>stop()</code> écrit dans le script, quand son objet est détruit, ou quand on change de scène.</p>
+<h2 id="attendre">6. Attendre</h2>
+<p><code>wait(1)</code> endort le script pendant 1 seconde. Le jeu, lui, continue. Ensuite le script reprend à la ligne suivante : pratique pour un compte à rebours ou une petite mise en scène.</p>
+<pre><code>show("3")
+wait(1)
+show("2")
+wait(1)
+show("1")
+wait(1)
+show()</code></pre>
+<p class="attention">⚠️ <code>wait</code> ne marche pas à l'intérieur de <code>update</code>, ni dans un nœud vert : YopD le dit dans un bandeau.</p>
+<h2 id="manette">7. Le joystick, le doigt et les boutons</h2>
+<p>Un script lit le joystick avec <code>joystick_x</code> et <code>joystick_y</code> (de −1 à 1), le doigt avec <code>touch_x</code>, <code>touch_y</code> et <code>touching</code>, l'appareil penché avec <code>tilt_x</code> et <code>tilt_y</code>. <code>button("jump")</code> dit si un bouton du jeu est tenu : <code>"left"</code>, <code>"right"</code>, <code>"jump"</code> ou <code>"action"</code>.</p>
+<pre><code>function update(dt)
+    self.x = self.x + joystick_x * 5 * dt
+    self.y = self.y + joystick_y * 5 * dt
+    if button("action") then
+        sound(1)
+    end
+end</code></pre>
+<p class="tip">💡 Le joystick et les boutons apparaissent tout seuls à l'écran dès qu'un script s'en sert.</p>
+<h2 id="camera">8. La caméra, sauter, pousser</h2>
+<p><code>camera(self)</code> fait suivre l'objet par la caméra, <code>camera(0, 0)</code> la place à un endroit, <code>camera()</code> la laisse fixe. <code>zoom</code> et <code>shake</code> règlent le zoom et font trembler l'écran. <code>self:jump(2)</code> fait sauter l'objet et <code>self:push(90, 5)</code> le pousse (angle, force) : ils font exactement comme les nœuds du même nom.</p>
+<pre><code>camera(self)
+zoom(1.5)
+shake(0.4)
+
+self:jump(2)
+self:push(90, 5)</code></pre>
+<h2 id="noeud">9. Un script devient un nœud</h2>
+<p>Si un script commence par un <strong>en-tête</strong>, il apparaît tout seul dans le menu « + » des nœuds, en turquoise. Un débutant peut alors le poser comme n'importe quel nœud, sans jamais voir le texte.</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<div class="method"><ul><li><code>-- node: Soigner</code> : le nom du nœud.</li><li><code>-- input: quantite = 10</code> : une <strong>case</strong> sur la carte, avec sa valeur de départ. Dans le script, c'est une variable de ce nom. Deux cases au plus.</li><li><code>-- outputs: soigne, deja_plein</code> : deux <strong>sorties</strong> nommées. Le script choisit avec <code>return "soigne"</code>. Deux sorties au plus, en plus de « ensuite ».</li></ul></div>
+<p>Un script peut aussi <strong>rendre une valeur</strong> à un nœud vert. Pose le nœud vert <strong>Valeur d'un script</strong>, choisis le script : sa valeur est ce que le script rend avec <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<h2 id="erreurs">10. Quand ça ne marche pas</h2>
+<div class="method"><ul><li>Une faute d'écriture ne casse jamais le jeu : un bandeau dit <strong>quel script</strong>, <strong>quelle ligne</strong> et pourquoi, puis le jeu continue.</li><li>Un script qui tourne sans fin est arrêté tout seul par YopD.</li><li><code>print(n)</code> écrit une valeur dans le journal de la fenêtre Variables, pendant le jeu : pratique pour comprendre ce qui se passe.</li><li>Un script ne peut pas toucher aux fichiers ni au téléphone : il ne commande que le jeu.</li></ul></div>
+<h2 id="exemple">11. Un exemple complet</h2>
+<p>Sur la page d'accueil de YopD, onglet <strong>En ligne</strong>, ouvre <strong>Pluie de fleurs (scripts)</strong> : un petit jeu entier fait de 3 nœuds et de 2 scripts expliqués ligne par ligne. Ouvre le dossier Scripts des Assets pour les lire, puis change un nombre pour voir ce que ça fait.</p>
+<h2 id="ordres">Tous les ordres</h2>
+<table class="ordres"><tr><th>Ce qu&#x27;on écrit</th><th>Ce que ça fait</th></tr>
+<tr class="titre"><td colspan="2">Les bases</td></tr>
+<tr><td><code>-- note</code></td><td>Une note pour soi : YopD ne la lit pas</td></tr>
+<tr><td><code>local n = 0</code></td><td>Une variable du script seulement</td></tr>
+<tr><td><code>score = score + 1</code></td><td>Une variable du jeu ou de la scène</td></tr>
+<tr><td><code>get("score")  set("score", 5)</code></td><td>Pareil, par son nom (espaces, accents)</td></tr>
+<tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>Si… sinon</td></tr>
+<tr><td><code>for i = 1, 10 do ... end</code></td><td>Répéter 10 fois</td></tr>
+<tr><td><code>function update(dt) ... end</code></td><td>À chaque image</td></tr>
+<tr><td><code>wait(1.5)</code></td><td>Attendre 1,5 seconde, puis la suite</td></tr>
+<tr><td><code>stop()</code></td><td>Arrêter ce script</td></tr>
+<tr><td><code>math.random(1, 6)</code></td><td>Un nombre au hasard de 1 à 6</td></tr>
+<tr><td><code>time()</code></td><td>Les secondes de jeu</td></tr>
+<tr><td><code>calc("len(nom)")</code></td><td>Une formule de YopD</td></tr>
+<tr><td><code>joystick_x  joystick_y</code></td><td>Le joystick, de −1 à 1</td></tr>
+<tr><td><code>touch_x  touch_y  touching</code></td><td>La place du doigt ; est-il posé ?</td></tr>
+<tr><td><code>tilt_x  tilt_y</code></td><td>L'appareil penché</td></tr>
+<tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Ce bouton du jeu est-il tenu ?</td></tr>
+<tr class="titre"><td colspan="2">Le jeu</td></tr>
+<tr><td><code>message("Bravo", 2)</code></td><td>Un bandeau pendant 2 secondes</td></tr>
+<tr><td><code>show("Gagné !")  show()</code></td><td>Un grand texte ; l'effacer</td></tr>
+<tr><td><code>print(n)</code></td><td>Écrire dans le journal</td></tr>
+<tr><td><code>sound("saut")  sound(1)</code></td><td>Jouer un son (son nom, ou 1 à 4)</td></tr>
+<tr><td><code>music("nom")  music()</code></td><td>Jouer une musique ; l'arrêter</td></tr>
+<tr><td><code>scene("Niveau 2")</code></td><td>Aller à une scène</td></tr>
+<tr><td><code>call("porte")</code></td><td>Lancer l'événement « Quand on appelle »</td></tr>
+<tr><td><code>run("Mon nœud")</code></td><td>Lancer un de « Mes nœuds »</td></tr>
+<tr class="titre"><td colspan="2">Les objets</td></tr>
+<tr><td><code>self</code></td><td>L'objet choisi dans le nœud</td></tr>
+<tr><td><code>other</code></td><td>L'autre objet, après un contact</td></tr>
+<tr><td><code>object("Lutin")</code></td><td>Un objet par son nom</td></tr>
+<tr><td><code>objects("ennemi")  objects()</code></td><td>Tous les objets d'un tag ; tous les objets</td></tr>
+<tr><td><code>create(self)</code></td><td>Une copie de l'objet</td></tr>
+<tr><td><code>self.x  self.y  self.z</code></td><td>Sa place</td></tr>
+<tr><td><code>self.width  self.height</code></td><td>Sa largeur, sa hauteur</td></tr>
+<tr><td><code>self.size  self.angle</code></td><td>Son agrandissement (1 = normal), son angle</td></tr>
+<tr><td><code>self.opacity  self.visible</code></td><td>Son opacité (0 à 100) ; visible ou non</td></tr>
+<tr><td><code>self.text  self.tag  self.name</code></td><td>Son texte, son tag, son nom</td></tr>
+<tr><td><code>self.life  self.vie</code></td><td>Sa vie ; une variable de l'objet</td></tr>
+<tr><td><code>self.speedx  self.speedy</code></td><td>Sa vitesse</td></tr>
+<tr><td><code>self:touches(other)</code></td><td>Ces deux objets se touchent-ils ?</td></tr>
+<tr><td><code>self:push(90, 5)  self:jump(2)</code></td><td>Pousser (angle, force) ; sauter</td></tr>
+<tr><td><code>self:destroy()  self.exists</code></td><td>Le détruire ; existe-t-il encore ?</td></tr>
+<tr class="titre"><td colspan="2">La caméra</td></tr>
+<tr><td><code>camera(self)  camera(0, 0)  camera()</code></td><td>La caméra suit l'objet ; se place ; reste fixe</td></tr>
+<tr><td><code>camera_x  camera_y</code></td><td>Où est la caméra</td></tr>
+<tr><td><code>zoom(1.5)  shake(0.4)</code></td><td>Zoom ; tremblement (secondes)</td></tr>
+</table>
+</main>
+<footer>YopD · guide des scripts</footer>
+</body>
+</html>

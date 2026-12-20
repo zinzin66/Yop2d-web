@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скрипты в YopD | YopD</title>
+<meta name="description" content="Небольшие скрипты в YopD: создать скрипт, запустить его узлом, переменные, объекты, джойстик, камера и превращение скрипта в узел.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<header>
+<a href="../../../ru/index.html">← Yop2D</a>
+<h1>Скрипты в YopD</h1>
+<p>Руководство · когда узлов уже мало</p>
+<p class="langues"><a href="../scripts.html" hreflang="fr">Français</a> · <a href="../en/scripts.html" hreflang="en">English</a> · <a href="../pt/scripts.html" hreflang="pt">Português</a> · <strong>Русский</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой сборки 202. Скрипты не обязательны: всем YopD можно пользоваться, не написав ни строчки.</p>
+<h2 id="quoi">Что такое скрипт?</h2>
+<p>Скрипт — это небольшой текст, который отдаёт YopD команды, строка за строкой. Он делает ту же работу, что и узлы, но в нескольких строках вместо множества карточек. Команды пишутся <strong>по-английски</strong>, как есть, на всех языках.</p>
+<p>Скрипты и узлы работают <strong>вместе</strong>: узел запускает скрипт, скрипт читает и меняет те же переменные, что и узлы, а ещё скрипт может сам стать узлом, который любой поставит, не видя текста.</p>
+<p class="tip">💡 Учить всё наизусть не нужно: в YopD Сервис → Скрипты (справка)... показывает список всех команд с коротким пояснением к каждой.</p>
+<h2 id="creer">1. Создать первый скрипт</h2>
+<div class="method"><ol><li>Нажмите Сервис → Скрипты...: окно «Ресурсы» откроется на папке <strong>Скрипты</strong>.</li><li>Нажмите <strong>Создать</strong>: в списке появится скрипт-пример.</li><li>Нажмите <strong>Изменить</strong>: откроется окно для письма, с клавиатурой. Над клавиатурой есть ряд полезных знаков ( ) " = + − …</li><li>Сотрите пример и напишите строку ниже, затем нажмите <strong>Сохранить</strong>.</li></ol></div>
+<pre><code>message("Bonjour !")</code></pre>
+<p>Когда вы нажимаете на скрипт в списке, YopD перечитывает его: он отвечает, что скрипт написан верно, или показывает ошибку и номер её строки.</p>
+<h2 id="lancer">2. Запустить его узлом</h2>
+<div class="method"><ol><li>Откройте страницу <strong>Узлы</strong>.</li><li>Поставьте узел <strong>При запуске</strong>, затем узел <strong>Запустить скрипт</strong> (группа «Игра и сцены») и соедините их.</li><li>На карточке <strong>первое меню</strong> выбирает объект, а <strong>второе</strong> — скрипт.</li><li>Запустите игру: появится полоска «Bonjour !».</li></ol></div>
+<p class="tip">💡 Объект, выбранный в первом меню, в скрипте называется <strong><code>self</code></strong>. Это «объект, с которым работает скрипт».</p>
+<h2 id="variables">3. Переменные</h2>
+<p>Переменная игры или сцены пишется <strong>по имени</strong>, как в узлах. Если скрипт её меняет, тексты «Score: {score}» и узлы видят это сразу. Слово <code>local</code> создаёт переменную, которая живёт только в скрипте.</p>
+<pre><code>score = score + 1
+
+local bonus = 5
+score = score + bonus</code></pre>
+<p>Если в имени есть пробел или не латинские буквы, пользуйтесь <code>get("моё имя")</code> и <code>set("моё имя", 5)</code>.</p>
+<h2 id="objets">4. Объекты</h2>
+<p><code>self</code> — объект узла. <code>object("Porte")</code> находит объект по имени, а <code>objects("ennemi")</code> даёт все объекты с этим тегом. После точки можно прочитать или изменить что угодно: место, угол, размер, видимость, текст…</p>
+<pre><code>self.x = self.x + 1
+self.angle = 45
+self.size = 2
+
+local porte = object("Porte")
+porte.visible = false
+
+for i, e in ipairs(objects("ennemi")) do
+    e:destroy()
+end</code></pre>
+<p>Места и размеры — в <strong>метрах</strong>, как в узлах (100 пикселей картинки = 1 метр).</p>
+<h2 id="dure">5. Короткий скрипт и скрипт, который длится</h2>
+<p>Обычный скрипт делает свою работу <strong>сразу</strong>, и на этом всё. Чтобы делать что-то <strong>каждый кадр</strong> (вращать, двигать, следить), пишут функцию с именем <code>update</code>. YopD вызывает её снова и снова; <code>dt</code> — время, прошедшее с прошлого кадра.</p>
+<pre><code>function update(dt)
+    self.angle = self.angle + 180 * dt
+end</code></pre>
+<p>Скрипт, который длится, останавливается узлом <strong>Остановить скрипт</strong>, командой <code>stop()</code> в самом скрипте, когда его объект уничтожен или когда меняется сцена.</p>
+<h2 id="attendre">6. Ждать</h2>
+<p><code>wait(1)</code> усыпляет скрипт на 1 секунду. Игра при этом продолжается. Потом скрипт идёт дальше со следующей строки: удобно для обратного отсчёта или небольшой сценки.</p>
+<pre><code>show("3")
+wait(1)
+show("2")
+wait(1)
+show("1")
+wait(1)
+show()</code></pre>
+<p class="attention">⚠️ <code>wait</code> не работает внутри <code>update</code> и в зелёном узле: YopD сообщит об этом в полоске.</p>
+<h2 id="manette">7. Джойстик, палец и кнопки</h2>
+<p>Скрипт читает джойстик через <code>joystick_x</code> и <code>joystick_y</code> (от −1 до 1), палец — через <code>touch_x</code>, <code>touch_y</code> и <code>touching</code>, наклон устройства — через <code>tilt_x</code> и <code>tilt_y</code>. <code>button("jump")</code> говорит, зажата ли кнопка игры: <code>"left"</code>, <code>"right"</code>, <code>"jump"</code> или <code>"action"</code>.</p>
+<pre><code>function update(dt)
+    self.x = self.x + joystick_x * 5 * dt
+    self.y = self.y + joystick_y * 5 * dt
+    if button("action") then
+        sound(1)
+    end
+end</code></pre>
+<p class="tip">💡 Джойстик и кнопки сами появляются на экране, как только скрипт ими пользуется.</p>
+<h2 id="camera">8. Камера, прыжок, толчок</h2>
+<p><code>camera(self)</code> заставляет камеру следовать за объектом, <code>camera(0, 0)</code> ставит её в нужное место, <code>camera()</code> оставляет на месте. <code>zoom</code> и <code>shake</code> задают масштаб и трясут экран. <code>self:jump(2)</code> заставляет объект прыгнуть, а <code>self:push(90, 5)</code> толкает его (угол, сила): они делают ровно то же, что узлы с теми же названиями.</p>
+<pre><code>camera(self)
+zoom(1.5)
+shake(0.4)
+
+self:jump(2)
+self:push(90, 5)</code></pre>
+<h2 id="noeud">9. Скрипт становится узлом</h2>
+<p>Если скрипт начинается с <strong>заголовка</strong>, он сам появляется в меню «+» узлов, бирюзового цвета. Новичок может поставить его как любой другой узел, ни разу не увидев текста.</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<div class="method"><ul><li><code>-- node: Soigner</code> — название узла.</li><li><code>-- input: quantite = 10</code> — <strong>поле</strong> на карточке с начальным значением. В скрипте это переменная с таким именем. Не больше двух полей.</li><li><code>-- outputs: soigne, deja_plein</code> — два именованных <strong>выхода</strong>. Скрипт выбирает через <code>return "soigne"</code>. Не больше двух выходов, кроме «затем».</li></ul></div>
+<p>Скрипт может и <strong>вернуть значение</strong> зелёному узлу. Поставьте зелёный узел <strong>Значение скрипта</strong>, выберите скрипт: его значение — то, что скрипт возвращает через <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<h2 id="erreurs">10. Когда не работает</h2>
+<div class="method"><ul><li>Опечатка никогда не ломает игру: полоска говорит, <strong>какой скрипт</strong>, <strong>какая строка</strong> и почему, а игра продолжается.</li><li>Скрипт, который крутится без конца, YopD останавливает сам.</li><li><code>print(n)</code> пишет значение в журнал окна «Переменные» во время игры: удобно, чтобы понять, что происходит.</li><li>Скрипт не может трогать файлы и телефон: он управляет только игрой.</li></ul></div>
+<h2 id="exemple">11. Полный пример</h2>
+<p>На главной странице YopD, вкладка <strong>Онлайн</strong>, откройте <strong>Цветочный дождь (скрипты)</strong>: целая маленькая игра из 3 узлов и 2 скриптов с пояснением каждой строки. Откройте папку «Скрипты» в «Ресурсы», чтобы прочитать их, а потом поменяйте какое-нибудь число и посмотрите, что получится.</p>
+<h2 id="ordres">Все команды</h2>
+<table class="ordres"><tr><th>Что пишем</th><th>Что это делает</th></tr>
+<tr class="titre"><td colspan="2">Основы</td></tr>
+<tr><td><code>-- note</code></td><td>Заметка для себя: YopD её не читает</td></tr>
+<tr><td><code>local n = 0</code></td><td>Переменная только этого скрипта</td></tr>
+<tr><td><code>score = score + 1</code></td><td>Переменная игры или сцены</td></tr>
+<tr><td><code>get("score")  set("score", 5)</code></td><td>То же, по имени (пробелы, любые буквы)</td></tr>
+<tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>Если… иначе</td></tr>
+<tr><td><code>for i = 1, 10 do ... end</code></td><td>Повторить 10 раз</td></tr>
+<tr><td><code>function update(dt) ... end</code></td><td>Каждый кадр</td></tr>
+<tr><td><code>wait(1.5)</code></td><td>Подождать 1,5 секунды, затем дальше</td></tr>
+<tr><td><code>stop()</code></td><td>Остановить этот скрипт</td></tr>
+<tr><td><code>math.random(1, 6)</code></td><td>Случайное число от 1 до 6</td></tr>
+<tr><td><code>time()</code></td><td>Секунды игры</td></tr>
+<tr><td><code>calc("len(nom)")</code></td><td>Формула YopD</td></tr>
+<tr><td><code>joystick_x  joystick_y</code></td><td>Джойстик, от −1 до 1</td></tr>
+<tr><td><code>touch_x  touch_y  touching</code></td><td>Где палец; касается ли он экрана?</td></tr>
+<tr><td><code>tilt_x  tilt_y</code></td><td>Наклон устройства</td></tr>
+<tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Зажата ли эта кнопка игры?</td></tr>
+<tr class="titre"><td colspan="2">Игра</td></tr>
+<tr><td><code>message("Bravo", 2)</code></td><td>Полоска на 2 секунды</td></tr>
+<tr><td><code>show("Gagné !")  show()</code></td><td>Большой текст; убрать его</td></tr>
+<tr><td><code>print(n)</code></td><td>Записать в журнал</td></tr>
+<tr><td><code>sound("saut")  sound(1)</code></td><td>Сыграть звук (имя или 1–4)</td></tr>
+<tr><td><code>music("nom")  music()</code></td><td>Включить музыку; остановить её</td></tr>
+<tr><td><code>scene("Niveau 2")</code></td><td>Перейти к сцене</td></tr>
+<tr><td><code>call("porte")</code></td><td>Вызвать событие «Когда вызывают»</td></tr>
+<tr><td><code>run("Mon nœud")</code></td><td>Запустить один из «Моих узлов»</td></tr>
+<tr class="titre"><td colspan="2">Объекты</td></tr>
+<tr><td><code>self</code></td><td>Объект, выбранный в узле</td></tr>
+<tr><td><code>other</code></td><td>Другой объект, после касания</td></tr>
+<tr><td><code>object("Lutin")</code></td><td>Объект по имени</td></tr>
+<tr><td><code>objects("ennemi")  objects()</code></td><td>Все объекты с тегом; все объекты</td></tr>
+<tr><td><code>create(self)</code></td><td>Копия объекта</td></tr>
+<tr><td><code>self.x  self.y  self.z</code></td><td>Его место</td></tr>
+<tr><td><code>self.width  self.height</code></td><td>Его ширина и высота</td></tr>
+<tr><td><code>self.size  self.angle</code></td><td>Его увеличение (1 = обычное), угол</td></tr>
+<tr><td><code>self.opacity  self.visible</code></td><td>Непрозрачность (0–100); виден или нет</td></tr>
+<tr><td><code>self.text  self.tag  self.name</code></td><td>Его текст, тег, имя</td></tr>
+<tr><td><code>self.life  self.vie</code></td><td>Его жизнь; переменная объекта</td></tr>
+<tr><td><code>self.speedx  self.speedy</code></td><td>Его скорость</td></tr>
+<tr><td><code>self:touches(other)</code></td><td>Касаются ли эти два объекта?</td></tr>
+<tr><td><code>self:push(90, 5)  self:jump(2)</code></td><td>Толкнуть (угол, сила); прыгнуть</td></tr>
+<tr><td><code>self:destroy()  self.exists</code></td><td>Уничтожить; существует ли он ещё?</td></tr>
+<tr class="titre"><td colspan="2">Камера</td></tr>
+<tr><td><code>camera(self)  camera(0, 0)  camera()</code></td><td>Камера следует за объектом; ставится; стоит на месте</td></tr>
+<tr><td><code>camera_x  camera_y</code></td><td>Где камера</td></tr>
+<tr><td><code>zoom(1.5)  shake(0.4)</code></td><td>Масштаб; тряска (секунды)</td></tr>
+</table>
+</main>
+<footer>YopD · руководство по скриптам</footer>
+</body>
+</html>

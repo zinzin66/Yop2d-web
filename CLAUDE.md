@@ -131,7 +131,14 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   par Claude, PAS RELUES), zones des réponses, « À cette ligne » (prénom montré à la 3e phrase, expressions). Fusion faite par Claude (accord de l'utilisateur).
   20/12/2026 : 49 projets : + « Pluie de fleurs (scripts) » (scripts_fleurs, thème « Scripts Lua », essai_min 202 : 1er exemple fait avec les
   SCRIPTS LUA de YopD, 3 nœuds et 2 scripts commentés). Fabriqué par `outils_essai/scripts/creer_exemple_scripts.py` de YopD
-  (`exemples_en_ligne/projets_scripts.json` = l'entrée). Guide des scripts sur le site : à faire plus tard (décision de l'utilisateur).
+  (`exemples_en_ligne/projets_scripts.json` = l'entrée).
+  20/12/2026 (nuit) : GUIDE « LES SCRIPTS DANS YOPD » (1er guide de YopD, demandé par l'utilisateur) : `yopd/guides/scripts.html` (fr) et
+  `yopd/guides/<langue>/scripts.html` (en, pt, ru = les 4 langues de YopD ; pt / ru traduits par Claude, PAS RELUS), fabriqués par
+  `python3 outils/generer_guide_scripts_yopd.py [clone de YopD]` (textes : `outils/guide_scripts_yopd/<langue>.py`, morceaux de script et
+  tableau des ordres : `codes.py` ; `{N:nom français}` = nom exact d'un bouton de YopD, gardé dans `noms.json`, refait depuis le clone).
+  Style = `guides/guide.css`. PAS dans le sitemap ni llms.txt, et « noindex » : YopD n'est pas sorti (à enlever à sa sortie).
+  NOUVEL ORDRE DES SCRIPTS dans YopD = une ligne dans ORDRES de codes.py + son explication dans les 4 langues, puis relancer.
+  Pas encore de bouton dans YopD qui ouvre ce guide (idée : dans la fenêtre « Scripts (aide) »).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
