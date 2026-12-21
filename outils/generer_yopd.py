@@ -31,7 +31,7 @@ GUIDES = [
     ('noeud-script', 'guide_noeud_script_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO   # textes de la page d'accueil de YopD
 
 STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
@@ -183,6 +183,10 @@ def faire_accueil(langue, nb_projets):
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
               '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']
+        if icone == '⚡' and VIDEO:
+            s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
+                     'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'
+                     '</iframe></div><figcaption>%s</figcaption></figure>' % (VIDEO, html.escape(a['video']), html.escape(a['video'])))
         if icone == '📖':
             s.append('<p class="renpy">%s</p>' % f(a['renpy']))
         s.append('</section>')

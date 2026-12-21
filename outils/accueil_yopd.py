@@ -4,9 +4,11 @@ Mise en forme : **gras**, [texte](lien). {n} = nombre de projets en ligne (lu da
 Règles : jamais « bêta » ; jamais le nom du moteur de départ ; Ren'Py reste la référence (on vise la même ambition, on ne le dénigre pas).
 pt et ru : traduits par Claude, PAS RELUS."""
 DISCORD = 'https://discord.gg/nHqCcqHZNQ'
+VIDEO = '6Cgr1sDDxPI'   # vidéo YouTube de la course de voitures faite avec YopD (21/12/2026), montrée dans le bloc ⚡
 
 ACCUEIL = {
  'fr': {
+  'video': 'En vidéo : une course de voitures en 3D, faite entièrement avec YopD.',
   'titre': "YopD, le prochain Yop2D", 'aides': "Aides", 'retour': "Yop2D",
   'description': "YopD, le prochain Yop2D : un cœur en C++ pour une 3D plus fluide et plus belle, et des visual novels qui se construisent comme une bande dessinée. En test.",
   'accroche': "Le même Yop2D, sans programmer. Un tout nouveau moteur sous le capot.",
@@ -39,6 +41,7 @@ ACCUEIL = {
   'pied': "YopD · par le développeur de Yop2D"},
 
  'en': {
+  'video': 'On video: a 3D car race, made entirely with YopD.',
   'titre': "YopD, the next Yop2D", 'aides': "Help", 'retour': "Yop2D",
   'description': "YopD, the next Yop2D: a C++ core for smoother, better-looking 3D, and visual novels you build like a comic book. In testing.",
   'accroche': "The same Yop2D, no programming. A brand-new engine under the hood.",
@@ -71,6 +74,7 @@ ACCUEIL = {
   'pied': "YopD · by the Yop2D developer"},
 
  'pt': {
+  'video': 'Em vídeo: uma corrida de carros em 3D, feita inteiramente com o YopD.',
   'titre': "YopD, o próximo Yop2D", 'aides': "Ajuda", 'retour': "Yop2D",
   'description': "YopD, o próximo Yop2D: um núcleo em C++ para um 3D mais fluido e mais bonito, e visual novels que se constroem como uma história em quadrinhos. Em teste.",
   'accroche': "O mesmo Yop2D, sem programar. Um motor totalmente novo por baixo.",
@@ -103,6 +107,7 @@ ACCUEIL = {
   'pied': "YopD · pelo desenvolvedor do Yop2D"},
 
  'ru': {
+  'video': 'Видео: 3D-гонка на машинах, полностью сделанная в YopD.',
   'titre': "YopD — следующий Yop2D", 'aides': "Помощь", 'retour': "Yop2D",
   'description': "YopD — следующий Yop2D: ядро на C++ для более плавной и красивой 3D-графики и визуальные новеллы, которые собираются как комикс. Сейчас в тестировании.",
   'accroche': "Тот же Yop2D, без программирования. Совершенно новый движок внутри.",
