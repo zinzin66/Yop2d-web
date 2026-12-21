@@ -160,6 +160,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   page + vrai <h1> (il n'y avait que le logo) « YopD — le nouveau moteur de Yop2D », 1re phrase en gras qui fait le lien YopD → Yop2D →
   créateur de jeux, description qui commence pareil, données schema.org SoftwareApplication (name YopD, isBasedOn Yop2D). Textes 12 langues :
   NOUVEAU de accueil_yopd.py (traduits par Claude, PAS RELUS). Le lien du menu de l'accueil reste « YopD, le prochain Yop2D ».
+  22/12/2026 : 4e aide « Portrait animé » (`portrait`, `outils/guide_portrait_yopd/`, captures `yopd/guides/img/portrait_1..5.jpg` de l'essai 211,
+  vidéo YouTube k1eGkgPxdeE de l'utilisateur ; nouveau bloc ('video', id, légende) dans generer_yopd.py) : importer l'image, Assets → Portraits →
+  Créer, Image... / Nom, 5 onglets, barre Main / Points / Entourer / Bouger / Enlever / Annuler / Tout voir, Trouver pour moi, Cou, Essayer /
+  Parler / Enregistrer / Poser dans la scène, nœuds Faire parler / Pencher la tête (portrait). « Points » de l'outil = clé « Points (outil) »
+  ({N:Points (outil)|Points}). À compléter quand l'essai 212 aura les expressions (PORTRAIT.md du dépôt yopd).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

@@ -8,7 +8,7 @@ Chaque page a la même barre en haut : « YopD » (retour à l'accueil de YopD),
 dans cet ordre) et « Yop2D » (accueil du site).
 NOUVEAU GUIDE = un dossier outils/<dossier>/ avec fr.py, en.py, pt.py, ru.py (TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
 mêmes blocs dans les 4 langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
-Blocs : ('h2', titre, ancre), ('p', texte), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
+Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
 ('img', fichier de yopd/guides/img/, légende), et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
@@ -35,6 +35,7 @@ GUIDES = [
     ('scripts', 'guide_scripts_yopd'),
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),
+    ('portrait', 'guide_portrait_yopd'),
 ]
 
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU   # textes de la page d'accueil de YopD
@@ -267,6 +268,10 @@ def faire_guide(guide, dossier, langue, noms, codes):
             legende = f(bloc[2])
             s.append('<figure class="capture"><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
                      % (relatif(ici, 'yopd/guides/img/' + bloc[1]), html.escape(re.sub('<[^>]+>', '', legende)), legende))
+        elif sorte == 'video':   # ('video', identifiant YouTube, légende)
+            s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
+                     'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'
+                     '</iframe></div><figcaption>%s</figcaption></figure>' % (bloc[1], html.escape(re.sub('<[^>]+>', '', f(bloc[2]))), f(bloc[2])))
         elif sorte == 'ordres':
             s.append('<table class="ordres"><tr><th>%s</th><th>%s</th></tr>' % tuple(html.escape(x) for x in t.TABLE))
             for ordre, cle in codes.ORDRES:
