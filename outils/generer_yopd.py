@@ -13,14 +13,15 @@ Blocs : ('h2', titre, ancre), ('p', texte), ('ol' | 'ul', [textes]), ('tip', tex
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
-Textes de l'accueil de YopD : ACCUEIL ci-dessous. Le nombre de projets en ligne est lu dans yopd/projets.json.
+Textes de l'accueil de YopD : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
 """
 import html, importlib.util, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 SITE = 'https://zinzin66.github.io/Yop2d-web/'
-DISCORD = 'https://discord.gg/nHqCcqHZNQ'
 LANGUES = ['fr', 'en', 'pt', 'ru']
 NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'pt': 'Português', 'ru': 'Русский'}
 
@@ -30,72 +31,7 @@ GUIDES = [
     ('noeud-script', 'guide_noeud_script_yopd'),
 ]
 
-ACCUEIL = {
- 'fr': {
-  'titre': "YopD, le prochain Yop2D", 'aides': "Aides", 'retour': "Yop2D",
-  'description': "YopD est la prochaine version de Yop2D, en test : créer des jeux 2D et 3D sur tablette et téléphone, avec des nœuds. Ses aides et ses guides.",
-  'accroche': "La prochaine version de Yop2D, en cours de test",
-  'intro': "YopD garde l'esprit de Yop2D : on crée des jeux sur sa tablette ou son téléphone en reliant des **nœuds**, sans rien programmer. Il est construit sur un moteur plus léger, pensé aussi pour les appareils modestes.",
-  'liste_titre': "Ce qu'il sait déjà faire",
-  'liste': ["Des jeux en **2D et en 3D**, avec un éditeur de terrain 3D.",
-            "Des **nœuds** pour tout, et des nœuds verts pour les valeurs : rien à taper.",
-            "Un mode **Novel** pour raconter des histoires à choix.",
-            "Des **scripts Lua** pour ceux qui veulent aller plus loin (facultatifs).",
-            "L'import des projets du Yop2D actuel.",
-            "{n} projets à ouvrir depuis l'onglet « En ligne » de son accueil.",
-            "4 langues pour l'instant : français, anglais, portugais, russe."],
-  'test': "YopD est essayé en ce moment par un groupe de testeurs, et il change presque chaque jour. Pour suivre son avancée ou poser une question : [le Discord de Yop2D](%s)." % DISCORD,
-  'aides_titre': "Les aides de YopD", 'aides_plus': "D'autres aides arrivent petit à petit.",
-  'pied': "YopD · par le développeur de Yop2D"},
- 'en': {
-  'titre': "YopD, the next Yop2D", 'aides': "Help", 'retour': "Yop2D",
-  'description': "YopD is the next version of Yop2D, in testing: make 2D and 3D games on a tablet or phone, with nodes. Its help pages and guides.",
-  'accroche': "The next version of Yop2D, currently in testing",
-  'intro': "YopD keeps the spirit of Yop2D: you make games on your tablet or phone by connecting **nodes**, without programming. It is built on a lighter engine, designed for modest devices too.",
-  'liste_titre': "What it can already do",
-  'liste': ["**2D and 3D** games, with a 3D terrain editor.",
-            "**Nodes** for everything, and green nodes for values: nothing to type.",
-            "A **Novel** mode to tell stories with choices.",
-            "**Lua scripts** for those who want to go further (optional).",
-            "Import of projects made with the current Yop2D.",
-            "{n} projects to open from the “Online” tab of its home screen.",
-            "4 languages for now: French, English, Portuguese, Russian."],
-  'test': "YopD is being tried right now by a group of testers, and it changes almost every day. To follow its progress or ask a question: [the Yop2D Discord](%s)." % DISCORD,
-  'aides_titre': "YopD help pages", 'aides_plus': "More help pages are coming little by little.",
-  'pied': "YopD · by the Yop2D developer"},
- 'pt': {
-  'titre': "YopD, o próximo Yop2D", 'aides': "Ajuda", 'retour': "Yop2D",
-  'description': "YopD é a próxima versão do Yop2D, em teste: criar jogos 2D e 3D no tablet ou no celular, com nós. Suas páginas de ajuda e guias.",
-  'accroche': "A próxima versão do Yop2D, em fase de teste",
-  'intro': "O YopD mantém o espírito do Yop2D: você cria jogos no tablet ou no celular ligando **nós**, sem programar. Ele é construído sobre um motor mais leve, pensado também para aparelhos modestos.",
-  'liste_titre': "O que ele já sabe fazer",
-  'liste': ["Jogos em **2D e 3D**, com um editor de terreno 3D.",
-            "**Nós** para tudo, e nós verdes para os valores: nada para digitar.",
-            "Um modo **Novel** para contar histórias com escolhas.",
-            "**Scripts Lua** para quem quer ir mais longe (opcionais).",
-            "Importação dos projetos do Yop2D atual.",
-            "{n} projetos para abrir pela aba “Online” da tela inicial.",
-            "4 idiomas por enquanto: francês, inglês, português, russo."],
-  'test': "O YopD está sendo testado agora por um grupo de testadores e muda quase todos os dias. Para acompanhar o progresso ou fazer uma pergunta: [o Discord do Yop2D](%s)." % DISCORD,
-  'aides_titre': "Ajuda do YopD", 'aides_plus': "Outras páginas de ajuda chegam aos poucos.",
-  'pied': "YopD · pelo desenvolvedor do Yop2D"},
- 'ru': {
-  'titre': "YopD — следующий Yop2D", 'aides': "Помощь", 'retour': "Yop2D",
-  'description': "YopD — следующая версия Yop2D, сейчас в тестировании: создавать 2D- и 3D-игры на планшете или телефоне с помощью узлов. Справка и руководства.",
-  'accroche': "Следующая версия Yop2D, сейчас в тестировании",
-  'intro': "YopD сохраняет дух Yop2D: игры создаются на планшете или телефоне соединением **узлов**, без программирования. Он построен на более лёгком движке, рассчитанном и на скромные устройства.",
-  'liste_titre': "Что он уже умеет",
-  'liste': ["Игры в **2D и 3D**, с редактором 3D-ландшафта.",
-            "**Узлы** для всего и зелёные узлы для значений: ничего не нужно печатать.",
-            "Режим **Novel**, чтобы рассказывать истории с выбором.",
-            "**Скрипты Lua** для тех, кто хочет большего (по желанию).",
-            "Импорт проектов из нынешнего Yop2D.",
-            "{n} проектов можно открыть на вкладке «Онлайн» главного экрана.",
-            "Пока 4 языка: французский, английский, португальский, русский."],
-  'test': "Сейчас YopD пробует группа тестировщиков, и он меняется почти каждый день. Чтобы следить за новостями или задать вопрос: [Discord Yop2D](%s)." % DISCORD,
-  'aides_titre': "Справка YopD", 'aides_plus': "Новые страницы справки будут появляться понемногу.",
-  'pied': "YopD · от разработчика Yop2D"},
-}
+from accueil_yopd import ACCUEIL, VIDEO   # textes de la page d'accueil de YopD
 
 STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
@@ -111,6 +47,14 @@ STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; a
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
 .logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
 .cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
 .cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
@@ -234,10 +178,20 @@ def faire_accueil(langue, nb_projets):
     f = lambda texte: forme(texte, langue, ici)
     s = debut(langue, ici, a['titre'], a['description'], adresses, haut, None)
     s += ['<header>', '<img class="logo-yopd" src="%s" alt="YopD" width="720" height="239">' % relatif(ici, 'yopd/logo_yopd.png'),
-          '<p>%s</p>' % html.escape(a['accroche']), ligne_langues(langue, ici, adresses), '</header>', '<main>',
-          '<p>%s</p>' % f(a['intro']),
-          '<h2>%s</h2>' % html.escape(a['liste_titre']),
-          '<div class="method"><ul>' + ''.join('<li>%s</li>' % f(x.replace('{n}', str(nb_projets))) for x in a['liste']) + '</ul></div>',
+          '<p class="accroche">%s</p>' % html.escape(a['accroche']), ligne_langues(langue, ici, adresses), '</header>', '<main>',
+          '<p>%s</p>' % f(a['intro'])]
+    for icone, titre_bloc, texte, puces in a['blocs']:
+        s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
+              '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']
+        if icone == '⚡' and VIDEO:
+            s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
+                     'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'
+                     '</iframe></div><figcaption>%s</figcaption></figure>' % (VIDEO, html.escape(a['video']), html.escape(a['video'])))
+        if icone == '📖':
+            s.append('<p class="renpy">%s</p>' % f(a['renpy']))
+        s.append('</section>')
+    s += ['<h2>%s</h2>' % html.escape(a['toujours_titre']),
+          '<div class="method"><ul>' + ''.join('<li>%s</li>' % f(x.replace('{n}', str(nb_projets))) for x in a['toujours']) + '</ul></div>',
           '<p class="tip">🧪 %s</p>' % f(a['test']),
           '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), '<div class="cartes">']
     for guide, t in textes_guides(langue):

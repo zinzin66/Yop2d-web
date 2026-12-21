@@ -146,7 +146,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   « YopD » + menu déroulant « Aides » + « ← Yop2D ». Lien « 🧪 YopD, le prochain Yop2D » dans le menu de l'accueil (12 langues,
   YOPD_MENU / adresse_yopd de generer_accueil.py ; es, de… -> yopd/en/) + « YopD » dans la barre. TOUT est fabriqué par
   `python3 outils/generer_yopd.py [clone de YopD]` (generer_guide_scripts_yopd.py = raccourci vers lui) ; textes de l'accueil : ACCUEIL
-  du script. NOUVELLE AIDE YOPD = un dossier `outils/<dossier>/` (fr, en, pt, ru .py + codes.py), une ligne dans GUIDES de generer_yopd.py
+  de `outils/accueil_yopd.py` (21/12, soir : présentation « vendeuse » voulue par l'utilisateur : cœur en C++ = plus d'images par seconde en 3D et meilleur rendu, nouveau Novel en carte de scènes ; Ren'Py = « même ambition », pas de dénigrement ; vidéo YouTube de la course 6Cgr1sDDxPI = VIDEO de accueil_yopd.py, dans le bloc ⚡). NOUVELLE AIDE YOPD = un dossier `outils/<dossier>/` (fr, en, pt, ru .py + codes.py), une ligne dans GUIDES de generer_yopd.py
   (= ordre du menu), images dans `yopd/guides/img/`, les 4 pages au sitemap. Blocs : h2, p, ol, ul, tip, att, code, img, ordres ;
   liens `[texte](guide:autre)`. 2e guide : « Créer un nœud avec un script » (`noeud-script`, `outils/guide_noeud_script_yopd/`, 5 captures
   de l'utilisateur en français ; pt / ru traduits par Claude, PAS RELUS). PIÈGE vu sur ses captures : la recherche « soi » montre DEUX
