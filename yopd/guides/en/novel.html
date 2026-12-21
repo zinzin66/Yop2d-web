@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novel mode: a story made of cards | YopD</title>
+<meta name="description" content="In YopD, build a visual novel like a comic strip: every card is a real scene, you link the cards, choose when to move on to the next one, and add nodes only if you want to.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<meta property="og:title" content="Novel mode: a story made of cards | YopD">
+<meta property="og:description" content="In YopD, build a visual novel like a comic strip: every card is a real scene, you link the cards, choose when to move on to the next one, and add nodes only if you want to.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/novel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/novel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../en/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Help ▾</summary><div class="liste">
+<a href="scripts.html">Scripts in YopD</a>
+<a href="noeud-script.html">Create a node with a script</a>
+<a href="novel.html" class="ici" aria-current="page">Novel mode</a>
+</div></details>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Novel mode: a story made of cards</h1>
+<p>Overview · with screenshots</p>
+<p class="langues" dir="ltr"><a href="../novel.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../pt/novel.html" hreflang="pt">Português</a> · <a href="../ru/novel.html" hreflang="ru">Русский</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For YopD. The screenshots come from test build 206, in French. This page will grow little by little.</p>
+<h2 id="idee">A story you build like a comic strip</h2>
+<p>In <strong>Novel</strong> mode, your story is a <strong>map</strong>: every card is a scene, and arrows link them. You see your whole story at a glance, with its paths and its endings.</p>
+<p>Every card is a <strong>real YopD scene</strong>: background, characters, dialogue… and everything the engine can do. A complete story, with choices and several endings, is made <strong>without a single node</strong>. Nodes are there as an extra, to make a scene even more alive.</p>
+<h2 id="creer">1. Create a Novel project</h2>
+<div class="method"><ol><li>On YopD's home screen, tap <strong>+ Create a project...</strong>.</li><li>Type the <strong>Name of the game</strong>.</li><li>Under <strong>First scene</strong>, choose <strong>Novel</strong>.</li><li>Choose the screen: <strong>Landscape (lying)</strong> or <strong>Portrait (standing)</strong>.</li><li>Tap <strong>Create</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/novel_1.jpg" alt="The New project window, with Novel chosen" loading="lazy"><figcaption>The New project window, with Novel chosen</figcaption></figure>
+<p class="tip">💡 YopD makes a <strong>Title screen</strong> for you (the Start scene) and the <strong>Player menu</strong> (saves, history, auto reading…). They are ordinary scenes: change them as you like.</p>
+<h2 id="carte">2. The story map</h2>
+<p>The <strong>Story</strong> button at the top opens the map. Every card shows a picture of its scene.</p>
+<figure class="capture"><img src="../img/novel_2.jpg" alt="The map: Title screen, then “La rencontre”, then “Lina et Tom”, which leads to two scenes" loading="lazy"><figcaption>The map: Title screen, then “La rencontre”, then “Lina et Tom”, which leads to two scenes</figcaption></figure>
+<div class="method"><ul><li><strong>Tap</strong> a card to select it; <strong>tap it again</strong> to open it.</li><li><strong>Drag</strong> a card to move it; drag the background to move around the map.</li><li>The <strong>Scenes</strong> panel on the left: + New, Open, Duplicate, Rename, Start (the scene where the game starts), Duplicate without texts (the copy keeps the background, the characters and the arrows, but not the lines) and Delete.</li><li>The <strong>Player menu</strong> sits apart (“HUD” label): it shows on top of the whole story, you don't link it.</li></ul></div>
+<h2 id="relier">3. Link the cards</h2>
+<div class="method"><ol><li>Pull the small <strong>▶</strong> arrow on the right of a card onto another card: the two scenes are linked.</li><li>Drop the arrow on an empty spot: YopD creates a <strong>new scene</strong>, already linked.</li><li>Two arrows leaving the same card make a <strong>choice</strong>: the wires turn orange.</li></ol></div>
+<h2 id="scene">4. Inside a card: a real scene</h2>
+<p>Open a card: it is a YopD scene, with its background and its characters. A bar at the bottom gathers everything you need to tell the story:</p>
+<figure class="capture"><img src="../img/novel_4.jpg" alt="The scene “Dans la maison” (In the house) and the bottom bar" loading="lazy"><figcaption>The scene “Dans la maison” (In the house) and the bottom bar</figcaption></figure>
+<div class="method"><ul><li><strong>Characters</strong>: who is in the scene.</li><li><strong>Dialogue</strong>: the lines, in a table (who speaks, the text, on tap or after a few seconds).</li><li><strong>Next</strong>: when and to which scene the story goes on (see below).</li><li><strong>Mood</strong>, <strong>Style</strong>: the atmosphere of the scene and the look of the texts.</li><li><strong>Timer</strong>: a time limit to answer.</li><li><strong>Text field</strong>: the player types something (their name, a code…).</li><li><strong>Languages</strong>: the story in several languages.</li></ul></div>
+<h2 id="suite">5. The Next window: when to move on to the next scene</h2>
+<p>Every arrow of the map appears here, with the name of the scene it leads to. For each one, <strong>when:</strong> says what sets it off:</p>
+<figure class="capture"><img src="../img/novel_5.jpg" alt="The 5 ways to move on to the next scene" loading="lazy"><figcaption>The 5 ways to move on to the next scene</figcaption></figure>
+<div class="method"><ul><li><strong>end of dialogue</strong>: the story goes on as soon as the last line is read.</li><li><strong>an answer</strong>: a button appears, with the text you type (here “Je vais vous aider !”, I'll help you!).</li><li><strong>a timer</strong>: the story goes on after a few seconds.</li><li><strong>a tap</strong>: the player taps an object in the scene (a door, a key…).</li><li><strong>a variable</strong>: the story goes on if a variable has the right value (the right code, enough hearts…).</li></ul></div>
+<p>Under an answer, <strong>gives:</strong> changes a variable when the player picks it: for example “amitie” adds 1. That is how you count friendship hearts.</p>
+<figure class="capture"><img src="../img/novel_3.jpg" alt="Two answers: the first one gives +1 to “amitie”" loading="lazy"><figcaption>Two answers: the first one gives +1 to “amitie”</figcaption></figure>
+<div class="method"><ul><li><strong>Select on the picture</strong>: place the answer buttons wherever you want on the picture.</li><li><strong>See the map</strong>: back to the story map.</li><li><strong>+ Run my node</strong>: instead of going to a scene, the arrow runs one of your nodes (for example a short animation before going on).</li></ul></div>
+<p class="tip">💡 All this works <strong>without nodes</strong>: YopD reads the arrows by itself. A whole story, with its choices, its timers and several endings, is built with the map and the Next window.</p>
+<h2 id="noeuds">6. Nodes, to go further (if you want)</h2>
+<p>Since every card is a real scene, you can open its <strong>Nodes</strong> page and add anything YopD can do. A few ideas:</p>
+<div class="method"><ul><li><strong>A video</strong>: put a Video object in the scene, then the Play video node (an intro, a memory, a TV screen…).</li><li><strong>Animations</strong>: a character who hops, a door that opens, with Play an animation.</li><li><strong>A mini-game</strong>: a scene can be a real little 2D game. When the player wins, a variable changes, and a “a variable” arrow carries the story on.</li><li><strong>The Novel nodes</strong>: When the dialogue is over, Start the dialogue, Go to the dialogue line, Ask a choice…</li></ul></div>
+<p>Whatever your imagination wants: the map tells the story, the nodes bring it to life.</p>
+<h2 id="plus">To go further</h2>
+<p>To see a complete story, open the <strong>Online</strong> tab of YopD's home screen and download “Where is Pompon?”: timer, hidden key, code chest, the player's name and 4 endings.</p>
+<p>Want a node of your own? Read <a href="noeud-script.html">Create a node with a script</a>.</p>
+</main>
+<footer>YopD · Novel mode</footer>
+</body>
+</html>
