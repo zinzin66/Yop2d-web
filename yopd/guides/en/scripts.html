@@ -5,14 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scripts in YopD | YopD</title>
 <meta name="description" content="Writing small scripts in YopD: create a script, run it from a node, variables, objects, joystick, camera, and turning a script into a node.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<meta property="og:title" content="Scripts in YopD | YopD">
+<meta property="og:description" content="Writing small scripts in YopD: create a script, run it from a node, variables, objects, joystick, camera, and turning a script into a node.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
 <link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
 <link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
 <link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scripts.html">
 <link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="icon" href="../../logo_yopd.png">
 <link rel="stylesheet" href="../../../guides/guide.css">
 <style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
 pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
  font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
 pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
@@ -25,8 +48,15 @@ table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 
 </style>
 </head>
 <body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../en/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Help ▾</summary><div class="liste">
+<a href="scripts.html" class="ici" aria-current="page">Scripts in YopD</a>
+<a href="noeud-script.html">Create a node with a script</a>
+</div></details>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
 <header>
-<a href="../../../index.html">← Yop2D</a>
 <h1>Scripts in YopD</h1>
 <p>Guide · going further than nodes</p>
 <p class="langues"><a href="../scripts.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../pt/scripts.html" hreflang="pt">Português</a> · <a href="../ru/scripts.html" hreflang="ru">Русский</a></p>
@@ -79,7 +109,7 @@ wait(1)
 show("1")
 wait(1)
 show()</code></pre>
-<p class="attention">⚠️ <code>wait</code> does not work inside <code>update</code>, nor in a green node: YopD says so in a banner.</p>
+<p class="tip attention">⚠️ <code>wait</code> does not work inside <code>update</code>, nor in a green node: YopD says so in a banner.</p>
 <h2 id="manette">7. Joystick, finger and buttons</h2>
 <p>A script reads the joystick with <code>joystick_x</code> and <code>joystick_y</code> (from −1 to 1), the finger with <code>touch_x</code>, <code>touch_y</code> and <code>touching</code>, the tilted device with <code>tilt_x</code> and <code>tilt_y</code>. <code>button("jump")</code> tells whether a game button is held: <code>"left"</code>, <code>"right"</code>, <code>"jump"</code> or <code>"action"</code>.</p>
 <pre><code>function update(dt)
