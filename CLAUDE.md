@@ -169,6 +169,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   Créer, Image... / Nom, 5 onglets, barre Main / Points / Entourer / Bouger / Enlever / Annuler / Tout voir, Trouver pour moi, Cou, Essayer /
   Parler / Enregistrer / Poser dans la scène, nœuds Faire parler / Pencher la tête (portrait). « Points » de l'outil = clé « Points (outil) »
   ({N:Points (outil)|Points}). À compléter quand l'essai 212 aura les expressions (PORTRAIT.md du dépôt yopd).
+  21/12/2026 (nuit) : PAGE « EXEMPLES » DE YOPD (essai 215) : projets.json a une clé `"categorie"` par projet (jeux, puzzle, 3d, histoire, demo = les
+  filtres de YopD ; nouveau projet = la mettre) et les 54 vignettes sont refaites en 640 x 360 (`<id>-<version>-hd.png` ; les anciennes 320 x 180 restent).
   22/12/2026 : accueil YopD, 3e bloc « 🎭 Des portraits qui prennent vie » (demande de l'utilisateur) : textes PORTRAIT de accueil_yopd.py
   (12 langues, PAS RELUS), capture portrait_5.jpg, lien vers l'aide (anglaise pour les 8 langues sans guide : lien() de forme() utilise
   maintenant langue_guides()).
