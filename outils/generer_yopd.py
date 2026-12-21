@@ -37,7 +37,7 @@ GUIDES = [
     ('novel', 'guide_novel_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU   # textes de la page d'accueil de YopD
 
 STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
@@ -61,6 +61,8 @@ STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; a
 .bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
 .bloc-yopd li { margin-bottom: 0.45rem; }
 .renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
 .logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
 .cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
 .cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
@@ -199,10 +201,22 @@ def faire_accueil(langue, nb_projets):
     adresses = {l: page_accueil(l) for l in LANGUES_ACCUEIL}
     haut = '../' if langue == 'fr' else '../../'
     f = lambda texte: forme(texte, langue, ici)
-    s = debut(langue, ici, a['titre'], a['description'], adresses, haut, None)
+    # Référencement (22/12/2026) : YopD est un nom neuf ; le titre, la 1re phrase et les données pour les moteurs de recherche disent
+    # clairement « YopD = le nouveau moteur de Yop2D ». La description garde la suite de l'ancienne (après « : »).
+    h1, phrase, debut_desc = (isoler(x, langue) for x in NOUVEAU[langue])
+    reste = re.split(r'[:：]', a['description'], maxsplit=1)[1]
+    description = debut_desc + ('：' if langue in ('zh', 'ja') else ' :' if langue == 'fr' else ':') + reste
+    s = debut(langue, ici, h1, description, adresses, haut, None)
+    donnees = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'YopD', 'url': SITE + ici,
+               'description': NOUVEAU[langue][1], 'inLanguage': langue, 'applicationCategory': 'DeveloperApplication',
+               'operatingSystem': 'Android', 'image': SITE + 'yopd/logo_yopd.png',
+               'isBasedOn': {'@type': 'SoftwareApplication', 'name': 'Yop2D', 'url': SITE}}
+    s.insert(s.index('</head>'), '<script type="application/ld+json">%s</script>'
+             % json.dumps(donnees, ensure_ascii=False).replace('</', '<\\/'))
     s += ['<header>', '<img class="logo-yopd" src="%s" alt="YopD" width="720" height="239">' % relatif(ici, 'yopd/logo_yopd.png'),
+          '<h1 class="titre-yopd">%s</h1>' % html.escape(h1),
           '<p class="accroche">%s</p>' % html.escape(a['accroche']), ligne_langues(langue, ici, adresses), '</header>', '<main>',
-          '<p>%s</p>' % f(a['intro'])]
+          '<p class="presente"><strong>%s</strong></p>' % html.escape(phrase), '<p>%s</p>' % f(a['intro'])]
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
               '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']
