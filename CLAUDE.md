@@ -156,6 +156,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   relier par la flèche ▶), barre du bas, fenêtre Suite (5 « quand », « donne », Choisir sur l'image, + Lancer mon nœud), nœuds facultatifs
   (vidéo, animation, mini-jeu)). Nouveau repère `{N:clé|texte}` : le français montre « texte » (le bouton « Suite » de la scène a la clé
   « Suite de la scène » dans les autres langues, car « Suite » y veut dire la suite du poker).
+  22/12/2026 : RÉFÉRENCEMENT DE L'ACCUEIL YOPD (conseil d'une analyse « comme Google » : YopD est un nom neuf, sans autorité) : titre de
+  page + vrai <h1> (il n'y avait que le logo) « YopD — le nouveau moteur de Yop2D », 1re phrase en gras qui fait le lien YopD → Yop2D →
+  créateur de jeux, description qui commence pareil, données schema.org SoftwareApplication (name YopD, isBasedOn Yop2D). Textes 12 langues :
+  NOUVEAU de accueil_yopd.py (traduits par Claude, PAS RELUS). Le lien du menu de l'accueil reste « YopD, le prochain Yop2D ».
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
