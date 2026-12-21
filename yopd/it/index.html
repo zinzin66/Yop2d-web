@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD, il prossimo Yop2D</title>
+<meta name="description" content="YopD, il prossimo Yop2D: un cuore in C++ per un 3D più fluido e più bello, e visual novel che si costruiscono come un fumetto. In fase di test.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/it/index.html">
+<meta property="og:title" content="YopD, il prossimo Yop2D">
+<meta property="og:description" content="YopD, il prossimo Yop2D: un cuore in C++ per un 3D più fluido e più bello, e visual novel che si costruiscono come un fumetto. In fase di test.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/index.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/en/index.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/es/index.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/de/index.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/it/index.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/pt/index.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/ru/index.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/zh/index.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/ja/index.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/ar/index.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/fa/index.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/id/index.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/en/index.html">
+<link rel="icon" href="../logo_yopd.png">
+<link rel="stylesheet" href="../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Aiuto ▾</summary><div class="liste">
+<a href="../guides/en/scripts.html">Scripts in YopD</a>
+<a href="../guides/en/noeud-script.html">Create a node with a script</a>
+</div></details>
+<a class="retour" href="../../it/index.html">← Yop2D</a>
+</nav>
+<header>
+<img class="logo-yopd" src="../logo_yopd.png" alt="YopD" width="720" height="239">
+<p class="accroche">Lo stesso Yop2D, senza programmare. Un motore tutto nuovo sotto il cofano.</p>
+<p class="langues" dir="ltr"><a href="../index.html" hreflang="fr">Français</a> · <a href="../en/index.html" hreflang="en">English</a> · <a href="../es/index.html" hreflang="es">Español</a> · <a href="../de/index.html" hreflang="de">Deutsch</a> · <strong>Italiano</strong> · <a href="../pt/index.html" hreflang="pt">Português</a> · <a href="../ru/index.html" hreflang="ru">Русский</a> · <a href="../zh/index.html" hreflang="zh">中文</a> · <a href="../ja/index.html" hreflang="ja">日本語</a> · <a href="../ar/index.html" hreflang="ar">العربية</a> · <a href="../fa/index.html" hreflang="fa">فارسی</a> · <a href="../id/index.html" hreflang="id">Bahasa Indonesia</a></p>
+</header>
+<main>
+<p>Abbiamo tenuto quello che ami: creare giochi sul tablet o sul telefono collegando dei <strong>nodi</strong>. E abbiamo cambiato tutto sotto. YopD riparte da un cuore nuovo, scritto in <strong>C++</strong>, il linguaggio dei motori di gioco professionali. La differenza si vede dalla prima scena.</p>
+<section class="bloc-yopd">
+<h2><span class="icone" aria-hidden="true">⚡</span>Un cuore in C++, fatto per la velocità</h2>
+<p>Il motore, l'editor e i tuoi nodi girano come codice compilato per il dispositivo, il più vicino possibile al suo chip grafico, senza macchina virtuale in mezzo. In 3D significa <strong>molte più immagini al secondo</strong>: giochi più fluidi, anche su tablet e telefoni modesti.</p>
+<ul><li><strong>Più fluido</strong>: più oggetti, più scenario, e l'immagine non scatta.</li><li><strong>Più bello</strong>: veri cieli fotografici, materiali realistici (cromo, vernice lucida, vetro) che riflettono il cielo.</li><li><strong>Come al cinema</strong>: l'immagine si regola come un film (colori, bagliore, grana, riflessi del sole), con stili pronti.</li><li><strong>Mondi da scolpire</strong>: un editor di terreno 3D, con il dito.</li></ul>
+<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/6Cgr1sDDxPI" title="In video: una corsa d&#x27;auto in 3D, fatta interamente con YopD." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>In video: una corsa d&#x27;auto in 3D, fatta interamente con YopD.</figcaption></figure>
+</section>
+<section class="bloc-yopd">
+<h2><span class="icone" aria-hidden="true">📖</span>Visual novel che si costruiscono come un fumetto</h2>
+<p>La modalità Novel è stata ripensata da cima a fondo. Tutta la storia sta su <strong>una mappa</strong>: ogni vignetta è una scena e delle frecce le collegano. Vedi tutta la storia in un colpo d'occhio e la modifichi con la punta del dito.</p>
+<ul><li><strong>Frecce che decidono</strong>: la storia prosegue alla fine del dialogo, con la risposta del giocatore, dopo un timer, quando tocca un oggetto… o secondo una variabile.</li><li><strong>Più finali senza un solo nodo</strong>: bastano le scelte del giocatore.</li><li><strong>Il dialogo in una tabella</strong>: chi parla, cosa dice, per quanto tempo. Le frasi si scrivono lettera per lettera, in una fascia in basso o in <strong>veri balloon da fumetto</strong> (nuvola, urlo, pensiero) che puntano verso il personaggio.</li><li><strong>L'atmosfera di ogni scena</strong>: la musica che continua da una scena all'altra, pioggia, neve, notte, effetti dello schermo.</li><li><strong>Tutto quello che il giocatore si aspetta</strong>: salvataggi, cronologia delle frasi, avanzamento automatico, saltare ciò che ha già letto, nascondere il testo per godersi l'immagine.</li><li><strong>E nodi, se vuoi</strong>: sono facoltativi, ma aprono tutte le porte (minigiochi, enigmi, inventario…).</li></ul>
+<p class="renpy">Ren'Py è il riferimento delle visual novel su computer. YopD punta alla stessa ambizione, <strong>su tablet, senza scrivere una riga di script</strong>.</p>
+</section>
+<h2>E inoltre</h2>
+<div class="method"><ul><li>Giochi in 2D e in 3D nello stesso strumento.</li><li><strong>Script Lua</strong> per chi vuole andare oltre (facoltativi).</li><li>I progetti dell'attuale Yop2D si possono importare.</li><li>49 progetti da aprire subito dalla scheda «Online».</li><li>Per ora 4 lingue: francese, inglese, portoghese, russo (non ancora l'italiano).</li></ul></div>
+<p class="tip">🧪 YopD è nelle mani di un gruppo di tester e migliora quasi ogni giorno. Vuoi seguire l'avventura o fare una domanda? Vieni su <a href="https://discord.gg/nHqCcqHZNQ">il Discord di Yop2D</a>.</p>
+<h2 id="aides">Aiuto di YopD (in inglese)</h2>
+<div class="cartes">
+<a href="../guides/en/scripts.html"><b>Scripts in YopD</b>Writing small scripts in YopD: create a script, run it from a node, variables, objects, joystick, camera, and turning a script into a node.</a>
+<a href="../guides/en/noeud-script.html"><b>Create a node with a script</b>In YopD, turn a small Lua script into a node: write it, check it, find it in the “+” menu and connect it to other nodes.</a>
+</div>
+<p>Altre pagine di aiuto arriveranno poco a poco.</p>
+</main>
+<footer>YopD · dallo sviluppatore di Yop2D</footer>
+</body>
+</html>

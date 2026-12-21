@@ -408,14 +408,14 @@ COMMENT_FAIRE_MENU = {"fr": "Comment faire ?", "en": "How do I…?", "es": "¿C�
 
 
 # lien vers la partie YopD du site (21/12/2026, demande de l'utilisateur : que les testeurs trouvent l'aide et donner envie aux autres) ;
-# YopD existe en fr, en, pt, ru : les autres langues vont vers l'anglais
+# la page de YopD existe dans les 12 langues (21/12/2026)
 YOPD_MENU = {"fr": "YopD, le prochain Yop2D", "en": "YopD, the next Yop2D", "es": "YopD, el próximo Yop2D", "de": "YopD, das nächste Yop2D",
              "it": "YopD, il prossimo Yop2D", "pt": "YopD, o próximo Yop2D", "ru": "YopD — следующий Yop2D", "zh": "YopD：下一代 Yop2D",
              "ja": "YopD：次の Yop2D", "ar": "YopD، الإصدار القادم من Yop2D", "fa": "YopD، نسخهٔ بعدی Yop2D", "id": "YopD, Yop2D berikutnya"}
 
 
 def adresse_yopd(langue, base):
-    return base + "yopd/" + ("" if langue == "fr" else (langue if langue in ("en", "pt", "ru") else "en") + "/")
+    return base + "yopd/" + ("" if langue == "fr" else langue + "/")
 
 
 def barre_haut(langue, t, base):

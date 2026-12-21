@@ -22,8 +22,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 SITE = 'https://zinzin66.github.io/Yop2d-web/'
-LANGUES = ['fr', 'en', 'pt', 'ru']
-NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'pt': 'Português', 'ru': 'Русский'}
+LANGUES = ['fr', 'en', 'pt', 'ru']   # langues de YopD = langues des guides
+# la page d'accueil de YopD est dans les 12 langues du site (21/12/2026, décision de l'utilisateur) ; ses liens vers les guides
+# vont vers l'anglais quand le guide n'existe pas dans la langue
+LANGUES_ACCUEIL = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ar', 'fa', 'id']
+RTL = ('ar', 'fa')
+NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deutsch', 'it': 'Italiano', 'pt': 'Português',
+                'ru': 'Русский', 'zh': '中文', 'ja': '日本語', 'ar': 'العربية', 'fa': 'فارسی', 'id': 'Bahasa Indonesia'}
 
 # (nom de la page, dossier des textes) : l'ordre du menu « Aides »
 GUIDES = [
@@ -69,6 +74,12 @@ table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 @media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }'''
 
 
@@ -132,14 +143,18 @@ def forme(texte, langue, ici, noms=None):
     return re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', texte)
 
 
+def langue_guides(langue):
+    return langue if langue in LANGUES else 'en'
+
+
 def textes_guides(langue):
-    return [(guide, charger(dossier, langue)) for guide, dossier in GUIDES]
+    return [(guide, charger(dossier, langue_guides(langue))) for guide, dossier in GUIDES]
 
 
 def debut(langue, ici, titre, description, adresses, haut, actuel):
     """En-tête HTML + barre YopD (logo, menu « Aides », retour à Yop2D). adresses = {langue: page} ; actuel = guide ouvert ou None."""
     a = ACCUEIL[langue]
-    s = ['<!DOCTYPE html>', '<html lang="%s">' % langue, '<head>', '<meta charset="UTF-8">',
+    s = ['<!DOCTYPE html>', '<html lang="%s"%s>' % (langue, ' dir="rtl"' if langue in RTL else ''), '<head>', '<meta charset="UTF-8">',
          '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
          '<title>%s</title>' % html.escape(titre),
          '<meta name="description" content="%s">' % html.escape(description),
@@ -147,12 +162,13 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
          '<meta property="og:title" content="%s">' % html.escape(titre),
          '<meta property="og:description" content="%s">' % html.escape(description),
          '<meta property="og:image" content="%syopd/logo_yopd.png">' % SITE]
-    s += ['<link rel="alternate" hreflang="%s" href="%s">' % (l, SITE + adresses[l]) for l in LANGUES]
+    s += ['<link rel="alternate" hreflang="%s" href="%s">' % (l, SITE + adresses[l]) for l in adresses]
+    s += ['<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + adresses['en'])]
     s += ['<link rel="icon" href="%s">' % relatif(ici, 'yopd/logo_yopd.png'),
           '<link rel="stylesheet" href="%sguides/guide.css">' % haut, '<style>', STYLE, '</style>', '</head>', '<body>']
     liens = []
     for guide, t in textes_guides(langue):
-        cible = relatif(ici, page_guide(guide, langue))
+        cible = relatif(ici, page_guide(guide, langue_guides(langue)))
         classe = ' class="ici" aria-current="page"' if guide == actuel else ''
         liens.append('<a href="%s"%s>%s</a>' % (cible, classe, html.escape(getattr(t, 'MENU', t.TITRE))))
     accueil_yop2d = haut + ('index.html' if langue == 'en' else langue + '/index.html')
@@ -165,15 +181,21 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
 
 
 def ligne_langues(langue, ici, adresses):
-    return '<p class="langues">' + ' · '.join(
+    return '<p class="langues" dir="ltr">' + ' · '.join(
         '<strong>%s</strong>' % NOMS_LANGUES[l] if l == langue else
-        '<a href="%s" hreflang="%s">%s</a>' % (relatif(ici, adresses[l]), l, NOMS_LANGUES[l]) for l in LANGUES) + '</p>'
+        '<a href="%s" hreflang="%s">%s</a>' % (relatif(ici, adresses[l]), l, NOMS_LANGUES[l]) for l in adresses) + '</p>'
+
+
+def isoler(texte, langue):
+    """Arabe, persan : « C++ » s'afficherait « ++C » au milieu du texte de droite à gauche : on l'isole (U+2066 … U+2069)."""
+    return texte.replace('C++', '\u2066C++\u2069') if langue in RTL else texte
 
 
 def faire_accueil(langue, nb_projets):
-    a = ACCUEIL[langue]
+    a = {k: (isoler(v, langue) if isinstance(v, str) else v) for k, v in ACCUEIL[langue].items()}
+    a['blocs'] = [(i, isoler(t, langue), isoler(x, langue), [isoler(p, langue) for p in pu]) for i, t, x, pu in a['blocs']]
     ici = page_accueil(langue)
-    adresses = {l: page_accueil(l) for l in LANGUES}
+    adresses = {l: page_accueil(l) for l in LANGUES_ACCUEIL}
     haut = '../' if langue == 'fr' else '../../'
     f = lambda texte: forme(texte, langue, ici)
     s = debut(langue, ici, a['titre'], a['description'], adresses, haut, None)
@@ -195,7 +217,7 @@ def faire_accueil(langue, nb_projets):
           '<p class="tip">🧪 %s</p>' % f(a['test']),
           '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), '<div class="cartes">']
     for guide, t in textes_guides(langue):
-        s.append('<a href="%s"><b>%s</b>%s</a>' % (relatif(ici, page_guide(guide, langue)), html.escape(t.TITRE), html.escape(t.DESCRIPTION)))
+        s.append('<a href="%s"><b>%s</b>%s</a>' % (relatif(ici, page_guide(guide, langue_guides(langue))), html.escape(t.TITRE), html.escape(t.DESCRIPTION)))
     s += ['</div>', '<p>%s</p>' % html.escape(a['aides_plus']), '</main>', '<footer>%s</footer>' % html.escape(a['pied']), '</body>', '</html>', '']
     return '\n'.join(s)
 
@@ -271,7 +293,7 @@ def main():
                 if manque:
                     sys.exit('%s/%s.py : explications manquantes : %s' % (dossier, langue, ', '.join(manque)))
             ecrire(page_guide(guide, langue), faire_guide(guide, dossier, langue, noms, codes))
-    for langue in LANGUES:
+    for langue in LANGUES_ACCUEIL:
         ecrire(page_accueil(langue), faire_accueil(langue, nb_projets))
 
 
