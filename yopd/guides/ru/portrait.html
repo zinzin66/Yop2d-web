@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Живой портрет: картинка, которая моргает и говорит | YopD</title>
+<meta name="description" content="В YopD одна картинка персонажа анфас превращается в живой портрет: он моргает, дышит, наклоняет голову и говорит. Голову, глаза и рот обводят пальцем.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/portrait.html">
+<meta property="og:title" content="Живой портрет: картинка, которая моргает и говорит | YopD">
+<meta property="og:description" content="В YopD одна картинка персонажа анфас превращается в живой портрет: он моргает, дышит, наклоняет голову и говорит. Голову, глаза и рот обводят пальцем.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/portrait.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/portrait.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/portrait.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/portrait.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/portrait.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<a href="scripts.html">Скрипты в YopD</a>
+<a href="noeud-script.html">Создать узел из скрипта</a>
+<a href="novel.html">Режим Novel</a>
+<a href="portrait.html" class="ici" aria-current="page">Живой портрет</a>
+</div></details>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Живой портрет: картинка, которая моргает и говорит</h1>
+<p>Руководство · с видео и снимками экрана</p>
+<p class="langues" dir="ltr"><a href="../portrait.html" hreflang="fr">Français</a> · <a href="../en/portrait.html" hreflang="en">English</a> · <a href="../pt/portrait.html" hreflang="pt">Português</a> · <strong>Русский</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой версии 210. Видео и снимки сделаны в тестовой версии 211, на французском.</p>
+<h2 id="but">Что мы сделаем</h2>
+<p>Из <strong>одной картинки</strong> персонажа YopD делает живой портрет: он <strong>моргает</strong>, <strong>дышит</strong>, <strong>наклоняет голову</strong> и <strong>говорит</strong> (рот открывается и закрывается). Нужно только показать YopD, где голова, глаза, рот и шея.</p>
+<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/k1eGkgPxdeE" title="Видео: живой портрет от начала до конца" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>Видео: живой портрет от начала до конца</figcaption></figure>
+<p class="tip">💡 Выберите картинку, где персонаж <strong>смотрит прямо</strong>, с открытыми глазами. С прозрачным фоном результат чище.</p>
+<h2 id="image">1. Импортировать картинку персонажа</h2>
+<div class="method"><ol><li>Откройте <strong>Ресурсы</strong>, затем папку <strong>Картинки</strong>.</li><li>Нажмите <strong>Импорт...</strong> и выберите картинку на планшете.</li></ol></div>
+<figure class="capture"><img src="../img/portrait_1.jpg" alt="Картинка «femme1» в папке Картинки" loading="lazy"><figcaption>Картинка «femme1» в папке Картинки</figcaption></figure>
+<h2 id="ouvrir">2. Открыть инструмент «Живой портрет»</h2>
+<div class="method"><ol><li>Там же, в Ресурсы, прокрутите до папки <strong>Портреты</strong>.</li><li>Нажмите <strong>Создать</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/portrait_2.jpg" alt="Папка Портреты, пока пустая, и кнопка Создать" loading="lazy"><figcaption>Папка Портреты, пока пустая, и кнопка Создать</figcaption></figure>
+<p>Инструмент открывается и через <strong>Сервис</strong> → <strong>Живой портрет...</strong>. Чтобы поправить готовый портрет: выберите его в Портреты и нажмите <strong>Изменить</strong>.</p>
+<h2 id="choisir">3. Выбрать картинку и дать имя</h2>
+<div class="method"><ol><li>Нажмите <strong>Картинка...</strong>: картинки проекта появятся миниатюрами. Нажмите на свою.</li><li>Введите <strong>Имя</strong> (здесь «Portrait»).</li></ol></div>
+<figure class="capture"><img src="../img/portrait_3.jpg" alt="Инструмент Анимированный портрет: слева кнопки, сверху 5 частей, внизу панель инструментов" loading="lazy"><figcaption>Инструмент Анимированный портрет: слева кнопки, сверху 5 частей, внизу панель инструментов</figcaption></figure>
+<p>Сверху пять вкладок: <strong>Голова</strong>, <strong>Левый глаз</strong>, <strong>Правый глаз</strong>, <strong>Рот</strong> и <strong>Шея</strong>. Галочка ✓ появляется, когда часть готова.</p>
+<h2 id="entourer">4. Обвести голову, глаза и рот</h2>
+<p>Начните с вкладки <strong>Голова</strong>. Панель внизу нужна, чтобы нарисовать контур:</p>
+<div class="method"><ul><li><strong>Точки</strong>: нажмите на картинку, чтобы поставить точку. Тяните точку, чтобы поправить её. Тяните <strong>маленький кружок</strong> (посередине стороны), чтобы добавить точку.</li><li><strong>Обвести</strong>: обведите часть пальцем одним движением.</li><li><strong>Рука</strong>: двигает картинку, ничего не рисуя.</li><li><strong>Сдвинуть</strong>: сдвигает целую часть сразу (например, неудачно поставленный глаз).</li><li><strong>Убрать</strong>: нажмите на точку, не двигая её, она станет белой; Убрать её удалит.</li><li><strong>Отмена</strong>: шаг назад. <strong>Показать всё</strong>: показать всю картинку.</li></ul></div>
+<p class="tip">💡 Чтобы <strong>приблизить</strong>, разведите два пальца на картинке, с любым инструментом. Во время приближения ничего не рисуется.</p>
+<figure class="capture"><img src="../img/portrait_4.jpg" alt="Контур левого глаза из точек: белая точка выбрана, Убрать наготове" loading="lazy"><figcaption>Контур левого глаза из точек: белая точка выбрана, Убрать наготове</figcaption></figure>
+<p>Когда голова обведена, YopD в первый раз <strong>сам</strong> ставит глаза и рот (кнопка <strong>Найти за меня</strong> делает то же). Проверьте каждую вкладку и поправьте то, что не на месте. Нажмите на глаз или рот на картинке, чтобы сразу перейти к этой части.</p>
+<p class="tip attention">⚠️ Обводите голову <strong>с запасом</strong>, вместе с волосами: прядь за контуром остаётся неподвижной, когда голова наклоняется.</p>
+<figure class="capture"><img src="../img/portrait_5.jpg" alt="Все части готовы: у каждой вкладки своя галочка ✓" loading="lazy"><figcaption>Все части готовы: у каждой вкладки своя галочка ✓</figcaption></figure>
+<p>Последняя вкладка, <strong>Шея</strong>: жёлтая точка стоит под подбородком. Вокруг неё наклоняется голова. Если нужно, перетащите её.</p>
+<h2 id="finir">5. Попробовать, сохранить, поставить в сцену</h2>
+<div class="method"><ul><li><strong>Проба</strong>: портрет оживает (моргает, дышит, наклоняет голову). <strong>Править</strong> возвращает к контуру.</li><li><strong>Говорить</strong>: рот открывается и закрывается — проверка рта.</li><li><strong>Сохранить</strong>: портрет попадает в папку Портреты в Ресурсы.</li><li><strong>В сцену</strong>: в сцене появляется объект <strong>Портрет</strong>, уже живой.</li></ul></div>
+<p class="tip">💡 Портрет — это один файл вместе с картинкой: он сам уходит в экспортированную игру.</p>
+<h2 id="noeuds">6. Заставить говорить узлами</h2>
+<p>Сам по себе портрет моргает, дышит и иногда наклоняет голову. Чтобы пойти дальше, есть два узла:</p>
+<div class="method"><ul><li><strong>Говорить (портрет)</strong>: рот двигается выбранное число секунд (0 = замолчать).</li><li><strong>Наклон головы (портрет)</strong>: Влево, Вправо, Прямо или Сама.</li></ul></div>
+<p>Например: <strong>При запуске</strong> → <strong>Говорить (портрет)</strong> на 3 секунды, пока показывается текст.</p>
+<h2 id="plus">Чтобы пойти дальше</h2>
+<p>Портрет отлично подходит для историй: прочитайте <a href="novel.html">Режим Novel</a>, чтобы собрать историю из карточек.</p>
+</main>
+<footer>YopD · живой портрет</footer>
+</body>
+</html>
