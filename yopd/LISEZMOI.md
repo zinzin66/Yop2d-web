@@ -6,7 +6,16 @@ de la page d'accueil de YopD (`https://zinzin66.github.io/Yop2d-web/yopd/projets
 - `projets.json` : la liste. Pour chaque projet : `id`, `fichier` (le zip, dans ce dossier),
   `nom`, `theme`, `description` (un texte par langue : `fr`, `en`… ; sinon l'anglais, sinon le français),
   `essai_min` (numéro d'essai de YopD qui sait l'ouvrir ; plus ancien = « Mettez YopD à jour »).
+- `vignette` (facultatif, depuis le 21/12/2026) : `<id>-<version>.png`, une photo du jeu de 320 x 180, dans ce dossier. YopD (à partir de
+  l'essai 212) la télécharge une fois et la garde ; un projet modifié = une nouvelle vignette avec le nouveau numéro de version.
+  Fabriquée par le robot de YopD (photo du jeu à 3 s, sans la barre du haut) : voir « Vignettes » ci-dessous.
 - `<id>-<version>.zip` : le projet (le même zip que « Exporter » de YopD : `projet.json` + images).
   Projet modifié = nouveau numéro de version dans le nom du fichier (le site garde les anciens fichiers en mémoire ~10 min).
 
 Ajouter un projet : déposer le zip ici et ajouter son entrée dans `projets.json`.
+
+## Vignettes
+
+Dans le dépôt de YopD : `YOPD_MOTS="photos photo1=3 gestes=0" python3 outils_essai/controle/robot.py <programme> <sortie> --enligne <dossier des zips>
+--seulement en_ligne_`, puis, pour chaque `<sortie>/cas/en_ligne_<id>-<version>/jeu1.png` : garder le rectangle (0, 67, 1280, 787)
+(le jeu en 16/9 sous la barre de l'éditeur) et le réduire à 320 x 180.
