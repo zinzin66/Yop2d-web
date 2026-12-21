@@ -132,6 +132,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   20/12/2026 : 49 projets : + « Pluie de fleurs (scripts) » (scripts_fleurs, thème « Scripts Lua », essai_min 202 : 1er exemple fait avec les
   SCRIPTS LUA de YopD, 3 nœuds et 2 scripts commentés). Fabriqué par `outils_essai/scripts/creer_exemple_scripts.py` de YopD
   (`exemples_en_ligne/projets_scripts.json` = l'entrée).
+  21/12/2026 : 54 projets : + les 5 projets d'essai (essai_scripts-3 essai_min 201, essai_video-1 204, essai_effets-1 205, essai_grilles-1 206,
+  essai_portrait-2 208 ; textes fr / en / pt / ru) ; VIGNETTES : clé `"vignette": "<id>-<version>.png"` (320 x 180, photo du jeu par le robot de YopD,
+  mode d'emploi dans yopd/LISEZMOI.md), montrées par YopD à partir de l'essai 212. Règle : chaque nouveau projet d'essai de YopD (zip
+  `exemples_en_ligne/essai_*` du dépôt yopd) vient ici avec sa vignette.
   20/12/2026 (nuit) : GUIDE « LES SCRIPTS DANS YOPD » (1er guide de YopD, demandé par l'utilisateur) : `yopd/guides/scripts.html` (fr) et
   `yopd/guides/<langue>/scripts.html` (en, pt, ru = les 4 langues de YopD ; pt / ru traduits par Claude, PAS RELUS), fabriqués par
   `python3 outils/generer_guide_scripts_yopd.py [clone de YopD]` (textes : `outils/guide_scripts_yopd/<langue>.py`, morceaux de script et
