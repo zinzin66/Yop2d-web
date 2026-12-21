@@ -151,6 +151,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   liens `[texte](guide:autre)`. 2e guide : « Créer un nœud avec un script » (`noeud-script`, `outils/guide_noeud_script_yopd/`, 5 captures
   de l'utilisateur en français ; pt / ru traduits par Claude, PAS RELUS). PIÈGE vu sur ses captures : la recherche « soi » montre DEUX
   « Soigner » (le bleu = nœud de YopD avec Points / Maximum, le vert = le script) : le guide le dit.
+  21/12/2026 (nuit) : 3e aide « Le mode Novel » (`novel`, `outils/guide_novel_yopd/`, captures `yopd/guides/img/novel_1..5.jpg` de l'essai 206 ;
+  PRÉSENTATION à enrichir plus tard, demande de l'utilisateur : création Nouveau projet → Novel, carte « Histoire » (vignettes = vraies scènes,
+  relier par la flèche ▶), barre du bas, fenêtre Suite (5 « quand », « donne », Choisir sur l'image, + Lancer mon nœud), nœuds facultatifs
+  (vidéo, animation, mini-jeu)). Nouveau repère `{N:clé|texte}` : le français montre « texte » (le bouton « Suite » de la scène a la clé
+  « Suite de la scène » dans les autres langues, car « Suite » y veut dire la suite du poker).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

@@ -10,7 +10,7 @@ NOUVEAU GUIDE = un dossier outils/<dossier>/ avec fr.py, en.py, pt.py, ru.py (TI
 mêmes blocs dans les 4 langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
 Blocs : ('h2', titre, ancre), ('p', texte), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
 ('img', fichier de yopd/guides/img/, légende), et ('ordres',) pour la table des ordres du guide des scripts.
-Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} = le nom exact d'un
+Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
 Textes de l'accueil de YopD : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
@@ -34,6 +34,7 @@ NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deu
 GUIDES = [
     ('scripts', 'guide_scripts_yopd'),
     ('noeud-script', 'guide_noeud_script_yopd'),
+    ('novel', 'guide_novel_yopd'),
 ]
 
 from accueil_yopd import ACCUEIL, VIDEO   # textes de la page d'accueil de YopD
@@ -111,7 +112,7 @@ def lire_noms(dossier, clone):
         voulus = set()
         for langue in LANGUES:
             texte = open(os.path.join(ICI, dossier, langue + '.py'), encoding='utf-8').read()
-            voulus.update(re.findall(r'\{N:([^}]+)\}', texte))
+            voulus.update(n.split('|')[0] for n in re.findall(r'\{N:([^}]+)\}', texte))
         for langue in LANGUES[1:]:
             table = json.load(open(os.path.join(clone, 'bin/Data/Yop/langues/%s.json' % langue), encoding='utf-8'))
             noms[langue] = {n: table[n] for n in sorted(voulus) if n in table}
@@ -122,9 +123,9 @@ def lire_noms(dossier, clone):
 def forme(texte, langue, ici, noms=None):
     """Mise en forme d'un texte ; `ici` = chemin de la page, pour les liens (guide:x)."""
     def nom(m):
-        fr = m.group(1)
+        fr, _, montre_fr = m.group(1).partition('|')   # {N:clé|texte} : le français montre « texte » (ex. {N:Suite de la scène|Suite})
         if langue == 'fr':
-            return fr
+            return montre_fr or fr
         if noms is None or fr not in noms.get(langue, {}):
             sys.exit('Nom de YopD inconnu en %s : « %s » (relancer avec le clone de YopD)' % (langue, fr))
         return noms[langue][fr]

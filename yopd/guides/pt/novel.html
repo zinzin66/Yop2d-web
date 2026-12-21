@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O modo Novel: uma história em cartões | YopD</title>
+<meta name="description" content="No YopD, crie uma visual novel como uma história em quadrinhos: cada cartão é uma cena de verdade, você liga os cartões, escolhe quando passar para o próximo e só adiciona nós se quiser.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<meta property="og:title" content="O modo Novel: uma história em cartões | YopD">
+<meta property="og:description" content="No YopD, crie uma visual novel como uma história em quadrinhos: cada cartão é uma cena de verdade, você liga os cartões, escolhe quando passar para o próximo e só adiciona nós se quiser.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/novel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/novel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../pt/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ajuda ▾</summary><div class="liste">
+<a href="scripts.html">Os scripts no YopD</a>
+<a href="noeud-script.html">Criar um nó com um script</a>
+<a href="novel.html" class="ici" aria-current="page">O modo Novel</a>
+</div></details>
+<a class="retour" href="../../../pt/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>O modo Novel: uma história em cartões</h1>
+<p>Apresentação · com capturas de tela</p>
+<p class="langues" dir="ltr"><a href="../novel.html" hreflang="fr">Français</a> · <a href="../en/novel.html" hreflang="en">English</a> · <strong>Português</strong> · <a href="../ru/novel.html" hreflang="ru">Русский</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para o YopD. As capturas vêm da versão de teste 206, em francês. Esta página vai crescer aos poucos.</p>
+<h2 id="idee">Uma história que se monta como uma história em quadrinhos</h2>
+<p>No modo <strong>Novel</strong>, a sua história é um <strong>mapa</strong>: cada cartão é uma cena e setas os ligam. Você vê a história inteira de uma vez, com seus caminhos e seus finais.</p>
+<p>Cada cartão é uma <strong>cena de verdade</strong> do YopD: cenário, personagens, diálogo… e tudo o que o motor sabe fazer. Uma história completa, com escolhas e vários finais, se faz <strong>sem nenhum nó</strong>. Os nós estão lá a mais, para deixar uma cena ainda mais viva.</p>
+<h2 id="creer">1. Criar um projeto Novel</h2>
+<div class="method"><ol><li>Na tela inicial do YopD, toque em <strong>+ Criar um projeto...</strong>.</li><li>Escreva o <strong>Nome do jogo</strong>.</li><li>Em <strong>Primeira cena</strong>, escolha <strong>Novel</strong>.</li><li>Escolha a tela: <strong>Paisagem (deitado)</strong> ou <strong>Retrato (em pé)</strong>.</li><li>Toque em <strong>Criar</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/novel_1.jpg" alt="A janela Novo projeto, com Novel escolhido" loading="lazy"><figcaption>A janela Novo projeto, com Novel escolhido</figcaption></figure>
+<p class="tip">💡 O YopD prepara sozinho uma <strong>Tela de título</strong> (a cena Inicial) e o <strong>Menu do jogador</strong> (salvamentos, histórico, leitura automática…). São cenas comuns: mude-as como quiser.</p>
+<h2 id="carte">2. O mapa da história</h2>
+<p>O botão <strong>História</strong>, no alto, abre o mapa. Cada cartão mostra a foto da sua cena.</p>
+<figure class="capture"><img src="../img/novel_2.jpg" alt="O mapa: Tela de título, depois « La rencontre », depois « Lina et Tom », que leva a duas cenas" loading="lazy"><figcaption>O mapa: Tela de título, depois « La rencontre », depois « Lina et Tom », que leva a duas cenas</figcaption></figure>
+<div class="method"><ul><li><strong>Tocar</strong> um cartão o seleciona; <strong>tocar de novo</strong> o abre.</li><li><strong>Arrastar</strong> um cartão o move; arrastar o fundo permite passear pelo mapa.</li><li>O painel <strong>Cenas</strong>, à esquerda: + Nova, Abrir, Duplicar, Renomear, Inicial (a cena onde o jogo começa), Duplicar sem os textos (a cópia guarda o cenário, os personagens e as setas, mas não as falas) e Apagar.</li><li>O <strong>Menu do jogador</strong> fica à parte (etiqueta « HUD »): ele aparece por cima de toda a história, não é ligado.</li></ul></div>
+<h2 id="relier">3. Ligar os cartões</h2>
+<div class="method"><ol><li>Puxe a pequena seta <strong>▶</strong> à direita de um cartão até outro cartão: as duas cenas ficam ligadas.</li><li>Solte a seta num lugar vazio: o YopD cria uma <strong>nova cena</strong>, já ligada.</li><li>Duas setas que saem do mesmo cartão formam uma <strong>escolha</strong>: os fios ficam laranja.</li></ol></div>
+<h2 id="scene">4. Dentro de um cartão: uma cena de verdade</h2>
+<p>Abra um cartão: é uma cena do YopD, com seu cenário e seus personagens. Embaixo, uma barra reúne tudo o que é preciso para contar a história:</p>
+<figure class="capture"><img src="../img/novel_4.jpg" alt="A cena « Dans la maison » (Na casa) e a barra de baixo" loading="lazy"><figcaption>A cena « Dans la maison » (Na casa) e a barra de baixo</figcaption></figure>
+<div class="method"><ul><li><strong>Personagens</strong>: quem está na cena.</li><li><strong>Diálogo</strong>: as falas, numa tabela (quem fala, o texto, ao toque ou depois de alguns segundos).</li><li><strong>A seguir</strong>: quando e para qual cena a história continua (veja abaixo).</li><li><strong>Ambiente</strong>, <strong>Estilo</strong>: a atmosfera da cena e a aparência dos textos.</li><li><strong>Cronômetro</strong>: um tempo limite para responder.</li><li><strong>Campo de texto</strong>: o jogador escreve (o nome dele, um código…).</li><li><strong>Idiomas</strong>: a história em vários idiomas.</li></ul></div>
+<h2 id="suite">5. A janela « A seguir »: quando passar para a próxima cena</h2>
+<p>Cada seta do mapa aparece aqui, com o nome da cena para onde leva. Para cada uma, <strong>quando:</strong> diz o que a dispara:</p>
+<figure class="capture"><img src="../img/novel_5.jpg" alt="As 5 maneiras de passar para a próxima cena" loading="lazy"><figcaption>As 5 maneiras de passar para a próxima cena</figcaption></figure>
+<div class="method"><ul><li><strong>fim do diálogo</strong>: a história continua assim que a última fala é lida.</li><li><strong>uma resposta</strong>: aparece um botão, com o texto que você escreve (aqui « Je vais vous aider ! », Vou ajudar vocês!).</li><li><strong>um cronômetro</strong>: a história continua depois de alguns segundos.</li><li><strong>um toque</strong>: o jogador toca um objeto da cena (uma porta, uma chave…).</li><li><strong>uma variável</strong>: a história continua se uma variável tiver o valor certo (o código certo, corações suficientes…).</li></ul></div>
+<p>Embaixo de uma resposta, <strong>dá:</strong> muda uma variável quando o jogador a escolhe: por exemplo « amitie » soma 1. É assim que se contam os corações de amizade.</p>
+<figure class="capture"><img src="../img/novel_3.jpg" alt="Duas respostas: a primeira dá +1 a « amitie »" loading="lazy"><figcaption>Duas respostas: a primeira dá +1 a « amitie »</figcaption></figure>
+<div class="method"><ul><li><strong>Escolher na imagem</strong>: coloque os botões das respostas onde quiser na imagem.</li><li><strong>Ver o mapa</strong>: volta ao mapa da história.</li><li><strong>+ Executar meu nó</strong>: em vez de ir para uma cena, a seta executa um dos seus nós (por exemplo uma pequena animação antes de continuar).</li></ul></div>
+<p class="tip">💡 Tudo isso funciona <strong>sem nós</strong>: o YopD lê as setas sozinho. Uma história inteira, com suas escolhas, seus cronômetros e vários finais, se monta com o mapa e a janela A seguir.</p>
+<h2 id="noeuds">6. Os nós, para ir mais longe (se quiser)</h2>
+<p>Como cada cartão é uma cena de verdade, você pode abrir a página <strong>Nós</strong> dela e adicionar tudo o que o YopD sabe fazer. Algumas ideias:</p>
+<div class="method"><ul><li><strong>Um vídeo</strong>: coloque um objeto Vídeo na cena e depois o nó Tocar o vídeo (uma introdução, uma lembrança, uma tela de TV…).</li><li><strong>Animações</strong>: um personagem que dá pulinhos, uma porta que se abre, com Tocar uma animação.</li><li><strong>Um minijogo</strong>: uma cena pode ser um pequeno jogo 2D de verdade. Quando o jogador ganha, uma variável muda e uma seta « uma variável » faz a história continuar.</li><li><strong>Os nós do Novel</strong>: Quando o diálogo termina, Iniciar o diálogo, Ir para a linha do diálogo, Propor uma escolha…</li></ul></div>
+<p>Tudo o que a sua imaginação quiser: o mapa conta a história, os nós dão vida a ela.</p>
+<h2 id="plus">Para ir mais longe</h2>
+<p>Para ver uma história completa, abra a aba <strong>Online</strong> da tela inicial do YopD e baixe « Cadê o Pompon? »: cronômetro, chave escondida, baú com código, nome do jogador e 4 finais.</p>
+<p>Quer um nó só seu? Leia <a href="noeud-script.html">Criar um nó com um script</a>.</p>
+</main>
+<footer>YopD · o modo Novel</footer>
+</body>
+</html>
