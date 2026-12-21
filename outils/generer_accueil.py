@@ -407,6 +407,17 @@ COMMENT_FAIRE_MENU = {"fr": "Comment faire ?", "en": "How do I…?", "es": "¿C�
                       "fa": "چطور بسازم؟", "id": "Bagaimana caranya?"}
 
 
+# lien vers la partie YopD du site (21/12/2026, demande de l'utilisateur : que les testeurs trouvent l'aide et donner envie aux autres) ;
+# YopD existe en fr, en, pt, ru : les autres langues vont vers l'anglais
+YOPD_MENU = {"fr": "YopD, le prochain Yop2D", "en": "YopD, the next Yop2D", "es": "YopD, el próximo Yop2D", "de": "YopD, das nächste Yop2D",
+             "it": "YopD, il prossimo Yop2D", "pt": "YopD, o próximo Yop2D", "ru": "YopD — следующий Yop2D", "zh": "YopD：下一代 Yop2D",
+             "ja": "YopD：次の Yop2D", "ar": "YopD، الإصدار القادم من Yop2D", "fa": "YopD، نسخهٔ بعدی Yop2D", "id": "YopD, Yop2D berikutnya"}
+
+
+def adresse_yopd(langue, base):
+    return base + "yopd/" + ("" if langue == "fr" else (langue if langue in ("en", "pt", "ru") else "en") + "/")
+
+
 def barre_haut(langue, t, base):
     a2 = t["accueil2"]; m = a2["menu"]
     exemples = f"{base}exemples/{langue_pages(langue)}.html"
@@ -414,11 +425,12 @@ def barre_haut(langue, t, base):
     guides_tous = base + page_guides(langue, "index.html")
     # page « Comment faire ? » (fiches courtes + recherche, 01/12/2026 : l'utilisateur ne la trouvait pas)
     comment = base + page_guides(langue, "comment-faire.html")
+    yopd = adresse_yopd(langue, base)
     entrees = [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), (comment, COMMENT_FAIRE_MENU[langue]), ("#features", m["editeur"]),
                (noeuds, m["noeuds"]), ("#ia-box", m["ia"]), ("#faq", m["faq"]), ("#school", m["ecole"]),
-               ("#comparison", m["comparatif"]), ("#community", m["communaute"])]
+               ("#comparison", m["comparatif"]), ("#community", m["communaute"]), (yopd, "🧪 " + YOPD_MENU[langue])]
     liste = "\n".join(f'<a href="{h}">{e(n)}</a>' for h, n in entrees)
-    inline = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), ("#faq", m["faq"])])
+    inline = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), ("#faq", m["faq"]), (yopd, "YopD")])
     return f"""<nav class="topnav" aria-label="Yop2D">
 <div class="barre">
 <a class="marque" href="#top"><img src="{base}logo_yop2d.png" alt="" width="30" height="30">Yop2D</a>

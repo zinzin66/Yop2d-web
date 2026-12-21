@@ -1,0 +1,76 @@
+"""Guia “Criar um nó com um script” (YopD), em português (traduzido por Claude, NÃO REVISADO). Mesmos blocos que fr.py."""
+TITRE = "Criar um nó com um script"
+MENU = "Criar um nó com um script"
+SOUS_TITRE = "Guia · passo a passo, com capturas de tela"
+DESCRIPTION = "No YopD, transformar um pequeno script Lua em nó: escrevê-lo, verificá-lo, encontrá-lo no menu “+” e ligá-lo aos outros nós."
+RETOUR = "← Yop2D"
+DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 199. As capturas de tela estão em francês."
+PIED = "YopD · criar um nó com um script"
+BLOCS = [
+ ('h2', "O que vamos fazer", 'but'),
+ ('p', "Vamos escrever um pequeno script que cura o herói e depois usá-lo como qualquer outro nó: o nó **Soigner** (curar), com uma caixa e duas saídas. Depois de escrito, qualquer pessoa pode colocá-lo sem nunca ver o script."),
+ ('tip', "Antes de começar: crie uma variável do jogo chamada `sante` (saúde), que vale 50 no início (página {N:Nœuds}, botão {N:Variables}, depois {N:+ Variable}). O script a usa."),
+
+ ('h2', "1. Abrir a pasta dos scripts", 'ouvrir'),
+ ('ol', [
+  "Toque em {N:Outils} e depois em {N:Scripts...}.",
+ ]),
+ ('img', 'noeud_script_1.jpg', "O menu {N:Outils} aberto em {N:Scripts...}"),
+ ('p', "A janela {N:Assets} abre na pasta {N:Scripts}. Ela fica vazia enquanto nenhum script for escrito."),
+ ('img', 'noeud_script_2.jpg', "A pasta {N:Scripts}, com a fileira de botões no alto"),
+
+ ('h2', "2. Escrever o script", 'ecrire'),
+ ('ol', [
+  "Toque em **{N:Créer}**: um script chamado “Script” aparece na lista.",
+  "Toque em **{N:Modifier}**: a janela de escrita abre, com o teclado.",
+  "Apague tudo e escreva (ou cole) o script abaixo.",
+  "Toque em **{N:Enregistrer}**.",
+ ]),
+ ('code', 'soigner'),
+ ('p', "As três primeiras linhas formam o **cabeçalho**. É ele que transforma o script em nó:"),
+ ('ul', [
+  "`-- node: Soigner`: o nome do nó no menu “+”.",
+  "`-- input: quantite = 10`: uma **caixa** no cartão, que vale 10 no início. No script, é a variável `quantite` (quantidade).",
+  "`-- outputs: soigne, deja_plein`: duas **saídas** com nome (curado, já cheio). O script escolhe qual parte com `return \"soigne\"` ou `return \"deja_plein\"`.",
+ ]),
+
+ ('h2', "3. Verificar", 'verifier'),
+ ('p', "Toque no script na lista. A linha de baixo diz o que o YopD entendeu: “Nó “Soigner” · 1 caixa(s) · 2 saída(s) · menu “+” dos nós”. Se houver um erro, ela diz qual e em que linha."),
+ ('img', 'noeud_script_3.jpg', "O script é reconhecido como um nó: 1 caixa, 2 saídas"),
+ ('tip', "O nome do nó vem da linha `-- node:`, não do nome do arquivo. Mesmo assim, você pode dar um nome claro ao arquivo com {N:Renommer}."),
+
+ ('h2', "4. Encontrar o nó", 'trouver'),
+ ('ol', [
+  "Abra a página **{N:Nœuds}** e toque no botão **+**.",
+  "Em {N:Chercher :}, escreva “soi”. Seu nó também fica na família {N:Jeu et scènes}.",
+ ]),
+ ('img', 'noeud_script_4.jpg', "A busca “soi”: dois nós “Soigner”"),
+ ('att', "Há **dois** “Soigner”! Na lista, o **verde** é o seu script. O **azul** é um nó que já existe no YopD (caixas Pontos e Máximo). Escolha o verde. Para evitar confusão, dê aos seus nós um nome que ainda não exista no YopD."),
+ ('p', "No cartão colocado: o primeiro menu escolhe o objeto (no script ele se chama `self`), depois vem a caixa **quantite**. À direita, três saídas: **soigne**, **deja_plein** e **{N:ensuite}**."),
+
+ ('img', 'noeud_script_5.jpg', 'Seu cartão “Soigner”: a caixa quantite e as saídas soigne, deja_plein, {N:ensuite}'),
+
+ ('h2', "5. Ligar aos outros nós", 'relier'),
+ ('ol', [
+  "Coloque o nó **{N:Au démarrage}** e ligue-o a **Soigner**.",
+  "Ligue a saída **soigne** a um nó **{N:Afficher}** que escreve: “Curado! Saúde: {sante}”.",
+  "Ligue a saída **deja_plein** a outro **{N:Afficher}** que escreve: “Já está em plena forma”.",
+  "Toque em **{N:▶  Jouer}**: a saúde passa de 50 para 60, e a mensagem diz isso.",
+ ]),
+ ('tip', "Mude a caixa **quantite** do cartão (por exemplo 60): a saúde sobe até 100 no máximo, e da próxima vez é a saída **deja_plein** que parte."),
+
+ ('h2', "Regras para lembrar", 'regles'),
+ ('ul', [
+  "**2 caixas no máximo** (duas linhas `-- input:`). Uma caixa aceita um número, uma fórmula ou um nó verde.",
+  "**2 saídas no máximo**, além de “{N:ensuite}”.",
+  "Sem a linha `-- outputs:`, o nó tem uma só saída, como uma ação comum.",
+  "Se o script não devolver nada (sem `return`), só “{N:ensuite}” parte.",
+  "Se você acrescentar ou tirar a linha `-- outputs:` depois, um cartão já colocado mantém a forma antiga: apague-o e coloque-o de novo.",
+  "Se o script usar uma variável que não existe (aqui `sante`), uma faixa diz qual linha tem o problema, e o jogo continua.",
+ ]),
+
+ ('h2', "Para ir mais longe", 'plus'),
+ ('p', "Um script também pode **dar um valor** sem cabeçalho de nó: coloque o nó verde **{N:Valeur d'un script}** e escolha o script; o valor dele é o que o script devolve com `return`."),
+ ('code', 'vert'),
+ ('p', "Todas as ordens que um script entende estão no guia [Os scripts no YopD](guide:scripts)."),
+]

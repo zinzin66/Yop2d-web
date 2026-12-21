@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer un nœud avec un script | YopD</title>
+<meta name="description" content="Dans YopD, transformer un petit script Lua en nœud : l&#x27;écrire, le vérifier, le trouver dans le menu « + » et le relier aux autres nœuds.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<meta property="og:title" content="Créer un nœud avec un script | YopD">
+<meta property="og:description" content="Dans YopD, transformer un petit script Lua en nœud : l&#x27;écrire, le vérifier, le trouver dans le menu « + » et le relier aux autres nœuds.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="icon" href="../logo_yopd.png">
+<link rel="stylesheet" href="../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Aides ▾</summary><div class="liste">
+<a href="scripts.html">Les scripts dans YopD</a>
+<a href="noeud-script.html" class="ici" aria-current="page">Créer un nœud avec un script</a>
+</div></details>
+<a class="retour" href="../../fr/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Créer un nœud avec un script</h1>
+<p>Guide · pas à pas, avec des captures</p>
+<p class="langues"><strong>Français</strong> · <a href="en/noeud-script.html" hreflang="en">English</a> · <a href="pt/noeud-script.html" hreflang="pt">Português</a> · <a href="ru/noeud-script.html" hreflang="ru">Русский</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour YopD, à partir de l'essai 199. Les captures sont en français.</p>
+<h2 id="but">Ce qu'on va faire</h2>
+<p>On écrit un petit script qui soigne le héros, puis on s'en sert comme d'un nœud ordinaire : le nœud <strong>Soigner</strong>, avec une case et deux sorties. Une fois écrit, n'importe qui peut le poser sans jamais voir le script.</p>
+<p class="tip">💡 Avant de commencer : crée une variable du jeu nommée <code>sante</code>, qui vaut 50 au départ (page Nœuds, bouton Variables, puis + Variable). Le script s'en sert.</p>
+<h2 id="ouvrir">1. Ouvrir le dossier des scripts</h2>
+<div class="method"><ol><li>Touche Outils, puis Scripts....</li></ol></div>
+<figure class="capture"><img src="img/noeud_script_1.jpg" alt="Le menu Outils ouvert sur Scripts..." loading="lazy"><figcaption>Le menu Outils ouvert sur Scripts...</figcaption></figure>
+<p>La fenêtre Assets s'ouvre sur le dossier Scripts. Il est vide tant qu'aucun script n'est écrit.</p>
+<figure class="capture"><img src="img/noeud_script_2.jpg" alt="Le dossier Scripts, avec la ligne de boutons en haut" loading="lazy"><figcaption>Le dossier Scripts, avec la ligne de boutons en haut</figcaption></figure>
+<h2 id="ecrire">2. Écrire le script</h2>
+<div class="method"><ol><li>Touche <strong>Créer</strong> : un script nommé « Script » apparaît dans la liste.</li><li>Touche <strong>Modifier</strong> : la fenêtre d'écriture s'ouvre, avec le clavier.</li><li>Efface tout, puis écris (ou colle) le script ci-dessous.</li><li>Touche <strong>Enregistrer</strong>.</li></ol></div>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>Les trois premières lignes forment l'<strong>en-tête</strong>. C'est lui qui transforme le script en nœud :</p>
+<div class="method"><ul><li><code>-- node: Soigner</code> : le nom du nœud dans le menu « + ».</li><li><code>-- input: quantite = 10</code> : une <strong>case</strong> sur la carte, avec 10 au départ. Dans le script, c'est la variable <code>quantite</code>.</li><li><code>-- outputs: soigne, deja_plein</code> : deux <strong>sorties</strong> nommées. Le script choisit laquelle part avec <code>return "soigne"</code> ou <code>return "deja_plein"</code>.</li></ul></div>
+<h2 id="verifier">3. Vérifier</h2>
+<p>Touche le script dans la liste. La ligne du bas dit ce que YopD a compris : « Nœud « Soigner » · 1 case(s) · 2 sortie(s) · menu « + » des nœuds ». S'il y a une faute, elle dit laquelle et sur quelle ligne.</p>
+<figure class="capture"><img src="img/noeud_script_3.jpg" alt="Le script est reconnu comme un nœud : 1 case, 2 sorties" loading="lazy"><figcaption>Le script est reconnu comme un nœud : 1 case, 2 sorties</figcaption></figure>
+<p class="tip">💡 Le nom du nœud vient de la ligne <code>-- node:</code>, pas du nom du fichier. Tu peux quand même donner un nom clair au fichier avec Renommer.</p>
+<h2 id="trouver">4. Trouver le nœud</h2>
+<div class="method"><ol><li>Ouvre la page <strong>Nœuds</strong> et touche le bouton <strong>+</strong>.</li><li>Dans Chercher :, écris « soi ». Ton nœud est aussi rangé dans la famille Jeu et scènes.</li></ol></div>
+<figure class="capture"><img src="img/noeud_script_4.jpg" alt="La recherche « soi » : deux nœuds « Soigner »" loading="lazy"><figcaption>La recherche « soi » : deux nœuds « Soigner »</figcaption></figure>
+<p class="tip attention">⚠️ Il y a <strong>deux</strong> « Soigner » ! Dans la liste, le <strong>vert</strong> est ton script. Le <strong>bleu</strong> est un nœud qui existe déjà dans YopD (cases Points et Maximum). Choisis le vert. Pour éviter la confusion, donne à tes nœuds un nom qui n'existe pas encore dans YopD.</p>
+<p>Sur la carte posée : le premier menu choisit l'objet (dans le script, il s'appelle <code>self</code>), puis vient la case <strong>quantite</strong>. À droite, trois sorties : <strong>soigne</strong>, <strong>deja_plein</strong> et <strong>ensuite</strong>.</p>
+<figure class="capture"><img src="img/noeud_script_5.jpg" alt="Ta carte « Soigner » : la case quantite et les sorties soigne, deja_plein, ensuite" loading="lazy"><figcaption>Ta carte « Soigner » : la case quantite et les sorties soigne, deja_plein, ensuite</figcaption></figure>
+<h2 id="relier">5. Le relier aux autres nœuds</h2>
+<div class="method"><ol><li>Pose le nœud <strong>Au démarrage</strong> et relie-le à <strong>Soigner</strong>.</li><li>Relie la sortie <strong>soigne</strong> à un nœud <strong>Afficher</strong> qui écrit : « Soigné ! Santé : {sante} ».</li><li>Relie la sortie <strong>deja_plein</strong> à un autre <strong>Afficher</strong> qui écrit : « Déjà en pleine forme ».</li><li>Touche <strong>▶  Jouer</strong> : la santé passe de 50 à 60, et le message le dit.</li></ol></div>
+<p class="tip">💡 Change la case <strong>quantite</strong> de la carte (par exemple 60) : la santé monte à 100 au plus, et la fois suivante c'est la sortie <strong>deja_plein</strong> qui part.</p>
+<h2 id="regles">Les règles à retenir</h2>
+<div class="method"><ul><li><strong>2 cases au plus</strong> (deux lignes <code>-- input:</code>). Une case accepte un nombre, une formule ou un nœud vert.</li><li><strong>2 sorties au plus</strong>, en plus de « ensuite ».</li><li>Sans la ligne <code>-- outputs:</code>, le nœud n'a qu'une sortie, comme une action ordinaire.</li><li>Si le script ne rend rien (pas de <code>return</code>), seule « ensuite » part.</li><li>Si tu ajoutes ou enlèves la ligne <code>-- outputs:</code> après coup, une carte déjà posée garde son ancienne forme : supprime-la et pose-la de nouveau.</li><li>Si le script utilise une variable qui n'existe pas (ici <code>sante</code>), un bandeau dit quelle ligne pose problème, et le jeu continue.</li></ul></div>
+<h2 id="plus">Pour aller plus loin</h2>
+<p>Un script peut aussi <strong>donner une valeur</strong> sans en-tête de nœud : pose le nœud vert <strong>Valeur d'un script</strong> et choisis le script ; sa valeur est ce que le script rend avec <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>Tous les ordres qu'un script comprend sont dans le guide <a href="scripts.html">Les scripts dans YopD</a>.</p>
+</main>
+<footer>YopD · créer un nœud avec un script</footer>
+</body>
+</html>

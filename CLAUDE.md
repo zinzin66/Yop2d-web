@@ -139,6 +139,18 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   Style = `guides/guide.css`. PAS dans le sitemap ni llms.txt, et « noindex » : YopD n'est pas sorti (à enlever à sa sortie).
   NOUVEL ORDRE DES SCRIPTS dans YopD = une ligne dans ORDRES de codes.py + son explication dans les 4 langues, puis relancer.
   Pas encore de bouton dans YopD qui ouvre ce guide (idée : dans la fenêtre « Scripts (aide) »).
+  21/12/2026 : PARTIE YOPD DU SITE (demande de l'utilisateur : « inutile de cacher YopD » : que les testeurs trouvent l'aide et donner envie
+  aux autres ; PLUS de « noindex », pages dans le sitemap ; PAS dans llms.txt). Page d'accueil de YopD `yopd/index.html` (fr) et
+  `yopd/<langue>/index.html` (en, pt, ru) : logo `yopd/logo_yopd.png` (fourni par l'utilisateur), ce que YopD sait faire, « en test »
+  (jamais « bêta »), Discord, cartes des aides ; nombre de projets en ligne lu dans yopd/projets.json. Sur CHAQUE page YopD : barre
+  « YopD » + menu déroulant « Aides » + « ← Yop2D ». Lien « 🧪 YopD, le prochain Yop2D » dans le menu de l'accueil (12 langues,
+  YOPD_MENU / adresse_yopd de generer_accueil.py ; es, de… -> yopd/en/) + « YopD » dans la barre. TOUT est fabriqué par
+  `python3 outils/generer_yopd.py [clone de YopD]` (generer_guide_scripts_yopd.py = raccourci vers lui) ; textes de l'accueil : ACCUEIL
+  du script. NOUVELLE AIDE YOPD = un dossier `outils/<dossier>/` (fr, en, pt, ru .py + codes.py), une ligne dans GUIDES de generer_yopd.py
+  (= ordre du menu), images dans `yopd/guides/img/`, les 4 pages au sitemap. Blocs : h2, p, ol, ul, tip, att, code, img, ordres ;
+  liens `[texte](guide:autre)`. 2e guide : « Créer un nœud avec un script » (`noeud-script`, `outils/guide_noeud_script_yopd/`, 5 captures
+  de l'utilisateur en français ; pt / ru traduits par Claude, PAS RELUS). PIÈGE vu sur ses captures : la recherche « soi » montre DEUX
+  « Soigner » (le bleu = nœud de YopD avec Points / Maximum, le vert = le script) : le guide le dit.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
