@@ -38,7 +38,7 @@ GUIDES = [
     ('portrait', 'guide_portrait_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT   # textes de la page d'accueil de YopD
 
 STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
@@ -140,7 +140,7 @@ def forme(texte, langue, ici, noms=None):
             guide = cible[6:]
             if guide not in dict(GUIDES):
                 sys.exit('Lien vers un guide inconnu : %s' % guide)
-            cible = relatif(ici, page_guide(guide, langue))
+            cible = relatif(ici, page_guide(guide, langue_guides(langue)))   # pas de guide dans la langue : l'anglais
         return '<a href="%s">%s</a>' % (cible, m.group(1))
     texte = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lien, texte)
     texte = re.sub(r'`([^`]+)`', r'<code>\1</code>', texte)
@@ -228,6 +228,13 @@ def faire_accueil(langue, nb_projets):
         if icone == '📖':
             s.append('<p class="renpy">%s</p>' % f(a['renpy']))
         s.append('</section>')
+    # 3e bloc : le portrait animé (capture + lien vers l'aide), textes PORTRAIT de accueil_yopd.py.
+    titre_p, texte_p, puces_p, legende_p, lien_p = PORTRAIT[langue]
+    s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">🎭</span>%s</h2>' % html.escape(isoler(titre_p, langue)),
+          '<p>%s</p>' % f(texte_p), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces_p) + '</ul>',
+          '<figure class="capture"><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
+          % (relatif(ici, 'yopd/guides/img/portrait_5.jpg'), html.escape(legende_p), html.escape(legende_p)),
+          '<p><a href="%s">👉 %s</a></p>' % (relatif(ici, page_guide('portrait', langue_guides(langue))), html.escape(lien_p)), '</section>']
     s += ['<h2>%s</h2>' % html.escape(a['toujours_titre']),
           '<div class="method"><ul>' + ''.join('<li>%s</li>' % f(x.replace('{n}', str(nb_projets))) for x in a['toujours']) + '</ul></div>',
           '<p class="tip">🧪 %s</p>' % f(a['test']),
