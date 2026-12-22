@@ -196,6 +196,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   par Claude, PAS RELUS ; noms de nœuds = ceux de bin/Data/Yop/langues/<langue>.json de YopD ; avant, ces langues voyaient l'anglais). RÈGLE :
   un nouveau projet en ligne a ses 3 textes dans les 9 langues. PAS FAIT : les textes DANS les jeux (consignes à l'écran) restent en français.
   22/12/2026 : YopD a 11 LANGUES (+ arabe `ar`, persan `fa`, essais 222 et 225) : nom / theme / description des 56 projets de yopd/projets.json traduits en ar et fa (par Claude, PAS RELUS). RÈGLE : tout nouveau projet en ligne de YopD = ses textes dans les 11 langues (fr, en, pt, ru, es, de, it, id, tr, ar, fa).
+  22/12/2026 (soir) : + CHINOIS `zh` et JAPONAIS `ja` (à partir de l'essai 228 de YopD) = 13 LANGUES : les 56 projets de yopd/projets.json traduits (par Claude, PAS RELUS). RÈGLE : tout nouveau projet en ligne de YopD = ses textes dans les 13 langues.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
