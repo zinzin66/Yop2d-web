@@ -275,8 +275,17 @@ def faire_guide(guide, dossier, langue, noms, codes):
             if not os.path.exists(fichier):
                 sys.exit('Image manquante : yopd/guides/img/%s' % bloc[1])
             legende = f(bloc[2])
-            s.append('<figure class="capture"><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
-                     % (relatif(ici, 'yopd/guides/img/' + bloc[1]), html.escape(re.sub('<[^>]+>', '', legende)), legende))
+            # Une capture « debout » (plus haute que large) ne prend pas toute la largeur : elle serait immense sur ordinateur.
+            debout = ''
+            try:
+                from PIL import Image
+                with Image.open(fichier) as im:
+                    if im.height > im.width:
+                        debout = ' style="max-width:360px"'
+            except ImportError:
+                pass
+            s.append('<figure class="capture"%s><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
+                     % (debout, relatif(ici, 'yopd/guides/img/' + bloc[1]), html.escape(re.sub('<[^>]+>', '', legende)), legende))
         elif sorte == 'video':   # ('video', identifiant YouTube, légende)
             s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
                      'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'

@@ -21,6 +21,12 @@ BLOCS = [
  ]),
  ('code', 'premier'),
  ('p', "Quand tu touches un script dans la liste, YopD le relit : il répond « Script bien écrit », ou il montre la faute et le numéro de sa ligne."),
+ ('h2', "Écrire debout, sur un téléphone", 'debout'),
+ ('p', "La fenêtre d'écriture a 3 touches en haut : **↶** annule la dernière frappe, **↷** la refait, et **↻** tourne l'écran pour écrire **debout** (à partir de l'essai 219). Debout, l'écran est plus haut : on voit plus de lignes et le clavier gêne moins, c'est bien plus confortable sur un téléphone. En fermant la fenêtre, l'écran se recouche tout seul."),
+ ('video', 'uVZj8gs9XNE', "La vidéo : la touche ↻ pour écrire un script debout"),
+ ('img', 'scripts_ecrire_couche.jpg', "La fenêtre d'écriture couchée, avec ↶ ↷ ↻ en haut"),
+ ('img', 'scripts_ecrire_debout.jpg', "Le même script après ↻ : l'écran est debout"),
+ ('tip', "**{N:Fermer}** ne perd rien par erreur : si le texte a changé, YopD demande « {N:Fermer sans enregistrer ?} » avant de fermer."),
 
  ('h2', "2. Le lancer avec un nœud", 'lancer'),
  ('ol', [
