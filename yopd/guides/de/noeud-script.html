@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einen Knoten mit einem Skript erstellen | YopD</title>
+<meta name="description" content="Mach in YopD aus einem kleinen Lua-Skript einen Knoten: schreiben, prüfen, im Menü „+“ wiederfinden und mit anderen Knoten verbinden.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<meta property="og:title" content="Einen Knoten mit einem Skript erstellen | YopD">
+<meta property="og:description" content="Mach in YopD aus einem kleinen Lua-Skript einen Knoten: schreiben, prüfen, im Menü „+“ wiederfinden und mit anderen Knoten verbinden.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../de/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Hilfe ▾</summary><div class="liste">
+<a href="scripts.html">Skripte in YopD</a>
+<a href="noeud-script.html" class="ici" aria-current="page">Einen Knoten mit einem Skript erstellen</a>
+<a href="novel.html">Der Novel-Modus</a>
+<a href="portrait.html">Animiertes Porträt</a>
+<a href="langue.html">Die Sprache wählen</a>
+</div></details>
+<a class="retour" href="../../../de/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Einen Knoten mit einem Skript erstellen</h1>
+<p>Anleitung · Schritt für Schritt, mit Bildschirmfotos</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <strong>Deutsch</strong> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Für YopD ab Testversion 199. Die Bildschirmfotos sind auf Französisch.</p>
+<h2 id="but">Was wir vorhaben</h2>
+<p>Wir schreiben ein kleines Skript, das den Helden heilt, und benutzen es dann wie jeden anderen Knoten: den Knoten <strong>Soigner</strong> (heilen), mit einem Feld und zwei Ausgängen. Ist er einmal geschrieben, kann ihn jeder platzieren, ohne das Skript je zu sehen.</p>
+<p class="tip">💡 Bevor es losgeht: Erstelle eine Spielvariable namens <code>sante</code> (Gesundheit) mit dem Startwert 50 (Seite Knoten, Button Variablen, dann + Variable). Das Skript benutzt sie.</p>
+<h2 id="ouvrir">1. Den Ordner der Skripte öffnen</h2>
+<div class="method"><ol><li>Tippe auf Werkzeuge, dann auf Skripte....</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="Das Menü Werkzeuge, offen bei Skripte..." loading="lazy"><figcaption>Das Menü Werkzeuge, offen bei Skripte...</figcaption></figure>
+<p>Das Fenster Assets öffnet sich beim Ordner Skripte. Er bleibt leer, solange kein Skript geschrieben ist.</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="Der Ordner Skripte mit der Reihe von Buttons oben" loading="lazy"><figcaption>Der Ordner Skripte mit der Reihe von Buttons oben</figcaption></figure>
+<h2 id="ecrire">2. Das Skript schreiben</h2>
+<div class="method"><ol><li>Tippe auf <strong>Erstellen</strong>, gib den Namen des Skripts ein und bestätige: Es erscheint in der Liste. (Vor Testversion 219 heißt es einfach „Script“.)</li><li>Tippe auf <strong>Bearbeiten</strong>: Das Schreibfenster öffnet sich, mit der Tastatur.</li><li>Lösche alles und schreibe (oder füge ein) das Skript hier unten.</li><li>Tippe auf <strong>Speichern</strong>.</li></ol></div>
+<p class="tip">💡 Im Schreibfenster machen die Tasten ↶ und ↷ die letzte Eingabe rückgängig oder stellen sie wieder her, und ↻ dreht den Bildschirm, damit du im Hochformat schreiben kannst (ab Testversion 219).</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>Die ersten drei Zeilen sind der <strong>Kopf</strong>. Er macht aus dem Skript einen Knoten:</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>: der Name des Knotens im Menü „+“.</li><li><code>-- input: quantite = 10</code>: ein <strong>Feld</strong> auf der Karte, mit dem Startwert 10. Im Skript ist es die Variable <code>quantite</code> (Menge).</li><li><code>-- outputs: soigne, deja_plein</code>: zwei benannte <strong>Ausgänge</strong> (geheilt, schon voll). Das Skript wählt mit <code>return "soigne"</code> oder <code>return "deja_plein"</code>, welcher ausgelöst wird.</li></ul></div>
+<h2 id="verifier">3. Prüfen</h2>
+<p>Tippe in der Liste auf das Skript. Die Zeile ganz unten sagt, was YopD verstanden hat: „Knoten „Soigner“ · 1 Feld(er) · 2 Ausgang/Ausgänge · Menü „+“ der Knoten“. Gibt es einen Fehler, sagt sie, welchen und in welcher Zeile.</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="Das Skript wird als Knoten erkannt: 1 Feld, 2 Ausgänge" loading="lazy"><figcaption>Das Skript wird als Knoten erkannt: 1 Feld, 2 Ausgänge</figcaption></figure>
+<p class="tip">💡 Der Name des Knotens kommt aus der Zeile <code>-- node:</code>, nicht vom Namen der Datei. Du kannst der Datei trotzdem mit Umbenennen einen klaren Namen geben.</p>
+<h2 id="trouver">4. Den Knoten wiederfinden</h2>
+<div class="method"><ol><li>Öffne die Seite <strong>Knoten</strong> und tippe auf den Button <strong>+</strong>.</li><li>Schreibe bei Suchen: „soi“. Dein Knoten steht auch in der Gruppe Spiel und Szenen.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="Suche nach „soi“: zwei Knoten „Soigner“ (YopD auf Französisch)" loading="lazy"><figcaption>Suche nach „soi“: zwei Knoten „Soigner“ (YopD auf Französisch)</figcaption></figure>
+<p class="tip attention">⚠️ Auf dem Bild gibt es <strong>zwei</strong> Knoten „Soigner“! Der <strong>grüne</strong> in der Liste ist dein Skript. Der <strong>blaue</strong> ist ein Knoten, den YopD schon mitbringt (Felder „Punkte“ und „Maximum“); auf Deutsch heißt er „Heilen“. Nimm den grünen. Damit du nichts verwechselst, gib deinen Knoten einen Namen, den es in YopD noch nicht gibt.</p>
+<p>Auf der platzierten Karte wählt das erste Menü das Objekt (im Skript heißt es <code>self</code>), dann kommt das Feld <strong>quantite</strong>. Rechts sind drei Ausgänge: <strong>soigne</strong>, <strong>deja_plein</strong> und <strong>danach</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="Deine Karte „Soigner“: das Feld quantite und die Ausgänge soigne, deja_plein, danach" loading="lazy"><figcaption>Deine Karte „Soigner“: das Feld quantite und die Ausgänge soigne, deja_plein, danach</figcaption></figure>
+<h2 id="relier">5. Mit anderen Knoten verbinden</h2>
+<div class="method"><ol><li>Platziere den Knoten <strong>Beim Start</strong> und verbinde ihn mit <strong>Soigner</strong>.</li><li>Verbinde den Ausgang <strong>soigne</strong> mit einem Knoten <strong>Text zeigen</strong>, der schreibt: „Geheilt! Gesundheit: {sante}“.</li><li>Verbinde den Ausgang <strong>deja_plein</strong> mit einem weiteren Knoten <strong>Text zeigen</strong>, der schreibt: „Schon topfit“.</li><li>Tippe auf <strong>▶  Spielen</strong>: Die Gesundheit steigt von 50 auf 60, und die Meldung zeigt es an.</li></ol></div>
+<p class="tip">💡 Ändere das Feld <strong>quantite</strong> auf der Karte (zum Beispiel 60): Die Gesundheit steigt höchstens auf 100, und beim nächsten Mal wird der Ausgang <strong>deja_plein</strong> ausgelöst.</p>
+<h2 id="cases">6. Felder mit Menü</h2>
+<p class="tip">💡 Ab Testversion 219.</p>
+<p>In ein Feld muss man nicht unbedingt eine Zahl schreiben. Was du nach dem <code>=</code> schreibst, bestimmt, was die Karte zeigt:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: ein <strong>Menü der Objekte</strong> der Szene. Das Skript bekommt das Objekt selbst: <code>cible.x</code>, <code>cible:hide()</code>… (oder <code>nil</code>, wenn nichts gewählt ist).</li><li><code>-- input: actif = yes</code> (oder <code>no</code>): ein Menü <strong>Ja / Nein</strong>. Das Skript bekommt <code>true</code> oder <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: eine <strong>Auswahlliste</strong>. Das Skript bekommt den gewählten Text.</li><li><code>-- input: compteur = variable</code>: das <strong>Menü der Variablen</strong>. Das Skript bekommt den Namen der Variable: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 Ein grüner Knoten, der am Feld angeschlossen ist, hat immer Vorrang vor dem Menü.</p>
+<h2 id="regles">Regeln zum Merken</h2>
+<div class="method"><ul><li><strong>Höchstens 4 Felder</strong> (vier Zeilen <code>-- input:</code>; 2 vor Testversion 220). Ein Feld nimmt eine Zahl oder eine Formel an; die ersten beiden nehmen auch einen grünen Knoten an.</li><li><strong>Höchstens 2 Ausgänge</strong>, dazu „danach“.</li><li>Ohne die Zeile <code>-- outputs:</code> hat der Knoten nur einen Ausgang, wie eine gewöhnliche Aktion.</li><li>Gibt das Skript nichts zurück (kein <code>return</code>), wird nur „danach“ ausgelöst.</li><li>Änderst du später den Kopf, passen sich schon platzierte Karten von selbst an (ab Testversion 219; davor: Karte löschen und neu platzieren).</li><li>Benutzt das Skript eine Variable, die es nicht gibt (hier <code>sante</code>), nennt ein Hinweis die Zeile mit dem Problem, und das Spiel läuft weiter.</li></ul></div>
+<h2 id="plus">Wie geht es weiter?</h2>
+<p>Ein Skript kann auch ohne Knoten-Kopf <strong>einen Wert liefern</strong>: Platziere den grünen Knoten <strong>Wert eines Skripts</strong> und wähle das Skript; sein Wert ist das, was das Skript mit <code>return</code> zurückgibt.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>Alle Befehle, die ein Skript versteht, stehen in der Anleitung <a href="scripts.html">Skripte in YopD</a>.</p>
+</main>
+<footer>YopD · einen Knoten mit einem Skript erstellen</footer>
+</body>
+</html>

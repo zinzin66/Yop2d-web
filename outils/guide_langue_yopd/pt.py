@@ -57,7 +57,7 @@ BLOCS = [
  ('ul', [
   "**{N:Taille}**: {N:Normale}, {N:Grande} ou {N:Très grande}, para aumentar os botões e os textos do YopD.",
   "**{N:Statistiques anonymes}**: desmarque se não quiser enviá-las.",
-  "**{N:Guides}**: abre as páginas de ajuda do YopD (em francês, inglês, português, russo, chinês e japonês; os outros idiomas veem o inglês).",
+  "**{N:Guides}**: abre as páginas de ajuda do YopD (elas existem nos 13 idiomas).",
  ]),
 
  ('h2', "Para ir mais longe", 'plus'),

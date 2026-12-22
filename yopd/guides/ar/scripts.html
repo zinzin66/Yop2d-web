@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السكربتات في YopD | YopD</title>
+<meta name="description" content="كتابة سكربتات صغيرة في YopD: إنشاء سكربت، وتشغيله من عقدة، والمتغيرات والعناصر وعصا التحكم والكاميرا، وتحويل السكربت إلى عقدة.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scripts.html">
+<meta property="og:title" content="السكربتات في YopD | YopD">
+<meta property="og:description" content="كتابة سكربتات صغيرة في YopD: إنشاء سكربت، وتشغيله من عقدة، والمتغيرات والعناصر وعصا التحكم والكاميرا، وتحويل السكربت إلى عقدة.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/scripts.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scripts.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scripts.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scripts.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scripts.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/scripts.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/scripts.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scripts.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="scripts.html" class="ici" aria-current="page">السكربتات في YopD</a>
+<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="langue.html">اختيار اللغة</a>
+</div></details>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>السكربتات في YopD</h1>
+<p>دليل · لمن يريد أن يذهب أبعد من العقد</p>
+<p class="langues" dir="ltr"><a href="../scripts.html" hreflang="fr">Français</a> · <a href="../en/scripts.html" hreflang="en">English</a> · <a href="../es/scripts.html" hreflang="es">Español</a> · <a href="../de/scripts.html" hreflang="de">Deutsch</a> · <a href="../it/scripts.html" hreflang="it">Italiano</a> · <a href="../pt/scripts.html" hreflang="pt">Português</a> · <a href="../ru/scripts.html" hreflang="ru">Русский</a> · <a href="../id/scripts.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/scripts.html" hreflang="tr">Türkçe</a> · <a href="../zh/scripts.html" hreflang="zh">中文</a> · <a href="../ja/scripts.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/scripts.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لتطبيق YopD، ابتداءً من النسخة التجريبية 202. السكربتات اختيارية: يمكنك استخدام YopD كله دون كتابة سطر واحد.</p>
+<h2 id="quoi">ما هو السكربت؟</h2>
+<p>السكربت نص قصير يعطي YopD أوامر، سطرًا بعد سطر. إنه يقوم بعمل العقد نفسه، لكن في بضعة أسطر بدلًا من بطاقات كثيرة. تُكتب الأوامر <strong>بالإنجليزية</strong> كما هي، في كل اللغات.</p>
+<p>السكربتات والعقد تعمل <strong>معًا</strong>: العقدة تشغّل السكربت، والسكربت يقرأ المتغيرات نفسها التي تستخدمها العقد ويغيّرها، بل يمكن للسكربت أن يصبح عقدة يضعها أي شخص دون أن يرى النص.</p>
+<p class="tip">💡 لا حاجة إلى تعلّم كل شيء: في YopD، يعرض أدوات ← السكربتات (مساعدة)... قائمة كل الأوامر، مع شرح قصير لكل منها.</p>
+<h2 id="creer">1. إنشاء أول سكربت لك</h2>
+<div class="method"><ol><li>المس أدوات ← السكربتات...: تُفتح نافذة Assets على مجلد <strong>السكربتات</strong>.</li><li>المس <strong>إنشاء</strong>: يظهر في القائمة سكربت جاهز كمثال.</li><li>المس <strong>تعديل</strong>: تُفتح نافذة الكتابة مع لوحة المفاتيح. وفوق لوحة المفاتيح صف فيه الرموز المفيدة ( ) " = + − …</li><li>امسح المثال واكتب السطر أدناه، ثم المس <strong>حفظ</strong>.</li></ol></div>
+<pre><code>message("Bonjour !")</code></pre>
+<p>عندما تلمس سكربتًا في القائمة، يعيد YopD قراءته: فيخبرك أن السكربت مكتوب جيدًا، أو يعرض الخطأ ورقم سطره.</p>
+<h2 id="debout">الكتابة بالوضع العمودي على الهاتف</h2>
+<p>في أعلى نافذة الكتابة 3 أزرار: <strong>↶</strong> يتراجع عن آخر كتابة، و<strong>↷</strong> يعيدها، و<strong>↻</strong> يدير الشاشة لتكتب <strong>بالوضع العمودي</strong> (ابتداءً من النسخة التجريبية 219). في هذا الوضع تكون الشاشة أطول: ترى أسطرًا أكثر ولا تزعجك لوحة المفاتيح كثيرًا، وهذا أريح بكثير على الهاتف. وعندما تغلق النافذة، تعود الشاشة وحدها إلى الوضع الأفقي.</p>
+<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/uVZj8gs9XNE" title="الفيديو: زر ↻ لكتابة سكربت بالوضع العمودي" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>الفيديو: زر ↻ لكتابة سكربت بالوضع العمودي</figcaption></figure>
+<figure class="capture"><img src="../img/scripts_ecrire_couche.jpg" alt="نافذة الكتابة بالوضع الأفقي، مع ↶ ↷ ↻ في الأعلى (الصورة من الواجهة الفرنسية)" loading="lazy"><figcaption>نافذة الكتابة بالوضع الأفقي، مع ↶ ↷ ↻ في الأعلى (الصورة من الواجهة الفرنسية)</figcaption></figure>
+<figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="السكربت نفسه بعد لمس ↻: الشاشة في الوضع العمودي" loading="lazy"><figcaption>السكربت نفسه بعد لمس ↻: الشاشة في الوضع العمودي</figcaption></figure>
+<p class="tip">💡 زر <strong>إغلاق</strong> لا يضيّع عملك بالخطأ أبدًا: إذا تغيّر النص، يسألك YopD «إغلاق بلا حفظ؟» قبل الإغلاق.</p>
+<h2 id="lancer">2. تشغيله من عقدة</h2>
+<div class="method"><ol><li>افتح صفحة <strong>العقد</strong>.</li><li>ضع عقدة <strong>عند البدء</strong>، ثم عقدة <strong>تشغيل سكربت</strong> (من مجموعة اللعبة والمشاهد)، وصِل بينهما.</li><li>على البطاقة، <strong>القائمة الأولى</strong> تختار عنصرًا و<strong>الثانية</strong> تختار السكربت.</li><li>شغّل اللعبة: يظهر شريط الرسالة «Bonjour !» (مرحبًا!).</li></ol></div>
+<p class="tip">💡 العنصر المختار في القائمة الأولى اسمه <strong><code>self</code></strong> في السكربت. إنه «العنصر الذي يعمل عليه السكربت».</p>
+<h2 id="variables">3. المتغيرات</h2>
+<p>متغير اللعبة أو المشهد يُكتب <strong>باسمه</strong>، كما في العقد. وإذا غيّره السكربت، ظهر التغيير فورًا في النصوص مثل «النقاط: {score}» وفي العقد. أما الكلمة <code>local</code> فتنشئ متغيرًا لا يوجد إلا داخل السكربت.</p>
+<pre><code>score = score + 1
+
+local bonus = 5
+score = score + bonus</code></pre>
+<p>إذا كان في الاسم مسافة أو حرف عليه علامة، فاستخدم <code>get("my name")</code> و <code>set("my name", 5)</code>.</p>
+<h2 id="objets">4. العناصر</h2>
+<p><code>self</code> هو عنصر العقدة. و <code>object("Porte")</code> يجد عنصرًا باسمه، و <code>objects("ennemi")</code> يعطي كل العناصر التي تحمل هذا الوسم. وبعد النقطة تقرأ ما تريد أو تغيّره: الموضع، الزاوية، الحجم، الظهور، النص…</p>
+<pre><code>self.x = self.x + 1
+self.angle = 45
+self.size = 2
+
+local porte = object("Porte")
+porte.visible = false
+
+for i, e in ipairs(objects("ennemi")) do
+    e:destroy()
+end</code></pre>
+<p>المواضع والأحجام <strong>بالمتر</strong>، كما في العقد (100 بكسل من الصورة = متر واحد).</p>
+<h2 id="dure">5. سكربت قصير، أو سكربت يستمر</h2>
+<p>السكربت العادي يؤدي عمله <strong>دفعة واحدة</strong> ثم ينتهي. ولكي تفعل شيئًا <strong>عند كل إطار</strong> (تدوير، تقدّم، مراقبة)، اكتب دالة اسمها <code>update</code>. يستدعيها YopD مرة بعد مرة دون توقف؛ و <code>dt</code> هو الوقت المنقضي منذ الإطار السابق.</p>
+<pre><code>function update(dt)
+    self.angle = self.angle + 180 * dt
+end</code></pre>
+<p>يتوقف السكربت المستمر بعقدة <strong>إيقاف سكربت</strong>، أو بالأمر <code>stop()</code> المكتوب داخل السكربت، أو عندما يُدمَّر عنصره، أو عند تغيير المشهد.</p>
+<h2 id="attendre">6. الانتظار</h2>
+<p><code>wait(1)</code> ينوّم السكربت لمدة ثانية واحدة، بينما تستمر اللعبة. ثم يتابع السكربت من السطر التالي: وهذا مفيد لعدّ تنازلي أو لمشهد تمثيلي صغير.</p>
+<pre><code>show("3")
+wait(1)
+show("2")
+wait(1)
+show("1")
+wait(1)
+show()</code></pre>
+<p class="tip attention">⚠️ لا يعمل <code>wait</code> داخل <code>update</code> ولا في عقدة خضراء: يخبرك YopD بذلك في شريط رسالة.</p>
+<h2 id="manette">7. عصا التحكم والإصبع والأزرار</h2>
+<p>يقرأ السكربت عصا التحكم عبر <code>joystick_x</code> و <code>joystick_y</code> (من ناقص 1 إلى 1)، والإصبع عبر <code>touch_x</code> و <code>touch_y</code> و <code>touching</code>، وإمالة الجهاز عبر <code>tilt_x</code> و <code>tilt_y</code>. أما <code>button("jump")</code> فيخبرك هل أحد أزرار اللعبة مضغوط: <code>"left"</code> أو <code>"right"</code> أو <code>"jump"</code> أو <code>"action"</code>.</p>
+<pre><code>function update(dt)
+    self.x = self.x + joystick_x * 5 * dt
+    self.y = self.y + joystick_y * 5 * dt
+    if button("action") then
+        sound(1)
+    end
+end</code></pre>
+<p class="tip">💡 تظهر عصا التحكم والأزرار على الشاشة وحدها بمجرد أن يستخدمها سكربت.</p>
+<p>ابتداءً من النسخة التجريبية 219، يعرف السكربت أيضًا <strong>أي عنصر تحت الإصبع</strong>: <code>self.touched</code> يخبرك هل الإصبع على العنصر، و <code>touched_object</code> يعطي العنصر الملموس (أو <code>nil</code> إن لم يوجد)، و <code>object_at(x, y)</code> يعطي العنصر الموجود في مكان ما. وتعمل الكلمات نفسها في الصيغ، وهناك أيضًا العقدتان <strong>إذا كان الإصبع على العنصر</strong> و<strong>العنصر تحت الإصبع</strong>. وابتداءً من النسخة التجريبية 220، يمكن للسكربت الذي يعمل على عنصر أن يحتوي على دالة <code>on_tap()</code>: تعمل مرة واحدة، لحظة لمس الإصبع لهذا العنصر.</p>
+<pre><code>function update(dt)
+    if self.touched then
+        self.size = 1.3
+    else
+        self.size = 1
+    end
+
+    local o = touched_object
+    if o then show(o.name) end
+end</code></pre>
+<h2 id="camera">8. الكاميرا والقفز والدفع</h2>
+<p><code>camera(self)</code> يجعل الكاميرا تتبع العنصر، و <code>camera(0, 0)</code> يضعها في مكان محدد، و <code>camera()</code> يتركها ثابتة. ويضبط <code>zoom</code> التكبير، ويهزّ <code>shake</code> الشاشة. أما <code>self:jump(2)</code> فيجعل العنصر يقفز، و <code>self:push(90, 5)</code> يدفعه (زاوية، قوة): يفعلان تمامًا ما تفعله العقد التي تحمل الاسم نفسه.</p>
+<pre><code>camera(self)
+zoom(1.5)
+shake(0.4)
+
+self:jump(2)
+self:push(90, 5)</code></pre>
+<h2 id="noeud">9. السكربت يصبح عقدة</h2>
+<p>إذا بدأ السكربت بـ<strong>ترويسة</strong>، ظهر وحده في قائمة «+» للعقد باللون الفيروزي. عندها يستطيع المبتدئ أن يضعه مثل أي عقدة أخرى، دون أن يرى النص أبدًا.</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<div class="method"><ul><li><code>-- node: Soigner</code>: اسم العقدة (Soigner = علاج).</li><li><code>-- input: quantite = 10</code>: <strong>خانة</strong> على البطاقة، مع قيمتها الأولى. وهي في السكربت متغير يحمل هذا الاسم. أربع خانات كحد أقصى (اثنتان قبل النسخة التجريبية 220).</li><li><code>-- outputs: soigne, deja_plein</code>: <strong>مخرجان</strong> لكل منهما اسم. يختار السكربت بينهما بـ <code>return "soigne"</code>. مخرجان كحد أقصى، بالإضافة إلى «ثم».</li></ul></div>
+<p>يمكن للسكربت أيضًا أن <strong>يعطي قيمة</strong> لعقدة خضراء. ضع العقدة الخضراء <strong>قيمة من سكربت</strong> واختر السكربت: قيمتها هي ما يعيده السكربت بـ <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<h2 id="erreurs">10. عندما لا ينجح الأمر</h2>
+<div class="method"><ul><li>خطأ في الكتابة لا يعطّل اللعبة أبدًا: يخبرك شريط رسالة <strong>أي سكربت</strong> و<strong>أي سطر</strong> ولماذا، ثم تستمر اللعبة.</li><li>السكربت الذي يدور بلا نهاية يوقفه YopD بنفسه.</li><li><code>print(n)</code> يكتب قيمة في سجل نافذة المتغيرات أثناء اللعب: مفيد لتفهم ما يحدث.</li><li>لا يستطيع السكربت المساس بالملفات ولا بالهاتف: إنه يتحكم في اللعبة فقط.</li></ul></div>
+<h2 id="exemple">11. مثال كامل</h2>
+<p>في صفحة YopD الرئيسية، تبويب <strong>أمثلة</strong>، افتح <strong>مطر الأزهار (سكربتات)</strong>: لعبة صغيرة كاملة من 3 عقد وسكربتين مشروحين سطرًا بسطر. افتح مجلد السكربتات في Assets لقراءتهما، ثم غيّر رقمًا لترى ماذا يحدث.</p>
+<h2 id="ordres">كل الأوامر</h2>
+<table class="ordres"><tr><th>ما تكتبه</th><th>ما يفعله</th></tr>
+<tr class="titre"><td colspan="2">الأساسيات</td></tr>
+<tr><td><code>-- note</code></td><td>ملاحظة لك: لا يقرؤها YopD</td></tr>
+<tr><td><code>local n = 0</code></td><td>متغير خاص بالسكربت فقط</td></tr>
+<tr><td><code>score = score + 1</code></td><td>متغير للعبة أو للمشهد</td></tr>
+<tr><td><code>get("score")  set("score", 5)</code></td><td>الشيء نفسه، بالاسم (مسافات، حروف عليها علامات)</td></tr>
+<tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>إذا… وإلا</td></tr>
+<tr><td><code>for i = 1, 10 do ... end</code></td><td>التكرار 10 مرات</td></tr>
+<tr><td><code>function update(dt) ... end</code></td><td>عند كل إطار</td></tr>
+<tr><td><code>function on_tap() ... end</code></td><td>عند لمس العنصر (النسخة 220)</td></tr>
+<tr><td><code>wait(1.5)</code></td><td>انتظار 1.5 ثانية ثم المتابعة</td></tr>
+<tr><td><code>stop()</code></td><td>إيقاف هذا السكربت</td></tr>
+<tr><td><code>math.random(1, 6)</code></td><td>رقم عشوائي من 1 إلى 6</td></tr>
+<tr><td><code>time()</code></td><td>ثواني اللعب</td></tr>
+<tr><td><code>calc("len(nom)")</code></td><td>صيغة من صيغ YopD</td></tr>
+<tr><td><code>joystick_x  joystick_y</code></td><td>عصا التحكم، من ناقص 1 إلى 1</td></tr>
+<tr><td><code>touch_x  touch_y  touching</code></td><td>مكان الإصبع؛ هل هو على الشاشة؟</td></tr>
+<tr><td><code>touched_object  object_at(2, 3)</code></td><td>العنصر تحت الإصبع؛ العنصر في هذا المكان (النسخة 219)</td></tr>
+<tr><td><code>tilt_x  tilt_y</code></td><td>إمالة الجهاز</td></tr>
+<tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>هل زر اللعبة هذا مضغوط؟</td></tr>
+<tr class="titre"><td colspan="2">اللعبة</td></tr>
+<tr><td><code>message("Bravo", 2)</code></td><td>شريط رسالة لمدة ثانيتين</td></tr>
+<tr><td><code>show("Gagné !")  show()</code></td><td>نص كبير؛ مسحه</td></tr>
+<tr><td><code>print(n)</code></td><td>الكتابة في السجل</td></tr>
+<tr><td><code>sound("saut")  sound(1)</code></td><td>تشغيل صوت (باسمه، أو من 1 إلى 4)</td></tr>
+<tr><td><code>music("nom")  music()</code></td><td>تشغيل موسيقى؛ إيقافها</td></tr>
+<tr><td><code>scene("Niveau 2")</code></td><td>الانتقال إلى مشهد</td></tr>
+<tr><td><code>call("porte")</code></td><td>إطلاق الحدث «عند الاستدعاء»</td></tr>
+<tr><td><code>run("Mon nœud")</code></td><td>تشغيل واحدة من «عقدي»</td></tr>
+<tr class="titre"><td colspan="2">العناصر</td></tr>
+<tr><td><code>self</code></td><td>العنصر المختار في العقدة</td></tr>
+<tr><td><code>other</code></td><td>العنصر الآخر، بعد التلامس</td></tr>
+<tr><td><code>object("Lutin")</code></td><td>عنصر باسمه</td></tr>
+<tr><td><code>objects("ennemi")  objects()</code></td><td>كل عناصر وسم واحد؛ كل العناصر</td></tr>
+<tr><td><code>create(self)</code></td><td>نسخة من العنصر</td></tr>
+<tr><td><code>self.x  self.y  self.z</code></td><td>موضعه</td></tr>
+<tr><td><code>self.width  self.height</code></td><td>عرضه، ارتفاعه</td></tr>
+<tr><td><code>self.size  self.angle</code></td><td>تكبيره (1 = عادي)، زاويته</td></tr>
+<tr><td><code>self.opacity  self.visible</code></td><td>عتامته (من 0 إلى 100)؛ ظاهر أم لا</td></tr>
+<tr><td><code>self.text  self.tag  self.name</code></td><td>نصه، وسمه، اسمه</td></tr>
+<tr><td><code>self.life  self.vie</code></td><td>حياته؛ متغير خاص بالعنصر</td></tr>
+<tr><td><code>self.speedx  self.speedy</code></td><td>سرعته</td></tr>
+<tr><td><code>self:touches(other)</code></td><td>هل يتلامس هذان العنصران؟</td></tr>
+<tr><td><code>self.touched</code></td><td>هل الإصبع عليه؟ (النسخة 219)</td></tr>
+<tr><td><code>self:push(90, 5)  self:jump(2)</code></td><td>دفع (زاوية، قوة)؛ قفز</td></tr>
+<tr><td><code>self:destroy()  self.exists</code></td><td>تدميره؛ هل ما زال موجودًا؟</td></tr>
+<tr class="titre"><td colspan="2">الكاميرا</td></tr>
+<tr><td><code>camera(self)  camera(0, 0)  camera()</code></td><td>الكاميرا تتبع العنصر؛ توضع في مكان؛ تبقى ثابتة</td></tr>
+<tr><td><code>camera_x  camera_y</code></td><td>مكان الكاميرا</td></tr>
+<tr><td><code>zoom(1.5)  shake(0.4)</code></td><td>التكبير؛ الاهتزاز (بالثواني)</td></tr>
+</table>
+</main>
+<footer>YopD · دليل السكربتات</footer>
+</body>
+</html>

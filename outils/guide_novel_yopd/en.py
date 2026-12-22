@@ -82,6 +82,6 @@ BLOCS = [
  ('p', "Whatever your imagination wants: the map tells the story, the nodes bring it to life."),
 
  ('h2', "To go further", 'plus'),
- ('p', "To see a complete story, open the **{N:En ligne}** tab of YopD's home screen and download “Where is Pompon?”: timer, hidden key, code chest, the player's name and 4 endings."),
+ ('p', "To see a complete story, open the **{N:Exemples}** tab of YopD's home screen and download “Where is Pompon?”: timer, hidden key, code chest, the player's name and 4 endings."),
  ('p', "Want a node of your own? Read [Create a node with a script](guide:noeud-script)."),
 ]

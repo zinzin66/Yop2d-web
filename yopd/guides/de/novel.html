@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Novel-Modus: eine Geschichte aus Kärtchen | YopD</title>
+<meta name="description" content="Baue in YopD eine Visual Novel wie einen Comic: Jedes Kärtchen ist eine echte Szene, du verbindest die Kärtchen, bestimmst, wann es weitergeht, und fügst Knoten nur hinzu, wenn du willst.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/novel.html">
+<meta property="og:title" content="Der Novel-Modus: eine Geschichte aus Kärtchen | YopD">
+<meta property="og:description" content="Baue in YopD eine Visual Novel wie einen Comic: Jedes Kärtchen ist eine echte Szene, du verbindest die Kärtchen, bestimmst, wann es weitergeht, und fügst Knoten nur hinzu, wenn du willst.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/novel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/novel.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/novel.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/novel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/novel.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/novel.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/novel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/novel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/novel.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/novel.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/novel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../de/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Hilfe ▾</summary><div class="liste">
+<a href="scripts.html">Skripte in YopD</a>
+<a href="noeud-script.html">Einen Knoten mit einem Skript erstellen</a>
+<a href="novel.html" class="ici" aria-current="page">Der Novel-Modus</a>
+<a href="portrait.html">Animiertes Porträt</a>
+<a href="langue.html">Die Sprache wählen</a>
+</div></details>
+<a class="retour" href="../../../de/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Der Novel-Modus: eine Geschichte aus Kärtchen</h1>
+<p>Überblick · mit Bildschirmfotos</p>
+<p class="langues" dir="ltr"><a href="../novel.html" hreflang="fr">Français</a> · <a href="../en/novel.html" hreflang="en">English</a> · <a href="../es/novel.html" hreflang="es">Español</a> · <strong>Deutsch</strong> · <a href="../it/novel.html" hreflang="it">Italiano</a> · <a href="../pt/novel.html" hreflang="pt">Português</a> · <a href="../ru/novel.html" hreflang="ru">Русский</a> · <a href="../id/novel.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/novel.html" hreflang="tr">Türkçe</a> · <a href="../zh/novel.html" hreflang="zh">中文</a> · <a href="../ja/novel.html" hreflang="ja">日本語</a> · <a href="../ar/novel.html" hreflang="ar">العربية</a> · <a href="../fa/novel.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Für YopD. Die Bildschirmfotos stammen aus Testversion 206, auf Französisch. Diese Seite wächst nach und nach.</p>
+<h2 id="idee">Eine Geschichte, gebaut wie ein Comic</h2>
+<p>Im Modus <strong>Novel</strong> ist deine Geschichte eine <strong>Karte</strong>: Jedes Kärtchen darauf ist eine Szene, und Pfeile verbinden sie. Du siehst deine ganze Geschichte auf einen Blick, mit ihren Wegen und ihren Enden.</p>
+<p>Jedes Kärtchen ist eine <strong>echte YopD-Szene</strong>: Hintergrund, Figuren, Dialog… und alles, was die Engine kann. Eine vollständige Geschichte mit Auswahlmöglichkeiten und mehreren Enden entsteht <strong>ohne einen einzigen Knoten</strong>. Knoten sind ein Extra, um eine Szene noch lebendiger zu machen.</p>
+<h2 id="creer">1. Ein Novel-Projekt erstellen</h2>
+<div class="method"><ol><li>Tippe auf der Startseite von YopD auf <strong>+ Projekt erstellen...</strong>.</li><li>Trage bei <strong>Name des Spiels</strong> einen Namen ein.</li><li>Wähle bei <strong>Erste Szene</strong> die Option <strong>Novel</strong>.</li><li>Wähle den Bildschirm: <strong>Querformat (liegend)</strong> oder <strong>Hochformat (stehend)</strong>.</li><li>Tippe auf <strong>Erstellen</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/novel_1.jpg" alt="Das Fenster Neues Projekt, Novel ist gewählt" loading="lazy"><figcaption>Das Fenster Neues Projekt, Novel ist gewählt</figcaption></figure>
+<p class="tip">💡 YopD legt für dich ein <strong>Titelbild</strong> (die Szene Start) und das <strong>Spielermenü</strong> an (Speicherstände, Verlauf, Auto-Lesen…). Das sind ganz normale Szenen: Ändere sie, wie du magst.</p>
+<h2 id="carte">2. Die Karte der Geschichte</h2>
+<p>Der Button <strong>Geschichte</strong> oben öffnet die Karte. Jedes Kärtchen zeigt ein Bild seiner Szene.</p>
+<figure class="capture"><img src="../img/novel_2.jpg" alt="Die Karte: Titelbild, dann „La rencontre“ (Die Begegnung), dann „Lina et Tom“ (Lina und Tom), das zu zwei Szenen führt" loading="lazy"><figcaption>Die Karte: Titelbild, dann „La rencontre“ (Die Begegnung), dann „Lina et Tom“ (Lina und Tom), das zu zwei Szenen führt</figcaption></figure>
+<div class="method"><ul><li><strong>Tippe</strong> auf ein Kärtchen, um es zu wählen; <strong>tippe noch einmal</strong> darauf, um es zu öffnen.</li><li><strong>Ziehe</strong> ein Kärtchen, um es zu verschieben; ziehe den Hintergrund, um dich auf der Karte zu bewegen.</li><li>Das Feld <strong>Szenen</strong> links: + Neue, Öffnen, Duplizieren, Umbenennen, Start (die Szene, mit der das Spiel beginnt), Ohne Texte duplizieren (die Kopie behält Hintergrund, Figuren und Pfeile, aber nicht die Sätze) und Löschen.</li><li>Das <strong>Spielermenü</strong> liegt abseits (mit dem Etikett „HUD“): Es erscheint über der ganzen Geschichte, du verbindest es nicht.</li></ul></div>
+<h2 id="relier">3. Die Kärtchen verbinden</h2>
+<div class="method"><ol><li>Ziehe den kleinen Pfeil <strong>▶</strong> rechts an einem Kärtchen auf ein anderes: Die beiden Szenen sind verbunden.</li><li>Lass den Pfeil an einer leeren Stelle los: YopD erstellt eine <strong>neue Szene</strong>, schon verbunden.</li><li>Zwei Pfeile, die vom selben Kärtchen ausgehen, ergeben eine <strong>Auswahl</strong>: Die Linien werden orange.</li></ol></div>
+<h2 id="scene">4. In einem Kärtchen: eine echte Szene</h2>
+<p>Öffne ein Kärtchen: Es ist eine YopD-Szene mit ihrem Hintergrund und ihren Figuren. Eine Leiste unten enthält alles, was du zum Erzählen brauchst:</p>
+<figure class="capture"><img src="../img/novel_4.jpg" alt="Die Szene „Dans la maison“ (Im Haus) und die Leiste unten" loading="lazy"><figcaption>Die Szene „Dans la maison“ (Im Haus) und die Leiste unten</figcaption></figure>
+<div class="method"><ul><li><strong>Figuren</strong>: wer in der Szene ist.</li><li><strong>Dialog</strong>: die Sätze in einer Tabelle (wer spricht, der Text, beim Antippen oder nach ein paar Sekunden).</li><li><strong>Weiter</strong>: wann und mit welcher Szene die Geschichte weitergeht (siehe unten).</li><li><strong>Stimmung</strong>, <strong>Stil</strong>: die Atmosphäre der Szene und das Aussehen der Texte.</li><li><strong>Timer</strong>: begrenzte Zeit zum Antworten.</li><li><strong>Textfeld</strong>: Der Spieler schreibt etwas (seinen Namen, einen Code…).</li><li><strong>Sprachen</strong>: die Geschichte in mehreren Sprachen.</li></ul></div>
+<h2 id="suite">5. Das Fenster „Weiter“: wann die nächste Szene kommt</h2>
+<p>Jeder Pfeil der Karte steht hier, mit dem Namen der Szene, zu der er führt. Bei jedem sagt <strong>wann:</strong>, was ihn auslöst:</p>
+<figure class="capture"><img src="../img/novel_5.jpg" alt="Die 5 Wege zur nächsten Szene" loading="lazy"><figcaption>Die 5 Wege zur nächsten Szene</figcaption></figure>
+<div class="method"><ul><li><strong>Ende des Dialogs</strong>: Es geht weiter, sobald der letzte Satz gelesen ist.</li><li><strong>eine Antwort</strong>: Ein Button erscheint, mit dem Text, den du schreibst (hier „Je vais vous aider !“, Ich helfe euch!).</li><li><strong>ein Timer</strong>: Es geht nach ein paar Sekunden weiter.</li><li><strong>eine Berührung</strong>: Der Spieler tippt auf ein Objekt der Szene (eine Tür, einen Schlüssel…).</li><li><strong>eine Variable</strong>: Es geht weiter, wenn eine Variable den richtigen Wert hat (der richtige Code, genug Herzen…).</li></ul></div>
+<p>Unter einer Antwort ändert <strong>gibt:</strong> eine Variable, wenn der Spieler sie wählt: zum Beispiel „amitie“ (Freundschaft) plus 1. So zählst du Freundschaftsherzen.</p>
+<figure class="capture"><img src="../img/novel_3.jpg" alt="Zwei Antworten: Die erste gibt +1 für „amitie“" loading="lazy"><figcaption>Zwei Antworten: Die erste gibt +1 für „amitie“</figcaption></figure>
+<div class="method"><ul><li><strong>Im Bild wählen</strong>: Setze die Antwort-Buttons im Bild dorthin, wo du willst.</li><li><strong>Karte zeigen</strong>: zurück zur Karte der Geschichte.</li><li><strong>+ Mein Knoten starten</strong>: Statt zu einer Szene zu führen, startet der Pfeil einen deiner Knoten (zum Beispiel eine kleine Animation, bevor es weitergeht).</li></ul></div>
+<p class="tip">💡 All das klappt <strong>ohne Knoten</strong>: YopD liest die Pfeile von selbst. Eine ganze Geschichte mit Auswahlmöglichkeiten, Timern und mehreren Enden baust du mit der Karte und dem Fenster „Weiter“.</p>
+<h2 id="noeuds">6. Knoten, um mehr zu machen (wenn du willst)</h2>
+<p>Da jedes Kärtchen eine echte Szene ist, kannst du ihre Seite <strong>Knoten</strong> öffnen und alles hinzufügen, was YopD kann. Ein paar Ideen:</p>
+<div class="method"><ul><li><strong>Ein Video</strong>: Setze ein Objekt Video in die Szene, dann den Knoten Video abspielen (ein Intro, eine Erinnerung, ein Fernseher…).</li><li><strong>Animationen</strong>: eine Figur, die hüpft, eine Tür, die aufgeht, mit Animation abspielen.</li><li><strong>Ein Minispiel</strong>: Eine Szene kann ein echtes kleines 2D-Spiel sein. Gewinnt der Spieler, ändert sich eine Variable, und ein Pfeil „eine Variable“ führt die Geschichte weiter.</li><li><strong>Die Novel-Knoten</strong>: Wenn der Dialog zu Ende ist, Dialog starten, Zur Dialogzeile gehen, Auswahl stellen…</li></ul></div>
+<p>Was immer deine Fantasie sich ausdenkt: Die Karte erzählt die Geschichte, die Knoten machen sie lebendig.</p>
+<h2 id="plus">Wie geht es weiter?</h2>
+<p>Möchtest du eine vollständige Geschichte sehen? Öffne auf der Startseite von YopD den Tab <strong>Beispiele</strong> und lade „Wo ist Pompon?“ herunter: Timer, versteckter Schlüssel, Truhe mit Code, der Name des Spielers und 4 Enden.</p>
+<p>Du willst einen ganz eigenen Knoten? Lies <a href="noeud-script.html">Einen Knoten mit einem Skript erstellen</a>.</p>
+</main>
+<footer>YopD · der Novel-Modus</footer>
+</body>
+</html>

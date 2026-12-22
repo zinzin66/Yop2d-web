@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساختن گره با اسکریپت | YopD</title>
+<meta name="description" content="در YopD یک اسکریپت کوچک Lua را به گره تبدیل کنید: آن را بنویسید، بررسی کنید، در منوی «+» پیدا کنید و به گره‌های دیگر وصل کنید.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<meta property="og:title" content="ساختن گره با اسکریپت | YopD">
+<meta property="og:description" content="در YopD یک اسکریپت کوچک Lua را به گره تبدیل کنید: آن را بنویسید، بررسی کنید، در منوی «+» پیدا کنید و به گره‌های دیگر وصل کنید.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../fa/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>راهنما ▾</summary><div class="liste">
+<a href="scripts.html">اسکریپت‌ها در YopD</a>
+<a href="noeud-script.html" class="ici" aria-current="page">ساختن گره با اسکریپت</a>
+<a href="novel.html">حالت Novel</a>
+<a href="portrait.html">پرتره متحرک</a>
+<a href="langue.html">انتخاب زبان</a>
+</div></details>
+<a class="retour" href="../../../fa/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>ساختن گره با اسکریپت</h1>
+<p>راهنما · قدم به قدم، با تصویر</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <strong>فارسی</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ برای YopD، از نسخه آزمایشی 199 به بعد. تصویرها به زبان فرانسوی هستند.</p>
+<h2 id="but">چه کار می‌کنیم؟</h2>
+<p>اسکریپت کوچکی می‌نویسیم که قهرمان را درمان می‌کند، بعد مثل یک گره معمولی از آن استفاده می‌کنیم: گره <strong>Soigner</strong> (درمان)، با یک خانه و دو خروجی. وقتی نوشته شد، هر کسی می‌تواند آن را بگذارد، بدون آنکه هرگز اسکریپت را ببیند.</p>
+<p class="tip">💡 پیش از شروع: یک متغیر بازی به نام <code>sante</code> (سلامتی) با مقدار شروع 50 بسازید (صفحه گره‌ها، دکمه متغیرها، سپس + متغیر). اسکریپت از آن استفاده می‌کند.</p>
+<h2 id="ouvrir">1. باز کردن پوشه اسکریپت‌ها</h2>
+<div class="method"><ol><li>ابزارها و سپس اسکریپت‌ها... را لمس کنید.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="منوی ابزارها، باز روی اسکریپت‌ها..." loading="lazy"><figcaption>منوی ابزارها، باز روی اسکریپت‌ها...</figcaption></figure>
+<p>پنجره Assets روی پوشه اسکریپت‌ها باز می‌شود. تا وقتی اسکریپتی ننوشته‌اید، این پوشه خالی است.</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="پوشه اسکریپت‌ها، با ردیف دکمه‌ها در بالا" loading="lazy"><figcaption>پوشه اسکریپت‌ها، با ردیف دکمه‌ها در بالا</figcaption></figure>
+<h2 id="ecrire">2. نوشتن اسکریپت</h2>
+<div class="method"><ol><li><strong>ساختن</strong> را لمس کنید، نام اسکریپت را بنویسید و تأیید کنید: در فهرست ظاهر می‌شود. (پیش از نسخه آزمایشی 219، خودش «Script» نام می‌گیرد.)</li><li><strong>ویرایش</strong> را لمس کنید: پنجره نوشتن همراه با صفحه‌کلید باز می‌شود.</li><li>همه چیز را پاک کنید، بعد اسکریپت زیر را بنویسید (یا بچسبانید).</li><li><strong>ذخیره</strong> را لمس کنید.</li></ol></div>
+<p class="tip">💡 در پنجره نوشتن، کلیدهای ↶ و ↷ آخرین نوشته را لغو می‌کنند و برمی‌گردانند، و ↻ صفحه را می‌چرخاند تا ایستاده بنویسید (از نسخه آزمایشی 219 به بعد).</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>سه خط اول <strong>سربرگ</strong> هستند. همین سربرگ است که اسکریپت را به گره تبدیل می‌کند:</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>: نام گره در منوی «+».</li><li><code>-- input: quantite = 10</code>: یک <strong>خانه</strong> روی کارت، با مقدار شروع 10. در اسکریپت، همان متغیر <code>quantite</code> (مقدار) است.</li><li><code>-- outputs: soigne, deja_plein</code>: دو <strong>خروجی</strong> نام‌دار (درمان شد، از قبل پر است). اسکریپت با <code>return "soigne"</code> یا <code>return "deja_plein"</code> انتخاب می‌کند کدام اجرا شود.</li></ul></div>
+<h2 id="verifier">3. بررسی</h2>
+<p>اسکریپت را در فهرست لمس کنید. خط پایین می‌گوید YopD چه فهمیده است: گره «Soigner» · 1 خانه · 2 خروجی · منوی «+» گره‌ها. اگر اشتباهی باشد، می‌گوید چه اشتباهی و در کدام خط.</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="اسکریپت به‌عنوان گره شناخته شد: 1 خانه، 2 خروجی" loading="lazy"><figcaption>اسکریپت به‌عنوان گره شناخته شد: 1 خانه، 2 خروجی</figcaption></figure>
+<p class="tip">💡 نام گره از خط <code>-- node:</code> می‌آید، نه از نام فایل. با این حال می‌توانید با تغییر نام نام روشنی به فایل بدهید.</p>
+<h2 id="trouver">4. پیدا کردن گره</h2>
+<div class="method"><ol><li>صفحه <strong>گره‌ها</strong> را باز کنید و دکمه <strong>+</strong> را لمس کنید.</li><li>در کادر جستجو: بنویسید «soi». گره شما در گروه بازی و صحنه‌ها هم هست.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="جستجوی «soi»: دو گره «Soigner»" loading="lazy"><figcaption>جستجوی «soi»: دو گره «Soigner»</figcaption></figure>
+<p class="tip attention">⚠️ در تصویر <strong>دو</strong> گره «Soigner» هست! در فهرست، گره <strong>سبز</strong> اسکریپت شماست. گره <strong>آبی</strong> از قبل در YopD وجود دارد (با خانه‌های Points (امتیاز) و Maximum (بیشینه)) و در زبان فارسی «درمان» نام دارد. سبز را انتخاب کنید. برای اینکه اشتباه نشود، به گره‌هایتان نامی بدهید که هنوز در YopD نیست.</p>
+<p>روی کارتی که گذاشته‌اید: منوی اول شیء را انتخاب می‌کند (در اسکریپت نامش <code>self</code> است)، بعد خانه <strong>quantite</strong> می‌آید. در سمت راست، سه خروجی: <strong>soigne</strong>، <strong>deja_plein</strong> و <strong>سپس</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="کارت «Soigner» شما: خانه quantite و خروجی‌های soigne، deja_plein و سپس" loading="lazy"><figcaption>کارت «Soigner» شما: خانه quantite و خروجی‌های soigne، deja_plein و سپس</figcaption></figure>
+<h2 id="relier">5. وصل کردن آن به گره‌های دیگر</h2>
+<div class="method"><ol><li>گره <strong>هنگام شروع</strong> را بگذارید و آن را به <strong>Soigner</strong> وصل کنید.</li><li>خروجی <strong>soigne</strong> را به یک گره <strong>نمایش متن</strong> وصل کنید که می‌نویسد: «درمان شد! سلامتی: {sante}».</li><li>خروجی <strong>deja_plein</strong> را به یک <strong>نمایش متن</strong> دیگر وصل کنید که می‌نویسد: «حالش از قبل عالی است».</li><li><strong>▶  اجرا</strong> را لمس کنید: سلامتی از 50 به 60 می‌رسد و پیام هم همین را می‌گوید.</li></ol></div>
+<p class="tip">💡 خانه <strong>quantite</strong> را روی کارت تغییر دهید (مثلاً 60): سلامتی حداکثر تا 100 بالا می‌رود و دفعه بعد خروجی <strong>deja_plein</strong> اجرا می‌شود.</p>
+<h2 id="cases">6. خانه‌های منودار</h2>
+<p class="tip">💡 از نسخه آزمایشی 219 به بعد.</p>
+<p>خانه همیشه جای نوشتن یک عدد نیست. چیزی که بعد از <code>=</code> می‌گذارید تعیین می‌کند کارت چه نشان دهد:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: <strong>منوی اشیای</strong> صحنه. اسکریپت خود شیء را می‌گیرد: <code>cible.x</code>، <code>cible:hide()</code>… (یا <code>nil</code> اگر چیزی انتخاب نشده باشد).</li><li><code>-- input: actif = yes</code> (یا <code>no</code>): منوی <strong>بله / نه</strong>. اسکریپت <code>true</code> یا <code>false</code> می‌گیرد.</li><li><code>-- input: mode = lent | vite</code>: <strong>فهرستی از گزینه‌ها</strong> (اینجا: کند یا تند). اسکریپت متن انتخاب‌شده را می‌گیرد.</li><li><code>-- input: compteur = variable</code>: <strong>منوی متغیرها</strong>. اسکریپت نام متغیر را می‌گیرد: <code>get(compteur)</code>، <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 گره سبزی که به خانه وصل شده باشد، همیشه بر منو مقدم است.</p>
+<h2 id="regles">قانون‌هایی که باید به یاد داشت</h2>
+<div class="method"><ul><li><strong>حداکثر 4 خانه</strong> (چهار خط <code>-- input:</code>؛ پیش از نسخه آزمایشی 220، دو خط). هر خانه یک عدد یا فرمول می‌پذیرد؛ دو خانه اول گره سبز هم می‌پذیرند.</li><li><strong>حداکثر 2 خروجی</strong>، علاوه بر «سپس».</li><li>بدون خط <code>-- outputs:</code>، گره مثل یک عمل معمولی فقط یک خروجی دارد.</li><li>اگر اسکریپت چیزی برنگرداند (بدون <code>return</code>)، فقط «سپس» اجرا می‌شود.</li><li>اگر بعداً سربرگ را تغییر دهید، کارت‌هایی که از قبل گذاشته‌اید خودشان به‌روز می‌شوند (از نسخه آزمایشی 219 به بعد؛ پیش از آن باید کارت را حذف کنید و دوباره بگذارید).</li><li>اگر اسکریپت از متغیری استفاده کند که وجود ندارد (اینجا <code>sante</code>)، یک نوار پیام می‌گوید مشکل در کدام خط است و بازی ادامه پیدا می‌کند.</li></ul></div>
+<h2 id="plus">برای ادامه</h2>
+<p>اسکریپت بدون سربرگ گره هم می‌تواند <strong>مقدار بدهد</strong>: گره سبز <strong>مقدار اسکریپت</strong> را بگذارید و اسکریپت را انتخاب کنید؛ مقدار آن همان چیزی است که اسکریپت با <code>return</code> برمی‌گرداند.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>همه دستورهایی که اسکریپت می‌فهمد در راهنمای <a href="scripts.html">اسکریپت‌ها در YopD</a> آمده‌اند.</p>
+</main>
+<footer>YopD · ساختن گره با اسکریپت</footer>
+</body>
+</html>

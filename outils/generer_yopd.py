@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Fabrique la partie YopD du site : la page d'accueil de YopD (yopd/index.html en français, yopd/<langue>/index.html) et ses guides
-(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans 6 langues (fr, en, pt, ru, zh, ja).
-YopD lui-même a 13 langues depuis l'essai 228 (+ es, de, it, id, tr, ar, fa) : ces langues voient les guides en anglais.
+(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans les 13 langues de YopD (6 jusqu'au 22/12/2026 ; + es, de, it, id, tr, ar, fa).
 
     python3 outils/generer_yopd.py [clone de YopD]
 
 Chaque page a la même barre en haut : « YopD » (retour à l'accueil de YopD), le menu déroulant « Aides » (la liste GUIDES ci-dessous,
 dans cet ordre) et « Yop2D » (accueil du site).
-NOUVEAU GUIDE = un dossier outils/<dossier>/ avec fr.py, en.py, pt.py, ru.py, zh.py, ja.py (TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
-mêmes blocs dans les 6 langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
+NOUVEAU GUIDE = un dossier outils/<dossier>/ avec un fichier par langue de LANGUES (fr.py, en.py... : TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
+mêmes blocs dans toutes les langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
 Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
 ('img', fichier de yopd/guides/img/, légende), et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
@@ -23,13 +22,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 SITE = 'https://zinzin66.github.io/Yop2d-web/'
-LANGUES = ['fr', 'en', 'pt', 'ru', 'zh', 'ja']   # langues des guides (YopD en a 13 depuis l'essai 228 : noms.json n'est fait que pour celles-ci)
-# la page d'accueil de YopD est dans les 12 langues du site (21/12/2026, décision de l'utilisateur) ; ses liens vers les guides
-# vont vers l'anglais quand le guide n'existe pas dans la langue
-LANGUES_ACCUEIL = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ar', 'fa', 'id']
+LANGUES = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'id', 'tr', 'zh', 'ja', 'ar', 'fa']   # langues des guides = celles de YopD
+# la page d'accueil de YopD : les 12 langues du site (21/12/2026, décision de l'utilisateur) + le turc (22/12/2026)
+LANGUES_ACCUEIL = LANGUES
+SANS_YOP2D = ('tr',)   # langues que l'accueil de Yop2D n'a pas : « ← Yop2D » va vers l'anglais
 RTL = ('ar', 'fa')
 NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deutsch', 'it': 'Italiano', 'pt': 'Português',
-                'ru': 'Русский', 'zh': '中文', 'ja': '日本語', 'ar': 'العربية', 'fa': 'فارسی', 'id': 'Bahasa Indonesia'}
+                'ru': 'Русский', 'zh': '中文', 'ja': '日本語', 'ar': 'العربية', 'fa': 'فارسی', 'id': 'Bahasa Indonesia', 'tr': 'Türkçe'}
 
 # (nom de la page, dossier des textes) : l'ordre du menu « Aides »
 GUIDES = [
@@ -85,6 +84,8 @@ html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
 html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
 html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 @media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }'''
 
@@ -177,7 +178,7 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
         cible = relatif(ici, page_guide(guide, langue_guides(langue)))
         classe = ' class="ici" aria-current="page"' if guide == actuel else ''
         liens.append('<a href="%s"%s>%s</a>' % (cible, classe, html.escape(getattr(t, 'MENU', t.TITRE))))
-    accueil_yop2d = haut + ('index.html' if langue == 'en' else langue + '/index.html')
+    accueil_yop2d = haut + ('index.html' if langue == 'en' or langue in SANS_YOP2D else langue + '/index.html')
     s += ['<nav class="yopd-barre" aria-label="YopD">',
           '<a class="marque" href="%s"><img src="%s" alt="YopD" width="90" height="30"></a>'
           % (relatif(ici, page_accueil(langue)), relatif(ici, 'yopd/logo_yopd.png')),

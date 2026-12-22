@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear un nodo con un script | YopD</title>
+<meta name="description" content="En YopD, convierte un pequeño script Lua en un nodo: escríbelo, compruébalo, encuéntralo en el menú «+» y únelo a los demás nodos.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<meta property="og:title" content="Crear un nodo con un script | YopD">
+<meta property="og:description" content="En YopD, convierte un pequeño script Lua en un nodo: escríbelo, compruébalo, encuéntralo en el menú «+» y únelo a los demás nodos.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ayuda ▾</summary><div class="liste">
+<a href="scripts.html">Los scripts en YopD</a>
+<a href="noeud-script.html" class="ici" aria-current="page">Crear un nodo con un script</a>
+<a href="novel.html">El modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="langue.html">Elegir el idioma</a>
+</div></details>
+<a class="retour" href="../../../es/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Crear un nodo con un script</h1>
+<p>Guía · paso a paso, con capturas</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para YopD, a partir de la versión de prueba 199. Las capturas están en francés.</p>
+<h2 id="but">Lo que vamos a hacer</h2>
+<p>Escribimos un pequeño script que cura al héroe y luego lo usamos como cualquier otro nodo: el nodo <strong>Soigner</strong> (curar), con un campo y dos salidas. Una vez escrito, cualquiera puede ponerlo sin ver nunca el script.</p>
+<p class="tip">💡 Antes de empezar: crea una variable del juego llamada <code>sante</code> (salud), que valga 50 al principio (página Nodos, botón Variables y luego + Variable). El script la utiliza.</p>
+<h2 id="ouvrir">1. Abrir la carpeta de los scripts</h2>
+<div class="method"><ol><li>Toca Herramientas y luego Scripts....</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="El menú Herramientas abierto en Scripts..." loading="lazy"><figcaption>El menú Herramientas abierto en Scripts...</figcaption></figure>
+<p>La ventana Assets se abre en la carpeta Scripts. Estará vacía mientras no haya ningún script escrito.</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="La carpeta Scripts, con la fila de botones arriba" loading="lazy"><figcaption>La carpeta Scripts, con la fila de botones arriba</figcaption></figure>
+<h2 id="ecrire">2. Escribir el script</h2>
+<div class="method"><ol><li>Toca <strong>Crear</strong>, escribe el nombre del script y confirma: aparece en la lista. (Antes de la versión de prueba 219, se llama simplemente «Script»).</li><li>Toca <strong>Editar</strong>: se abre la ventana de escritura, con el teclado.</li><li>Bórralo todo y escribe (o pega) el script de abajo.</li><li>Toca <strong>Guardar</strong>.</li></ol></div>
+<p class="tip">💡 En la ventana de escritura, las teclas ↶ y ↷ deshacen y rehacen lo último que escribiste, y ↻ gira la pantalla para escribir en vertical (a partir de la versión de prueba 219).</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>Las tres primeras líneas forman el <strong>encabezado</strong>. Es lo que convierte el script en un nodo:</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>: el nombre del nodo en el menú «+».</li><li><code>-- input: quantite = 10</code>: un <strong>campo</strong> en la tarjeta, que vale 10 al principio. En el script es la variable <code>quantite</code> (cantidad).</li><li><code>-- outputs: soigne, deja_plein</code>: dos <strong>salidas</strong> con nombre (curado, ya lleno). El script elige por cuál se sigue con <code>return "soigne"</code> o <code>return "deja_plein"</code>.</li></ul></div>
+<h2 id="verifier">3. Comprobar</h2>
+<p>Toca el script en la lista. La línea de abajo dice lo que ha entendido YopD: «Nodo «Soigner» · 1 campo(s) · 2 salida(s) · menú «+» de los nodos». Si hay un error, dice cuál es y en qué línea está.</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="YopD reconoce el script como un nodo: 1 campo, 2 salidas" loading="lazy"><figcaption>YopD reconoce el script como un nodo: 1 campo, 2 salidas</figcaption></figure>
+<p class="tip">💡 El nombre del nodo sale de la línea <code>-- node:</code>, no del nombre del archivo. Aun así, puedes darle un nombre claro al archivo con Renombrar.</p>
+<h2 id="trouver">4. Encontrar el nodo</h2>
+<div class="method"><ol><li>Abre la página <strong>Nodos</strong> y toca el botón <strong>+</strong>.</li><li>En Buscar:, escribe «soi». Tu nodo también está en la familia Juego y escenas.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="La búsqueda «soi»: dos nodos «Soigner»" loading="lazy"><figcaption>La búsqueda «soi»: dos nodos «Soigner»</figcaption></figure>
+<p class="tip attention">⚠️ ¡En la captura hay <strong>dos</strong> nodos «Soigner»! En la lista, el <strong>verde</strong> es tu script. El <strong>azul</strong> es un nodo que ya viene con YopD (en español se llama «Curar», con los campos Puntos y Máximo). Elige el verde. Para no confundirte, ponles a tus nodos un nombre que no exista ya en YopD.</p>
+<p>En la tarjeta ya puesta: el primer menú elige el objeto (en el script se llama <code>self</code>) y después viene el campo <strong>quantite</strong>. A la derecha, tres salidas: <strong>soigne</strong>, <strong>deja_plein</strong> y <strong>después</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="Tu tarjeta «Soigner»: el campo quantite y las salidas soigne, deja_plein, después" loading="lazy"><figcaption>Tu tarjeta «Soigner»: el campo quantite y las salidas soigne, deja_plein, después</figcaption></figure>
+<h2 id="relier">5. Unirlo a otros nodos</h2>
+<div class="method"><ol><li>Pon el nodo <strong>Al empezar</strong> y únelo a <strong>Soigner</strong>.</li><li>Une la salida <strong>soigne</strong> a un nodo <strong>Mostrar texto</strong> que escriba: «¡Curado! Salud: {sante}».</li><li>Une la salida <strong>deja_plein</strong> a otro nodo <strong>Mostrar texto</strong> que escriba: «Ya estás en plena forma».</li><li>Toca <strong>▶  Jugar</strong>: la salud pasa de 50 a 60, y el mensaje lo dice.</li></ol></div>
+<p class="tip">💡 Cambia el campo <strong>quantite</strong> de la tarjeta (por ejemplo, 60): la salud sube hasta 100 como máximo, y la vez siguiente se sigue por la salida <strong>deja_plein</strong>.</p>
+<h2 id="cases">6. Campos con menú</h2>
+<p class="tip">💡 A partir de la versión de prueba 219.</p>
+<p>Un campo no tiene por qué ser un número que se escribe. Lo que pones después del <code>=</code> decide lo que muestra la tarjeta:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: un <strong>menú con los objetos</strong> de la escena. El script recibe el propio objeto: <code>cible.x</code>, <code>cible:hide()</code>… (o <code>nil</code> si no se elige nada).</li><li><code>-- input: actif = yes</code> (o <code>no</code>): un menú <strong>Sí / No</strong>. El script recibe <code>true</code> o <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: una <strong>lista de opciones</strong>. El script recibe el texto elegido.</li><li><code>-- input: compteur = variable</code>: el <strong>menú de las variables</strong>. El script recibe el nombre de la variable: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 Un nodo verde conectado al campo siempre tiene prioridad sobre el menú.</p>
+<h2 id="regles">Las reglas que hay que recordar</h2>
+<div class="method"><ul><li><strong>4 campos como máximo</strong> (cuatro líneas <code>-- input:</code>; 2 antes de la versión de prueba 220). Un campo acepta un número o una fórmula; los dos primeros aceptan también un nodo verde.</li><li><strong>2 salidas como máximo</strong>, además de «después».</li><li>Sin la línea <code>-- outputs:</code>, el nodo tiene una sola salida, como una acción normal.</li><li>Si el script no devuelve nada (sin <code>return</code>), solo se sigue por «después».</li><li>Si cambias el encabezado más tarde, las tarjetas ya puestas se actualizan solas (a partir de la versión de prueba 219; antes hay que eliminar la tarjeta y volver a ponerla).</li><li>Si el script usa una variable que no existe (aquí, <code>sante</code>), un aviso dice qué línea da problemas y el juego continúa.</li></ul></div>
+<h2 id="plus">Para ir más lejos</h2>
+<p>Un script también puede <strong>dar un valor</strong> sin encabezado de nodo: pon el nodo verde <strong>Valor de un script</strong> y elige el script; su valor es lo que el script devuelve con <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>Todas las órdenes que entiende un script están en la guía <a href="scripts.html">Los scripts en YopD</a>.</p>
+</main>
+<footer>YopD · crear un nodo con un script</footer>
+</body>
+</html>
