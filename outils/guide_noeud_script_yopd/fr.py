@@ -75,7 +75,7 @@ BLOCS = [
 
  ('h2', "Les règles à retenir", 'regles'),
  ('ul', [
-  "**2 cases au plus** (deux lignes `-- input:`). Une case accepte un nombre, une formule ou un nœud vert.",
+  "**4 cases au plus** (quatre lignes `-- input:` ; 2 avant l'essai 220). Une case accepte un nombre ou une formule ; les deux premières acceptent aussi un nœud vert.",
   "**2 sorties au plus**, en plus de « {N:ensuite} ».",
   "Sans la ligne `-- outputs:`, le nœud n'a qu'une sortie, comme une action ordinaire.",
   "Si le script ne rend rien (pas de `return`), seule « {N:ensuite} » part.",

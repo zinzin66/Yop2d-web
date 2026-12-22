@@ -74,7 +74,7 @@ BLOCS = [
 
  ('h2', "Regras para lembrar", 'regles'),
  ('ul', [
-  "**2 caixas no máximo** (duas linhas `-- input:`). Uma caixa aceita um número, uma fórmula ou um nó verde.",
+  "**4 caixas no máximo** (quatro linhas `-- input:`; 2 antes do teste 220). Uma caixa aceita um número ou uma fórmula; as duas primeiras também aceitam um nó verde.",
   "**2 saídas no máximo**, além de “{N:ensuite}”.",
   "Sem a linha `-- outputs:`, o nó tem uma só saída, como uma ação comum.",
   "Se o script não devolver nada (sem `return`), só “{N:ensuite}” parte.",

@@ -140,7 +140,7 @@ show()</code></pre>
     end
 end</code></pre>
 <p class="tip">💡 O joystick e os botões aparecem sozinhos na tela assim que um script os usa.</p>
-<p>A partir do teste 219, um script também sabe <strong>qual objeto está sob o dedo</strong>: <code>self.touched</code> diz se o dedo está no objeto, <code>touched_object</code> dá o objeto tocado (ou <code>nil</code> se não houver) e <code>object_at(x, y)</code> dá o objeto que está num lugar. As mesmas palavras funcionam nas fórmulas, e existem os nós <strong>Se o dedo está no objeto</strong> e <strong>Objeto sob o dedo</strong>.</p>
+<p>A partir do teste 219, um script também sabe <strong>qual objeto está sob o dedo</strong>: <code>self.touched</code> diz se o dedo está no objeto, <code>touched_object</code> dá o objeto tocado (ou <code>nil</code> se não houver) e <code>object_at(x, y)</code> dá o objeto que está num lugar. As mesmas palavras funcionam nas fórmulas, e existem os nós <strong>Se o dedo está no objeto</strong> e <strong>Objeto sob o dedo</strong>. A partir do teste 220, um script colocado num objeto também pode ter uma função <code>on_tap()</code>: ela corre uma vez, no momento em que o dedo pousa nesse objeto.</p>
 <pre><code>function update(dt)
     if self.touched then
         self.size = 1.3
@@ -167,7 +167,7 @@ self:push(90, 5)</code></pre>
 if sante &gt;= 100 then return "deja_plein" end
 sante = math.min(100, sante + quantite)
 return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code>: o nome do nó.</li><li><code>-- input: quantite = 10</code>: um <strong>campo</strong> no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Dois campos no máximo.</li><li><code>-- outputs: soigne, deja_plein</code>: duas <strong>saídas</strong> com nome. O script escolhe com <code>return "soigne"</code>. Duas saídas no máximo, além de “depois”.</li></ul></div>
+<div class="method"><ul><li><code>-- node: Soigner</code>: o nome do nó.</li><li><code>-- input: quantite = 10</code>: um <strong>campo</strong> no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Quatro campos no máximo (dois antes do teste 220).</li><li><code>-- outputs: soigne, deja_plein</code>: duas <strong>saídas</strong> com nome. O script escolhe com <code>return "soigne"</code>. Duas saídas no máximo, além de “depois”.</li></ul></div>
 <p>Um script também pode <strong>devolver um valor</strong> a um nó verde. Coloque o nó verde <strong>Valor de um script</strong>, escolha o script: o seu valor é o que o script devolve com <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -185,6 +185,7 @@ return n * 2</code></pre>
 <tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>Se… senão</td></tr>
 <tr><td><code>for i = 1, 10 do ... end</code></td><td>Repetir 10 vezes</td></tr>
 <tr><td><code>function update(dt) ... end</code></td><td>A cada quadro</td></tr>
+<tr><td><code>function on_tap() ... end</code></td><td>Quando tocam no objeto (teste 220)</td></tr>
 <tr><td><code>wait(1.5)</code></td><td>Esperar 1,5 segundo, depois continuar</td></tr>
 <tr><td><code>stop()</code></td><td>Parar este script</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>Um número ao acaso de 1 a 6</td></tr>

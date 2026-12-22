@@ -56,7 +56,7 @@ BLOCS = [
  ('code', 'manette'),
  ('tip', "Le joystick et les boutons apparaissent tout seuls à l'écran dès qu'un script s'en sert."),
 
- ('p', "À partir de l'essai 219, un script sait aussi **quel objet est sous le doigt** : `self.touched` dit si le doigt est sur l'objet, `touched_object` donne l'objet touché (ou `nil` s'il n'y en a pas) et `object_at(x, y)` donne l'objet qui se trouve à un endroit. Les mêmes mots marchent dans les formules, et il existe les nœuds **{N:Si le doigt est sur l'objet}** et **{N:Objet sous le doigt}**."),
+ ('p', "À partir de l'essai 219, un script sait aussi **quel objet est sous le doigt** : `self.touched` dit si le doigt est sur l'objet, `touched_object` donne l'objet touché (ou `nil` s'il n'y en a pas) et `object_at(x, y)` donne l'objet qui se trouve à un endroit. Les mêmes mots marchent dans les formules, et il existe les nœuds **{N:Si le doigt est sur l'objet}** et **{N:Objet sous le doigt}**. À partir de l'essai 220, un script posé sur un objet peut aussi avoir une fonction `on_tap()` : elle part une fois, au moment où le doigt se pose sur cet objet."),
  ('code', 'doigt'),
 
  ('h2', "8. La caméra, sauter, pousser", 'camera'),
@@ -68,7 +68,7 @@ BLOCS = [
  ('code', 'noeud'),
  ('ul', [
   "`-- node: Soigner` : le nom du nœud.",
-  "`-- input: quantite = 10` : une **case** sur la carte, avec sa valeur de départ. Dans le script, c'est une variable de ce nom. Deux cases au plus.",
+  "`-- input: quantite = 10` : une **case** sur la carte, avec sa valeur de départ. Dans le script, c'est une variable de ce nom. Quatre cases au plus (deux avant l'essai 220).",
   "`-- outputs: soigne, deja_plein` : deux **sorties** nommées. Le script choisit avec `return \"soigne\"`. Deux sorties au plus, en plus de « {N:ensuite} ».",
  ]),
  ('p', "Un script peut aussi **rendre une valeur** à un nœud vert. Pose le nœud vert **{N:Valeur d'un script}**, choisis le script : sa valeur est ce que le script rend avec `return`."),
@@ -91,7 +91,7 @@ BLOCS = [
 ORDRES = {
  'bases': "Les bases", 'jeu': "Le jeu", 'objets': "Les objets", 'camera': "La caméra",
  'o_note': "Une note pour soi : YopD ne la lit pas", 'o_local': "Une variable du script seulement", 'o_var': "Une variable du jeu ou de la scène",
- 'o_get': "Pareil, par son nom (espaces, accents)", 'o_if': "Si… sinon", 'o_for': "Répéter 10 fois", 'o_update': "À chaque image",
+ 'o_get': "Pareil, par son nom (espaces, accents)", 'o_if': "Si… sinon", 'o_for': "Répéter 10 fois", 'o_tap': "Quand on touche l'objet (essai 220)", 'o_update': "À chaque image",
  'o_wait': "Attendre 1,5 seconde, puis la suite", 'o_stop': "Arrêter ce script", 'o_random': "Un nombre au hasard de 1 à 6",
  'o_time': "Les secondes de jeu", 'o_calc': "Une formule de YopD", 'o_joy': "Le joystick, de −1 à 1", 'o_touch': "La place du doigt ; est-il posé ?", 'o_touched_object': "L'objet sous le doigt ; l'objet à cet endroit (essai 219)",
  'o_tilt': "L'appareil penché", 'o_button': "Ce bouton du jeu est-il tenu ?",

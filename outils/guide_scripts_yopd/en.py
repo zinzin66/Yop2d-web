@@ -56,7 +56,7 @@ BLOCS = [
  ('code', 'manette'),
  ('tip', "The joystick and the buttons show up on screen by themselves as soon as a script uses them."),
 
- ('p', "From test build 219, a script also knows **which object is under the finger**: `self.touched` says whether the finger is on the object, `touched_object` gives the touched object (or `nil` if there is none) and `object_at(x, y)` gives the object found at a place. The same words work in formulas, and there are the nodes **{N:Si le doigt est sur l'objet}** and **{N:Objet sous le doigt}**."),
+ ('p', "From test build 219, a script also knows **which object is under the finger**: `self.touched` says whether the finger is on the object, `touched_object` gives the touched object (or `nil` if there is none) and `object_at(x, y)` gives the object found at a place. The same words work in formulas, and there are the nodes **{N:Si le doigt est sur l'objet}** and **{N:Objet sous le doigt}**. From test build 220, a script running on an object can also have an `on_tap()` function: it runs once, at the moment the finger lands on that object."),
  ('code', 'doigt'),
 
  ('h2', "8. Camera, jumping, pushing", 'camera'),
@@ -68,7 +68,7 @@ BLOCS = [
  ('code', 'noeud'),
  ('ul', [
   "`-- node: Soigner`: the name of the node.",
-  "`-- input: quantite = 10`: a **field** on the card, with its starting value. In the script, it is a variable of that name. Two fields at most.",
+  "`-- input: quantite = 10`: a **field** on the card, with its starting value. In the script, it is a variable of that name. Four fields at most (two before test build 220).",
   "`-- outputs: soigne, deja_plein`: two named **outputs**. The script chooses with `return \"soigne\"`. Two outputs at most, besides “{N:ensuite}”.",
  ]),
  ('p', "A script can also **give a value** to a green node. Place the green node **{N:Valeur d'un script}**, pick the script: its value is what the script returns with `return`."),
@@ -91,7 +91,7 @@ BLOCS = [
 ORDRES = {
  'bases': "The basics", 'jeu': "The game", 'objets': "Objects", 'camera': "The camera",
  'o_note': "A note for yourself: YopD does not read it", 'o_local': "A variable of the script only", 'o_var': "A game or scene variable",
- 'o_get': "The same, by its name (spaces, accents)", 'o_if': "If… else", 'o_for': "Repeat 10 times", 'o_update': "Every frame",
+ 'o_get': "The same, by its name (spaces, accents)", 'o_if': "If… else", 'o_for': "Repeat 10 times", 'o_tap': 'When the object is tapped (build 220)', 'o_update': "Every frame",
  'o_wait': "Wait 1.5 seconds, then go on", 'o_stop': "Stop this script", 'o_random': "A random number from 1 to 6",
  'o_time': "Seconds of play", 'o_calc': "A YopD formula", 'o_joy': "The joystick, from −1 to 1", 'o_touch': "Where the finger is; is it down?", 'o_touched_object': "The object under the finger; the object at this place (test build 219)",
  'o_tilt': "The tilted device", 'o_button': "Is this game button held?",

@@ -74,7 +74,7 @@ BLOCS = [
 
  ('h2', "Rules to remember", 'regles'),
  ('ul', [
-  "**2 boxes at most** (two `-- input:` lines). A box accepts a number, a formula or a green node.",
+  "**4 boxes at most** (four `-- input:` lines; 2 before test build 220). A box accepts a number or a formula; the first two also accept a green node.",
   "**2 outputs at most**, plus “{N:ensuite}”.",
   "Without the `-- outputs:` line, the node has a single output, like an ordinary action.",
   "If the script returns nothing (no `return`), only “{N:ensuite}” fires.",
