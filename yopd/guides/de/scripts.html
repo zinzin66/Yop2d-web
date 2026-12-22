@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skripte in YopD | YopD</title>
+<meta name="description" content="Kleine Skripte in YopD schreiben: ein Skript erstellen, es mit einem Knoten starten, Variablen, Objekte, Joystick, Kamera, und wie aus einem Skript ein Knoten wird.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scripts.html">
+<meta property="og:title" content="Skripte in YopD | YopD">
+<meta property="og:description" content="Kleine Skripte in YopD schreiben: ein Skript erstellen, es mit einem Knoten starten, Variablen, Objekte, Joystick, Kamera, und wie aus einem Skript ein Knoten wird.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/scripts.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scripts.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scripts.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scripts.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scripts.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/scripts.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/scripts.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scripts.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../de/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Hilfe ▾</summary><div class="liste">
+<a href="scripts.html" class="ici" aria-current="page">Skripte in YopD</a>
+<a href="noeud-script.html">Einen Knoten mit einem Skript erstellen</a>
+<a href="novel.html">Der Novel-Modus</a>
+<a href="portrait.html">Animiertes Porträt</a>
+<a href="langue.html">Die Sprache wählen</a>
+</div></details>
+<a class="retour" href="../../../de/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Skripte in YopD</h1>
+<p>Anleitung · mehr als Knoten</p>
+<p class="langues" dir="ltr"><a href="../scripts.html" hreflang="fr">Français</a> · <a href="../en/scripts.html" hreflang="en">English</a> · <a href="../es/scripts.html" hreflang="es">Español</a> · <strong>Deutsch</strong> · <a href="../it/scripts.html" hreflang="it">Italiano</a> · <a href="../pt/scripts.html" hreflang="pt">Português</a> · <a href="../ru/scripts.html" hreflang="ru">Русский</a> · <a href="../id/scripts.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/scripts.html" hreflang="tr">Türkçe</a> · <a href="../zh/scripts.html" hreflang="zh">中文</a> · <a href="../ja/scripts.html" hreflang="ja">日本語</a> · <a href="../ar/scripts.html" hreflang="ar">العربية</a> · <a href="../fa/scripts.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Für YopD ab Testversion 202. Skripte sind freiwillig: Du kannst ganz YopD benutzen, ohne eine einzige Zeile zu schreiben.</p>
+<h2 id="quoi">Was ist ein Skript?</h2>
+<p>Ein Skript ist ein kurzer Text, der YopD Zeile für Zeile Befehle gibt. Es macht dieselbe Arbeit wie Knoten, aber mit ein paar Zeilen statt vielen Karten. Die Befehle schreibt man in allen Sprachen <strong>auf Englisch</strong>, genau so, wie sie sind.</p>
+<p>Skripte und Knoten arbeiten <strong>zusammen</strong>: Ein Knoten startet ein Skript, das Skript liest und ändert dieselben Variablen wie die Knoten, und ein Skript kann sogar selbst zu einem Knoten werden, den jeder platzieren kann, ohne den Text zu sehen.</p>
+<p class="tip">💡 Du musst nicht alles lernen: In YopD zeigt Werkzeuge → Skripte (Hilfe)... die Liste aller Befehle, jeweils mit einer kurzen Erklärung.</p>
+<h2 id="creer">1. Dein erstes Skript erstellen</h2>
+<div class="method"><ol><li>Tippe auf Werkzeuge → Skripte...: Das Fenster Assets öffnet sich beim Ordner <strong>Skripte</strong>.</li><li>Tippe auf <strong>Erstellen</strong>: Ein Beispielskript erscheint in der Liste.</li><li>Tippe auf <strong>Bearbeiten</strong>: Das Schreibfenster öffnet sich, mit der Tastatur. Über der Tastatur findest du eine Reihe mit nützlichen Zeichen ( ) " = + − …</li><li>Lösche das Beispiel, schreibe die Zeile hier unten und tippe dann auf <strong>Speichern</strong>.</li></ol></div>
+<pre><code>message("Bonjour !")</code></pre>
+<p>Wenn du in der Liste auf ein Skript tippst, liest YopD es noch einmal: Es sagt dir, dass das Skript richtig geschrieben ist, oder zeigt den Fehler und die Nummer der Zeile.</p>
+<h2 id="debout">Im Hochformat schreiben, auf dem Handy</h2>
+<p>Das Schreibfenster hat oben 3 Tasten: <strong>↶</strong> macht die letzte Eingabe rückgängig, <strong>↷</strong> stellt sie wieder her, und <strong>↻</strong> dreht den Bildschirm, damit du <strong>im Hochformat</strong> schreiben kannst (ab Testversion 219). Im Hochformat ist der Bildschirm höher: Du siehst mehr Zeilen und die Tastatur stört weniger, das ist auf dem Handy viel bequemer. Wenn du das Fenster schließt, dreht sich der Bildschirm von selbst zurück ins Querformat.</p>
+<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/uVZj8gs9XNE" title="Das Video: mit der Taste ↻ ein Skript im Hochformat schreiben" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>Das Video: mit der Taste ↻ ein Skript im Hochformat schreiben</figcaption></figure>
+<figure class="capture"><img src="../img/scripts_ecrire_couche.jpg" alt="Das Schreibfenster im Querformat, mit ↶ ↷ ↻ oben (Bildschirmfoto auf Französisch)" loading="lazy"><figcaption>Das Schreibfenster im Querformat, mit ↶ ↷ ↻ oben (Bildschirmfoto auf Französisch)</figcaption></figure>
+<figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="Dasselbe Skript nach ↻: Der Bildschirm ist im Hochformat" loading="lazy"><figcaption>Dasselbe Skript nach ↻: Der Bildschirm ist im Hochformat</figcaption></figure>
+<p class="tip">💡 Mit <strong>Schließen</strong> verlierst du deine Arbeit nie aus Versehen: Wurde der Text geändert, fragt YopD vor dem Schließen „Ohne Speichern schließen?“.</p>
+<h2 id="lancer">2. Es mit einem Knoten starten</h2>
+<div class="method"><ol><li>Öffne die Seite <strong>Knoten</strong>.</li><li>Platziere den Knoten <strong>Beim Start</strong>, dann den Knoten <strong>Skript starten</strong> (Gruppe Spiel und Szenen), und verbinde sie.</li><li>Auf der Karte wählt das <strong>erste Menü</strong> ein Objekt und das <strong>zweite</strong> das Skript.</li><li>Starte das Spiel: Der Hinweis „Bonjour !“ (Hallo!) erscheint.</li></ol></div>
+<p class="tip">💡 Das Objekt aus dem ersten Menü heißt im Skript <strong><code>self</code></strong>. Es ist „das Objekt, mit dem das Skript arbeitet“.</p>
+<h2 id="variables">3. Variablen</h2>
+<p>Eine Variable des Spiels oder der Szene schreibt man <strong>mit ihrem Namen</strong>, wie in den Knoten. Ändert das Skript sie, sehen Texte wie „Punkte: {score}“ und die Knoten das sofort. Das Wort <code>local</code> erstellt eine Variable, die es nur im Skript gibt.</p>
+<pre><code>score = score + 1
+
+local bonus = 5
+score = score + bonus</code></pre>
+<p>Enthält der Name ein Leerzeichen oder einen Umlaut, benutze <code>get("my name")</code> und <code>set("my name", 5)</code>.</p>
+<h2 id="objets">4. Objekte</h2>
+<p><code>self</code> ist das Objekt des Knotens. <code>object("Porte")</code> findet ein Objekt über seinen Namen (hier „Porte“, Tür), und <code>objects("ennemi")</code> liefert alle Objekte mit diesem Tag (hier „ennemi“, Gegner). Nach einem Punkt liest oder änderst du, was du willst: Position, Winkel, Größe, sichtbar, Text…</p>
+<pre><code>self.x = self.x + 1
+self.angle = 45
+self.size = 2
+
+local porte = object("Porte")
+porte.visible = false
+
+for i, e in ipairs(objects("ennemi")) do
+    e:destroy()
+end</code></pre>
+<p>Positionen und Größen sind in <strong>Metern</strong>, wie in den Knoten (100 Pixel eines Bilds = 1 Meter).</p>
+<h2 id="dure">5. Ein kurzes Skript oder eins, das weiterläuft</h2>
+<p>Ein gewöhnliches Skript erledigt seine Arbeit <strong>auf einmal</strong>, dann ist es fertig. Soll etwas <strong>in jedem Bild</strong> passieren (drehen, vorwärtsgehen, überwachen), schreibe eine Funktion namens <code>update</code>. YopD ruft sie immer wieder auf; <code>dt</code> ist die Zeit seit dem vorigen Bild.</p>
+<pre><code>function update(dt)
+    self.angle = self.angle + 180 * dt
+end</code></pre>
+<p>Ein Skript, das weiterläuft, stoppt mit dem Knoten <strong>Skript stoppen</strong>, mit dem Befehl <code>stop()</code> im Skript, wenn sein Objekt zerstört wird oder wenn die Szene wechselt.</p>
+<h2 id="attendre">6. Warten</h2>
+<p><code>wait(1)</code> lässt das Skript 1 Sekunde schlafen. Das Spiel selbst läuft weiter. Danach macht das Skript in der nächsten Zeile weiter: praktisch für einen Countdown oder eine kleine Inszenierung.</p>
+<pre><code>show("3")
+wait(1)
+show("2")
+wait(1)
+show("1")
+wait(1)
+show()</code></pre>
+<p class="tip attention">⚠️ <code>wait</code> funktioniert weder in <code>update</code> noch in einem grünen Knoten: YopD sagt es dir in einem Hinweis.</p>
+<h2 id="manette">7. Joystick, Finger und Tasten</h2>
+<p>Ein Skript liest den Joystick mit <code>joystick_x</code> und <code>joystick_y</code> (von −1 bis 1), den Finger mit <code>touch_x</code>, <code>touch_y</code> und <code>touching</code>, das geneigte Gerät mit <code>tilt_x</code> und <code>tilt_y</code>. <code>button("jump")</code> sagt, ob eine Spieltaste gedrückt ist: <code>"left"</code>, <code>"right"</code>, <code>"jump"</code> oder <code>"action"</code>.</p>
+<pre><code>function update(dt)
+    self.x = self.x + joystick_x * 5 * dt
+    self.y = self.y + joystick_y * 5 * dt
+    if button("action") then
+        sound(1)
+    end
+end</code></pre>
+<p class="tip">💡 Der Joystick und die Tasten erscheinen von selbst auf dem Bildschirm, sobald ein Skript sie benutzt.</p>
+<p>Ab Testversion 219 weiß ein Skript auch, <strong>welches Objekt unter dem Finger ist</strong>: <code>self.touched</code> sagt, ob der Finger auf dem Objekt ist, <code>touched_object</code> liefert das berührte Objekt (oder <code>nil</code>, wenn es keins gibt) und <code>object_at(x, y)</code> das Objekt an einer Stelle. Dieselben Wörter funktionieren in Formeln, und es gibt die Knoten <strong>Wenn Finger auf Objekt</strong> und <strong>Objekt unter dem Finger</strong>. Ab Testversion 220 kann ein Skript, das auf einem Objekt läuft, auch eine Funktion <code>on_tap()</code> haben: Sie läuft einmal, in dem Moment, in dem der Finger dieses Objekt berührt.</p>
+<pre><code>function update(dt)
+    if self.touched then
+        self.size = 1.3
+    else
+        self.size = 1
+    end
+
+    local o = touched_object
+    if o then show(o.name) end
+end</code></pre>
+<h2 id="camera">8. Kamera, Springen, Schieben</h2>
+<p>Mit <code>camera(self)</code> folgt die Kamera dem Objekt, <code>camera(0, 0)</code> setzt sie an eine Stelle, <code>camera()</code> lässt sie fest stehen. <code>zoom</code> und <code>shake</code> stellen den Zoom ein und lassen den Bildschirm wackeln. <code>self:jump(2)</code> lässt das Objekt springen und <code>self:push(90, 5)</code> schiebt es (Winkel, Kraft): Sie machen genau dasselbe wie die gleichnamigen Knoten.</p>
+<pre><code>camera(self)
+zoom(1.5)
+shake(0.4)
+
+self:jump(2)
+self:push(90, 5)</code></pre>
+<h2 id="noeud">9. Aus einem Skript wird ein Knoten</h2>
+<p>Beginnt ein Skript mit einem <strong>Kopf</strong>, erscheint es von selbst im Menü „+“ der Knoten, in Türkis. Ein Anfänger kann es dann wie jeden anderen Knoten platzieren, ohne den Text je zu sehen.</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<div class="method"><ul><li><code>-- node: Soigner</code>: der Name des Knotens (hier „heilen“).</li><li><code>-- input: quantite = 10</code>: ein <strong>Feld</strong> auf der Karte, mit seinem Startwert. Im Skript ist es eine Variable mit diesem Namen. Höchstens vier Felder (zwei vor Testversion 220).</li><li><code>-- outputs: soigne, deja_plein</code>: zwei benannte <strong>Ausgänge</strong>. Das Skript wählt mit <code>return "soigne"</code>. Höchstens zwei Ausgänge, dazu „danach“.</li></ul></div>
+<p>Ein Skript kann auch einem grünen Knoten <strong>einen Wert liefern</strong>. Platziere den grünen Knoten <strong>Wert eines Skripts</strong> und wähle das Skript: Sein Wert ist das, was das Skript mit <code>return</code> zurückgibt.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<h2 id="erreurs">10. Wenn es nicht klappt</h2>
+<div class="method"><ul><li>Ein Tippfehler macht das Spiel nie kaputt: Ein Hinweis sagt, <strong>welches Skript</strong>, <strong>welche Zeile</strong> und warum, dann läuft das Spiel weiter.</li><li>Ein Skript, das endlos läuft, stoppt YopD von selbst.</li><li><code>print(n)</code> schreibt während des Spiels einen Wert ins Protokoll des Fensters Variablen: praktisch, um zu verstehen, was passiert.</li><li>Ein Skript kommt nicht an die Dateien oder das Handy heran: Es steuert nur das Spiel.</li></ul></div>
+<h2 id="exemple">11. Ein vollständiges Beispiel</h2>
+<p>Öffne auf der Startseite von YopD im Tab <strong>Beispiele</strong> das Beispiel <strong>Blumenregen (Skripte)</strong>: ein ganzes kleines Spiel aus 3 Knoten und 2 Skripten, Zeile für Zeile erklärt. Öffne den Ordner Skripte der Assets, um sie zu lesen, und ändere dann eine Zahl, um zu sehen, was passiert.</p>
+<h2 id="ordres">Alle Befehle</h2>
+<table class="ordres"><tr><th>Was du schreibst</th><th>Was es macht</th></tr>
+<tr class="titre"><td colspan="2">Die Grundlagen</td></tr>
+<tr><td><code>-- note</code></td><td>Eine Notiz für dich: YopD liest sie nicht</td></tr>
+<tr><td><code>local n = 0</code></td><td>Eine Variable nur für das Skript</td></tr>
+<tr><td><code>score = score + 1</code></td><td>Eine Variable des Spiels oder der Szene</td></tr>
+<tr><td><code>get("score")  set("score", 5)</code></td><td>Dasselbe, über den Namen (Leerzeichen, Umlaute)</td></tr>
+<tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>Wenn… sonst</td></tr>
+<tr><td><code>for i = 1, 10 do ... end</code></td><td>10-mal wiederholen</td></tr>
+<tr><td><code>function update(dt) ... end</code></td><td>In jedem Bild</td></tr>
+<tr><td><code>function on_tap() ... end</code></td><td>Wenn das Objekt angetippt wird (Testversion 220)</td></tr>
+<tr><td><code>wait(1.5)</code></td><td>1,5 Sekunden warten, dann weiter</td></tr>
+<tr><td><code>stop()</code></td><td>Dieses Skript stoppen</td></tr>
+<tr><td><code>math.random(1, 6)</code></td><td>Eine Zufallszahl von 1 bis 6</td></tr>
+<tr><td><code>time()</code></td><td>Die Spielzeit in Sekunden</td></tr>
+<tr><td><code>calc("len(nom)")</code></td><td>Eine YopD-Formel</td></tr>
+<tr><td><code>joystick_x  joystick_y</code></td><td>Der Joystick, von −1 bis 1</td></tr>
+<tr><td><code>touch_x  touch_y  touching</code></td><td>Wo der Finger ist; berührt er den Bildschirm?</td></tr>
+<tr><td><code>touched_object  object_at(2, 3)</code></td><td>Das Objekt unter dem Finger; das Objekt an dieser Stelle (Testversion 219)</td></tr>
+<tr><td><code>tilt_x  tilt_y</code></td><td>Das geneigte Gerät</td></tr>
+<tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Ist diese Spieltaste gedrückt?</td></tr>
+<tr class="titre"><td colspan="2">Das Spiel</td></tr>
+<tr><td><code>message("Bravo", 2)</code></td><td>Ein Hinweis für 2 Sekunden</td></tr>
+<tr><td><code>show("Gagné !")  show()</code></td><td>Ein großer Text; ihn löschen</td></tr>
+<tr><td><code>print(n)</code></td><td>Ins Protokoll schreiben</td></tr>
+<tr><td><code>sound("saut")  sound(1)</code></td><td>Einen Ton abspielen (sein Name oder 1 bis 4)</td></tr>
+<tr><td><code>music("nom")  music()</code></td><td>Eine Musik abspielen; sie stoppen</td></tr>
+<tr><td><code>scene("Niveau 2")</code></td><td>Zu einer Szene gehen</td></tr>
+<tr><td><code>call("porte")</code></td><td>Löst das Ereignis „Wenn aufgerufen“ aus</td></tr>
+<tr><td><code>run("Mon nœud")</code></td><td>Startet einen von „Meine Knoten“</td></tr>
+<tr class="titre"><td colspan="2">Die Objekte</td></tr>
+<tr><td><code>self</code></td><td>Das im Knoten gewählte Objekt</td></tr>
+<tr><td><code>other</code></td><td>Das andere Objekt, nach einer Berührung</td></tr>
+<tr><td><code>object("Lutin")</code></td><td>Ein Objekt über seinen Namen</td></tr>
+<tr><td><code>objects("ennemi")  objects()</code></td><td>Alle Objekte mit einem Tag; alle Objekte</td></tr>
+<tr><td><code>create(self)</code></td><td>Eine Kopie des Objekts</td></tr>
+<tr><td><code>self.x  self.y  self.z</code></td><td>Seine Position</td></tr>
+<tr><td><code>self.width  self.height</code></td><td>Seine Breite, seine Höhe</td></tr>
+<tr><td><code>self.size  self.angle</code></td><td>Sein Maßstab (1 = normal), sein Winkel</td></tr>
+<tr><td><code>self.opacity  self.visible</code></td><td>Seine Deckkraft (0 bis 100); sichtbar oder nicht</td></tr>
+<tr><td><code>self.text  self.tag  self.name</code></td><td>Sein Text, sein Tag, sein Name</td></tr>
+<tr><td><code>self.life  self.vie</code></td><td>Sein Leben; eine Variable des Objekts</td></tr>
+<tr><td><code>self.speedx  self.speedy</code></td><td>Seine Geschwindigkeit</td></tr>
+<tr><td><code>self:touches(other)</code></td><td>Berühren sich diese beiden Objekte?</td></tr>
+<tr><td><code>self.touched</code></td><td>Ist der Finger darauf? (Testversion 219)</td></tr>
+<tr><td><code>self:push(90, 5)  self:jump(2)</code></td><td>Schieben (Winkel, Kraft); springen</td></tr>
+<tr><td><code>self:destroy()  self.exists</code></td><td>Es zerstören; gibt es das Objekt noch?</td></tr>
+<tr class="titre"><td colspan="2">Die Kamera</td></tr>
+<tr><td><code>camera(self)  camera(0, 0)  camera()</code></td><td>Die Kamera folgt dem Objekt; steht an einer Stelle; bleibt fest</td></tr>
+<tr><td><code>camera_x  camera_y</code></td><td>Wo die Kamera ist</td></tr>
+<tr><td><code>zoom(1.5)  shake(0.4)</code></td><td>Zoom; wackeln (Sekunden)</td></tr>
+</table>
+</main>
+<footer>YopD · Anleitung zu den Skripten</footer>
+</body>
+</html>

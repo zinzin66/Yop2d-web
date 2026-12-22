@@ -1,14 +1,14 @@
 """Guide « Choisir la langue de YopD », in English (same blocks as fr.py)."""
 TITRE = "Choosing the language of YopD"
 MENU = "Choosing the language"
-SOUS_TITRE = "Guide · 9 languages, with screenshots"
-DESCRIPTION = "YopD speaks 9 languages: French, English, Spanish, German, Italian, Portuguese, Russian, Indonesian and Turkish. Here is how to pick your language on first launch and how to change it later."
+SOUS_TITRE = "Guide · 13 languages, with screenshots"
+DESCRIPTION = "YopD speaks 13 languages: French, English, Spanish, German, Italian, Portuguese, Russian, Indonesian, Turkish, Arabic, Persian, Chinese and Japanese. Here is how to pick your language on first launch and how to change it later."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 216 (9 languages). The screenshots come from test build 217, in French."
+DEPUIS = "ℹ️ For YopD, from test build 228 (13 languages; 9 since test build 216). The screenshots come from test build 217, in French."
 PIED = "YopD · choosing the language"
 BLOCS = [
- ('h2', "The 9 languages of YopD", 'langues'),
- ('p', "All of YopD (buttons, menus, nodes, messages) exists in **9 languages**:"),
+ ('h2', "The 13 languages of YopD", 'langues'),
+ ('p', "All of YopD (buttons, menus, nodes, messages) exists in **13 languages**:"),
  ('ul', [
   "**Français** (French)",
   "**English**",
@@ -19,8 +19,12 @@ BLOCS = [
   "**Русский** (Russian)",
   "**Bahasa Indonesia** (Indonesian)",
   "**Türkçe** (Turkish)",
+  "**العربية** (Arabic)",
+  "**فارسی** (Persian)",
+  "**中文** (Chinese)",
+  "**日本語** (Japanese)",
  ]),
- ('tip', "More languages will come. Those written from right to left, such as Arabic and Persian, are planned for later."),
+ ('tip', "Arabic and Persian are written from right to left: the texts are aligned on the right, the buttons stay in the same place as in the other languages."),
 
  ('h2', "1. On first launch", 'premier'),
  ('p', "The very first time, YopD opens the **Language / Langue** window. Each language is written **in its own language**: you can spot yours without reading French."),
@@ -53,7 +57,7 @@ BLOCS = [
  ('ul', [
   "**{N:Taille}**: {N:Normale}, {N:Grande} or {N:Très grande}, to make the buttons and texts of YopD bigger.",
   "**{N:Statistiques anonymes}**: untick it if you do not want to send them.",
-  "**{N:Guides}**: opens the help pages of YopD (they are in French, English, Portuguese and Russian; other languages get English).",
+  "**{N:Guides}**: opens the help pages of YopD (they exist in the 13 languages).",
  ]),
 
  ('h2', "Going further", 'plus'),

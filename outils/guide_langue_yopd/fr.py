@@ -2,14 +2,14 @@
 Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopD} (traduit tout seul)."""
 TITRE = "Choisir la langue de YopD"
 MENU = "Choisir la langue"
-SOUS_TITRE = "Guide · 9 langues, avec des captures"
-DESCRIPTION = "YopD parle 9 langues : français, anglais, espagnol, allemand, italien, portugais, russe, indonésien et turc. Voici comment choisir sa langue au premier démarrage et comment en changer ensuite."
+SOUS_TITRE = "Guide · 13 langues, avec des captures"
+DESCRIPTION = "YopD parle 13 langues : français, anglais, espagnol, allemand, italien, portugais, russe, indonésien, turc, arabe, persan, chinois et japonais. Voici comment choisir sa langue au premier démarrage et comment en changer ensuite."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 216 (9 langues). Les captures viennent de l'essai 217, en français."
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 228 (13 langues ; 9 depuis l'essai 216). Les captures viennent de l'essai 217, en français."
 PIED = "YopD · choisir la langue"
 BLOCS = [
- ('h2', "Les 9 langues de YopD", 'langues'),
- ('p', "Tout YopD (les boutons, les menus, les nœuds, les messages) existe en **9 langues** :"),
+ ('h2', "Les 13 langues de YopD", 'langues'),
+ ('p', "Tout YopD (les boutons, les menus, les nœuds, les messages) existe en **13 langues** :"),
  ('ul', [
   "**Français**",
   "**English** (anglais)",
@@ -20,8 +20,12 @@ BLOCS = [
   "**Русский** (russe)",
   "**Bahasa Indonesia** (indonésien)",
   "**Türkçe** (turc)",
+  "**العربية** (arabe)",
+  "**فارسی** (persan)",
+  "**中文** (chinois)",
+  "**日本語** (japonais)",
  ]),
- ('tip', "D'autres langues arriveront. Celles qui s'écrivent de droite à gauche, comme l'arabe et le persan, sont prévues pour plus tard."),
+ ('tip', "L'arabe et le persan s'écrivent de droite à gauche : les textes sont rangés à droite, les boutons restent à la même place que dans les autres langues."),
 
  ('h2', "1. Au premier démarrage", 'premier'),
  ('p', "La toute première fois, YopD ouvre la fenêtre **Language / Langue**. Chaque langue y est écrite **dans sa propre langue** : on la reconnaît sans savoir lire le français."),
@@ -54,7 +58,7 @@ BLOCS = [
  ('ul', [
   "**{N:Taille}** : {N:Normale}, {N:Grande} ou {N:Très grande}, pour agrandir les boutons et les textes de YopD.",
   "**{N:Statistiques anonymes}** : à décocher si tu ne veux pas les envoyer.",
-  "**{N:Guides}** : ouvre les pages d'aide de YopD (elles sont en français, anglais, portugais et russe ; les autres langues voient l'anglais).",
+  "**{N:Guides}** : ouvre les pages d'aide de YopD (elles existent dans les 13 langues).",
  ]),
 
  ('h2', "Pour aller plus loin", 'plus'),

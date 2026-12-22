@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スクリプトでノードを作る | YopD</title>
+<meta name="description" content="YopDで、短いLuaスクリプトをノードにします：書いて、確かめて、「+」メニューで見つけて、ほかのノードとつなぎます。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<meta property="og:title" content="スクリプトでノードを作る | YopD">
+<meta property="og:description" content="YopDで、短いLuaスクリプトをノードにします：書いて、確かめて、「+」メニューで見つけて、ほかのノードとつなぎます。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html" class="ici" aria-current="page">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="langue.html">言語を選ぶ</a>
+</div></details>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>スクリプトでノードを作る</h1>
+<p>ガイド · 一歩ずつ、画面の写真つき</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopDのテスト版199以降が対象です。画面の写真はフランス語です。</p>
+<h2 id="but">これから作るもの</h2>
+<p>主人公を回復する短いスクリプトを書き、それをふつうのノードと同じように使います。できあがるのは、項目が1つ、出力が2つある<strong>Soigner</strong>（回復する）というノードです。一度書いてしまえば、だれでもスクリプトを見ずに置けます。</p>
+<p class="tip">💡 始める前に、<code>sante</code>（HPのこと）という名前のゲームの変数を作り、最初の値を50にしてください（ノードのページ、変数ボタン、次に+ 変数）。スクリプトがこの変数を使います。</p>
+<h2 id="ouvrir">1. スクリプトのフォルダーを開く</h2>
+<div class="method"><ol><li>ツールをタッチして、スクリプト...をタッチします。</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="ツールメニューのスクリプト..." loading="lazy"><figcaption>ツールメニューのスクリプト...</figcaption></figure>
+<p>Assetsのウィンドウがスクリプトフォルダーで開きます。スクリプトを書くまでは空です。</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="スクリプトフォルダー。上にボタンが並んでいます" loading="lazy"><figcaption>スクリプトフォルダー。上にボタンが並んでいます</figcaption></figure>
+<h2 id="ecrire">2. スクリプトを書く</h2>
+<div class="method"><ol><li><strong>作成</strong>をタッチし、スクリプトの名前を書いて決定すると、一覧に現れます。（テスト版219より前は、自動で「Script」という名前になります。）</li><li><strong>編集</strong>をタッチすると、書くためのウィンドウがキーボードといっしょに開きます。</li><li>中身を全部消して、下のスクリプトを書きます（貼り付けてもかまいません）。</li><li><strong>保存</strong>をタッチします。</li></ol></div>
+<p class="tip">💡 書くためのウィンドウでは、↶ と ↷ のキーで最後の入力を元に戻したりやり直したりでき、↻ で画面を回して縦向きで書けます（テスト版219から）。</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>最初の3行が<strong>見出し</strong>です。これがスクリプトをノードに変えます：</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>：「+」メニューに出るノードの名前です。</li><li><code>-- input: quantite = 10</code>：カードに出る<strong>項目</strong>で、最初の値は10です。スクリプトの中では <code>quantite</code>（量）という変数になります。</li><li><code>-- outputs: soigne, deja_plein</code>：名前のついた2つの<strong>出力</strong>です（回復した、もう満タン）。どちらに進むかは、スクリプトが <code>return "soigne"</code> か <code>return "deja_plein"</code> で選びます。</li></ul></div>
+<h2 id="verifier">3. 確かめる</h2>
+<p>一覧のスクリプトをタッチします。下の行に、YopDがどう理解したかが出ます：「ノード「Soigner」 · 項目 1個 · 出力 2個 · ノードの「+」メニュー」。間違いがあれば、どんな間違いで、どの行にあるかを教えてくれます。</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="スクリプトがノードとして認められました：項目1個、出力2個" loading="lazy"><figcaption>スクリプトがノードとして認められました：項目1個、出力2個</figcaption></figure>
+<p class="tip">💡 ノードの名前は、ファイルの名前ではなく <code>-- node:</code> の行で決まります。それでも、名前を変更でファイルにわかりやすい名前をつけられます。</p>
+<h2 id="trouver">4. ノードを見つける</h2>
+<div class="method"><ol><li><strong>ノード</strong>のページを開いて、<strong>+</strong> ボタンをタッチします。</li><li>検索：に「soi」と書きます。あなたのノードはゲームとシーンのグループにも入っています。</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="「soi」で検索：フランス語の画面では「Soigner」というノードが2つ出ます" loading="lazy"><figcaption>「soi」で検索：フランス語の画面では「Soigner」というノードが2つ出ます</figcaption></figure>
+<p class="tip attention">⚠️ 写真のフランス語の画面には、「Soigner」が<strong>2つ</strong>あります！一覧の<strong>緑</strong>のほうが、あなたのスクリプトです。<strong>青</strong>のほうは、YopDに最初からあるノードです（日本語の画面での名前は「回復」、項目は「ポイント」と「最大」）。緑のほうを選んでください。まぎらわしくならないように、自分のノードには、YopDにまだない名前をつけましょう。</p>
+<p>置いたカードでは、1つ目のメニューでオブジェクトを選びます（スクリプトの中では <code>self</code> と呼びます）。その次が<strong>quantite</strong>の項目です。右側には3つの出力があります：<strong>soigne</strong>、<strong>deja_plein</strong>、<strong>次に</strong>。</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="できあがった「Soigner」のカード：項目 quantite と、出力 soigne、deja_plein、次に" loading="lazy"><figcaption>できあがった「Soigner」のカード：項目 quantite と、出力 soigne、deja_plein、次に</figcaption></figure>
+<h2 id="relier">5. ほかのノードとつなぐ</h2>
+<div class="method"><ol><li><strong>開始時</strong>のノードを置いて、<strong>Soigner</strong>につなぎます。</li><li>出力<strong>soigne</strong>を<strong>テキストを表示</strong>のノードにつなぎ、「回復した！HP：{sante}」と書きます。</li><li>出力<strong>deja_plein</strong>を別の<strong>テキストを表示</strong>につなぎ、「もう元気いっぱい」と書きます。</li><li><strong>▶  再生</strong>をタッチします。HPが50から60になり、メッセージにもそう出ます。</li></ol></div>
+<p class="tip">💡 カードの項目<strong>quantite</strong>を変えてみてください（たとえば60）。HPは100までしか増えません。その次は、出力<strong>deja_plein</strong>のほうに進みます。</p>
+<h2 id="cases">6. メニューつきの項目</h2>
+<p class="tip">💡 テスト版219から使えます。</p>
+<p>項目は、数字を書くものだけではありません。<code>=</code> のあとに書くもので、カードに何が出るかが決まります：</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>：シーンの<strong>オブジェクトのメニュー</strong>です。スクリプトはオブジェクトそのものを受けとります：<code>cible.x</code>、<code>cible:hide()</code> など（何も選ばれていなければ <code>nil</code>）。</li><li><code>-- input: actif = yes</code>（または <code>no</code>）：<strong>はい / いいえ</strong>のメニューです。スクリプトは <code>true</code> か <code>false</code> を受けとります。</li><li><code>-- input: mode = lent | vite</code>：<strong>選択肢のリスト</strong>です（lent = おそい、vite = はやい）。スクリプトは選ばれたテキストを受けとります。</li><li><code>-- input: compteur = variable</code>：<strong>変数のメニュー</strong>です。スクリプトは変数の名前を受けとります：<code>get(compteur)</code>、<code>set(compteur, 5)</code>。</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 項目に緑のノードをつなぐと、いつもメニューより優先されます。</p>
+<h2 id="regles">覚えておきたいルール</h2>
+<div class="method"><ul><li><strong>項目は4つまで</strong>（<code>-- input:</code> の行が4つ。テスト版220より前は2つ）。項目には数字か式を入れられます。最初の2つには、緑のノードもつなげます。</li><li><strong>出力は2つまで</strong>。これとは別に「次に」があります。</li><li><code>-- outputs:</code> の行がなければ、ふつうのアクションと同じで、ノードの出力は1つだけです。</li><li>スクリプトが何も返さなければ（<code>return</code> がなければ）、「次に」にだけ進みます。</li><li>あとから見出しを変えると、もう置いてあるカードも自動で新しくなります（テスト版219から。それより前は、カードを削除して置き直してください）。</li><li>ない変数をスクリプトが使うと（ここでは <code>sante</code>）、どの行に問題があるかをお知らせが教えてくれて、ゲームはそのまま続きます。</li></ul></div>
+<h2 id="plus">もっと知りたい人へ</h2>
+<p>スクリプトは、ノードの見出しがなくても<strong>値を渡す</strong>ことができます。緑のノード<strong>スクリプトの値</strong>を置いて、スクリプトを選んでください。スクリプトが <code>return</code> で返したものが、その値になります。</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>スクリプトで使えるすべての命令は、ガイド<a href="scripts.html">YopDのスクリプト</a>にあります。</p>
+</main>
+<footer>YopD · スクリプトでノードを作る</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novelモード：カードで作るストーリー | YopD</title>
+<meta name="description" content="YopDでは、ビジュアルノベルを漫画のように作れます。カードの1枚1枚が本物のシーンです。カードをつなぎ、いつ次へ進むかを選び、ノードは使いたいときだけ足します。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/novel.html">
+<meta property="og:title" content="Novelモード：カードで作るストーリー | YopD">
+<meta property="og:description" content="YopDでは、ビジュアルノベルを漫画のように作れます。カードの1枚1枚が本物のシーンです。カードをつなぎ、いつ次へ進むかを選び、ノードは使いたいときだけ足します。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/novel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/novel.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/novel.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/novel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/novel.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/novel.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/novel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/novel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/novel.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/novel.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/novel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html" class="ici" aria-current="page">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="langue.html">言語を選ぶ</a>
+</div></details>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Novelモード：カードで作るストーリー</h1>
+<p>紹介 · 画面の写真つき</p>
+<p class="langues" dir="ltr"><a href="../novel.html" hreflang="fr">Français</a> · <a href="../en/novel.html" hreflang="en">English</a> · <a href="../es/novel.html" hreflang="es">Español</a> · <a href="../de/novel.html" hreflang="de">Deutsch</a> · <a href="../it/novel.html" hreflang="it">Italiano</a> · <a href="../pt/novel.html" hreflang="pt">Português</a> · <a href="../ru/novel.html" hreflang="ru">Русский</a> · <a href="../id/novel.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/novel.html" hreflang="tr">Türkçe</a> · <a href="../zh/novel.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/novel.html" hreflang="ar">العربية</a> · <a href="../fa/novel.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopDが対象です。画面の写真はテスト版206のもので、フランス語です。このページは少しずつ書き足していきます。</p>
+<h2 id="idee">漫画のように組み立てるストーリー</h2>
+<p><strong>Novel</strong>モードでは、ストーリーは1枚の<strong>マップ</strong>になります。カードの1枚1枚がシーンで、矢印がそれをつなぎます。ストーリーの全体が、道すじもエンディングも、ひと目でわかります。</p>
+<p>どのカードもYopDの<strong>本物のシーン</strong>です。背景、キャラクター、会話…そしてYopDでできることは何でも入れられます。選択肢といくつものエンディングがあるストーリーを、<strong>ノードを1つも使わずに</strong>作れます。ノードは、シーンをもっと生き生きさせたいときのためのものです。</p>
+<h2 id="creer">1. Novelのプロジェクトを作る</h2>
+<div class="method"><ol><li>YopDのホーム画面で、<strong>+ プロジェクトを作成...</strong>をタッチします。</li><li><strong>ゲームの名前</strong>を書きます。</li><li><strong>最初のシーン</strong>で、<strong>Novel</strong>を選びます。</li><li>画面の向きを選びます：<strong>横向き</strong>か<strong>縦向き</strong>。</li><li><strong>作成</strong>をタッチします。</li></ol></div>
+<figure class="capture"><img src="../img/novel_1.jpg" alt="新しいプロジェクトのウィンドウでNovelを選んだところ" loading="lazy"><figcaption>新しいプロジェクトのウィンドウでNovelを選んだところ</figcaption></figure>
+<p class="tip">💡 YopDは、<strong>タイトル画面</strong>（「最初」のシーン）と<strong>プレイヤーメニュー</strong>（セーブ、履歴、自動送りなど）を自動で用意します。どちらもふつうのシーンなので、好きなように変えられます。</p>
+<h2 id="carte">2. ストーリーのマップ</h2>
+<p>上にある<strong>ストーリー</strong>ボタンで、マップが開きます。どのカードにも、そのシーンの写真が出ます。</p>
+<figure class="capture"><img src="../img/novel_2.jpg" alt="マップ：タイトル画面、次に「La rencontre」（出会い）、次に「Lina et Tom」（リナとトム）。そこから2つのシーンに分かれます" loading="lazy"><figcaption>マップ：タイトル画面、次に「La rencontre」（出会い）、次に「Lina et Tom」（リナとトム）。そこから2つのシーンに分かれます</figcaption></figure>
+<div class="method"><ul><li>カードを<strong>タッチ</strong>すると選ばれ、<strong>もう一度タッチ</strong>すると開きます。</li><li>カードを<strong>ドラッグ</strong>すると動きます。何もないところをドラッグすると、マップの中を見て回れます。</li><li>左の<strong>シーン一覧</strong>パネル：+ 新規、開く、複製、名前を変更、最初（ゲームが始まるシーン）、テキストなしで複製（背景、キャラクター、矢印はコピーされますが、セリフはコピーされません）、削除。</li><li><strong>プレイヤーメニュー</strong>は離れたところに置かれています（「HUD」の札つき）。ストーリー全体の上に重なって表示されるので、つなぐ必要はありません。</li></ul></div>
+<h2 id="relier">3. カードをつなぐ</h2>
+<div class="method"><ol><li>カードの右にある小さな矢印 <strong>▶</strong> を、別のカードまで引っぱります。これで2つのシーンがつながります。</li><li>何もないところで矢印をはなすと、YopDが<strong>新しいシーン</strong>を作ります。もうつながっています。</li><li>同じカードから2本の矢印が出ると、<strong>選択肢</strong>になります。線がオレンジ色に変わります。</li></ol></div>
+<h2 id="scene">4. カードの中：本物のシーン</h2>
+<p>カードを開くと、背景とキャラクターのある、YopDのシーンが出てきます。下のバーには、物語を語るのに必要なものがそろっています：</p>
+<figure class="capture"><img src="../img/novel_4.jpg" alt="シーン「Dans la maison」（家の中）と下のバー" loading="lazy"><figcaption>シーン「Dans la maison」（家の中）と下のバー</figcaption></figure>
+<div class="method"><ul><li><strong>キャラクター</strong>：シーンにいる人。</li><li><strong>会話</strong>：セリフの表です（だれが話すか、テキスト、タッチで進むか数秒後に進むか）。</li><li><strong>続き</strong>：いつ、どのシーンへ進むか（下で説明します）。</li><li><strong>雰囲気</strong>、<strong>スタイル</strong>：シーンのムードと、テキストの見た目。</li><li><strong>タイマー</strong>：答えるまでの制限時間。</li><li><strong>入力欄</strong>：プレイヤーが文字を書きます（名前や暗号など）。</li><li><strong>言語</strong>：ストーリーをいくつもの言語で。</li></ul></div>
+<h2 id="suite">5. 「続き」のウィンドウ：いつ次のシーンへ進むか</h2>
+<p>マップの矢印はすべてここにも出てきて、行き先のシーンの名前がついています。それぞれの<strong>いつ：</strong>で、何をきっかけに進むかを決めます：</p>
+<figure class="capture"><img src="../img/novel_5.jpg" alt="次のシーンへ進む5つの方法" loading="lazy"><figcaption>次のシーンへ進む5つの方法</figcaption></figure>
+<div class="method"><ul><li><strong>会話の終わり</strong>：最後のセリフを読みおわると、すぐに進みます。</li><li><strong>答え</strong>：あなたが書いたテキストのボタンが出ます（ここでは「Je vais vous aider !」＝手伝います！）。</li><li><strong>タイマー</strong>：数秒たつと進みます。</li><li><strong>タッチ</strong>：プレイヤーがシーンのオブジェクト（ドアや鍵など）をタッチすると進みます。</li><li><strong>変数</strong>：変数が決めた値になると進みます（正しい暗号、十分な数のハートなど）。</li></ul></div>
+<p>答えの下の<strong>変化：</strong>は、プレイヤーがその答えを選んだときに変数を変えます。たとえば「amitie」（友情）に1を「足す」。友情のハートは、こうやって数えます。</p>
+<figure class="capture"><img src="../img/novel_3.jpg" alt="2つの答え：1つ目を選ぶと「amitie」が1増えます" loading="lazy"><figcaption>2つの答え：1つ目を選ぶと「amitie」が1増えます</figcaption></figure>
+<div class="method"><ul><li><strong>画像の上で選択</strong>：答えのボタンを、画像の好きなところに置きます。</li><li><strong>マップを見る</strong>：ストーリーのマップに戻ります。</li><li><strong>+ マイノードを実行</strong>：矢印がシーンへ進む代わりに、あなたのノードを実行します（たとえば、続きの前に短いアニメーションを見せる）。</li></ul></div>
+<p class="tip">💡 ここまでは全部、<strong>ノードなしで</strong>動きます。YopDが矢印を自動で読みとるからです。選択肢、タイマー、いくつものエンディングがあるストーリーが、マップと「続き」のウィンドウだけで作れます。</p>
+<h2 id="noeuds">6. もっと作りこみたい人は、ノードも</h2>
+<p>どのカードも本物のシーンなので、その<strong>ノード</strong>のページを開いて、YopDでできることを何でも足せます。たとえば：</p>
+<div class="method"><ul><li><strong>動画</strong>：シーンに動画のオブジェクトを置いて、動画を再生のノードを使います（オープニング、思い出、テレビの画面など）。</li><li><strong>アニメーション</strong>：ぴょんぴょんはねるキャラクターや、開くドアなど。アニメーションを再生を使います。</li><li><strong>ミニゲーム</strong>：シーンは、本物の小さな2Dゲームにもなります。プレイヤーが勝つと変数が変わり、「変数」の矢印でストーリーが先へ進みます。</li><li><strong>Novel用のノード</strong>：会話が終わったとき、会話を始める、会話の行へ移動、選択肢を出すなど。</li></ul></div>
+<p>想像したことを、何でも形にしてください。マップが物語を語り、ノードがそれに命をふきこみます。</p>
+<h2 id="plus">もっと知りたい人へ</h2>
+<p>完成したストーリーを見るには、YopDのホーム画面で<strong>サンプル</strong>のタブを開き、「ポンポンはどこ？」をダウンロードしてください。タイマー、かくされた鍵、暗号の金庫、プレイヤーの名前、そして4つのエンディングがあります。</p>
+<p>自分だけのノードがほしいですか？<a href="noeud-script.html">スクリプトでノードを作る</a>を読んでください。</p>
+</main>
+<footer>YopD · Novelモード</footer>
+</body>
+</html>

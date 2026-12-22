@@ -89,7 +89,7 @@ BLOCS = [
  ]),
 
  ('h2', "11. A complete example", 'exemple'),
- ('p', "On YopD's home page, **{N:En ligne}** tab, open **Flower rain (scripts)**: a whole little game made of 3 nodes and 2 scripts explained line by line. Open the {N:Scripts} folder of the {N:Assets} to read them, then change a number to see what it does."),
+ ('p', "On YopD's home page, **{N:Exemples}** tab, open **Flower rain (scripts)**: a whole little game made of 3 nodes and 2 scripts explained line by line. Open the {N:Scripts} folder of the {N:Assets} to read them, then change a number to see what it does."),
 
  ('h2', "All the orders", 'ordres'),
  ('ordres',),

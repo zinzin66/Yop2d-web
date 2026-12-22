@@ -43,7 +43,7 @@ BLOCS = [
   "**{N:Main}**: move the picture without drawing anything.",
   "**{N:Bouger}**: slide a whole part at once (a misplaced eye, for example).",
   "**{N:Enlever}**: tap a point without moving, it turns white; {N:Enlever} deletes it.",
-  "**{N:Annuler}**: goes back one step. **{N:Tout voir}**: shows the whole picture.",
+  "**{N:Annuler (outil)|Annuler}**: goes back one step. **{N:Tout voir}**: shows the whole picture.",
  ]),
  ('tip', "To **zoom**, spread two fingers on the picture, whatever tool is chosen. Nothing is drawn while you zoom."),
  ('img', 'portrait_4.jpg', "The outline of the left eye, as points: the white point is selected, {N:Enlever} is ready"),

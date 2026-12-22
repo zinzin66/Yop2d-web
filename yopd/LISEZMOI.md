@@ -4,7 +4,7 @@ Petits projets d'essai, un par nouveauté de YopD (le nouveau moteur), lus par l
 de la page d'accueil de YopD (`https://zinzin66.github.io/Yop2d-web/yopd/projets.json`).
 
 - `projets.json` : la liste. Pour chaque projet : `id`, `fichier` (le zip, dans ce dossier),
-  `nom`, `theme`, `description` (un texte par langue, dans les 11 langues de YopD : `fr`, `en`, `pt`, `ru`, `es`, `de`, `it`, `id`, `tr`, `ar`, `fa` ; une langue absente voit l'anglais, sinon le français),
+  `nom`, `theme`, `description` (un texte par langue, dans les 13 langues de YopD : `fr`, `en`, `pt`, `ru`, `es`, `de`, `it`, `id`, `tr`, `ar`, `fa`, `zh`, `ja` ; une langue absente voit l'anglais, sinon le français),
   `essai_min` (numéro d'essai de YopD qui sait l'ouvrir ; plus ancien = « Mettez YopD à jour »).
 - `vignette` (facultatif, depuis le 21/12/2026) : `<id>-<version>.png`, une photo du jeu, dans ce dossier (depuis l'essai 215 : `<id>-<version>-hd.png`, 640 x 360). YopD (à partir de
   l'essai 212) la télécharge une fois et la garde ; un projet modifié = une nouvelle vignette avec le nouveau numéro de version.
@@ -12,6 +12,9 @@ de la page d'accueil de YopD (`https://zinzin66.github.io/Yop2d-web/yopd/projets
 - `categorie` (facultatif, depuis l'essai 215) : `jeux`, `puzzle`, `3d`, `histoire` ou `demo` (les filtres de la page « Exemples » de YopD).
 - `<id>-<version>.zip` : le projet (le même zip que « Exporter » de YopD : `projet.json` + images).
   Projet modifié = nouveau numéro de version dans le nom du fichier (le site garde les anciens fichiers en mémoire ~10 min).
+
+  Depuis le 22/12/2026, le zip contient aussi `textes.json` : les textes du jeu en 12 langues (YopD, à partir de l'essai 229, ouvre l'exemple dans
+  la langue de l'utilisateur ; avant, il montre le français). Fabriqué par `outils_essai/exemples/traduire_exemples.py` du dépôt yopd.
 
 Ajouter un projet : déposer le zip ici et ajouter son entrée dans `projets.json`.
 

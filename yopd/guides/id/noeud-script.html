@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membuat node dengan skrip | YopD</title>
+<meta name="description" content="Di YopD, ubah skrip Lua kecil menjadi node: menulisnya, memeriksanya, menemukannya di menu “+”, dan menghubungkannya ke node lain.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<meta property="og:title" content="Membuat node dengan skrip | YopD">
+<meta property="og:description" content="Di YopD, ubah skrip Lua kecil menjadi node: menulisnya, memeriksanya, menemukannya di menu “+”, dan menghubungkannya ke node lain.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="scripts.html">Skrip di YopD</a>
+<a href="noeud-script.html" class="ici" aria-current="page">Membuat node dengan skrip</a>
+<a href="novel.html">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="langue.html">Memilih bahasa</a>
+</div></details>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Membuat node dengan skrip</h1>
+<p>Panduan · langkah demi langkah, dengan tangkapan layar</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD, mulai versi uji 199. Tangkapan layarnya dalam bahasa Prancis.</p>
+<h2 id="but">Yang akan kita buat</h2>
+<p>Kita akan menulis skrip kecil yang menyembuhkan pahlawan, lalu memakainya seperti node biasa: node <strong>Soigner</strong> (Sembuhkan), dengan satu kolom dan dua keluaran. Setelah ditulis, siapa saja bisa memasangnya tanpa pernah melihat skripnya.</p>
+<p class="tip">💡 Sebelum mulai: buat variabel game bernama <code>sante</code> (kesehatan) dengan nilai awal 50 (halaman Node, tombol Variabel, lalu + Variabel). Skrip kita akan memakainya.</p>
+<h2 id="ouvrir">1. Membuka folder skrip</h2>
+<div class="method"><ol><li>Sentuh Alat, lalu Skrip....</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="Menu Alat terbuka di Skrip..." loading="lazy"><figcaption>Menu Alat terbuka di Skrip...</figcaption></figure>
+<p>Jendela Assets terbuka di folder Skrip. Folder ini kosong selama belum ada skrip yang ditulis.</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="Folder Skrip, dengan barisan tombol di atas" loading="lazy"><figcaption>Folder Skrip, dengan barisan tombol di atas</figcaption></figure>
+<h2 id="ecrire">2. Menulis skrip</h2>
+<div class="method"><ol><li>Sentuh <strong>Buat</strong>, tulis nama skripnya, lalu konfirmasi: skrip muncul di daftar. (Sebelum versi uji 219, namanya otomatis “Script”.)</li><li>Sentuh <strong>Ubah</strong>: jendela penulisan terbuka, lengkap dengan keyboard.</li><li>Hapus semuanya, lalu tulis (atau tempel) skrip di bawah ini.</li><li>Sentuh <strong>Simpan</strong>.</li></ol></div>
+<p class="tip">💡 Di jendela penulisan, tombol ↶ dan ↷ membatalkan dan mengulangi ketikan terakhir, dan ↻ memutar layar supaya kamu bisa menulis dengan layar tegak (mulai versi uji 219).</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>Tiga baris pertama adalah <strong>kepala skrip</strong>. Inilah yang mengubah skrip menjadi node:</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>: nama node di menu “+”.</li><li><code>-- input: quantite = 10</code>: sebuah <strong>kolom</strong> di kartu, dengan nilai awal 10. Di dalam skrip, ini adalah variabel <code>quantite</code> (jumlah).</li><li><code>-- outputs: soigne, deja_plein</code>: dua <strong>keluaran</strong> yang diberi nama (sembuh, sudah penuh). Skrip memilih mana yang berjalan dengan <code>return "soigne"</code> atau <code>return "deja_plein"</code>.</li></ul></div>
+<h2 id="verifier">3. Memeriksa</h2>
+<p>Sentuh skrip di daftar. Baris paling bawah menunjukkan apa yang dipahami YopD: “Node “Soigner” · 1 kolom · 2 keluaran · menu “+” node”. Kalau ada kesalahan, baris itu menyebutkan apa kesalahannya dan di baris mana.</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="Skrip dikenali sebagai node: 1 kolom, 2 keluaran" loading="lazy"><figcaption>Skrip dikenali sebagai node: 1 kolom, 2 keluaran</figcaption></figure>
+<p class="tip">💡 Nama node berasal dari baris <code>-- node:</code>, bukan dari nama file. Kamu tetap bisa memberi nama yang jelas pada filenya dengan Ganti nama.</p>
+<h2 id="trouver">4. Menemukan node</h2>
+<div class="method"><ol><li>Buka halaman <strong>Node</strong> dan sentuh tombol <strong>+</strong>.</li><li>Di Cari:, tulis “soi”. Node kamu juga ada di kelompok Game dan adegan.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="Mencari “soi”: dua node “Soigner”" loading="lazy"><figcaption>Mencari “soi”: dua node “Soigner”</figcaption></figure>
+<p class="tip attention">⚠️ Di gambar ini ada <strong>dua</strong> “Soigner”! Di daftar, yang <strong>hijau</strong> adalah skripmu. Yang <strong>biru</strong> adalah node yang memang sudah ada di YopD (kolom Titik dan Maksimum; dalam bahasa Indonesia namanya “Sembuhkan”). Pilih yang hijau. Supaya tidak tertukar, beri node buatanmu nama yang belum ada di YopD.</p>
+<p>Di kartu yang sudah dipasang: menu pertama untuk memilih objek (di dalam skrip namanya <code>self</code>), lalu ada kolom <strong>quantite</strong>. Di kanan, ada tiga keluaran: <strong>soigne</strong>, <strong>deja_plein</strong>, dan <strong>lalu</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="Kartu “Soigner” milikmu: kolom quantite dan keluaran soigne, deja_plein, lalu" loading="lazy"><figcaption>Kartu “Soigner” milikmu: kolom quantite dan keluaran soigne, deja_plein, lalu</figcaption></figure>
+<h2 id="relier">5. Menghubungkannya ke node lain</h2>
+<div class="method"><ol><li>Pasang node <strong>Saat mulai</strong> dan hubungkan ke <strong>Soigner</strong>.</li><li>Hubungkan keluaran <strong>soigne</strong> ke node <strong>Tampilkan teks</strong> yang menulis: “Sembuh! Kesehatan: {sante}”.</li><li>Hubungkan keluaran <strong>deja_plein</strong> ke node <strong>Tampilkan teks</strong> lain yang menulis: “Sudah sehat sepenuhnya”.</li><li>Sentuh <strong>▶  Main</strong>: kesehatan naik dari 50 ke 60, dan pesannya memberitahukan hal itu.</li></ol></div>
+<p class="tip">💡 Ubah kolom <strong>quantite</strong> di kartu (misalnya menjadi 60): kesehatan naik sampai paling banyak 100, dan kali berikutnya keluaran <strong>deja_plein</strong> yang berjalan.</p>
+<h2 id="cases">6. Kolom dengan menu</h2>
+<p class="tip">💡 Mulai versi uji 219.</p>
+<p>Kolom tidak harus berupa angka yang diketik. Yang kamu tulis setelah <code>=</code> menentukan apa yang ditampilkan kartu:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: <strong>menu objek</strong> yang ada di adegan. Skrip menerima objeknya langsung: <code>cible.x</code>, <code>cible:hide()</code>… (atau <code>nil</code> kalau tidak ada yang dipilih).</li><li><code>-- input: actif = yes</code> (atau <code>no</code>): menu <strong>Ya / Tidak</strong>. Skrip menerima <code>true</code> atau <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: <strong>daftar pilihan</strong> (lambat, cepat). Skrip menerima teks yang dipilih.</li><li><code>-- input: compteur = variable</code>: <strong>menu variabel</strong>. Skrip menerima nama variabelnya: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 Node hijau yang dihubungkan ke kolom selalu didahulukan daripada menu.</p>
+<h2 id="regles">Aturan yang perlu diingat</h2>
+<div class="method"><ul><li><strong>Maksimal 4 kolom</strong> (empat baris <code>-- input:</code>; 2 sebelum versi uji 220). Kolom bisa diisi angka atau rumus; dua kolom pertama juga menerima node hijau.</li><li><strong>Maksimal 2 keluaran</strong>, selain “lalu”.</li><li>Tanpa baris <code>-- outputs:</code>, node hanya punya satu keluaran, seperti aksi biasa.</li><li>Kalau skrip tidak mengembalikan apa pun (tanpa <code>return</code>), hanya “lalu” yang berjalan.</li><li>Kalau kamu mengubah kepala skrip belakangan, kartu yang sudah dipasang diperbarui sendiri (mulai versi uji 219; sebelumnya, kartu harus dihapus lalu dipasang lagi).</li><li>Kalau skrip memakai variabel yang tidak ada (di sini <code>sante</code>), pesan singkat memberi tahu baris mana yang bermasalah, dan game berlanjut.</li></ul></div>
+<h2 id="plus">Langkah berikutnya</h2>
+<p>Skrip juga bisa <strong>memberikan nilai</strong> tanpa kepala node: pasang node hijau <strong>Nilai skrip</strong> dan pilih skripnya; nilainya adalah apa yang dikembalikan skrip dengan <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>Semua perintah yang dipahami skrip ada di panduan <a href="scripts.html">Skrip di YopD</a>.</p>
+</main>
+<footer>YopD · membuat node dengan skrip</footer>
+</body>
+</html>

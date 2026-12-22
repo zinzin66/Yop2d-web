@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Betikle düğüm oluşturmak | YopD</title>
+<meta name="description" content="YopD&#x27;de küçük bir Lua betiğini düğüme dönüştürün: betiği yazın, denetleyin, “+” menüsünde bulun ve öteki düğümlere bağlayın.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<meta property="og:title" content="Betikle düğüm oluşturmak | YopD">
+<meta property="og:description" content="YopD&#x27;de küçük bir Lua betiğini düğüme dönüştürün: betiği yazın, denetleyin, “+” menüsünde bulun ve öteki düğümlere bağlayın.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html" class="ici" aria-current="page">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="langue.html">Dili seçmek</a>
+</div></details>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Betikle düğüm oluşturmak</h1>
+<p>Kılavuz · adım adım, ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 199 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır.</p>
+<h2 id="but">Ne yapacağız?</h2>
+<p>Kahramanı iyileştiren küçük bir betik yazacağız, sonra onu herhangi bir düğüm gibi kullanacağız: bir kutusu ve iki çıkışı olan <strong>Soigner</strong> (iyileştir) düğümü. Bir kez yazıldıktan sonra herkes onu betiği hiç görmeden yerleştirebilir.</p>
+<p class="tip">💡 Başlamadan önce: başlangıç değeri 50 olan <code>sante</code> (sağlık) adlı bir oyun değişkeni oluşturun (Düğümler sayfası, Değişkenler düğmesi, sonra + Değişken). Betik onu kullanır.</p>
+<h2 id="ouvrir">1. Betikler klasörünü açın</h2>
+<div class="method"><ol><li>Araçlar menüsüne, sonra Betikler... satırına dokunun.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="Araçlar menüsü açık, Betikler... satırı görünüyor" loading="lazy"><figcaption>Araçlar menüsü açık, Betikler... satırı görünüyor</figcaption></figure>
+<p>Assets penceresi Betikler klasöründe açılır. Henüz betik yazılmadıysa klasör boştur.</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="Betikler klasörü ve üstteki düğme sırası" loading="lazy"><figcaption>Betikler klasörü ve üstteki düğme sırası</figcaption></figure>
+<h2 id="ecrire">2. Betiği yazın</h2>
+<div class="method"><ol><li><strong>Oluştur</strong> düğmesine dokunun, betiğin adını yazıp onaylayın: betik listede görünür. (219 numaralı deneme sürümünden önce adı yalnızca “Script” olur.)</li><li><strong>Düzenle</strong> düğmesine dokunun: yazma penceresi klavyeyle birlikte açılır.</li><li>Her şeyi silin, sonra aşağıdaki betiği yazın (ya da yapıştırın).</li><li><strong>Kaydet</strong> düğmesine dokunun.</li></ol></div>
+<p class="tip">💡 Yazma penceresinde ↶ ve ↷ tuşları son yazdığınızı geri alır ve yineler, ↻ ise dik yazabilmeniz için ekranı döndürür (219 numaralı deneme sürümünden itibaren).</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>İlk üç satır <strong>başlıktır</strong>. Betiği düğüme dönüştüren şey budur:</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>: düğümün “+” menüsündeki adı.</li><li><code>-- input: quantite = 10</code>: kartta, başlangıçta 10 değerinde bir <strong>kutu</strong>. Betikte <code>quantite</code> (miktar) değişkenidir.</li><li><code>-- outputs: soigne, deja_plein</code>: adı olan iki <strong>çıkış</strong> (iyileşti, zaten dolu). Hangisinin çalışacağını betik <code>return "soigne"</code> ya da <code>return "deja_plein"</code> ile seçer.</li></ul></div>
+<h2 id="verifier">3. Denetleyin</h2>
+<p>Listede betiğe dokunun. Alttaki satır YopD'nin ne anladığını söyler: “Soigner” düğümü, 1 kutu, 2 çıkış, düğümlerin “+” menüsü. Bir hata varsa, hatanın ne olduğunu ve hangi satırda bulunduğunu belirtir.</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="Betik bir düğüm olarak tanındı: 1 kutu, 2 çıkış" loading="lazy"><figcaption>Betik bir düğüm olarak tanındı: 1 kutu, 2 çıkış</figcaption></figure>
+<p class="tip">💡 Düğümün adı dosya adından değil, <code>-- node:</code> satırından gelir. Yine de Yeniden adlandır ile dosyaya anlaşılır bir ad verebilirsiniz.</p>
+<h2 id="trouver">4. Düğümü bulun</h2>
+<div class="method"><ol><li><strong>Düğümler</strong> sayfasını açın ve <strong>+</strong> düğmesine dokunun.</li><li>Ara: alanına “soi” yazın. Düğümünüz Oyun ve sahneler grubunda da bulunur.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="“soi” araması: iki “Soigner” düğümü" loading="lazy"><figcaption>“soi” araması: iki “Soigner” düğümü</figcaption></figure>
+<p class="tip attention">⚠️ Fransızca ekranda <strong>iki</strong> “Soigner” düğümü var! Listedeki <strong>yeşil</strong> olan sizin betiğinizdir. <strong>Mavi</strong> olan ise YopD'nin hazır düğümüdür (Puan ve En fazla kutuları vardır; Türkçe düzenleyicide adı “İyileştir”dir). Yeşil olanı seçin. Karışıklığı önlemek için düğümlerinize YopD'de bulunmayan adlar verin.</p>
+<p>Yerleştirilen kartta ilk menü nesneyi seçer (betikteki adı <code>self</code>), ardından <strong>quantite</strong> kutusu gelir. Sağda üç çıkış vardır: <strong>soigne</strong>, <strong>deja_plein</strong> ve <strong>sonra</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="“Soigner” kartınız: quantite kutusu ile soigne, deja_plein ve sonra çıkışları" loading="lazy"><figcaption>“Soigner” kartınız: quantite kutusu ile soigne, deja_plein ve sonra çıkışları</figcaption></figure>
+<h2 id="relier">5. Öteki düğümlere bağlayın</h2>
+<div class="method"><ol><li><strong>Başlangıçta</strong> düğümünü yerleştirin ve <strong>Soigner</strong> düğümüne bağlayın.</li><li><strong>soigne</strong> çıkışını, şunu yazan bir <strong>Metin göster</strong> düğümüne bağlayın: “İyileşti! Sağlık: {sante}”.</li><li><strong>deja_plein</strong> çıkışını, şunu yazan başka bir <strong>Metin göster</strong> düğümüne bağlayın: “Zaten turp gibi”.</li><li><strong>▶  Oynat</strong> düğmesine dokunun: sağlık 50'den 60'a çıkar ve mesaj bunu söyler.</li></ol></div>
+<p class="tip">💡 Karttaki <strong>quantite</strong> kutusunu değiştirin (örneğin 60): sağlık en çok 100'e çıkar ve bir sonraki sefer <strong>deja_plein</strong> çıkışı çalışır.</p>
+<h2 id="cases">6. Menülü kutular</h2>
+<p class="tip">💡 219 numaralı deneme sürümünden itibaren.</p>
+<p>Bir kutuya illa sayı yazılması gerekmez. Kartın ne göstereceğini <code>=</code> işaretinden sonra yazdığınız şey belirler:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: sahnedeki <strong>nesnelerin menüsü</strong>. Betik nesnenin kendisini alır: <code>cible.x</code>, <code>cible:hide()</code>… (hiçbir şey seçilmediyse <code>nil</code>).</li><li><code>-- input: actif = yes</code> (ya da <code>no</code>): <strong>Evet / Hayır</strong> menüsü. Betik <code>true</code> ya da <code>false</code> alır.</li><li><code>-- input: mode = lent | vite</code>: bir <strong>seçenek listesi</strong>. Betik seçilen metni alır.</li><li><code>-- input: compteur = variable</code>: <strong>değişkenler menüsü</strong>. Betik değişkenin adını alır: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 Kutuya bağlanan yeşil bir düğüm her zaman menünün önüne geçer.</p>
+<h2 id="regles">Akılda tutulacak kurallar</h2>
+<div class="method"><ul><li><strong>En çok 4 kutu</strong> (dört <code>-- input:</code> satırı; 220 numaralı deneme sürümünden önce 2). Bir kutuya sayı ya da formül yazılabilir; ilk ikisine yeşil bir düğüm de bağlanabilir.</li><li><strong>En çok 2 çıkış</strong>, ayrıca “sonra”.</li><li><code>-- outputs:</code> satırı yoksa düğümün, sıradan bir eylem gibi, tek çıkışı olur.</li><li>Betik hiçbir şey döndürmezse (<code>return</code> yoksa) yalnızca “sonra” çalışır.</li><li>Başlığı sonradan değiştirirseniz, yerleştirilmiş kartlar kendiliğinden güncellenir (219 numaralı deneme sürümünden itibaren; daha önce kartı silip yeniden yerleştirmek gerekir).</li><li>Betik var olmayan bir değişken kullanırsa (burada <code>sante</code>), bir şerit sorunun hangi satırda olduğunu söyler ve oyun devam eder.</li></ul></div>
+<h2 id="plus">Daha fazlası</h2>
+<p>Bir betik, düğüm başlığı olmadan da <strong>değer verebilir</strong>: yeşil <strong>Betik değeri</strong> düğümünü yerleştirin ve betiği seçin; değeri, betiğin <code>return</code> ile döndürdüğü şeydir.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>Bir betiğin anladığı bütün komutlar <a href="scripts.html">YopD'de betikler</a> kılavuzundadır.</p>
+</main>
+<footer>YopD · betikle düğüm oluşturmak</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mode Novel: cerita dalam bentuk kartu | YopD</title>
+<meta name="description" content="Di YopD, buat visual novel seperti membuat komik: setiap kartu adalah adegan sungguhan, kamu menghubungkan kartu-kartunya, menentukan kapan pindah ke kartu berikutnya, dan menambahkan node hanya kalau kamu mau.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/novel.html">
+<meta property="og:title" content="Mode Novel: cerita dalam bentuk kartu | YopD">
+<meta property="og:description" content="Di YopD, buat visual novel seperti membuat komik: setiap kartu adalah adegan sungguhan, kamu menghubungkan kartu-kartunya, menentukan kapan pindah ke kartu berikutnya, dan menambahkan node hanya kalau kamu mau.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/novel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/novel.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/novel.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/novel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/novel.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/novel.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/novel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/novel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/novel.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/novel.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/novel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="scripts.html">Skrip di YopD</a>
+<a href="noeud-script.html">Membuat node dengan skrip</a>
+<a href="novel.html" class="ici" aria-current="page">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="langue.html">Memilih bahasa</a>
+</div></details>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Mode Novel: cerita dalam bentuk kartu</h1>
+<p>Perkenalan · dengan tangkapan layar</p>
+<p class="langues" dir="ltr"><a href="../novel.html" hreflang="fr">Français</a> · <a href="../en/novel.html" hreflang="en">English</a> · <a href="../es/novel.html" hreflang="es">Español</a> · <a href="../de/novel.html" hreflang="de">Deutsch</a> · <a href="../it/novel.html" hreflang="it">Italiano</a> · <a href="../pt/novel.html" hreflang="pt">Português</a> · <a href="../ru/novel.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/novel.html" hreflang="tr">Türkçe</a> · <a href="../zh/novel.html" hreflang="zh">中文</a> · <a href="../ja/novel.html" hreflang="ja">日本語</a> · <a href="../ar/novel.html" hreflang="ar">العربية</a> · <a href="../fa/novel.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD. Tangkapan layar berasal dari versi uji 206, dalam bahasa Prancis. Halaman ini akan dilengkapi sedikit demi sedikit.</p>
+<h2 id="idee">Cerita yang disusun seperti komik</h2>
+<p>Di mode <strong>Novel</strong>, ceritamu adalah sebuah <strong>peta</strong>: setiap gambar kecil adalah satu adegan, dan panah menghubungkannya. Kamu melihat seluruh ceritamu sekaligus, lengkap dengan jalur dan akhirnya.</p>
+<p>Setiap gambar kecil adalah <strong>adegan sungguhan</strong> di YopD: latar, karakter, dialog… dan semua yang bisa dilakukan YopD. Cerita lengkap, dengan pilihan dan beberapa akhir, bisa dibuat <strong>tanpa satu node pun</strong>. Node hanyalah tambahan, untuk membuat adegan semakin hidup.</p>
+<h2 id="creer">1. Membuat proyek Novel</h2>
+<div class="method"><ol><li>Di layar awal YopD, sentuh <strong>+ Buat proyek...</strong>.</li><li>Tulis <strong>Nama game</strong>.</li><li>Di <strong>Adegan pertama</strong>, pilih <strong>Novel</strong>.</li><li>Pilih arah layar: <strong>Lanskap (mendatar)</strong> atau <strong>Potret (tegak)</strong>.</li><li>Sentuh <strong>Buat</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/novel_1.jpg" alt="Jendela Proyek baru, dengan Novel terpilih" loading="lazy"><figcaption>Jendela Proyek baru, dengan Novel terpilih</figcaption></figure>
+<p class="tip">💡 YopD menyiapkan sendiri <strong>Layar judul</strong> (adegan Awal) dan <strong>Menu pemain</strong> (simpanan, riwayat, putar otomatis…). Keduanya adegan biasa: kamu bebas mengubahnya.</p>
+<h2 id="carte">2. Peta cerita</h2>
+<p>Tombol <strong>Cerita</strong> di bagian atas membuka peta. Setiap gambar kecil menampilkan foto adegannya.</p>
+<figure class="capture"><img src="../img/novel_2.jpg" alt="Peta: Layar judul, lalu “La rencontre” (Pertemuan), lalu “Lina et Tom” (Lina dan Tom), yang menuju ke dua adegan" loading="lazy"><figcaption>Peta: Layar judul, lalu “La rencontre” (Pertemuan), lalu “Lina et Tom” (Lina dan Tom), yang menuju ke dua adegan</figcaption></figure>
+<div class="method"><ul><li><strong>Sentuh</strong> gambar kecil untuk memilihnya; <strong>sentuh lagi</strong> untuk membukanya.</li><li><strong>Geser</strong> gambar kecil untuk memindahkannya; geser latar untuk berkeliling di peta.</li><li>Panel <strong>Adegan</strong> di kiri: + Baru, Buka, Duplikat, Ganti nama, Awal (adegan tempat game dimulai), Gandakan tanpa teks (salinannya tetap punya latar, karakter, dan panah, tetapi tanpa kalimatnya), dan Hapus.</li><li><strong>Menu pemain</strong> diletakkan terpisah (label “HUD”): menu ini tampil di atas seluruh cerita, jadi tidak perlu dihubungkan.</li></ul></div>
+<h2 id="relier">3. Menghubungkan kartu</h2>
+<div class="method"><ol><li>Tarik panah kecil <strong>▶</strong> di sisi kanan gambar kecil ke gambar kecil lain: kedua adegan pun terhubung.</li><li>Lepaskan panah di tempat kosong: YopD membuat <strong>adegan baru</strong> yang sudah terhubung.</li><li>Dua panah yang keluar dari gambar kecil yang sama membentuk sebuah <strong>pilihan</strong>: kabelnya berubah menjadi oranye.</li></ol></div>
+<h2 id="scene">4. Di dalam kartu: adegan sungguhan</h2>
+<p>Buka sebuah gambar kecil: isinya adalah adegan YopD, dengan latar dan karakternya. Di bagian bawah, sebuah bilah mengumpulkan semua yang kamu perlukan untuk bercerita:</p>
+<figure class="capture"><img src="../img/novel_4.jpg" alt="Adegan “Dans la maison” (Di dalam rumah) dan bilah bawah" loading="lazy"><figcaption>Adegan “Dans la maison” (Di dalam rumah) dan bilah bawah</figcaption></figure>
+<div class="method"><ul><li><strong>Karakter</strong>: siapa saja yang ada di adegan.</li><li><strong>Dialog</strong>: kalimat-kalimatnya, dalam sebuah tabel (siapa yang bicara, teksnya, lanjut saat disentuh atau setelah beberapa detik).</li><li><strong>Lanjutan</strong>: kapan dan ke adegan mana cerita berlanjut (lihat di bawah).</li><li><strong>Suasana</strong>, <strong>Gaya</strong>: suasana adegan dan tampilan teksnya.</li><li><strong>Timer</strong>: waktu terbatas untuk menjawab.</li><li><strong>Kolom teks</strong>: pemain menulis sesuatu (namanya, sebuah kode…).</li><li><strong>Bahasa</strong>: cerita dalam beberapa bahasa.</li></ul></div>
+<h2 id="suite">5. Jendela Lanjutan: kapan pindah ke adegan berikutnya</h2>
+<p>Setiap panah di peta juga ada di sini, dengan nama adegan tujuannya. Untuk masing-masing, <strong>kapan:</strong> menentukan apa yang memicunya:</p>
+<figure class="capture"><img src="../img/novel_5.jpg" alt="5 cara untuk pindah ke adegan berikutnya" loading="lazy"><figcaption>5 cara untuk pindah ke adegan berikutnya</figcaption></figure>
+<div class="method"><ul><li><strong>akhir dialog</strong>: pindah begitu kalimat terakhir selesai dibaca.</li><li><strong>jawaban</strong>: sebuah tombol muncul, dengan teks yang kamu tulis (di sini “Je vais vous aider !”, artinya Aku akan membantu kalian!).</li><li><strong>timer</strong>: pindah setelah beberapa detik.</li><li><strong>sentuhan</strong>: pemain menyentuh sebuah objek di adegan (pintu, kunci…).</li><li><strong>sebuah variabel</strong>: pindah kalau sebuah variabel punya nilai yang tepat (kode yang benar, hati yang cukup…).</li></ul></div>
+<p>Di bawah sebuah jawaban, <strong>memberi:</strong> mengubah variabel saat pemain memilihnya: misalnya “amitie” (persahabatan) tambah 1. Begitulah cara menghitung hati persahabatan.</p>
+<figure class="capture"><img src="../img/novel_3.jpg" alt="Dua jawaban: yang pertama memberi +1 untuk “amitie”" loading="lazy"><figcaption>Dua jawaban: yang pertama memberi +1 untuk “amitie”</figcaption></figure>
+<div class="method"><ul><li><strong>Pilih di gambar</strong>: taruh tombol jawaban di mana pun kamu mau pada gambar.</li><li><strong>Lihat peta</strong>: kembali ke peta cerita.</li><li><strong>+ Jalankan node saya</strong>: panah tidak menuju ke sebuah adegan, melainkan menjalankan salah satu node kamu (misalnya animasi kecil sebelum cerita berlanjut).</li></ul></div>
+<p class="tip">💡 Semua ini berjalan <strong>tanpa node</strong>: YopD membaca panahnya sendiri. Cerita utuh, dengan pilihan, timer, dan beberapa akhir, bisa disusun dengan peta dan jendela Lanjutan.</p>
+<h2 id="noeuds">6. Node, untuk melangkah lebih jauh (kalau kamu mau)</h2>
+<p>Karena setiap kartu adalah adegan sungguhan, kamu bisa membuka halaman <strong>Node</strong> miliknya dan menambahkan semua yang bisa dilakukan YopD. Beberapa ide:</p>
+<div class="method"><ul><li><strong>Video</strong>: taruh objek Video di adegan, lalu node Putar video (pembuka, kenangan, layar televisi…).</li><li><strong>Animasi</strong>: karakter yang melompat-lompat, pintu yang terbuka, dengan Putar animasi.</li><li><strong>Mini-game</strong>: sebuah adegan bisa menjadi game 2D kecil sungguhan. Saat pemain menang, sebuah variabel berubah, dan panah “sebuah variabel” melanjutkan cerita.</li><li><strong>Node khusus Novel</strong>: Saat dialog selesai, Mulai dialog, Ke baris dialog, Beri pilihan…</li></ul></div>
+<p>Apa pun yang kamu bayangkan: peta menceritakan kisahnya, node membuatnya hidup.</p>
+<h2 id="plus">Langkah berikutnya</h2>
+<p>Untuk melihat cerita yang lengkap, buka tab <strong>Contoh</strong> di layar awal YopD dan unduh “Di mana Pompon?”: timer, kunci tersembunyi, peti berkode, nama pemain, dan 4 akhir cerita.</p>
+<p>Ingin punya node buatanmu sendiri? Baca <a href="noeud-script.html">Membuat node dengan skrip</a>.</p>
+</main>
+<footer>YopD · mode Novel</footer>
+</body>
+</html>

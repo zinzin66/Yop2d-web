@@ -82,6 +82,6 @@ BLOCS = [
  ('p', "Tudo o que a sua imaginação quiser: o mapa conta a história, os nós dão vida a ela."),
 
  ('h2', "Para ir mais longe", 'plus'),
- ('p', "Para ver uma história completa, abra a aba **{N:En ligne}** da tela inicial do YopD e baixe « Cadê o Pompon? »: cronômetro, chave escondida, baú com código, nome do jogador e 4 finais."),
+ ('p', "Para ver uma história completa, abra a aba **{N:Exemples}** da tela inicial do YopD e baixe « Cadê o Pompon? »: cronômetro, chave escondida, baú com código, nome do jogador e 4 finais."),
  ('p', "Quer um nó só seu? Leia [Criar um nó com um script](guide:noeud-script)."),
 ]
