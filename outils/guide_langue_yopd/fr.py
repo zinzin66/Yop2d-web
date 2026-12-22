@@ -1,0 +1,62 @@
+"""Guide « Choisir la langue de YopD », en français.
+Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopD} (traduit tout seul)."""
+TITRE = "Choisir la langue de YopD"
+MENU = "Choisir la langue"
+SOUS_TITRE = "Guide · 9 langues, avec des captures"
+DESCRIPTION = "YopD parle 9 langues : français, anglais, espagnol, allemand, italien, portugais, russe, indonésien et turc. Voici comment choisir sa langue au premier démarrage et comment en changer ensuite."
+RETOUR = "← Yop2D"
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 216 (9 langues). Les captures viennent de l'essai 217, en français."
+PIED = "YopD · choisir la langue"
+BLOCS = [
+ ('h2', "Les 9 langues de YopD", 'langues'),
+ ('p', "Tout YopD (les boutons, les menus, les nœuds, les messages) existe en **9 langues** :"),
+ ('ul', [
+  "**Français**",
+  "**English** (anglais)",
+  "**Español** (espagnol)",
+  "**Deutsch** (allemand)",
+  "**Italiano** (italien)",
+  "**Português** (portugais)",
+  "**Русский** (russe)",
+  "**Bahasa Indonesia** (indonésien)",
+  "**Türkçe** (turc)",
+ ]),
+ ('tip', "D'autres langues arriveront. Celles qui s'écrivent de droite à gauche, comme l'arabe et le persan, sont prévues pour plus tard."),
+
+ ('h2', "1. Au premier démarrage", 'premier'),
+ ('p', "La toute première fois, YopD ouvre la fenêtre **Language / Langue**. Chaque langue y est écrite **dans sa propre langue** : on la reconnaît sans savoir lire le français."),
+ ('ol', [
+  "Touche ta langue.",
+  "C'est tout : la fenêtre se ferme et YopD s'affiche dans cette langue.",
+ ]),
+ ('img', 'langue_2.jpg', "La fenêtre Language / Langue : la langue en bleu est celle qui est utilisée"),
+
+ ('h2', "2. Changer de langue plus tard", 'changer'),
+ ('p', "On peut changer de langue quand on veut, depuis la page d'accueil de YopD (celle qui montre **{N:Mes projets}**) :"),
+ ('ol', [
+  "Touche la **roue dentée ⚙**, en haut à droite : la fenêtre **{N:Réglages}** s'ouvre.",
+  "Sur la ligne **{N:Langue}**, touche le bouton qui porte le nom de la langue actuelle (par exemple « Français › »).",
+  "Touche la nouvelle langue : YopD change tout de suite, sans redémarrer.",
+ ]),
+ ('img', 'langue_1.jpg', "La fenêtre {N:Réglages} : la ligne {N:Langue} est tout en haut"),
+ ('p', "Quand un projet est ouvert, on y arrive aussi par le menu **{N:Outils}** : touche la ligne qui commence par « Langue de l'éditeur »."),
+ ('tip', "Tu as choisi une langue que tu ne sais pas lire ? Cherche la roue dentée ⚙ en haut à droite de la page d'accueil, puis touche le **premier bouton** de la petite fenêtre : la liste des langues revient."),
+
+ ('h2', "Ce que la langue change (et ne change pas)", 'effet'),
+ ('ul', [
+  "**Elle change** : tous les textes de YopD, y compris les noms des nœuds.",
+  "**Elle ne change pas** tes projets : les noms de tes objets, de tes scènes et les textes de ton jeu restent comme tu les as écrits.",
+  "Un projet fait dans une langue s'ouvre sans souci dans une autre : rien n'est perdu.",
+ ]),
+ ('att', "Les traductions sont récentes et n'ont pas encore été relues par des personnes dont c'est la langue. Une phrase bizarre ou un mot coupé ? Dis-le sur le Discord de Yop2D (bouton **Discord** des {N:Réglages}) : ce sera corrigé."),
+
+ ('h2', "Dans la même fenêtre", 'reglages'),
+ ('ul', [
+  "**{N:Taille}** : {N:Normale}, {N:Grande} ou {N:Très grande}, pour agrandir les boutons et les textes de YopD.",
+  "**{N:Statistiques anonymes}** : à décocher si tu ne veux pas les envoyer.",
+  "**{N:Guides}** : ouvre les pages d'aide de YopD (elles sont en français, anglais, portugais et russe ; les autres langues voient l'anglais).",
+ ]),
+
+ ('h2', "Pour aller plus loin", 'plus'),
+ ('p', "Envie de raconter une histoire ? Lis [Le mode Novel](guide:novel) : une histoire peut elle aussi être écrite en plusieurs langues."),
+]
