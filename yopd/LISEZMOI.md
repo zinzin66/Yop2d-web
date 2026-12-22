@@ -4,7 +4,7 @@ Petits projets d'essai, un par nouveauté de YopD (le nouveau moteur), lus par l
 de la page d'accueil de YopD (`https://zinzin66.github.io/Yop2d-web/yopd/projets.json`).
 
 - `projets.json` : la liste. Pour chaque projet : `id`, `fichier` (le zip, dans ce dossier),
-  `nom`, `theme`, `description` (un texte par langue, dans les 9 langues de YopD : `fr`, `en`, `pt`, `ru`, `es`, `de`, `it`, `id`, `tr` ; une langue absente voit l'anglais, sinon le français),
+  `nom`, `theme`, `description` (un texte par langue, dans les 11 langues de YopD : `fr`, `en`, `pt`, `ru`, `es`, `de`, `it`, `id`, `tr`, `ar`, `fa` ; une langue absente voit l'anglais, sinon le français),
   `essai_min` (numéro d'essai de YopD qui sait l'ouvrir ; plus ancien = « Mettez YopD à jour »).
 - `vignette` (facultatif, depuis le 21/12/2026) : `<id>-<version>.png`, une photo du jeu, dans ce dossier (depuis l'essai 215 : `<id>-<version>-hd.png`, 640 x 360). YopD (à partir de
   l'essai 212) la télécharge une fois et la garde ; un projet modifié = une nouvelle vignette avec le nouveau numéro de version.
