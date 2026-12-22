@@ -21,11 +21,12 @@ BLOCS = [
 
  ('h2', "2. Write the script", 'ecrire'),
  ('ol', [
-  "Tap **{N:Créer}**: a script named “Script” appears in the list.",
+  "Tap **{N:Créer}**, type the name of the script and confirm: it appears in the list. (Before test build 219, it is simply named “Script”.)",
   "Tap **{N:Modifier}**: the writing window opens, with the keyboard.",
   "Erase everything, then type (or paste) the script below.",
   "Tap **{N:Enregistrer}**.",
  ]),
+ ('tip', 'In the writing window, the ↶ and ↷ keys undo and redo the last typing, and ↻ rotates the screen so you can write upright (from test build 219).'),
  ('code', 'soigner'),
  ('p', "The first three lines are the **header**. This is what turns the script into a node:"),
  ('ul', [
@@ -59,13 +60,25 @@ BLOCS = [
  ]),
  ('tip', "Change the **quantite** box on the card (for example 60): health goes up to 100 at most, and the next time it is the **deja_plein** output that fires."),
 
+ ('h2', '6. Boxes with a menu', 'cases'),
+ ('tip', 'From test build 219.'),
+ ('p', 'A box does not have to be a number you type. What you put after the `=` decides what the card shows:'),
+ ('ul', [
+  '`-- input: cible = object`: a **menu of the objects** of the scene. The script receives the object itself: `cible.x`, `cible:hide()`… (or `nil` if nothing is chosen).',
+  '`-- input: actif = yes` (or `no`): a **Yes / No** menu. The script receives `true` or `false`.',
+  '`-- input: mode = lent | vite`: a **list of choices**. The script receives the chosen text.',
+  '`-- input: compteur = variable`: the **menu of variables**. The script receives the name of the variable: `get(compteur)`, `set(compteur, 5)`.',
+ ]),
+ ('code', 'viser'),
+ ('tip', 'A green node plugged into the box always wins over the menu.'),
+
  ('h2', "Rules to remember", 'regles'),
  ('ul', [
   "**2 boxes at most** (two `-- input:` lines). A box accepts a number, a formula or a green node.",
   "**2 outputs at most**, plus “{N:ensuite}”.",
   "Without the `-- outputs:` line, the node has a single output, like an ordinary action.",
   "If the script returns nothing (no `return`), only “{N:ensuite}” fires.",
-  "If you add or remove the `-- outputs:` line later, a card already placed keeps its old shape: delete it and place it again.",
+  "If you change the header later, cards already placed update by themselves (from test build 219; before that, delete the card and place it again).",
   "If the script uses a variable that does not exist (here `sante`), a banner says which line is the problem, and the game keeps running.",
  ]),
 

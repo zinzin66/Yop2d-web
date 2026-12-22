@@ -22,11 +22,12 @@ BLOCS = [
 
  ('h2', "2. Écrire le script", 'ecrire'),
  ('ol', [
-  "Touche **{N:Créer}** : un script nommé « Script » apparaît dans la liste.",
+  "Touche **{N:Créer}**, écris le nom du script puis valide : il apparaît dans la liste. (Avant l'essai 219, il se nomme « Script » tout seul.)",
   "Touche **{N:Modifier}** : la fenêtre d'écriture s'ouvre, avec le clavier.",
   "Efface tout, puis écris (ou colle) le script ci-dessous.",
   "Touche **{N:Enregistrer}**.",
  ]),
+ ('tip', "Dans la fenêtre d'écriture, les touches ↶ et ↷ annulent et refont la dernière frappe, et ↻ tourne l'écran pour écrire debout (à partir de l'essai 219)."),
  ('code', 'soigner'),
  ('p', "Les trois premières lignes forment l'**en-tête**. C'est lui qui transforme le script en nœud :"),
  ('ul', [
@@ -60,13 +61,25 @@ BLOCS = [
  ]),
  ('tip', "Change la case **quantite** de la carte (par exemple 60) : la santé monte à 100 au plus, et la fois suivante c'est la sortie **deja_plein** qui part."),
 
+ ('h2', '6. Des cases à menu', 'cases'),
+ ('tip', "À partir de l'essai 219."),
+ ('p', "Une case n'est pas forcément un nombre à écrire. Ce que tu mets après le `=` décide de ce que la carte montre :"),
+ ('ul', [
+  "`-- input: cible = object` : un **menu des objets** de la scène. Le script reçoit l'objet lui-même : `cible.x`, `cible:hide()`… (ou `nil` si rien n'est choisi).",
+  '`-- input: actif = yes` (ou `no`) : un menu **Oui / Non**. Le script reçoit `true` ou `false`.',
+  '`-- input: mode = lent | vite` : une **liste de choix**. Le script reçoit le texte choisi.',
+  '`-- input: compteur = variable` : le **menu des variables**. Le script reçoit le nom de la variable : `get(compteur)`, `set(compteur, 5)`.',
+ ]),
+ ('code', 'viser'),
+ ('tip', 'Un nœud vert branché sur la case passe toujours avant le menu.'),
+
  ('h2', "Les règles à retenir", 'regles'),
  ('ul', [
   "**2 cases au plus** (deux lignes `-- input:`). Une case accepte un nombre, une formule ou un nœud vert.",
   "**2 sorties au plus**, en plus de « {N:ensuite} ».",
   "Sans la ligne `-- outputs:`, le nœud n'a qu'une sortie, comme une action ordinaire.",
   "Si le script ne rend rien (pas de `return`), seule « {N:ensuite} » part.",
-  "Si tu ajoutes ou enlèves la ligne `-- outputs:` après coup, une carte déjà posée garde son ancienne forme : supprime-la et pose-la de nouveau.",
+  "Si tu changes l'en-tête après coup, les cartes déjà posées se mettent à jour toutes seules (à partir de l'essai 219 ; avant, il faut supprimer la carte et la poser de nouveau).",
   "Si le script utilise une variable qui n'existe pas (ici `sante`), un bandeau dit quelle ligne pose problème, et le jeu continue.",
  ]),
 

@@ -140,6 +140,17 @@ show()</code></pre>
     end
 end</code></pre>
 <p class="tip">💡 O joystick e os botões aparecem sozinhos na tela assim que um script os usa.</p>
+<p>A partir do teste 219, um script também sabe <strong>qual objeto está sob o dedo</strong>: <code>self.touched</code> diz se o dedo está no objeto, <code>touched_object</code> dá o objeto tocado (ou <code>nil</code> se não houver) e <code>object_at(x, y)</code> dá o objeto que está num lugar. As mesmas palavras funcionam nas fórmulas, e existem os nós <strong>Se o dedo está no objeto</strong> e <strong>Objeto sob o dedo</strong>.</p>
+<pre><code>function update(dt)
+    if self.touched then
+        self.size = 1.3
+    else
+        self.size = 1
+    end
+
+    local o = touched_object
+    if o then show(o.name) end
+end</code></pre>
 <h2 id="camera">8. A câmera, pular, empurrar</h2>
 <p><code>camera(self)</code> faz a câmera seguir o objeto, <code>camera(0, 0)</code> a coloca em um lugar, <code>camera()</code> a deixa fixa. <code>zoom</code> e <code>shake</code> ajustam o zoom e fazem a tela tremer. <code>self:jump(2)</code> faz o objeto pular e <code>self:push(90, 5)</code> o empurra (ângulo, força): fazem exatamente como os nós de mesmo nome.</p>
 <pre><code>camera(self)
@@ -181,6 +192,7 @@ return n * 2</code></pre>
 <tr><td><code>calc("len(nom)")</code></td><td>Uma fórmula do YopD</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>O joystick, de −1 a 1</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>Onde está o dedo; está na tela?</td></tr>
+<tr><td><code>touched_object  object_at(2, 3)</code></td><td>O objeto sob o dedo; o objeto neste lugar (teste 219)</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>O aparelho inclinado</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Este botão do jogo está pressionado?</td></tr>
 <tr class="titre"><td colspan="2">O jogo</td></tr>
@@ -206,6 +218,7 @@ return n * 2</code></pre>
 <tr><td><code>self.life  self.vie</code></td><td>A vida; uma variável do objeto</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>A velocidade</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>Estes dois objetos se tocam?</td></tr>
+<tr><td><code>self.touched</code></td><td>O dedo está nele? (teste 219)</td></tr>
 <tr><td><code>self:push(90, 5)  self:jump(2)</code></td><td>Empurrar (ângulo, força); pular</td></tr>
 <tr><td><code>self:destroy()  self.exists</code></td><td>Destruí-lo; ainda existe?</td></tr>
 <tr class="titre"><td colspan="2">A câmera</td></tr>

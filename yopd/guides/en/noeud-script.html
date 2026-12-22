@@ -92,7 +92,8 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <p>The Assets window opens on the Scripts folder. It stays empty until a script is written.</p>
 <figure class="capture"><img src="../img/noeud_script_2.jpg" alt="The Scripts folder, with the row of buttons at the top" loading="lazy"><figcaption>The Scripts folder, with the row of buttons at the top</figcaption></figure>
 <h2 id="ecrire">2. Write the script</h2>
-<div class="method"><ol><li>Tap <strong>Create</strong>: a script named “Script” appears in the list.</li><li>Tap <strong>Edit</strong>: the writing window opens, with the keyboard.</li><li>Erase everything, then type (or paste) the script below.</li><li>Tap <strong>Save</strong>.</li></ol></div>
+<div class="method"><ol><li>Tap <strong>Create</strong>, type the name of the script and confirm: it appears in the list. (Before test build 219, it is simply named “Script”.)</li><li>Tap <strong>Edit</strong>: the writing window opens, with the keyboard.</li><li>Erase everything, then type (or paste) the script below.</li><li>Tap <strong>Save</strong>.</li></ol></div>
+<p class="tip">💡 In the writing window, the ↶ and ↷ keys undo and redo the last typing, and ↻ rotates the screen so you can write upright (from test build 219).</p>
 <pre><code>-- node: Soigner
 -- input: quantite = 10
 -- outputs: soigne, deja_plein
@@ -114,8 +115,20 @@ return "soigne"</code></pre>
 <h2 id="relier">5. Connect it to other nodes</h2>
 <div class="method"><ol><li>Place the <strong>On start</strong> node and connect it to <strong>Soigner</strong>.</li><li>Connect the <strong>soigne</strong> output to a <strong>Show text</strong> node that writes: “Healed! Health: {sante}”.</li><li>Connect the <strong>deja_plein</strong> output to another <strong>Show text</strong> that writes: “Already in great shape”.</li><li>Tap <strong>▶  Play</strong>: health goes from 50 to 60, and the message says so.</li></ol></div>
 <p class="tip">💡 Change the <strong>quantite</strong> box on the card (for example 60): health goes up to 100 at most, and the next time it is the <strong>deja_plein</strong> output that fires.</p>
+<h2 id="cases">6. Boxes with a menu</h2>
+<p class="tip">💡 From test build 219.</p>
+<p>A box does not have to be a number you type. What you put after the <code>=</code> decides what the card shows:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: a <strong>menu of the objects</strong> of the scene. The script receives the object itself: <code>cible.x</code>, <code>cible:hide()</code>… (or <code>nil</code> if nothing is chosen).</li><li><code>-- input: actif = yes</code> (or <code>no</code>): a <strong>Yes / No</strong> menu. The script receives <code>true</code> or <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: a <strong>list of choices</strong>. The script receives the chosen text.</li><li><code>-- input: compteur = variable</code>: the <strong>menu of variables</strong>. The script receives the name of the variable: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 A green node plugged into the box always wins over the menu.</p>
 <h2 id="regles">Rules to remember</h2>
-<div class="method"><ul><li><strong>2 boxes at most</strong> (two <code>-- input:</code> lines). A box accepts a number, a formula or a green node.</li><li><strong>2 outputs at most</strong>, plus “then”.</li><li>Without the <code>-- outputs:</code> line, the node has a single output, like an ordinary action.</li><li>If the script returns nothing (no <code>return</code>), only “then” fires.</li><li>If you add or remove the <code>-- outputs:</code> line later, a card already placed keeps its old shape: delete it and place it again.</li><li>If the script uses a variable that does not exist (here <code>sante</code>), a banner says which line is the problem, and the game keeps running.</li></ul></div>
+<div class="method"><ul><li><strong>2 boxes at most</strong> (two <code>-- input:</code> lines). A box accepts a number, a formula or a green node.</li><li><strong>2 outputs at most</strong>, plus “then”.</li><li>Without the <code>-- outputs:</code> line, the node has a single output, like an ordinary action.</li><li>If the script returns nothing (no <code>return</code>), only “then” fires.</li><li>If you change the header later, cards already placed update by themselves (from test build 219; before that, delete the card and place it again).</li><li>If the script uses a variable that does not exist (here <code>sante</code>), a banner says which line is the problem, and the game keeps running.</li></ul></div>
 <h2 id="plus">Going further</h2>
 <p>A script can also <strong>give a value</strong> without a node header: place the green node <strong>Script value</strong> and pick the script; its value is what the script returns with <code>return</code>.</p>
 <pre><code>-- input: n = 4
