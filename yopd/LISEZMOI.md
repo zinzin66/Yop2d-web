@@ -13,6 +13,9 @@ de la page d'accueil de YopD (`https://zinzin66.github.io/Yop2d-web/yopd/projets
 - `<id>-<version>.zip` : le projet (le même zip que « Exporter » de YopD : `projet.json` + images).
   Projet modifié = nouveau numéro de version dans le nom du fichier (le site garde les anciens fichiers en mémoire ~10 min).
 
+  Depuis le 22/12/2026, le zip contient aussi `textes.json` : les textes du jeu en 12 langues (YopD, à partir de l'essai 229, ouvre l'exemple dans
+  la langue de l'utilisateur ; avant, il montre le français). Fabriqué par `outils_essai/exemples/traduire_exemples.py` du dépôt yopd.
+
 Ajouter un projet : déposer le zip ici et ajouter son entrée dans `projets.json`.
 
 ## Vignettes
