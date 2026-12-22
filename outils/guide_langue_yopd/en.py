@@ -1,12 +1,13 @@
 """Guide « Choisir la langue de YopD », in English (same blocks as fr.py)."""
 TITRE = "Choosing the language of YopD"
 MENU = "Choosing the language"
-SOUS_TITRE = "Guide · 9 languages, with screenshots"
+SOUS_TITRE = "Guide · 9 languages, with a video and screenshots"
 DESCRIPTION = "YopD speaks 9 languages: French, English, Spanish, German, Italian, Portuguese, Russian, Indonesian and Turkish. Here is how to pick your language on first launch and how to change it later."
 RETOUR = "← Yop2D"
 DEPUIS = "ℹ️ For YopD, from test build 216 (9 languages). The screenshots come from test build 217, in French."
 PIED = "YopD · choosing the language"
 BLOCS = [
+ ('video', 'SoxYGfU5Tuw', "The video: changing the language of YopD, with the examples translated too"),
  ('h2', "The 9 languages of YopD", 'langues'),
  ('p', "All of YopD (buttons, menus, nodes, messages) exists in **9 languages**:"),
  ('ul', [

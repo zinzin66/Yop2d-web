@@ -40,6 +40,9 @@ GUIDES = [
     ('langue', 'guide_langue_yopd'),
 ]
 
+# Date de mise en ligne de chaque vidéo YouTube des guides (demandée par Google pour montrer la page dans ses résultats vidéo)
+DATES_VIDEOS = {'k1eGkgPxdeE': '2026-12-21', 'SoxYGfU5Tuw': '2026-12-22'}
+
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT   # textes de la page d'accueil de YopD
 
 STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
@@ -254,6 +257,16 @@ def faire_guide(guide, dossier, langue, noms, codes):
     haut = '../../' if langue == 'fr' else '../../../'
     f = lambda texte: forme(texte, langue, ici, noms)
     s = debut(langue, ici, '%s | YopD' % t.TITRE, t.DESCRIPTION, adresses, haut, guide)
+    for bloc in t.BLOCS:
+        if bloc[0] == 'video':   # données pour les moteurs de recherche : « cette page contient une vidéo »
+            if bloc[1] not in DATES_VIDEOS:
+                sys.exit('Vidéo %s : ajouter sa date dans DATES_VIDEOS' % bloc[1])
+            donnees = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': re.sub('<[^>]+>', '', f(bloc[2])),
+                       'description': t.DESCRIPTION, 'thumbnailUrl': 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % bloc[1],
+                       'uploadDate': DATES_VIDEOS[bloc[1]], 'embedUrl': 'https://www.youtube.com/embed/%s' % bloc[1],
+                       'contentUrl': 'https://www.youtube.com/watch?v=%s' % bloc[1]}
+            s.insert(s.index('</head>'), '<script type="application/ld+json">%s</script>'
+                     % json.dumps(donnees, ensure_ascii=False).replace('</', '<\\/'))
     s += ['<header>', '<h1>%s</h1>' % html.escape(t.TITRE), '<p>%s</p>' % html.escape(t.SOUS_TITRE),
           ligne_langues(langue, ici, adresses), '</header>', '<main>', '<p class="depuis">%s</p>' % f(t.DEPUIS)]
     for bloc in t.BLOCS:

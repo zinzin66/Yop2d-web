@@ -1,12 +1,13 @@
 """Guide « Choisir la langue de YopD », em português (mesmos blocos que fr.py). Traduit par Claude, PAS RELU."""
 TITRE = "Escolher o idioma do YopD"
 MENU = "Escolher o idioma"
-SOUS_TITRE = "Guia · 9 idiomas, com capturas de tela"
+SOUS_TITRE = "Guia · 9 idiomas, com um vídeo e capturas de tela"
 DESCRIPTION = "O YopD fala 9 idiomas: francês, inglês, espanhol, alemão, italiano, português, russo, indonésio e turco. Veja como escolher o seu idioma na primeira abertura e como trocá-lo depois."
 RETOUR = "← Yop2D"
 DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 216 (9 idiomas). As capturas vêm da versão de teste 217, em francês."
 PIED = "YopD · escolher o idioma"
 BLOCS = [
+ ('video', 'SoxYGfU5Tuw', "O vídeo: trocar o idioma do YopD, com os exemplos também traduzidos"),
  ('h2', "Os 9 idiomas do YopD", 'langues'),
  ('p', "Todo o YopD (botões, menus, nós, mensagens) existe em **9 idiomas**:"),
  ('ul', [
