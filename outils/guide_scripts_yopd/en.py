@@ -21,6 +21,12 @@ BLOCS = [
  ]),
  ('code', 'premier'),
  ('p', "When you tap a script in the list, YopD reads it again: it answers that the script is well written, or it shows the mistake and its line number."),
+ ('h2', "Writing upright, on a phone", 'debout'),
+ ('p', "The writing window has 3 keys at the top: **↶** undoes the last typing, **↷** redoes it, and **↻** turns the screen so you can write **upright** (from test build 219). Upright, the screen is taller: you see more lines and the keyboard gets in the way less, which is much more comfortable on a phone. When you close the window, the screen lies back down on its own."),
+ ('video', 'uVZj8gs9XNE', "The video: the ↻ key to write a script upright"),
+ ('img', 'scripts_ecrire_couche.jpg', "The writing window lying down, with ↶ ↷ ↻ at the top (screenshot in French)"),
+ ('img', 'scripts_ecrire_debout.jpg', "The same script after ↻: the screen is upright"),
+ ('tip', "**{N:Fermer}** never loses your work by mistake: if the text has changed, YopD asks “{N:Fermer sans enregistrer ?}” before closing."),
 
  ('h2', "2. Run it from a node", 'lancer'),
  ('ol', [

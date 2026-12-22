@@ -21,6 +21,12 @@ BLOCS = [
  ]),
  ('code', 'premier'),
  ('p', "Quando você toca em um script da lista, o YopD o relê: ele responde que o script está bem escrito, ou mostra o erro e o número da linha."),
+ ('h2', "Escrever na vertical, num telemóvel", 'debout'),
+ ('p', "A janela de escrita tem 3 teclas em cima: **↶** desfaz a última digitação, **↷** refaz-a e **↻** roda o ecrã para escrever **na vertical** (a partir do teste 219). Na vertical, o ecrã é mais alto: vês mais linhas e o teclado incomoda menos, o que é muito mais confortável num telemóvel. Ao fechar a janela, o ecrã volta sozinho à horizontal."),
+ ('video', 'uVZj8gs9XNE', "O vídeo: a tecla ↻ para escrever um script na vertical"),
+ ('img', 'scripts_ecrire_couche.jpg', "A janela de escrita na horizontal, com ↶ ↷ ↻ em cima (captura em francês)"),
+ ('img', 'scripts_ecrire_debout.jpg', "O mesmo script depois de ↻: o ecrã está na vertical"),
+ ('tip', "**{N:Fermer}** não perde nada por engano: se o texto mudou, o YopD pergunta «{N:Fermer sans enregistrer ?}» antes de fechar."),
 
  ('h2', "2. Rodá-lo com um nó", 'lancer'),
  ('ol', [
