@@ -57,7 +57,7 @@ BLOCS = [
  ('ul', [
   "**{N:Taille}**：{N:Normale}、{N:Grande}或{N:Très grande}，用来放大 YopD 的按钮和文字。",
   "**{N:Statistiques anonymes}**：如果不想发送，取消勾选即可。",
-  "**{N:Guides}**：打开 YopD 的帮助页面（有法语、英语、葡萄牙语、俄语、中文和日语；其他语言会显示英语）。",
+  "**{N:Guides}**：打开 YopD 的帮助页面（共有 13 种语言）。",
  ]),
 
  ('h2', "更进一步", 'plus'),

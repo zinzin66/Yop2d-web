@@ -58,7 +58,7 @@ BLOCS = [
  ('ul', [
   "**{N:Taille}** : {N:Normale}, {N:Grande} ou {N:Très grande}, pour agrandir les boutons et les textes de YopD.",
   "**{N:Statistiques anonymes}** : à décocher si tu ne veux pas les envoyer.",
-  "**{N:Guides}** : ouvre les pages d'aide de YopD (elles sont en français, anglais, portugais, russe, chinois et japonais ; les autres langues voient l'anglais).",
+  "**{N:Guides}** : ouvre les pages d'aide de YopD (elles existent dans les 13 langues).",
  ]),
 
  ('h2', "Pour aller plus loin", 'plus'),

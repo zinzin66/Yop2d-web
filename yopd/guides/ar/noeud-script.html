@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء عقدة بسكربت | YopD</title>
+<meta name="description" content="في YopD، حوّل سكربت Lua صغيرًا إلى عقدة: اكتبه، وتحقق منه، ثم اعثر عليه في قائمة «+» وصِله بعقد أخرى.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<meta property="og:title" content="إنشاء عقدة بسكربت | YopD">
+<meta property="og:description" content="في YopD، حوّل سكربت Lua صغيرًا إلى عقدة: اكتبه، وتحقق منه، ثم اعثر عليه في قائمة «+» وصِله بعقد أخرى.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/noeud-script.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/noeud-script.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/noeud-script.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/noeud-script.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="scripts.html">السكربتات في YopD</a>
+<a href="noeud-script.html" class="ici" aria-current="page">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="langue.html">اختيار اللغة</a>
+</div></details>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>إنشاء عقدة بسكربت</h1>
+<p>دليل · خطوة بخطوة، مع صور</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لتطبيق YopD، ابتداءً من النسخة التجريبية 199. الصور من الواجهة الفرنسية.</p>
+<h2 id="but">ماذا سنفعل؟</h2>
+<p>سنكتب سكربتًا صغيرًا يعالج البطل، ثم نستخدمه مثل أي عقدة أخرى: عقدة <strong>Soigner</strong> (علاج)، لها خانة واحدة ومخرجان. وبعد كتابتها، يستطيع أي شخص أن يضعها دون أن يرى السكربت أبدًا.</p>
+<p class="tip">💡 قبل أن تبدأ: أنشئ متغيرًا للعبة اسمه <code>sante</code> (الصحة)، قيمته 50 في البداية (صفحة العقد، زر المتغيرات، ثم + متغير). السكربت يستخدمه.</p>
+<h2 id="ouvrir">1. افتح مجلد السكربتات</h2>
+<div class="method"><ol><li>المس أدوات، ثم السكربتات....</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="قائمة أدوات مفتوحة على السكربتات..." loading="lazy"><figcaption>قائمة أدوات مفتوحة على السكربتات...</figcaption></figure>
+<p>تُفتح نافذة Assets على مجلد السكربتات. يبقى المجلد فارغًا ما دمت لم تكتب أي سكربت.</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="مجلد السكربتات، وصف الأزرار في الأعلى" loading="lazy"><figcaption>مجلد السكربتات، وصف الأزرار في الأعلى</figcaption></figure>
+<h2 id="ecrire">2. اكتب السكربت</h2>
+<div class="method"><ol><li>المس <strong>إنشاء</strong>، واكتب اسم السكربت ثم أكّد: يظهر في القائمة. (قبل النسخة التجريبية 219، كان اسمه «Script» فقط.)</li><li>المس <strong>تعديل</strong>: تُفتح نافذة الكتابة مع لوحة المفاتيح.</li><li>امسح كل شيء، ثم اكتب (أو الصق) السكربت أدناه.</li><li>المس <strong>حفظ</strong>.</li></ol></div>
+<p class="tip">💡 في نافذة الكتابة، الزران ↶ و ↷ يتراجعان عن آخر كتابة ويعيدانها، والزر ↻ يدير الشاشة لتكتب بالوضع العمودي (ابتداءً من النسخة التجريبية 219).</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>الأسطر الثلاثة الأولى هي <strong>الترويسة</strong>. وهي التي تحوّل السكربت إلى عقدة:</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>: اسم العقدة في قائمة «+».</li><li><code>-- input: quantite = 10</code>: <strong>خانة</strong> على البطاقة، قيمتها 10 في البداية. وهي في السكربت المتغير <code>quantite</code> (الكمية).</li><li><code>-- outputs: soigne, deja_plein</code>: <strong>مخرجان</strong> لكل منهما اسم (تم العلاج، الصحة كاملة من قبل). يختار السكربت المخرج الذي ينطلق بـ <code>return "soigne"</code> أو <code>return "deja_plein"</code>.</li></ul></div>
+<h2 id="verifier">3. تحقّق</h2>
+<p>المس السكربت في القائمة. السطر الأسفل يقول ما فهمه YopD: «العقدة «Soigner» · الخانات: 1 · المخارج: 2 · قائمة «+» للعقد». وإذا كان هناك خطأ، يخبرك ما هو وفي أي سطر.</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="تعرّف YopD على السكربت كعقدة: خانة واحدة ومخرجان" loading="lazy"><figcaption>تعرّف YopD على السكربت كعقدة: خانة واحدة ومخرجان</figcaption></figure>
+<p class="tip">💡 اسم العقدة يأتي من السطر <code>-- node:</code> وليس من اسم الملف. ومع ذلك يمكنك أن تعطي الملف اسمًا واضحًا بزر إعادة تسمية.</p>
+<h2 id="trouver">4. اعثر على العقدة</h2>
+<div class="method"><ol><li>افتح صفحة <strong>العقد</strong> والمس زر <strong>+</strong>.</li><li>في بحث: اكتب «soi». ستجد عقدتك أيضًا في مجموعة اللعبة والمشاهد.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="البحث عن «soi»: في الواجهة الفرنسية تظهر عقدتان باسم «Soigner»" loading="lazy"><figcaption>البحث عن «soi»: في الواجهة الفرنسية تظهر عقدتان باسم «Soigner»</figcaption></figure>
+<p class="tip attention">⚠️ في الواجهة الفرنسية التي تظهر في الصورة، توجد عقدتان <strong>اثنتان</strong> باسم «Soigner»! في القائمة، <strong>الخضراء</strong> هي سكربتك. أما <strong>الزرقاء</strong> فهي عقدة موجودة أصلًا في YopD (اسمها بالعربية «علاج»، وخانتاها «نقاط» و«الحد الأقصى»). اختر الخضراء. ولتجنب الالتباس، أعطِ عقدك أسماء غير موجودة من قبل في YopD.</p>
+<p>على البطاقة بعد وضعها: القائمة الأولى تختار العنصر (اسمه في السكربت <code>self</code>)، ثم تأتي خانة <strong>quantite</strong>. وعلى اليمين ثلاثة مخارج: <strong>soigne</strong> و<strong>deja_plein</strong> و<strong>ثم</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="بطاقتك «Soigner»: خانة quantite والمخارج soigne و deja_plein و ثم" loading="lazy"><figcaption>بطاقتك «Soigner»: خانة quantite والمخارج soigne و deja_plein و ثم</figcaption></figure>
+<h2 id="relier">5. صِلها بعقد أخرى</h2>
+<div class="method"><ol><li>ضع عقدة <strong>عند البدء</strong> وصِلها بعقدة <strong>Soigner</strong>.</li><li>صِل المخرج <strong>soigne</strong> بعقدة <strong>عرض نص</strong> تكتب: «تم العلاج! الصحة: {sante}».</li><li>صِل المخرج <strong>deja_plein</strong> بعقدة <strong>عرض نص</strong> أخرى تكتب: «أنت بكامل صحتك».</li><li>المس <strong>▶  تشغيل</strong>: ترتفع الصحة من 50 إلى 60، والرسالة تقول ذلك.</li></ol></div>
+<p class="tip">💡 غيّر خانة <strong>quantite</strong> على البطاقة (إلى 60 مثلًا): ترتفع الصحة إلى 100 كحد أقصى، وفي المرة التالية ينطلق المخرج <strong>deja_plein</strong>.</p>
+<h2 id="cases">6. خانات فيها قائمة</h2>
+<p class="tip">💡 ابتداءً من النسخة التجريبية 219.</p>
+<p>ليس من الضروري أن تكون الخانة رقمًا تكتبه. فما تضعه بعد <code>=</code> يحدد ما تعرضه البطاقة:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: <strong>قائمة عناصر</strong> المشهد. يستلم السكربت العنصر نفسه: <code>cible.x</code> و <code>cible:hide()</code>… (أو <code>nil</code> إذا لم تختر شيئًا).</li><li><code>-- input: actif = yes</code> (أو <code>no</code>): قائمة <strong>نعم / لا</strong>. يستلم السكربت <code>true</code> أو <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: <strong>قائمة خيارات</strong> (هنا: بطيء أو سريع). يستلم السكربت النص المختار.</li><li><code>-- input: compteur = variable</code>: <strong>قائمة المتغيرات</strong>. يستلم السكربت اسم المتغير: <code>get(compteur)</code> و <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 إذا وُصلت عقدة خضراء بالخانة، فلها الأولوية دائمًا على القائمة.</p>
+<h2 id="regles">قواعد يجب تذكّرها</h2>
+<div class="method"><ul><li><strong>4 خانات كحد أقصى</strong> (أربعة أسطر <code>-- input:</code>؛ واثنتان قبل النسخة التجريبية 220). تقبل الخانة رقمًا أو صيغة، وتقبل الأولى والثانية أيضًا عقدة خضراء.</li><li><strong>مخرجان كحد أقصى</strong>، بالإضافة إلى «ثم».</li><li>بدون السطر <code>-- outputs:</code> يكون للعقدة مخرج واحد، مثل أي فعل عادي.</li><li>إذا لم يُعِد السكربت شيئًا (بلا <code>return</code>)، ينطلق «ثم» فقط.</li><li>إذا غيّرت الترويسة لاحقًا، تتحدث البطاقات الموضوعة من قبل وحدها (ابتداءً من النسخة التجريبية 219؛ وقبلها، احذف البطاقة وضعها من جديد).</li><li>إذا استخدم السكربت متغيرًا غير موجود (هنا <code>sante</code>)، يخبرك شريط رسالة بالسطر الذي فيه المشكلة، وتستمر اللعبة.</li></ul></div>
+<h2 id="plus">للمزيد</h2>
+<p>يمكن للسكربت أيضًا أن <strong>يعطي قيمة</strong> دون ترويسة عقدة: ضع العقدة الخضراء <strong>قيمة من سكربت</strong> واختر السكربت؛ قيمتها هي ما يعيده السكربت بـ <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>كل الأوامر التي يفهمها السكربت موجودة في الدليل <a href="scripts.html">السكربتات في YopD</a>.</p>
+</main>
+<footer>YopD · إنشاء عقدة بسكربت</footer>
+</body>
+</html>

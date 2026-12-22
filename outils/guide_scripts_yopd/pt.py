@@ -89,7 +89,7 @@ BLOCS = [
  ]),
 
  ('h2', "11. Um exemplo completo", 'exemple'),
- ('p', "Na página inicial do YopD, aba **{N:En ligne}**, abra **Chuva de flores (scripts)**: um joguinho inteiro feito de 3 nós e 2 scripts explicados linha a linha. Abra a pasta {N:Scripts} dos {N:Assets} para lê-los, depois mude um número para ver o que acontece."),
+ ('p', "Na página inicial do YopD, aba **{N:Exemples}**, abra **Chuva de flores (scripts)**: um joguinho inteiro feito de 3 nós e 2 scripts explicados linha a linha. Abra a pasta {N:Scripts} dos {N:Assets} para lê-los, depois mude um número para ver o que acontece."),
 
  ('h2', "Todas as ordens", 'ordres'),
  ('ordres',),

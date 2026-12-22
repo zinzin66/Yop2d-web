@@ -89,7 +89,7 @@ BLOCS = [
  ]),
 
  ('h2', "11. Un exemple complet", 'exemple'),
- ('p', "Sur la page d'accueil de YopD, onglet **{N:En ligne}**, ouvre **Pluie de fleurs (scripts)** : un petit jeu entier fait de 3 nœuds et de 2 scripts expliqués ligne par ligne. Ouvre le dossier {N:Scripts} des {N:Assets} pour les lire, puis change un nombre pour voir ce que ça fait."),
+ ('p', "Sur la page d'accueil de YopD, onglet **{N:Exemples}**, ouvre **Pluie de fleurs (scripts)** : un petit jeu entier fait de 3 nœuds et de 2 scripts expliqués ligne par ligne. Ouvre le dossier {N:Scripts} des {N:Assets} pour les lire, puis change un nombre pour voir ce que ça fait."),
 
  ('h2', "Tous les ordres", 'ordres'),
  ('ordres',),

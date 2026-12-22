@@ -84,6 +84,6 @@ BLOCS = [
  ('p', "Tout ce que ton imagination a envie de faire : la carte raconte l'histoire, les nœuds lui donnent vie."),
 
  ('h2', "Pour aller plus loin", 'plus'),
- ('p', "Pour voir une histoire complète, ouvre l'onglet **{N:En ligne}** de l'écran d'accueil de YopD et télécharge « Où est Pompon ? » : chrono, clé cachée, coffre à code, prénom du joueur et 4 fins."),
+ ('p', "Pour voir une histoire complète, ouvre l'onglet **{N:Exemples}** de l'écran d'accueil de YopD et télécharge « Où est Pompon ? » : chrono, clé cachée, coffre à code, prénom du joueur et 4 fins."),
  ('p', "Tu veux un nœud bien à toi ? Lis [Créer un nœud avec un script](guide:noeud-script)."),
 ]

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skrip di YopD | YopD</title>
+<meta name="description" content="Menulis skrip kecil di YopD: membuat skrip, menjalankannya dengan node, variabel, objek, joystick, kamera, dan mengubah skrip menjadi node.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scripts.html">
+<meta property="og:title" content="Skrip di YopD | YopD">
+<meta property="og:description" content="Menulis skrip kecil di YopD: membuat skrip, menjalankannya dengan node, variabel, objek, joystick, kamera, dan mengubah skrip menjadi node.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scripts.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/scripts.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scripts.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scripts.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scripts.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scripts.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scripts.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/scripts.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/scripts.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scripts.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="scripts.html" class="ici" aria-current="page">Skrip di YopD</a>
+<a href="noeud-script.html">Membuat node dengan skrip</a>
+<a href="novel.html">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="langue.html">Memilih bahasa</a>
+</div></details>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Skrip di YopD</h1>
+<p>Panduan · melangkah lebih jauh dari node</p>
+<p class="langues" dir="ltr"><a href="../scripts.html" hreflang="fr">Français</a> · <a href="../en/scripts.html" hreflang="en">English</a> · <a href="../es/scripts.html" hreflang="es">Español</a> · <a href="../de/scripts.html" hreflang="de">Deutsch</a> · <a href="../it/scripts.html" hreflang="it">Italiano</a> · <a href="../pt/scripts.html" hreflang="pt">Português</a> · <a href="../ru/scripts.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/scripts.html" hreflang="tr">Türkçe</a> · <a href="../zh/scripts.html" hreflang="zh">中文</a> · <a href="../ja/scripts.html" hreflang="ja">日本語</a> · <a href="../ar/scripts.html" hreflang="ar">العربية</a> · <a href="../fa/scripts.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD, mulai versi uji 202. Skrip tidak wajib: seluruh YopD bisa dipakai tanpa menulis satu baris pun.</p>
+<h2 id="quoi">Apa itu skrip?</h2>
+<p>Skrip adalah teks pendek yang memberi perintah kepada YopD, baris demi baris. Tugasnya sama seperti node, tetapi cukup dengan beberapa baris, tidak perlu banyak kartu. Perintahnya ditulis <strong>dalam bahasa Inggris</strong>, apa adanya, di semua bahasa.</p>
+<p>Skrip dan node bekerja <strong>bersama</strong>: node menjalankan skrip, skrip membaca dan mengubah variabel yang sama dengan node, dan skrip bahkan bisa menjadi node yang dapat dipasang siapa saja tanpa melihat teksnya.</p>
+<p class="tip">💡 Tidak perlu menghafal semuanya: di YopD, Alat → Skrip (bantuan)... menampilkan daftar semua perintah, masing-masing dengan penjelasan singkat.</p>
+<h2 id="creer">1. Membuat skrip pertamamu</h2>
+<div class="method"><ol><li>Sentuh Alat → Skrip...: jendela Assets terbuka di folder <strong>Skrip</strong>.</li><li>Sentuh <strong>Buat</strong>: sebuah skrip contoh muncul di daftar.</li><li>Sentuh <strong>Ubah</strong>: jendela penulisan terbuka, lengkap dengan keyboard. Di atas keyboard, ada sebaris tanda yang berguna ( ) " = + − …</li><li>Hapus contohnya dan tulis baris di bawah ini, lalu sentuh <strong>Simpan</strong>.</li></ol></div>
+<pre><code>message("Bonjour !")</code></pre>
+<p>Saat kamu menyentuh skrip di daftar, YopD memeriksanya lagi: YopD menjawab “Skrip sudah benar”, atau menunjukkan kesalahannya beserta nomor barisnya.</p>
+<h2 id="debout">Menulis dengan layar tegak, di ponsel</h2>
+<p>Jendela penulisan punya 3 tombol di atas: <strong>↶</strong> membatalkan ketikan terakhir, <strong>↷</strong> mengulanginya, dan <strong>↻</strong> memutar layar supaya kamu bisa menulis dengan layar <strong>tegak</strong> (mulai versi uji 219). Saat tegak, layar jadi lebih tinggi: lebih banyak baris yang terlihat dan keyboard tidak terlalu menghalangi, jadi jauh lebih nyaman di ponsel. Saat jendela ditutup, layar kembali mendatar dengan sendirinya.</p>
+<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/uVZj8gs9XNE" title="Videonya: tombol ↻ untuk menulis skrip dengan layar tegak" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>Videonya: tombol ↻ untuk menulis skrip dengan layar tegak</figcaption></figure>
+<figure class="capture"><img src="../img/scripts_ecrire_couche.jpg" alt="Jendela penulisan saat layar mendatar, dengan ↶ ↷ ↻ di atas (tangkapan layar dalam bahasa Prancis)" loading="lazy"><figcaption>Jendela penulisan saat layar mendatar, dengan ↶ ↷ ↻ di atas (tangkapan layar dalam bahasa Prancis)</figcaption></figure>
+<figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="Skrip yang sama setelah ↻: layarnya tegak" loading="lazy"><figcaption>Skrip yang sama setelah ↻: layarnya tegak</figcaption></figure>
+<p class="tip">💡 <strong>Tutup</strong> tidak akan menghilangkan pekerjaanmu tanpa sengaja: kalau teksnya berubah, YopD bertanya “Tutup tanpa menyimpan?” sebelum menutup.</p>
+<h2 id="lancer">2. Menjalankannya dengan node</h2>
+<div class="method"><ol><li>Buka halaman <strong>Node</strong>.</li><li>Pasang node <strong>Saat mulai</strong>, lalu node <strong>Jalankan skrip</strong> (kelompok Game dan adegan), dan hubungkan keduanya.</li><li>Di kartunya, <strong>menu pertama</strong> untuk memilih objek dan <strong>menu kedua</strong> untuk memilih skrip.</li><li>Jalankan game: pesan singkat “Bonjour !” (Halo!) muncul.</li></ol></div>
+<p class="tip">💡 Objek yang dipilih di menu pertama bernama <strong><code>self</code></strong> di dalam skrip. Itulah “objek yang dikerjakan oleh skrip”.</p>
+<h2 id="variables">3. Variabel</h2>
+<p>Variabel game atau adegan ditulis <strong>dengan namanya</strong>, seperti di node. Kalau skrip mengubahnya, teks seperti “Skor: {score}” dan node langsung mengetahuinya. Kata <code>local</code> membuat variabel yang hanya ada di dalam skrip.</p>
+<pre><code>score = score + 1
+
+local bonus = 5
+score = score + bonus</code></pre>
+<p>Kalau namanya mengandung spasi atau huruf beraksen, pakai <code>get("my name")</code> dan <code>set("my name", 5)</code>.</p>
+<h2 id="objets">4. Objek</h2>
+<p><code>self</code> adalah objek dari node. <code>object("Porte")</code> mencari objek berdasarkan namanya, dan <code>objects("ennemi")</code> memberikan semua objek yang memiliki tag itu. Setelah tanda titik, kamu bisa membaca atau mengubah apa pun yang kamu mau: posisi, sudut, ukuran, terlihat atau tidak, teks…</p>
+<pre><code>self.x = self.x + 1
+self.angle = 45
+self.size = 2
+
+local porte = object("Porte")
+porte.visible = false
+
+for i, e in ipairs(objects("ennemi")) do
+    e:destroy()
+end</code></pre>
+<p>Posisi dan ukuran dihitung dalam <strong>meter</strong>, seperti di node (100 piksel gambar = 1 meter).</p>
+<h2 id="dure">5. Skrip singkat, atau skrip yang terus berjalan</h2>
+<p>Skrip biasa mengerjakan tugasnya <strong>sekaligus</strong>, lalu selesai. Untuk melakukan sesuatu <strong>di setiap frame</strong> (memutar, menggerakkan, mengawasi), tulislah fungsi bernama <code>update</code>. YopD memanggilnya terus-menerus; <code>dt</code> adalah waktu yang berlalu sejak frame sebelumnya.</p>
+<pre><code>function update(dt)
+    self.angle = self.angle + 180 * dt
+end</code></pre>
+<p>Skrip yang terus berjalan akan berhenti dengan node <strong>Hentikan skrip</strong>, dengan perintah <code>stop()</code> yang ditulis di dalam skrip, saat objeknya dihancurkan, atau saat adegan berganti.</p>
+<h2 id="attendre">6. Menunggu</h2>
+<p><code>wait(1)</code> menidurkan skrip selama 1 detik. Game-nya sendiri tetap berjalan. Setelah itu skrip melanjutkan ke baris berikutnya: praktis untuk hitungan mundur atau adegan kecil yang diatur waktunya.</p>
+<pre><code>show("3")
+wait(1)
+show("2")
+wait(1)
+show("1")
+wait(1)
+show()</code></pre>
+<p class="tip attention">⚠️ <code>wait</code> tidak bekerja di dalam <code>update</code>, juga tidak di node hijau: YopD memberitahunya lewat pesan singkat.</p>
+<h2 id="manette">7. Joystick, jari, dan tombol</h2>
+<p>Skrip membaca joystick dengan <code>joystick_x</code> dan <code>joystick_y</code> (dari −1 sampai 1), jari dengan <code>touch_x</code>, <code>touch_y</code>, dan <code>touching</code>, serta kemiringan perangkat dengan <code>tilt_x</code> dan <code>tilt_y</code>. <code>button("jump")</code> memberi tahu apakah sebuah tombol game sedang ditahan: <code>"left"</code>, <code>"right"</code>, <code>"jump"</code>, atau <code>"action"</code>.</p>
+<pre><code>function update(dt)
+    self.x = self.x + joystick_x * 5 * dt
+    self.y = self.y + joystick_y * 5 * dt
+    if button("action") then
+        sound(1)
+    end
+end</code></pre>
+<p class="tip">💡 Joystick dan tombol muncul sendiri di layar begitu ada skrip yang memakainya.</p>
+<p>Mulai versi uji 219, skrip juga tahu <strong>objek mana yang ada di bawah jari</strong>: <code>self.touched</code> memberi tahu apakah jari ada di objek, <code>touched_object</code> memberikan objek yang disentuh (atau <code>nil</code> kalau tidak ada), dan <code>object_at(x, y)</code> memberikan objek yang ada di suatu tempat. Kata-kata yang sama juga bisa dipakai di rumus, dan ada node <strong>Jika jari di objek</strong> serta <strong>Objek di bawah jari</strong>. Mulai versi uji 220, skrip yang dipasang pada objek juga bisa punya fungsi <code>on_tap()</code>: fungsi ini berjalan satu kali, tepat saat jari menyentuh objek itu.</p>
+<pre><code>function update(dt)
+    if self.touched then
+        self.size = 1.3
+    else
+        self.size = 1
+    end
+
+    local o = touched_object
+    if o then show(o.name) end
+end</code></pre>
+<h2 id="camera">8. Kamera, melompat, mendorong</h2>
+<p><code>camera(self)</code> membuat kamera mengikuti objek, <code>camera(0, 0)</code> menaruhnya di suatu tempat, <code>camera()</code> membuatnya diam. <code>zoom</code> dan <code>shake</code> mengatur zoom dan mengguncang layar. <code>self:jump(2)</code> membuat objek melompat dan <code>self:push(90, 5)</code> mendorongnya (sudut, kekuatan): hasilnya persis seperti node dengan nama yang sama.</p>
+<pre><code>camera(self)
+zoom(1.5)
+shake(0.4)
+
+self:jump(2)
+self:push(90, 5)</code></pre>
+<h2 id="noeud">9. Skrip menjadi node</h2>
+<p>Kalau skrip diawali dengan <strong>kepala skrip</strong>, skrip itu muncul sendiri di menu “+” node, berwarna biru toska. Pemula pun bisa memasangnya seperti node lain, tanpa pernah melihat teksnya.</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<div class="method"><ul><li><code>-- node: Soigner</code>: nama node.</li><li><code>-- input: quantite = 10</code>: sebuah <strong>kolom</strong> di kartu, dengan nilai awalnya. Di dalam skrip, ini adalah variabel dengan nama itu. Maksimal empat kolom (dua sebelum versi uji 220).</li><li><code>-- outputs: soigne, deja_plein</code>: dua <strong>keluaran</strong> yang diberi nama. Skrip memilih dengan <code>return "soigne"</code>. Maksimal dua keluaran, selain “lalu”.</li></ul></div>
+<p>Skrip juga bisa <strong>memberikan nilai</strong> ke node hijau. Pasang node hijau <strong>Nilai skrip</strong>, lalu pilih skripnya: nilainya adalah apa yang dikembalikan skrip dengan <code>return</code>.</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<h2 id="erreurs">10. Kalau tidak berhasil</h2>
+<div class="method"><ul><li>Salah tulis tidak pernah merusak game: pesan singkat memberi tahu <strong>skrip mana</strong>, <strong>baris mana</strong>, dan sebabnya, lalu game berlanjut.</li><li>Skrip yang berputar tanpa akhir dihentikan sendiri oleh YopD.</li><li><code>print(n)</code> menulis sebuah nilai di log jendela Variabel selama game berjalan: praktis untuk memahami apa yang terjadi.</li><li>Skrip tidak bisa menyentuh file maupun ponselmu: skrip hanya mengatur game.</li></ul></div>
+<h2 id="exemple">11. Contoh lengkap</h2>
+<p>Di halaman awal YopD, tab <strong>Contoh</strong>, buka <strong>Hujan bunga (skrip)</strong>: sebuah game kecil yang utuh, dibuat dari 3 node dan 2 skrip yang dijelaskan baris demi baris. Buka folder Skrip di Assets untuk membacanya, lalu ubah sebuah angka untuk melihat apa yang terjadi.</p>
+<h2 id="ordres">Semua perintah</h2>
+<table class="ordres"><tr><th>Yang ditulis</th><th>Yang terjadi</th></tr>
+<tr class="titre"><td colspan="2">Dasar-dasar</td></tr>
+<tr><td><code>-- note</code></td><td>Catatan untuk diri sendiri: YopD tidak membacanya</td></tr>
+<tr><td><code>local n = 0</code></td><td>Variabel yang hanya ada di skrip</td></tr>
+<tr><td><code>score = score + 1</code></td><td>Variabel game atau adegan</td></tr>
+<tr><td><code>get("score")  set("score", 5)</code></td><td>Sama, lewat namanya (spasi, aksen)</td></tr>
+<tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>Jika… jika tidak</td></tr>
+<tr><td><code>for i = 1, 10 do ... end</code></td><td>Ulangi 10 kali</td></tr>
+<tr><td><code>function update(dt) ... end</code></td><td>Di setiap frame</td></tr>
+<tr><td><code>function on_tap() ... end</code></td><td>Saat objek disentuh (versi uji 220)</td></tr>
+<tr><td><code>wait(1.5)</code></td><td>Tunggu 1,5 detik, lalu lanjut</td></tr>
+<tr><td><code>stop()</code></td><td>Hentikan skrip ini</td></tr>
+<tr><td><code>math.random(1, 6)</code></td><td>Angka acak dari 1 sampai 6</td></tr>
+<tr><td><code>time()</code></td><td>Lama bermain dalam detik</td></tr>
+<tr><td><code>calc("len(nom)")</code></td><td>Rumus YopD</td></tr>
+<tr><td><code>joystick_x  joystick_y</code></td><td>Joystick, dari −1 sampai 1</td></tr>
+<tr><td><code>touch_x  touch_y  touching</code></td><td>Posisi jari; apakah jari sedang menyentuh?</td></tr>
+<tr><td><code>touched_object  object_at(2, 3)</code></td><td>Objek di bawah jari; objek di tempat ini (versi uji 219)</td></tr>
+<tr><td><code>tilt_x  tilt_y</code></td><td>Kemiringan perangkat</td></tr>
+<tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Apakah tombol game ini sedang ditahan?</td></tr>
+<tr class="titre"><td colspan="2">Game</td></tr>
+<tr><td><code>message("Bravo", 2)</code></td><td>Pesan singkat selama 2 detik</td></tr>
+<tr><td><code>show("Gagné !")  show()</code></td><td>Teks besar; menghapusnya</td></tr>
+<tr><td><code>print(n)</code></td><td>Tulis ke log</td></tr>
+<tr><td><code>sound("saut")  sound(1)</code></td><td>Putar suara (namanya, atau 1 sampai 4)</td></tr>
+<tr><td><code>music("nom")  music()</code></td><td>Putar musik; hentikan musik</td></tr>
+<tr><td><code>scene("Niveau 2")</code></td><td>Pindah ke sebuah adegan</td></tr>
+<tr><td><code>call("porte")</code></td><td>Jalankan peristiwa “Saat dipanggil”</td></tr>
+<tr><td><code>run("Mon nœud")</code></td><td>Jalankan salah satu dari “Node saya”</td></tr>
+<tr class="titre"><td colspan="2">Objek</td></tr>
+<tr><td><code>self</code></td><td>Objek yang dipilih di node</td></tr>
+<tr><td><code>other</code></td><td>Objek yang lain, setelah bersentuhan</td></tr>
+<tr><td><code>object("Lutin")</code></td><td>Objek berdasarkan namanya</td></tr>
+<tr><td><code>objects("ennemi")  objects()</code></td><td>Semua objek dengan suatu tag; semua objek</td></tr>
+<tr><td><code>create(self)</code></td><td>Salinan objek</td></tr>
+<tr><td><code>self.x  self.y  self.z</code></td><td>Posisinya</td></tr>
+<tr><td><code>self.width  self.height</code></td><td>Lebarnya, tingginya</td></tr>
+<tr><td><code>self.size  self.angle</code></td><td>Skalanya (1 = normal), sudutnya</td></tr>
+<tr><td><code>self.opacity  self.visible</code></td><td>Opasitasnya (0 sampai 100); terlihat atau tidak</td></tr>
+<tr><td><code>self.text  self.tag  self.name</code></td><td>Teksnya, tagnya, namanya</td></tr>
+<tr><td><code>self.life  self.vie</code></td><td>Nyawanya; sebuah variabel objek</td></tr>
+<tr><td><code>self.speedx  self.speedy</code></td><td>Kecepatannya</td></tr>
+<tr><td><code>self:touches(other)</code></td><td>Apakah kedua objek ini bersentuhan?</td></tr>
+<tr><td><code>self.touched</code></td><td>Apakah jari ada di atasnya? (versi uji 219)</td></tr>
+<tr><td><code>self:push(90, 5)  self:jump(2)</code></td><td>Dorong (sudut, kekuatan); lompat</td></tr>
+<tr><td><code>self:destroy()  self.exists</code></td><td>Hancurkan; apakah masih ada?</td></tr>
+<tr class="titre"><td colspan="2">Kamera</td></tr>
+<tr><td><code>camera(self)  camera(0, 0)  camera()</code></td><td>Kamera mengikuti objek; ditaruh di suatu tempat; tetap diam</td></tr>
+<tr><td><code>camera_x  camera_y</code></td><td>Posisi kamera</td></tr>
+<tr><td><code>zoom(1.5)  shake(0.4)</code></td><td>Zoom; guncangan (detik)</td></tr>
+</table>
+</main>
+<footer>YopD · panduan skrip</footer>
+</body>
+</html>
