@@ -1,5 +1,9 @@
 # Le jeu vitrine de YopD : plan du chapitre 1
 
+> **GARDÉ POUR PLUS TARD (22/12/2026, décision de l'utilisateur).** L'histoire plaît, mais ce n'est pas le premier jeu à montrer :
+> il faut d'abord une **vitrine courte et spectaculaire**, qui étonne dès les premières secondes et donne envie d'installer YopD.
+> Piste de départ de l'utilisateur : reprendre Bounce ou Flock (exemples du Yop2D actuel) et y ajouter ce que YopD fait de mieux.
+
 Écrit le 22/12/2026. **PROPOSITION : rien n'est validé, rien n'est construit.** L'utilisateur corrige, puis on fabrique.
 
 **But :** un vrai petit jeu 3D, fini, qui prouve qu'on peut faire un jeu entier avec YopD.
