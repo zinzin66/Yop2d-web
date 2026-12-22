@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novel 模式：用卡片讲故事 | YopD</title>
+<meta name="description" content="在 YopD 中，像画漫画一样制作视觉小说：每张卡片都是一个真正的场景，把卡片连接起来，决定什么时候进入下一张，想用节点时再添加节点。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/novel.html">
+<meta property="og:title" content="Novel 模式：用卡片讲故事 | YopD">
+<meta property="og:description" content="在 YopD 中，像画漫画一样制作视觉小说：每张卡片都是一个真正的场景，把卡片连接起来，决定什么时候进入下一张，想用节点时再添加节点。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/novel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/novel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/novel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/novel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/novel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html">用脚本创建节点</a>
+<a href="novel.html" class="ici" aria-current="page">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="langue.html">选择语言</a>
+</div></details>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Novel 模式：用卡片讲故事</h1>
+<p>介绍 · 附截图</p>
+<p class="langues" dir="ltr"><a href="../novel.html" hreflang="fr">Français</a> · <a href="../en/novel.html" hreflang="en">English</a> · <a href="../pt/novel.html" hreflang="pt">Português</a> · <a href="../ru/novel.html" hreflang="ru">Русский</a> · <strong>中文</strong> · <a href="../ja/novel.html" hreflang="ja">日本語</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 YopD。截图来自测试版 206，界面为法语。本页会逐步补充。</p>
+<h2 id="idee">像漫画一样搭建的故事</h2>
+<p>在 <strong>Novel</strong> 模式里，你的故事是一张<strong>地图</strong>：每张卡片是一个场景，用箭头连接起来。整个故事的路线和结局一目了然。</p>
+<p>每张卡片都是 YopD 里<strong>真正的场景</strong>：背景、角色、对话……以及引擎能做到的一切。一个有选项、有多个结局的完整故事，<strong>不用一个节点</strong>就能做出来。节点是额外的工具，让场景更加生动。</p>
+<h2 id="creer">1. 创建 Novel 项目</h2>
+<div class="method"><ol><li>在 YopD 首页，点按<strong>+ 创建项目...</strong>。</li><li>输入<strong>游戏名称</strong>。</li><li>在<strong>第一个场景</strong>中，选择 <strong>Novel</strong>。</li><li>选择屏幕方向：<strong>横屏（横放）</strong>或<strong>竖屏（竖放）</strong>。</li><li>点按<strong>创建</strong>。</li></ol></div>
+<figure class="capture"><img src="../img/novel_1.jpg" alt="新项目窗口，已选择 Novel（截图为法语界面）" loading="lazy"><figcaption>新项目窗口，已选择 Novel（截图为法语界面）</figcaption></figure>
+<p class="tip">💡 YopD 会自动准备好<strong>标题画面</strong>（作为起点的场景）和<strong>玩家菜单</strong>（存档、历史记录、自动播放……）。它们都是普通场景：你可以随意修改。</p>
+<h2 id="carte">2. 故事地图</h2>
+<p>上方的<strong>故事</strong>按钮会打开地图。每张卡片都显示它的场景画面。</p>
+<figure class="capture"><img src="../img/novel_2.jpg" alt="地图：先是标题画面，然后是“La rencontre”（相遇），再到“Lina et Tom”（Lina 和 Tom），它通向两个场景" loading="lazy"><figcaption>地图：先是标题画面，然后是“La rencontre”（相遇），再到“Lina et Tom”（Lina 和 Tom），它通向两个场景</figcaption></figure>
+<div class="method"><ul><li><strong>点按</strong>卡片选中它；<strong>再点按一次</strong>打开它。</li><li><strong>拖动</strong>卡片可以移动它；拖动空白处可以在地图里移动。</li><li>左边的<strong>场景列表</strong>面板：+ 新建、打开、复制、重命名、起点（游戏从这个场景开始）、复制（不含文本）（副本保留背景、角色和箭头，但不保留台词）和删除。</li><li><strong>玩家菜单</strong>单独放在一边（带“HUD”标签）：它显示在整个故事的上层，不需要连接。</li></ul></div>
+<h2 id="relier">3. 连接卡片</h2>
+<div class="method"><ol><li>把卡片右边的小箭头 <strong>▶</strong> 拖到另一张卡片上：两个场景就连接好了。</li><li>把箭头放到空白处：YopD 会创建一个<strong>新场景</strong>，并且已经连接好。</li><li>从同一张卡片引出两个箭头，就形成一个<strong>选项</strong>：连线会变成橙色。</li></ol></div>
+<h2 id="scene">4. 卡片里面：一个真正的场景</h2>
+<p>打开一张卡片：它就是 YopD 的一个场景，有背景，有角色。底部有一排按钮，讲故事需要的东西都在这里：</p>
+<figure class="capture"><img src="../img/novel_4.jpg" alt="场景“Dans la maison”（在屋子里）和底部的按钮栏" loading="lazy"><figcaption>场景“Dans la maison”（在屋子里）和底部的按钮栏</figcaption></figure>
+<div class="method"><ul><li><strong>角色</strong>：谁在这个场景里。</li><li><strong>对话</strong>：所有台词，排在一个表格里（谁说话、文本、点按后或几秒后继续）。</li><li><strong>后续</strong>：什么时候、去哪个场景（见下文）。</li><li><strong>氛围</strong>、<strong>样式</strong>：场景的气氛和文字的外观。</li><li><strong>倒计时</strong>：限时回答。</li><li><strong>输入框</strong>：让玩家输入文字（名字、密码……）。</li><li><strong>语言</strong>：用多种语言讲故事。</li></ul></div>
+<h2 id="suite">5. “后续”窗口：什么时候进入下一个场景</h2>
+<p>地图上的每个箭头都会出现在这里，并标出它通向的场景名称。对每个箭头，<strong>条件：</strong> 决定由什么来触发它：</p>
+<figure class="capture"><img src="../img/novel_5.jpg" alt="进入下一个场景的 5 种方式" loading="lazy"><figcaption>进入下一个场景的 5 种方式</figcaption></figure>
+<div class="method"><ul><li><strong>对话结束</strong>：读完最后一句台词就继续。</li><li><strong>回答</strong>：出现一个按钮，上面是你写的文字（这里是“Je vais vous aider !”，意思是“我来帮你们！”）。</li><li><strong>计时</strong>：几秒钟后继续。</li><li><strong>点按</strong>：玩家点按场景里的一个对象（门、钥匙……）。</li><li><strong>一个变量</strong>：变量达到正确的值时继续（密码正确、爱心足够……）。</li></ul></div>
+<p>在一个回答下面，<strong>给予：</strong> 会在玩家选择它时修改一个变量：例如让“amitie”（友情）增加 1。友情爱心就是这样计算的。</p>
+<figure class="capture"><img src="../img/novel_3.jpg" alt="两个回答：第一个让“amitie”+1" loading="lazy"><figcaption>两个回答：第一个让“amitie”+1</figcaption></figure>
+<div class="method"><ul><li><strong>在图片上选择</strong>：把回答按钮放到图片上你想要的位置。</li><li><strong>查看地图</strong>：回到故事地图。</li><li><strong>+ 运行我的节点</strong>：箭头不去下一个场景，而是运行你的一个节点（例如先播放一小段动画再继续）。</li></ul></div>
+<p class="tip">💡 这一切都<strong>不需要节点</strong>：YopD 会自动读取箭头。一个完整的故事，包括选项、倒计时和多个结局，用地图和“后续”窗口就能做好。</p>
+<h2 id="noeuds">6. 用节点更进一步（如果你想的话）</h2>
+<p>因为每张卡片都是真正的场景，你可以打开它的<strong>节点</strong>页面，添加 YopD 能做的任何东西。给你几个点子：</p>
+<div class="method"><ul><li><strong>视频</strong>：在场景里放一个视频对象，再用节点播放视频（片头、回忆、电视画面……）。</li><li><strong>动画</strong>：蹦蹦跳跳的角色、打开的门，用节点播放动画。</li><li><strong>小游戏</strong>：一个场景可以是一个真正的 2D 小游戏。玩家获胜后，一个变量会改变，“一个变量”类型的箭头就让故事继续。</li><li><strong>Novel 专用节点</strong>：当对话结束时、开始对话、跳到对话的某一行、提出选项……</li></ul></div>
+<p>尽情发挥你的想象力：地图讲述故事，节点赋予它生命。</p>
+<h2 id="plus">更进一步</h2>
+<p>想看一个完整的故事，请打开 YopD 首页的<strong>在线</strong>标签页，下载“Pompon 在哪里？”：里面有倒计时、藏起来的钥匙、密码箱、玩家的名字和 4 个结局。</p>
+<p>想要一个完全属于你自己的节点？请看<a href="noeud-script.html">用脚本创建节点</a>。</p>
+</main>
+<footer>YopD · Novel 模式</footer>
+</body>
+</html>

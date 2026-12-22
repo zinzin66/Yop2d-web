@@ -1,14 +1,14 @@
 """Guide « Choisir la langue de YopD », em português (mesmos blocos que fr.py). Traduit par Claude, PAS RELU."""
 TITRE = "Escolher o idioma do YopD"
 MENU = "Escolher o idioma"
-SOUS_TITRE = "Guia · 9 idiomas, com capturas de tela"
-DESCRIPTION = "O YopD fala 9 idiomas: francês, inglês, espanhol, alemão, italiano, português, russo, indonésio e turco. Veja como escolher o seu idioma na primeira abertura e como trocá-lo depois."
+SOUS_TITRE = "Guia · 13 idiomas, com capturas de tela"
+DESCRIPTION = "O YopD fala 13 idiomas: francês, inglês, espanhol, alemão, italiano, português, russo, indonésio, turco, árabe, persa, chinês e japonês. Veja como escolher o seu idioma na primeira abertura e como trocá-lo depois."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 216 (9 idiomas). As capturas vêm da versão de teste 217, em francês."
+DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 228 (13 idiomas; 9 desde a versão 216). As capturas vêm da versão de teste 217, em francês."
 PIED = "YopD · escolher o idioma"
 BLOCS = [
- ('h2', "Os 9 idiomas do YopD", 'langues'),
- ('p', "Todo o YopD (botões, menus, nós, mensagens) existe em **9 idiomas**:"),
+ ('h2', "Os 13 idiomas do YopD", 'langues'),
+ ('p', "Todo o YopD (botões, menus, nós, mensagens) existe em **13 idiomas**:"),
  ('ul', [
   "**Français** (francês)",
   "**English** (inglês)",
@@ -19,8 +19,12 @@ BLOCS = [
   "**Русский** (russo)",
   "**Bahasa Indonesia** (indonésio)",
   "**Türkçe** (turco)",
+  "**العربية** (árabe)",
+  "**فارسی** (persa)",
+  "**中文** (chinês)",
+  "**日本語** (japonês)",
  ]),
- ('tip', "Outros idiomas virão. Os que se escrevem da direita para a esquerda, como o árabe e o persa, estão previstos para mais tarde."),
+ ('tip', "O árabe e o persa se escrevem da direita para a esquerda: os textos ficam alinhados à direita, os botões continuam no mesmo lugar que nos outros idiomas."),
 
  ('h2', "1. Na primeira abertura", 'premier'),
  ('p', "Na primeira vez, o YopD abre a janela **Language / Langue**. Cada idioma está escrito **no próprio idioma**: você o reconhece sem saber ler francês."),
@@ -53,7 +57,7 @@ BLOCS = [
  ('ul', [
   "**{N:Taille}**: {N:Normale}, {N:Grande} ou {N:Très grande}, para aumentar os botões e os textos do YopD.",
   "**{N:Statistiques anonymes}**: desmarque se não quiser enviá-las.",
-  "**{N:Guides}**: abre as páginas de ajuda do YopD (em francês, inglês, português e russo; os outros idiomas veem o inglês).",
+  "**{N:Guides}**: abre as páginas de ajuda do YopD (em francês, inglês, português, russo, chinês e japonês; os outros idiomas veem o inglês).",
  ]),
 
  ('h2', "Para ir mais longe", 'plus'),
