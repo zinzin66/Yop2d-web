@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Fabrique la partie YopD du site : la page d'accueil de YopD (yopd/index.html en français, yopd/<langue>/index.html) et ses guides
-(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans 4 langues (fr, en, pt, ru).
-YopD lui-même a 9 langues depuis l'essai 216 (+ es, de, it, id, tr) : ces langues voient les guides en anglais.
+(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans 6 langues (fr, en, pt, ru, zh, ja).
+YopD lui-même a 13 langues depuis l'essai 228 (+ es, de, it, id, tr, ar, fa) : ces langues voient les guides en anglais.
 
     python3 outils/generer_yopd.py [clone de YopD]
 
 Chaque page a la même barre en haut : « YopD » (retour à l'accueil de YopD), le menu déroulant « Aides » (la liste GUIDES ci-dessous,
 dans cet ordre) et « Yop2D » (accueil du site).
-NOUVEAU GUIDE = un dossier outils/<dossier>/ avec fr.py, en.py, pt.py, ru.py (TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
-mêmes blocs dans les 4 langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
+NOUVEAU GUIDE = un dossier outils/<dossier>/ avec fr.py, en.py, pt.py, ru.py, zh.py, ja.py (TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
+mêmes blocs dans les 6 langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
 Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
 ('img', fichier de yopd/guides/img/, légende), et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 SITE = 'https://zinzin66.github.io/Yop2d-web/'
-LANGUES = ['fr', 'en', 'pt', 'ru']   # langues des guides (YopD en a 9 depuis l'essai 216 : noms.json n'est fait que pour celles-ci)
+LANGUES = ['fr', 'en', 'pt', 'ru', 'zh', 'ja']   # langues des guides (YopD en a 13 depuis l'essai 228 : noms.json n'est fait que pour celles-ci)
 # la page d'accueil de YopD est dans les 12 langues du site (21/12/2026, décision de l'utilisateur) ; ses liens vers les guides
 # vont vers l'anglais quand le guide n'existe pas dans la langue
 LANGUES_ACCUEIL = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ar', 'fa', 'id']

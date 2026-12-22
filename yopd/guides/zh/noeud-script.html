@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用脚本创建节点 | YopD</title>
+<meta name="description" content="在 YopD 中，把一小段 Lua 脚本变成节点：编写脚本、检查脚本、在“+”菜单里找到它，再把它和其他节点连接起来。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<meta property="og:title" content="用脚本创建节点 | YopD">
+<meta property="og:description" content="在 YopD 中，把一小段 Lua 脚本变成节点：编写脚本、检查脚本、在“+”菜单里找到它，再把它和其他节点连接起来。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/noeud-script.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/noeud-script.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/noeud-script.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/noeud-script.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/noeud-script.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html" class="ici" aria-current="page">用脚本创建节点</a>
+<a href="novel.html">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="langue.html">选择语言</a>
+</div></details>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>用脚本创建节点</h1>
+<p>指南 · 一步一步来，附截图</p>
+<p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <strong>中文</strong> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 YopD 测试版 199 及以后。截图为法语界面。</p>
+<h2 id="but">我们要做什么</h2>
+<p>我们来写一小段给主角治疗的脚本，然后像普通节点一样使用它：这个节点叫 <strong>Soigner</strong>（法语，意思是“治疗”），有一个参数和两个出口。写好以后，任何人都可以放置它，完全不用看脚本。</p>
+<p class="tip">💡 开始之前：创建一个名为 <code>sante</code>（生命值）的游戏变量，初始值为 50（节点页面，变量按钮，然后点按+ 变量）。脚本会用到它。</p>
+<h2 id="ouvrir">1. 打开脚本文件夹</h2>
+<div class="method"><ol><li>点按工具，然后点按脚本...</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_1.jpg" alt="打开的工具菜单，选中脚本...（截图为法语界面）" loading="lazy"><figcaption>打开的工具菜单，选中脚本...（截图为法语界面）</figcaption></figure>
+<p>Assets 窗口会打开，并显示脚本文件夹。还没有写脚本时，它是空的。</p>
+<figure class="capture"><img src="../img/noeud_script_2.jpg" alt="脚本文件夹，上方是一排按钮" loading="lazy"><figcaption>脚本文件夹，上方是一排按钮</figcaption></figure>
+<h2 id="ecrire">2. 编写脚本</h2>
+<div class="method"><ol><li>点按<strong>创建</strong>，输入脚本的名称并确认：它会出现在列表里。（在测试版 219 之前，它会自动命名为“Script”。）</li><li>点按<strong>修改</strong>：编写窗口会打开，并显示键盘。</li><li>删除全部内容，然后输入（或粘贴）下面的脚本。</li><li>点按<strong>保存</strong>。</li></ol></div>
+<p class="tip">💡 在编写窗口里，↶ 和 ↷ 键可以撤销和重做上一次输入，↻ 键可以旋转屏幕，方便竖着写（从测试版 219 起）。</p>
+<pre><code>-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante &gt;= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"</code></pre>
+<p>前三行是<strong>开头说明</strong>。正是它们把脚本变成了节点：</p>
+<div class="method"><ul><li><code>-- node: Soigner</code>：节点在“+”菜单里的名称。</li><li><code>-- input: quantite = 10</code>：卡片上的一个<strong>参数</strong>，初始值为 10。在脚本里，它就是变量 <code>quantite</code>（数量）。</li><li><code>-- outputs: soigne, deja_plein</code>：两个有名称的<strong>出口</strong>（已治疗、已经满了）。脚本用 <code>return "soigne"</code> 或 <code>return "deja_plein"</code> 决定从哪个出口继续。</li></ul></div>
+<h2 id="verifier">3. 检查</h2>
+<p>在列表里点按这个脚本。最下面一行会告诉你 YopD 理解了什么：“节点‘Soigner’ · 1 个参数 · 2 个出口 · 节点的‘+’菜单”。如果有错误，它会说明是什么错误、在哪一行。</p>
+<figure class="capture"><img src="../img/noeud_script_3.jpg" alt="脚本被识别为节点：1 个参数，2 个出口" loading="lazy"><figcaption>脚本被识别为节点：1 个参数，2 个出口</figcaption></figure>
+<p class="tip">💡 节点的名称来自 <code>-- node:</code> 这一行，而不是文件名。你仍然可以用重命名给文件起一个清楚的名称。</p>
+<h2 id="trouver">4. 找到节点</h2>
+<div class="method"><ol><li>打开<strong>节点</strong>页面，点按 <strong>+</strong> 按钮。</li><li>在搜索：里输入“soi”。你的节点也在游戏和场景这一类里。</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="搜索“soi”：有两个“Soigner”节点（法语界面）" loading="lazy"><figcaption>搜索“soi”：有两个“Soigner”节点（法语界面）</figcaption></figure>
+<p class="tip attention">⚠️ 截图里有<strong>两个</strong>“Soigner”！在列表里，<strong>绿色</strong>的是你的脚本；<strong>蓝色</strong>的是 YopD 自带的节点（带有“点数”和“最大值”参数），它在中文界面里叫“治疗”。请选择绿色的。为了避免混淆，给你的节点起一个 YopD 里还没有的名称。</p>
+<p>在放好的卡片上：第一个菜单选择对象（在脚本里它叫 <code>self</code>），接着是参数 <strong>quantite</strong>。右边有三个出口：<strong>soigne</strong>、<strong>deja_plein</strong> 和<strong>然后</strong>。</p>
+<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="你的“Soigner”卡片：参数 quantite，以及出口 soigne、deja_plein 和然后" loading="lazy"><figcaption>你的“Soigner”卡片：参数 quantite，以及出口 soigne、deja_plein 和然后</figcaption></figure>
+<h2 id="relier">5. 和其他节点连接</h2>
+<div class="method"><ol><li>放置节点<strong>启动时</strong>，把它连接到 <strong>Soigner</strong>。</li><li>把出口 <strong>soigne</strong> 连接到一个<strong>显示文本</strong>节点，内容写：“治疗好了！生命值：{sante}”。</li><li>把出口 <strong>deja_plein</strong> 连接到另一个<strong>显示文本</strong>节点，内容写：“已经很健康了”。</li><li>点按<strong>▶  运行</strong>：生命值从 50 变成 60，屏幕上会显示这条消息。</li></ol></div>
+<p class="tip">💡 修改卡片上的参数 <strong>quantite</strong>（例如改成 60）：生命值最多升到 100，下一次就会从出口 <strong>deja_plein</strong> 继续。</p>
+<h2 id="cases">6. 带菜单的参数</h2>
+<p class="tip">💡 从测试版 219 起。</p>
+<p>参数不一定是要输入的数字。<code>=</code> 后面写的内容决定卡片上显示什么：</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>：场景的<strong>对象菜单</strong>。脚本会得到对象本身：<code>cible.x</code>、<code>cible:hide()</code>……（如果什么都没选，就是 <code>nil</code>）。</li><li><code>-- input: actif = yes</code>（或 <code>no</code>）：<strong>是 / 否</strong>菜单。脚本会得到 <code>true</code> 或 <code>false</code>。</li><li><code>-- input: mode = lent | vite</code>：<strong>选项列表</strong>。脚本会得到所选的文本。</li><li><code>-- input: compteur = variable</code>：<strong>变量菜单</strong>。脚本会得到变量的名称：<code>get(compteur)</code>、<code>set(compteur, 5)</code>。</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 如果参数上接了绿色节点，总是以绿色节点为准，而不是菜单。</p>
+<h2 id="regles">要记住的规则</h2>
+<div class="method"><ul><li><strong>最多 4 个参数</strong>（四行 <code>-- input:</code>；测试版 220 之前是 2 个）。参数可以填数字或公式；前两个还可以接绿色节点。</li><li>除了“然后”之外，<strong>最多 2 个出口</strong>。</li><li>如果没有 <code>-- outputs:</code> 这一行，节点就只有一个出口，和普通动作一样。</li><li>如果脚本什么都不返回（没有 <code>return</code>），就只从“然后”继续。</li><li>如果之后修改了开头说明，已经放好的卡片会自动更新（从测试版 219 起；之前的版本需要删除卡片再重新放置）。</li><li>如果脚本用了不存在的变量（这里是 <code>sante</code>），会有横幅提示哪一行有问题，游戏会继续运行。</li></ul></div>
+<h2 id="plus">更进一步</h2>
+<p>没有节点开头说明的脚本，也可以<strong>给出一个值</strong>：放置绿色节点<strong>脚本的值</strong>并选择脚本；它的值就是脚本用 <code>return</code> 返回的内容。</p>
+<pre><code>-- input: n = 4
+return n * 2</code></pre>
+<p>脚本能理解的所有指令都在指南 <a href="scripts.html">YopD 中的脚本</a>里。</p>
+</main>
+<footer>YopD · 用脚本创建节点</footer>
+</body>
+</html>
