@@ -15,7 +15,7 @@ CODES = {
 ORDRES = [
  ('t', 'bases'),
  ('-- note', 'o_note'), ('local n = 0', 'o_local'), ('score = score + 1', 'o_var'), ('get("score")  set("score", 5)', 'o_get'),
- ('if n > 3 then ... else ... end', 'o_if'), ('for i = 1, 10 do ... end', 'o_for'), ('function update(dt) ... end', 'o_update'),
+ ('if n > 3 then ... else ... end', 'o_if'), ('for i = 1, 10 do ... end', 'o_for'), ('function update(dt) ... end', 'o_update'), ('function on_tap() ... end', 'o_tap'),
  ('wait(1.5)', 'o_wait'), ('stop()', 'o_stop'), ('math.random(1, 6)', 'o_random'), ('time()', 'o_time'), ('calc("len(nom)")', 'o_calc'),
  ('joystick_x  joystick_y', 'o_joy'), ('touch_x  touch_y  touching', 'o_touch'),
  ('touched_object  object_at(2, 3)', 'o_touched_object'), ('tilt_x  tilt_y', 'o_tilt'),

@@ -56,7 +56,7 @@ BLOCS = [
  ('code', 'manette'),
  ('tip', "O joystick e os botões aparecem sozinhos na tela assim que um script os usa."),
 
- ('p', "A partir do teste 219, um script também sabe **qual objeto está sob o dedo**: `self.touched` diz se o dedo está no objeto, `touched_object` dá o objeto tocado (ou `nil` se não houver) e `object_at(x, y)` dá o objeto que está num lugar. As mesmas palavras funcionam nas fórmulas, e existem os nós **{N:Si le doigt est sur l'objet}** e **{N:Objet sous le doigt}**."),
+ ('p', "A partir do teste 219, um script também sabe **qual objeto está sob o dedo**: `self.touched` diz se o dedo está no objeto, `touched_object` dá o objeto tocado (ou `nil` se não houver) e `object_at(x, y)` dá o objeto que está num lugar. As mesmas palavras funcionam nas fórmulas, e existem os nós **{N:Si le doigt est sur l'objet}** e **{N:Objet sous le doigt}**. A partir do teste 220, um script colocado num objeto também pode ter uma função `on_tap()`: ela corre uma vez, no momento em que o dedo pousa nesse objeto."),
  ('code', 'doigt'),
 
  ('h2', "8. A câmera, pular, empurrar", 'camera'),
@@ -68,7 +68,7 @@ BLOCS = [
  ('code', 'noeud'),
  ('ul', [
   "`-- node: Soigner`: o nome do nó.",
-  "`-- input: quantite = 10`: um **campo** no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Dois campos no máximo.",
+  "`-- input: quantite = 10`: um **campo** no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Quatro campos no máximo (dois antes do teste 220).",
   "`-- outputs: soigne, deja_plein`: duas **saídas** com nome. O script escolhe com `return \"soigne\"`. Duas saídas no máximo, além de “{N:ensuite}”.",
  ]),
  ('p', "Um script também pode **devolver um valor** a um nó verde. Coloque o nó verde **{N:Valeur d'un script}**, escolha o script: o seu valor é o que o script devolve com `return`."),
@@ -91,7 +91,7 @@ BLOCS = [
 ORDRES = {
  'bases': "O básico", 'jeu': "O jogo", 'objets': "Os objetos", 'camera': "A câmera",
  'o_note': "Uma nota para si: o YopD não a lê", 'o_local': "Uma variável só do script", 'o_var': "Uma variável do jogo ou da cena",
- 'o_get': "O mesmo, pelo nome (espaços, acentos)", 'o_if': "Se… senão", 'o_for': "Repetir 10 vezes", 'o_update': "A cada quadro",
+ 'o_get': "O mesmo, pelo nome (espaços, acentos)", 'o_if': "Se… senão", 'o_for': "Repetir 10 vezes", 'o_tap': 'Quando tocam no objeto (teste 220)', 'o_update': "A cada quadro",
  'o_wait': "Esperar 1,5 segundo, depois continuar", 'o_stop': "Parar este script", 'o_random': "Um número ao acaso de 1 a 6",
  'o_time': "Os segundos de jogo", 'o_calc': "Uma fórmula do YopD", 'o_joy': "O joystick, de −1 a 1", 'o_touch': "Onde está o dedo; está na tela?", 'o_touched_object': "O objeto sob o dedo; o objeto neste lugar (teste 219)",
  'o_tilt': "O aparelho inclinado", 'o_button': "Este botão do jogo está pressionado?",

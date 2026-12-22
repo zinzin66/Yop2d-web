@@ -140,7 +140,7 @@ show()</code></pre>
     end
 end</code></pre>
 <p class="tip">💡 Джойстик и кнопки сами появляются на экране, как только скрипт ими пользуется.</p>
-<p>Начиная с тестовой сборки 219 скрипт также знает, <strong>какой объект находится под пальцем</strong>: <code>self.touched</code> говорит, лежит ли палец на объекте, <code>touched_object</code> даёт объект под пальцем (или <code>nil</code>, если его нет), а <code>object_at(x, y)</code> даёт объект, который находится в указанном месте. Те же слова работают в формулах, и есть узлы <strong>Если палец на объекте</strong> и <strong>Объект под пальцем</strong>.</p>
+<p>Начиная с тестовой сборки 219 скрипт также знает, <strong>какой объект находится под пальцем</strong>: <code>self.touched</code> говорит, лежит ли палец на объекте, <code>touched_object</code> даёт объект под пальцем (или <code>nil</code>, если его нет), а <code>object_at(x, y)</code> даёт объект, который находится в указанном месте. Те же слова работают в формулах, и есть узлы <strong>Если палец на объекте</strong> и <strong>Объект под пальцем</strong>. Начиная с тестовой сборки 220 у скрипта, запущенного на объекте, может быть функция <code>on_tap()</code>: она срабатывает один раз, в момент, когда палец касается этого объекта.</p>
 <pre><code>function update(dt)
     if self.touched then
         self.size = 1.3
@@ -167,7 +167,7 @@ self:push(90, 5)</code></pre>
 if sante &gt;= 100 then return "deja_plein" end
 sante = math.min(100, sante + quantite)
 return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code> — название узла.</li><li><code>-- input: quantite = 10</code> — <strong>поле</strong> на карточке с начальным значением. В скрипте это переменная с таким именем. Не больше двух полей.</li><li><code>-- outputs: soigne, deja_plein</code> — два именованных <strong>выхода</strong>. Скрипт выбирает через <code>return "soigne"</code>. Не больше двух выходов, кроме «затем».</li></ul></div>
+<div class="method"><ul><li><code>-- node: Soigner</code> — название узла.</li><li><code>-- input: quantite = 10</code> — <strong>поле</strong> на карточке с начальным значением. В скрипте это переменная с таким именем. Не больше четырёх полей (двух до тестовой сборки 220).</li><li><code>-- outputs: soigne, deja_plein</code> — два именованных <strong>выхода</strong>. Скрипт выбирает через <code>return "soigne"</code>. Не больше двух выходов, кроме «затем».</li></ul></div>
 <p>Скрипт может и <strong>вернуть значение</strong> зелёному узлу. Поставьте зелёный узел <strong>Значение скрипта</strong>, выберите скрипт: его значение — то, что скрипт возвращает через <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -185,6 +185,7 @@ return n * 2</code></pre>
 <tr><td><code>if n &gt; 3 then ... else ... end</code></td><td>Если… иначе</td></tr>
 <tr><td><code>for i = 1, 10 do ... end</code></td><td>Повторить 10 раз</td></tr>
 <tr><td><code>function update(dt) ... end</code></td><td>Каждый кадр</td></tr>
+<tr><td><code>function on_tap() ... end</code></td><td>Когда касаются объекта (сборка 220)</td></tr>
 <tr><td><code>wait(1.5)</code></td><td>Подождать 1,5 секунды, затем дальше</td></tr>
 <tr><td><code>stop()</code></td><td>Остановить этот скрипт</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>Случайное число от 1 до 6</td></tr>
