@@ -174,6 +174,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   22/12/2026 : accueil YopD, 3e bloc « 🎭 Des portraits qui prennent vie » (demande de l'utilisateur) : textes PORTRAIT de accueil_yopd.py
   (12 langues, PAS RELUS), capture portrait_5.jpg, lien vers l'aide (anglaise pour les 8 langues sans guide : lien() de forme() utilise
   maintenant langue_guides()).
+  22/12/2026 : YOPD A 9 LANGUES depuis l'essai 216 (fr, en, es, de, it, pt, ru, id, tr ; arabe / persan = plus tard, à ajouter au site quand
+  YopD les aura). Accueil YopD (12 langues) : la puce « 4 langues pour l'instant » de 'toujours' devient « 9 langues » + lien vers la
+  5e aide « Choisir la langue » (`langue`, `outils/guide_langue_yopd/`, captures `yopd/guides/img/langue_1..2.jpg` de l'essai 217 :
+  1er démarrage, roue ⚙ → Réglages → Langue, Outils → « Langue de l'éditeur », Taille / Statistiques / Guides). Les GUIDES restent en
+  fr, en, pt, ru (LANGUES de generer_yopd.py) ; le TURC n'a pas de page sur le site (proposé à l'utilisateur, pas décidé).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
