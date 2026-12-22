@@ -181,10 +181,14 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   fr, en, pt, ru (LANGUES de generer_yopd.py) ; le TURC n'a pas de page sur le site (proposé à l'utilisateur, pas décidé).
   22/12/2026 : guides « scripts » et « noeud-script » mis à jour pour l'ESSAI 219 de YopD (4 langues ; pt / ru PAS RELUS) : cases à menu d'un nœud de
   script (`= object`, `= yes`, `= a | b`, `= variable`), la carte suit son script, doigt sur un objet (`self.touched`, `touched_object`,
-  `object_at`), nom à la création, ↶ ↷ ↻ de la fenêtre d'écriture. À FAIRE : le projet d'essai `essai_scripts-4` et sa vignette dans yopd/.
+  `object_at`), nom à la création, ↶ ↷ ↻ de la fenêtre d'écriture. Projet d'essai en ligne : voir « 56 projets » plus bas.
   22/12/2026 (soir) : mêmes guides mis à jour pour l'ESSAI 220 de YopD (4 langues ; pt / ru PAS RELUS) : un nœud de script a 4 cases au plus (les 2 premières
-  acceptent un nœud vert), fonction `on_tap()` d'un script (paragraphe + ligne `o_tap` du tableau des ordres). À FAIRE : projets d'essai
-  `essai_scripts-4` et `essai_scripts-5` avec leurs vignettes dans yopd/.
+  acceptent un nœud vert), fonction `on_tap()` d'un script (paragraphe + ligne `o_tap` du tableau des ordres). Projets d'essai
+  en ligne : voir « 56 projets » juste après.
+  22/12/2026 (soir) : 56 projets : + « Essai des scripts 4 » (essai_scripts4, essai_min 219 : cases à menu, doigt sur un objet) et « Essai des
+  scripts 5 » (essai_scripts5, essai_min 220 : 4 cases, on_tap), vignettes -hd et textes dans les 9 langues (traduits par Claude, PAS RELUS).
+  Ce sont les zips `exemples_en_ligne/essai_scripts-4.zip` et `-5.zip` du dépôt yopd, renommés `<id>-1.zip`. « Essai des scripts » (essai_scripts-3) reste.
+  OÙ ON EN EST (scripts Lua de YopD) : essais 219 et 220 validés sur tablette, guides et projets d'essai faits ; rien en attente.
   22/12/2026 (suite) : yopd/projets.json : nom / theme / description des 54 projets dans les 9 LANGUES de YopD (+ es, de, it, id, tr ; traduits
   par Claude, PAS RELUS ; noms de nœuds = ceux de bin/Data/Yop/langues/<langue>.json de YopD ; avant, ces langues voyaient l'anglais). RÈGLE :
   un nouveau projet en ligne a ses 3 textes dans les 9 langues. PAS FAIT : les textes DANS les jeux (consignes à l'écran) restent en français.
