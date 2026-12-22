@@ -1,7 +1,16 @@
 # Sortie de YopD sur Google Play : ce qu'il faudra faire et comment
 
-Discussion du 14/12/2026 avec l'utilisateur. **Rien n'est décidé** : ce fichier sert à se souvenir des pistes, pour choisir
-le moment venu. La liste de sortie de Yop2D Next (prévue sur la même fiche Google Play) est dans `SORTIE.md`.
+Discussion du 14/12/2026 avec l'utilisateur.
+
+> **DÉCISION DU 22/12/2026 : PISTE B, YOPD EN APPLI SÉPARÉE.** L'ancien Yop2D reste sur sa fiche et continue de marcher.
+> Pourquoi : deux vrais projets importés dans YopD ce jour-là (« Space 1 », 1165 nœuds ; « Nexus UI », 181 nœuds) ont montré
+> 9 différences de comportement, aucune visible dans le bilan « 100 % des nœuds repris » ; le petit projet marche après
+> corrections, le gros reste lent à ouvrir (30 s sur tablette) et imparfait. Remplacer Yop2D sur la même fiche aurait cassé
+> des projets d'utilisateurs sans retour possible. L'import d'un projet Yop2D dans YopD reste un **essai** (« ça peut marcher,
+> ton projet d'origine n'est pas touché »), jamais une promesse. Le chantier « import » est arrêté (« plus tard ou jamais ») ;
+> détail dans `COMPATIBILITE_YOP2D.md` du dépôt yopd. La piste A ci-dessous est gardée pour mémoire.
+
+Ce fichier garde les pistes étudiées. La liste de sortie de Yop2D Next (prévue sur la même fiche Google Play) est dans `SORTIE.md`.
 
 ## Pourquoi on y pense
 
@@ -206,7 +215,7 @@ clairement : solution PROVISOIRE, pour ne pas perdre un projet existant ; cet an
 ## Décisions à prendre
 
 - [ ] Qui remplace Yop2D : Next ou YopD ?
-- [ ] Piste A ou piste B (après l'étape 1 : liste des nœuds et des histoires vérifiée).
+- [x] Piste A ou piste B : **PISTE B choisie le 22/12/2026** (voir en tête). Texte d'origine : (après l'étape 1 : liste des nœuds et des histoires vérifiée).
       DIT PAR L'UTILISATEUR le 14/12/2026 : si on arrive à rendre les projets compatibles, YopD remplace directement Yop2D sur la
       même fiche (piste A) ; sinon appli séparée (piste B : plus long, classement à zéro). Travail en cours dans le dépôt `yopd` :
       `COMPATIBILITE_YOP2D.md` (nœuds et réglages comparés, sac de réglages des cartes, « repère du Yop2D actuel » = un projet venu
