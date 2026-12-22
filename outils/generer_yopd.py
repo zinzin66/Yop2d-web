@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fabrique la partie YopD du site : la page d'accueil de YopD (yopd/index.html en français, yopd/<langue>/index.html) et ses guides
-(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans les 4 langues de YopD (fr, en, pt, ru).
+(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans 4 langues (fr, en, pt, ru).
+YopD lui-même a 9 langues depuis l'essai 216 (+ es, de, it, id, tr) : ces langues voient les guides en anglais.
 
     python3 outils/generer_yopd.py [clone de YopD]
 
@@ -22,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 SITE = 'https://zinzin66.github.io/Yop2d-web/'
-LANGUES = ['fr', 'en', 'pt', 'ru']   # langues de YopD = langues des guides
+LANGUES = ['fr', 'en', 'pt', 'ru']   # langues des guides (YopD en a 9 depuis l'essai 216 : noms.json n'est fait que pour celles-ci)
 # la page d'accueil de YopD est dans les 12 langues du site (21/12/2026, décision de l'utilisateur) ; ses liens vers les guides
 # vont vers l'anglais quand le guide n'existe pas dans la langue
 LANGUES_ACCUEIL = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'ar', 'fa', 'id']
@@ -36,6 +37,7 @@ GUIDES = [
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),
     ('portrait', 'guide_portrait_yopd'),
+    ('langue', 'guide_langue_yopd'),
 ]
 
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT   # textes de la page d'accueil de YopD

@@ -132,6 +132,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   20/12/2026 : 49 projets : + « Pluie de fleurs (scripts) » (scripts_fleurs, thème « Scripts Lua », essai_min 202 : 1er exemple fait avec les
   SCRIPTS LUA de YopD, 3 nœuds et 2 scripts commentés). Fabriqué par `outils_essai/scripts/creer_exemple_scripts.py` de YopD
   (`exemples_en_ligne/projets_scripts.json` = l'entrée).
+  21/12/2026 : 54 projets : + les 5 projets d'essai (essai_scripts-3 essai_min 201, essai_video-1 204, essai_effets-1 205, essai_grilles-1 206,
+  essai_portrait-2 208 ; textes fr / en / pt / ru) ; VIGNETTES : clé `"vignette": "<id>-<version>.png"` (320 x 180, photo du jeu par le robot de YopD,
+  mode d'emploi dans yopd/LISEZMOI.md), montrées par YopD à partir de l'essai 212. Règle : chaque nouveau projet d'essai de YopD (zip
+  `exemples_en_ligne/essai_*` du dépôt yopd) vient ici avec sa vignette.
   20/12/2026 (nuit) : GUIDE « LES SCRIPTS DANS YOPD » (1er guide de YopD, demandé par l'utilisateur) : `yopd/guides/scripts.html` (fr) et
   `yopd/guides/<langue>/scripts.html` (en, pt, ru = les 4 langues de YopD ; pt / ru traduits par Claude, PAS RELUS), fabriqués par
   `python3 outils/generer_guide_scripts_yopd.py [clone de YopD]` (textes : `outils/guide_scripts_yopd/<langue>.py`, morceaux de script et
@@ -165,9 +169,19 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   Créer, Image... / Nom, 5 onglets, barre Main / Points / Entourer / Bouger / Enlever / Annuler / Tout voir, Trouver pour moi, Cou, Essayer /
   Parler / Enregistrer / Poser dans la scène, nœuds Faire parler / Pencher la tête (portrait). « Points » de l'outil = clé « Points (outil) »
   ({N:Points (outil)|Points}). À compléter quand l'essai 212 aura les expressions (PORTRAIT.md du dépôt yopd).
+  21/12/2026 (nuit) : PAGE « EXEMPLES » DE YOPD (essai 215) : projets.json a une clé `"categorie"` par projet (jeux, puzzle, 3d, histoire, demo = les
+  filtres de YopD ; nouveau projet = la mettre) et les 54 vignettes sont refaites en 640 x 360 (`<id>-<version>-hd.png` ; les anciennes 320 x 180 restent).
   22/12/2026 : accueil YopD, 3e bloc « 🎭 Des portraits qui prennent vie » (demande de l'utilisateur) : textes PORTRAIT de accueil_yopd.py
   (12 langues, PAS RELUS), capture portrait_5.jpg, lien vers l'aide (anglaise pour les 8 langues sans guide : lien() de forme() utilise
   maintenant langue_guides()).
+  22/12/2026 : YOPD A 9 LANGUES depuis l'essai 216 (fr, en, es, de, it, pt, ru, id, tr ; arabe / persan = plus tard, à ajouter au site quand
+  YopD les aura). Accueil YopD (12 langues) : la puce « 4 langues pour l'instant » de 'toujours' devient « 9 langues » + lien vers la
+  5e aide « Choisir la langue » (`langue`, `outils/guide_langue_yopd/`, captures `yopd/guides/img/langue_1..2.jpg` de l'essai 217 :
+  1er démarrage, roue ⚙ → Réglages → Langue, Outils → « Langue de l'éditeur », Taille / Statistiques / Guides). Les GUIDES restent en
+  fr, en, pt, ru (LANGUES de generer_yopd.py) ; le TURC n'a pas de page sur le site (proposé à l'utilisateur, pas décidé).
+  22/12/2026 (suite) : yopd/projets.json : nom / theme / description des 54 projets dans les 9 LANGUES de YopD (+ es, de, it, id, tr ; traduits
+  par Claude, PAS RELUS ; noms de nœuds = ceux de bin/Data/Yop/langues/<langue>.json de YopD ; avant, ces langues voyaient l'anglais). RÈGLE :
+  un nouveau projet en ligne a ses 3 textes dans les 9 langues. PAS FAIT : les textes DANS les jeux (consignes à l'écran) restent en français.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
