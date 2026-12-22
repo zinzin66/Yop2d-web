@@ -56,6 +56,9 @@ BLOCS = [
  ('code', 'manette'),
  ('tip', "O joystick e os botões aparecem sozinhos na tela assim que um script os usa."),
 
+ ('p', "A partir do teste 219, um script também sabe **qual objeto está sob o dedo**: `self.touched` diz se o dedo está no objeto, `touched_object` dá o objeto tocado (ou `nil` se não houver) e `object_at(x, y)` dá o objeto que está num lugar. As mesmas palavras funcionam nas fórmulas, e existem os nós **{N:Si le doigt est sur l'objet}** e **{N:Objet sous le doigt}**."),
+ ('code', 'doigt'),
+
  ('h2', "8. A câmera, pular, empurrar", 'camera'),
  ('p', "`camera(self)` faz a câmera seguir o objeto, `camera(0, 0)` a coloca em um lugar, `camera()` a deixa fixa. `zoom` e `shake` ajustam o zoom e fazem a tela tremer. `self:jump(2)` faz o objeto pular e `self:push(90, 5)` o empurra (ângulo, força): fazem exatamente como os nós de mesmo nome."),
  ('code', 'camera'),
@@ -90,7 +93,7 @@ ORDRES = {
  'o_note': "Uma nota para si: o YopD não a lê", 'o_local': "Uma variável só do script", 'o_var': "Uma variável do jogo ou da cena",
  'o_get': "O mesmo, pelo nome (espaços, acentos)", 'o_if': "Se… senão", 'o_for': "Repetir 10 vezes", 'o_update': "A cada quadro",
  'o_wait': "Esperar 1,5 segundo, depois continuar", 'o_stop': "Parar este script", 'o_random': "Um número ao acaso de 1 a 6",
- 'o_time': "Os segundos de jogo", 'o_calc': "Uma fórmula do YopD", 'o_joy': "O joystick, de −1 a 1", 'o_touch': "Onde está o dedo; está na tela?",
+ 'o_time': "Os segundos de jogo", 'o_calc': "Uma fórmula do YopD", 'o_joy': "O joystick, de −1 a 1", 'o_touch': "Onde está o dedo; está na tela?", 'o_touched_object': "O objeto sob o dedo; o objeto neste lugar (teste 219)",
  'o_tilt': "O aparelho inclinado", 'o_button': "Este botão do jogo está pressionado?",
  'o_message': "Uma faixa por 2 segundos", 'o_show': "Um texto grande; apagá-lo", 'o_print': "Escrever no registro",
  'o_sound': "Tocar um som (o nome, ou 1 a 4)", 'o_music': "Tocar uma música; pará-la", 'o_scene': "Ir para uma cena",
@@ -99,6 +102,6 @@ ORDRES = {
  'o_objects': "Todos os objetos de uma tag; todos os objetos", 'o_create': "Uma cópia do objeto", 'o_pos': "A posição",
  'o_taille': "A largura, a altura", 'o_size': "A ampliação (1 = normal), o ângulo", 'o_opacity': "A opacidade (0 a 100); visível ou não",
  'o_text': "O texto, a tag, o nome", 'o_life': "A vida; uma variável do objeto", 'o_speed': "A velocidade",
- 'o_touches': "Estes dois objetos se tocam?", 'o_push': "Empurrar (ângulo, força); pular", 'o_destroy': "Destruí-lo; ainda existe?",
+ 'o_touches': "Estes dois objetos se tocam?", 'o_touched': "O dedo está nele? (teste 219)", 'o_push': "Empurrar (ângulo, força); pular", 'o_destroy': "Destruí-lo; ainda existe?",
  'o_camera': "A câmera segue o objeto; é colocada; fica fixa", 'o_camxy': "Onde está a câmera", 'o_zoom': "Zoom; tremor (segundos)",
 }

@@ -91,7 +91,8 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <p>Окно Ресурсы открывается на папке Скрипты. Она пуста, пока не написан ни один скрипт.</p>
 <figure class="capture"><img src="../img/noeud_script_2.jpg" alt="Папка Скрипты с рядом кнопок сверху" loading="lazy"><figcaption>Папка Скрипты с рядом кнопок сверху</figcaption></figure>
 <h2 id="ecrire">2. Написать скрипт</h2>
-<div class="method"><ol><li>Нажмите <strong>Создать</strong>: в списке появится скрипт с именем «Script».</li><li>Нажмите <strong>Изменить</strong>: откроется окно для письма с клавиатурой.</li><li>Сотрите всё и напишите (или вставьте) скрипт ниже.</li><li>Нажмите <strong>Сохранить</strong>.</li></ol></div>
+<div class="method"><ol><li>Нажмите <strong>Создать</strong>, напишите имя скрипта и подтвердите: он появится в списке. (До сборки 219 он просто называется «Script».)</li><li>Нажмите <strong>Изменить</strong>: откроется окно для письма с клавиатурой.</li><li>Сотрите всё и напишите (или вставьте) скрипт ниже.</li><li>Нажмите <strong>Сохранить</strong>.</li></ol></div>
+<p class="tip">💡 В окне для письма кнопки ↶ и ↷ отменяют и возвращают последний ввод, а ↻ поворачивает экран, чтобы писать вертикально (начиная со сборки 219).</p>
 <pre><code>-- node: Soigner
 -- input: quantite = 10
 -- outputs: soigne, deja_plein
@@ -113,8 +114,20 @@ return "soigne"</code></pre>
 <h2 id="relier">5. Соединить с другими узлами</h2>
 <div class="method"><ol><li>Поставьте узел <strong>При запуске</strong> и соедините его с <strong>Soigner</strong>.</li><li>Соедините выход <strong>soigne</strong> с узлом <strong>Показать текст</strong>, который пишет: «Вылечен! Здоровье: {sante}».</li><li>Соедините выход <strong>deja_plein</strong> с другим <strong>Показать текст</strong>, который пишет: «Уже в отличной форме».</li><li>Нажмите <strong>▶  Играть</strong>: здоровье вырастет с 50 до 60, и сообщение об этом скажет.</li></ol></div>
 <p class="tip">💡 Измените поле <strong>quantite</strong> на карточке (например, на 60): здоровье поднимется самое большее до 100, а в следующий раз сработает выход <strong>deja_plein</strong>.</p>
+<h2 id="cases">6. Поля с меню</h2>
+<p class="tip">💡 Начиная с тестовой сборки 219.</p>
+<p>Поле — это не обязательно число, которое нужно написать. То, что стоит после <code>=</code>, решает, что покажет карточка:</p>
+<div class="method"><ul><li><code>-- input: cible = object</code>: <strong>меню объектов</strong> сцены. Скрипт получает сам объект: <code>cible.x</code>, <code>cible:hide()</code>… (или <code>nil</code>, если ничего не выбрано).</li><li><code>-- input: actif = yes</code> (или <code>no</code>): меню <strong>Да / Нет</strong>. Скрипт получает <code>true</code> или <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: <strong>список вариантов</strong>. Скрипт получает выбранный текст.</li><li><code>-- input: compteur = variable</code>: <strong>меню переменных</strong>. Скрипт получает имя переменной: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 Зелёный узел, подключённый к полю, всегда важнее меню.</p>
 <h2 id="regles">Правила, которые стоит запомнить</h2>
-<div class="method"><ul><li><strong>Не больше 2 полей</strong> (две строки <code>-- input:</code>). Поле принимает число, формулу или зелёный узел.</li><li><strong>Не больше 2 выходов</strong>, плюс «затем».</li><li>Без строки <code>-- outputs:</code> у узла один выход, как у обычного действия.</li><li>Если скрипт ничего не возвращает (нет <code>return</code>), срабатывает только «затем».</li><li>Если потом добавить или убрать строку <code>-- outputs:</code>, уже поставленная карточка сохранит старую форму: удалите её и поставьте заново.</li><li>Если скрипт использует несуществующую переменную (здесь <code>sante</code>), плашка покажет, в какой строке проблема, а игра продолжится.</li></ul></div>
+<div class="method"><ul><li><strong>Не больше 2 полей</strong> (две строки <code>-- input:</code>). Поле принимает число, формулу или зелёный узел.</li><li><strong>Не больше 2 выходов</strong>, плюс «затем».</li><li>Без строки <code>-- outputs:</code> у узла один выход, как у обычного действия.</li><li>Если скрипт ничего не возвращает (нет <code>return</code>), срабатывает только «затем».</li><li>Если потом изменить заголовок, уже поставленные карточки обновятся сами (начиная со сборки 219; раньше карточку нужно удалить и поставить заново).</li><li>Если скрипт использует несуществующую переменную (здесь <code>sante</code>), плашка покажет, в какой строке проблема, а игра продолжится.</li></ul></div>
 <h2 id="plus">Что дальше</h2>
 <p>Скрипт может и просто <strong>давать значение</strong>, без заголовка узла: поставьте зелёный узел <strong>Значение скрипта</strong> и выберите скрипт; его значение — то, что скрипт возвращает через <code>return</code>.</p>
 <pre><code>-- input: n = 4

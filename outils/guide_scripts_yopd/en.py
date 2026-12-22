@@ -56,6 +56,9 @@ BLOCS = [
  ('code', 'manette'),
  ('tip', "The joystick and the buttons show up on screen by themselves as soon as a script uses them."),
 
+ ('p', "From test build 219, a script also knows **which object is under the finger**: `self.touched` says whether the finger is on the object, `touched_object` gives the touched object (or `nil` if there is none) and `object_at(x, y)` gives the object found at a place. The same words work in formulas, and there are the nodes **{N:Si le doigt est sur l'objet}** and **{N:Objet sous le doigt}**."),
+ ('code', 'doigt'),
+
  ('h2', "8. Camera, jumping, pushing", 'camera'),
  ('p', "`camera(self)` makes the camera follow the object, `camera(0, 0)` places it somewhere, `camera()` leaves it fixed. `zoom` and `shake` set the zoom and shake the screen. `self:jump(2)` makes the object jump and `self:push(90, 5)` pushes it (angle, force): they do exactly what the nodes of the same name do."),
  ('code', 'camera'),
@@ -90,7 +93,7 @@ ORDRES = {
  'o_note': "A note for yourself: YopD does not read it", 'o_local': "A variable of the script only", 'o_var': "A game or scene variable",
  'o_get': "The same, by its name (spaces, accents)", 'o_if': "If… else", 'o_for': "Repeat 10 times", 'o_update': "Every frame",
  'o_wait': "Wait 1.5 seconds, then go on", 'o_stop': "Stop this script", 'o_random': "A random number from 1 to 6",
- 'o_time': "Seconds of play", 'o_calc': "A YopD formula", 'o_joy': "The joystick, from −1 to 1", 'o_touch': "Where the finger is; is it down?",
+ 'o_time': "Seconds of play", 'o_calc': "A YopD formula", 'o_joy': "The joystick, from −1 to 1", 'o_touch': "Where the finger is; is it down?", 'o_touched_object': "The object under the finger; the object at this place (test build 219)",
  'o_tilt': "The tilted device", 'o_button': "Is this game button held?",
  'o_message': "A banner for 2 seconds", 'o_show': "A big text; erase it", 'o_print': "Write in the log",
  'o_sound': "Play a sound (its name, or 1 to 4)", 'o_music': "Play a music; stop it", 'o_scene': "Go to a scene",
@@ -99,6 +102,6 @@ ORDRES = {
  'o_objects': "All objects of a tag; all objects", 'o_create': "A copy of the object", 'o_pos': "Its position",
  'o_taille': "Its width, its height", 'o_size': "Its scale (1 = normal), its angle", 'o_opacity': "Its opacity (0 to 100); visible or not",
  'o_text': "Its text, its tag, its name", 'o_life': "Its life; a variable of the object", 'o_speed': "Its speed",
- 'o_touches': "Do these two objects touch?", 'o_push': "Push (angle, force); jump", 'o_destroy': "Destroy it; does it still exist?",
+ 'o_touches': "Do these two objects touch?", 'o_touched': "Is the finger on it? (test build 219)", 'o_push': "Push (angle, force); jump", 'o_destroy': "Destroy it; does it still exist?",
  'o_camera': "The camera follows the object; is placed; stays fixed", 'o_camxy': "Where the camera is", 'o_zoom': "Zoom; shake (seconds)",
 }

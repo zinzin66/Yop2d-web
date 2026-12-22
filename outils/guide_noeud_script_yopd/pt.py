@@ -21,11 +21,12 @@ BLOCS = [
 
  ('h2', "2. Escrever o script", 'ecrire'),
  ('ol', [
-  "Toque em **{N:Créer}**: um script chamado “Script” aparece na lista.",
+  "Toque em **{N:Créer}**, escreva o nome do script e confirme: ele aparece na lista. (Antes do teste 219, ele se chama simplesmente “Script”.)",
   "Toque em **{N:Modifier}**: a janela de escrita abre, com o teclado.",
   "Apague tudo e escreva (ou cole) o script abaixo.",
   "Toque em **{N:Enregistrer}**.",
  ]),
+ ('tip', 'Na janela de escrita, as teclas ↶ e ↷ desfazem e refazem a última digitação, e ↻ gira a tela para escrever em pé (a partir do teste 219).'),
  ('code', 'soigner'),
  ('p', "As três primeiras linhas formam o **cabeçalho**. É ele que transforma o script em nó:"),
  ('ul', [
@@ -59,13 +60,25 @@ BLOCS = [
  ]),
  ('tip', "Mude a caixa **quantite** do cartão (por exemplo 60): a saúde sobe até 100 no máximo, e da próxima vez é a saída **deja_plein** que parte."),
 
+ ('h2', '6. Caixas com menu', 'cases'),
+ ('tip', 'A partir do teste 219.'),
+ ('p', 'Uma caixa não precisa ser um número para escrever. O que você põe depois do `=` decide o que o cartão mostra:'),
+ ('ul', [
+  '`-- input: cible = object`: um **menu dos objetos** da cena. O script recebe o próprio objeto: `cible.x`, `cible:hide()`… (ou `nil` se nada for escolhido).',
+  '`-- input: actif = yes` (ou `no`): um menu **Sim / Não**. O script recebe `true` ou `false`.',
+  '`-- input: mode = lent | vite`: uma **lista de opções**. O script recebe o texto escolhido.',
+  '`-- input: compteur = variable`: o **menu das variáveis**. O script recebe o nome da variável: `get(compteur)`, `set(compteur, 5)`.',
+ ]),
+ ('code', 'viser'),
+ ('tip', 'Um nó verde ligado à caixa sempre passa na frente do menu.'),
+
  ('h2', "Regras para lembrar", 'regles'),
  ('ul', [
   "**2 caixas no máximo** (duas linhas `-- input:`). Uma caixa aceita um número, uma fórmula ou um nó verde.",
   "**2 saídas no máximo**, além de “{N:ensuite}”.",
   "Sem a linha `-- outputs:`, o nó tem uma só saída, como uma ação comum.",
   "Se o script não devolver nada (sem `return`), só “{N:ensuite}” parte.",
-  "Se você acrescentar ou tirar a linha `-- outputs:` depois, um cartão já colocado mantém a forma antiga: apague-o e coloque-o de novo.",
+  "Se você mudar o cabeçalho depois, os cartões já colocados se atualizam sozinhos (a partir do teste 219; antes, apague o cartão e coloque-o de novo).",
   "Se o script usar uma variável que não existe (aqui `sante`), uma faixa diz qual linha tem o problema, e o jogo continua.",
  ]),
 

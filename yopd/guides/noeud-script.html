@@ -91,7 +91,8 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <p>La fenêtre Assets s'ouvre sur le dossier Scripts. Il est vide tant qu'aucun script n'est écrit.</p>
 <figure class="capture"><img src="img/noeud_script_2.jpg" alt="Le dossier Scripts, avec la ligne de boutons en haut" loading="lazy"><figcaption>Le dossier Scripts, avec la ligne de boutons en haut</figcaption></figure>
 <h2 id="ecrire">2. Écrire le script</h2>
-<div class="method"><ol><li>Touche <strong>Créer</strong> : un script nommé « Script » apparaît dans la liste.</li><li>Touche <strong>Modifier</strong> : la fenêtre d'écriture s'ouvre, avec le clavier.</li><li>Efface tout, puis écris (ou colle) le script ci-dessous.</li><li>Touche <strong>Enregistrer</strong>.</li></ol></div>
+<div class="method"><ol><li>Touche <strong>Créer</strong>, écris le nom du script puis valide : il apparaît dans la liste. (Avant l'essai 219, il se nomme « Script » tout seul.)</li><li>Touche <strong>Modifier</strong> : la fenêtre d'écriture s'ouvre, avec le clavier.</li><li>Efface tout, puis écris (ou colle) le script ci-dessous.</li><li>Touche <strong>Enregistrer</strong>.</li></ol></div>
+<p class="tip">💡 Dans la fenêtre d'écriture, les touches ↶ et ↷ annulent et refont la dernière frappe, et ↻ tourne l'écran pour écrire debout (à partir de l'essai 219).</p>
 <pre><code>-- node: Soigner
 -- input: quantite = 10
 -- outputs: soigne, deja_plein
@@ -113,8 +114,20 @@ return "soigne"</code></pre>
 <h2 id="relier">5. Le relier aux autres nœuds</h2>
 <div class="method"><ol><li>Pose le nœud <strong>Au démarrage</strong> et relie-le à <strong>Soigner</strong>.</li><li>Relie la sortie <strong>soigne</strong> à un nœud <strong>Afficher</strong> qui écrit : « Soigné ! Santé : {sante} ».</li><li>Relie la sortie <strong>deja_plein</strong> à un autre <strong>Afficher</strong> qui écrit : « Déjà en pleine forme ».</li><li>Touche <strong>▶  Jouer</strong> : la santé passe de 50 à 60, et le message le dit.</li></ol></div>
 <p class="tip">💡 Change la case <strong>quantite</strong> de la carte (par exemple 60) : la santé monte à 100 au plus, et la fois suivante c'est la sortie <strong>deja_plein</strong> qui part.</p>
+<h2 id="cases">6. Des cases à menu</h2>
+<p class="tip">💡 À partir de l'essai 219.</p>
+<p>Une case n'est pas forcément un nombre à écrire. Ce que tu mets après le <code>=</code> décide de ce que la carte montre :</p>
+<div class="method"><ul><li><code>-- input: cible = object</code> : un <strong>menu des objets</strong> de la scène. Le script reçoit l'objet lui-même : <code>cible.x</code>, <code>cible:hide()</code>… (ou <code>nil</code> si rien n'est choisi).</li><li><code>-- input: actif = yes</code> (ou <code>no</code>) : un menu <strong>Oui / Non</strong>. Le script reçoit <code>true</code> ou <code>false</code>.</li><li><code>-- input: mode = lent | vite</code> : une <strong>liste de choix</strong>. Le script reçoit le texte choisi.</li><li><code>-- input: compteur = variable</code> : le <strong>menu des variables</strong>. Le script reçoit le nom de la variable : <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
+<pre><code>-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<p class="tip">💡 Un nœud vert branché sur la case passe toujours avant le menu.</p>
 <h2 id="regles">Les règles à retenir</h2>
-<div class="method"><ul><li><strong>2 cases au plus</strong> (deux lignes <code>-- input:</code>). Une case accepte un nombre, une formule ou un nœud vert.</li><li><strong>2 sorties au plus</strong>, en plus de « ensuite ».</li><li>Sans la ligne <code>-- outputs:</code>, le nœud n'a qu'une sortie, comme une action ordinaire.</li><li>Si le script ne rend rien (pas de <code>return</code>), seule « ensuite » part.</li><li>Si tu ajoutes ou enlèves la ligne <code>-- outputs:</code> après coup, une carte déjà posée garde son ancienne forme : supprime-la et pose-la de nouveau.</li><li>Si le script utilise une variable qui n'existe pas (ici <code>sante</code>), un bandeau dit quelle ligne pose problème, et le jeu continue.</li></ul></div>
+<div class="method"><ul><li><strong>2 cases au plus</strong> (deux lignes <code>-- input:</code>). Une case accepte un nombre, une formule ou un nœud vert.</li><li><strong>2 sorties au plus</strong>, en plus de « ensuite ».</li><li>Sans la ligne <code>-- outputs:</code>, le nœud n'a qu'une sortie, comme une action ordinaire.</li><li>Si le script ne rend rien (pas de <code>return</code>), seule « ensuite » part.</li><li>Si tu changes l'en-tête après coup, les cartes déjà posées se mettent à jour toutes seules (à partir de l'essai 219 ; avant, il faut supprimer la carte et la poser de nouveau).</li><li>Si le script utilise une variable qui n'existe pas (ici <code>sante</code>), un bandeau dit quelle ligne pose problème, et le jeu continue.</li></ul></div>
 <h2 id="plus">Pour aller plus loin</h2>
 <p>Un script peut aussi <strong>donner une valeur</strong> sans en-tête de nœud : pose le nœud vert <strong>Valeur d'un script</strong> et choisis le script ; sa valeur est ce que le script rend avec <code>return</code>.</p>
 <pre><code>-- input: n = 4
