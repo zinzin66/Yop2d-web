@@ -182,6 +182,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   22/12/2026 (suite) : yopd/projets.json : nom / theme / description des 54 projets dans les 9 LANGUES de YopD (+ es, de, it, id, tr ; traduits
   par Claude, PAS RELUS ; noms de nœuds = ceux de bin/Data/Yop/langues/<langue>.json de YopD ; avant, ces langues voyaient l'anglais). RÈGLE :
   un nouveau projet en ligne a ses 3 textes dans les 9 langues. PAS FAIT : les textes DANS les jeux (consignes à l'écran) restent en français.
+  22/12/2026 (soir) : UNE VIDÉO DANS CHAQUE AIDE DE YOPD (décision de l'utilisateur : ses utilisateurs réclament des vidéos, et c'est bon pour
+  le référencement) : il envoie un lien YouTube, Claude le met dans l'aide concernée = bloc ('video', id, légende) en haut des 4 fichiers de
+  langue + sa date dans DATES_VIDEOS de generer_yopd.py (données VideoObject pour Google, fabriquées toutes seules) + SOUS_TITRE. Titre et
+  images d'une vidéo : www.youtube.com/oembed?url=... et i.ytimg.com/vi/<id>/hq1..3.jpg (hôtes autorisés dans l'environnement). Faites :
+  portrait (k1eGkgPxdeE), langue (SoxYGfU5Tuw). MANQUENT : scripts, noeud-script, novel.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

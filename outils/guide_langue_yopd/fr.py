@@ -2,12 +2,13 @@
 Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopD} (traduit tout seul)."""
 TITRE = "Choisir la langue de YopD"
 MENU = "Choisir la langue"
-SOUS_TITRE = "Guide · 9 langues, avec des captures"
+SOUS_TITRE = "Guide · 9 langues, avec une vidéo et des captures"
 DESCRIPTION = "YopD parle 9 langues : français, anglais, espagnol, allemand, italien, portugais, russe, indonésien et turc. Voici comment choisir sa langue au premier démarrage et comment en changer ensuite."
 RETOUR = "← Yop2D"
 DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 216 (9 langues). Les captures viennent de l'essai 217, en français."
 PIED = "YopD · choisir la langue"
 BLOCS = [
+ ('video', 'SoxYGfU5Tuw', "La vidéo : changer la langue de YopD, et les exemples traduits avec elle"),
  ('h2', "Les 9 langues de YopD", 'langues'),
  ('p', "Tout YopD (les boutons, les menus, les nœuds, les messages) existe en **9 langues** :"),
  ('ul', [
