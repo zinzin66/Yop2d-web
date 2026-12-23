@@ -208,6 +208,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   `textes.json`). Sources (dessins, sons et musique calculés, générateur) : `outils/jeu_color_yopd/` (LISEZMOI.md dedans), à ranger dans le dépôt yopd.
   Textes de projets.json en 13 langues traduits par Claude, PAS RELUS. MANQUE TROUVÉ DANS YOPD : le hasard repart toujours du même point à l'ouverture
   (`SetRandomSeed(1)` d'Urho3D, jamais changé) : les tirages sont les mêmes à chaque lancement ; contourné ici avec « Temps de jeu », à corriger dans YopD.
+  23/12/2026 : 59 projets : + « Sauve qui peut, poissons ! » (sauve_poissons, catégorie puzzle, essai_min 235, en tête de liste : 1er vrai jeu 2D de YopD, en
+  portrait, 20 niveaux ; on libère des poissons pliés dans le bon ordre). Fabriqué par `outils_essai/poissons/` de YopD. Textes du jeu et de projets.json en
+  13 langues traduits par Claude, PAS RELUS. Vignette = morceau du niveau 8, sans texte. generer_yopd.py relancé (nombre de projets).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
