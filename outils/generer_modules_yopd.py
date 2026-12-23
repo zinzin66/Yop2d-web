@@ -63,7 +63,7 @@ MODULES = [
          'Visages': ['Wajah dan emosi', 'Yüzler ve duygular', 'وجوه ومشاعر', 'چهره و احساس'],
          'Voyage': ['Kendaraan dan tempat', 'Ulaşım ve yerler', 'مواصلات وأماكن', 'وسیله و مکان']}},
     # Pas un pack : un zip fait exprès pour YopD (yopd/modules/), par outils_essai/musique/module.py du dépôt yopd. Tous ses textes sont ici.
-    {'id': 'instruments', 'zip': 'yopd/modules/instruments-', 'categorie': 'sons', 'essai_min': 241, 'libre': True,
+    {'id': 'instruments', 'zip': 'yopd/modules/instruments-', 'categorie': 'sons', 'essai_min': 242, 'libre': True,
      'noms': ['Instruments de musique', 'Musical instruments', 'Instrumentos musicales', 'Musikinstrumente', 'Strumenti musicali', 'Instrumentos musicais',
          'Музыкальные инструменты', '乐器', '楽器', 'Alat musik', 'Müzik aletleri', 'آلات موسيقية', 'سازهای موسیقی'],
      'pours': ["Pour l'outil Musique", 'For the Music tool', 'Para la herramienta Música', 'Für das Musik-Werkzeug', 'Per lo strumento Musica', 'Para a ferramenta Música',
