@@ -16,7 +16,8 @@ de la page d'accueil de YopD (`https://zinzin66.github.io/Yop2d-web/yopd/projets
   Depuis le 22/12/2026, le zip contient aussi `textes.json` : les textes du jeu en 12 langues (YopD, à partir de l'essai 229, ouvre l'exemple dans
   la langue de l'utilisateur ; avant, il montre le français). Fabriqué par `outils_essai/exemples/traduire_exemples.py` du dépôt yopd.
 
-Ajouter un projet : déposer le zip ici et ajouter son entrée dans `projets.json`.
+Ajouter un projet : déposer le zip ici, ajouter son entrée dans `projets.json`, puis lancer `python3 outils/generer_recherche_yopd.py`
+(la page « Je veux faire… » `yopd/recherche.html` lit les nœuds de chaque zip pour savoir ce que l'exemple montre).
 
 ## Vignettes
 
