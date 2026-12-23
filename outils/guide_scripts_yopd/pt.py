@@ -10,7 +10,7 @@ BLOCS = [
  ('h2', "O que é um script?", 'quoi'),
  ('p', "Um script é um pequeno texto que dá ordens ao YopD, linha após linha. Ele faz o mesmo trabalho que os nós, mas em poucas linhas em vez de muitos cartões. As ordens são escritas **em inglês**, tal e qual, em todos os idiomas."),
  ('p', "Os scripts e os nós trabalham **juntos**: um nó roda um script, o script lê e muda as mesmas variáveis que os nós, e um script pode até virar um nó que qualquer pessoa coloca sem ver o texto."),
- ('tip', "Não é preciso aprender tudo: no YopD, {N:Outils} → {N:Scripts (aide)...} mostra a lista de todas as ordens, com uma explicação curta para cada uma."),
+ ('tip', "Não é preciso aprender tudo: no YopD, {N:Outils} → {N:Aide} → {N:Scripts (aide)...} mostra a lista de todas as ordens, com uma explicação curta para cada uma."),
 
  ('h2', "1. Criar o primeiro script", 'creer'),
  ('ol', [
