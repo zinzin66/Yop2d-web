@@ -30,10 +30,14 @@ Des outils installés comme des modules : celui qui en a besoin l'installe, les 
 - [x] Validé par l'utilisateur sur son appareil (23/12/2026)
 - [x] Fusionné dans `yopd` (23/12/2026)
 - Le tri se fait maintenant avec `outils_essai/trier_fichiers.py` du dépôt yopd (celui de ce site, plus ancien, a été retiré).
-- Piste pour plus tard : le lecteur de jeux web (7,5 Mo) et les polices chinoise et japonaise (2,7 Mo) pourraient devenir des modules.
+- DÉCISION du 23/12/2026 : les polices chinoise et japonaise RESTENT dans YopD (on doit pouvoir démarrer tout de suite). Le lecteur de jeux web reste aussi.
 
-## Étape 2 : la page « Modules » (à décider)
-- 23/12/2026 : MAQUETTE montrée à l'utilisateur, à valider (`maquettes/page_modules.html`, branche `zinzin/page-modules` de yopd) : 3e onglet
+## Étape 2 : la page « Modules » (maquette VALIDÉE, construite le 23/12/2026 pour l'essai 239, à essayer sur tablette)
+- FAIT : 3 premiers modules (Bruitages, Effets spéciaux, Emojis). Code et détails : `MODULES.md` du dépôt yopd (`ModulesYop.inl`).
+- La liste lue par YopD : `yopd/modules.json` + `yopd/module_<id>.png`, fabriqués par `python3 outils/generer_modules_yopd.py` à partir des packs
+  (`packs/*.zip`, pas recopiés ; textes en 13 langues, id / tr / ar / fa traduits par Claude, PAS RELUS). Le robot des packs le relance tout seul.
+  Nouveau module = une entrée dans MODULES de ce script.
+- 23/12/2026 : MAQUETTE montrée à l'utilisateur, validée (`maquettes/page_modules.html`, branche `zinzin/page-modules` de yopd) : 3e onglet
   « Modules » de l'accueil, même dessin que « Exemples » ; filtres dont « Installés », panneau Installer / Mettre à jour / Supprimer,
   progression, « Installer un fichier (zip)... », écran « Il manque les instruments » de l'outil Musique, page sans Internet.
 - Installer, supprimer, mettre à jour, voir la place prise.

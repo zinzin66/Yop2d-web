@@ -208,6 +208,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   `textes.json`). Sources (dessins, sons et musique calculés, générateur) : `outils/jeu_color_yopd/` (LISEZMOI.md dedans), à ranger dans le dépôt yopd.
   Textes de projets.json en 13 langues traduits par Claude, PAS RELUS. MANQUE TROUVÉ DANS YOPD : le hasard repart toujours du même point à l'ouverture
   (`SetRandomSeed(1)` d'Urho3D, jamais changé) : les tirages sont les mêmes à chaque lancement ; contourné ici avec « Temps de jeu », à corriger dans YopD.
+  23/12/2026 : MODULES DE YOPD (essai 239) : `yopd/modules.json` + `yopd/module_<id>.png` = la liste de l'onglet « Modules » de YopD (Bruitages, Effets
+  spéciaux, Emojis), fabriqués par `python3 outils/generer_modules_yopd.py` à partir de `packs/` (13 langues ; relancé par le robot des packs). NE PAS
+  supprimer ces 3 packs. Suite du chantier : `PROJET_MODULES_YOPD.md`.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
