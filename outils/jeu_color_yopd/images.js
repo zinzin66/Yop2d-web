@@ -1,0 +1,3 @@
+// node images.js : enregistre les dessins d'images.html dans images/*.png (fond transparent)
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:2400,height:1600}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/images.html',{timeout:9000});
+const noms=await p.evaluate(()=>noms);await p.evaluate(()=>draw('letter_1'));await p.evaluate(()=>document.fonts.load('100px F'));for(const k of noms){const[w,h]=await p.evaluate(k=>draw(k),k);await p.screenshot({path:`${__dirname}/images/${k}.png`,omitBackground:true,clip:{x:0,y:0,width:w,height:h}})}console.log(noms.length);await b.close()})()

@@ -203,6 +203,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   22/12/2026 (nuit) : 57 projets : + « Boule de chrome » (boule_chrome, catégorie jeux, essai_min 231, en tête de liste : la vitrine 3D de YopD ; musique
   « L'évasion fantasque » de l'utilisateur, faite avec une IA : service et droits à confirmer). Fabriqué par `outils_essai/vitrine_boule/` de YopD ; textes
   dans les 13 langues (traduits par Claude, PAS RELUS).
+  23/12/2026 : 58 projets : + « Color » (color, catégorie puzzle, essai_min 232, 2e de la liste : Color Flood, remplir le tableau d'une seule couleur ;
+  6 x 6, 8 x 8, 10 x 10, étoiles, records gardés, Undo ; UNIQUEMENT des nœuds ; textes du jeu EN ANGLAIS par décision de l'utilisateur, donc pas de
+  `textes.json`). Sources (dessins, sons et musique calculés, générateur) : `outils/jeu_color_yopd/` (LISEZMOI.md dedans), à ranger dans le dépôt yopd.
+  Textes de projets.json en 13 langues traduits par Claude, PAS RELUS. MANQUE TROUVÉ DANS YOPD : le hasard repart toujours du même point à l'ouverture
+  (`SetRandomSeed(1)` d'Urho3D, jamais changé) : les tirages sont les mêmes à chaque lancement ; contourné ici avec « Temps de jeu », à corriger dans YopD.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
