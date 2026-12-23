@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Создай свои эффекты из частиц | YopD</title>
+<meta name="description" content="С инструментом «Частицы» в YopD ты делаешь свои эффекты, ничего не печатая: возьми готовый образец (огонь, дым, снег, взрыв…), настрой его ползунками и сразу смотри, что получается, а потом поставь эффект в сцену или запусти его узлом. В 2D и в 3D.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<meta property="og:title" content="Создай свои эффекты из частиц | YopD">
+<meta property="og:description" content="С инструментом «Частицы» в YopD ты делаешь свои эффекты, ничего не печатая: возьми готовый образец (огонь, дым, снег, взрыв…), настрой его ползунками и сразу смотри, что получается, а потом поставь эффект в сцену или запусти его узлом. В 2D и в 3D.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/particules.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/particules.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/particules.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/particules.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/particules.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/particules.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/particules.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<a href="scripts.html">Скрипты в YopD</a>
+<a href="noeud-script.html">Создать узел из скрипта</a>
+<a href="novel.html">Режим Novel</a>
+<a href="portrait.html">Живой портрет</a>
+<a href="langue.html">Выбор языка</a>
+<a href="particules.html" class="ici" aria-current="page">Эффекты из частиц</a>
+</div></details>
+<a class="chercher" href="../../ru/recherche.html">🔍 Поиск</a>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Создай свои эффекты из частиц</h1>
+<p>Руководство · огонь, снег, искры, волшебство… в 2D и в 3D</p>
+<p class="langues" dir="ltr"><a href="../particules.html" hreflang="fr">Français</a> · <a href="../en/particules.html" hreflang="en">English</a> · <a href="../es/particules.html" hreflang="es">Español</a> · <a href="../de/particules.html" hreflang="de">Deutsch</a> · <a href="../it/particules.html" hreflang="it">Italiano</a> · <a href="../pt/particules.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/particules.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/particules.html" hreflang="tr">Türkçe</a> · <a href="../zh/particules.html" hreflang="zh">中文</a> · <a href="../ja/particules.html" hreflang="ja">日本語</a> · <a href="../ar/particules.html" hreflang="ar">العربية</a> · <a href="../fa/particules.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с пробной версии 247 (инструмент есть с пробной версии 235, 3D — с пробной версии 243). Снимки экрана сделаны на французском.</p>
+<h2 id="quoi">Что такое частицы?</h2>
+<p>Эффект из частиц — это <strong>одна маленькая картинка, повторённая десятки раз</strong>: она движется, растёт, меняет цвет и исчезает. Картинка пламени, которая поднимается вверх, — получается огонь. Снежинка, которая падает, — снег. Звёздочка, которая разлетается во все стороны, — вспышка волшебства.</p>
+<p>В YopD эффекты делаются в отдельном инструменте, <strong>ничего печатать не нужно</strong>: двигаешь ползунки и сразу видишь результат.</p>
+<h2 id="ouvrir">1. Открыть инструмент</h2>
+<div class="method"><ol><li>Открой проект и нажми кнопку <strong>Сервис</strong> на верхней панели.</li><li>Нажми на строку <strong>Частицы...</strong>: откроется окно <strong>Частицы</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/particules_1.jpg" alt="Окно «Частицы»: слева образцы, посередине просмотр, справа настройки" loading="lazy"><figcaption>Окно «Частицы»: слева образцы, посередине просмотр, справа настройки</figcaption></figure>
+<div class="method"><ul><li><strong>Слева</strong> — список <strong>Шаблоны</strong>, а под ним список <strong>Мои эффекты</strong> (те, что ты уже сохранил).</li><li><strong>Посередине</strong> — окошко <strong>Живой просмотр</strong>: эффект оживает прямо перед тобой.</li><li><strong>Справа</strong> — настройки на двух страницах: <strong>Движение</strong> и <strong>Вид</strong>.</li></ul></div>
+<p class="tip">💡 Если держать телефон вертикально, те же части стоят одна под другой: сверху просмотр, ниже образцы и настройки.</p>
+<h2 id="modeles">2. Начать с образца</h2>
+<p>Есть <strong>12 образцов</strong>. Каждая кнопка показывает свой эффект <strong>в миниатюре и в движении</strong>: ты видишь, что выбираешь, ещё до нажатия.</p>
+<div class="method"><ul><li>Эффекты, <strong>которые длятся</strong>: Огонь, Дым, Искры, Магия, Снег, Пузыри, Дождь, Сердца.</li><li>Эффекты <strong>одной вспышкой</strong>: Взрыв, Конфетти, Пыль, Звёзды.</li></ul></div>
+<p>Нажми на образец: просмотр сразу его покажет. Можно оставить его как есть или переделать полностью.</p>
+<h2 id="mouvement">3. Настроить движение</h2>
+<p>На странице <strong>Движение</strong> в каждой строке есть ползунок и две кнопки, <strong>–</strong> и <strong>+</strong>, для точной настройки:</p>
+<div class="method"><ul><li><strong>Количество</strong>: частиц мало или много.</li><li><strong>Скорость</strong>: они вылетают плавно или очень быстро.</li><li><strong>Направление</strong>: вверх, вниз, влево, вправо…</li><li><strong>Разброс</strong>: узкая струя, веер или во все стороны (360°).</li><li><strong>Время жизни</strong>: сколько времени частица остаётся видимой.</li><li><strong>Вес</strong>: частицы падают вниз (как искры) или поднимаются (как дым).</li><li><strong>Зона появления</strong>: все частицы появляются в одной точке или на широком участке (например, для дождя на весь экран).</li></ul></div>
+<p class="tip">💡 Под просмотром: кнопка <strong>Без остановки</strong> показывает эффект, который длится, <strong>Одна вспышка</strong> — одну вспышку, <strong>Повторить</strong> запускает показ заново, а <strong>Фон</strong> меняет фон, чтобы хорошо видеть и светлый, и тёмный эффект.</p>
+<h2 id="apparence">4. Настроить внешний вид</h2>
+<figure class="capture"><img src="../img/particules_2.jpg" alt="Страница «Вид»: картинка, размеры, прозрачность, цвета" loading="lazy"><figcaption>Страница «Вид»: картинка, размеры, прозрачность, цвета</figcaption></figure>
+<div class="method"><ul><li><strong>Выбрать картинку...</strong>: картинка, которая повторяется (смотри следующий шаг).</li><li><strong>Размер в начале</strong> и <strong>Размер в конце</strong>: пламя появляется большим и становится маленьким; дым — наоборот.</li><li><strong>Непрозрачность</strong>: частицы хорошо видны или почти прозрачны.</li><li><strong>Цвет в начале</strong> и <strong>Цвет в конце</strong>: за свою жизнь каждая частица переходит от одного цвета к другому (жёлтый, потом красный — для огня).</li><li><strong>Светящийся</strong>: частицы складываются и светятся, отлично для огня и волшебства. Для дыма или пыли лучше выключить.</li><li><strong>Вращается</strong>: каждая частица крутится вокруг себя.</li><li><strong>Случайные цвета</strong>: у каждой частицы свой цвет, как у конфетти.</li></ul></div>
+<h2 id="image">5. Выбрать картинку частицы</h2>
+<p>Нажми кнопку <strong>Выбрать картинку...</strong>. Меню в самом верху показывает, откуда взяты картинки:</p>
+<div class="method"><ul><li><strong>Картинки из YopD (свободные)</strong>: несколько простых фигур и 34 картинки, которые уже есть в YopD.</li><li><strong>Тема установленного модуля</strong>: например, модуль <strong>«Частицы»</strong> (50 картинок: листья, снежинки, капли, звёзды, блики света, сердечки, ноты…), разложенных по четырём темам.</li><li><strong>Ещё картинки (Модули)...</strong>: открывает вкладку <strong>Модули</strong> на главном экране, чтобы установить ещё. Сначала сохрани свой эффект.</li></ul></div>
+<figure class="capture"><img src="../img/particules_3.jpg" alt="Выбор картинки: здесь тема «Свет» модуля «Частицы»" loading="lazy"><figcaption>Выбор картинки: здесь тема «Свет» модуля «Частицы»</figcaption></figure>
+<p>В самом низу раздел <strong>Мои картинки</strong> предлагает картинки твоего проекта, а кнопка <strong>Импорт...</strong> берёт картинку с твоего устройства.</p>
+<p class="tip">💡 Удобнее всего белые картинки: они принимают ровно тот цвет, который ты выберешь. Уже цветная картинка сохраняет свои цвета, и они смешиваются с цветами эффекта.</p>
+<p>Выбранная картинка <strong>копируется внутрь эффекта</strong>: потом можно удалить модуль или картинку из проекта, а эффект будет работать по-прежнему.</p>
+<h2 id="enregistrer">6. Сохранить и поставить в сцену</h2>
+<div class="method"><ol><li>Напиши название в поле слева вверху (например, «Костёр»).</li><li>Нажми кнопку <strong>Сохранить</strong>: эффект появится в списке <strong>Мои эффекты</strong>.</li><li>Нажми кнопку <strong>В сцену</strong>: в сцену добавится объект <strong>Частицы</strong> с твоим эффектом. Перенеси его куда хочешь.</li></ol></div>
+<p>Кнопка <strong>Новый</strong> начинает с чистого эффекта; кнопка <strong>Удалить</strong> убирает выбранный эффект из списка (нажать нужно два раза, чтобы ничего не удалить случайно).</p>
+<p>Позже, чтобы изменить уже поставленный эффект: нажми на объект в сцене, и в Инспекторе строка <strong>Эффект</strong> позволит выбрать другой, а кнопка <strong>Настроить эффект...</strong> снова откроет инструмент с этим эффектом. После кнопки <strong>Сохранить</strong> объект в сцене получит новые настройки.</p>
+<h2 id="noeuds">7. Запустить эффект узлами</h2>
+<p>Объект, поставленный в сцену, показывает свой эффект всё время. Для эффекта, который случается <strong>в нужный момент</strong>, есть два узла. Твои эффекты стоят в их списке рядом с эффектами самого YopD.</p>
+<div class="method"><ul><li><strong>Частицы</strong>: включает на объекте эффект, который длится (факел загорается, двигатель ракеты).</li><li><strong>Вспышка частиц</strong>: запускает одну вспышку там, где стоит объект (взрыв, звёздочки, когда подобрана монета).</li></ul></div>
+<p>Пример: звёздочки, когда герой подбирает монету.</p>
+<div class="method"><ol><li>В инструменте выбери образец «Звёзды», настрой его, дай название и нажми кнопку <strong>Сохранить</strong>.</li><li>Открой узлы монеты.</li><li>После события, которое срабатывает, когда герой касается монеты, добавь узел <strong>Вспышка частиц</strong>.</li><li>В настройках узла выбери свой эффект в списке.</li></ol></div>
+<p class="tip">💡 Эффекту одной вспышкой (Взрыв, Конфетти, Пыль, Звёзды) подходит узел <strong>Вспышка частиц</strong>. Эффекту, который длится (Огонь, Снег, Дождь…), подходит объект или узел <strong>Частицы</strong>.</p>
+<h2 id="trois-d">8. А в 3D?</h2>
+<p>Это <strong>тот же инструмент</strong>. Когда сцена в 3D, просмотр тоже в 3D: веди по нему пальцем, чтобы <strong>обойти эффект кругом</strong>.</p>
+<figure class="capture"><img src="../img/particules_4.jpg" alt="Тот же инструмент в 3D-сцене: эффект можно обойти кругом, двигая пальцем" loading="lazy"><figcaption>Тот же инструмент в 3D-сцене: эффект можно обойти кругом, двигая пальцем</figcaption></figure>
+<p>На странице <strong>Движение</strong> появляются ещё две настройки:</p>
+<div class="method"><ul><li><strong>Вперёд / назад</strong>: частицы летят ещё и вперёд или назад, а не только в стороны и вверх.</li><li>Форма зоны, где появляются частицы: <strong>Зона старта: диск на земле</strong> (для дождя или снега над землёй) или <strong>Зона старта: шар</strong> (для взрыва).</li></ul></div>
+<p>Сохранённый эффект работает <strong>в обоих мирах</strong>: его можно поставить и в 2D-сцену, и в 3D-сцену.</p>
+<h2 id="conseils">Несколько советов</h2>
+<div class="method"><ul><li><strong>Не перегружай.</strong> На слабом телефоне слишком много частиц сразу тормозят игру. Сначала уменьши настройку <strong>Количество</strong>, потом <strong>Время жизни</strong>: часто разницы даже не видно.</li><li><strong>Хороший огонь</strong>: «Светящийся» включено, жёлтый в начале, красный в конце, большой в начале, маленький в конце.</li><li><strong>Хороший дым</strong>: «Светящийся» выключено, серый цвет, маленький в начале, большой в конце, слабая непрозрачность.</li><li><strong>Дождь и снег</strong>: большая «Зона появления», направление вниз, а сам эффект поставь выше экрана.</li></ul></div>
+<h2 id="plus">Что дальше</h2>
+<p>Эффекты могут украсить и историю: читай <a href="novel.html">Режим Novel</a>. А чтобы оживить персонажа — <a href="portrait.html">Живой портрет</a>.</p>
+</main>
+<footer>YopD · создай свои эффекты из частиц</footer>
+</body>
+</html>

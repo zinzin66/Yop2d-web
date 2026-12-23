@@ -156,6 +156,33 @@ MODULES = [
          'Müziklerinizi yaratmak için 27 gerçek enstrüman: piyano, gitarlar, arp, keman, flütler, saksafon, trompet, ksilofon, baslar, davul… (CC0).',
          '27 آلة حقيقية لتأليف موسيقاك: بيانو، غيتارات، قيثارة، كمان، نايات، ساكسوفون، بوق، زيلوفون، باص، طبول… (CC0).',
          '۲۷ ساز واقعی برای ساختن موسیقی شما: پیانو، گیتار، چنگ، ویولن، فلوت، ساکسیفون، ترومپت، زیلوفون، بیس، درامز… (CC0).']},
+    # Pas un pack non plus : 50 images de particules dessinées par outils/creer_module_particules_yopd.py (le relancer AVANT ce script).
+    # L'outil « Particules » de YopD propose les thèmes des modules installés dans son choix d'image (essai qui suit le 244) ;
+    # avant, les images sont dans la Bibliothèque YopD comme celles des autres modules. Textes traduits par Claude, PAS RELUS.
+    {'id': 'particules', 'zip': 'yopd/modules/particules-', 'categorie': 'images', 'essai_min': 240, 'libre': True,
+     'noms': ['Particules', 'Particles', 'Partículas', 'Partikel', 'Particelle', 'Partículas', 'Частицы', '粒子', 'パーティクル', 'Partikel', 'Parçacıklar', 'جسيمات', 'ذرات'],
+     'pours': ["Pour l'outil Particules", 'For the Particles tool', 'Para la herramienta Partículas', 'Für das Partikel-Werkzeug', 'Per lo strumento Particelle',
+         'Para a ferramenta Partículas', 'Для инструмента «Частицы»', '用于粒子工具', 'パーティクルツール用', 'Untuk alat Partikel', 'Parçacıklar aracı için',
+         'لأداة الجسيمات', 'برای ابزار ذرات'],
+     'descriptions': [
+         '50 images pour vos effets de particules : feuilles, flocons, gouttes, étoiles, éclats de lumière, formes, cœurs, notes, confettis… Blanches, pour prendre la couleur de votre effet (CC0).',
+         '50 images for your particle effects: leaves, snowflakes, drops, stars, sparkles of light, shapes, hearts, notes, confetti… White, so they take the colour of your effect (CC0).',
+         '50 imágenes para tus efectos de partículas: hojas, copos, gotas, estrellas, destellos de luz, formas, corazones, notas, confeti… Blancas, para tomar el color de tu efecto (CC0).',
+         '50 Bilder für deine Partikeleffekte: Blätter, Schneeflocken, Tropfen, Sterne, Lichtfunken, Formen, Herzen, Noten, Konfetti… Weiß, damit sie die Farbe deines Effekts annehmen (CC0).',
+         '50 immagini per i tuoi effetti di particelle: foglie, fiocchi, gocce, stelle, bagliori di luce, forme, cuori, note, coriandoli… Bianche, per prendere il colore del tuo effetto (CC0).',
+         '50 imagens para seus efeitos de partículas: folhas, flocos, gotas, estrelas, brilhos de luz, formas, corações, notas, confetes… Brancas, para ganhar a cor do seu efeito (CC0).',
+         '50 картинок для эффектов частиц: листья, снежинки, капли, звёзды, вспышки света, фигуры, сердца, ноты, конфетти… Белые, чтобы принимать цвет вашего эффекта (CC0).',
+         '50 张粒子效果图片：树叶、雪花、水滴、星星、光芒、形状、爱心、音符、彩纸…白色，可染成你的效果颜色（CC0）。',
+         'パーティクル効果用の画像50枚：葉、雪の結晶、しずく、星、光のきらめき、図形、ハート、音符、紙吹雪…白色なので、効果の色に染まります（CC0）。',
+         '50 gambar untuk efek partikel Anda: daun, kepingan salju, tetesan, bintang, kilau cahaya, bentuk, hati, not, konfeti… Putih, agar mengikuti warna efek Anda (CC0).',
+         'Parçacık efektleriniz için 50 resim: yapraklar, kar taneleri, damlalar, yıldızlar, ışık parıltıları, şekiller, kalpler, notalar, konfeti… Beyaz, efektinizin rengini alsınlar diye (CC0).',
+         '50 صورة لمؤثرات الجسيمات: أوراق، ندف ثلج، قطرات، نجوم، ومضات ضوء، أشكال، قلوب، نوتات، قصاصات ملونة… بيضاء لتأخذ لون مؤثرك (CC0).',
+         '۵۰ تصویر برای جلوه‌های ذرات شما: برگ، دانهٔ برف، قطره، ستاره، درخشش نور، شکل، قلب، نت، کاغذ رنگی… سفید، تا رنگ جلوهٔ شما را بگیرند (CC0).'],
+     'themes13': {
+         'particules/Nature': ['Nature', 'Nature', 'Naturaleza', 'Natur', 'Natura', 'Natureza', 'Природа', '自然', '自然', 'Alam', 'Doğa', 'طبيعة', 'طبیعت'],
+         'particules/Lumiere': ['Lumière', 'Light', 'Luz', 'Licht', 'Luce', 'Luz', 'Свет', '光', '光', 'Cahaya', 'Işık', 'ضوء', 'نور'],
+         'particules/Formes': ['Formes', 'Shapes', 'Formas', 'Formen', 'Forme', 'Formas', 'Фигуры', '形状', '図形', 'Bentuk', 'Şekiller', 'أشكال', 'شکل‌ها'],
+         'particules/Fete': ['Fête', 'Party', 'Fiesta', 'Party', 'Festa', 'Festa', 'Праздник', '派对', 'パーティー', 'Pesta', 'Parti', 'احتفال', 'جشن']}},
 ]
 
 

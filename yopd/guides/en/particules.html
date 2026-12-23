@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create your own particle effects | YopD</title>
+<meta name="description" content="With YopD&#x27;s Particles tool you make your own effects without writing anything: start from a template (fire, smoke, snow, explosion…), adjust it with sliders while watching the result live, then place it in the scene or launch it with a node. In 2D and in 3D.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<meta property="og:title" content="Create your own particle effects | YopD">
+<meta property="og:description" content="With YopD&#x27;s Particles tool you make your own effects without writing anything: start from a template (fire, smoke, snow, explosion…), adjust it with sliders while watching the result live, then place it in the scene or launch it with a node. In 2D and in 3D.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/particules.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/particules.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/particules.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/particules.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/particules.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/particules.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/particules.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../en/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Help ▾</summary><div class="liste">
+<a href="scripts.html">Scripts in YopD</a>
+<a href="noeud-script.html">Create a node with a script</a>
+<a href="novel.html">Novel mode</a>
+<a href="portrait.html">Animated portrait</a>
+<a href="langue.html">Choosing the language</a>
+<a href="particules.html" class="ici" aria-current="page">Particle effects</a>
+</div></details>
+<a class="chercher" href="../../en/recherche.html">🔍 Search</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Create your own particle effects</h1>
+<p>Guide · fire, snow, sparks, magic… in 2D and in 3D</p>
+<p class="langues" dir="ltr"><a href="../particules.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/particules.html" hreflang="es">Español</a> · <a href="../de/particules.html" hreflang="de">Deutsch</a> · <a href="../it/particules.html" hreflang="it">Italiano</a> · <a href="../pt/particules.html" hreflang="pt">Português</a> · <a href="../ru/particules.html" hreflang="ru">Русский</a> · <a href="../id/particules.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/particules.html" hreflang="tr">Türkçe</a> · <a href="../zh/particules.html" hreflang="zh">中文</a> · <a href="../ja/particules.html" hreflang="ja">日本語</a> · <a href="../ar/particules.html" hreflang="ar">العربية</a> · <a href="../fa/particules.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For YopD, from test build 247 (the tool exists since test build 235, 3D since test build 243). The screenshots are in French.</p>
+<h2 id="quoi">What are particles?</h2>
+<p>A particle effect is <strong>one small image repeated dozens of times</strong>, which moves, grows, changes color and then disappears. With a flame image that rises, you get a fire. With a snowflake that falls, snow. With a star flying in every direction, a burst of magic.</p>
+<p>In YopD you make your effects in a separate tool, <strong>without writing anything</strong>: you move sliders and see the result right away.</p>
+<h2 id="ouvrir">1. Open the tool</h2>
+<div class="method"><ol><li>Open a project, then tap <strong>Tools</strong> in the top bar.</li><li>Tap <strong>Particles...</strong>: the <strong>Particles</strong> window opens.</li></ol></div>
+<figure class="capture"><img src="../img/particules_1.jpg" alt="The Particles window: templates on the left, the preview in the middle, the settings on the right" loading="lazy"><figcaption>The Particles window: templates on the left, the preview in the middle, the settings on the right</figcaption></figure>
+<div class="method"><ul><li><strong>On the left</strong>, the <strong>Templates</strong> and, below, <strong>My effects</strong> (the ones you have already saved).</li><li><strong>In the middle</strong>, the <strong>Live preview</strong>: your effect is alive in front of you.</li><li><strong>On the right</strong>, the settings, on two pages: <strong>Movement</strong> and <strong>Look</strong>.</li></ul></div>
+<p class="tip">💡 On a phone held upright, the same parts are stacked one under the other: the preview at the top, the templates and the settings below.</p>
+<h2 id="modeles">2. Start from a template</h2>
+<p>There are <strong>12 templates</strong>. Each button shows its effect <strong>in miniature, moving</strong>: you see what you are choosing before you tap.</p>
+<div class="method"><ul><li>Effects <strong>that last</strong>: Fire, Smoke, Sparks, Magic, Snow, Bubbles, Rain, Hearts.</li><li>Effects <strong>in a single burst</strong>: Explosion, Confetti, Dust, Stars.</li></ul></div>
+<p>Tap a template: the preview shows it at once. You can keep it as it is or change it completely.</p>
+<h2 id="mouvement">3. Adjust the movement</h2>
+<p>On the <strong>Movement</strong> page, each line has a slider and two buttons, <strong>–</strong> and <strong>+</strong>, for fine adjustment:</p>
+<div class="method"><ul><li><strong>Amount</strong>: few or many particles.</li><li><strong>Speed</strong>: they leave gently or very fast.</li><li><strong>Direction</strong>: up, down, left, right…</li><li><strong>Spread</strong>: a tight jet, a fan, or every direction (360°).</li><li><strong>Lifetime</strong>: how long a particle stays visible.</li><li><strong>Weight</strong>: the particles fall back (like sparks) or rise (like smoke).</li><li><strong>Start area</strong>: they are all born at the same point, or across a wide area (for rain over the whole screen, for example).</li></ul></div>
+<p class="tip">💡 Under the preview: <strong>Nonstop</strong> shows an effect that lasts, <strong>One burst</strong> shows a single burst, <strong>Replay</strong> plays it again, and <strong>Background</strong> changes the background so you can see a light or a dark effect clearly.</p>
+<h2 id="apparence">4. Adjust the look</h2>
+<figure class="capture"><img src="../img/particules_2.jpg" alt="The Look page: the image, the sizes, the opacity, the colors" loading="lazy"><figcaption>The Look page: the image, the sizes, the opacity, the colors</figcaption></figure>
+<div class="method"><ul><li><strong>Choose an image...</strong>: the image that is repeated (see the next step).</li><li><strong>Start size</strong> and <strong>End size</strong>: a flame is born big and ends small; smoke does the opposite.</li><li><strong>Opacity</strong>: clearly visible particles, or almost see-through ones.</li><li><strong>Start color</strong> and <strong>End color</strong>: each particle goes from one to the other during its life (yellow then red for a fire).</li><li><strong>Glowing</strong>: the particles add up and shine, perfect for fire and magic. Turn it off for smoke or dust.</li><li><strong>Spins</strong>: each particle spins on itself.</li><li><strong>Random colors</strong>: each particle takes a different color, like confetti.</li></ul></div>
+<h2 id="image">5. Choose the particle image</h2>
+<p>Tap <strong>Choose an image...</strong>. A menu at the very top says where the images shown come from:</p>
+<div class="method"><ul><li><strong>Images included with YopD (free to use)</strong>: a few simple shapes and 34 images already inside YopD.</li><li><strong>A theme of an installed module</strong>: for example the <strong>Particles</strong> module (50 images: leaves, snowflakes, drops, stars, sparkles of light, hearts, notes…), sorted into four themes.</li><li><strong>More images (Modules)...</strong>: takes you to the <strong>Modules</strong> tab of the home page to install more. Save your effect first.</li></ul></div>
+<figure class="capture"><img src="../img/particules_3.jpg" alt="Choosing the image: here, the “Light” theme of the Particles module" loading="lazy"><figcaption>Choosing the image: here, the “Light” theme of the Particles module</figcaption></figure>
+<p>At the very bottom, <strong>My images</strong> offers the images of your project, and <strong>Import...</strong> fetches one from your device.</p>
+<p class="tip">💡 White images are the handiest: they take exactly the color you choose. An image that is already colored keeps its colors, mixed with those of the effect.</p>
+<p>The chosen image is <strong>copied into your effect</strong>: you can then delete the module or the project image, and the effect keeps working.</p>
+<h2 id="enregistrer">6. Save and place in the scene</h2>
+<div class="method"><ol><li>Type a name in the box at the top left (for example “Campfire”).</li><li>Tap <strong>Save</strong>: the effect appears in <strong>My effects</strong>.</li><li>Tap <strong>Place in scene</strong>: a <strong>Particles</strong> object carrying your effect is added to the scene. Move it wherever you like.</li></ol></div>
+<p><strong>New</strong> starts again from a fresh effect; <strong>Delete</strong> removes the chosen effect from the list (you have to tap twice, to avoid accidents).</p>
+<p>Later, to change an effect that is already placed: tap the object in the scene then, in the Inspector, the <strong>Effect</strong> line lets you pick another one and <strong>Adjust this effect...</strong> reopens the tool on it. After <strong>Save</strong>, the object in the scene takes the new settings.</p>
+<h2 id="noeuds">7. Launch an effect with nodes</h2>
+<p>An object placed in the scene plays its effect all the time. For an effect that happens <strong>at a precise moment</strong>, use two nodes. Your effects are offered in their list, next to YopD's own.</p>
+<div class="method"><ul><li><strong>Particles</strong>: turns on a lasting effect on an object (a torch catching fire, a rocket engine).</li><li><strong>Particle burst</strong>: launches a single burst where the object is (an explosion, stars when a coin is picked up).</li></ul></div>
+<p>Example: stars when the hero picks up a coin.</p>
+<div class="method"><ol><li>In the tool, choose the Stars template, adjust it, give it a name and tap <strong>Save</strong>.</li><li>Open the nodes of the coin.</li><li>After the event that fires when the hero touches the coin, add the <strong>Particle burst</strong> node.</li><li>In the node's settings, choose your effect in the list.</li></ol></div>
+<p class="tip">💡 A single-burst effect (Explosion, Confetti, Dust, Stars) goes with <strong>Particle burst</strong>. A lasting effect (Fire, Snow, Rain…) goes with the object or the <strong>Particles</strong> node.</p>
+<h2 id="trois-d">8. What about 3D?</h2>
+<p>It is <strong>the same tool</strong>. When your scene is in 3D, the preview is in 3D: drag your finger on it to <strong>turn around the effect</strong>.</p>
+<figure class="capture"><img src="../img/particules_4.jpg" alt="The same tool in a 3D scene: you turn around the effect with your finger" loading="lazy"><figcaption>The same tool in a 3D scene: you turn around the effect with your finger</figcaption></figure>
+<p>Two settings are added on the <strong>Movement</strong> page:</p>
+<div class="method"><ul><li><strong>Front / back</strong>: the particles also leave toward the front or the back, no longer only sideways and upward.</li><li>The shape of the start area: <strong>Start area: a flat disc</strong> (for rain or snow falling on a terrain) or <strong>Start area: a ball</strong> (for an explosion).</li></ul></div>
+<p>A saved effect works <strong>in both worlds</strong>: you can place it in a 2D scene as well as in a 3D scene.</p>
+<h2 id="conseils">A few tips</h2>
+<div class="method"><ul><li><strong>Keep it light.</strong> On a small phone, too many particles at once slow the game down. Lower the <strong>Amount</strong> first, then the <strong>Lifetime</strong>: often you cannot see the difference.</li><li><strong>A good fire</strong>: Glowing on, yellow at the start, red at the end, big at the start, small at the end.</li><li><strong>Good smoke</strong>: Glowing off, gray, small at the start, big at the end, low opacity.</li><li><strong>Rain and snow</strong>: a large Start area, a downward direction, and place the effect above the screen.</li></ul></div>
+<h2 id="plus">Going further</h2>
+<p>Your effects can also dress up a story: read <a href="novel.html">Novel mode</a>. And to bring a character to life, <a href="portrait.html">Animated portrait</a>.</p>
+</main>
+<footer>YopD · create your own particle effects</footer>
+</body>
+</html>

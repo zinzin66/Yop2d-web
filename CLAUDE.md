@@ -223,6 +223,15 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   projets.json et y lit les nœuds, objets et comportements : NOUVEAU PROJET EN LIGNE (ou nouvelle version) = RELANCER CE SCRIPT. Dossier `outils/recherche_yopd/` :
   `idees.py` (91 idées : titre + MOTS PROCHES par langue + nœuds ; une demande non trouvée vue sur Discord = ajouter ses mots ici), `textes.py`, `recherche.js`
   (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :
+  `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. Pas encore de bouton dans YopD.
+  23/12/2026 (soir) : 5e MODULE « particules » (50 images de particules DESSINÉES par `python3 outils/creer_module_particules_yopd.py`, blanches, 128 x 128,
+  4 thèmes Nature / Lumière / Formes / Fête, CC0 ; zip `yopd/modules/particules-<empreinte>.zip`, vignette `yopd/module_particules.png`, essai_min 240) :
+  entrée « zip » dans MODULES de generer_modules_yopd.py avec la clé `themes13` (noms des thèmes en 13 langues, PAS RELUS). Lancer creer_module… PUIS
+  generer_modules_yopd.py. À partir de l'essai 247, l'outil « Particules » de YopD propose ces thèmes dans son choix d'image. (Les packs Kenney n'ont pas pu
+  être téléchargés par le robot : images dessinées à la place.)
+  6e AIDE « Créer ses effets de particules » (`particules`, `outils/guide_particules_yopd/`, 13 langues, 11 traduites par des assistants, PAS RELUES ;
+  captures `yopd/guides/img/particules_1..4.jpg` du robot de YopD, essai 247, tablette) : modèles à vignettes animées, pages Mouvement / Apparence, choix de
+  l'image (fournies, thèmes des modules, Mes images), Enregistrer / Poser dans la scène, nœuds Particules et Salve de particules, la 3D. Sitemap fait.
   `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. BOUTON DANS YOPD (23/12/2026, à partir de l'essai 246) : Outils → « Aide » → « Je veux faire... »
   (sous-menu qui regroupe toutes les aides : recherche, Guides, Scripts (aide), Formules (aide), Discord ; `MenuAideYop.inl` du dépôt yopd). Guide « scripts » : chemin corrigé.
   23/12/2026 (soir) : + 3 MODULES faits à partir des packs mais RANGÉS POUR YOPD (`yopd/modules/<id>-<empreinte>.zip` : personnages = personnages_vn,

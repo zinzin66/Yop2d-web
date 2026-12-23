@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crea tus propios efectos de partículas | YopD</title>
+<meta name="description" content="Con la herramienta Partículas de YopD haces tus propios efectos sin escribir nada: partes de un modelo (fuego, humo, nieve, explosión…), lo ajustas con barras deslizantes mientras ves el resultado en directo y luego lo colocas en la escena o lo lanzas con un nodo. En 2D y en 3D.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<meta property="og:title" content="Crea tus propios efectos de partículas | YopD">
+<meta property="og:description" content="Con la herramienta Partículas de YopD haces tus propios efectos sin escribir nada: partes de un modelo (fuego, humo, nieve, explosión…), lo ajustas con barras deslizantes mientras ves el resultado en directo y luego lo colocas en la escena o lo lanzas con un nodo. En 2D y en 3D.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/particules.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/particules.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/particules.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/particules.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/particules.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/particules.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/particules.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ayuda ▾</summary><div class="liste">
+<a href="scripts.html">Los scripts en YopD</a>
+<a href="noeud-script.html">Crear un nodo con un script</a>
+<a href="novel.html">El modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="langue.html">Elegir el idioma</a>
+<a href="particules.html" class="ici" aria-current="page">Efectos de partículas</a>
+</div></details>
+<a class="chercher" href="../../es/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../es/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Crea tus propios efectos de partículas</h1>
+<p>Guía · fuego, nieve, chispas, magia… en 2D y en 3D</p>
+<p class="langues" dir="ltr"><a href="../particules.html" hreflang="fr">Français</a> · <a href="../en/particules.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/particules.html" hreflang="de">Deutsch</a> · <a href="../it/particules.html" hreflang="it">Italiano</a> · <a href="../pt/particules.html" hreflang="pt">Português</a> · <a href="../ru/particules.html" hreflang="ru">Русский</a> · <a href="../id/particules.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/particules.html" hreflang="tr">Türkçe</a> · <a href="../zh/particules.html" hreflang="zh">中文</a> · <a href="../ja/particules.html" hreflang="ja">日本語</a> · <a href="../ar/particules.html" hreflang="ar">العربية</a> · <a href="../fa/particules.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para YopD, a partir de la versión de prueba 247 (la herramienta existe desde la versión de prueba 235, la 3D desde la versión de prueba 243). Las capturas están en francés.</p>
+<h2 id="quoi">¿Qué son las partículas?</h2>
+<p>Un efecto de partículas es <strong>una imagen pequeña repetida decenas de veces</strong>, que se mueve, crece, cambia de color y luego desaparece. Con una imagen de llama que sube, tienes un fuego. Con un copo que cae, nieve. Con una estrella que sale volando en todas las direcciones, un estallido de magia.</p>
+<p>En YopD haces tus efectos en una herramienta aparte, <strong>sin escribir nada</strong>: mueves barras deslizantes y ves el resultado al instante.</p>
+<h2 id="ouvrir">1. Abrir la herramienta</h2>
+<div class="method"><ol><li>Abre un proyecto y toca <strong>Herramientas</strong> en la barra de arriba.</li><li>Toca <strong>Partículas...</strong>: se abre la ventana <strong>Partículas</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/particules_1.jpg" alt="La ventana Partículas: los modelos a la izquierda, la vista previa en el centro, los ajustes a la derecha" loading="lazy"><figcaption>La ventana Partículas: los modelos a la izquierda, la vista previa en el centro, los ajustes a la derecha</figcaption></figure>
+<div class="method"><ul><li><strong>A la izquierda</strong>, los <strong>Modelos</strong> y, debajo, <strong>Mis efectos</strong> (los que ya has guardado).</li><li><strong>En el centro</strong>, la <strong>Vista previa en directo</strong>: tu efecto vive delante de ti.</li><li><strong>A la derecha</strong>, los ajustes, en dos páginas: <strong>Movimiento</strong> y <strong>Aspecto</strong>.</li></ul></div>
+<p class="tip">💡 En un teléfono en vertical, las mismas partes están una debajo de otra: la vista previa arriba, los modelos y los ajustes debajo.</p>
+<h2 id="modeles">2. Partir de un modelo</h2>
+<p>Hay <strong>12 modelos</strong>. Cada botón muestra su efecto <strong>en miniatura y en movimiento</strong>: ves lo que eliges antes de tocar.</p>
+<div class="method"><ul><li>Efectos <strong>que duran</strong>: Fuego, Humo, Chispas, Magia, Nieve, Burbujas, Lluvia, Corazones.</li><li>Efectos <strong>de una sola ráfaga</strong>: Explosión, Confeti, Polvo, Estrellas.</li></ul></div>
+<p>Toca un modelo: la vista previa lo muestra enseguida. Puedes dejarlo tal cual o cambiarlo por completo.</p>
+<h2 id="mouvement">3. Ajustar el movimiento</h2>
+<p>En la página <strong>Movimiento</strong>, cada línea tiene una barra deslizante y dos botones, <strong>–</strong> y <strong>+</strong>, para ajustar con precisión:</p>
+<div class="method"><ul><li><strong>Cantidad</strong>: pocas o muchas partículas.</li><li><strong>Velocidad</strong>: salen despacio o muy rápido.</li><li><strong>Dirección</strong>: hacia arriba, hacia abajo, a la izquierda, a la derecha…</li><li><strong>Apertura</strong>: un chorro estrecho, un abanico o todas las direcciones (360°).</li><li><strong>Tiempo de vida</strong>: cuánto tiempo se ve una partícula.</li><li><strong>Peso</strong>: las partículas caen (como las chispas) o suben (como el humo).</li><li><strong>Zona de salida</strong>: nacen todas en el mismo punto o en una zona ancha (para una lluvia en toda la pantalla, por ejemplo).</li></ul></div>
+<p class="tip">💡 Debajo de la vista previa: <strong>Sin parar</strong> muestra un efecto que dura, <strong>Una ráfaga</strong> muestra una sola ráfaga, <strong>Repetir</strong> lo vuelve a lanzar y <strong>Fondo</strong> cambia el fondo para ver bien un efecto claro o uno oscuro.</p>
+<h2 id="apparence">4. Ajustar el aspecto</h2>
+<figure class="capture"><img src="../img/particules_2.jpg" alt="La página Aspecto: la imagen, los tamaños, la opacidad, los colores" loading="lazy"><figcaption>La página Aspecto: la imagen, los tamaños, la opacidad, los colores</figcaption></figure>
+<div class="method"><ul><li><strong>Elegir una imagen...</strong>: la imagen que se repite (mira el paso siguiente).</li><li><strong>Tamaño al inicio</strong> y <strong>Tamaño al final</strong>: una llama nace grande y termina pequeña; el humo hace lo contrario.</li><li><strong>Opacidad</strong>: partículas que se ven bien o casi transparentes.</li><li><strong>Color al inicio</strong> y <strong>Color al final</strong>: cada partícula pasa de uno a otro durante su vida (amarillo y luego rojo para un fuego).</li><li><strong>Luminoso</strong>: las partículas se suman y brillan, ideal para el fuego y la magia. Desactívalo para el humo o el polvo.</li><li><strong>Gira</strong>: cada partícula gira sobre sí misma.</li><li><strong>Colores al azar</strong>: cada partícula toma un color distinto, como el confeti.</li></ul></div>
+<h2 id="image">5. Elegir la imagen de las partículas</h2>
+<p>Toca <strong>Elegir una imagen...</strong>. Un menú, arriba del todo, dice de dónde vienen las imágenes que se muestran:</p>
+<div class="method"><ul><li><strong>Imágenes incluidas en YopD (libres de derechos)</strong>: unas formas sencillas y 34 imágenes que ya están en YopD.</li><li><strong>Un tema de un módulo instalado</strong>: por ejemplo el módulo <strong>Partículas</strong> (50 imágenes: hojas, copos, gotas, estrellas, destellos de luz, corazones, notas…), ordenadas en cuatro temas.</li><li><strong>Más imágenes (Módulos)...</strong>: te lleva a la pestaña <strong>Módulos</strong> de la página de inicio para instalar más. Guarda antes tu efecto.</li></ul></div>
+<figure class="capture"><img src="../img/particules_3.jpg" alt="Elegir la imagen: aquí, el tema «Luz» del módulo Partículas" loading="lazy"><figcaption>Elegir la imagen: aquí, el tema «Luz» del módulo Partículas</figcaption></figure>
+<p>Abajo del todo, <strong>Mis imágenes</strong> ofrece las imágenes de tu proyecto, e <strong>Importar...</strong> va a buscar una en tu dispositivo.</p>
+<p class="tip">💡 Las imágenes blancas son las más prácticas: toman exactamente el color que eliges. Una imagen que ya tiene color conserva sus colores, mezclados con los del efecto.</p>
+<p>La imagen elegida se <strong>copia dentro de tu efecto</strong>: después puedes borrar el módulo o la imagen del proyecto, y el efecto sigue funcionando.</p>
+<h2 id="enregistrer">6. Guardar y colocar en la escena</h2>
+<div class="method"><ol><li>Escribe un nombre en la casilla de arriba a la izquierda (por ejemplo «Hoguera»).</li><li>Toca <strong>Guardar</strong>: el efecto aparece en <strong>Mis efectos</strong>.</li><li>Toca <strong>Poner en la escena</strong>: se añade a la escena un objeto <strong>Partículas</strong> que lleva tu efecto. Muévelo adonde quieras.</li></ol></div>
+<p><strong>Nuevo</strong> vuelve a empezar con un efecto nuevo; <strong>Eliminar</strong> quita de la lista el efecto elegido (hay que tocar dos veces, para evitar accidentes).</p>
+<p>Más tarde, para cambiar un efecto que ya está colocado: toca el objeto en la escena y, en el Inspector, la línea <strong>Efecto</strong> te deja elegir otro y <strong>Ajustar este efecto...</strong> vuelve a abrir la herramienta con él. Después de <strong>Guardar</strong>, el objeto de la escena toma los nuevos ajustes.</p>
+<h2 id="noeuds">7. Lanzar un efecto con los nodos</h2>
+<p>Un objeto colocado en la escena muestra su efecto todo el tiempo. Para un efecto que ocurre <strong>en un momento preciso</strong>, usa dos nodos. Tus efectos aparecen en su lista, junto a los de YopD.</p>
+<div class="method"><ul><li><strong>Partículas</strong>: enciende un efecto que dura sobre un objeto (una antorcha que se prende, el motor de un cohete).</li><li><strong>Ráfaga de partículas</strong>: lanza una sola ráfaga en el lugar del objeto (una explosión, estrellas al recoger una moneda).</li></ul></div>
+<p>Ejemplo: estrellas cuando el héroe recoge una moneda.</p>
+<div class="method"><ol><li>En la herramienta, elige el modelo Estrellas, ajústalo, ponle un nombre y toca <strong>Guardar</strong>.</li><li>Abre los nodos de la moneda.</li><li>Después del evento que se activa cuando el héroe toca la moneda, añade el nodo <strong>Ráfaga de partículas</strong>.</li><li>En los ajustes del nodo, elige tu efecto en la lista.</li></ol></div>
+<p class="tip">💡 Un efecto de una sola ráfaga (Explosión, Confeti, Polvo, Estrellas) va con <strong>Ráfaga de partículas</strong>. Un efecto que dura (Fuego, Nieve, Lluvia…) va con el objeto o con el nodo <strong>Partículas</strong>.</p>
+<h2 id="trois-d">8. ¿Y en 3D?</h2>
+<p>Es <strong>la misma herramienta</strong>. Cuando tu escena está en 3D, la vista previa está en 3D: desliza el dedo sobre ella para <strong>girar alrededor del efecto</strong>.</p>
+<figure class="capture"><img src="../img/particules_4.jpg" alt="La misma herramienta en una escena 3D: giras alrededor del efecto con el dedo" loading="lazy"><figcaption>La misma herramienta en una escena 3D: giras alrededor del efecto con el dedo</figcaption></figure>
+<p>En la página <strong>Movimiento</strong> se añaden dos ajustes:</p>
+<div class="method"><ul><li><strong>Delante / atrás</strong>: las partículas salen también hacia delante o hacia atrás, ya no solo hacia los lados y hacia arriba.</li><li>La forma de la zona de salida: <strong>Zona de salida: un disco en el suelo</strong> (para lluvia o nieve que cae sobre un terreno) o <strong>Zona de salida: una bola</strong> (para una explosión).</li></ul></div>
+<p>Un efecto guardado funciona <strong>en los dos mundos</strong>: puedes colocarlo tanto en una escena 2D como en una escena 3D.</p>
+<h2 id="conseils">Algunos consejos</h2>
+<div class="method"><ul><li><strong>Que sea ligero.</strong> En un teléfono pequeño, demasiadas partículas a la vez frenan el juego. Baja primero la <strong>Cantidad</strong> y luego la <strong>Tiempo de vida</strong>: muchas veces no se nota la diferencia.</li><li><strong>Un buen fuego</strong>: Luminoso activado, amarillo al principio, rojo al final, grande al principio, pequeño al final.</li><li><strong>Un buen humo</strong>: Luminoso desactivado, gris, pequeño al principio, grande al final, poca opacidad.</li><li><strong>Lluvia y nieve</strong>: una Zona de salida grande, una dirección hacia abajo, y coloca el efecto por encima de la pantalla.</li></ul></div>
+<h2 id="plus">Para ir más lejos</h2>
+<p>Tus efectos también pueden adornar una historia: lee <a href="novel.html">El modo Novel</a>. Y para dar vida a un personaje, <a href="portrait.html">Retrato animado</a>.</p>
+</main>
+<footer>YopD · crea tus propios efectos de partículas</footer>
+</body>
+</html>
