@@ -4,7 +4,7 @@
 branche `zinzin/gallant-dirac-0xp0vh` du dépôt yopd (`AnimationImagesYop.inl`, préfixe Ag ; mémoire : `ANIMATION.md` de yopd), passé au robot, pas
 encore essayé sur tablette (dans l'essai 236, envoyé le 23/12). Menu Outils : action 30 (26 = Particules). MORCEAU 2 (faire bouger un objet, par clés) CONSTRUIT le
 23/12/2026, dans l'essai 241 ; retour : pouvoir retourner l'image (droite / gauche) : fait, par clé. MORCEAU 3 (blocs d'images) CONSTRUIT le
-23/12/2026, pour l'essai 244 (pas encore d'APK). Prochain : morceau 4 (finitions).
+23/12/2026, essai 244 (envoyé). Morceau 4 : nœud « Jouer l'animation nommée » et projet « Essai animation » FAITS pour l'essai 245 ; reste le guide sur le site, après l'avis de l'utilisateur sur le 244.
 
 Écrit le 23/12/2026. **RIEN N'EST ENCORE CONSTRUIT.** Maquette validée par l'utilisateur (« ça me convient ») :
 https://claude.ai/artifact/VzgRykft9u2uYA277wXUWv ; l'écran 3 « Découper une planche » a été ajouté ensuite, à sa demande :
