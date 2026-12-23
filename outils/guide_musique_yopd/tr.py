@@ -70,10 +70,11 @@ BLOCS = [
 
  ('h2', "7. Sesi oluştur ve oyunda dinle", 'son'),
  ('ol', [
-  "Müziğine bir **ad** ver (sol üstte).",
-  "**{N:Créer le son}** düğmesine dokun. Bir pencere müziğin süresini ve boyutunu gösterir: onaylamak için **{N:Créer le son}** düğmesine **ikinci kez** dokun. YopD o zaman dosyayı yazar: birkaç saniye sürer.",
+  "**{N:Créer le son}** düğmesine dokun: müziğin adını, süresini ve boyutunu gösteren bir pencere açılır.",
+  "İstersen **adı** değiştir, sonra **{N:Valider}** düğmesine dokun. YopD o zaman dosyayı yazar: birkaç saniye sürer.",
   "**{N:Musique de cette scène}** düğmesine dokun: açık olan sahne bu müziği çalacak.",
  ]),
+ ('img', 'musique_10.jpg', "{N:Créer le son} penceresi: ad, sonra {N:Valider} veya {N:Annuler}"),
  ('img', 'musique_7.jpg', "Müzik hazır: {N:Assets} içinde, {N:Musiques} klasöründe duruyor"),
  ('p', "Düğümlerle bu **{N:Jouer une musique}** olur: örneğin **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "Dışa aktarılan oyun yalnızca sesi taşır: çalgılara da araca da ihtiyacı yoktur."),

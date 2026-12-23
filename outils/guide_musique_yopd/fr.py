@@ -72,10 +72,11 @@ BLOCS = [
 
  ('h2', "7. Créer le son et l'entendre dans le jeu", 'son'),
  ('ol', [
-  "Donne un **nom** à ta musique (en haut à gauche).",
-  "Touche **{N:Créer le son}**. Une fenêtre montre la durée et la taille de la musique : touche **une deuxième fois** **{N:Créer le son}** pour confirmer. YopD écrit alors le fichier : quelques secondes.",
+  "Touche **{N:Créer le son}** : une fenêtre s'ouvre, avec le nom, la durée et la taille de la musique.",
+  "Change le **nom** si tu veux, puis touche **{N:Valider}**. YopD écrit alors le fichier : quelques secondes.",
   "Touche **{N:Musique de cette scène}** : la scène ouverte jouera cette musique.",
  ]),
+ ('img', 'musique_10.jpg', "La fenêtre {N:Créer le son} : le nom, puis {N:Valider} ou {N:Annuler}"),
  ('img', 'musique_7.jpg', "La musique est prête : elle est rangée dans les {N:Assets}, dossier {N:Musiques}"),
  ('p', "Avec les nœuds, c'est **{N:Jouer une musique}** : par exemple **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "Le jeu exporté n'emporte que le son : il n'a besoin ni des instruments, ni de l'outil."),

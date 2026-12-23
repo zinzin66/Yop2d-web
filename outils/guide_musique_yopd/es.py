@@ -70,10 +70,11 @@ BLOCS = [
 
  ('h2', "7. Crear el sonido y oírlo en el juego", 'son'),
  ('ol', [
-  "Ponle un **nombre** a tu música (arriba a la izquierda).",
-  "Toca **{N:Créer le son}**. Una ventana muestra la duración y el tamaño de la música: toca **una segunda vez** **{N:Créer le son}** para confirmar. YopD escribe entonces el archivo: unos segundos.",
+  "Toca **{N:Créer le son}**: se abre una ventana con el nombre, la duración y el tamaño de la música.",
+  "Cambia el **nombre** si quieres y toca **{N:Valider}**. YopD escribe entonces el archivo: unos segundos.",
   "Toca **{N:Musique de cette scène}**: la escena abierta tocará esta música.",
  ]),
+ ('img', 'musique_10.jpg', "La ventana {N:Créer le son}: el nombre, luego {N:Valider} o {N:Annuler}"),
  ('img', 'musique_7.jpg', "La música está lista: se guarda en los {N:Assets}, carpeta {N:Musiques}"),
  ('p', "Con los nodos, es **{N:Jouer une musique}**: por ejemplo **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "El juego exportado solo se lleva el sonido: no necesita ni los instrumentos ni la herramienta."),
