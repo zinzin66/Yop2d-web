@@ -223,6 +223,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :
   `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. BOUTON DANS YOPD (23/12/2026, à partir de l'essai 246) : Outils → « Aide » → « Je veux faire... »
   (sous-menu qui regroupe toutes les aides : recherche, Guides, Scripts (aide), Formules (aide), Discord ; `MenuAideYop.inl` du dépôt yopd). Guide « scripts » : chemin corrigé.
+  23/12/2026 (soir) : + 3 MODULES faits à partir des packs mais RANGÉS POUR YOPD (`yopd/modules/<id>-<empreinte>.zip` : personnages = personnages_vn,
+  heros = duelyst, donjon) : `python3 outils/creer_modules_packs_yopd.py` PUIS `generer_modules_yopd.py`. Le zip d'un pack avec des .webp ou des héros
+  à plusieurs animations NE MARCHE PAS tel quel dans YopD (raisons en tête du script). 13 langues, traduites par Claude, PAS RELUES.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
