@@ -236,7 +236,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   heros = duelyst, donjon) : `python3 outils/creer_modules_packs_yopd.py` PUIS `generer_modules_yopd.py`. Le zip d'un pack avec des .webp ou des héros
   à plusieurs animations NE MARCHE PAS tel quel dans YopD (raisons en tête du script). 13 langues, traduites par Claude, PAS RELUES.
   23/12/2026 (soir) : 6e aide « Créer une musique » (`musique`, `outils/guide_musique_yopd/`, 13 langues ; traduites par Claude, PAS RELUES) pour l'outil
-  Musique de YopD (essai 243) : 9 captures `yopd/guides/img/musique_1..9.jpg` de l'utilisateur (essai 243)
+  Musique de YopD (essai 243) : 9 captures `yopd/guides/img/musique_1..9.jpg` de l'utilisateur (essai 243) + `musique_10.jpg` (fenêtre « Créer le son » avec Nom, Valider / Annuler, depuis l'essai 252 : étape 7 réécrite, plus de double appui)
   Idée `creer_musique` dans la page « Je veux faire… »
   (13 langues). Sitemap : 13 pages. Le défilement de la liste des instruments est corrigé dans l'essai 247 de YopD.
   23/12/2026 (soir) : 8e aide « Créer une animation » (`animation`, `outils/guide_animation_yopd/`, 13 langues ; traduites par Claude, PAS RELUES) pour l'outil

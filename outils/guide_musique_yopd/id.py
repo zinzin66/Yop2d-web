@@ -70,10 +70,11 @@ BLOCS = [
 
  ('h2', "7. Membuat suaranya dan mendengarnya di dalam game", 'son'),
  ('ol', [
-  "Beri musikmu sebuah **nama** (kiri atas).",
-  "Ketuk **{N:Créer le son}**. Sebuah jendela menampilkan durasi dan ukuran musik: ketuk **{N:Créer le son}** **sekali lagi** untuk mengonfirmasi. Lalu YopD menulis berkasnya: beberapa detik saja.",
+  "Ketuk **{N:Créer le son}**: sebuah jendela terbuka, berisi nama, durasi, dan ukuran musik.",
+  "Ubah **nama** jika mau, lalu ketuk **{N:Valider}**. Lalu YopD menulis berkasnya: beberapa detik saja.",
   "Sentuh **{N:Musique de cette scène}**: adegan yang sedang terbuka akan memainkan musik ini.",
  ]),
+ ('img', 'musique_10.jpg', "Jendela {N:Créer le son}: nama, lalu {N:Valider} atau {N:Annuler}"),
  ('img', 'musique_7.jpg', "Musiknya sudah siap: tersimpan di {N:Assets}, folder {N:Musiques}"),
  ('p', "Dengan node, pakai **{N:Jouer une musique}**: misalnya **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "Game yang diekspor hanya membawa suaranya: tidak butuh instrumen maupun alat Musik."),

@@ -70,10 +70,11 @@ BLOCS = [
 
  ('h2', "7. 生成声音，并在游戏里听到它", 'son'),
  ('ol', [
-  "给你的曲子起个**名字**（左上角）。",
-  "点按 **{N:Créer le son}**。会出现一个窗口，显示音乐的时长和大小：**再点按一次** **{N:Créer le son}** 来确认。然后 YopD 写入文件：只需几秒。",
+  "点按 **{N:Créer le son}**：会打开一个窗口，显示音乐的名称、时长和大小。",
+  "想改的话就修改**名称**，然后点按 **{N:Valider}**。然后 YopD 写入文件：只需几秒。",
   "点按**{N:Musique de cette scène}**：打开着的场景就会播放这段音乐。",
  ]),
+ ('img', 'musique_10.jpg', "{N:Créer le son} 窗口：名称，然后 {N:Valider} 或 {N:Annuler}"),
  ('img', 'musique_7.jpg', "音乐做好了：它存放在 {N:Assets} 的{N:Musiques}文件夹里"),
  ('p', "用节点的话，就是**{N:Jouer une musique}**：比如**{N:Au démarrage}** → **{N:Jouer une musique}**。"),
  ('tip', "导出的游戏只带着声音：它既不需要乐器，也不需要这个工具。"),
