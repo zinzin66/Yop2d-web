@@ -4,18 +4,15 @@ Mémoire du chantier (commencé le 23/12/2026, chat « Outils modulaires pour yo
 Le code est dans le dépôt privé `zinzin66/yopd`. Cocher les cases et compléter « Où on en est » à chaque étape.
 
 ## Où on en est (23/12/2026)
-- Étude du code FAITE, en lecture seule. RIEN n'est encore modifié dans YopD.
-- **On attend** que le chat « Outil d'animation par clés yopD » (session_01WZF4Z2CVWpYzUej9QNdEUJ) finisse l'essai 236
-  (poissons + Particules + Animation réunis). L'utilisateur a demandé d'attendre, puis de faire « du grand nettoyage ».
-- Partir de sa branche `zinzin/gallant-dirac-0xp0vh` (la plus complète ; pas fusionnée dans `yopd` le 23/12).
-- Essai du nettoyage = **237** d'après ce chat (revérifier le numéro avant de fabriquer).
-- On lui a demandé : le commit de départ, le poids de l'APK 236, et si un fichier de démonstration sert quelque part. Réponse à venir
-  pour le poids et les fichiers.
+- **Étape 1 (grand nettoyage) FAITE : essai 237 envoyé, 30,5 Mo au lieu de 82,5 Mo.** Validé et
+  FUSIONNÉ dans `yopd` le 23/12/2026. Détails et règles : `NETTOYAGE.md` du dépôt yopd.
+- `yopd` contient donc aussi tout l'essai 236 (poissons, Particules, Animation). Prochain essai = 238.
+- Étapes 2 (page « Modules ») et 3 (outil Musique) : à décider par l'utilisateur.
 
 ## L'idée de l'utilisateur
 Des outils installés comme des modules : celui qui en a besoin l'installe, les autres gardent un moteur léger, et on peut désinstaller.
 
-## Ce qui a été conseillé (l'utilisateur a dit oui au nettoyage ; pas encore de réponse précise sur la suite)
+## Ce qui a été conseillé (pas encore de réponse précise de l'utilisateur sur la page « Modules » et la Musique)
 - **L'outil est dans YopD** (comme Pantin, Portrait) ; **ses instruments et sons sont le module** qu'on télécharge ou supprime.
   Sans le module, l'outil affiche « Télécharger les instruments ». Un outil tout nouveau demande donc une mise à jour de YopD.
 - PAS d'outil écrit en scripts Lua : ils sont faits pour les jeux (arrêtés avec le jeu, aucun ordre pour dessiner une fenêtre ou
@@ -25,24 +22,24 @@ Des outils installés comme des modules : celui qui en a besoin l'installe, les 
 - Modules rangés sur ce site, comme `yopd/projets.json` ; itch.io et Discord pour les annoncer ; bouton « Installer depuis un fichier »
   en secours. Seulement nos modules au début. Chaque module indique son essai minimum.
 
-## Étape 1 : le grand nettoyage (ACCORD DONNÉ, après l'essai 236)
-Premier tri : `python3 -I outils/trier_fichiers_yopd.py <clone de yopd>` (n'efface rien). C'est un MAXIMUM, à vérifier groupe par groupe.
+## Étape 1 : le grand nettoyage (FAIT le 23/12/2026)
+- [x] Fichiers de démonstration retirés (`bin` : 87 -> 25 Mo) ; les ~60 programmes de démonstration et AngelScript ne sont plus dans l'APK
+- [x] Robot : 490 cas (3 à refaire car leur police d'essai était partie ; remise à côté du robot, ils passent)
+- [x] Un jeu 2D et deux jeux 3D exportés en APK, puis lancés sur l'ordinateur ; jeux web essayés (son, image, vidéo, script, 3D)
+- [x] Essai 237 envoyé : 30,5 Mo (l'essai 236 : 82,5 Mo)
+- [x] Validé par l'utilisateur sur son appareil (23/12/2026)
+- [x] Fusionné dans `yopd` (23/12/2026)
+- Le tri se fait maintenant avec `outils_essai/trier_fichiers.py` du dépôt yopd (celui de ce site, plus ancien, a été retiré).
+- DÉCISION du 23/12/2026 : les polices chinoise et japonaise RESTENT dans YopD (on doit pouvoir démarrer tout de suite). Le lecteur de jeux web reste aussi.
 
-| Groupe | Taille | Gain estimé dans l'APK |
-|---|---|---|
-| `bin/Autoload` (cité seulement par la scène de démonstration `PBRExample.xml`) | 41 Mo | 32 Mo |
-| `bin/Data` : Textures, Models, Urho2D, Scripts, Fonts, 99_Benchmark, Scenes, Sounds… | 21 Mo | 14 Mo |
-| Total | 62 Mo | environ 46 Mo |
-
-- [ ] Attendre la fin de l'essai 236, noter le poids de son APK
-- [ ] Branche à part ; vérifier les noms de fichiers fabriqués par le programme (que le tri ne voit pas)
-- [ ] Vérifier la liste de ce qu'un jeu exporté emporte (`garder` dans `Yop2DMaquette.cpp`) et le lecteur web (`script/lecteur_web.sh`)
-- [ ] Vérifier que YopD démarre si le dossier `Autoload` n'existe plus (`assets/Autoload` est un lien vers `bin/Autoload`)
-- [ ] Retirer les fichiers ; robot complet ; exporter un jeu 2D et un jeu 3D (APK et web)
-- [ ] APK d'essai, poids avant / après, retour de l'utilisateur sur tablette
-- Pas de changement prévu dans `Yop2DMaquette.cpp` ni dans les fichiers de langues.
-
-## Étape 2 : la page « Modules » (à décider)
+## Étape 2 : la page « Modules » (maquette VALIDÉE, construite le 23/12/2026 pour l'essai 240, à essayer sur tablette)
+- FAIT : 3 premiers modules (Bruitages, Effets spéciaux, Emojis). Code et détails : `MODULES.md` du dépôt yopd (`ModulesYop.inl`).
+- La liste lue par YopD : `yopd/modules.json` + `yopd/module_<id>.png`, fabriqués par `python3 outils/generer_modules_yopd.py` à partir des packs
+  (`packs/*.zip`, pas recopiés ; textes en 13 langues, id / tr / ar / fa traduits par Claude, PAS RELUS). Le robot des packs le relance tout seul.
+  Nouveau module = une entrée dans MODULES de ce script.
+- 23/12/2026 : MAQUETTE montrée à l'utilisateur, validée (`maquettes/page_modules.html`, branche `zinzin/page-modules` de yopd) : 3e onglet
+  « Modules » de l'accueil, même dessin que « Exemples » ; filtres dont « Installés », panneau Installer / Mettre à jour / Supprimer,
+  progression, « Installer un fichier (zip)... », écran « Il manque les instruments » de l'outil Musique, page sans Internet.
 - Installer, supprimer, mettre à jour, voir la place prise.
 - Déjà là : `Telecharger(...)`, la lecture de `projets.json`, l'ouverture des zips. Attention : un seul téléchargement à la fois,
   et l'attente s'arrête au bout de 60 secondes (trop court pour un gros module).
