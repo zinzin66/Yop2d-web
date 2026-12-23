@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escribir y colocar un texto en tu juego | YopD</title>
+<meta name="description" content="En YopD, la ventana Texto sirve para escribir una puntuación, una instrucción o un mensaje, colocarlo con el dedo sobre la escena real y elegir su fuente, su color y su contorno.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/texte.html">
+<meta property="og:title" content="Escribir y colocar un texto en tu juego | YopD">
+<meta property="og:description" content="En YopD, la ventana Texto sirve para escribir una puntuación, una instrucción o un mensaje, colocarlo con el dedo sobre la escena real y elegir su fuente, su color y su contorno.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/texte.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/texte.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/texte.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/texte.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/texte.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/texte.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/texte.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/texte.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/texte.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/texte.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/texte.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/texte.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ayuda ▾</summary><div class="liste">
+<a href="scripts.html">Los scripts en YopD</a>
+<a href="noeud-script.html">Crear un nodo con un script</a>
+<a href="novel.html">El modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="musique.html">Música</a>
+<a href="langue.html">Elegir el idioma</a>
+<a href="particules.html">Efectos de partículas</a>
+<a href="animation.html">Animación</a>
+<a href="texte.html" class="ici" aria-current="page">Texto</a>
+<a href="titres.html">Títulos</a>
+</div></details>
+<a class="chercher" href="../../es/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../es/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Escribir y colocar un texto en tu juego</h1>
+<p>Guía · con capturas</p>
+<p class="langues" dir="ltr"><a href="../texte.html" hreflang="fr">Français</a> · <a href="../en/texte.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/texte.html" hreflang="de">Deutsch</a> · <a href="../it/texte.html" hreflang="it">Italiano</a> · <a href="../pt/texte.html" hreflang="pt">Português</a> · <a href="../ru/texte.html" hreflang="ru">Русский</a> · <a href="../id/texte.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/texte.html" hreflang="tr">Türkçe</a> · <a href="../zh/texte.html" hreflang="zh">中文</a> · <a href="../ja/texte.html" hreflang="ja">日本語</a> · <a href="../ar/texte.html" hreflang="ar">العربية</a> · <a href="../fa/texte.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para YopD, a partir de la versión de prueba 252. Las capturas están en francés.</p>
+<h2 id="but">Lo que vamos a hacer</h2>
+<p>Una puntuación, una instrucción, el nombre de un botón: la ventana <strong>Texto</strong> permite <strong>escribir</strong>, <strong>colocar</strong> y <strong>decorar</strong> un texto en un mismo sitio, viendo tu escena real mientras lo ajustas.</p>
+<p class="tip">💡 Para un título grande con relieve, oro o llamas, mira mejor <a href="titres.html">Hacer un título bonito</a>.</p>
+<h2 id="ouvrir">1. Abrir la ventana</h2>
+<div class="method"><ol><li>En una escena 2D, toca <strong>+ Añadir</strong> y coloca un objeto <strong>Texto</strong>.</li><li><strong>Tócalo dos veces</strong>: la ventana se abre.</li></ol></div>
+<p>Otro camino: elige el texto y luego toca <strong>Editar el texto...</strong> en sus ajustes, a la derecha.</p>
+<figure class="capture"><img src="../img/texte_1.jpg" alt="A la derecha, debajo de la casilla del texto: el botón Editar el texto..." loading="lazy"><figcaption>A la derecha, debajo de la casilla del texto: el botón Editar el texto...</figcaption></figure>
+<p>También funciona con los botones, los paneles, las notas y los bocadillos. En una escena 3D, el texto se escribe directamente en sus ajustes.</p>
+<h2 id="ecrire">2. Escribir</h2>
+<div class="method"><ol><li>Quédate en la página <strong>Escribir</strong> y toca <strong>Escribir...</strong>: se abre el teclado.</li><li>Escribe tu texto. La tecla Intro pasa a la línea siguiente. La escena cambia mientras escribes.</li><li>Toca <strong>Aceptar</strong> cuando hayas terminado.</li></ol></div>
+<p>Para mostrar un número que cambia, como una puntuación, toca <strong>+ Variable</strong> y elige tu variable. Se escribe entre llaves, por ejemplo <code>{score}</code>, y el juego la sustituye por su valor.</p>
+<p class="tip">💡 Una puntuación puede llegar a ser muy larga. Toca <strong>Prueba: números grandes</strong> para ver enseguida si hay sitio suficiente.</p>
+<h2 id="placer">3. Colocar</h2>
+<figure class="capture"><img src="../img/texte_2.jpg" alt="La página Colocar: el marco amarillo es la pantalla del juego, el marco azul es la caja del texto" loading="lazy"><figcaption>La página Colocar: el marco amarillo es la pantalla del juego, el marco azul es la caja del texto</figcaption></figure>
+<div class="method"><ul><li><strong>Con el dedo</strong>: arrastra el texto. Aparecen guías rosas cuando está justo en el centro o alineado cerca de un borde.</li><li><strong>En la pantalla</strong>: nueve casillas pequeñas para enviarlo con un toque a una esquina, a un borde o al centro.</li><li><strong>Los cuadrados azules</strong> cambian el tamaño de la caja, no el de las letras. Si la caja es estrecha, el texto pasa solo a la línea siguiente.</li><li><strong>El círculo</strong> de encima hace girar el texto.</li><li><strong>Todo el ancho</strong> estira la caja de un borde a otro de la pantalla. <strong>Ajustar al texto</strong> la ciñe a las palabras.</li><li><strong>En la caja</strong>: el texto se pone a la izquierda, en el centro o a la derecha, y arriba, en medio o abajo.</li><li><strong>Entre líneas</strong> separa las líneas, <strong>Margen</strong> deja un espacio vacío alrededor del texto.</li></ul></div>
+<p><strong>Ver de cerca</strong> amplía la vista alrededor del texto. Tócalo otra vez para volver a ver toda la pantalla.</p>
+<p class="tip attention">⚠️ Una franja roja te avisa cuando el texto se sale de su caja o de la pantalla. Sus botones lo corrigen con un toque: <strong>Agrandar la caja</strong>, <strong>Encoger</strong> o <strong>Volver a la pantalla</strong>.</p>
+<p class="tip">💡 <strong>Encoger para que quepa</strong> es útil para una puntuación o un juego en varios idiomas: las letras se hacen más pequeñas solo cuando falta sitio.</p>
+<h2 id="style">4. Darle estilo</h2>
+<figure class="capture"><img src="../img/texte_3.jpg" alt="La página Estilo: fuente, tamaño, colores y contorno" loading="lazy"><figcaption>La página Estilo: fuente, tamaño, colores y contorno</figcaption></figure>
+<div class="method"><ul><li><strong>Inicio rápido</strong>: cuatro estilos ya hechos, <strong>Puntos</strong>, <strong>Diálogo</strong>, <strong>Cómic</strong> y <strong>Píxel</strong>. Lo más fácil para empezar.</li><li><strong>Tamaño</strong> cambia el tamaño de las letras.</li><li><strong>Color del texto</strong>: doce colores, y el botón <strong>...</strong> para elegir cualquier otro.</li><li><strong>Contorno</strong>, <strong>Sombra</strong> o <strong>Sin contorno</strong>: un contorno oscuro hace que el texto se lea bien sobre cualquier fondo.</li></ul></div>
+<p>Para un botón o un panel, esta página solo ajusta la fuente y el color del texto.</p>
+<h2 id="police">5. Elegir la fuente</h2>
+<p>Toca <strong>Fuente</strong> arriba en la página <strong>Estilo</strong>. Cada nombre está escrito con su propia fuente.</p>
+<figure class="capture"><img src="../img/texte_4.jpg" alt="Las 14 fuentes incluidas, e Importar... para las tuyas" loading="lazy"><figcaption>Las 14 fuentes incluidas, e Importar... para las tuyas</figcaption></figure>
+<p>Las fuentes incluidas son libres: puedes usarlas en un juego gratuito o en uno que vendas. <strong>Importar...</strong> toma un archivo <code>.ttf</code> o <code>.otf</code> de tu tableta.</p>
+<p>También puedes cambiar la fuente sin abrir la ventana, en los ajustes del texto, a la derecha.</p>
+<p class="tip attention">⚠️ Antes de importar una fuente encontrada en Internet, comprueba que su licencia permite usarla en un juego.</p>
+<h2 id="garder">6. Guardar o cancelar</h2>
+<div class="method"><ul><li><strong>↩</strong> y <strong>↪</strong> deshacen o rehacen, tantas veces como haga falta.</li><li><strong>Aceptar</strong> lo guarda todo y cierra la ventana.</li><li><strong>Cancelar</strong> cierra la ventana y deja el texto como estaba antes.</li></ul></div>
+<p>En el juego, el nodo <strong>Cambiar el texto</strong> cambia las palabras. La caja, la fuente y los colores se quedan igual.</p>
+</main>
+<footer>YopD · la ventana Texto</footer>
+</body>
+</html>

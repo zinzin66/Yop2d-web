@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyununa metin yaz ve yerleştir | YopD</title>
+<meta name="description" content="YopD&#x27;de Metin penceresiyle bir skor, bir yönerge ya da bir mesaj yazarsın, onu parmağınla gerçek sahnenin üzerine yerleştirirsin ve yazı tipini, rengini, kenar çizgisini seçersin.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/texte.html">
+<meta property="og:title" content="Oyununa metin yaz ve yerleştir | YopD">
+<meta property="og:description" content="YopD&#x27;de Metin penceresiyle bir skor, bir yönerge ya da bir mesaj yazarsın, onu parmağınla gerçek sahnenin üzerine yerleştirirsin ve yazı tipini, rengini, kenar çizgisini seçersin.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/texte.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/texte.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/texte.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/texte.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/texte.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/texte.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/texte.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/texte.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/texte.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/texte.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/texte.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/texte.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html">Animasyon</a>
+<a href="texte.html" class="ici" aria-current="page">Metin</a>
+<a href="titres.html">Başlıklar</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Oyununa metin yaz ve yerleştir</h1>
+<p>Kılavuz · ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../texte.html" hreflang="fr">Français</a> · <a href="../en/texte.html" hreflang="en">English</a> · <a href="../es/texte.html" hreflang="es">Español</a> · <a href="../de/texte.html" hreflang="de">Deutsch</a> · <a href="../it/texte.html" hreflang="it">Italiano</a> · <a href="../pt/texte.html" hreflang="pt">Português</a> · <a href="../ru/texte.html" hreflang="ru">Русский</a> · <a href="../id/texte.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/texte.html" hreflang="zh">中文</a> · <a href="../ja/texte.html" hreflang="ja">日本語</a> · <a href="../ar/texte.html" hreflang="ar">العربية</a> · <a href="../fa/texte.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 252 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır.</p>
+<h2 id="but">Ne yapacağız?</h2>
+<p>Bir skor, bir yönerge, bir düğmenin adı: <strong>Metin</strong> penceresinde bir metni aynı yerde <strong>yazar</strong>, <strong>yerleştirir</strong> ve <strong>süslersin</strong>. Ayar yaparken gerçek sahneni de görürsün.</p>
+<p class="tip">💡 Kabartmalı, altın ya da alevli büyük bir başlık için <a href="titres.html">Güzel bir başlık yap</a> kılavuzuna bak.</p>
+<h2 id="ouvrir">1. Pencereyi aç</h2>
+<div class="method"><ol><li>2D bir sahnede <strong>+ Ekle</strong> düğmesine dokun ve bir <strong>Metin</strong> nesnesi koy.</li><li><strong>Ona iki kez dokun</strong>: pencere açılır.</li></ol></div>
+<p>Başka bir yol: metni seç, sonra sağdaki ayarlarında <strong>Metni düzenle...</strong> düğmesine dokun.</p>
+<figure class="capture"><img src="../img/texte_1.jpg" alt="Sağda, metin kutusunun altında: Metni düzenle... düğmesi" loading="lazy"><figcaption>Sağda, metin kutusunun altında: Metni düzenle... düğmesi</figcaption></figure>
+<p>Bu; düğmelerde, panellerde, notlarda ve konuşma balonlarında da işe yarar. 3D bir sahnede metin doğrudan ayarlarında yazılır.</p>
+<h2 id="ecrire">2. Yaz</h2>
+<div class="method"><ol><li><strong>Yaz</strong> sayfasında kal ve <strong>Yaz...</strong> düğmesine dokun: klavye açılır.</li><li>Metnini yaz. Enter tuşu yeni satıra geçer. Sen yazarken sahne de değişir.</li><li>Bitince <strong>Onayla</strong> düğmesine dokun.</li></ol></div>
+<p>Skor gibi değişen bir sayıyı göstermek için <strong>+ Değişken</strong> düğmesine dokun ve değişkenini seç. Değişken süslü parantez içinde yazılır, örneğin <code>{score}</code>; oyun onun yerine değerini koyar.</p>
+<p class="tip">💡 Bir skor çok uzayabilir. Yerin yetip yetmediğini hemen görmek için <strong>Deneme: büyük sayılar</strong> düğmesine dokun.</p>
+<h2 id="placer">3. Yerleştir</h2>
+<figure class="capture"><img src="../img/texte_2.jpg" alt="Yerleştir sayfası: sarı çerçeve oyunun ekranı, mavi çerçeve metnin kutusu" loading="lazy"><figcaption>Yerleştir sayfası: sarı çerçeve oyunun ekranı, mavi çerçeve metnin kutusu</figcaption></figure>
+<div class="method"><ul><li><strong>Parmağınla</strong>: metni sürükle. Tam ortada olduğunda ya da bir kenarın yakınında hizalandığında pembe çizgiler belirir.</li><li><strong>Ekranda</strong>: dokuz küçük kare, metni tek dokunuşla bir köşeye, bir kenara ya da ortaya gönderir.</li><li><strong>Mavi kareler</strong> harflerin değil, kutunun boyutunu değiştirir. Kutu darsa metin kendiliğinden alt satıra geçer.</li><li>Üstteki <strong>yuvarlak</strong> metni döndürür.</li><li><strong>Tam genişlik</strong> kutuyu ekranın bir kenarından öbürüne uzatır. <strong>Metne sığdır</strong> kutuyu sözcüklerin çevresinde daraltır.</li><li><strong>Kutuda</strong>: metin solda, ortada ya da sağda; üstte, ortada ya da altta durur.</li><li><strong>Satır aralığı</strong> satırların arasını açar, <strong>Kenar boşluğu</strong> metnin çevresinde boşluk bırakır.</li></ul></div>
+<p><strong>Yakından bak</strong> metnin çevresini büyütür. Bütün ekranı yeniden görmek için ona bir daha dokun.</p>
+<p class="tip attention">⚠️ Metin kutusundan taştığında ya da ekrandan çıktığında kırmızı bir şerit seni uyarır. Üzerindeki düğmeler bunu tek dokunuşla düzeltir: <strong>Kutuyu büyüt</strong>, <strong>Küçült</strong> ya da <strong>Ekrana geri getir</strong>.</p>
+<p class="tip">💡 <strong>Sığacak kadar küçült</strong> bir skor ya da birkaç dilde bir oyun için kullanışlıdır: harfler yalnızca yer yetmediğinde küçülür.</p>
+<h2 id="style">4. Stil kat</h2>
+<figure class="capture"><img src="../img/texte_3.jpg" alt="Stil sayfası: yazı tipi, boyut, renkler ve kenar çizgisi" loading="lazy"><figcaption>Stil sayfası: yazı tipi, boyut, renkler ve kenar çizgisi</figcaption></figure>
+<div class="method"><ul><li><strong>Hızlı başlangıç</strong>: dört hazır stil, <strong>Skor</strong>, <strong>Diyalog</strong>, <strong>Çizgi roman</strong> ve <strong>Piksel</strong>. Başlamanın en kolay yolu.</li><li><strong>Boyut</strong> harflerin boyutunu değiştirir.</li><li><strong>Metin rengi</strong>: on iki renk ve başka herhangi bir rengi seçmek için <strong>...</strong> düğmesi.</li><li><strong>Kenar çizgisi</strong>, <strong>Gölge</strong> ya da <strong>Kenar çizgisi yok</strong>: koyu bir kenar çizgisi, metni her arka planda okunur kılar.</li></ul></div>
+<p>Bir düğme ya da panel için bu sayfa yalnızca metnin yazı tipini ve rengini ayarlar.</p>
+<h2 id="police">5. Yazı tipini seç</h2>
+<p><strong>Stil</strong> sayfasının üstündeki <strong>Yazı tipi</strong> düğmesine dokun. Her ad kendi yazı tipiyle yazılıdır.</p>
+<figure class="capture"><img src="../img/texte_4.jpg" alt="Hazır gelen 14 yazı tipi ve seninkiler için İçe aktar..." loading="lazy"><figcaption>Hazır gelen 14 yazı tipi ve seninkiler için İçe aktar...</figcaption></figure>
+<p>Hazır gelen yazı tiplerini özgürce kullanabilirsin: ücretsiz bir oyunda da, sattığın bir oyunda da. <strong>İçe aktar...</strong> tabletinden bir <code>.ttf</code> ya da <code>.otf</code> dosyası alır.</p>
+<p>Yazı tipini pencereyi açmadan, sağda, metnin ayarlarından da değiştirebilirsin.</p>
+<p class="tip attention">⚠️ İnternette bulduğun bir yazı tipini içe aktarmadan önce, lisansının onu bir oyunda kullanmana izin verdiğini kontrol et.</p>
+<h2 id="garder">6. Sakla ya da vazgeç</h2>
+<div class="method"><ul><li><strong>↩</strong> ve <strong>↪</strong> geri alır ya da yineler, istediğin kadar.</li><li><strong>Onayla</strong> her şeyi saklar ve pencereyi kapatır.</li><li><strong>İptal</strong> pencereyi kapatır ve metni önceki hâline getirir.</li></ul></div>
+<p>Oyunda <strong>Metni değiştir</strong> düğümü sözcükleri değiştirir. Kutu, yazı tipi ve renkler aynı kalır.</p>
+</main>
+<footer>YopD · Metin penceresi</footer>
+</body>
+</html>

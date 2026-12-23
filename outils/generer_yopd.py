@@ -42,6 +42,8 @@ GUIDES = [
     ('langue', 'guide_langue_yopd'),
     ('particules', 'guide_particules_yopd'),
     ('animation', 'guide_animation_yopd'),
+    ('texte', 'guide_texte_yopd'),
+    ('titres', 'guide_titres_yopd'),
 ]
 
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT   # textes de la page d'accueil de YopD

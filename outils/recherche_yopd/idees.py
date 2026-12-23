@@ -199,7 +199,11 @@ I('ecrire', 'interface', '⌨️', {
 I('texte', 'interface', '🔤', {
     'fr': ("Afficher un texte ou un message", "texte message afficher écrire mot information bulle au-dessus notification"),
     'en': ("Show a text or a message", "text message show display write word info above notification toast")},
-  noeuds=['Petit message', 'Modifier le texte', 'Afficher', 'Écrire au-dessus'], aussi=['Effacer le message', 'Ajouter au texte'])
+  noeuds=['Petit message', 'Modifier le texte', 'Afficher', 'Écrire au-dessus'], aussi=['Effacer le message', 'Ajouter au texte'], guides=['texte'])
+I('titre', 'interface', '🅰️', {
+    'fr': ("Un beau titre, un logo de jeu", "titre logo lettres police or néon feu relief contour brillant stylé écriture nom du jeu"),
+    'en': ("A beautiful title, a game logo", "title logo letters font gold neon fire relief outline shiny fancy lettering game name")},
+  noeuds=['Changer la police'], outils=['Titres...'], guides=['titres', 'texte#police'])
 I('inventaire', 'interface', '🎒', {
     'fr': ("Un inventaire, un sac", "inventaire sac liste objets ranger contenir boutique magasin achats"),
     'en': ("An inventory, a bag", "inventory bag backpack list items store contain shop")},
