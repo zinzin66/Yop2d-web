@@ -73,7 +73,7 @@ BLOCS = [
  ('h2', "7. Créer le son et l'entendre dans le jeu", 'son'),
  ('ol', [
   "Donne un **nom** à ta musique (en haut à gauche).",
-  "Touche **{N:Créer le son}**. YopD joue la musique et l'écrit dans un fichier : quelques secondes.",
+  "Touche **{N:Créer le son}**. Une fenêtre montre la durée et la taille de la musique : touche **une deuxième fois** **{N:Créer le son}** pour confirmer. YopD écrit alors le fichier : quelques secondes.",
   "Touche **{N:Musique de cette scène}** : la scène ouverte jouera cette musique.",
  ]),
  ('img', 'musique_7.jpg', "La musique est prête : elle est rangée dans les {N:Assets}, dossier {N:Musiques}"),

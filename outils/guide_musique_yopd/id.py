@@ -71,7 +71,7 @@ BLOCS = [
  ('h2', "7. Membuat suaranya dan mendengarnya di dalam game", 'son'),
  ('ol', [
   "Beri musikmu sebuah **nama** (kiri atas).",
-  "Sentuh **{N:Créer le son}**. YopD memainkan musiknya dan menyimpannya ke sebuah berkas: hanya beberapa detik.",
+  "Ketuk **{N:Créer le son}**. Sebuah jendela menampilkan durasi dan ukuran musik: ketuk **{N:Créer le son}** **sekali lagi** untuk mengonfirmasi. Lalu YopD menulis berkasnya: beberapa detik saja.",
   "Sentuh **{N:Musique de cette scène}**: adegan yang sedang terbuka akan memainkan musik ini.",
  ]),
  ('img', 'musique_7.jpg', "Musiknya sudah siap: tersimpan di {N:Assets}, folder {N:Musiques}"),
