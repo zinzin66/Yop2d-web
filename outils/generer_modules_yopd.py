@@ -9,7 +9,7 @@ Relancé tout seul par le robot des packs (.github/workflows/packs.yml) : un pac
 
 Nouveau module : une entrée dans MODULES (avec tous ses textes), puis : python3 outils/generer_modules_yopd.py
 """
-import io, json, os, zipfile
+import glob, io, json, os, zipfile
 from PIL import Image, ImageDraw
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -62,6 +62,26 @@ MODULES = [
          'Symboles': ['Simbol, panah, dan tanda', 'Simgeler, oklar ve işaretler', 'رموز وأسهم وعلامات', 'نماد، پیکان و نشانه'],
          'Visages': ['Wajah dan emosi', 'Yüzler ve duygular', 'وجوه ومشاعر', 'چهره و احساس'],
          'Voyage': ['Kendaraan dan tempat', 'Ulaşım ve yerler', 'مواصلات وأماكن', 'وسیله و مکان']}},
+    # Pas un pack : un zip fait exprès pour YopD (yopd/modules/), par outils_essai/musique/module.py du dépôt yopd. Tous ses textes sont ici.
+    {'id': 'instruments', 'zip': 'yopd/modules/instruments-', 'categorie': 'sons', 'essai_min': 241, 'libre': True,
+     'noms': ['Instruments de musique', 'Musical instruments', 'Instrumentos musicales', 'Musikinstrumente', 'Strumenti musicali', 'Instrumentos musicais',
+         'Музыкальные инструменты', '乐器', '楽器', 'Alat musik', 'Müzik aletleri', 'آلات موسيقية', 'سازهای موسیقی'],
+     'pours': ["Pour l'outil Musique", 'For the Music tool', 'Para la herramienta Música', 'Für das Musik-Werkzeug', 'Per lo strumento Musica', 'Para a ferramenta Música',
+         'Для инструмента «Музыка»', '用于音乐工具', '音楽ツール用', 'Untuk alat Musik', 'Müzik aracı için', 'لأداة الموسيقى', 'برای ابزار موسیقی'],
+     'descriptions': [
+         '27 vrais instruments pour créer vos musiques : piano, guitares, harpe, violon, flûtes, saxophone, trompette, xylophone, basses, batterie… (CC0).',
+         '27 real instruments to create your music: piano, guitars, harp, violin, flutes, saxophone, trumpet, xylophone, basses, drums… (CC0).',
+         '27 instrumentos reales para crear tu música: piano, guitarras, arpa, violín, flautas, saxofón, trompeta, xilófono, bajos, batería… (CC0).',
+         '27 echte Instrumente für deine Musik: Klavier, Gitarren, Harfe, Geige, Flöten, Saxofon, Trompete, Xylofon, Bässe, Schlagzeug… (CC0).',
+         '27 strumenti veri per creare la tua musica: pianoforte, chitarre, arpa, violino, flauti, sassofono, tromba, xilofono, bassi, batteria… (CC0).',
+         '27 instrumentos reais para criar suas músicas: piano, violões e guitarra, harpa, violino, flautas, saxofone, trompete, xilofone, baixos, bateria… (CC0).',
+         '27 настоящих инструментов для вашей музыки: пианино, гитары, арфа, скрипка, флейты, саксофон, труба, ксилофон, басы, ударные… (CC0).',
+         '27 种真实乐器，用来创作音乐：钢琴、吉他、竖琴、小提琴、长笛、萨克斯、小号、木琴、贝斯、鼓…（CC0）。',
+         '音楽を作るための本物の楽器27種：ピアノ、ギター、ハープ、バイオリン、フルート、サックス、トランペット、木琴、ベース、ドラム…（CC0）。',
+         '27 alat musik asli untuk membuat musik Anda: piano, gitar, harpa, biola, seruling, saksofon, trompet, silofon, bas, drum… (CC0).',
+         'Müziklerinizi yaratmak için 27 gerçek enstrüman: piyano, gitarlar, arp, keman, flütler, saksafon, trompet, ksilofon, baslar, davul… (CC0).',
+         '27 آلة حقيقية لتأليف موسيقاك: بيانو، غيتارات، قيثارة، كمان، نايات، ساكسوفون، بوق، زيلوفون، باص، طبول… (CC0).',
+         '۲۷ ساز واقعی برای ساختن موسیقی شما: پیانو، گیتار، چنگ، ویولن، فلوت، ساکسیفون، ترومپت، زیلوفون، بیس، درامز… (CC0).']},
 ]
 
 
@@ -100,6 +120,17 @@ def ecrire(chemin, octets):
 packs = {p['id']: p for p in json.load(open(os.path.join(RACINE, 'packs', 'packs.json'), encoding='utf-8'))['packs']}
 liste = []
 for m in MODULES:
+    if 'zip' in m:
+        chemin, = glob.glob(os.path.join(RACINE, m['zip'] + '*.zip'))
+        with zipfile.ZipFile(chemin) as z:
+            place = sum(i.file_size for i in z.infolist())
+        with open(os.path.join(RACINE, 'yopd', 'module_%s.png' % m['id']), 'rb'):
+            pass  # Sa vignette est faite à la main (elle ne change pas)
+        n = os.path.basename(chemin)
+        liste.append({'id': m['id'], 'version': n[len(m['id']) + 1:-4], 'fichier': 'yopd/modules/' + n, 'taille': os.path.getsize(chemin), 'place': place,
+                      'vignette': 'module_%s.png' % m['id'], 'categorie': m['categorie'], 'essai_min': m['essai_min'], 'libre': m['libre'],
+                      'nom': dict(zip(LANGUES, m['noms'])), 'pour': dict(zip(LANGUES, m['pours'])), 'description': dict(zip(LANGUES, m['descriptions'])), 'themes': {}})
+        continue
     p = packs[m['id']]
     with zipfile.ZipFile(os.path.join(RACINE, 'packs', p['fichier'])) as z:
         index = json.loads(z.read('index.json'))
