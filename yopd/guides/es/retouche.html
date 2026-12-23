@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retocar una imagen en YopD | YopD</title>
+<meta name="description" content="En YopD, la herramienta Retoque corrige los pequeños defectos de una imagen sin salir del motor: borrar una raya que sobra, hacer transparente un fondo, repintar un detalle, recortar, voltear, aclarar.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/retouche.html">
+<meta property="og:title" content="Retocar una imagen en YopD | YopD">
+<meta property="og:description" content="En YopD, la herramienta Retoque corrige los pequeños defectos de una imagen sin salir del motor: borrar una raya que sobra, hacer transparente un fondo, repintar un detalle, recortar, voltear, aclarar.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/retouche.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/retouche.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/retouche.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/retouche.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/retouche.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/retouche.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/retouche.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/retouche.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/retouche.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/retouche.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/retouche.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/retouche.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ayuda ▾</summary><div class="liste">
+<a href="scripts.html">Los scripts en YopD</a>
+<a href="noeud-script.html">Crear un nodo con un script</a>
+<a href="novel.html">El modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="musique.html">Música</a>
+<a href="langue.html">Elegir el idioma</a>
+<a href="particules.html">Efectos de partículas</a>
+<a href="animation.html">Animación</a>
+<a href="texte.html">Texto</a>
+<a href="titres.html">Títulos</a>
+<a href="retouche.html" class="ici" aria-current="page">Retoque</a>
+</div></details>
+<a class="chercher" href="../../es/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../es/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Retocar una imagen en YopD</h1>
+<p>Guía · con capturas</p>
+<p class="langues" dir="ltr"><a href="../retouche.html" hreflang="fr">Français</a> · <a href="../en/retouche.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/retouche.html" hreflang="de">Deutsch</a> · <a href="../it/retouche.html" hreflang="it">Italiano</a> · <a href="../pt/retouche.html" hreflang="pt">Português</a> · <a href="../ru/retouche.html" hreflang="ru">Русский</a> · <a href="../id/retouche.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/retouche.html" hreflang="tr">Türkçe</a> · <a href="../zh/retouche.html" hreflang="zh">中文</a> · <a href="../ja/retouche.html" hreflang="ja">日本語</a> · <a href="../ar/retouche.html" hreflang="ar">العربية</a> · <a href="../fa/retouche.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para YopD, a partir de la versión de prueba 253. Las capturas están en francés.</p>
+<h2 id="but">Para qué sirve</h2>
+<p>Una imagen importada suele tener un <strong>pequeño defecto</strong>: una raya que sobra, un fondo blanco que tapa el decorado, vacío alrededor del personaje, colores demasiado oscuros. La herramienta <strong>Retoque</strong> lo corrige <strong>dentro de YopD</strong>, con el dedo, sin ningún programa de dibujo.</p>
+<figure class="capture"><img src="../img/retouche_1.jpg" alt="La herramienta Retoque: la imagen a la izquierda, la barra de las 7 herramientas colocada encima, los ajustes a la derecha" loading="lazy"><figcaption>La herramienta Retoque: la imagen a la izquierda, la barra de las 7 herramientas colocada encima, los ajustes a la derecha</figcaption></figure>
+<p class="tip">💡 El tablero gris que hay detrás de la imagen no forma parte de la imagen: muestra lo que es <strong>transparente</strong>. En el juego, ahí se verá el decorado.</p>
+<h2 id="ouvrir">1. Abrir una imagen</h2>
+<p>Hay tres caminos, elige el que más te convenga:</p>
+<div class="method"><ul><li><strong>Desde la escena</strong>: toca un objeto que muestre una de tus imágenes y luego toca el <strong>icono del pincel</strong> que hay bajo su nombre, en la ventana de ajustes del objeto.</li><li><strong>Desde los Assets</strong>: abre la carpeta <strong>Imágenes</strong>, toca una imagen y luego <strong>Editar</strong>.</li><li><strong>Desde el menú Herramientas</strong>: toca <strong>Retoque...</strong>. Si no hay ningún objeto de imagen elegido, aparecen miniaturas: toca la imagen que quieres retocar.</li></ul></div>
+<p>Para pasar a otra imagen sin cerrar la herramienta, toca <strong>Imagen...</strong> arriba a la derecha.</p>
+<p class="tip attention">⚠️ Se retocan las imágenes <strong>de tu proyecto</strong> (las que has importado). Una imagen muy grande se reduce a 2048 píxeles de lado.</p>
+<h2 id="zoom">2. Moverse y hacer zoom</h2>
+<div class="method"><ul><li><strong>Dos dedos</strong> que se separan o se juntan: acercar y alejar, con cualquier herramienta.</li><li>La herramienta <strong>Mano</strong>: un dedo mueve la imagen y no se dibuja nada. Práctica para mirar sin riesgo.</li><li>El botón del marco (a la derecha de las dos flechas): volver a ver <strong>toda la imagen</strong>.</li></ul></div>
+<figure class="capture"><img src="../img/retouche_3.jpg" alt="Muy de cerca se ve cada píxel de la imagen: ideal para limpiar un borde" loading="lazy"><figcaption>Muy de cerca se ve cada píxel de la imagen: ideal para limpiar un borde</figcaption></figure>
+<p class="tip">💡 ¿Te molesta la barra de herramientas? Agárrala por su <strong>asa de tres rayas</strong>, a la izquierda, y déjala en otro sitio.</p>
+<h2 id="outils">3. Las siete herramientas</h2>
+<div class="method"><ul><li><strong>Mano</strong>: mover la imagen.</li><li><strong>Pincel</strong>: pintar con el color elegido.</li><li><strong>Goma</strong>: borrar. Lo que borras se vuelve transparente.</li><li><strong>Cuentagotas</strong>: toca la imagen para <strong>coger su color</strong>; la herramienta de antes vuelve sola.</li><li><strong>Bote</strong>: toca una zona y se rellena con el color.</li><li><strong>Fondo</strong>: toca el fondo y se vuelve <strong>transparente</strong>. Es la herramienta que necesitas para quitar un fondo blanco.</li><li><strong>Selección</strong>: desliza el dedo para trazar un marco y luego <strong>Recortar</strong> (quedarte solo con el marco), <strong>Borrar</strong> o <strong>Rellenar</strong>. <strong>Todo</strong> coge toda la imagen.</li></ul></div>
+<p>Debajo de los botones de arriba, a la derecha, la página <strong>Herramienta</strong> solo muestra los ajustes útiles para la herramienta elegida:</p>
+<div class="method"><ul><li><strong>Color</strong>: 16 colores ya preparados, o un código como <code>#F5D94A</code>. Lo más fácil para un retoque: la <strong>Cuentagotas</strong>, que coge el color que está justo al lado del defecto.</li><li><strong>Tamaño</strong>: de 1 píxel (un detalle) a 200 píxeles (una zona grande). Los botones <strong>−</strong> y <strong>+</strong> cambian el tamaño paso a paso.</li><li><strong>Opacidad</strong>: a 100, el trazo lo cubre todo; más bajo, deja ver lo que hay debajo.</li><li><strong>Borde nítido</strong> / <strong>Borde suave</strong>: toca el botón para cambiar. Nítido para el pixel art, suave para un dibujo liso.</li><li><strong>Tolerancia</strong> (para Bote y Fondo): a 0, solo se coge el color exacto; más alto, también los colores parecidos. Súbela si el fondo no es de un solo color.</li><li><strong>Zona tocada</strong> / <strong>Toda la imagen</strong>: rellenar solo la zona que tocas, o todos los sitios de ese color de una vez.</li></ul></div>
+<h2 id="image">4. Cambiar toda la imagen</h2>
+<p>Toca <strong>Imagen</strong> (al lado de <strong>Herramienta</strong>) para ver los ajustes que afectan a la imagen entera:</p>
+<figure class="capture"><img src="../img/retouche_2.jpg" alt="La página Imagen" loading="lazy"><figcaption>La página Imagen</figcaption></figure>
+<div class="method"><ul><li><strong>Espejo</strong>: voltear la imagen de izquierda a derecha. <strong>Boca abajo</strong>: de arriba abajo.</li><li><strong>Girar</strong>: un cuarto de vuelta.</li><li><strong>Quitar el vacío</strong>: quitar el vacío transparente de alrededor. Así el objeto tiene el tamaño real del dibujo y sus contactos son más precisos.</li><li><strong>Brillo</strong>, <strong>Contraste</strong>, <strong>Saturación</strong>: desliza un control y el resultado se ve enseguida. <strong>Aceptar</strong> lo guarda, <strong>Restablecer</strong> lo deja como antes.</li></ul></div>
+<h2 id="annuler">5. Equivocarse sin riesgo</h2>
+<p>La <strong>flecha hacia la izquierda</strong> deshace la última acción, la <strong>flecha hacia la derecha</strong> la rehace. Puedes volver hasta 30 acciones atrás.</p>
+<p class="tip">💡 Mientras no hayas tocado <strong>Guardar</strong>, tu imagen original no ha cambiado.</p>
+<h2 id="enregistrer">6. Guardar o hacer una copia</h2>
+<div class="method"><ul><li><strong>Guardar</strong> <strong>sustituye</strong> la imagen. Todos los objetos de tu juego que la muestran cambian enseguida.</li><li><strong>Copia</strong> escribe una <strong>imagen nueva</strong> al lado (su nombre termina en «copia») y deja la antigua intacta. Práctico para hacer una variante: el mismo personaje con otra camiseta.</li></ul></div>
+<p>Una estrellita (*) al lado del nombre de la imagen indica que hay retoques sin guardar. Si cierras en ese momento, la cruz pide que la toques una segunda vez.</p>
+<p class="tip attention">⚠️ <strong>Guardar</strong> no se puede deshacer una vez cerrada la herramienta. Si dudas, haz primero una <strong>Copia</strong>.</p>
+<h2 id="exemples">Tres retoques frecuentes</h2>
+<div class="method"><ol><li><strong>Quitar un fondo blanco</strong>: herramienta <strong>Fondo</strong>, toca el blanco. Si queda un borde claro, sube un poco la <strong>Tolerancia</strong> y vuelve a probar, o termina con la <strong>Goma</strong> haciendo zoom.</li><li><strong>Borrar una raya que sobra</strong>: haz zoom con dos dedos, <strong>Cuentagotas</strong> sobre el color de al lado y luego <strong>Pincel</strong> en tamaño pequeño. En un borde, usa mejor la <strong>Goma</strong>.</li><li><strong>Un personaje demasiado pequeño dentro de su imagen</strong>: página <strong>Imagen</strong>, <strong>Quitar el vacío</strong> y luego <strong>Guardar</strong>.</li></ol></div>
+<h2 id="plus">Para ir más lejos</h2>
+<p>¿Tu imagen ya está limpia? Dale vida con <a href="animation.html">la herramienta Animación</a>, o convierte una cara en un <a href="portrait.html">retrato animado</a>.</p>
+</main>
+<footer>YopD · la herramienta Retoque</footer>
+</body>
+</html>

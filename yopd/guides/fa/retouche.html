@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روتوش یک تصویر در YopD | YopD</title>
+<meta name="description" content="در YopD، ابزار روتوش ایرادهای کوچک یک تصویر را بدون بیرون رفتن از موتور درست می‌کند: پاک کردن یک خط اضافه، شفاف کردن پس‌زمینه، دوباره رنگ کردن یک جزء، برش، برگرداندن، روشن کردن.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/retouche.html">
+<meta property="og:title" content="روتوش یک تصویر در YopD | YopD">
+<meta property="og:description" content="در YopD، ابزار روتوش ایرادهای کوچک یک تصویر را بدون بیرون رفتن از موتور درست می‌کند: پاک کردن یک خط اضافه، شفاف کردن پس‌زمینه، دوباره رنگ کردن یک جزء، برش، برگرداندن، روشن کردن.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/retouche.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/retouche.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/retouche.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/retouche.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/retouche.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/retouche.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/retouche.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/retouche.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/retouche.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/retouche.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/retouche.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/retouche.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../fa/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>راهنما ▾</summary><div class="liste">
+<a href="scripts.html">اسکریپت‌ها در YopD</a>
+<a href="noeud-script.html">ساختن گره با اسکریپت</a>
+<a href="novel.html">حالت Novel</a>
+<a href="portrait.html">پرتره متحرک</a>
+<a href="musique.html">موسیقی</a>
+<a href="langue.html">انتخاب زبان</a>
+<a href="particules.html">جلوه‌های ذره‌ای</a>
+<a href="animation.html">انیمیشن</a>
+<a href="texte.html">متن</a>
+<a href="titres.html">عنوان‌ها</a>
+<a href="retouche.html" class="ici" aria-current="page">روتوش</a>
+</div></details>
+<a class="chercher" href="../../fa/recherche.html">🔍 جستجو</a>
+<a class="retour" href="../../../fa/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>روتوش یک تصویر در YopD</h1>
+<p>راهنما · با تصویر</p>
+<p class="langues" dir="ltr"><a href="../retouche.html" hreflang="fr">Français</a> · <a href="../en/retouche.html" hreflang="en">English</a> · <a href="../es/retouche.html" hreflang="es">Español</a> · <a href="../de/retouche.html" hreflang="de">Deutsch</a> · <a href="../it/retouche.html" hreflang="it">Italiano</a> · <a href="../pt/retouche.html" hreflang="pt">Português</a> · <a href="../ru/retouche.html" hreflang="ru">Русский</a> · <a href="../id/retouche.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/retouche.html" hreflang="tr">Türkçe</a> · <a href="../zh/retouche.html" hreflang="zh">中文</a> · <a href="../ja/retouche.html" hreflang="ja">日本語</a> · <a href="../ar/retouche.html" hreflang="ar">العربية</a> · <strong>فارسی</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ برای YopD، از نسخه آزمایشی 253 به بعد. تصویرها به زبان فرانسوی هستند.</p>
+<h2 id="but">به چه کاری می‌آید؟</h2>
+<p>تصویری که وارد می‌کنید اغلب یک <strong>ایراد کوچک</strong> دارد: یک خط اضافه، پس‌زمینه سفیدی که صحنه را می‌پوشاند، جای خالی دور شخصیت، رنگ‌های خیلی تیره. ابزار <strong>روتوش</strong> آن را <strong>داخل YopD</strong>، با انگشت و بدون هیچ نرم‌افزار طراحی درست می‌کند.</p>
+<figure class="capture"><img src="../img/retouche_1.jpg" alt="ابزار روتوش: تصویر در سمت چپ، نوار 7 ابزار روی آن، تنظیم‌ها در سمت راست" loading="lazy"><figcaption>ابزار روتوش: تصویر در سمت چپ، نوار 7 ابزار روی آن، تنظیم‌ها در سمت راست</figcaption></figure>
+<p class="tip">💡 خانه‌های شطرنجی خاکستری پشت تصویر جزو تصویر نیستند: آن‌ها جاهای <strong>شفاف</strong> را نشان می‌دهند. در بازی، صحنه از آنجا دیده می‌شود.</p>
+<h2 id="ouvrir">1. باز کردن یک تصویر</h2>
+<p>سه راه وجود دارد، هر کدام را که راحت‌تر است انتخاب کنید:</p>
+<div class="method"><ul><li><strong>از صحنه</strong>: شیئی را که یکی از تصویرهای شما را نشان می‌دهد لمس کنید، سپس <strong>آیکون قلم‌مو</strong> را زیر نام آن، در پنجره تنظیم‌های شیء، لمس کنید.</li><li><strong>از Assets</strong>: پوشه <strong>تصاویر</strong> را باز کنید، یک تصویر را لمس کنید، سپس <strong>ویرایش</strong>.</li><li><strong>از منوی ابزارها</strong>: <strong>روتوش...</strong> را لمس کنید. اگر هیچ شیء تصویری انتخاب نشده باشد، تصویرهای کوچک نشان داده می‌شوند: تصویری را که می‌خواهید روتوش کنید لمس کنید.</li></ul></div>
+<p>برای رفتن به یک تصویر دیگر بدون بستن ابزار، <strong>تصویر...</strong> را در بالا سمت راست لمس کنید.</p>
+<p class="tip attention">⚠️ شما تصویرهای <strong>پروژه خودتان</strong> را روتوش می‌کنید (آن‌هایی که وارد کرده‌اید). تصویر خیلی بزرگ تا 2048 پیکسل در هر ضلع کوچک می‌شود.</p>
+<h2 id="zoom">2. جابه‌جا شدن و بزرگ‌نمایی</h2>
+<div class="method"><ul><li><strong>دو انگشت</strong> را از هم دور یا به هم نزدیک کنید: بزرگ و کوچک کردن نما، با هر ابزاری.</li><li>ابزار <strong>دست</strong>: یک انگشت تصویر را جابه‌جا می‌کند و چیزی کشیده نمی‌شود. برای نگاه کردن بدون خطر خوب است.</li><li>دکمه قاب (سمت راست دو پیکان): دوباره <strong>همه تصویر</strong> را ببینید.</li></ul></div>
+<figure class="capture"><img src="../img/retouche_3.jpg" alt="از خیلی نزدیک، هر پیکسل تصویر دیده می‌شود: برای تمیز کردن یک لبه عالی است" loading="lazy"><figcaption>از خیلی نزدیک، هر پیکسل تصویر دیده می‌شود: برای تمیز کردن یک لبه عالی است</figcaption></figure>
+<p class="tip">💡 نوار ابزار مزاحم است؟ آن را از <strong>دستگیره سه‌خطی</strong> در سمت چپ بگیرید و جای دیگری بگذارید.</p>
+<h2 id="outils">3. هفت ابزار</h2>
+<div class="method"><ul><li><strong>دست</strong>: جابه‌جا کردن تصویر.</li><li><strong>قلم‌مو</strong>: رنگ کردن با رنگ انتخاب‌شده.</li><li><strong>پاک‌کن</strong>: پاک کردن. هر چه پاک شود شفاف می‌شود.</li><li><strong>قطره‌چکان</strong>: تصویر را لمس کنید تا <strong>رنگ آن را بردارد</strong>؛ ابزار قبلی خودش برمی‌گردد.</li><li><strong>سطل</strong>: یک ناحیه را لمس کنید، با رنگ پر می‌شود.</li><li><strong>زمینه</strong>: پس‌زمینه را لمس کنید، <strong>شفاف</strong> می‌شود. این همان ابزاری است که برای برداشتن پس‌زمینه سفید لازم دارید.</li><li><strong>انتخاب</strong>: انگشت را بکشید تا یک قاب رسم شود، سپس <strong>برش</strong> (فقط قاب بماند)، <strong>پاک کردن</strong> یا <strong>پر کردن</strong>. <strong>همه</strong> همه تصویر را می‌گیرد.</li></ul></div>
+<p>زیر دکمه‌های بالا، در سمت راست، صفحه <strong>ابزار</strong> فقط تنظیم‌هایی را نشان می‌دهد که برای ابزار انتخاب‌شده لازم است:</p>
+<div class="method"><ul><li><strong>رنگ</strong>: 16 رنگ آماده، یا کدی مثل <code>#F5D94A</code>. ساده‌ترین راه برای روتوش: <strong>قطره‌چکان</strong> که رنگ درست کنار ایراد را برمی‌دارد.</li><li><strong>اندازه</strong>: از 1 پیکسل (یک جزء کوچک) تا 200 پیکسل (یک ناحیه بزرگ). دکمه‌های <strong>−</strong> و <strong>+</strong> اندازه را قدم به قدم عوض می‌کنند.</li><li><strong>شفافیت</strong>: روی 100، خط همه چیز را می‌پوشاند؛ پایین‌تر، چیزی که زیر آن است دیده می‌شود.</li><li><strong>لبهٔ تیز</strong> / <strong>لبهٔ نرم</strong>: برای عوض کردن، دکمه را لمس کنید. تیز برای پیکسل آرت، نرم برای نقاشی صاف.</li><li><strong>تلورانس</strong> (برای سطل و زمینه): روی 0، فقط همان رنگ گرفته می‌شود؛ بالاتر، رنگ‌های نزدیک هم گرفته می‌شوند. اگر پس‌زمینه یک‌رنگ نیست، آن را بالا ببرید.</li><li><strong>ناحیهٔ لمس‌شده</strong> / <strong>کل تصویر</strong>: فقط ناحیه‌ای که لمس می‌کنید پر شود، یا همه جاهایی که این رنگ را دارند یک‌جا.</li></ul></div>
+<h2 id="image">4. تغییر دادن همه تصویر</h2>
+<p>برای تنظیم‌هایی که روی کل تصویر اثر می‌گذارند، <strong>تصویر</strong> را (کنار <strong>ابزار</strong>) لمس کنید:</p>
+<figure class="capture"><img src="../img/retouche_2.jpg" alt="صفحه تصویر" loading="lazy"><figcaption>صفحه تصویر</figcaption></figure>
+<div class="method"><ul><li><strong>آینه</strong>: برگرداندن تصویر از چپ به راست. <strong>وارونه</strong>: از بالا به پایین.</li><li><strong>چرخاندن</strong>: یک‌چهارم دور.</li><li><strong>حذف جای خالی</strong>: برداشتن جای خالی شفاف دور تا دور. آن وقت شیء اندازه واقعی نقاشی را دارد و برخوردهایش دقیق‌تر است.</li><li><strong>روشنایی</strong>، <strong>کنتراست</strong>، <strong>اشباع</strong>: یک لغزنده را بکشید، نتیجه فوراً دیده می‌شود. <strong>تأیید</strong> آن را نگه می‌دارد، <strong>بازنشانی</strong> به حالت قبل برمی‌گرداند.</li></ul></div>
+<h2 id="annuler">5. بدون نگرانی اشتباه کنید</h2>
+<p><strong>پیکان رو به چپ</strong> آخرین کار را لغو می‌کند، <strong>پیکان رو به راست</strong> آن را دوباره انجام می‌دهد. می‌توانید تا 30 کار به عقب برگردید.</p>
+<p class="tip">💡 تا وقتی <strong>ذخیره</strong> را لمس نکرده‌اید، تصویر اصلی شما تغییری نکرده است.</p>
+<h2 id="enregistrer">6. ذخیره کردن یا ساختن یک کپی</h2>
+<div class="method"><ul><li><strong>ذخیره</strong> تصویر را <strong>جایگزین</strong> می‌کند. همه شیءهای بازی‌تان که آن را نشان می‌دهند فوراً عوض می‌شوند.</li><li><strong>رونوشت</strong> یک <strong>تصویر تازه</strong> کنار آن می‌نویسد (نامش با «کپی» تمام می‌شود) و تصویر قبلی را دست‌نخورده می‌گذارد. برای ساختن یک نسخه دیگر خوب است: همان شخصیت با یک تی‌شرت دیگر.</li></ul></div>
+<p>یک ستاره کوچک (*) کنار نام تصویر یعنی تغییرهایی هست که هنوز ذخیره نشده‌اند. اگر در آن لحظه ببندید، ضربدر می‌خواهد که یک بار دیگر لمس شود.</p>
+<p class="tip attention">⚠️ وقتی ابزار بسته شد، <strong>ذخیره</strong> دیگر برگشت‌پذیر نیست. اگر مطمئن نیستید، اول یک <strong>رونوشت</strong> بسازید.</p>
+<h2 id="exemples">سه روتوش رایج</h2>
+<div class="method"><ol><li><strong>برداشتن پس‌زمینه سفید</strong>: ابزار <strong>زمینه</strong>، سفیدی را لمس کنید. اگر یک حاشیه روشن باقی ماند، <strong>تلورانس</strong> را کمی بالا ببرید و دوباره امتحان کنید، یا با بزرگ‌نمایی و <strong>پاک‌کن</strong> کار را تمام کنید.</li><li><strong>پاک کردن یک خط اضافه</strong>: با دو انگشت بزرگ‌نمایی کنید، <strong>قطره‌چکان</strong> روی رنگ کناری، سپس <strong>قلم‌مو</strong> با اندازه کوچک. روی لبه، به جای آن از <strong>پاک‌کن</strong> استفاده کنید.</li><li><strong>شخصیتی که در تصویرش خیلی کوچک است</strong>: صفحه <strong>تصویر</strong>، <strong>حذف جای خالی</strong>، سپس <strong>ذخیره</strong>.</li></ol></div>
+<h2 id="plus">برای ادامه</h2>
+<p>تصویرتان تمیز شد؟ با <a href="animation.html">ابزار پویانمایی</a> به آن جان بدهید، یا یک چهره را به <a href="portrait.html">پرتره متحرک</a> تبدیل کنید.</p>
+</main>
+<footer>YopD · ابزار روتوش</footer>
+</body>
+</html>

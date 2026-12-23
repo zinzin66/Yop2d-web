@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ретушь картинки в YopD | YopD</title>
+<meta name="description" content="В YopD инструмент Ретушь исправляет мелкие недостатки картинки прямо в движке: стереть лишнюю линию, сделать фон прозрачным, подкрасить деталь, обрезать, перевернуть, осветлить.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/retouche.html">
+<meta property="og:title" content="Ретушь картинки в YopD | YopD">
+<meta property="og:description" content="В YopD инструмент Ретушь исправляет мелкие недостатки картинки прямо в движке: стереть лишнюю линию, сделать фон прозрачным, подкрасить деталь, обрезать, перевернуть, осветлить.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/retouche.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/retouche.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/retouche.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/retouche.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/retouche.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/retouche.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/retouche.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/retouche.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/retouche.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/retouche.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/retouche.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/retouche.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<a href="scripts.html">Скрипты в YopD</a>
+<a href="noeud-script.html">Создать узел из скрипта</a>
+<a href="novel.html">Режим Novel</a>
+<a href="portrait.html">Живой портрет</a>
+<a href="musique.html">Музыка</a>
+<a href="langue.html">Выбор языка</a>
+<a href="particules.html">Эффекты из частиц</a>
+<a href="animation.html">Анимация</a>
+<a href="texte.html">Текст</a>
+<a href="titres.html">Заголовки</a>
+<a href="retouche.html" class="ici" aria-current="page">Ретушь</a>
+</div></details>
+<a class="chercher" href="../../ru/recherche.html">🔍 Поиск</a>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Ретушь картинки в YopD</h1>
+<p>Руководство · со снимками экрана</p>
+<p class="langues" dir="ltr"><a href="../retouche.html" hreflang="fr">Français</a> · <a href="../en/retouche.html" hreflang="en">English</a> · <a href="../es/retouche.html" hreflang="es">Español</a> · <a href="../de/retouche.html" hreflang="de">Deutsch</a> · <a href="../it/retouche.html" hreflang="it">Italiano</a> · <a href="../pt/retouche.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/retouche.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/retouche.html" hreflang="tr">Türkçe</a> · <a href="../zh/retouche.html" hreflang="zh">中文</a> · <a href="../ja/retouche.html" hreflang="ja">日本語</a> · <a href="../ar/retouche.html" hreflang="ar">العربية</a> · <a href="../fa/retouche.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой версии 253. Снимки экрана сделаны на французском.</p>
+<h2 id="but">Для чего это нужно</h2>
+<p>У импортированной картинки часто есть <strong>маленький недостаток</strong>: лишняя линия, белый фон, который закрывает декорации, пустое место вокруг персонажа, слишком тёмные цвета. Инструмент <strong>Ретушь</strong> исправляет это <strong>прямо в YopD</strong>, пальцем, без программы для рисования.</p>
+<figure class="capture"><img src="../img/retouche_1.jpg" alt="Инструмент Ретушь: картинка слева, поверх неё панель из 7 инструментов, настройки справа" loading="lazy"><figcaption>Инструмент Ретушь: картинка слева, поверх неё панель из 7 инструментов, настройки справа</figcaption></figure>
+<p class="tip">💡 Серая шахматная клетка за картинкой не входит в картинку: она показывает то, что <strong>прозрачно</strong>. В игре в этих местах будут видны декорации.</p>
+<h2 id="ouvrir">1. Открой картинку</h2>
+<p>Есть три пути, выбери тот, который тебе удобнее:</p>
+<div class="method"><ul><li><strong>Из сцены</strong>: нажми на объект, который показывает одну из твоих картинок, потом нажми на <strong>значок кисти</strong> под его именем, в окне настроек объекта.</li><li><strong>Из раздела Ресурсы</strong>: открой папку <strong>Картинки</strong>, нажми на картинку, потом <strong>Изменить</strong>.</li><li><strong>Из меню Сервис</strong>: нажми <strong>Ретушь...</strong>. Если не выбран ни один объект с картинкой, появятся миниатюры: нажми на картинку, которую хочешь поправить.</li></ul></div>
+<p>Чтобы перейти к другой картинке, не закрывая инструмент, нажми <strong>Картинка...</strong> вверху справа.</p>
+<p class="tip attention">⚠️ Ретушировать можно картинки <strong>твоего проекта</strong> (те, которые ты импортировал). Очень большая картинка уменьшается до 2048 пикселей по стороне.</p>
+<h2 id="zoom">2. Двигайся и приближай</h2>
+<div class="method"><ul><li><strong>Два пальца</strong> развести или свести: приблизить и отдалить, с любым инструментом.</li><li>Инструмент <strong>Рука</strong>: один палец двигает картинку, ничего не рисуется. Удобно, чтобы спокойно всё рассмотреть.</li><li>Кнопка с рамкой (справа от двух стрелок): снова увидеть <strong>всю картинку</strong>.</li></ul></div>
+<figure class="capture"><img src="../img/retouche_3.jpg" alt="Очень близко виден каждый пиксель картинки: удобно, чтобы почистить край" loading="lazy"><figcaption>Очень близко виден каждый пиксель картинки: удобно, чтобы почистить край</figcaption></figure>
+<p class="tip">💡 Панель инструментов мешает? Возьми её за <strong>ручку из трёх полосок</strong> слева и поставь в другое место.</p>
+<h2 id="outils">3. Семь инструментов</h2>
+<div class="method"><ul><li><strong>Рука</strong>: двигать картинку.</li><li><strong>Кисть</strong>: рисовать выбранным цветом.</li><li><strong>Ластик</strong>: стирать. То, что стёрто, становится прозрачным.</li><li><strong>Пипетка</strong>: нажми на картинку, чтобы <strong>взять её цвет</strong>; прежний инструмент вернётся сам.</li><li><strong>Заливка</strong>: нажми на область, и она зальётся цветом.</li><li><strong>Фон</strong>: нажми на фон, и он станет <strong>прозрачным</strong>. Это инструмент, который убирает белый фон.</li><li><strong>Выделение</strong>: проведи пальцем, чтобы нарисовать рамку, потом <strong>Обрезать</strong> (оставить только рамку), <strong>Стереть</strong> или <strong>Залить</strong>. <strong>Всё</strong> выбирает всю картинку.</li></ul></div>
+<p>Под верхними кнопками, справа, страница <strong>Инструмент</strong> показывает только те настройки, которые нужны выбранному инструменту:</p>
+<div class="method"><ul><li><strong>Цвет</strong>: 16 готовых цветов или код, например <code>#F5D94A</code>. Для ретуши проще всего <strong>Пипетка</strong>: она берёт цвет прямо рядом с недостатком.</li><li><strong>Размер</strong>: от 1 пикселя (мелкая деталь) до 200 пикселей (большая область). Кнопки <strong>−</strong> и <strong>+</strong> меняют размер шаг за шагом.</li><li><strong>Непрозрачность</strong>: при 100 штрих закрывает всё; если меньше, сквозь него видно то, что под ним.</li><li><strong>Чёткий край</strong> / <strong>Мягкий край</strong>: нажми на кнопку, чтобы переключить. Чёткий край для пиксель-арта, мягкий для гладкого рисунка.</li><li><strong>Допуск</strong> (для Заливка и Фон): при 0 берётся только точно такой цвет; если больше, то и похожие цвета. Увеличь её, если фон не одного цвета.</li><li><strong>Только эта область</strong> / <strong>Вся картинка</strong>: залить только область, на которую нажимаешь, или сразу все места этого цвета.</li></ul></div>
+<h2 id="image">4. Измени всю картинку</h2>
+<p>Нажми <strong>Изображение</strong> (рядом с <strong>Инструмент</strong>): здесь настройки, которые меняют картинку целиком:</p>
+<figure class="capture"><img src="../img/retouche_2.jpg" alt="Страница Изображение" loading="lazy"><figcaption>Страница Изображение</figcaption></figure>
+<div class="method"><ul><li><strong>Зеркало</strong>: перевернуть картинку слева направо. <strong>Вверх ногами</strong>: сверху вниз.</li><li><strong>Повернуть</strong>: четверть оборота.</li><li><strong>Убрать пустое</strong>: убрать прозрачную пустоту вокруг. Тогда объект получает настоящий размер рисунка, и его касания становятся точнее.</li><li><strong>Яркость</strong>, <strong>Контраст</strong>, <strong>Насыщенность</strong>: двигай ползунок, результат виден сразу. <strong>OK</strong> сохраняет его, <strong>Сбросить</strong> возвращает как было.</li></ul></div>
+<h2 id="annuler">5. Ошибаться не страшно</h2>
+<p><strong>Стрелка влево</strong> отменяет последнее действие, <strong>стрелка вправо</strong> повторяет его. Можно вернуться на 30 действий назад.</p>
+<p class="tip">💡 Пока ты не нажал <strong>Сохранить</strong>, твоя исходная картинка не изменилась.</p>
+<h2 id="enregistrer">6. Сохрани или сделай копию</h2>
+<div class="method"><ul><li><strong>Сохранить</strong> <strong>заменяет</strong> картинку. Все объекты твоей игры, которые её показывают, меняются сразу.</li><li><strong>Копия</strong> записывает рядом <strong>новую картинку</strong> (её имя заканчивается на «копия») и не трогает старую. Удобно для варианта: тот же персонаж в другой футболке.</li></ul></div>
+<p>Маленькая звёздочка (*) рядом с именем картинки значит, что есть изменения, которые ещё не сохранены. Если закрыть инструмент в этот момент, на крестик нужно будет нажать второй раз.</p>
+<p class="tip attention">⚠️ <strong>Сохранить</strong> нельзя отменить после того, как инструмент закрыт. Если сомневаешься, сначала сделай <strong>Копия</strong>.</p>
+<h2 id="exemples">Три частые правки</h2>
+<div class="method"><ol><li><strong>Убрать белый фон</strong>: инструмент <strong>Фон</strong>, нажми на белое. Если осталась светлая кайма, немного увеличь <strong>Допуск</strong> и попробуй снова или закончи инструментом <strong>Ластик</strong>, приблизив картинку.</li><li><strong>Стереть лишнюю линию</strong>: приблизь двумя пальцами, <strong>Пипетка</strong> на цвет рядом, потом <strong>Кисть</strong> маленького размера. На краю лучше возьми <strong>Ластик</strong>.</li><li><strong>Персонаж слишком маленький на своей картинке</strong>: страница <strong>Изображение</strong>, <strong>Убрать пустое</strong>, потом <strong>Сохранить</strong>.</li></ol></div>
+<h2 id="plus">Что дальше</h2>
+<p>Картинка чистая? Оживи её с помощью <a href="animation.html">инструмента Анимация</a> или преврати лицо в <a href="portrait.html">анимированный портрет</a>.</p>
+</main>
+<footer>YopD · инструмент Ретушь</footer>
+</body>
+</html>

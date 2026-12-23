@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在 YopD 里修图 | YopD</title>
+<meta name="description" content="在 YopD 中，修图工具不用离开引擎就能修好图片上的小毛病：擦掉多余的线、把背景变透明、重新涂一个细节、裁剪、翻转、调亮。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/retouche.html">
+<meta property="og:title" content="在 YopD 里修图 | YopD">
+<meta property="og:description" content="在 YopD 中，修图工具不用离开引擎就能修好图片上的小毛病：擦掉多余的线、把背景变透明、重新涂一个细节、裁剪、翻转、调亮。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/retouche.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/retouche.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/retouche.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/retouche.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/retouche.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/retouche.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/retouche.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/retouche.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/retouche.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/retouche.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/retouche.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/retouche.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html">用脚本创建节点</a>
+<a href="novel.html">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="musique.html">音乐</a>
+<a href="langue.html">选择语言</a>
+<a href="particules.html">粒子特效</a>
+<a href="animation.html">动画</a>
+<a href="texte.html">文本</a>
+<a href="titres.html">标题</a>
+<a href="retouche.html" class="ici" aria-current="page">修图</a>
+</div></details>
+<a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>在 YopD 里修图</h1>
+<p>指南 · 附截图</p>
+<p class="langues" dir="ltr"><a href="../retouche.html" hreflang="fr">Français</a> · <a href="../en/retouche.html" hreflang="en">English</a> · <a href="../es/retouche.html" hreflang="es">Español</a> · <a href="../de/retouche.html" hreflang="de">Deutsch</a> · <a href="../it/retouche.html" hreflang="it">Italiano</a> · <a href="../pt/retouche.html" hreflang="pt">Português</a> · <a href="../ru/retouche.html" hreflang="ru">Русский</a> · <a href="../id/retouche.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/retouche.html" hreflang="tr">Türkçe</a> · <strong>中文</strong> · <a href="../ja/retouche.html" hreflang="ja">日本語</a> · <a href="../ar/retouche.html" hreflang="ar">العربية</a> · <a href="../fa/retouche.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 YopD 测试版 253 及以后。截图为法语界面。</p>
+<h2 id="but">它有什么用</h2>
+<p>导入的图片常常有一点<strong>小毛病</strong>：多了一条线、白色背景挡住了布景、角色周围有空白、颜色太暗。<strong>修图</strong>工具让你<strong>在 YopD 里</strong>用手指就能修好，不需要任何画图软件。</p>
+<figure class="capture"><img src="../img/retouche_1.jpg" alt="修图工具：左边是图片，上面放着 7 种工具的工具栏，右边是设置" loading="lazy"><figcaption>修图工具：左边是图片，上面放着 7 种工具的工具栏，右边是设置</figcaption></figure>
+<p class="tip">💡 图片后面的灰色棋盘格不是图片的一部分：它表示这里是<strong>透明</strong>的。在游戏里，这些地方会露出布景。</p>
+<h2 id="ouvrir">1. 打开一张图片</h2>
+<p>有三种方法，选你觉得方便的一种：</p>
+<div class="method"><ul><li><strong>从场景里</strong>：点按一个显示着你的图片的对象，然后在对象的设置窗口里，点按它名字下面的<strong>画笔图标</strong>。</li><li><strong>从Assets里</strong>：打开<strong>图片</strong>文件夹，点按一张图片，再点按<strong>修改</strong>。</li><li><strong>从工具菜单里</strong>：点按<strong>修图...</strong>。如果没有选中图片对象，就会出现缩略图：点按你想修的那张图片。</li></ul></div>
+<p>想换另一张图片又不想关掉工具，就点按右上角的<strong>图片...</strong>。</p>
+<p class="tip attention">⚠️ 能修的是<strong>你项目里</strong>的图片（你自己导入的那些）。特别大的图片会缩小到每边 2048 像素。</p>
+<h2 id="zoom">2. 移动和缩放</h2>
+<div class="method"><ul><li><strong>两根手指</strong>张开或捏合：放大和缩小，用哪种工具时都可以。</li><li><strong>抓手</strong>工具：一根手指移动图片，不会画出任何东西。想放心地看一看时很好用。</li><li>画框按钮（在两个箭头的右边）：重新看到<strong>整张图片</strong>。</li></ul></div>
+<figure class="capture"><img src="../img/retouche_3.jpg" alt="放得很大时，能看清图片的每一个像素：很适合清理边缘" loading="lazy"><figcaption>放得很大时，能看清图片的每一个像素：很适合清理边缘</figcaption></figure>
+<p class="tip">💡 工具栏挡住你了？抓住它左边的<strong>三条线把手</strong>，把它放到别的地方。</p>
+<h2 id="outils">3. 七种工具</h2>
+<div class="method"><ul><li><strong>抓手</strong>：移动图片。</li><li><strong>画笔</strong>：用选好的颜色涂画。</li><li><strong>橡皮</strong>：擦除。擦掉的地方会变透明。</li><li><strong>吸管</strong>：点按图片来<strong>吸取它的颜色</strong>；之后会自动回到刚才的工具。</li><li><strong>油漆桶</strong>：点按一块区域，它就会填满颜色。</li><li><strong>背景</strong>：点按背景，它就变<strong>透明</strong>。要去掉白色背景，就用这个工具。</li><li><strong>选区</strong>：拖动手指画出一个框，然后点按<strong>裁剪</strong>（只留下框里的部分）、<strong>清除</strong>或<strong>填充</strong>。<strong>全部</strong>会选中整张图片。</li></ul></div>
+<p>在右边、顶部按钮的下面，<strong>工具</strong>页面只显示当前工具用得到的设置：</p>
+<div class="method"><ul><li><strong>颜色</strong>：16 种现成的颜色，或者像 <code>#F5D94A</code> 这样的代码。修图时最简单的办法：用<strong>吸管</strong>吸取毛病旁边的颜色。</li><li><strong>大小</strong>：从 1 像素（修细节）到 200 像素（涂大片区域）。<strong>−</strong>和<strong>+</strong>按钮可以一点一点地改变大小。</li><li><strong>不透明度</strong>：设为 100 时，笔画会盖住一切；调低一些，就能透出下面的东西。</li><li><strong>硬边</strong> / <strong>柔边</strong>：点按按钮来切换。清晰的边缘适合像素画，柔和的边缘适合平滑的画。</li><li><strong>容差</strong>（用于油漆桶和背景）：设为 0 时，只选完全一样的颜色；调高一些，相近的颜色也会被选上。如果背景不是单一的颜色，就把它调高。</li><li><strong>所点区域</strong> / <strong>整张图片</strong>：只填充你点按的那一块，或者一次填充所有这种颜色的地方。</li></ul></div>
+<h2 id="image">4. 改变整张图片</h2>
+<p>点按<strong>图片</strong>（在<strong>工具</strong>旁边），就能看到作用于整张图片的设置：</p>
+<figure class="capture"><img src="../img/retouche_2.jpg" alt="图片页面" loading="lazy"><figcaption>图片页面</figcaption></figure>
+<div class="method"><ul><li><strong>镜像</strong>：把图片左右翻转。<strong>上下颠倒</strong>：上下翻转。</li><li><strong>旋转</strong>：转四分之一圈。</li><li><strong>裁掉空白</strong>：去掉四周透明的空白。这样对象的大小就是画面真正的大小，碰撞也更准确。</li><li><strong>亮度</strong>、<strong>对比度</strong>、<strong>饱和度</strong>：拖动滑块，马上就能看到效果。<strong>确定</strong>保留效果，<strong>重置</strong>恢复原样。</li></ul></div>
+<h2 id="annuler">5. 放心试，不怕出错</h2>
+<p><strong>向左的箭头</strong>撤销上一步操作，<strong>向右的箭头</strong>把它重做一遍。最多可以往回退 30 步。</p>
+<p class="tip">💡 只要你还没有点按<strong>保存</strong>，原来的图片就没有任何变化。</p>
+<h2 id="enregistrer">6. 保存或另存一份</h2>
+<div class="method"><ul><li><strong>保存</strong>会<strong>替换</strong>原来的图片。游戏里所有显示这张图片的对象都会马上改变。</li><li><strong>副本</strong>会在旁边写出一张<strong>新图片</strong>（名字以“副本”结尾），原来的图片保持不变。做变化款时很好用：同一个角色换一件 T 恤。</li></ul></div>
+<p>图片名字旁边的小星号（*）表示还有没保存的修改。这时候关闭的话，要再点一次叉号才会关掉。</p>
+<p class="tip attention">⚠️ 工具关掉以后，<strong>保存</strong>就不能撤销了。拿不准的时候，先做一份<strong>副本</strong>。</p>
+<h2 id="exemples">三种常见的修图</h2>
+<div class="method"><ol><li><strong>去掉白色背景</strong>：选<strong>背景</strong>工具，点按白色的地方。如果还留着一圈浅色的边，把<strong>容差</strong>调高一点再试一次，或者放大后用<strong>橡皮</strong>擦干净。</li><li><strong>擦掉多余的线</strong>：用两根手指放大，用<strong>吸管</strong>吸取旁边的颜色，再用小号的<strong>画笔</strong>涂上。在边缘上，改用<strong>橡皮</strong>更好。</li><li><strong>角色在图片里太小</strong>：打开<strong>图片</strong>页面，点按<strong>裁掉空白</strong>，再点按<strong>保存</strong>。</li></ol></div>
+<h2 id="plus">接下来</h2>
+<p>图片修干净了？用<a href="animation.html">动画工具</a>让它动起来，或者把一张脸变成<a href="portrait.html">会动的头像</a>。</p>
+</main>
+<footer>YopD · 修图工具</footer>
+</body>
+</html>
