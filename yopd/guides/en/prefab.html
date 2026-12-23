@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create a prefab in YopD | YopD</title>
+<meta name="description" content="In YopD, a prefab is a scene turned into a single object: a character with its name, an enemy, a button... Build it once, then place it anywhere, nodes included.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html">
+<meta property="og:title" content="Create a prefab in YopD | YopD">
+<meta property="og:description" content="In YopD, a prefab is a scene turned into a single object: a character with its name, an enemy, a button... Build it once, then place it anywhere, nodes included.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/prefab.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/prefab.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/prefab.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/prefab.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/prefab.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/prefab.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/prefab.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/prefab.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/prefab.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/prefab.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/prefab.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/prefab.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../en/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Help ▾</summary><div class="liste">
+<a href="scripts.html">Scripts in YopD</a>
+<a href="noeud-script.html">Create a node with a script</a>
+<a href="novel.html">Novel mode</a>
+<a href="portrait.html">Animated portrait</a>
+<a href="musique.html">Music</a>
+<a href="langue.html">Choosing the language</a>
+<a href="particules.html">Particle effects</a>
+<a href="animation.html">Animation</a>
+<a href="texte.html">Text</a>
+<a href="titres.html">Titles</a>
+<a href="retouche.html">Retouch</a>
+<a href="prefab.html" class="ici" aria-current="page">Prefab</a>
+</div></details>
+<a class="chercher" href="../../en/recherche.html">🔍 Search</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Create a prefab in YopD</h1>
+<p>Guide · with screenshots</p>
+<p class="langues" dir="ltr"><a href="../prefab.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/prefab.html" hreflang="es">Español</a> · <a href="../de/prefab.html" hreflang="de">Deutsch</a> · <a href="../it/prefab.html" hreflang="it">Italiano</a> · <a href="../pt/prefab.html" hreflang="pt">Português</a> · <a href="../ru/prefab.html" hreflang="ru">Русский</a> · <a href="../id/prefab.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/prefab.html" hreflang="tr">Türkçe</a> · <a href="../zh/prefab.html" hreflang="zh">中文</a> · <a href="../ja/prefab.html" hreflang="ja">日本語</a> · <a href="../ar/prefab.html" hreflang="ar">العربية</a> · <a href="../fa/prefab.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For YopD, from test build 254. The screenshots are in French.</p>
+<h2 id="but">What it is for</h2>
+<p>A <strong>prefab</strong> is a small scene that you place inside another one <strong>as a single object</strong>. You build your enemy, your button or your character <strong>only once</strong>, then place it as many times as you like. Its images, texts, nodes and variables come with it.</p>
+<p>The example in this guide: a character with its name above its head. When the character moves, the name follows.</p>
+<h2 id="preparer">1. Prepare the prefab's scene</h2>
+<div class="method"><ol><li>Tap the scene name at the top of the screen: the <strong>Scenes</strong> window opens. Tap <strong>+ 2D scene</strong>.</li><li>Tap <strong>Rename...</strong> and give it a clear name, for example “player”: this will be the name of the prefab.</li><li>In this scene, place the <strong>character</strong> first, then the <strong>text</strong> above its head. Add nodes if you need them.</li><li>Open the <strong>Scenes</strong> window again, choose your scene and tap <strong>→ Prefab</strong>. Done.</li></ol></div>
+<figure class="capture"><img src="../img/prefab_1.jpg" alt="The “player” scene and the Scenes window: the → Prefab button is on the right" loading="lazy"><figcaption>The “player” scene and the Scenes window: the → Prefab button is on the right</figcaption></figure>
+<p class="tip attention">⚠️ Place the character <strong>first</strong>. The first object of the scene leads: during the game, all the others follow it.</p>
+<h2 id="poser">2. Place the prefab in your game</h2>
+<div class="method"><ol><li>Open your game's scene and tap <strong>+ Add...</strong>.</li><li>In the <strong>Prefabs</strong> family, choose <strong>Prefab (a scene placed here)</strong>, then tap <strong>Add</strong>.</li><li>A strip opens at the bottom with all your prefabs. Tap yours: it lands in the middle of the view, in front of what is already there.</li></ol></div>
+<figure class="capture"><img src="../img/prefab_2.jpg" alt="The Prefabs family in the add window" loading="lazy"><figcaption>The Prefabs family in the add window</figcaption></figure>
+<figure class="capture"><img src="../img/prefab_3.jpg" alt="The prefab strip, at the bottom. In the list, “player” takes a single line" loading="lazy"><figcaption>The prefab strip, at the bottom. In the list, “player” takes a single line</figcaption></figure>
+<h2 id="bloc">3. A single block</h2>
+<p>A placed prefab behaves like <strong>a single object</strong>. An orange frame surrounds it. If you drag, rotate or enlarge it, everything inside follows.</p>
+<figure class="capture"><img src="../img/prefab_4.jpg" alt="The “player” block unfolded: its image and its text are listed below it" loading="lazy"><figcaption>The “player” block unfolded: its image and its text are listed below it</figcaption></figure>
+<div class="method"><ul><li><strong>The small “+”</strong> at the end of its line shows the objects inside, “−” folds them away. Tap one of them to adjust or move it <strong>on its own</strong>.</li><li><strong>Duplicate</strong> places the prefab a second time, right beside it, with its nodes.</li><li><strong>Delete</strong> removes the whole block.</li><li><strong>Ungroup</strong> breaks the block: its objects become ordinary objects again.</li></ul></div>
+<h2 id="jeu">4. During the game</h2>
+<p>The <strong>In game: together</strong> button is already set: when the character moves, its name moves too, <strong>without any node</strong>.</p>
+<figure class="capture"><img src="../img/prefab_5.jpg" alt="The game running: the name stays above the character" loading="lazy"><figcaption>The game running: the name stays above the character</figcaption></figure>
+<p>Want each object to move on its own? Tap this button: it becomes <strong>In game: free</strong>.</p>
+<p class="tip attention">⚠️ The objects follow the <strong>movements</strong> of the first one. If it rotates or changes size during the game, the others do not.</p>
+<h2 id="modifier">5. Change a prefab</h2>
+<p>Open its scene, change what you want, and that's it: the next time you place the prefab, it is up to date.</p>
+<p class="tip attention">⚠️ Copies <strong>already placed</strong> do not change. Delete them and place the prefab again to get the new version.</p>
+<h2 id="idees">Some ideas</h2>
+<div class="method"><ul><li><strong>A character and its life</strong>: in the text, write <code>{life}</code> to show the “life” variable. The number stays above its head.</li><li><strong>An enemy</strong>: its image and the nodes that make it walk. Place it ten times in your level.</li><li><strong>A menu button</strong>: the background, the text and the node that changes scene, ready for all your screens.</li></ul></div>
+<h2 id="souci">If it does not work</h2>
+<div class="method"><ul><li><strong>The objects move separately</strong>: this prefab was placed before test build 254. Delete its objects and place it again.</li><li><strong>The prefab is grey in the strip</strong>: a 2D prefab goes in a 2D scene, a 3D prefab in a 3D scene.</li></ul></div>
+<h2 id="plus">Going further</h2>
+<p>Bring your character to life with <a href="animation.html">the Animation tool</a>, or polish its name with <a href="texte.html">the Text window</a>.</p>
+</main>
+<footer>YopD · prefabs</footer>
+</body>
+</html>

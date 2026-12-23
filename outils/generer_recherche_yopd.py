@@ -30,7 +30,8 @@ OBJETS = {'ui_compteur': "Compteur", 'ui_bouton': "Bouton avec texte", 'ui_ongle
           'ui_case': "Case à cocher", 'ui_interrupteur': "Interrupteur", 'ui_liste': "Liste de choix", 'ui_choix': "Choix unique",
           'ui_nombre': "Nombre − / +", 'ui_etoiles': "Étoiles", 'ui_jauge': "Jauge ronde", 'barre_progression': "Barre de progression",
           'ui_champ': "Champ de texte", 'ui_inventaire': "Grille d'inventaire", 'particules2d': "Particules", 'forme_particules': "Particules",
-          'video': "Vidéo", 'portrait': "Portrait", 'forme_lampe': "Lampe", 'forme_projecteur': "Projecteur"}
+          'video': "Vidéo", 'portrait': "Portrait", 'forme_lampe': "Lampe", 'forme_projecteur': "Projecteur",
+          'prefab': "Prefab (une scène posée ici)"}
 MOTS_YOPD = ['Exemples', 'Comportement', '+ Ajouter', 'Outils']
 
 

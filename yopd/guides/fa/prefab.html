@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساختن پریفب در YopD | YopD</title>
+<meta name="description" content="در YopD پریفب صحنه‌ای است که به یک شیء تبدیل شده: یک شخصیت با نامش، یک دشمن، یک دکمه... یک بار می‌سازی و هر جا بخواهی می‌گذاری، همراه با گره‌هایش.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/prefab.html">
+<meta property="og:title" content="ساختن پریفب در YopD | YopD">
+<meta property="og:description" content="در YopD پریفب صحنه‌ای است که به یک شیء تبدیل شده: یک شخصیت با نامش، یک دشمن، یک دکمه... یک بار می‌سازی و هر جا بخواهی می‌گذاری، همراه با گره‌هایش.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/prefab.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/prefab.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/prefab.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/prefab.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/prefab.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/prefab.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/prefab.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/prefab.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/prefab.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/prefab.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/prefab.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/prefab.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../fa/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>راهنما ▾</summary><div class="liste">
+<a href="scripts.html">اسکریپت‌ها در YopD</a>
+<a href="noeud-script.html">ساختن گره با اسکریپت</a>
+<a href="novel.html">حالت Novel</a>
+<a href="portrait.html">پرتره متحرک</a>
+<a href="musique.html">موسیقی</a>
+<a href="langue.html">انتخاب زبان</a>
+<a href="particules.html">جلوه‌های ذره‌ای</a>
+<a href="animation.html">انیمیشن</a>
+<a href="texte.html">متن</a>
+<a href="titres.html">عنوان‌ها</a>
+<a href="retouche.html">روتوش</a>
+<a href="prefab.html" class="ici" aria-current="page">پریفب</a>
+</div></details>
+<a class="chercher" href="../../fa/recherche.html">🔍 جستجو</a>
+<a class="retour" href="../../../fa/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>ساختن پریفب در YopD</h1>
+<p>راهنما · همراه با تصویر</p>
+<p class="langues" dir="ltr"><a href="../prefab.html" hreflang="fr">Français</a> · <a href="../en/prefab.html" hreflang="en">English</a> · <a href="../es/prefab.html" hreflang="es">Español</a> · <a href="../de/prefab.html" hreflang="de">Deutsch</a> · <a href="../it/prefab.html" hreflang="it">Italiano</a> · <a href="../pt/prefab.html" hreflang="pt">Português</a> · <a href="../ru/prefab.html" hreflang="ru">Русский</a> · <a href="../id/prefab.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/prefab.html" hreflang="tr">Türkçe</a> · <a href="../zh/prefab.html" hreflang="zh">中文</a> · <a href="../ja/prefab.html" hreflang="ja">日本語</a> · <a href="../ar/prefab.html" hreflang="ar">العربية</a> · <strong>فارسی</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ برای YopD، از نسخه آزمایشی 254 به بعد. تصویرها به زبان فرانسوی هستند.</p>
+<h2 id="but">به چه درد می‌خورد</h2>
+<p><strong>پریفب</strong> (Prefab) صحنه کوچکی است که آن را <strong>مثل یک شیء</strong> در صحنه دیگری می‌گذاری. دشمن، دکمه یا شخصیتت را <strong>فقط یک بار</strong> می‌سازی و بعد هر چند بار که بخواهی می‌گذاری. تصویرها، متن‌ها، گره‌ها و متغیرهایش همراهش می‌آیند.</p>
+<p>مثال این راهنما: شخصیتی که نامش بالای سرش است. وقتی شخصیت حرکت می‌کند، نام هم دنبالش می‌رود.</p>
+<h2 id="preparer">1. آماده کردن صحنه پریفب</h2>
+<div class="method"><ol><li>نام صحنه را در بالای صفحه لمس کن: پنجره <strong>صحنه‌ها</strong> باز می‌شود. <strong>+ صحنه 2D</strong> را لمس کن.</li><li><strong>تغییر نام...</strong> را لمس کن و نامی روشن بده، مثلا «player»: این نام پریفب خواهد بود.</li><li>در این صحنه اول <strong>شخصیت</strong> را بگذار، بعد <strong>متن</strong> را بالای سرش. اگر لازم بود گره اضافه کن.</li><li>دوباره پنجره <strong>صحنه‌ها</strong> را باز کن، صحنه‌ات را انتخاب کن و <strong>→ Prefab</strong> را لمس کن. تمام شد.</li></ol></div>
+<figure class="capture"><img src="../img/prefab_1.jpg" alt="صحنه «player» و پنجره صحنه‌ها: دکمه → Prefab سمت راست است" loading="lazy"><figcaption>صحنه «player» و پنجره صحنه‌ها: دکمه → Prefab سمت راست است</figcaption></figure>
+<p class="tip attention">⚠️ شخصیت را <strong>اول از همه</strong> بگذار. اولین شیء صحنه راهبر است: هنگام بازی همه بقیه دنبالش می‌روند.</p>
+<h2 id="poser">2. گذاشتن پریفب در بازی</h2>
+<div class="method"><ol><li>صحنه بازی‌ات را باز کن و <strong>+ افزودن...</strong> را لمس کن.</li><li>در گروه <strong>Prefabs</strong> گزینه <strong>Prefab (صحنه‌ای که اینجا قرار گرفته)</strong> را انتخاب کن و بعد <strong>افزودن</strong> را لمس کن.</li><li>نواری در پایین باز می‌شود که همه پریفب‌هایت در آن است. مال خودت را لمس کن: وسط نما می‌آید، جلوی چیزهایی که از قبل هستند.</li></ol></div>
+<figure class="capture"><img src="../img/prefab_2.jpg" alt="گروه Prefabs در پنجره افزودن" loading="lazy"><figcaption>گروه Prefabs در پنجره افزودن</figcaption></figure>
+<figure class="capture"><img src="../img/prefab_3.jpg" alt="نوار پریفب‌ها در پایین. در فهرست، «player» فقط یک سطر است" loading="lazy"><figcaption>نوار پریفب‌ها در پایین. در فهرست، «player» فقط یک سطر است</figcaption></figure>
+<h2 id="bloc">3. یک بلوک واحد</h2>
+<p>پریفبی که گذاشته‌ای مثل <strong>یک شیء</strong> رفتار می‌کند. قابی نارنجی دورش است. اگر آن را بکشی، بچرخانی یا بزرگ کنی، هر چه درونش است دنبالش می‌آید.</p>
+<figure class="capture"><img src="../img/prefab_4.jpg" alt="بلوک «player» باز شده: تصویر و متنش زیر آن آمده‌اند" loading="lazy"><figcaption>بلوک «player» باز شده: تصویر و متنش زیر آن آمده‌اند</figcaption></figure>
+<div class="method"><ul><li><strong>علامت کوچک «+»</strong> در انتهای سطر، شیءهای درونش را نشان می‌دهد و «−» آن‌ها را جمع می‌کند. یکی را لمس کن تا آن را <strong>به تنهایی</strong> تنظیم یا جابه‌جا کنی.</li><li><strong>تکثیر</strong> پریفب را بار دوم درست کنارش می‌گذارد، همراه با گره‌هایش.</li><li><strong>حذف</strong> کل بلوک را برمی‌دارد.</li><li><strong>جدا کردن</strong> بلوک را از هم باز می‌کند: شیءهایش دوباره شیء معمولی می‌شوند.</li></ul></div>
+<h2 id="jeu">4. هنگام بازی</h2>
+<p>دکمه <strong>در بازی: با هم</strong> از قبل تنظیم شده است: وقتی شخصیت جلو می‌رود، نامش هم با او می‌رود، <strong>بدون هیچ گره‌ای</strong>.</p>
+<figure class="capture"><img src="../img/prefab_5.jpg" alt="بازی در حال اجرا: نام بالای شخصیت می‌ماند" loading="lazy"><figcaption>بازی در حال اجرا: نام بالای شخصیت می‌ماند</figcaption></figure>
+<p>می‌خواهی هر شیء جداگانه حرکت کند؟ این دکمه را لمس کن: به <strong>در بازی: آزاد</strong> تبدیل می‌شود.</p>
+<p class="tip attention">⚠️ شیءها <strong>جابه‌جایی‌های</strong> شیء اول را دنبال می‌کنند. اگر هنگام بازی بچرخد یا اندازه‌اش عوض شود، بقیه این کار را نمی‌کنند.</p>
+<h2 id="modifier">5. تغییر دادن پریفب</h2>
+<p>صحنه‌اش را باز کن و هر چه می‌خواهی عوض کن، همین: دفعه بعد که پریفب را بگذاری به‌روز است.</p>
+<p class="tip attention">⚠️ نسخه‌هایی که <strong>از قبل گذاشته شده‌اند</strong> تغییر نمی‌کنند. آن‌ها را حذف کن و پریفب را دوباره بگذار تا نسخه تازه را داشته باشی.</p>
+<h2 id="idees">چند ایده</h2>
+<div class="method"><ul><li><strong>شخصیت و جانش</strong>: در متن بنویس <code>{life}</code> تا متغیر «life» نشان داده شود. عدد بالای سرش می‌ماند.</li><li><strong>دشمن</strong>: تصویرش و گره‌هایی که او را راه می‌برند. ده بار در مرحله‌ات بگذارش.</li><li><strong>دکمه منو</strong>: پس‌زمینه، متن و گره‌ای که صحنه را عوض می‌کند، آماده برای همه صفحه‌هایت.</li></ul></div>
+<h2 id="souci">اگر کار نکرد</h2>
+<div class="method"><ul><li><strong>شیءها جدا از هم حرکت می‌کنند</strong>: این پریفب پیش از نسخه آزمایشی 254 گذاشته شده است. شیءهایش را حذف کن و دوباره بگذارش.</li><li><strong>پریفب در نوار خاکستری است</strong>: پریفب 2D در صحنه 2D و پریفب 3D در صحنه 3D گذاشته می‌شود.</li></ul></div>
+<h2 id="plus">برای ادامه</h2>
+<p>با <a href="animation.html">ابزار انیمیشن</a> به شخصیتت جان بده، یا نامش را با <a href="texte.html">پنجره متن</a> زیباتر کن.</p>
+</main>
+<footer>YopD · پریفب‌ها</footer>
+</body>
+</html>
