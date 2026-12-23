@@ -224,8 +224,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. BOUTON DANS YOPD (23/12/2026, à partir de l'essai 246) : Outils → « Aide » → « Je veux faire... »
   (sous-menu qui regroupe toutes les aides : recherche, Guides, Scripts (aide), Formules (aide), Discord ; `MenuAideYop.inl` du dépôt yopd). Guide « scripts » : chemin corrigé.
   23/12/2026 (soir) : 6e aide « Créer une musique » (`musique`, `outils/guide_musique_yopd/`, 13 langues ; traduites par Claude, PAS RELUES) pour l'outil
-  Musique de YopD (essai 243) : captures `yopd/guides/img/musique_1,2,4,6,8.jpg` de l'utilisateur (essai 243) et `musique_3,5,7.png` = photos du robot de YopD
-  (Inventer, Changer d'instrument, musique prête) À REMPLACER par ses captures s'il les envoie. Idée `creer_musique` dans la page « Je veux faire… »
+  Musique de YopD (essai 243) : captures `yopd/guides/img/musique_1..6,8,9.jpg` de l'utilisateur (essai 243) et `musique_7.png` = photo du robot de YopD
+  (écran « … est prête ») À REMPLACER par sa capture s'il l'envoie. Idée `creer_musique` dans la page « Je veux faire… »
   (13 langues). Sitemap : 13 pages. Le défilement de la liste des instruments est corrigé dans l'essai 247 de YopD.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »

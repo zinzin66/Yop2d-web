@@ -33,7 +33,7 @@ BLOCS = [
   "Die Musik spielt sofort. Tippe noch einmal auf **dieselbe Stimmung**, um eine andere Idee zu bekommen.",
   "Wenn sie dir gefällt, tippe auf **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.png', "{N:Inventer une musique}: eine Stimmung, und YopD sucht die Blöcke und die Instrumente aus"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: eine Stimmung, und YopD sucht die Blöcke und die Instrumente aus"),
  ('p', "Nichts geht verloren: **{N:Annuler (outil)|Annuler}** holt deine vorherige Musik zurück."),
 
  ('h2', "4. Einen Block setzen", 'bloc'),
@@ -44,6 +44,7 @@ BLOCS = [
  ]),
  ('img', 'musique_4.jpg', "{N:Poser un bloc}: ▶ zum Anhören, der Name zum Setzen; die Stimmungen filtern die Liste"),
  ('p', "Tippe auf einen Block, der schon gesetzt ist, um ihn einzustellen: **{N:Modifier les notes}**, **{N:Répéter à la suite}** oder ihn entfernen. Um ihn zu **verschieben**, ziehe ihn mit dem Finger."),
+ ('img', 'musique_9.jpg', "Ein gewählter Block (weißer Rahmen): seine Einstellungen erscheinen unten"),
  ('tip', "Eine schöne Musik hat oft vier Zeilen: eine Melodie, Akkorde, eine Basslinie und einen Rhythmus, alle in der **gleichen Stimmung**."),
 
  ('h2', "5. Das Instrument wechseln", 'instrument'),
@@ -51,7 +52,7 @@ BLOCS = [
   "Tippe links auf den **Namen eines Instruments**.",
   "Tippe auf **▶**, um es zu hören, und dann auf seinen Namen, um es zu nehmen.",
  ]),
- ('img', 'musique_5.png', "{N:Changer d'instrument}: 34 Instrumente, nach Gruppen sortiert"),
+ ('img', 'musique_5.jpg', "{N:Changer d'instrument}: 34 Instrumente, nach Gruppen sortiert"),
  ('p', "Sieben Instrumente sind **immer da** ({N:Synthé}, {N:Nappe}, {N:Basse synthé}, {N:Boîte à rythmes}…). Die **27 echten Instrumente** (Klavier, Gitarren, Geige, Flöten, Schlagzeug…) stecken in einem kleinen Modul: Tippe ein einziges Mal auf **{N:Télécharger}**, mit Internet."),
  ('p', "Für eine weitere Zeile: **{N:+ Instrument}**, ganz unten in der Spalte. Um eine Zeile zu entfernen: Tippe auf ihren Namen und dann auf **{N:Enlever cette piste}**."),
 

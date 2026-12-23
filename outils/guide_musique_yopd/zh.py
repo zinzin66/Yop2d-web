@@ -33,7 +33,7 @@ BLOCS = [
   "音乐马上开始播放。**再点一次同一种气氛**，就会换一个新点子。",
   "听到喜欢的，就点按**{N:Garder celle-ci}**。",
  ]),
- ('img', 'musique_3.png', "{N:Inventer une musique}：选一种气氛，YopD 就会挑好音乐块和乐器"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}：选一种气氛，YopD 就会挑好音乐块和乐器"),
  ('p', "什么都不会丢：**{N:Annuler (outil)|Annuler}**能把你之前的曲子找回来。"),
 
  ('h2', "4. 放一个音乐块", 'bloc'),
@@ -44,6 +44,7 @@ BLOCS = [
  ]),
  ('img', 'musique_4.jpg', "{N:Poser un bloc}：点 ▶ 试听，点名字放上去；气氛可以筛选列表"),
  ('p', "点按已经放好的音乐块，可以调整它：**{N:Modifier les notes}**、**{N:Répéter à la suite}**，或者把它拿掉。要**移动**它，用手指拖动就行。"),
+ ('img', 'musique_9.jpg', "选中的积木块（白色边框）：它的设置显示在下方"),
  ('tip', "好听的曲子常常有四行：旋律、和弦、低音和节奏，而且都是**同一种气氛**。"),
 
  ('h2', "5. 更换乐器", 'instrument'),
@@ -51,7 +52,7 @@ BLOCS = [
   "点按左边的**乐器名字**。",
   "点按 **▶** 听听它的声音，再点按它的名字就选好了。",
  ]),
- ('img', 'musique_5.png', "{N:Changer d'instrument}：34 种乐器，按种类排好"),
+ ('img', 'musique_5.jpg', "{N:Changer d'instrument}：34 种乐器，按种类排好"),
  ('p', "有七种乐器**一直都在**（{N:Synthé}、{N:Nappe}、{N:Basse synthé}、{N:Boîte à rythmes}……）。**27 种真实乐器**（钢琴、吉他、小提琴、笛子、鼓……）放在一个小模块里：连上网络，点按一次**{N:Télécharger}**就可以了。"),
  ('p', "想再加一行：点按这一列最下面的**{N:+ Instrument}**。想去掉一行：点按它的名字，然后点按**{N:Enlever cette piste}**。"),
 

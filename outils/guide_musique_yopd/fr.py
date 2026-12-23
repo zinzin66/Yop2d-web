@@ -35,7 +35,7 @@ BLOCS = [
   "La musique se joue tout de suite. Touche **encore la même ambiance** pour une autre idée.",
   "Quand elle te plaît, touche **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.png', "{N:Inventer une musique} : une ambiance, et YopD choisit les blocs et les instruments"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique} : une ambiance, et YopD choisit les blocs et les instruments"),
  ('p', "Rien n'est perdu : **{N:Annuler (outil)|Annuler}** ramène ta musique d'avant."),
 
  ('h2', "4. Poser un bloc", 'bloc'),
@@ -46,6 +46,7 @@ BLOCS = [
  ]),
  ('img', 'musique_4.jpg', "{N:Poser un bloc} : ▶ pour écouter, le nom pour poser ; les ambiances filtrent la liste"),
  ('p', "Touche un bloc déjà posé pour le régler : **{N:Modifier les notes}**, **{N:Répéter à la suite}**, ou l'enlever. Pour le **déplacer**, glisse-le."),
+ ('img', 'musique_9.jpg', "Un bloc choisi (cadre blanc) : ses réglages apparaissent en bas"),
  ('tip', "Une musique agréable a souvent quatre lignes : une mélodie, des accords, une basse et un rythme, dans la **même ambiance**."),
 
  ('h2', "5. Changer d'instrument", 'instrument'),
@@ -53,7 +54,7 @@ BLOCS = [
   "Touche le **nom d'un instrument**, à gauche.",
   "Touche **▶** pour l'écouter, puis son nom pour le prendre.",
  ]),
- ('img', 'musique_5.png', "{N:Changer d'instrument} : 34 instruments rangés par familles"),
+ ('img', 'musique_5.jpg', "{N:Changer d'instrument} : 34 instruments rangés par familles"),
  ('p', "Sept instruments sont **toujours là** ({N:Synthé}, {N:Nappe}, {N:Basse synthé}, {N:Boîte à rythmes}…). Les **27 vrais instruments** (piano, guitares, violon, flûtes, batterie…) sont dans un petit module : touche **{N:Télécharger}** une seule fois, avec Internet."),
  ('p', "Pour une ligne de plus : **{N:+ Instrument}**, tout en bas de la colonne. Pour en retirer une : touche son nom, puis **{N:Enlever cette piste}**."),
 

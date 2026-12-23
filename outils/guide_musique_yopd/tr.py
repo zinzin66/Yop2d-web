@@ -33,7 +33,7 @@ BLOCS = [
   "Müzik hemen çalar. Başka bir fikir için **aynı havaya yeniden** dokun.",
   "Beğendiğinde **{N:Garder celle-ci}** düğmesine dokun.",
  ]),
- ('img', 'musique_3.png', "{N:Inventer une musique}: tek bir hava, YopD blokları ve çalgıları kendi seçer"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: tek bir hava, YopD blokları ve çalgıları kendi seçer"),
  ('p', "Hiçbir şey kaybolmaz: **{N:Annuler (outil)|Annuler}** önceki müziğini geri getirir."),
 
  ('h2', "4. Bir blok yerleştir", 'bloc'),
@@ -44,6 +44,7 @@ BLOCS = [
  ]),
  ('img', 'musique_4.jpg', "{N:Poser un bloc}: dinlemek için ▶, yerleştirmek için ad; havalar listeyi süzer"),
  ('p', "Yerleştirilmiş bir bloğu ayarlamak için ona dokun: **{N:Modifier les notes}**, **{N:Répéter à la suite}** ya da onu kaldır. **Taşımak** için parmağınla sürükle."),
+ ('img', 'musique_9.jpg', "Seçilen blok (beyaz çerçeve): ayarları altta görünür"),
  ('tip', "Hoş bir müzikte çoğu zaman dört satır olur: bir melodi, akorlar, bir bas çizgisi ve bir ritim, hepsi **aynı havada**."),
 
  ('h2', "5. Çalgıyı değiştir", 'instrument'),
@@ -51,7 +52,7 @@ BLOCS = [
   "Solda **bir çalgının adına** dokun.",
   "Dinlemek için **▶** düğmesine, sonra onu almak için adına dokun.",
  ]),
- ('img', 'musique_5.png', "{N:Changer d'instrument}: gruplara ayrılmış 34 çalgı"),
+ ('img', 'musique_5.jpg', "{N:Changer d'instrument}: gruplara ayrılmış 34 çalgı"),
  ('p', "Yedi çalgı **her zaman hazırdır** ({N:Synthé}, {N:Nappe}, {N:Basse synthé}, {N:Boîte à rythmes}…). **27 gerçek çalgı** (piyano, gitarlar, keman, flütler, davul…) küçük bir modülün içindedir: internet varken yalnızca bir kez **{N:Télécharger}** düğmesine dokun."),
  ('p', "Bir satır daha eklemek için: sütunun en altındaki **{N:+ Instrument}**. Bir satırı kaldırmak için: adına dokun, sonra **{N:Enlever cette piste}**."),
 

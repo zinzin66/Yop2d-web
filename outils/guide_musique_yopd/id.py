@@ -33,7 +33,7 @@ BLOCS = [
   "Musiknya langsung dimainkan. Sentuh **suasana yang sama sekali lagi** untuk ide lain.",
   "Kalau kamu sudah suka, sentuh **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.png', "{N:Inventer une musique}: satu suasana, dan YopD memilih blok serta instrumennya"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: satu suasana, dan YopD memilih blok serta instrumennya"),
  ('p', "Tidak ada yang hilang: **{N:Annuler (outil)|Annuler}** mengembalikan musikmu yang sebelumnya."),
 
  ('h2', "4. Menaruh blok", 'bloc'),
@@ -44,6 +44,7 @@ BLOCS = [
  ]),
  ('img', 'musique_4.jpg', "{N:Poser un bloc}: ▶ untuk mendengarkan, namanya untuk menaruh; suasana menyaring daftarnya"),
  ('p', "Sentuh blok yang sudah ditaruh untuk mengaturnya: **{N:Modifier les notes}**, **{N:Répéter à la suite}**, atau menghapusnya. Untuk **memindahkannya**, seret saja."),
+ ('img', 'musique_9.jpg', "Blok yang dipilih (bingkai putih): pengaturannya muncul di bawah"),
  ('tip', "Musik yang enak didengar sering punya empat baris: melodi, akor, garis bas, dan irama, dalam **suasana yang sama**."),
 
  ('h2', "5. Mengganti instrumen", 'instrument'),
@@ -51,7 +52,7 @@ BLOCS = [
   "Sentuh **nama sebuah instrumen**, di kiri.",
   "Sentuh **▶** untuk mendengarnya, lalu sentuh namanya untuk memakainya.",
  ]),
- ('img', 'musique_5.png', "{N:Changer d'instrument}: 34 instrumen yang dikelompokkan per keluarga"),
+ ('img', 'musique_5.jpg', "{N:Changer d'instrument}: 34 instrumen yang dikelompokkan per keluarga"),
  ('p', "Tujuh instrumen **selalu ada** ({N:Synthé}, {N:Nappe}, {N:Basse synthé}, {N:Boîte à rythmes}…). **27 instrumen asli** (piano, gitar, biola, seruling, drum…) ada di sebuah modul kecil: sentuh **{N:Télécharger}** cukup sekali, dengan Internet."),
  ('p', "Untuk menambah satu baris: **{N:+ Instrument}**, di paling bawah kolom. Untuk menghapus satu baris: sentuh namanya, lalu **{N:Enlever cette piste}**."),
 

@@ -33,7 +33,7 @@ BLOCS = [
   "The music plays right away. Tap **the same mood again** for another idea.",
   "When you like it, tap **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.png', "{N:Inventer une musique}: one mood, and YopD picks the blocks and the instruments"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: one mood, and YopD picks the blocks and the instruments"),
  ('p', "Nothing is lost: **{N:Annuler (outil)|Annuler}** brings your previous tune back."),
 
  ('h2', "4. Place a block", 'bloc'),
@@ -44,6 +44,7 @@ BLOCS = [
  ]),
  ('img', 'musique_4.jpg', "{N:Poser un bloc}: ▶ to listen, the name to place it; the moods filter the list"),
  ('p', "Tap a block already placed to set it up: **{N:Modifier les notes}**, **{N:Répéter à la suite}**, or remove it. To **move** it, drag it."),
+ ('img', 'musique_9.jpg', "A selected block (white frame): its settings appear at the bottom"),
  ('tip', "A pleasant tune often has four rows: a melody, chords, a bass line and a rhythm, in the **same mood**."),
 
  ('h2', "5. Change the instrument", 'instrument'),
@@ -51,7 +52,7 @@ BLOCS = [
   "Tap the **name of an instrument**, on the left.",
   "Tap **▶** to hear it, then its name to take it.",
  ]),
- ('img', 'musique_5.png', "{N:Changer d'instrument}: 34 instruments sorted by family"),
+ ('img', 'musique_5.jpg', "{N:Changer d'instrument}: 34 instruments sorted by family"),
  ('p', "Seven instruments are **always there** ({N:Synthé}, {N:Nappe}, {N:Basse synthé}, {N:Boîte à rythmes}…). The **27 real instruments** (piano, guitars, violin, flutes, drums…) are in a small module: tap **{N:Télécharger}** just once, with Internet."),
  ('p', "For one more row: **{N:+ Instrument}**, at the very bottom of the column. To remove one: tap its name, then **{N:Enlever cette piste}**."),
 
