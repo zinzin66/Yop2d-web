@@ -4,9 +4,9 @@ Mémoire du chantier (commencé le 23/12/2026, chat « Outils modulaires pour yo
 Le code est dans le dépôt privé `zinzin66/yopd`. Cocher les cases et compléter « Où on en est » à chaque étape.
 
 ## Où on en est (23/12/2026)
-- **Étape 1 (grand nettoyage) FAITE : essai 237 envoyé, 30,5 Mo au lieu de 82,5 Mo.** On attend l'essai de l'utilisateur sur un appareil,
-  puis son accord pour fusionner la branche `zinzin/nettoyage-yopd` dans `yopd`. Détails et règles : `NETTOYAGE.md` du dépôt yopd.
-- Cette branche contient aussi tout l'essai 236 (poissons, Particules, Animation). Prochain essai = 238.
+- **Étape 1 (grand nettoyage) FAITE : essai 237 envoyé, 30,5 Mo au lieu de 82,5 Mo.** Validé et
+  FUSIONNÉ dans `yopd` le 23/12/2026. Détails et règles : `NETTOYAGE.md` du dépôt yopd.
+- `yopd` contient donc aussi tout l'essai 236 (poissons, Particules, Animation). Prochain essai = 238.
 - Étapes 2 (page « Modules ») et 3 (outil Musique) : à décider par l'utilisateur.
 
 ## L'idée de l'utilisateur
@@ -27,8 +27,8 @@ Des outils installés comme des modules : celui qui en a besoin l'installe, les 
 - [x] Robot : 490 cas (3 à refaire car leur police d'essai était partie ; remise à côté du robot, ils passent)
 - [x] Un jeu 2D et deux jeux 3D exportés en APK, puis lancés sur l'ordinateur ; jeux web essayés (son, image, vidéo, script, 3D)
 - [x] Essai 237 envoyé : 30,5 Mo (l'essai 236 : 82,5 Mo)
-- [ ] Retour de l'utilisateur sur un appareil Android
-- [ ] Fusion dans `yopd` (avec son accord)
+- [x] Validé par l'utilisateur sur son appareil (23/12/2026)
+- [x] Fusionné dans `yopd` (23/12/2026)
 - Le tri se fait maintenant avec `outils_essai/trier_fichiers.py` du dépôt yopd (celui de ce site, plus ancien, a été retiré).
 - Piste pour plus tard : le lecteur de jeux web (7,5 Mo) et les polices chinoise et japonaise (2,7 Mo) pourraient devenir des modules.
 
