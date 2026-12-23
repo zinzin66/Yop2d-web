@@ -214,6 +214,15 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 : 59 projets : + « Sauve qui peut, poissons ! » (sauve_poissons, catégorie puzzle, essai_min 235, en tête de liste : 1er vrai jeu 2D de YopD, en
   portrait, 20 niveaux ; on libère des poissons pliés dans le bon ordre). Fabriqué par `outils_essai/poissons/` de YopD. Textes du jeu et de projets.json en
   13 langues traduits par Claude, PAS RELUS. Vignette = morceau du niveau 8, sans texte. generer_yopd.py relancé (nombre de projets).
+  23/12/2026 : PAGE « JE VEUX FAIRE… » (demande de l'utilisateur : chercher ce qu'on veut faire -> tutoriels, exemples, nœuds) : `yopd/recherche.html` (fr) et
+  `yopd/<langue>/recherche.html`, bouton « 🔍 Chercher » dans la barre YopD et carte sur l'accueil YopD. DANS LES 13 LANGUES de YopD (fr et en validés par l'utilisateur ; les
+  11 autres ajoutées le 23/12, traduites par Claude, PAS RELUES : `outils/recherche_yopd/langues/<langue>.txt`, contrôle : `python3 outils/recherche_yopd/langues.py <langue>` ;
+  NOUVELLE IDÉE dans idees.py = une ligne dans chacun de ces 11 fichiers). Chinois / japonais : recherche.js découpe la phrase avec les mots proches et les [vides]. `python3 outils/generer_recherche_yopd.py [clone de YopD]` (lancé aussi par generer_yopd.py) OUVRE CHAQUE ZIP de
+  projets.json et y lit les nœuds, objets et comportements : NOUVEAU PROJET EN LIGNE (ou nouvelle version) = RELANCER CE SCRIPT. Dossier `outils/recherche_yopd/` :
+  `idees.py` (91 idées : titre + MOTS PROCHES par langue + nœuds ; une demande non trouvée vue sur Discord = ajouter ses mots ici), `textes.py`, `recherche.js`
+  (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :
+  `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. BOUTON DANS YOPD (23/12/2026, à partir de l'essai 246) : Outils → « Aide » → « Je veux faire... »
+  (sous-menu qui regroupe toutes les aides : recherche, Guides, Scripts (aide), Formules (aide), Discord ; `MenuAideYop.inl` du dépôt yopd). Guide « scripts » : chemin corrigé.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

@@ -10,7 +10,7 @@ BLOCS = [
  ('h2', "Betik nedir?", 'quoi'),
  ('p', "Betik, YopD'ye satır satır komut veren kısa bir metindir. Düğümlerle aynı işi yapar, ama bir sürü kart yerine birkaç satırla. Komutlar her dilde olduğu gibi, **İngilizce** yazılır."),
  ('p', "Betikler ve düğümler **birlikte** çalışır: düğüm bir betiği çalıştırır, betik düğümlerle aynı değişkenleri okur ve değiştirir. Hatta bir betik, herkesin metni görmeden yerleştirebileceği bir düğüme dönüşebilir."),
- ('tip', "Hepsini ezberlemenize gerek yok: YopD'de {N:Outils} → {N:Scripts (aide)...} bütün komutları kısa birer açıklamayla listeler."),
+ ('tip', "Hepsini ezberlemenize gerek yok: YopD'de {N:Outils} → {N:Aide} → {N:Scripts (aide)...} bütün komutları kısa birer açıklamayla listeler."),
 
  ('h2', "1. İlk betiğinizi oluşturun", 'creer'),
  ('ol', [

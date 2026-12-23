@@ -13,6 +13,7 @@ Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('o
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
+Page de recherche « Je veux faire… » : outils/generer_recherche_yopd.py (lancé à la fin).
 Textes de l'accueil de YopD : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
 """
 import html, importlib.util, json, os, re, sys
@@ -27,6 +28,7 @@ LANGUES = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'id', 'tr', 'zh', 'ja', 'ar
 LANGUES_ACCUEIL = LANGUES
 SANS_YOP2D = ('tr',)   # langues que l'accueil de Yop2D n'a pas : « ← Yop2D » va vers l'anglais
 RTL = ('ar', 'fa')
+LANGUES_RECHERCHE = LANGUES   # la page « Je veux faire… » (generer_recherche_yopd.py)
 NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deutsch', 'it': 'Italiano', 'pt': 'Português',
                 'ru': 'Русский', 'zh': '中文', 'ja': '日本語', 'ar': 'العربية', 'fa': 'فارسی', 'id': 'Bahasa Indonesia', 'tr': 'Türkçe'}
 
@@ -51,6 +53,8 @@ STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; a
  font-weight: 600; color: var(--text); }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
@@ -105,6 +109,10 @@ def page_accueil(langue):
 
 def page_guide(guide, langue):
     return 'yopd/guides/%s.html' % guide if langue == 'fr' else 'yopd/guides/%s/%s.html' % (langue, guide)
+
+
+def page_recherche(langue):
+    return 'yopd/recherche.html' if langue == 'fr' else 'yopd/%s/recherche.html' % langue
 
 
 def relatif(depuis, vers):
@@ -183,8 +191,26 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
           '<a class="marque" href="%s"><img src="%s" alt="YopD" width="90" height="30"></a>'
           % (relatif(ici, page_accueil(langue)), relatif(ici, 'yopd/logo_yopd.png')),
           '<details><summary>%s ▾</summary><div class="liste">' % html.escape(a['aides']), *liens, '</div></details>',
+          *lien_recherche(langue, ici, actuel),
           '<a class="retour" href="%s">← %s</a>' % (accueil_yop2d, html.escape(a['retour'])), '</nav>']
     return s
+
+
+def lien_recherche(langue, ici, actuel):
+    if langue not in LANGUES_RECHERCHE:
+        return []
+    from generer_recherche_yopd import TEXTES
+    return ['<a class="chercher"%s href="%s">🔍 %s</a>' % (' aria-current="page"' if actuel == 'recherche' else '', relatif(ici, page_recherche(langue)),
+                                                          html.escape(TEXTES[langue]['menu']))]
+
+
+def carte_recherche(langue, ici):
+    """Le grand lien vers « Je veux faire… » sur l'accueil de YopD."""
+    if langue not in LANGUES_RECHERCHE:
+        return []
+    from generer_recherche_yopd import TEXTES
+    t = TEXTES[langue]
+    return ['<div class="cartes" style="grid-template-columns:1fr"><a href="%s"><b>🔍 %s</b>%s</a></div>' % (relatif(ici, page_recherche(langue)), html.escape(t['titre']), html.escape(t['sous']))]
 
 
 def ligne_langues(langue, ici, adresses):
@@ -241,7 +267,7 @@ def faire_accueil(langue, nb_projets):
     s += ['<h2>%s</h2>' % html.escape(a['toujours_titre']),
           '<div class="method"><ul>' + ''.join('<li>%s</li>' % f(x.replace('{n}', str(nb_projets))) for x in a['toujours']) + '</ul></div>',
           '<p class="tip">🧪 %s</p>' % f(a['test']),
-          '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), '<div class="cartes">']
+          '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), *carte_recherche(langue, ici), '<div class="cartes">']
     for guide, t in textes_guides(langue):
         s.append('<a href="%s"><b>%s</b>%s</a>' % (relatif(ici, page_guide(guide, langue_guides(langue))), html.escape(t.TITRE), html.escape(t.DESCRIPTION)))
     s += ['</div>', '<p>%s</p>' % html.escape(a['aides_plus']), '</main>', '<footer>%s</footer>' % html.escape(a['pied']), '</body>', '</html>', '']
@@ -334,6 +360,8 @@ def main():
             ecrire(page_guide(guide, langue), faire_guide(guide, dossier, langue, noms, codes))
     for langue in LANGUES_ACCUEIL:
         ecrire(page_accueil(langue), faire_accueil(langue, nb_projets))
+    from generer_recherche_yopd import faire_recherche   # la page « Je veux faire… »
+    faire_recherche(clone)
 
 
 if __name__ == '__main__':
