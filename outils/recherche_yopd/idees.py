@@ -132,6 +132,10 @@ I('image', 'objets', '🖼️', {
     'fr': ("Mettre ses propres images", "image images photo dessin importer ajouter png fond personnage"),
     'en': ("Use your own images", "image images picture photo drawing import add png background")},
   noeuds=["Changer l'image", "Prendre l'image de"], outils=['Assets...', 'Bibliothèque...'], guides=['portrait#image'])
+I('retoucher_image', 'objets', '🖌️', {
+    'fr': ("Retoucher une image, enlever un fond blanc", "retoucher retouche corriger image dessin défaut gommer gomme effacer fond blanc transparent transparence pinceau peindre rogner couper recadrer découper détourer miroir tourner clarté couleur outil"),
+    'en': ("Retouch an image, remove a white background", "retouch fix edit image picture drawing flaw erase eraser white background transparent transparency brush paint crop cut trim cutout flip rotate brightness colour color tool")},
+  outils=['Retouche...'], guides=['retouche'])
 I('cle-porte', 'objets', '🔑', {
     'fr': ("Une clé qui ouvre une porte", "clé porte ouvrir fermée verrou coffre serrure passer cadenas code"),
     'en': ("A key that opens a door", "key door open locked lock chest unlock pass padlock code")},

@@ -246,6 +246,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   (`titres`, `outils/guide_titres_yopd/`, images titres_1..5.jpg + texte_1.jpg), 13 langues (traduites par Claude, PAS RELUES), sitemap, recherche : idée « titre »
   ajoutée, guide relié à l'idée « texte ». PIÈGE expliqué dans l'aide : depuis « En faire un titre... », c'est « Enregistrer » qui change le texte de la scène
   (« Poser dans la scène » en ajoute un deuxième).
+  23/12/2026 (nuit) : aide « Retoucher une image » (`retouche`, `outils/guide_retouche_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) pour
+  l'outil Retouche de YopD (essai 253, validé par l'utilisateur) : 3 captures de l'utilisateur `yopd/guides/img/retouche_1..3.jpg` (1 = la gomme, 2 = page Image, 3 = de très près).
+  Idée `retoucher_image` (thème Objets) dans la page « Je veux faire… » (13 langues). Sitemap : 13 pages. Pas encore de bouton « Guide » dans l'outil de YopD.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

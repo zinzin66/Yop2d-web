@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopDで画像をレタッチする | YopD</title>
+<meta name="description" content="YopDの「レタッチ」ツールなら、エンジンを閉じずに画像の小さな欠点を直せます。よけいな線を消す、背景を透明にする、細かいところを塗り直す、切り取る、反転する、明るくする、などができます。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/retouche.html">
+<meta property="og:title" content="YopDで画像をレタッチする | YopD">
+<meta property="og:description" content="YopDの「レタッチ」ツールなら、エンジンを閉じずに画像の小さな欠点を直せます。よけいな線を消す、背景を透明にする、細かいところを塗り直す、切り取る、反転する、明るくする、などができます。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/retouche.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/retouche.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/retouche.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/retouche.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/retouche.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/retouche.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/retouche.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/retouche.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/retouche.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/retouche.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/retouche.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/retouche.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="musique.html">音楽</a>
+<a href="langue.html">言語を選ぶ</a>
+<a href="particules.html">パーティクル効果</a>
+<a href="animation.html">アニメーション</a>
+<a href="texte.html">テキスト</a>
+<a href="titres.html">タイトル</a>
+<a href="retouche.html" class="ici" aria-current="page">レタッチ</a>
+</div></details>
+<a class="chercher" href="../../ja/recherche.html">🔍 さがす</a>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopDで画像をレタッチする</h1>
+<p>ガイド · 画面の写真つき</p>
+<p class="langues" dir="ltr"><a href="../retouche.html" hreflang="fr">Français</a> · <a href="../en/retouche.html" hreflang="en">English</a> · <a href="../es/retouche.html" hreflang="es">Español</a> · <a href="../de/retouche.html" hreflang="de">Deutsch</a> · <a href="../it/retouche.html" hreflang="it">Italiano</a> · <a href="../pt/retouche.html" hreflang="pt">Português</a> · <a href="../ru/retouche.html" hreflang="ru">Русский</a> · <a href="../id/retouche.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/retouche.html" hreflang="tr">Türkçe</a> · <a href="../zh/retouche.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/retouche.html" hreflang="ar">العربية</a> · <a href="../fa/retouche.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopDのテスト版253以降が対象です。画面の写真はフランス語です。</p>
+<h2 id="but">何のためのツール？</h2>
+<p>読み込んだ画像には、よく<strong>小さな欠点</strong>があります。よけいな線、背景をかくしてしまう白い地、キャラクターのまわりの空き、暗すぎる色などです。<strong>レタッチ</strong>ツールを使えば、<strong>YopDの中で</strong>、指だけで直せます。お絵かきソフトはいりません。</p>
+<figure class="capture"><img src="../img/retouche_1.jpg" alt="レタッチツール：左に画像、その上に7つのツールのバー、右に設定があります" loading="lazy"><figcaption>レタッチツール：左に画像、その上に7つのツールのバー、右に設定があります</figcaption></figure>
+<p class="tip">💡 画像の後ろにある灰色の市松もようは、画像の一部ではありません。<strong>透明</strong>なところを表しています。ゲームの中では、そこに背景が見えます。</p>
+<h2 id="ouvrir">1. 画像を開く</h2>
+<p>開き方は3つあります。やりやすいものを選んでください。</p>
+<div class="method"><ul><li><strong>シーンから</strong>：自分の画像を表示しているオブジェクトをタッチし、オブジェクトの設定ウィンドウで、名前の下にある<strong>筆のアイコン</strong>をタッチします。</li><li><strong>Assetsから</strong>：<strong>画像</strong>フォルダーを開き、画像をタッチして、<strong>編集</strong>をタッチします。</li><li><strong>ツールメニューから</strong>：<strong>レタッチ...</strong>をタッチします。画像のオブジェクトが選ばれていないときは、小さな画像の一覧が出ます。レタッチしたい画像をタッチしてください。</li></ul></div>
+<p>ツールを閉じずにほかの画像に切りかえるには、右上の<strong>画像...</strong>をタッチします。</p>
+<p class="tip attention">⚠️ レタッチできるのは<strong>自分のプロジェクトの</strong>画像（自分で読み込んだもの）です。とても大きい画像は、1辺2048ピクセルまで小さくなります。</p>
+<h2 id="zoom">2. 動かす、拡大する</h2>
+<div class="method"><ul><li><strong>指2本</strong>を広げたり、つまんだりすると、拡大と縮小ができます。どのツールのときでも使えます。</li><li><strong>手</strong>ツール：指1本で画像を動かします。何も描かれません。安心して見て回りたいときに便利です。</li><li>枠のボタン（2つの矢印の右）：<strong>画像全体</strong>をもう一度表示します。</li></ul></div>
+<figure class="capture"><img src="../img/retouche_3.jpg" alt="大きく拡大すると、画像のピクセルが1つずつ見えます。ふちをきれいにするのにぴったりです" loading="lazy"><figcaption>大きく拡大すると、画像のピクセルが1つずつ見えます。ふちをきれいにするのにぴったりです</figcaption></figure>
+<p class="tip">💡 ツールバーがじゃまですか？左にある<strong>3本線のつまみ</strong>をつかんで、別の場所に置きましょう。</p>
+<h2 id="outils">3. 7つのツール</h2>
+<div class="method"><ul><li><strong>手</strong>：画像を動かします。</li><li><strong>ブラシ</strong>：選んだ色で塗ります。</li><li><strong>消しゴム</strong>：消します。消したところは透明になります。</li><li><strong>スポイト</strong>：画像をタッチすると、<strong>その色を取ります</strong>。そのあと、前のツールに自動でもどります。</li><li><strong>バケツ</strong>：タッチしたところが、色でぬりつぶされます。</li><li><strong>背景</strong>：背景をタッチすると、<strong>透明</strong>になります。白い背景を消すなら、このツールです。</li><li><strong>選択</strong>：指をすべらせて枠を描き、<strong>切り抜き</strong>（枠の中だけを残す）、<strong>消す</strong>、<strong>塗りつぶし</strong>のどれかをタッチします。<strong>すべて</strong>は画像全体を選びます。</li></ul></div>
+<p>右側の、上のボタンの下にある<strong>ツール</strong>のページには、選んだツールに必要な設定だけが出ます。</p>
+<div class="method"><ul><li><strong>色</strong>：用意された16色、または <code>#F5D94A</code> のようなコード。レタッチでいちばんかんたんなのは<strong>スポイト</strong>で、欠点のすぐとなりの色を取れます。</li><li><strong>サイズ</strong>：1ピクセル（細かいところ）から200ピクセル（広いところ）まで。<strong>−</strong>と<strong>+</strong>のボタンで、少しずつ大きさを変えられます。</li><li><strong>不透明度</strong>：100にすると、線が下をすべてかくします。小さくすると、下にあるものがすけて見えます。</li><li><strong>くっきり</strong> / <strong>ぼかし</strong>：ボタンをタッチして切りかえます。ドット絵にはくっきり、なめらかな絵にはやわらかいふちが合います。</li><li><strong>許容値</strong>（バケツと背景で使います）：0にすると、まったく同じ色だけが対象になります。大きくすると、近い色も対象になります。背景が1色でないときは、大きくしましょう。</li><li><strong>触れた範囲</strong> / <strong>画像全体</strong>：タッチしたところだけをぬりつぶすか、その色のところを全部まとめてぬりつぶすかを選びます。</li></ul></div>
+<h2 id="image">4. 画像全体を変える</h2>
+<p><strong>画像</strong>（<strong>ツール</strong>のとなり）をタッチすると、画像全体にかかる設定が出ます。</p>
+<figure class="capture"><img src="../img/retouche_2.jpg" alt="画像のページ" loading="lazy"><figcaption>画像のページ</figcaption></figure>
+<div class="method"><ul><li><strong>反転</strong>：画像を左右に反転します。<strong>上下逆さま</strong>：上下に反転します。</li><li><strong>回転する</strong>：4分の1回転させます。</li><li><strong>余白を削除</strong>：まわりの透明な空きを取りのぞきます。オブジェクトが絵の本当の大きさになり、当たり判定も正確になります。</li><li><strong>明るさ</strong>、<strong>コントラスト</strong>、<strong>彩度</strong>：スライダーを動かすと、結果がすぐに見えます。<strong>決定</strong>でそのまま残し、<strong>リセット</strong>で元にもどします。</li></ul></div>
+<h2 id="annuler">5. 失敗しても大丈夫</h2>
+<p><strong>左向きの矢印</strong>で最後の操作を取り消し、<strong>右向きの矢印</strong>でやり直します。30回前の操作までもどれます。</p>
+<p class="tip">💡 <strong>保存</strong>をタッチするまでは、元の画像は変わりません。</p>
+<h2 id="enregistrer">6. 保存する、コピーを作る</h2>
+<div class="method"><ul><li><strong>保存</strong>は画像を<strong>置きかえます</strong>。その画像を表示しているゲームのオブジェクトは、すべてすぐに変わります。</li><li><strong>コピー</strong>は、となりに<strong>新しい画像</strong>を作り（名前の最後に「コピー」がつきます）、元の画像はそのまま残します。別バージョンを作るのに便利です。たとえば、同じキャラクターにちがうTシャツを着せられます。</li></ul></div>
+<p>画像の名前のとなりにある小さな星（*）は、まだ保存していない変更があるしるしです。そのときに閉じようとすると、バツ印をもう一度タッチするように求められます。</p>
+<p class="tip attention">⚠️ <strong>保存</strong>は、ツールを閉じたあとは取り消せません。迷ったら、先に<strong>コピー</strong>を作りましょう。</p>
+<h2 id="exemples">よくある3つのレタッチ</h2>
+<div class="method"><ol><li><strong>白い背景を消す</strong>：<strong>背景</strong>ツールで白いところをタッチします。うすい色のふちが残ったら、<strong>許容値</strong>を少し大きくしてやり直すか、拡大して<strong>消しゴム</strong>で仕上げます。</li><li><strong>よけいな線を消す</strong>：指2本で拡大し、<strong>スポイト</strong>でとなりの色を取り、小さいサイズの<strong>ブラシ</strong>で塗ります。ふちの上では、かわりに<strong>消しゴム</strong>を使いましょう。</li><li><strong>画像の中でキャラクターが小さすぎる</strong>：<strong>画像</strong>のページで<strong>余白を削除</strong>をタッチし、<strong>保存</strong>をタッチします。</li></ol></div>
+<h2 id="plus">さらに先へ</h2>
+<p>画像はきれいになりましたか？<a href="animation.html">アニメーションツール</a>で動かしたり、顔を<a href="portrait.html">動くポートレート</a>にしたりしてみましょう。</p>
+</main>
+<footer>YopD · レタッチツール</footer>
+</body>
+</html>
