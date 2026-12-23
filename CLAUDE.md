@@ -211,6 +211,13 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 : MODULES DE YOPD (essai 240) : `yopd/modules.json` + `yopd/module_<id>.png` = la liste de l'onglet « Modules » de YopD (Bruitages, Effets
   spéciaux, Emojis), fabriqués par `python3 outils/generer_modules_yopd.py` à partir de `packs/` (13 langues ; relancé par le robot des packs). NE PAS
   supprimer ces 3 packs. Suite du chantier : `PROJET_MODULES_YOPD.md`.
+  23/12/2026 : PAGE « JE VEUX FAIRE… » (demande de l'utilisateur : chercher ce qu'on veut faire -> tutoriels, exemples, nœuds) : `yopd/recherche.html` (fr) et
+  `yopd/en/recherche.html`, bouton « 🔍 Chercher » dans la barre YopD et carte sur l'accueil YopD (fr / en seulement : LANGUES_RECHERCHE de generer_yopd.py ; les 11
+  autres langues APRÈS l'accord de l'utilisateur). `python3 outils/generer_recherche_yopd.py [clone de YopD]` (lancé aussi par generer_yopd.py) OUVRE CHAQUE ZIP de
+  projets.json et y lit les nœuds, objets et comportements : NOUVEAU PROJET EN LIGNE (ou nouvelle version) = RELANCER CE SCRIPT. Dossier `outils/recherche_yopd/` :
+  `idees.py` (91 idées : titre + MOTS PROCHES par langue + nœuds ; une demande non trouvée vue sur Discord = ajouter ses mots ici), `textes.py`, `recherche.js`
+  (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :
+  `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. Pas encore de bouton dans YopD.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
