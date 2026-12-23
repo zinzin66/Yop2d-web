@@ -309,6 +309,10 @@ I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},
   noeuds=['Jouer une musique', 'Volume général'], projets=['color'])
+I('creer_musique', 'sons', '🎹', {
+    'fr': ("Créer ma propre musique", "créer composer inventer musique mélodie instrument piano guitare violon batterie notes accords rythme outil"),
+    'en': ("Make my own music", "create compose invent music melody instrument piano guitar violin drums notes chords rhythm tool")},
+  noeuds=['Jouer une musique'], outils=['Musique...'], guides=['musique'])
 I('video', 'sons', '📺', {
     'fr': ("Montrer une vidéo", "vidéo film cinématique intro mp4 clip"),
     'en': ("Show a video", "video movie cutscene cinematic intro mp4 clip")},
