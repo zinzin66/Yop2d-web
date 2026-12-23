@@ -23,3 +23,8 @@ Ajouter un projet : déposer le zip ici et ajouter son entrée dans `projets.jso
 Dans le dépôt de YopD : `YOPD_MOTS="photos photo1=3 gestes=0 fenetre=1920x1200" python3 outils_essai/controle/robot.py <programme> <sortie> --enligne <dossier des zips>
 --seulement en_ligne_`, puis, pour chaque `<sortie>/cas/en_ligne_<id>-<version>/jeu1.png` : garder le rectangle (0, 100, 1920, 1180)
 (le jeu en 16/9 sous la barre de l'éditeur) et le réduire à 640 x 360 (`<id>-<version>-hd.png`).
+
+## Modules
+
+`modules.json` et `module_<id>.png` : la liste de l'onglet « Modules » de YopD (à partir de l'essai 240). Ne pas les modifier à la main :
+`python3 outils/generer_modules_yopd.py` les fabrique à partir des packs du site (`packs/`).

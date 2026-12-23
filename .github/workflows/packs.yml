@@ -9,6 +9,7 @@ on:
     paths:
       - 'packs/*/**'
       - 'outils/generer_packs.py'
+      - 'outils/generer_modules_yopd.py'
   workflow_dispatch:
 
 permissions:
@@ -29,12 +30,14 @@ jobs:
       - name: Pillow
         run: pip install pillow
       - name: Fabriquer les packs
-        run: python3 outils/generer_packs.py
+        run: |
+          python3 outils/generer_packs.py
+          python3 outils/generer_modules_yopd.py   # la liste des modules de YopD (yopd/modules.json) suit les packs
       - name: Enregistrer
         run: |
           git config user.name "yop2d-packs[bot]"
           git config user.email "packs@users.noreply.github.com"
-          git add -A packs
+          git add -A packs yopd/modules.json yopd/module_*.png
           if git diff --cached --quiet; then echo "Rien à changer"; exit 0; fi
           git commit -m "Packs refabriqués"
           git push
