@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جلوه‌های ذره‌ای خودتان را بسازید | YopD</title>
+<meta name="description" content="با ابزار ذرات YopD جلوه‌های خودتان را بدون نوشتن هیچ چیزی می‌سازید: از یک الگو شروع کنید (آتش، دود، برف، انفجار…)، با لغزنده‌ها تنظیمش کنید و همان لحظه نتیجه را ببینید، بعد آن را در صحنه بگذارید یا با یک گره اجرا کنید. در 2D و 3D.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<meta property="og:title" content="جلوه‌های ذره‌ای خودتان را بسازید | YopD">
+<meta property="og:description" content="با ابزار ذرات YopD جلوه‌های خودتان را بدون نوشتن هیچ چیزی می‌سازید: از یک الگو شروع کنید (آتش، دود، برف، انفجار…)، با لغزنده‌ها تنظیمش کنید و همان لحظه نتیجه را ببینید، بعد آن را در صحنه بگذارید یا با یک گره اجرا کنید. در 2D و 3D.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/particules.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/particules.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/particules.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/particules.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/particules.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/particules.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/particules.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../fa/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>راهنما ▾</summary><div class="liste">
+<a href="scripts.html">اسکریپت‌ها در YopD</a>
+<a href="noeud-script.html">ساختن گره با اسکریپت</a>
+<a href="novel.html">حالت Novel</a>
+<a href="portrait.html">پرتره متحرک</a>
+<a href="langue.html">انتخاب زبان</a>
+<a href="particules.html" class="ici" aria-current="page">جلوه‌های ذره‌ای</a>
+</div></details>
+<a class="chercher" href="../../fa/recherche.html">🔍 جستجو</a>
+<a class="retour" href="../../../fa/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>جلوه‌های ذره‌ای خودتان را بسازید</h1>
+<p>راهنما · آتش، برف، جرقه، جادو… در 2D و 3D</p>
+<p class="langues" dir="ltr"><a href="../particules.html" hreflang="fr">Français</a> · <a href="../en/particules.html" hreflang="en">English</a> · <a href="../es/particules.html" hreflang="es">Español</a> · <a href="../de/particules.html" hreflang="de">Deutsch</a> · <a href="../it/particules.html" hreflang="it">Italiano</a> · <a href="../pt/particules.html" hreflang="pt">Português</a> · <a href="../ru/particules.html" hreflang="ru">Русский</a> · <a href="../id/particules.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/particules.html" hreflang="tr">Türkçe</a> · <a href="../zh/particules.html" hreflang="zh">中文</a> · <a href="../ja/particules.html" hreflang="ja">日本語</a> · <a href="../ar/particules.html" hreflang="ar">العربية</a> · <strong>فارسی</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ برای YopD، از نسخه آزمایشی 246 به بعد (این ابزار از نسخه آزمایشی 235 وجود دارد و 3D از نسخه آزمایشی 243). تصویرها به زبان فرانسوی هستند.</p>
+<h2 id="quoi">ذرات چیست؟</h2>
+<p>جلوه ذره‌ای یعنی <strong>یک تصویر کوچک که ده‌ها بار تکرار می‌شود</strong>، حرکت می‌کند، بزرگ می‌شود، رنگ عوض می‌کند و بعد ناپدید می‌شود. با تصویر شعله‌ای که بالا می‌رود، آتش دارید. با دانه برفی که پایین می‌آید، برف. با ستاره‌ای که به همه طرف می‌پرد، یک درخشش جادویی.</p>
+<p>در YopD جلوه‌هایتان را در یک ابزار جدا می‌سازید، <strong>بدون نوشتن هیچ چیزی</strong>: لغزنده‌ها را جابه‌جا می‌کنید و نتیجه را فوری می‌بینید.</p>
+<h2 id="ouvrir">1. باز کردن ابزار</h2>
+<div class="method"><ol><li>یک پروژه را باز کنید، بعد در نوار بالا <strong>ابزارها</strong> را لمس کنید.</li><li><strong>ذرات...</strong> را لمس کنید: پنجره <strong>ذرات</strong> باز می‌شود.</li></ol></div>
+<figure class="capture"><img src="../img/particules_1.jpg" alt="پنجره ذرات: الگوها در چپ، پیش‌نمایش در وسط، تنظیم‌ها در راست" loading="lazy"><figcaption>پنجره ذرات: الگوها در چپ، پیش‌نمایش در وسط، تنظیم‌ها در راست</figcaption></figure>
+<div class="method"><ul><li><strong>در چپ</strong>، <strong>الگوها</strong> و زیر آن <strong>جلوه‌های من</strong> (جلوه‌هایی که قبلاً ذخیره کرده‌اید).</li><li><strong>در وسط</strong>، <strong>پیش‌نمایش زنده</strong>: جلوه شما جلوی چشمتان زنده است.</li><li><strong>در راست</strong>، تنظیم‌ها در دو صفحه: <strong>حرکت</strong> و <strong>ظاهر</strong>.</li></ul></div>
+<p class="tip">💡 روی گوشی‌ای که ایستاده نگه داشته‌اید، همین بخش‌ها زیر هم چیده می‌شوند: پیش‌نمایش در بالا، الگوها و تنظیم‌ها در پایین.</p>
+<h2 id="modeles">2. شروع از یک الگو</h2>
+<p><strong>12 الگو</strong> وجود دارد. هر دکمه جلوه‌اش را <strong>کوچک و در حال حرکت</strong> نشان می‌دهد: قبل از لمس می‌بینید چه چیزی را انتخاب می‌کنید.</p>
+<div class="method"><ul><li>جلوه‌هایی <strong>که ادامه دارند</strong>: آتش، دود، جرقه‌ها، جادو، برف، حباب‌ها، باران، قلب‌ها.</li><li>جلوه‌هایی <strong>که یک‌باره پخش می‌شوند</strong>: انفجار، کاغذ رنگی، گرد و غبار، ستاره‌ها.</li></ul></div>
+<p>یک الگو را لمس کنید: پیش‌نمایش فوری آن را نشان می‌دهد. می‌توانید همان‌طور نگهش دارید یا همه چیزش را عوض کنید.</p>
+<h2 id="mouvement">3. تنظیم حرکت</h2>
+<p>در صفحه <strong>حرکت</strong>، هر سطر یک لغزنده و دو دکمه <strong>–</strong> و <strong>+</strong> برای تنظیم دقیق دارد:</p>
+<div class="method"><ul><li><strong>میزان</strong>: ذره‌های کم یا زیاد.</li><li><strong>سرعت</strong>: آرام راه می‌افتند یا خیلی تند.</li><li><strong>جهت</strong>: به بالا، پایین، چپ، راست…</li><li><strong>پخش</strong>: یک فواره باریک، یک بادبزن، یا همه طرف (360°).</li><li><strong>طول عمر</strong>: هر ذره چه مدت دیده می‌شود.</li><li><strong>وزن</strong>: ذره‌ها پایین می‌افتند (مثل جرقه) یا بالا می‌روند (مثل دود).</li><li><strong>ناحیهٔ آغاز</strong>: همه در یک نقطه به وجود می‌آیند، یا در یک محدوده پهن (مثلاً برای بارانی که همه صفحه را می‌گیرد).</li></ul></div>
+<p class="tip">💡 زیر پیش‌نمایش: <strong>بی‌وقفه</strong> جلوه‌ای را نشان می‌دهد که ادامه دارد، <strong>یک فوران</strong> یک پخش یک‌باره را نشان می‌دهد، <strong>دوباره</strong> آن را دوباره پخش می‌کند و <strong>زمینه</strong> زمینه را عوض می‌کند تا جلوه روشن یا تیره را خوب ببینید.</p>
+<h2 id="apparence">4. تنظیم ظاهر</h2>
+<figure class="capture"><img src="../img/particules_2.jpg" alt="صفحه ظاهر: تصویر، اندازه‌ها، میزان پیدایی، رنگ‌ها" loading="lazy"><figcaption>صفحه ظاهر: تصویر، اندازه‌ها، میزان پیدایی، رنگ‌ها</figcaption></figure>
+<div class="method"><ul><li><strong>انتخاب تصویر...</strong>: تصویری که تکرار می‌شود (مرحله بعد را ببینید).</li><li><strong>اندازهٔ آغاز</strong> و <strong>اندازهٔ پایان</strong>: شعله بزرگ به وجود می‌آید و کوچک تمام می‌شود؛ دود برعکس است.</li><li><strong>شفافیت</strong>: ذره‌هایی که خوب دیده می‌شوند، یا تقریباً شفاف هستند.</li><li><strong>رنگ آغاز</strong> و <strong>رنگ پایان</strong>: هر ذره در طول عمرش از رنگ اول به رنگ دوم می‌رسد (برای آتش، زرد و بعد قرمز).</li><li><strong>درخشان</strong>: ذره‌ها روی هم جمع می‌شوند و می‌درخشند؛ برای آتش و جادو عالی است. برای دود یا گرد و خاک خاموشش کنید.</li><li><strong>می‌چرخد</strong>: هر ذره دور خودش می‌چرخد.</li><li><strong>رنگ‌های تصادفی</strong>: هر ذره رنگ متفاوتی می‌گیرد، مثل کاغذ رنگی جشن.</li></ul></div>
+<h2 id="image">5. انتخاب تصویر ذره</h2>
+<p><strong>انتخاب تصویر...</strong> را لمس کنید. یک منو در بالاترین قسمت می‌گوید تصویرهای نمایش داده‌شده از کجا می‌آیند:</p>
+<div class="method"><ul><li><strong>تصاویر همراه YopD (استفادهٔ آزاد)</strong>: چند شکل ساده و 34 تصویر که از قبل در YopD هستند.</li><li><strong>یک موضوع از یک ماژول نصب‌شده</strong>: مثلاً ماژول <strong>ذرات</strong> (50 تصویر: برگ، دانه برف، قطره، ستاره، برق نور، قلب، نت…)، که در چهار موضوع مرتب شده‌اند.</li><li><strong>تصویرهای بیشتر (ماژول‌ها)...</strong>: شما را به زبانه <strong>ماژول‌ها</strong> در صفحه اصلی می‌برد تا تصویرهای بیشتری نصب کنید. اول جلوه‌تان را ذخیره کنید.</li></ul></div>
+<figure class="capture"><img src="../img/particules_3.jpg" alt="انتخاب تصویر: اینجا موضوع «نور» از ماژول «ذرات»" loading="lazy"><figcaption>انتخاب تصویر: اینجا موضوع «نور» از ماژول «ذرات»</figcaption></figure>
+<p>در پایین‌ترین قسمت، <strong>تصاویر من</strong> تصویرهای پروژه شما را نشان می‌دهد و <strong>درون‌ریزی...</strong> یک تصویر از دستگاهتان می‌آورد.</p>
+<p class="tip">💡 تصویرهای سفید از همه راحت‌ترند: دقیقاً همان رنگی را می‌گیرند که انتخاب می‌کنید. تصویری که از قبل رنگی است رنگ‌هایش را نگه می‌دارد و با رنگ‌های جلوه ترکیب می‌شود.</p>
+<p>تصویر انتخاب‌شده <strong>داخل جلوه شما کپی می‌شود</strong>: بعد از آن می‌توانید ماژول یا تصویر پروژه را پاک کنید و جلوه همچنان کار می‌کند.</p>
+<h2 id="enregistrer">6. ذخیره و گذاشتن در صحنه</h2>
+<div class="method"><ol><li>در کادر بالا سمت چپ یک نام بنویسید (مثلاً «آتش اردو»).</li><li><strong>ذخیره</strong> را لمس کنید: جلوه در <strong>جلوه‌های من</strong> دیده می‌شود.</li><li><strong>قرار دادن در صحنه</strong> را لمس کنید: یک شیء <strong>ذرات</strong> که جلوه شما را دارد به صحنه اضافه می‌شود. آن را هر جا دوست دارید ببرید.</li></ol></div>
+<p><strong>جدید</strong> از یک جلوه تازه شروع می‌کند؛ <strong>حذف</strong> جلوه انتخاب‌شده را از فهرست برمی‌دارد (باید دو بار لمس کنید تا اشتباهی پیش نیاید).</p>
+<p>بعداً، برای تغییر جلوه‌ای که در صحنه گذاشته‌اید: شیء را در صحنه لمس کنید، بعد در بازرس، سطر <strong>جلوه</strong> اجازه می‌دهد جلوه دیگری انتخاب کنید و <strong>تنظیم این جلوه...</strong> ابزار را دوباره روی همان جلوه باز می‌کند. بعد از <strong>ذخیره</strong>، شیء درون صحنه تنظیم‌های جدید را می‌گیرد.</p>
+<h2 id="noeuds">7. اجرای جلوه با گره‌ها</h2>
+<p>شیئی که در صحنه گذاشته شده همیشه جلوه‌اش را پخش می‌کند. برای جلوه‌ای که <strong>در یک لحظه مشخص</strong> اتفاق بیفتد، از دو گره استفاده کنید. جلوه‌های شما در فهرست آن‌ها، کنار جلوه‌های خود YopD، دیده می‌شوند.</p>
+<div class="method"><ul><li><strong>ذرات</strong>: یک جلوه ادامه‌دار را روی یک شیء روشن می‌کند (مشعلی که آتش می‌گیرد، موتور یک موشک).</li><li><strong>فوران ذرات</strong>: یک پخش یک‌باره را در جای شیء اجرا می‌کند (انفجار، ستاره‌ها هنگام برداشتن یک سکه).</li></ul></div>
+<p>مثال: ستاره‌ها وقتی قهرمان یک سکه برمی‌دارد.</p>
+<div class="method"><ol><li>در ابزار، الگوی ستاره‌ها را انتخاب کنید، تنظیمش کنید، نامی به آن بدهید و <strong>ذخیره</strong> را لمس کنید.</li><li>گره‌های سکه را باز کنید.</li><li>بعد از رویدادی که با برخورد قهرمان به سکه اجرا می‌شود، گره <strong>فوران ذرات</strong> را اضافه کنید.</li><li>در تنظیم‌های گره، جلوه‌تان را از فهرست انتخاب کنید.</li></ol></div>
+<p class="tip">💡 جلوه یک‌باره (انفجار، کاغذ رنگی، گرد و غبار، ستاره‌ها) با <strong>فوران ذرات</strong> جور است. جلوه ادامه‌دار (آتش، برف، باران…) با خود شیء یا گره <strong>ذرات</strong> جور است.</p>
+<h2 id="trois-d">8. در 3D چطور؟</h2>
+<p><strong>همان ابزار</strong> است. وقتی صحنه شما 3D باشد، پیش‌نمایش هم 3D است: انگشتتان را روی آن بکشید تا <strong>دور جلوه بچرخید</strong>.</p>
+<figure class="capture"><img src="../img/particules_4.jpg" alt="همان ابزار در یک صحنه 3D: با انگشت دور جلوه می‌چرخید" loading="lazy"><figcaption>همان ابزار در یک صحنه 3D: با انگشت دور جلوه می‌چرخید</figcaption></figure>
+<p>دو تنظیم به صفحه <strong>حرکت</strong> اضافه می‌شود:</p>
+<div class="method"><ul><li><strong>جلو / عقب</strong>: ذره‌ها به جلو یا عقب هم می‌روند، نه فقط به کناره‌ها و بالا.</li><li>شکل محدوده شروع: <strong>ناحیهٔ شروع: دیسکی روی زمین</strong> (برای باران یا برفی که روی زمین می‌بارد) یا <strong>ناحیهٔ شروع: یک کره</strong> (برای انفجار).</li></ul></div>
+<p>جلوه ذخیره‌شده <strong>در هر دو دنیا</strong> کار می‌کند: می‌توانید آن را هم در صحنه 2D و هم در صحنه 3D بگذارید.</p>
+<h2 id="conseils">چند نکته</h2>
+<div class="method"><ul><li><strong>سبک نگهش دارید.</strong> روی یک گوشی کوچک، ذره‌های خیلی زیاد در یک لحظه بازی را کند می‌کنند. اول <strong>میزان</strong> را کم کنید، بعد <strong>طول عمر</strong> را: بیشتر وقت‌ها تفاوتش دیده نمی‌شود.</li><li><strong>یک آتش خوب</strong>: درخشان روشن، در شروع زرد، در پایان قرمز، در شروع بزرگ، در پایان کوچک.</li><li><strong>یک دود خوب</strong>: درخشان خاموش، خاکستری، در شروع کوچک، در پایان بزرگ، پیدایی کم.</li><li><strong>باران و برف</strong>: یک ناحیهٔ آغاز بزرگ، جهت رو به پایین، و جلوه را بالای صفحه بگذارید.</li></ul></div>
+<h2 id="plus">برای ادامه</h2>
+<p>جلوه‌های شما می‌توانند یک داستان را هم زیباتر کنند: <a href="novel.html">حالت Novel</a> را بخوانید. و برای جان دادن به یک شخصیت: <a href="portrait.html">پرتره متحرک</a>.</p>
+</main>
+<footer>YopD · جلوه‌های ذره‌ای خودتان را بسازید</footer>
+</body>
+</html>

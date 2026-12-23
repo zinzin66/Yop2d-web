@@ -219,6 +219,14 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   `idees.py` (91 idées : titre + MOTS PROCHES par langue + nœuds ; une demande non trouvée vue sur Discord = ajouter ses mots ici), `textes.py`, `recherche.js`
   (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :
   `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. Pas encore de bouton dans YopD.
+  23/12/2026 (soir) : 5e MODULE « particules » (50 images de particules DESSINÉES par `python3 outils/creer_module_particules_yopd.py`, blanches, 128 x 128,
+  4 thèmes Nature / Lumière / Formes / Fête, CC0 ; zip `yopd/modules/particules-<empreinte>.zip`, vignette `yopd/module_particules.png`, essai_min 240) :
+  entrée « zip » dans MODULES de generer_modules_yopd.py avec la clé `themes13` (noms des thèmes en 13 langues, PAS RELUS). Lancer creer_module… PUIS
+  generer_modules_yopd.py. À partir de l'essai 246, l'outil « Particules » de YopD propose ces thèmes dans son choix d'image. (Les packs Kenney n'ont pas pu
+  être téléchargés par le robot : images dessinées à la place.)
+  6e AIDE « Créer ses effets de particules » (`particules`, `outils/guide_particules_yopd/`, 13 langues, 11 traduites par des assistants, PAS RELUES ;
+  captures `yopd/guides/img/particules_1..4.jpg` du robot de YopD, essai 246, tablette) : modèles à vignettes animées, pages Mouvement / Apparence, choix de
+  l'image (fournies, thèmes des modules, Mes images), Enregistrer / Poser dans la scène, nœuds Particules et Salve de particules, la 3D. Sitemap fait.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

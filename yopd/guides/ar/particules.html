@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اصنع مؤثرات الجسيمات الخاصة بك | YopD</title>
+<meta name="description" content="بأداة الجسيمات في YopD تصنع مؤثراتك بنفسك دون كتابة أي شيء: ابدأ من نموذج (نار، دخان، ثلج، انفجار…)، واضبطه بالمنزلقات وأنت ترى النتيجة مباشرة، ثم ضعه في المشهد أو شغّله بعقدة. في 2D وفي 3D.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<meta property="og:title" content="اصنع مؤثرات الجسيمات الخاصة بك | YopD">
+<meta property="og:description" content="بأداة الجسيمات في YopD تصنع مؤثراتك بنفسك دون كتابة أي شيء: ابدأ من نموذج (نار، دخان، ثلج، انفجار…)، واضبطه بالمنزلقات وأنت ترى النتيجة مباشرة، ثم ضعه في المشهد أو شغّله بعقدة. في 2D وفي 3D.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/particules.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/particules.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/particules.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/particules.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/particules.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/particules.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/particules.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="scripts.html">السكربتات في YopD</a>
+<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="langue.html">اختيار اللغة</a>
+<a href="particules.html" class="ici" aria-current="page">مؤثرات الجسيمات</a>
+</div></details>
+<a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>اصنع مؤثرات الجسيمات الخاصة بك</h1>
+<p>دليل · نار، ثلج، شرر، سحر… في 2D وفي 3D</p>
+<p class="langues" dir="ltr"><a href="../particules.html" hreflang="fr">Français</a> · <a href="../en/particules.html" hreflang="en">English</a> · <a href="../es/particules.html" hreflang="es">Español</a> · <a href="../de/particules.html" hreflang="de">Deutsch</a> · <a href="../it/particules.html" hreflang="it">Italiano</a> · <a href="../pt/particules.html" hreflang="pt">Português</a> · <a href="../ru/particules.html" hreflang="ru">Русский</a> · <a href="../id/particules.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/particules.html" hreflang="tr">Türkçe</a> · <a href="../zh/particules.html" hreflang="zh">中文</a> · <a href="../ja/particules.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/particules.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لتطبيق YopD، ابتداءً من النسخة التجريبية 246 (الأداة موجودة منذ النسخة التجريبية 235، و3D منذ النسخة التجريبية 243). الصور بالفرنسية.</p>
+<h2 id="quoi">ما هي الجسيمات؟</h2>
+<p>مؤثر الجسيمات هو <strong>صورة صغيرة واحدة تتكرر عشرات المرات</strong>، تتحرك وتكبر ويتغير لونها ثم تختفي. بصورة لهب يصعد تحصل على نار. وبندفة ثلج تسقط تحصل على ثلج. وبنجمة تطير في كل الاتجاهات تحصل على وميض سحري.</p>
+<p>في YopD تصنع مؤثراتك في أداة خاصة، <strong>دون كتابة أي شيء</strong>: تحرّك المنزلقات وترى النتيجة فورًا.</p>
+<h2 id="ouvrir">1. فتح الأداة</h2>
+<div class="method"><ol><li>افتح مشروعًا، ثم المس <strong>أدوات</strong> في الشريط العلوي.</li><li>المس <strong>جسيمات...</strong>: تنفتح نافذة <strong>جسيمات</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/particules_1.jpg" alt="نافذة جسيمات: النماذج على اليسار، والمعاينة في الوسط، والإعدادات على اليمين" loading="lazy"><figcaption>نافذة جسيمات: النماذج على اليسار، والمعاينة في الوسط، والإعدادات على اليمين</figcaption></figure>
+<div class="method"><ul><li><strong>على اليسار</strong>، <strong>نماذج</strong> وتحتها <strong>تأثيراتي</strong> (المؤثرات التي حفظتها من قبل).</li><li><strong>في الوسط</strong>، <strong>معاينة مباشرة</strong>: مؤثرك حيّ أمام عينيك.</li><li><strong>على اليمين</strong>، الإعدادات في صفحتين: <strong>حركة</strong> و<strong>المظهر</strong>.</li></ul></div>
+<p class="tip">💡 على هاتف تمسكه واقفًا، تجد الأجزاء نفسها مرتبة واحدًا تحت الآخر: المعاينة في الأعلى، والنماذج والإعدادات تحتها.</p>
+<h2 id="modeles">2. البدء من نموذج</h2>
+<p>هناك <strong>12 نموذجًا</strong>. كل زر يعرض مؤثره <strong>مصغّرًا وهو يتحرك</strong>: ترى ما تختاره قبل أن تلمسه.</p>
+<div class="method"><ul><li>مؤثرات <strong>تستمر</strong>: نار، دخان، شرارات، سحر، ثلج، فقاعات، مطر، القلوب.</li><li>مؤثرات <strong>في دفعة واحدة</strong>: انفجار، قصاصات ملونة، غبار، نجوم.</li></ul></div>
+<p>المس نموذجًا: تعرضه المعاينة حالًا. يمكنك أن تتركه كما هو أو أن تغيّره كله.</p>
+<h2 id="mouvement">3. ضبط الحركة</h2>
+<p>في صفحة <strong>حركة</strong>، لكل سطر منزلق وزران، <strong>–</strong> و<strong>+</strong>، للضبط الدقيق:</p>
+<div class="method"><ul><li><strong>الكمية</strong>: جسيمات قليلة أو كثيرة.</li><li><strong>السرعة</strong>: تنطلق بهدوء أو بسرعة كبيرة.</li><li><strong>الاتجاه</strong>: إلى الأعلى، إلى الأسفل، إلى اليسار، إلى اليمين…</li><li><strong>الانتشار</strong>: خيط مضموم، أو مروحة، أو كل الاتجاهات (360°).</li><li><strong>مدة البقاء</strong>: كم من الوقت يبقى الجسيم ظاهرًا.</li><li><strong>الوزن</strong>: الجسيمات تسقط (مثل الشرر) أو تصعد (مثل الدخان).</li><li><strong>منطقة البداية</strong>: تولد كلها في النقطة نفسها، أو على مساحة واسعة (لمطر يغطي الشاشة كلها مثلًا).</li></ul></div>
+<p class="tip">💡 تحت المعاينة: <strong>بلا توقف</strong> يعرض مؤثرًا يستمر، و<strong>دفعة واحدة</strong> يعرض دفعة واحدة، و<strong>إعادة</strong> يعيد تشغيله، و<strong>الخلفية</strong> يغيّر الخلفية لترى جيدًا المؤثر الفاتح أو الداكن.</p>
+<h2 id="apparence">4. ضبط المظهر</h2>
+<figure class="capture"><img src="../img/particules_2.jpg" alt="صفحة المظهر: الصورة، والأحجام، والعتامة، والألوان" loading="lazy"><figcaption>صفحة المظهر: الصورة، والأحجام، والعتامة، والألوان</figcaption></figure>
+<div class="method"><ul><li><strong>اختيار صورة...</strong>: الصورة التي تتكرر (انظر الخطوة التالية).</li><li><strong>الحجم في البداية</strong> و<strong>الحجم في النهاية</strong>: اللهب يولد كبيرًا وينتهي صغيرًا؛ والدخان بالعكس.</li><li><strong>الشفافية</strong>: جسيمات واضحة جدًا، أو شبه شفافة.</li><li><strong>اللون في البداية</strong> و<strong>اللون في النهاية</strong>: كل جسيم ينتقل من اللون الأول إلى الثاني خلال حياته (أصفر ثم أحمر للنار).</li><li><strong>مضيء</strong>: الجسيمات تتراكم وتلمع، وهذا ممتاز للنار والسحر. أوقفه للدخان أو الغبار.</li><li><strong>يدور</strong>: كل جسيم يدور حول نفسه.</li><li><strong>ألوان عشوائية</strong>: كل جسيم يأخذ لونًا مختلفًا، مثل قصاصات الورق الملونة.</li></ul></div>
+<h2 id="image">5. اختيار صورة الجسيم</h2>
+<p>المس <strong>اختيار صورة...</strong>. قائمة في أعلى النافذة تبيّن من أين تأتي الصور المعروضة:</p>
+<div class="method"><ul><li><strong>صور مرفقة مع YopD (حرة الاستخدام)</strong>: بعض الأشكال البسيطة و34 صورة موجودة أصلًا في YopD.</li><li><strong>موضوع من وحدة مثبّتة</strong>: مثلًا وحدة <strong>الجسيمات</strong> (50 صورة: أوراق، ندف ثلج، قطرات، نجوم، ومضات ضوء، قلوب، نوتات…)، مرتبة في أربعة مواضيع.</li><li><strong>صور أكثر (الوحدات)...</strong>: يأخذك إلى تبويب <strong>الوحدات</strong> في الشاشة الرئيسية لتثبيت المزيد. احفظ مؤثرك أولًا.</li></ul></div>
+<figure class="capture"><img src="../img/particules_3.jpg" alt="اختيار الصورة: هنا موضوع «ضوء» من وحدة «الجسيمات»" loading="lazy"><figcaption>اختيار الصورة: هنا موضوع «ضوء» من وحدة «الجسيمات»</figcaption></figure>
+<p>في أسفل النافذة، <strong>صوري</strong> يعرض صور مشروعك، و<strong>استيراد...</strong> يجلب صورة من جهازك.</p>
+<p class="tip">💡 الصور البيضاء هي الأسهل: تأخذ تمامًا اللون الذي تختاره. أما الصورة الملونة أصلًا فتحتفظ بألوانها ممزوجة بألوان المؤثر.</p>
+<p>الصورة المختارة <strong>تُنسخ داخل مؤثرك</strong>: يمكنك بعدها حذف الوحدة أو صورة المشروع، ويبقى المؤثر يعمل.</p>
+<h2 id="enregistrer">6. الحفظ والوضع في المشهد</h2>
+<div class="method"><ol><li>اكتب اسمًا في الخانة أعلى اليسار (مثلًا «نار المخيم»).</li><li>المس <strong>حفظ</strong>: يظهر المؤثر في <strong>تأثيراتي</strong>.</li><li>المس <strong>وضع في المشهد</strong>: يُضاف إلى المشهد كائن <strong>جسيمات</strong> يحمل مؤثرك. انقله إلى حيث تريد.</li></ol></div>
+<p><strong>جديد</strong> يبدأ من مؤثر جديد فارغ؛ و<strong>حذف</strong> يزيل المؤثر المختار من القائمة (يجب أن تلمسه مرتين، لتجنب الخطأ).</p>
+<p>لاحقًا، لتغيير مؤثر موضوع في المشهد: المس الكائن في المشهد، ثم في المفتّش يتيح لك سطر <strong>تأثير</strong> اختيار مؤثر آخر، و<strong>ضبط هذا التأثير...</strong> يفتح الأداة عليه من جديد. بعد <strong>حفظ</strong> يأخذ الكائن في المشهد الإعدادات الجديدة.</p>
+<h2 id="noeuds">7. تشغيل مؤثر بالعقد</h2>
+<p>الكائن الموضوع في المشهد يشغّل مؤثره طوال الوقت. أما لمؤثر يحدث <strong>في لحظة محددة</strong> فاستعمل عقدتين. تجد مؤثراتك في قائمتهما، بجانب مؤثرات YopD.</p>
+<div class="method"><ul><li><strong>جسيمات</strong>: تشغّل مؤثرًا مستمرًا على كائن (مشعل يشتعل، محرك صاروخ).</li><li><strong>دفعة جسيمات</strong>: تطلق دفعة واحدة في مكان الكائن (انفجار، نجوم عند التقاط قطعة نقود).</li></ul></div>
+<p>مثال: نجوم عندما يلتقط البطل قطعة نقود.</p>
+<div class="method"><ol><li>في الأداة، اختر نموذج نجوم، واضبطه، وأعطه اسمًا، ثم المس <strong>حفظ</strong>.</li><li>افتح عقد قطعة النقود.</li><li>بعد الحدث الذي ينطلق عندما يلمس البطل قطعة النقود، أضف عقدة <strong>دفعة جسيمات</strong>.</li><li>في إعدادات العقدة، اختر مؤثرك من القائمة.</li></ol></div>
+<p class="tip">💡 مؤثر الدفعة الواحدة (انفجار، قصاصات ملونة، غبار، نجوم) يناسبه <strong>دفعة جسيمات</strong>. والمؤثر المستمر (نار، ثلج، مطر…) يناسبه الكائن أو عقدة <strong>جسيمات</strong>.</p>
+<h2 id="trois-d">8. وماذا عن 3D؟</h2>
+<p>إنها <strong>الأداة نفسها</strong>. عندما يكون مشهدك في 3D تكون المعاينة في 3D: اسحب إصبعك عليها <strong>لتدور حول المؤثر</strong>.</p>
+<figure class="capture"><img src="../img/particules_4.jpg" alt="الأداة نفسها في مشهد 3D: تدور حول المؤثر بإصبعك" loading="lazy"><figcaption>الأداة نفسها في مشهد 3D: تدور حول المؤثر بإصبعك</figcaption></figure>
+<p>يضاف إعدادان في صفحة <strong>حركة</strong>:</p>
+<div class="method"><ul><li><strong>أمام / خلف</strong>: الجسيمات تنطلق أيضًا إلى الأمام أو إلى الخلف، لا إلى الجانبين وإلى الأعلى فقط.</li><li>شكل منطقة البداية: <strong>منطقة البداية: قرص على الأرض</strong> (لمطر أو ثلج يسقط على أرض) أو <strong>منطقة البداية: كرة</strong> (لانفجار).</li></ul></div>
+<p>المؤثر المحفوظ يعمل <strong>في العالمين</strong>: يمكنك وضعه في مشهد 2D كما في مشهد 3D.</p>
+<h2 id="conseils">بعض النصائح</h2>
+<div class="method"><ul><li><strong>اجعله خفيفًا.</strong> على هاتف صغير، كثرة الجسيمات في وقت واحد تبطئ اللعبة. خفّض <strong>الكمية</strong> أولًا، ثم <strong>مدة البقاء</strong>: غالبًا لا يُرى الفرق.</li><li><strong>نار جميلة</strong>: مضيء مفعّل، أصفر في البداية، أحمر في النهاية، كبير في البداية، صغير في النهاية.</li><li><strong>دخان جميل</strong>: مضيء متوقف، رمادي، صغير في البداية، كبير في النهاية، عتامة ضعيفة.</li><li><strong>المطر والثلج</strong>: منطقة البداية واسعة، واتجاه إلى الأسفل، وضع المؤثر فوق الشاشة.</li></ul></div>
+<h2 id="plus">للمزيد</h2>
+<p>مؤثراتك تستطيع أيضًا أن تزيّن قصة: اقرأ <a href="novel.html">وضع Novel</a>. ولتبثّ الحياة في شخصية: <a href="portrait.html">الصورة الشخصية المتحركة</a>.</p>
+</main>
+<footer>YopD · اصنع مؤثرات الجسيمات الخاصة بك</footer>
+</body>
+</html>
