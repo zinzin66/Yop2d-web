@@ -242,6 +242,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 (soir) : 8e aide « Créer une animation » (`animation`, `outils/guide_animation_yopd/`, 13 langues ; traduites par Claude, PAS RELUES) pour l'outil
   Animation de YopD (essai 248) : 5 captures `yopd/guides/img/animation_1..5.jpg` prises par Claude avec le projet « Essai animation ». Idées `animation` et `bouger`
   de la page « Je veux faire… » reliées à cette aide. Hors du français, les noms d'animation cités sont « walk » et « jump » (reconnus par YopD).
+  23/12/2026 : 2 AIDES YOPD DE PLUS, captures de l'utilisateur (essai 252) : « Texte » (`texte`, `outils/guide_texte_yopd/`, images texte_1..4.jpg) et « Titres »
+  (`titres`, `outils/guide_titres_yopd/`, images titres_1..5.jpg + texte_1.jpg), 13 langues (traduites par Claude, PAS RELUES), sitemap, recherche : idée « titre »
+  ajoutée, guide relié à l'idée « texte ». PIÈGE expliqué dans l'aide : depuis « En faire un titre... », c'est « Enregistrer » qui change le texte de la scène
+  (« Poser dans la scène » en ajoute un deuxième).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
