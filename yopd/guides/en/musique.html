@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make music for your game | YopD</title>
+<meta name="description" content="In YopD, the Music tool makes the music of your game with no music theory at all: you place ready-made blocks, choose among 34 instruments, or let YopD invent a tune.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/musique.html">
+<meta property="og:title" content="Make music for your game | YopD">
+<meta property="og:description" content="In YopD, the Music tool makes the music of your game with no music theory at all: you place ready-made blocks, choose among 34 instruments, or let YopD invent a tune.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/musique.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/musique.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/musique.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/musique.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/musique.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/musique.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/musique.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/musique.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/musique.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/musique.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/musique.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/musique.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/musique.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/musique.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../en/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Help ▾</summary><div class="liste">
+<a href="scripts.html">Scripts in YopD</a>
+<a href="noeud-script.html">Create a node with a script</a>
+<a href="novel.html">Novel mode</a>
+<a href="portrait.html">Animated portrait</a>
+<a href="musique.html" class="ici" aria-current="page">Music</a>
+<a href="langue.html">Choosing the language</a>
+</div></details>
+<a class="chercher" href="../../en/recherche.html">🔍 Search</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Make music for your game</h1>
+<p>Guide · with screenshots</p>
+<p class="langues" dir="ltr"><a href="../musique.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/musique.html" hreflang="es">Español</a> · <a href="../de/musique.html" hreflang="de">Deutsch</a> · <a href="../it/musique.html" hreflang="it">Italiano</a> · <a href="../pt/musique.html" hreflang="pt">Português</a> · <a href="../ru/musique.html" hreflang="ru">Русский</a> · <a href="../id/musique.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/musique.html" hreflang="tr">Türkçe</a> · <a href="../zh/musique.html" hreflang="zh">中文</a> · <a href="../ja/musique.html" hreflang="ja">日本語</a> · <a href="../ar/musique.html" hreflang="ar">العربية</a> · <a href="../fa/musique.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ For YopD, from test build 243. The screenshots are in French.</p>
+<h2 id="but">What we are going to do</h2>
+<p>The <strong>Music</strong> tool makes the music of your game, <strong>with no music theory at all</strong>. A tune is made of ready-made <strong>blocks</strong> (a melody, chords, a bass line, a rhythm) placed side by side, like bricks. Each row is played by an <strong>instrument</strong>.</p>
+<p class="tip">💡 In a hurry? Tap <strong>Invent...</strong>, pick a mood, then <strong>Create the sound</strong>: your music is ready in three taps.</p>
+<h2 id="ouvrir">1. Open the tool</h2>
+<p>In an open project, tap <strong>Tools</strong>, then <strong>Music...</strong>.</p>
+<figure class="capture"><img src="../img/musique_1.jpg" alt="The Tools menu: Music... is in the right-hand column" loading="lazy"><figcaption>The Tools menu: Music... is in the right-hand column</figcaption></figure>
+<p>You can also go through the <strong>Assets</strong>: <strong>Music</strong> folder, <strong>Create</strong> button. To change a tune you already made, pick it in that folder and tap <strong>Edit</strong>.</p>
+<h2 id="ecran">2. The tool's screen</h2>
+<figure class="capture"><img src="../img/musique_2.jpg" alt="A tune: the instruments on the left, their blocks on the right, bar after bar" loading="lazy"><figcaption>A tune: the instruments on the left, their blocks on the right, bar after bar</figcaption></figure>
+<div class="method"><ul><li><strong>On the left</strong>, the <strong>Instruments</strong>: one row per instrument. <strong>Mute</strong> silences it, <strong>Solo</strong> silences all the others, the <strong>green slider</strong> sets its volume.</li><li><strong>On the right</strong>, the grid: the numbered columns are the <strong>bars</strong> (time passing). A coloured rectangle is a <strong>block</strong>.</li><li><strong>At the top</strong>: the <strong>name</strong> of the tune, <strong>▶ Listen</strong>, the <strong>Speed</strong>, the number of bars (<strong>–</strong> and <strong>+</strong> buttons) and <strong>Loop</strong> (the music starts again with no gap).</li><li><strong>Undo</strong> goes back, as many times as you need.</li></ul></div>
+<p class="tip">💡 With <strong>two fingers</strong> on the grid, you move around and zoom. One finger sliding on the instrument column scrolls it.</p>
+<h2 id="inventer">3. Let YopD invent</h2>
+<div class="method"><ol><li>Tap <strong>Invent...</strong>.</li><li>Pick a mood: <strong>Happy</strong>, <strong>Calm</strong>, <strong>Mystery</strong>, <strong>Dungeon</strong>, <strong>Pirate</strong>…</li><li>The music plays right away. Tap <strong>the same mood again</strong> for another idea.</li><li>When you like it, tap <strong>Keep this one</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/musique_3.jpg" alt="Invent some music: one mood, and YopD picks the blocks and the instruments" loading="lazy"><figcaption>Invent some music: one mood, and YopD picks the blocks and the instruments</figcaption></figure>
+<p>Nothing is lost: <strong>Undo</strong> brings your previous tune back.</p>
+<h2 id="bloc">4. Place a block</h2>
+<div class="method"><ol><li>Tap an <strong>empty cell</strong> of the grid, on an instrument's row.</li><li>Choose the family: <strong>Melodies</strong>, <strong>Chords</strong> or <strong>Bass lines</strong> (for a drum kit: <strong>Beats</strong>).</li><li>The small <strong>▶</strong> button plays a block. Tap its name to place it.</li></ol></div>
+<figure class="capture"><img src="../img/musique_4.jpg" alt="Place a block: ▶ to listen, the name to place it; the moods filter the list" loading="lazy"><figcaption>Place a block: ▶ to listen, the name to place it; the moods filter the list</figcaption></figure>
+<p>Tap a block already placed to set it up: <strong>Edit the notes</strong>, <strong>Repeat after</strong>, or remove it. To <strong>move</strong> it, drag it.</p>
+<figure class="capture"><img src="../img/musique_9.jpg" alt="A selected block (white frame): its settings appear at the bottom" loading="lazy"><figcaption>A selected block (white frame): its settings appear at the bottom</figcaption></figure>
+<p class="tip">💡 A pleasant tune often has four rows: a melody, chords, a bass line and a rhythm, in the <strong>same mood</strong>.</p>
+<h2 id="instrument">5. Change the instrument</h2>
+<div class="method"><ol><li>Tap the <strong>name of an instrument</strong>, on the left.</li><li>Tap <strong>▶</strong> to hear it, then its name to take it.</li></ol></div>
+<figure class="capture"><img src="../img/musique_5.jpg" alt="Change instrument: 34 instruments sorted by family" loading="lazy"><figcaption>Change instrument: 34 instruments sorted by family</figcaption></figure>
+<p>Seven instruments are <strong>always there</strong> (Synth, Pad, Synth bass, Drum machine…). The <strong>27 real instruments</strong> (piano, guitars, violin, flutes, drums…) are in a small module: tap <strong>Download</strong> just once, with Internet.</p>
+<p>For one more row: <strong>+ Instrument</strong>, at the very bottom of the column. To remove one: tap its name, then <strong>Remove this track</strong>.</p>
+<h2 id="notes">6. Draw your own notes</h2>
+<p>In the Place a block window, tap <strong>Draw my notes</strong> (or <strong>Edit the notes</strong> on a placed block).</p>
+<figure class="capture"><img src="../img/musique_6.jpg" alt="The notes of a block: the higher a bar is, the higher the note; the longer it is, the longer it lasts" loading="lazy"><figcaption>The notes of a block: the higher a bar is, the higher the note; the longer it is, the longer it lasts</figcaption></figure>
+<div class="method"><ul><li><strong>Tap</strong> a cell to place a note. <strong>Drag to the right</strong> to make it longer. <strong>Tap it again</strong> to remove it.</li><li><strong>Easy</strong> keeps only the notes that always sound good together: ideal to begin. <strong>White</strong> shows the white keys of the piano, <strong>All</strong> shows everything.</li><li><strong>An idea?</strong> writes a short melody for you.</li><li><strong>Scroll</strong>: your finger moves the grid instead of drawing. Tap it again to draw.</li><li><strong>Clear</strong> erases all the notes of the block.</li></ul></div>
+<p class="tip attention">⚠️ A block placed several times in the tune changes <strong>everywhere</strong> when you edit its notes. YopD then offers <strong>Only this one</strong>.</p>
+<h2 id="son">7. Create the sound and hear it in the game</h2>
+<div class="method"><ol><li>Give your tune a <strong>name</strong> (top left).</li><li>Tap <strong>Create the sound</strong>. YopD plays the music and writes it to a file: a few seconds.</li><li>Tap <strong>Music for this scene</strong>: the open scene will play this music.</li></ol></div>
+<figure class="capture"><img src="../img/musique_7.jpg" alt="The music is ready: it is stored in the Assets, Music folder" loading="lazy"><figcaption>The music is ready: it is stored in the Assets, Music folder</figcaption></figure>
+<p>With nodes, it is <strong>Play music</strong>: for example <strong>On start</strong> → <strong>Play music</strong>.</p>
+<p class="tip">💡 The exported game only carries the sound: it needs neither the instruments nor the tool.</p>
+<h2 id="nouvelle">8. A new tune, or reopen one</h2>
+<figure class="capture"><img src="../img/musique_8.jpg" alt="A brand-new tune, after New" loading="lazy"><figcaption>A brand-new tune, after New</figcaption></figure>
+<div class="method"><ul><li><strong>New</strong> starts again from an empty tune. The previous one comes back with Undo.</li><li><strong>Open...</strong> shows the tunes of your project and ten <strong>ready-made</strong> tunes, to listen to and then transform.</li></ul></div>
+<p>Tunes made with Yop2D or Yop2D Next (<code>.musique.json</code> files) also open with <strong>Open...</strong>.</p>
+</main>
+<footer>YopD · the Music tool</footer>
+</body>
+</html>

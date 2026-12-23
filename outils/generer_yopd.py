@@ -38,6 +38,7 @@ GUIDES = [
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),
     ('portrait', 'guide_portrait_yopd'),
+    ('musique', 'guide_musique_yopd'),
     ('langue', 'guide_langue_yopd'),
 ]
 
