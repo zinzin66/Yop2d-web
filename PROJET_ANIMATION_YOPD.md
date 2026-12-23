@@ -1,5 +1,9 @@
 # Projet : l'outil « Animation » de YopD (plan de construction)
 
+**ÉTAT AU 23/12/2026 : MORCEAU 1 CONSTRUIT** (plusieurs images + planche à découper ; écran de la planche validé par l'utilisateur). Code sur la
+branche `zinzin/gallant-dirac-0xp0vh` du dépôt yopd (`AnimationImagesYop.inl`, préfixe Ag ; mémoire : `ANIMATION.md` de yopd), passé au robot, pas
+encore dans un APK ni essayé sur tablette. Menu Outils : action 30 (26 = Particules). Prochain : morceau 2 (faire bouger un objet, par clés).
+
 Écrit le 23/12/2026. **RIEN N'EST ENCORE CONSTRUIT.** Maquette validée par l'utilisateur (« ça me convient ») :
 https://claude.ai/artifact/VzgRykft9u2uYA277wXUWv ; l'écran 3 « Découper une planche » a été ajouté ensuite, à sa demande :
 à confirmer par lui. Moteur : dépôt privé `zinzin66/yopd`, dossier `Source/Samples/58_Yop2DMaquette/`.
