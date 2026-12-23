@@ -211,6 +211,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 : MODULES DE YOPD (essai 240) : `yopd/modules.json` + `yopd/module_<id>.png` = la liste de l'onglet « Modules » de YopD (Bruitages, Effets
   spéciaux, Emojis), fabriqués par `python3 outils/generer_modules_yopd.py` à partir de `packs/` (13 langues ; relancé par le robot des packs). NE PAS
   supprimer ces 3 packs. Suite du chantier : `PROJET_MODULES_YOPD.md`.
+  23/12/2026 : 59 projets : + « Sauve qui peut, poissons ! » (sauve_poissons, catégorie puzzle, essai_min 235, en tête de liste : 1er vrai jeu 2D de YopD, en
+  portrait, 20 niveaux ; on libère des poissons pliés dans le bon ordre). Fabriqué par `outils_essai/poissons/` de YopD. Textes du jeu et de projets.json en
+  13 langues traduits par Claude, PAS RELUS. Vignette = morceau du niveau 8, sans texte. generer_yopd.py relancé (nombre de projets).
   23/12/2026 : PAGE « JE VEUX FAIRE… » (demande de l'utilisateur : chercher ce qu'on veut faire -> tutoriels, exemples, nœuds) : `yopd/recherche.html` (fr) et
   `yopd/<langue>/recherche.html`, bouton « 🔍 Chercher » dans la barre YopD et carte sur l'accueil YopD. DANS LES 13 LANGUES de YopD (fr et en validés par l'utilisateur ; les
   11 autres ajoutées le 23/12, traduites par Claude, PAS RELUES : `outils/recherche_yopd/langues/<langue>.txt`, contrôle : `python3 outils/recherche_yopd/langues.py <langue>` ;
