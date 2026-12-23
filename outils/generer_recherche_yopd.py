@@ -16,9 +16,11 @@ sys.path.insert(0, ICI)
 import generer_yopd as gen
 from recherche_yopd.idees import IDEES, THEMES
 from recherche_yopd.textes import TEXTES, MOTS_VIDES
+from recherche_yopd.langues import completer
 from accueil_yopd import DISCORD
 
 LANGUES_RECHERCHE = gen.LANGUES_RECHERCHE
+completer(LANGUES_RECHERCHE, TEXTES, MOTS_VIDES, THEMES, IDEES)   # les textes de recherche_yopd/langues/
 NOMS = os.path.join(ICI, 'recherche_yopd', 'noms.json')
 MAX_EXEMPLES = 6
 COMPS = {'2d1': "Solide (ne bouge pas)", '2d2': "Tombe (gravité)", '2d3': "Personnage de plateforme", '2d4': "Personnage vu de dessus", '2d5': "Patrouille",
@@ -138,11 +140,11 @@ def donnees(langue, noms, projets, ici):
 
 
 STYLE = '''.boite { position: relative; max-width: 620px; margin: 1.2rem auto 0; }
-#q { width: 100%; font: inherit; font-size: 1.15rem; padding: 0.85rem 3.2rem 0.85rem 1.1rem; border-radius: 14px; border: 2px solid var(--teal);
+#q { width: 100%; font: inherit; font-size: 1.15rem; padding-block: 0.85rem; padding-inline: 1.1rem 3.2rem; border-radius: 14px; border: 2px solid var(--teal);
  background: var(--fond-sombre); color: var(--text); }
 #q::placeholder { color: var(--text-dim); } #q::-webkit-search-cancel-button { display: none; }
 #q:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
-#x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; background: none; color: var(--text-dim);
+#x { position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; background: none; color: var(--text-dim);
  font-size: 1.2rem; cursor: pointer; }
 .puces { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
 .puces button, .noeuds button { font: inherit; cursor: pointer; border: 1px solid var(--bordure); background: var(--card); color: var(--text); min-height: 44px;

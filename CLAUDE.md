@@ -212,8 +212,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   spéciaux, Emojis), fabriqués par `python3 outils/generer_modules_yopd.py` à partir de `packs/` (13 langues ; relancé par le robot des packs). NE PAS
   supprimer ces 3 packs. Suite du chantier : `PROJET_MODULES_YOPD.md`.
   23/12/2026 : PAGE « JE VEUX FAIRE… » (demande de l'utilisateur : chercher ce qu'on veut faire -> tutoriels, exemples, nœuds) : `yopd/recherche.html` (fr) et
-  `yopd/en/recherche.html`, bouton « 🔍 Chercher » dans la barre YopD et carte sur l'accueil YopD (fr / en seulement : LANGUES_RECHERCHE de generer_yopd.py ; les 11
-  autres langues APRÈS l'accord de l'utilisateur). `python3 outils/generer_recherche_yopd.py [clone de YopD]` (lancé aussi par generer_yopd.py) OUVRE CHAQUE ZIP de
+  `yopd/<langue>/recherche.html`, bouton « 🔍 Chercher » dans la barre YopD et carte sur l'accueil YopD. DANS LES 13 LANGUES de YopD (fr et en validés par l'utilisateur ; les
+  11 autres ajoutées le 23/12, traduites par Claude, PAS RELUES : `outils/recherche_yopd/langues/<langue>.txt`, contrôle : `python3 outils/recherche_yopd/langues.py <langue>` ;
+  NOUVELLE IDÉE dans idees.py = une ligne dans chacun de ces 11 fichiers). Chinois / japonais : recherche.js découpe la phrase avec les mots proches et les [vides]. `python3 outils/generer_recherche_yopd.py [clone de YopD]` (lancé aussi par generer_yopd.py) OUVRE CHAQUE ZIP de
   projets.json et y lit les nœuds, objets et comportements : NOUVEAU PROJET EN LIGNE (ou nouvelle version) = RELANCER CE SCRIPT. Dossier `outils/recherche_yopd/` :
   `idees.py` (91 idées : titre + MOTS PROCHES par langue + nœuds ; une demande non trouvée vue sur Discord = ajouter ses mots ici), `textes.py`, `recherche.js`
   (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :

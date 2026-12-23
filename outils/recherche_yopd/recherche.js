@@ -1,9 +1,35 @@
 // Recherche de la page « Je veux faire… » (copié dans la page par generer_recherche_yopd.py ; D = les données).
 const T = D.T, $ = id => document.getElementById(id), q = $('q'), res = $('res'), choix = $('choix');
-const norme = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const mots = s => norme(s).split(' ').filter(Boolean);
-const vides = new Set(mots(D.vides));
+const LANGUE = document.documentElement.lang, SANS_ESPACES = LANGUE === 'zh' || LANGUE === 'ja';
+// accents et voyelles arabes enlevés ; lettres qu'on tape de plusieurs façons ramenées à une seule (ı / i, ß / ss, ي / ی, ة / ه…)
+const LETTRES = { œ: 'oe', ß: 'ss', ı: 'i', ى: 'ي', ی: 'ي', ک: 'ك', ة: 'ه', ـ: '' };
+const norme = s => s.normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u200c-\u200f]/g, '').normalize('NFC').toLowerCase()
+  .replace(/[œßıىیکةـ]/g, c => LETTRES[c]).replace(/[^\p{L}\p{N}\p{M}ー]+/gu, ' ').trim();
+const coupe = s => norme(s).split(' ').filter(Boolean);
 const uniques = l => [...new Set(l)];
+const vides = new Set(coupe(D.vides));
+// chinois, japonais : pas d'espaces ; on découpe en cherchant le plus long mot connu (mots proches des idées et petits mots)
+const connus = new Set(SANS_ESPACES ? [...vides, ...D.idees.flatMap(i => coupe(i.m))] : []), PLUS_LONG = Math.max(0, ...[...connus].map(m => m.length));
+function decoupe(s) {
+  const r = [];
+  let reste = '';
+  const finir = () => { // un morceau inconnu : gardé, sauf la grammaire (hiragana seuls) ou un caractère isolé
+    if (reste.length > 1 && !/^[\u3040-\u309f]+$/.test(reste)) r.push(reste);
+    reste = '';
+  };
+  for (let i = 0; i < s.length;) {
+    let l = /[a-z0-9]/.test(s[i]) ? s.slice(i).match(/^[a-z0-9]+/)[0].length : Math.min(PLUS_LONG, s.length - i);
+    if (!/[a-z0-9]/.test(s[i])) while (l && !connus.has(s.slice(i, i + l))) l--;
+    if (l) { finir(); r.push(s.slice(i, i + l)); i += l; } else reste += s[i++];
+  }
+  finir();
+  return r.length ? r : [s];
+}
+const mots = s => {
+  if (SANS_ESPACES) return coupe(s).flatMap(decoupe);
+  const l = coupe(s); // arabe : sans l'article (القفز = قفز)
+  return LANGUE === 'ar' ? l.map(m => vides.has(m) ? m : m.replace(/^(?:[وفبك]?ال|لل)(?=.{3})/, '')) : l;
+};
 
 function uneFaute(a, b) { // une lettre en trop, en moins, changée, ou deux lettres inversées
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -14,6 +40,7 @@ function uneFaute(a, b) { // une lettre en trop, en moins, changée, ou deux let
 }
 function pareil(a, b) { // de 0 (rien à voir) à 1 (le même mot)
   if (a === b) return 1;
+  if (SANS_ESPACES) return a.length > 1 && b.includes(a) || b.length > 1 && a.includes(b) ? 0.75 : b.startsWith(a) ? 0.6 : 0;
   const l = Math.min(a.length, b.length), g = Math.max(a.length, b.length);
   if (l >= 3 && a.replace(/[sx]$/, '') === b.replace(/[sx]$/, '')) return 0.95;
   let p = 0;
@@ -85,7 +112,7 @@ function montrer({ titre, message, idees, noeud = -1, strict, projets, suite }) 
     const bouton = (n, classe) => el('button', { type: 'button', class: classe, onclick: () => aller({ n: D.noeuds[n][0] }) }, D.noeuds[n][0]);
     res.append(el('div', { class: 'noeuds' }, ...np.slice(0, 8).map(n => bouton(n, '')), ...na.slice(0, 5).map(n => bouton(n, 'aussi'))), el('p', { class: 'note' }, T.chercher_noeud));
   }
-  const ligne = (texte, l) => l.length && res.append(el('p', {}, texte + ' → ', el('strong', {}, uniques(l).slice(0, 5).join(', '))));
+  const ligne = (texte, l) => l.length && res.append(el('p', {}, texte + (document.dir === 'rtl' ? ' ← ' : ' → '), el('strong', {}, uniques(l).slice(0, 5).join(', '))));
   ligne(T.sans_noeud, comps); ligne(T.ajouter, objets); ligne(T.outil, outils);
   if (suite && suite.length) {
     res.append(el('h2', {}, '💡 ' + T.proches));

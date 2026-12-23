@@ -1,5 +1,5 @@
-"""Textes de la page « Je veux faire… » de YopD (outils/generer_recherche_yopd.py). Une langue de plus = une entrée ici, ses titres et mots
-proches dans chaque idée de idees.py (et dans THEMES), et la langue dans LANGUES_RECHERCHE de generer_recherche_yopd.py.
+"""Textes de la page « Je veux faire… » de YopD (outils/generer_recherche_yopd.py). Ici : fr et en.
+Les autres langues : langues/<langue>.txt (une idée de plus dans idees.py = une ligne de plus dans chacun de ces fichiers).
 {n} = un nombre. MOTS_VIDES = les petits mots que la recherche ignore."""
 
 TEXTES = {
