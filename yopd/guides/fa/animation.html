@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک انیمیشن بسازید | YopD</title>
+<meta name="description" content="با ابزار انیمیشن YopD یک شخصیت را با چند تصویر یا یک صفحه تصویرها به راه رفتن درمی‌آورید، و هر شیئی از صحنه را با کشیدن انگشت حرکت می‌دهید. بدون نوشتن هیچ چیزی، با پیش‌نمایش در خود صحنه واقعی.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<meta property="og:title" content="یک انیمیشن بسازید | YopD">
+<meta property="og:description" content="با ابزار انیمیشن YopD یک شخصیت را با چند تصویر یا یک صفحه تصویرها به راه رفتن درمی‌آورید، و هر شیئی از صحنه را با کشیدن انگشت حرکت می‌دهید. بدون نوشتن هیچ چیزی، با پیش‌نمایش در خود صحنه واقعی.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../fa/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>راهنما ▾</summary><div class="liste">
+<a href="scripts.html">اسکریپت‌ها در YopD</a>
+<a href="noeud-script.html">ساختن گره با اسکریپت</a>
+<a href="novel.html">حالت Novel</a>
+<a href="portrait.html">پرتره متحرک</a>
+<a href="musique.html">موسیقی</a>
+<a href="langue.html">انتخاب زبان</a>
+<a href="particules.html">جلوه‌های ذره‌ای</a>
+<a href="animation.html" class="ici" aria-current="page">انیمیشن</a>
+</div></details>
+<a class="chercher" href="../../fa/recherche.html">🔍 جستجو</a>
+<a class="retour" href="../../../fa/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>یک انیمیشن بسازید</h1>
+<p>راهنما · تصویرهای پشت سر هم مثل کارتون، بریدن صفحه تصویرها، حرکت دادن اشیا</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <a href="../de/animation.html" hreflang="de">Deutsch</a> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <a href="../id/animation.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation.html" hreflang="zh">中文</a> · <a href="../ja/animation.html" hreflang="ja">日本語</a> · <a href="../ar/animation.html" hreflang="ar">العربية</a> · <strong>فارسی</strong></p>
+</header>
+<main>
+<p class="depuis">ℹ️ برای YopD، از نسخه آزمایشی 248 به بعد. ابزار انیمیشن در صحنه‌های 2D کار می‌کند. تصویرها به زبان فرانسوی هستند.</p>
+<h2 id="deux">دو نوع انیمیشن</h2>
+<p>برای جان دادن به یک بازی به دو چیز متفاوت نیاز دارید. YopD هر دو را در <strong>یک ابزار</strong> گذاشته است:</p>
+<div class="method"><ul><li><strong>با چند تصویر</strong>: مثل کارتون. نقاشی‌هایی که تقریباً یکسان هستند خیلی تند پشت سر هم می‌آیند و به نظر می‌رسد شخصیت راه می‌رود. او <strong>درجا</strong> راه می‌رود.</li><li><strong>حرکت دادن یک شیء</strong>: شیء جلو می‌رود، می‌چرخد، بزرگ می‌شود یا ناپدید می‌شود. شما نشان می‌دهید در چند لحظه باید کجا باشد و YopD بقیه راه را انجام می‌دهد.</li></ul></div>
+<p>و می‌توانید <strong>هر دو را ترکیب کنید</strong>: پنگوئنی که با پاهایش راه می‌رود و همزمان از صفحه عبور می‌کند (مرحله 5 را ببینید).</p>
+<h2 id="ouvrir">1. باز کردن ابزار</h2>
+<div class="method"><ol><li>یک پروژه 2D را باز کنید، بعد در نوار بالا <strong>ابزارها</strong> را لمس کنید.</li><li><strong>انیمیشن...</strong> را لمس کنید: پنجره باز می‌شود و دو کارت نشان می‌دهد.</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="دو کارت ابزار انیمیشن" loading="lazy"><figcaption>دو کارت ابزار انیمیشن</figcaption></figure>
+<p>دکمه <strong>ویرایش یک انیمیشن...</strong>، زیر کارت‌ها، انیمیشنی را که قبلاً ساخته‌اید دوباره باز می‌کند.</p>
+<p class="tip">💡 می‌خواهید دست و پای شخصیتی را که تکه‌تکه کشیده شده خم کنید؟ آن یک ابزار دیگر است: <strong>ابزارها</strong> و بعد <strong>عروسک...</strong>. و برای چهره‌ای که حرف می‌زند، <a href="portrait.html">پرتره متحرک</a> را بخوانید.</p>
+<h2 id="images">2. انیمیشن با چند تصویر</h2>
+<p>کارت <strong>با چند تصویر</strong> را لمس کنید، بعد این مرحله‌ها را دنبال کنید:</p>
+<div class="method"><ol><li>نامی به انیمیشن بدهید («walk» برای راه رفتن، «idle» برای ایستادن، «jump» برای پریدن…) و نامی به شخصیت.</li><li><strong>+ تصویرها...</strong> را لمس کنید و نقاشی‌هایتان را انتخاب کنید. اگر نام‌هایشان پشت سر هم باشد (walk_1، walk_2…)، <strong>کل مجموعه</strong> همه را یک‌جا برمی‌دارد. <strong>درون‌ریزی...</strong> تصویرها را از دستگاهتان می‌آورد.</li><li>تصویرها در پایین ردیف می‌شوند. یکی را لمس کنید تا انتخاب شود، بعد <strong>◀ زودتر</strong> یا <strong>دیرتر ▶</strong> برای جابه‌جا کردن آن، <strong>تکثیر</strong> یا <strong>برداشتن</strong>.</li><li><strong>فریم در ثانیه</strong> را تنظیم کنید: عدد کوچک کند است و عدد بزرگ تند. بین 8 و 12، راه رفتن قشنگ به نظر می‌رسد.</li><li>انتخاب کنید <strong>در پایان</strong> چه اتفاقی بیفتد (کمی پایین‌تر را ببینید).</li><li><strong>ذخیره</strong> را لمس کنید، بعد <strong>قرار دادن در صحنه</strong> را، اگر یک شیء تازه می‌خواهید که این انیمیشن را پخش کند.</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="راه رفتن پنگوئن: پیش‌نمایش در وسط، تصویرها به ترتیب در پایین" loading="lazy"><figcaption>راه رفتن پنگوئن: پیش‌نمایش در وسط، تصویرها به ترتیب در پایین</figcaption></figure>
+<p class="tip">💡 بعضی نام‌ها جادویی هستند: انیمیشنی با نام «walk» یا «jump» وقتی شخصیت راه می‌رود یا می‌پرد <strong>خودبه‌خود</strong> پخش می‌شود، بدون هیچ گره‌ای.</p>
+<p><strong>در پایان</strong> سه انتخاب دارد:</p>
+<div class="method"><ul><li><strong>در حلقه</strong>: انیمیشن بی‌پایان از نو شروع می‌شود (راه رفتن، نفس کشیدن).</li><li><strong>ایستادن</strong>: روی آخرین تصویر می‌ماند (افتادن، باز کردن صندوق).</li><li><strong>رفت و برگشت</strong>: به عقب برمی‌گردد و بعد دوباره به جلو می‌رود (علف در باد).</li></ul></div>
+<h2 id="planche">3. بریدن یک صفحه تصویرها</h2>
+<p>در اینترنت، بیشتر وقت‌ها همه نقاشی‌های یک شخصیت <strong>در یک تصویر بزرگ</strong> جمع شده‌اند: به این می‌گوییم صفحه تصویرها. YopD آن را برایتان می‌برد.</p>
+<div class="method"><ol><li>در پنجره مرحله 2، <strong>بریدن صفحه...</strong> را لمس کنید، بعد تصویر را انتخاب کنید.</li><li>YopD تعداد <strong>ستون‌ها</strong> و <strong>ردیف‌ها</strong> را خودش پیدا می‌کند. اگر خط‌کشی درست نبود، با <strong>–</strong> و <strong>+</strong> اصلاحش کنید. <strong>برایم پیدا کن</strong> دوباره جست‌وجو می‌کند.</li><li>در شروع فقط ردیف اول نگه داشته می‌شود، چون معمولاً هر ردیف یک انیمیشن است. ردیف دیگری را لمس کنید، یا <strong>همه</strong> را برای نگه داشتن کل صفحه تصویرها.</li><li>یک خانه را لمس کنید تا نگهش دارید یا برش دارید. خانه‌های خالی از قبل برداشته شده‌اند.</li><li>پیش‌نمایش را نگاه کنید، بعد <strong>ساخت انیمیشن</strong> را لمس کنید.</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="یک صفحه تصویرها با 6 ستون و 2 ردیف که خودکار بریده شده است. ردیف اول نگه داشته شده" loading="lazy"><figcaption>یک صفحه تصویرها با 6 ستون و 2 ردیف که خودکار بریده شده است. ردیف اول نگه داشته شده</figcaption></figure>
+<p class="tip attention">⚠️ زمینه صفحه تصویرها باید <strong>شفاف</strong> باشد. اگر زمینه‌اش سفید یا رنگی باشد، YopD باز هم خانه‌ها را پیدا می‌کند، ولی زمینه دور شخصیت دیده می‌شود.</p>
+<h2 id="bouger">4. حرکت دادن یک شیء</h2>
+<p>در صحنه، شیئی را که می‌خواهید حرکت کند لمس کنید، بعد <strong>ابزارها</strong>، <strong>انیمیشن...</strong> و کارت <strong>حرکت دادن یک شیء</strong> را. می‌توانید آن را بعداً هم در فهرست انتخاب کنید: در راست، <strong>اشیای صحنه</strong> هر چیزی را که قبلاً گذاشته‌اید نشان می‌دهد (تصویرها، متن‌ها، دکمه‌ها، ذرات…) و <strong>تصاویر پروژه</strong> تصویرهای شما را نشان می‌دهد.</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="فهرست انتخاب چیزی که حرکت می‌کند: هر شیء صحنه عکس خودش را دارد" loading="lazy"><figcaption>فهرست انتخاب چیزی که حرکت می‌کند: هر شیء صحنه عکس خودش را دارد</figcaption></figure>
+<p>همه چیز بر پایه <strong>کلیدها</strong> است. کلید یعنی یک عکس از شیء در یک لحظه: کجاست، چه اندازه‌ای دارد و چقدر کج است. بین دو کلید، YopD خودش شیء را حرکت می‌دهد.</p>
+<div class="method"><ol><li>در پایین، خط زمان را می‌بینید. کلید اول، در ثانیه 0، نقطه شروع است. <strong>خط قرمز</strong> لحظه‌ای را نشان می‌دهد که در آن هستید.</li><li>خط قرمز را تا لحظه‌ای که می‌خواهید بکشید، مثلاً ثانیه 1.</li><li>در پیش‌نمایش <strong>شیء را بکشید</strong>: یک کلید خودبه‌خود روی خط قرمز گذاشته می‌شود.</li><li>خط قرمز را جلوتر ببرید و دوباره شیء را جابه‌جا کنید: این هم یک کلید دیگر. مسیر در پیش‌نمایش کشیده می‌شود.</li><li>برای تماشا <strong>▶ پخش</strong> را لمس کنید.</li><li>یک نام بنویسید، <strong>ذخیره</strong> و بعد <strong>قرار دادن در صحنه</strong> را لمس کنید: وقتی بازی شروع شود، شیء این حرکت را انجام می‌دهد.</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="مسیر پنگوئن در صحنه واقعی. دایره‌های روی خط زمان همان کلیدها هستند" loading="lazy"><figcaption>مسیر پنگوئن در صحنه واقعی. دایره‌های روی خط زمان همان کلیدها هستند</figcaption></figure>
+<p>برای تغییر یک کلید، دایره‌اش را لمس کنید. می‌توانید این دایره را بکشید تا کلید زودتر یا دیرتر شود، یا از تنظیم‌های سمت راست استفاده کنید:</p>
+<div class="method"><ul><li><strong>چرخش</strong>: شیء کج می‌شود یا یک دور کامل می‌چرخد.</li><li><strong>اندازه</strong>: بزرگ یا کوچک می‌شود. در شروع همیشه همان اندازه‌ای را دارد که در صحنه دارد.</li><li><strong>شفاف بودن</strong>: کم‌کم محو یا پیدا می‌شود.</li><li><strong>شروع نرم</strong>: به جای اینکه یک‌دفعه راه بیفتد، آرام شروع می‌کند.</li><li><strong>تصویر را برگردان</strong>: از این کلید به بعد به طرف دیگر نگاه می‌کند. برای دور زدن و برگشتن به درد می‌خورد.</li><li><strong>حذف کلید</strong>: کلید ناپدید می‌شود. کلید اول همیشه می‌ماند.</li></ul></div>
+<p class="tip">💡 اگر صفحه نمایش کوچک است، <strong>منوی سمت راست را به بالا بکشید</strong>: دکمه <strong>تغییر شیء...</strong> در پایین‌ترین قسمت است. و <strong>نمایش صحنه : نه</strong> وقتی دکور مزاحم شماست آن را پنهان می‌کند.</p>
+<p>در چپ، <strong>در حلقه</strong> حرکت را بی‌پایان تکرار می‌کند، <strong>مدت</strong> طول آن را تنظیم می‌کند، و <strong>واگرد</strong> اگر اشتباه کرده باشید یک قدم به عقب برمی‌گردد.</p>
+<h2 id="blocs">5. راه رفتن همراه با جلو رفتن: بلوک‌های تصویر</h2>
+<p>شخصیتی که بدون تکان دادن پاهایش سُر می‌خورد عجیب به نظر می‌رسد. پس انیمیشن او را <strong>داخل</strong> حرکت اضافه می‌کنید:</p>
+<div class="method"><ol><li>خط قرمز را جایی بگذارید که راه رفتن شروع می‌شود.</li><li><strong>+ تصویرها</strong> را لمس کنید و یک انیمیشن انتخاب کنید، مثلاً «walk». یک بلوک زیر خط زمان گذاشته می‌شود.</li><li>بلوک را بکشید تا جابه‌جا شود. لبه‌هایش را بکشید تا بلندتر شود: تا وقتی بلوک ادامه دارد انیمیشن تکرار می‌شود.</li><li>بلوک‌های دیگری پشت سر آن اضافه کنید: راه رفتن، پریدن، راه رفتن…</li></ol></div>
+<p>یک بلوک را لمس کنید تا <strong>سرعت</strong> یا <strong>مدت</strong> آن را تنظیم کنید، یا از <strong>تغییر پویانمایی...</strong> استفاده کنید. بین دو بلوک، شخصیت به انیمیشن معمولی خودش برمی‌گردد.</p>
+<p class="tip">💡 پروژه <strong>آزمایش انیمیشن</strong>، در صفحه اصلی YopD، زبانه <strong>نمونه‌ها</strong>، همه این‌ها را نشان می‌دهد: پنگوئنی راه می‌رود، می‌پرد، رویش را برمی‌گرداند و برمی‌گردد. حرکت «promenade» آن را با <strong>ویرایش یک انیمیشن...</strong> باز کنید تا ببینید چطور ساخته شده است.</p>
+<h2 id="noeuds">6. اجرای انیمیشن با یک گره</h2>
+<p>حرکتی که در صحنه گذاشته شده در شروع بازی خودبه‌خود اجرا می‌شود. برای اجرای آن <strong>در یک لحظه مشخص</strong>، از گره‌ها استفاده کنید:</p>
+<div class="method"><ul><li><strong>اجرای انیمیشن با نام</strong>: نام انیمیشن یا نام حرکتتان را بنویسید. می‌توانید انتخاب کنید که <strong>یک بار</strong> یا <strong>در حلقه</strong> پخش شود.</li><li><strong>اجرای حرکت</strong> و <strong>توقف حرکت</strong>: برای حرکت‌های مرحله 4.</li></ul></div>
+<p>مثال: ستاره‌ای که وقتی لمسش می‌کنید می‌چرخد.</p>
+<div class="method"><ol><li>با ابزار، حرکتی به نام «spin» بسازید: ستاره کمی بالا می‌رود، بزرگ می‌شود و یک دور کامل می‌چرخد. <strong>در حلقه</strong> را روی «نه» بگذارید، بعد <strong>ذخیره</strong> را لمس کنید، بدون گذاشتن آن در صحنه.</li><li>گره‌ها را باز کنید و رویداد <strong>هنگام لمس یک شیء</strong> را اضافه کنید و آن را روی ستاره تنظیم کنید.</li><li>آن را به گره <strong>اجرای انیمیشن با نام</strong> وصل کنید؛ این گره را هم روی ستاره تنظیم کنید، با نام «spin».</li><li>بازی را اجرا کنید و ستاره را لمس کنید.</li></ol></div>
+<p class="tip attention">⚠️ اگر شیء یک انیمیشن <strong>و</strong> یک حرکت با همان نام داشته باشد، گره انیمیشن را پخش می‌کند. به آن‌ها نام‌های متفاوت بدهید.</p>
+<h2 id="ou">انیمیشن‌های من کجا هستند؟</h2>
+<p>در پنجره <strong>Assets</strong>، پوشه <strong>انیمیشن‌ها</strong>. هر انیمیشن در آنجا <strong>فقط یک سطر</strong> است، حتی اگر بیست تصویر داشته باشد. آن را لمس کنید، بعد <strong>ویرایش</strong> را: ابزار مستقیم روی همان انیمیشن باز می‌شود.</p>
+<h2 id="conseils">چند نکته</h2>
+<div class="method"><ul><li><strong>کلید کمتر، قشنگ‌تر.</strong> دو یا سه کلید بیشتر وقت‌ها حرکتی نرم‌تر از ده کلید می‌دهد.</li><li><strong>برای تکراری بدون پرش</strong>، آخرین کلید باید شبیه کلید اول باشد.</li><li><strong>همه تصویرهایتان باید یک اندازه باشند</strong>، وگرنه شخصیت می‌لرزد. صفحه تصویرهایی که YopD بریده هیچ‌وقت این مشکل را ندارد.</li><li><strong>برای دشمنی که مدام می‌رود و برمی‌گردد</strong> به کلید نیاز ندارید: روش حرکت <strong>گشت‌زنی</strong> کافی است.</li></ul></div>
+</main>
+<footer>YopD · یک انیمیشن بسازید</footer>
+</body>
+</html>

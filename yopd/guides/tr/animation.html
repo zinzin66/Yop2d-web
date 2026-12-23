@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir animasyon yap | YopD</title>
+<meta name="description" content="YopD&#x27;nin Animasyon aracıyla birkaç resimden ya da bir resim sayfasından bir karakteri yürütürsün, sahnedeki her nesneyi de parmağınla sürükleyerek hareket ettirirsin. Hiçbir şey yazmadan, gerçek sahnenin içinde önizlemeyle.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<meta property="og:title" content="Bir animasyon yap | YopD">
+<meta property="og:description" content="YopD&#x27;nin Animasyon aracıyla birkaç resimden ya da bir resim sayfasından bir karakteri yürütürsün, sahnedeki her nesneyi de parmağınla sürükleyerek hareket ettirirsin. Hiçbir şey yazmadan, gerçek sahnenin içinde önizlemeyle.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html" class="ici" aria-current="page">Animasyon</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Bir animasyon yap</h1>
+<p>Kılavuz · çizgi film gibi resimler, resim sayfaları, hareket eden nesneler</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <a href="../de/animation.html" hreflang="de">Deutsch</a> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <a href="../id/animation.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/animation.html" hreflang="zh">中文</a> · <a href="../ja/animation.html" hreflang="ja">日本語</a> · <a href="../ar/animation.html" hreflang="ar">العربية</a> · <a href="../fa/animation.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 248 numaralı deneme sürümünden itibaren. Animasyon aracı 2D sahnelerde çalışır. Ekran görüntüleri Fransızcadır.</p>
+<h2 id="deux">İki tür animasyon</h2>
+<p>Bir oyunu canlandırmak için iki farklı şeye ihtiyacın var. YopD ikisini <strong>tek bir araçta</strong> toplar:</p>
+<div class="method"><ul><li><strong>Birkaç resimle</strong>: çizgi film gibi. Birbirine çok benzeyen çizimler hızla art arda gelir ve karakter yürüyor gibi görünür. <strong>Olduğu yerde</strong> yürür.</li><li><strong>Bir nesneyi hareket ettir</strong>: nesne ilerler, döner, büyür ya da kaybolur. Belirli anlarda nerede olması gerektiğini sen gösterirsin, yolun gerisini YopD yapar.</li></ul></div>
+<p>Üstelik <strong>ikisini birleştirebilirsin</strong>: ekranı baştan başa geçerken ayaklarını oynatarak yürüyen bir penguen (5. adıma bak).</p>
+<h2 id="ouvrir">1. Aracı aç</h2>
+<div class="method"><ol><li>Bir 2D proje aç, sonra üst çubuktaki <strong>Araçlar</strong> düğmesine dokun.</li><li><strong>Animasyon...</strong> satırına dokun: pencere açılır ve iki kart gösterir.</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="Animasyon aracının iki kartı" loading="lazy"><figcaption>Animasyon aracının iki kartı</figcaption></figure>
+<p>Kartların altındaki <strong>Bir animasyonu değiştir...</strong> düğmesi, daha önce yaptığın bir animasyonu yeniden açar.</p>
+<p class="tip">💡 Parça parça çizilmiş bir karakterin kollarını ve bacaklarını bükmek mi istiyorsun? Onun için başka bir araç var: <strong>Araçlar</strong>, sonra <strong>Kukla...</strong>. Konuşan bir yüz için de şunu oku: <a href="portrait.html">Canlı portre</a>.</p>
+<h2 id="images">2. Birkaç resimle animasyon</h2>
+<p><strong>Birkaç resimle</strong> kartına dokun, sonra şu adımları izle:</p>
+<div class="method"><ol><li>Animasyona bir ad ver (“walk”, “idle”, “jump”…), karaktere de bir ad ver.</li><li><strong>+ Resimler...</strong> düğmesine dokun ve çizimlerini seç. Adları sırayla gidiyorsa (walk_1, walk_2…) <strong>Tüm seri</strong> düğmesi hepsini bir kerede alır. <strong>İçe aktar...</strong> düğmesi cihazından resim getirir.</li><li>Resimler altta yan yana dizilir. Seçmek için birine dokun; yerini değiştirmek için <strong>◀ Önce</strong> ya da <strong>Sonra ▶</strong> düğmesini kullan. <strong>Çoğalt</strong> ve <strong>Kaldır</strong> düğmeleri de oradadır.</li><li><strong>Saniyedeki kare</strong> ayarını yap: küçük sayı yavaş, büyük sayı hızlıdır. 8 ile 12 arasında yürüyüş güzel görünür.</li><li><strong>Sonunda</strong> ayarında ne olacağını seç (hemen aşağıya bak).</li><li><strong>Kaydet</strong> düğmesine dokun. Bu animasyonu oynatan yeni bir nesne istiyorsan ardından <strong>Sahneye koy</strong> düğmesine dokun.</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="Penguenin yürüyüşü: ortada önizleme, altta sırasıyla resimler" loading="lazy"><figcaption>Penguenin yürüyüşü: ortada önizleme, altta sırasıyla resimler</figcaption></figure>
+<p class="tip">💡 Bazı adlar sihirlidir: adı “walk” ya da “jump” olan bir animasyon, karakter yürürken ya da zıplarken <strong>kendiliğinden</strong> oynar, hiç düğüm gerekmez.</p>
+<p><strong>Sonunda</strong> ayarında üç seçenek var:</p>
+<div class="method"><ul><li><strong>Döngüde</strong>: animasyon hiç bitmeden yeniden başlar (yürümek, nefes almak).</li><li><strong>Dur</strong>: son resimde kalır (düşmek, bir sandık açmak).</li><li><strong>Gidip gelme</strong>: geriye doğru oynar, sonra yine ileri (rüzgârda sallanan ot).</li></ul></div>
+<h2 id="planche">3. Bir resim sayfasını kes</h2>
+<p>İnternette bir karakterin bütün çizimleri çoğu zaman <strong>tek bir büyük resimde</strong> durur: buna resim sayfası denir. YopD onu senin için keser.</p>
+<div class="method"><ol><li>2. adımdaki ekranda <strong>Sayfa kes...</strong> düğmesine dokun, sonra resmi seç.</li><li>YopD <strong>Sütunlar</strong> ve <strong>Satırlar</strong> sayılarını kendisi bulur. Çizgiler yanlış yere düşerse <strong>–</strong> ve <strong>+</strong> ile düzelt. <strong>Benim için bul</strong> düğmesi yeniden arar.</li><li>Başta yalnızca ilk satır alınır, çünkü çoğu zaman her satırda bir animasyon vardır. Başka bir satıra dokun ya da bütün sayfayı almak için <strong>Hepsi</strong> düğmesine dokun.</li><li>Bir kareyi almak ya da çıkarmak için ona dokun. Boş kareler zaten çıkarılmıştır.</li><li>Önizlemeye bak, sonra <strong>Animasyonu oluştur</strong> düğmesine dokun.</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="6 sütunlu ve 2 satırlı, kendiliğinden kesilmiş bir sayfa. İlk satır alındı" loading="lazy"><figcaption>6 sütunlu ve 2 satırlı, kendiliğinden kesilmiş bir sayfa. İlk satır alındı</figcaption></figure>
+<p class="tip attention">⚠️ Resim sayfasının arka planı <strong>saydam</strong> olmalı. Arka plan beyaz ya da renkliyse YopD kareleri yine bulur, ama arka plan karakterin çevresinde görünmeye devam eder.</p>
+<h2 id="bouger">4. Bir nesneyi hareket ettir</h2>
+<p>Sahnede hareket edecek nesneye dokun, sonra sırayla <strong>Araçlar</strong>, <strong>Animasyon...</strong> ve <strong>Bir nesneyi hareket ettir</strong> kartına dokun. Nesneyi sonradan listeden de seçebilirsin: sağdaki <strong>Sahnenin nesneleri</strong> bölümü daha önce koyduğun her şeyi gösterir (resimler, yazılar, düğmeler, parçacıklar…), <strong>Proje resimleri</strong> bölümü ise resimlerini gösterir.</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="Neyin hareket edeceğini seçtiğin liste: sahnedeki her nesnenin bir resmi var" loading="lazy"><figcaption>Neyin hareket edeceğini seçtiğin liste: sahnedeki her nesnenin bir resmi var</figcaption></figure>
+<p>Her şey <strong>anahtarlara</strong> dayanır. Anahtar, nesnenin bir andaki fotoğrafı gibidir: nerede olduğu, boyutu, eğikliği. İki anahtar arasında YopD nesneyi kendisi hareket ettirir.</p>
+<div class="method"><ol><li>Altta zaman çizgisi var. 0. saniyedeki ilk anahtar başlangıçtır. <strong>Kırmızı çizgi</strong> hangi anda olduğunu gösterir.</li><li>Kırmızı çizgiyi istediğin ana sürükle, örneğin 1. saniyeye.</li><li>Önizlemede <strong>nesneyi sürükle</strong>: kırmızı çizgiye kendiliğinden bir anahtar konur.</li><li>Kırmızı çizgiyi biraz daha ilerlet ve nesneyi yine sürükle: işte bir anahtar daha. Yol önizlemede çizilir.</li><li>İzlemek için <strong>▶ Oynat</strong> düğmesine dokun.</li><li>Bir ad yaz, <strong>Kaydet</strong> düğmesine, sonra <strong>Sahneye koy</strong> düğmesine dokun: oyun başlayınca nesne bu hareketi yapar.</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="Gerçek sahnede penguenin yolu. Zaman çizgisindeki yuvarlaklar anahtarlardır" loading="lazy"><figcaption>Gerçek sahnede penguenin yolu. Zaman çizgisindeki yuvarlaklar anahtarlardır</figcaption></figure>
+<p>Bir anahtarı değiştirmek için yuvarlağına dokun. Daha erkene ya da daha geçe almak için bu yuvarlağı sürükleyebilir ya da sağdaki ayarları kullanabilirsin:</p>
+<div class="method"><ul><li><strong>Döndürme</strong>: nesne eğilir ya da tam bir tur atar.</li><li><strong>Boyut</strong>: büyür ya da küçülür. Başlangıçta boyutu her zaman sahnedekiyle aynıdır.</li><li><strong>Saydamlık</strong>: yavaş yavaş silinir ya da belirir.</li><li><strong>Yumuşak kalkış</strong>: birden fırlamak yerine yavaşça harekete geçer.</li><li><strong>Resmi çevir</strong>: bu anahtardan sonra öbür tarafa bakar. Geri dönüş için kullanışlıdır.</li><li><strong>Anahtarı kaldır</strong>: anahtar kaybolur. Yalnızca ilk anahtar hep kalır.</li></ul></div>
+<p class="tip">💡 Ekran küçükse <strong>sağdaki menüyü yukarı kaydır</strong>: <strong>Nesneyi değiştir...</strong> düğmesi en alttadır. <strong>Sahneyi göster : hayır</strong> düğmesi de sahnenin geri kalanı seni rahatsız edince onu gizler.</p>
+<p>Solda <strong>Döngüde</strong> ayarı hareketi hiç bitmeden tekrarlar, <strong>Süre</strong> ayarı uzunluğunu belirler, <strong>Geri al</strong> düğmesi de yanlış yaptığında bir adım geri döner.</p>
+<h2 id="blocs">5. İlerlerken yürümek: resim blokları</h2>
+<p>Ayaklarını oynatmadan kayan bir karakter tuhaf görünür. Bu yüzden animasyonunu hareketin <strong>içine</strong> eklersin:</p>
+<div class="method"><ol><li>Kırmızı çizgiyi yürümeye başladığı yere koy.</li><li><strong>+ Resimler</strong> düğmesine dokun ve bir animasyon seç, örneğin “walk”. Zaman çizgisinin altına bir blok konur.</li><li>Yerini değiştirmek için bloğu sürükle. Uzatmak için kenarlarından çek: blok sürdükçe animasyon tekrarlanır.</li><li>Arkasına başka bloklar ekle: yürüme, zıplama, yürüme…</li></ol></div>
+<p>Bir bloğa dokununca ayarları çıkar: <strong>Hız</strong>, <strong>Süre</strong> ve <strong>Animasyonu değiştir...</strong> düğmesi. İki blok arasında karakter normal animasyonuna döner.</p>
+<p class="tip">💡 YopD'nin ana sayfasında, <strong>Örnekler</strong> sekmesindeki <strong>Animasyon denemesi</strong> projesi bunların hepsini gösterir: bir penguen yürür, zıplar, arkasını döner ve geri gelir. Nasıl yapıldığını görmek için <strong>Bir animasyonu değiştir...</strong> düğmesiyle “promenade” hareketini aç.</p>
+<h2 id="noeuds">6. Bir animasyonu düğümle başlat</h2>
+<p>Sahneye konan bir hareket oyunun başında kendiliğinden başlar. Onu <strong>tam istediğin anda</strong> başlatmak için düğümleri kullan:</p>
+<div class="method"><ul><li><strong>Adlı animasyonu oynat</strong>: animasyonunun ya da hareketinin adını yaz. Nasıl oynayacağını seçebilirsin: <strong>Bir kez</strong> ya da <strong>Döngüde</strong>.</li><li><strong>Hareketi oynat</strong> ve <strong>Hareketi durdur</strong>: 4. adımdaki hareketler için.</li></ul></div>
+<p>Örnek: dokununca dönen bir yıldız.</p>
+<div class="method"><ol><li>Araçla “spin” adında bir hareket yap: yıldız biraz yükselir, büyür ve tam bir tur atar. <strong>Döngüde</strong> ayarını “hayır” yap, sonra <strong>Kaydet</strong> düğmesine dokun, ama hareketi sahneye koyma.</li><li>Düğümleri aç ve <strong>Nesneye dokununca</strong> olayını ekle, nesne olarak yıldızı seç.</li><li>Onu <strong>Adlı animasyonu oynat</strong> düğümüne bağla; nesne olarak yıldızı seç, ad olarak “spin” yaz.</li><li>Oyunu başlat ve yıldıza dokun.</li></ol></div>
+<p class="tip attention">⚠️ Nesnenin aynı adı taşıyan bir animasyonu <strong>ve</strong> bir hareketi varsa düğüm animasyonu oynatır. Onlara farklı adlar ver.</p>
+<h2 id="ou">Animasyonlarım nerede?</h2>
+<p><strong>Assets</strong> penceresinde, <strong>Animasyonlar</strong> klasöründe. Yirmi resmi olsa bile her animasyon orada <strong>tek bir satırdır</strong>. Ona dokun, sonra <strong>Düzenle</strong> düğmesine dokun: araç doğrudan o animasyonla açılır.</p>
+<h2 id="conseils">Birkaç öneri</h2>
+<div class="method"><ul><li><strong>Az anahtar daha güzel durur.</strong> İki ya da üç anahtar çoğu zaman on anahtardan daha akıcı bir hareket verir.</li><li><strong>Takılmadan tekrarlayan bir hareket için</strong> son anahtar ilkine benzemelidir.</li><li><strong>Bütün resimlerin aynı boyutta olmalı</strong>, yoksa karakter titrer. YopD'nin kestiği bir sayfada bu sorun hiç olmaz.</li><li><strong>İleri geri dolaşan bir düşman için</strong> anahtara gerek yok: <strong>Devriye</strong> hareket biçimi yeter.</li></ul></div>
+</main>
+<footer>YopD · bir animasyon yap</footer>
+</body>
+</html>

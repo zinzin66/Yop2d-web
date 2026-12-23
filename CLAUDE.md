@@ -241,6 +241,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   Musique de YopD (essai 243) : 9 captures `yopd/guides/img/musique_1..9.jpg` de l'utilisateur (essai 243)
   Idée `creer_musique` dans la page « Je veux faire… »
   (13 langues). Sitemap : 13 pages. Le défilement de la liste des instruments est corrigé dans l'essai 247 de YopD.
+  23/12/2026 (soir) : 8e aide « Créer une animation » (`animation`, `outils/guide_animation_yopd/`, 13 langues ; traduites par Claude, PAS RELUES) pour l'outil
+  Animation de YopD (essai 248) : 5 captures `yopd/guides/img/animation_1..5.jpg` prises par Claude avec le projet « Essai animation ». Idées `animation` et `bouger`
+  de la page « Je veux faire… » reliées à cette aide. Hors du français, les noms d'animation cités sont « walk » et « jump » (reconnus par YopD).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

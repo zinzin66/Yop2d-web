@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アニメーションを作る | YopD</title>
+<meta name="description" content="YopDの「アニメーション」ツールを使えば、何枚かの画像や1枚の画像シートからキャラクターを歩かせたり、シーンのどんなオブジェクトでも指でドラッグして動かしたりできます。何も書く必要はなく、本物のシーンの中でプレビューできます。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<meta property="og:title" content="アニメーションを作る | YopD">
+<meta property="og:description" content="YopDの「アニメーション」ツールを使えば、何枚かの画像や1枚の画像シートからキャラクターを歩かせたり、シーンのどんなオブジェクトでも指でドラッグして動かしたりできます。何も書く必要はなく、本物のシーンの中でプレビューできます。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="musique.html">音楽</a>
+<a href="langue.html">言語を選ぶ</a>
+<a href="particules.html">パーティクル効果</a>
+<a href="animation.html" class="ici" aria-current="page">アニメーション</a>
+</div></details>
+<a class="chercher" href="../../ja/recherche.html">🔍 さがす</a>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>アニメーションを作る</h1>
+<p>ガイド · パラパラまんが、画像シートの切り分け、動くオブジェクト</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <a href="../de/animation.html" hreflang="de">Deutsch</a> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <a href="../id/animation.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/animation.html" hreflang="ar">العربية</a> · <a href="../fa/animation.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopDのテスト版248以降が対象です。「アニメーション」ツールは2Dのシーンで使えます。画面の写真はフランス語です。</p>
+<h2 id="deux">2種類のアニメーション</h2>
+<p>ゲームに動きをつけるには、2つのちがうものが必要です。YopDでは、それが<strong>1つのツール</strong>にまとまっています：</p>
+<div class="method"><ul><li><strong>複数の画像で</strong>：パラパラまんがと同じです。ほとんど同じ絵がとても速く切りかわると、キャラクターが歩いているように見えます。<strong>その場で</strong>歩きます。</li><li><strong>オブジェクトを動かす</strong>：オブジェクトが進んだり、回ったり、大きくなったり、消えたりします。いくつかの時点でどこにいるかを教えれば、その間の道のりはYopDがやってくれます。</li></ul></div>
+<p><strong>両方を組み合わせる</strong>こともできます。たとえば、足を動かして歩きながら画面を横切るペンギンです（ステップ5を見てください）。</p>
+<h2 id="ouvrir">1. ツールを開く</h2>
+<div class="method"><ol><li>2Dのプロジェクトを開き、上のバーの<strong>ツール</strong>をタッチします。</li><li><strong>アニメーション...</strong>をタッチすると、ウィンドウが開き、2枚のカードが表示されます。</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="「アニメーション」ツールの2枚のカード" loading="lazy"><figcaption>「アニメーション」ツールの2枚のカード</figcaption></figure>
+<p>カードの下の<strong>アニメーションを直す...</strong>ボタンで、前に作ったアニメーションをもう一度開けます。</p>
+<p class="tip">💡 パーツごとに描いたキャラクターの腕や足を曲げたいですか？それは別のツールです。<strong>ツール</strong>、次に<strong>人形...</strong>をタッチしてください。話す顔を作りたいときは、<a href="portrait.html">動く顔絵</a>を読んでみてください。</p>
+<h2 id="images">2. 何枚かの画像でアニメーションを作る</h2>
+<p><strong>複数の画像で</strong>のカードをタッチして、次の順に進めます：</p>
+<div class="method"><ol><li>アニメーションに名前をつけ（「walk」「idle」「jump」…）、キャラクターにも名前をつけます。</li><li><strong>+ 画像...</strong>をタッチして、絵を選びます。名前が続き番号になっていれば（walk_1、walk_2…）、<strong>シリーズ全部</strong>で一度に全部選べます。<strong>インポート...</strong>で、端末の中の画像を取りこめます。</li><li>画像が下に並びます。1枚をタッチして選び、<strong>◀ 前へ</strong>か<strong>後へ ▶</strong>で順番を変えます。<strong>複製</strong>や<strong>外す</strong>もできます。</li><li><strong>1秒のフレーム数</strong>を調整します。数字が小さいと遅く、大きいと速くなります。8から12の間なら、歩く動きはもう十分きれいです。</li><li><strong>最後に</strong>どうなるかを選びます（すぐ下で説明します）。</li><li><strong>保存</strong>をタッチします。このアニメーションを再生する新しいオブジェクトがほしいときは、続けて<strong>シーンに配置</strong>をタッチします。</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="ペンギンの歩き：まん中にプレビュー、下に順番に並んだ画像" loading="lazy"><figcaption>ペンギンの歩き：まん中にプレビュー、下に順番に並んだ画像</figcaption></figure>
+<p class="tip">💡 魔法のような名前があります。「walk」や「jump」という名前のアニメーションは、キャラクターが歩いたりジャンプしたりすると、ノードがなくても<strong>自動で</strong>再生されます。</p>
+<p><strong>最後に</strong>には、3つの選択肢があります：</p>
+<div class="method"><ul><li><strong>ループ</strong>：アニメーションがずっとくり返されます（歩く、息をする）。</li><li><strong>止まる</strong>：最後の画像のまま止まります（たおれる、宝箱を開ける）。</li><li><strong>往復</strong>：逆向きにもどり、それからまた前に進みます（風にゆれる草）。</li></ul></div>
+<h2 id="planche">3. 画像シートを切り分ける</h2>
+<p>インターネットでは、1人のキャラクターの絵が全部<strong>1枚の大きな画像に</strong>まとめられていることがよくあります。これが画像シートです。YopDが代わりに切り分けてくれます。</p>
+<div class="method"><ol><li>ステップ2の画面で<strong>シートを切る...</strong>をタッチし、画像を選びます。</li><li>YopDが<strong>列</strong>と<strong>行</strong>の数を自動で見つけます。マス目がずれていたら、<strong>–</strong> と <strong>+</strong> で直します。<strong>自動で探す</strong>をタッチすると、もう一度探します。</li><li>最初は1行目だけが残されます。1行に1つのアニメーションが入っていることが多いからです。別の行をタッチするか、<strong>すべて</strong>をタッチしてシート全体を残します。</li><li>マスをタッチすると、残すか外すかを選べます。空のマスは、はじめから外れています。</li><li>プレビューを見て、<strong>アニメーションを作る</strong>をタッチします。</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="6列2行のシートが自動で切り分けられたところ。1行目が残っています" loading="lazy"><figcaption>6列2行のシートが自動で切り分けられたところ。1行目が残っています</figcaption></figure>
+<p class="tip attention">⚠️ シートの背景は<strong>透明</strong>でなければいけません。背景が白や色つきでも、YopDはマスを見つけますが、キャラクターのまわりに背景が見えたままになります。</p>
+<h2 id="bouger">4. オブジェクトを動かす</h2>
+<p>シーンで動かしたいオブジェクトをタッチし、<strong>ツール</strong>、<strong>アニメーション...</strong>、<strong>オブジェクトを動かす</strong>のカードの順にタッチします。あとからリストで選ぶこともできます。右側の<strong>シーンのオブジェクト</strong>には、すでに置いたもの（画像、テキスト、ボタン、パーティクル…）が全部表示され、<strong>プロジェクトの画像</strong>にはあなたの画像が表示されます。</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="動かすものを選ぶリスト：シーンのオブジェクトには、それぞれ写真がついています" loading="lazy"><figcaption>動かすものを選ぶリスト：シーンのオブジェクトには、それぞれ写真がついています</figcaption></figure>
+<p>すべてのもとになるのが<strong>キー</strong>です。キーとは、ある瞬間のオブジェクトの写真のようなものです。どこにいるか、大きさ、かたむきを覚えています。2つのキーの間は、YopDがオブジェクトを自動で動かします。</p>
+<div class="method"><ol><li>下にあるのがタイムラインです。0秒にある最初のキーがスタートです。<strong>赤い線</strong>は、今いる時点を示します。</li><li>赤い線を、好きな時点までドラッグします。たとえば1秒のところです。</li><li>プレビューの中で<strong>オブジェクトをドラッグ</strong>すると、赤い線のところにキーが自動で置かれます。</li><li>赤い線をさらに先へ動かし、もう一度オブジェクトを動かすと、次のキーができます。通り道がプレビューに描かれます。</li><li><strong>▶ 再生</strong>をタッチして見てみます。</li><li>名前を書いて<strong>保存</strong>をタッチし、次に<strong>シーンに配置</strong>をタッチします。ゲームが始まると、オブジェクトがこの動きをします。</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="本物のシーンの中の、ペンギンの通り道。タイムラインの丸がキーです" loading="lazy"><figcaption>本物のシーンの中の、ペンギンの通り道。タイムラインの丸がキーです</figcaption></figure>
+<p>キーを変えるには、その丸をタッチします。丸をドラッグして早くしたり遅くしたり、右側の設定を使ったりできます：</p>
+<div class="method"><ul><li><strong>回転</strong>：オブジェクトがかたむいたり、ぐるっと1回転したりします。</li><li><strong>サイズ</strong>：大きくなったり、小さくなったりします。スタートでは、いつもシーンの中と同じ大きさです。</li><li><strong>透明度</strong>：少しずつ消えたり、現れたりします。</li><li><strong>なめらかに開始</strong>：急に飛び出さず、ゆっくり動きはじめます。</li><li><strong>画像を左右反転</strong>：このキーから反対側を向きます。Uターンに便利です。</li><li><strong>キーを外す</strong>：キーが消えます。最初のキーだけは、いつも残ります。</li></ul></div>
+<p class="tip">💡 画面が小さいときは、<strong>右側のメニューを上にスライド</strong>してください。<strong>オブジェクトを変更...</strong>ボタンはいちばん下にあります。背景がじゃまなときは、<strong>シーンを表示 : いいえ</strong>でかくせます。</p>
+<p>左側では、<strong>ループ</strong>で動きをずっとくり返し、<strong>時間</strong>で長さを決めます。まちがえたときは、<strong>元に戻す</strong>で前にもどれます。</p>
+<h2 id="blocs">5. 進みながら歩く：画像のブロック</h2>
+<p>足を動かさずにすべっていくキャラクターは、ちょっと変です。そこで、動きの<strong>中に</strong>アニメーションを入れます：</p>
+<div class="method"><ol><li>歩きはじめるところに赤い線を置きます。</li><li><strong>+ 画像</strong>をタッチして、アニメーションを選びます。たとえば「walk」です。タイムラインの下にブロックが置かれます。</li><li>ブロックをドラッグして動かします。はしを引っぱると長くなり、ブロックが続く間、アニメーションがくり返されます。</li><li>後ろに別のブロックを足していきます：walk、jump、walk…</li></ol></div>
+<p>ブロックをタッチすると、<strong>速度</strong>や<strong>時間</strong>を調整したり、<strong>アニメを変更...</strong>で別のアニメーションにしたりできます。ブロックとブロックの間では、キャラクターはふだんのアニメーションにもどります。</p>
+<p class="tip">💡 YopDのホーム画面の<strong>サンプル</strong>タブにある<strong>アニメーションのテスト</strong>プロジェクトで、これが全部見られます。ペンギンが歩き、ジャンプし、ふり向いて、もどってきます。動き「promenade」を<strong>アニメーションを直す...</strong>で開いて、どう作られているか見てみましょう。</p>
+<h2 id="noeuds">6. ノードでアニメーションを始める</h2>
+<p>シーンに置いた動きは、ゲームの最初に自動で始まります。<strong>決まったタイミングで</strong>始めたいときは、ノードを使います：</p>
+<div class="method"><ul><li><strong>指定したアニメーションを再生</strong>：アニメーションまたは動きの名前を書きます。<strong>1回</strong>か<strong>ループ</strong>かを選べます。</li><li><strong>動きを再生</strong>と<strong>動きを停止</strong>：ステップ4の動きに使います。</li></ul></div>
+<p>例：星をタッチすると回る。</p>
+<div class="method"><ol><li>ツールで「spin」という動きを作ります。星が少し上がり、大きくなって、1回転します。<strong>ループ</strong>を「いいえ」にして、<strong>保存</strong>をタッチします。シーンには置きません。</li><li>ノードを開いて、イベント<strong>オブジェクトをタッチしたとき</strong>を追加し、対象を星にします。</li><li>それを<strong>指定したアニメーションを再生</strong>ノードにつなぎ、対象を星、名前を「spin」にします。</li><li>ゲームを始めて、星をタッチします。</li></ol></div>
+<p class="tip attention">⚠️ オブジェクトに同じ名前のアニメーション<strong>と</strong>動きの両方があると、ノードはアニメーションのほうを再生します。ちがう名前をつけてください。</p>
+<h2 id="ou">作ったアニメーションはどこ？</h2>
+<p><strong>Assets</strong>ウィンドウの<strong>アニメーション</strong>フォルダーにあります。画像が20枚あっても、アニメーション1つにつき<strong>1行だけ</strong>です。タッチしてから<strong>編集</strong>をタッチすると、そのアニメーションがツールで直接開きます。</p>
+<h2 id="conseils">いくつかのコツ</h2>
+<div class="method"><ul><li><strong>キーは少ないほうがきれいです。</strong>10個より、2つか3つのほうがなめらかな動きになることがよくあります。</li><li><strong>カクッとしないループにするには</strong>、最後のキーを最初のキーと同じようにします。</li><li><strong>画像は全部同じサイズにしてください</strong>。そうしないと、キャラクターがガタガタふるえます。YopDで切り分けたシートなら、この問題は起きません。</li><li><strong>行ったり来たりする敵には</strong>、キーはいりません。<strong>パトロール</strong>という動き方だけで十分です。</li></ul></div>
+</main>
+<footer>YopD · アニメーションを作る</footer>
+</body>
+</html>

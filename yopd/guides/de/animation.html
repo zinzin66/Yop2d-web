@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eine Animation erstellen | YopD</title>
+<meta name="description" content="Mit dem Animations-Werkzeug von YopD lässt du eine Figur aus mehreren Bildern oder einem Spritesheet laufen, und du bewegst jedes Objekt der Szene, indem du es mit dem Finger ziehst. Ohne etwas zu schreiben, mit einer Vorschau in der echten Szene.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<meta property="og:title" content="Eine Animation erstellen | YopD">
+<meta property="og:description" content="Mit dem Animations-Werkzeug von YopD lässt du eine Figur aus mehreren Bildern oder einem Spritesheet laufen, und du bewegst jedes Objekt der Szene, indem du es mit dem Finger ziehst. Ohne etwas zu schreiben, mit einer Vorschau in der echten Szene.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../de/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Hilfe ▾</summary><div class="liste">
+<a href="scripts.html">Skripte in YopD</a>
+<a href="noeud-script.html">Einen Knoten mit einem Skript erstellen</a>
+<a href="novel.html">Der Novel-Modus</a>
+<a href="portrait.html">Animiertes Porträt</a>
+<a href="musique.html">Musik</a>
+<a href="langue.html">Die Sprache wählen</a>
+<a href="particules.html">Partikeleffekte</a>
+<a href="animation.html" class="ici" aria-current="page">Animation</a>
+</div></details>
+<a class="chercher" href="../../de/recherche.html">🔍 Suchen</a>
+<a class="retour" href="../../../de/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Eine Animation erstellen</h1>
+<p>Anleitung · Bilder wie im Zeichentrickfilm, Spritesheets, bewegte Objekte</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <strong>Deutsch</strong> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <a href="../id/animation.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation.html" hreflang="zh">中文</a> · <a href="../ja/animation.html" hreflang="ja">日本語</a> · <a href="../ar/animation.html" hreflang="ar">العربية</a> · <a href="../fa/animation.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Für YopD ab Testversion 248. Das Animations-Werkzeug funktioniert in 2D-Szenen. Die Bildschirmfotos sind auf Französisch.</p>
+<h2 id="deux">Zwei Arten von Animationen</h2>
+<p>Um ein Spiel zum Leben zu erwecken, brauchst du zwei verschiedene Dinge. In YopD findest du sie in <strong>einem einzigen Werkzeug</strong>:</p>
+<div class="method"><ul><li><strong>Mit mehreren Bildern</strong>: wie im Zeichentrickfilm. Fast gleiche Zeichnungen folgen sehr schnell aufeinander, und es sieht so aus, als ob die Figur läuft. Sie läuft <strong>auf der Stelle</strong>.</li><li><strong>Ein Objekt bewegen</strong>: Das Objekt bewegt sich vorwärts, dreht sich, wird größer oder verschwindet. Du zeigst, wo es zu bestimmten Zeitpunkten sein soll, und YopD macht den Rest des Weges.</li></ul></div>
+<p>Und du kannst <strong>beides mischen</strong>: ein Pinguin, der mit seinen Füßen läuft, während er den Bildschirm überquert (siehe Schritt 5).</p>
+<h2 id="ouvrir">1. Das Werkzeug öffnen</h2>
+<div class="method"><ol><li>Öffne ein 2D-Projekt und tippe in der Leiste oben auf <strong>Werkzeuge</strong>.</li><li>Tippe auf <strong>Animation...</strong>: Das Fenster öffnet sich und zeigt zwei Karten.</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="Die zwei Karten des Animations-Werkzeugs" loading="lazy"><figcaption>Die zwei Karten des Animations-Werkzeugs</figcaption></figure>
+<p>Der Knopf <strong>Animation ändern...</strong> unter den Karten öffnet eine Animation wieder, die du schon gemacht hast.</p>
+<p class="tip">💡 Du möchtest die Arme und Beine einer Figur beugen, die aus einzelnen Teilen gezeichnet ist? Dafür gibt es ein anderes Werkzeug: <strong>Werkzeuge</strong>, dann <strong>Gliederpuppe...</strong>. Und für ein sprechendes Gesicht lies <a href="portrait.html">Animiertes Porträt</a>.</p>
+<h2 id="images">2. Eine Animation mit mehreren Bildern</h2>
+<p>Tippe auf die Karte <strong>Mit mehreren Bildern</strong> und folge diesen Schritten:</p>
+<div class="method"><ol><li>Gib der Animation einen Namen („walk“, „idle“, „jump“ …) und gib auch der Figur einen Namen.</li><li>Tippe auf <strong>+ Bilder...</strong> und wähle deine Zeichnungen. Wenn ihre Namen aufeinander folgen (walk_1, walk_2 …), nimmt <strong>Ganze Serie</strong> alle auf einmal. <strong>Importieren...</strong> holt Bilder von deinem Gerät.</li><li>Die Bilder stehen unten in einer Reihe. Tippe eines an, um es auszuwählen. Mit <strong>◀ Früher</strong> oder <strong>Später ▶</strong> verschiebst du es, dazu gibt es <strong>Duplizieren</strong> und <strong>Entfernen</strong>.</li><li>Stelle <strong>Bilder pro Sekunde</strong> ein: Eine kleine Zahl ist langsam, eine große Zahl ist schnell. Zwischen 8 und 12 sieht das Laufen schon schön aus.</li><li>Wähle, was <strong>Am Ende</strong> passiert (siehe gleich darunter).</li><li>Tippe auf <strong>Speichern</strong> und dann auf <strong>In die Szene setzen</strong>, wenn du ein neues Objekt möchtest, das diese Animation abspielt.</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="Der laufende Pinguin: in der Mitte die Vorschau, unten die Bilder in der richtigen Reihenfolge" loading="lazy"><figcaption>Der laufende Pinguin: in der Mitte die Vorschau, unten die Bilder in der richtigen Reihenfolge</figcaption></figure>
+<p class="tip">💡 Manche Namen sind magisch: Eine Animation mit dem Namen „walk“ oder „jump“ wird <strong>von selbst</strong> abgespielt, wenn die Figur läuft oder springt, ganz ohne Knoten.</p>
+<p>Bei <strong>Am Ende</strong> hast du drei Möglichkeiten:</p>
+<div class="method"><ul><li><strong>Endlos</strong>: Die Animation beginnt immer wieder von vorn (laufen, atmen).</li><li><strong>Anhalten</strong>: Sie bleibt beim letzten Bild stehen (hinfallen, eine Truhe öffnen).</li><li><strong>Hin und her</strong>: Sie läuft rückwärts und dann wieder vorwärts (Gras im Wind).</li></ul></div>
+<h2 id="planche">3. Ein Spritesheet zerschneiden</h2>
+<p>Im Internet sind oft alle Zeichnungen einer Figur <strong>in einem einzigen großen Bild</strong> gesammelt: Das ist ein Spritesheet. YopD zerschneidet es für dich.</p>
+<div class="method"><ol><li>Tippe auf der Seite aus Schritt 2 auf <strong>Sheet schneiden...</strong> und wähle das Bild.</li><li>YopD findet die Anzahl bei <strong>Spalten</strong> und <strong>Zeilen</strong> von selbst. Wenn das Raster nicht passt, korrigiere es mit <strong>–</strong> und <strong>+</strong>. <strong>Für mich finden</strong> startet die Suche neu.</li><li>Am Anfang wird nur die erste Zeile behalten, denn oft gibt es eine Animation pro Zeile. Tippe auf eine andere Zeile oder auf <strong>Alle</strong>, um das ganze Spritesheet zu behalten.</li><li>Tippe auf ein Feld, um es zu behalten oder wegzulassen. Leere Felder sind schon weggelassen.</li><li>Sieh dir die Vorschau an und tippe dann auf <strong>Animation erstellen</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="Ein Spritesheet mit 6 Spalten und 2 Zeilen, automatisch zerschnitten. Die erste Zeile wird behalten" loading="lazy"><figcaption>Ein Spritesheet mit 6 Spalten und 2 Zeilen, automatisch zerschnitten. Die erste Zeile wird behalten</figcaption></figure>
+<p class="tip attention">⚠️ Ein Spritesheet muss einen <strong>durchsichtigen</strong> Hintergrund haben. Ist der Hintergrund weiß oder farbig, findet YopD die Felder trotzdem, aber der Hintergrund bleibt um die Figur herum sichtbar.</p>
+<h2 id="bouger">4. Ein Objekt bewegen</h2>
+<p>Tippe in der Szene auf das Objekt, das sich bewegen soll, dann auf <strong>Werkzeuge</strong>, <strong>Animation...</strong> und die Karte <strong>Ein Objekt bewegen</strong>. Du kannst es auch später in der Liste auswählen: Rechts zeigt <strong>Objekte der Szene</strong> alles, was du schon platziert hast (Bilder, Texte, Knöpfe, Partikel …), und <strong>Bilder des Projekts</strong> zeigt deine Bilder.</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="Die Liste, in der du wählst, was sich bewegt: Jedes Objekt der Szene hat sein Bild" loading="lazy"><figcaption>Die Liste, in der du wählst, was sich bewegt: Jedes Objekt der Szene hat sein Bild</figcaption></figure>
+<p>Alles beruht auf <strong>Schlüsseln</strong>. Ein Schlüssel ist wie ein Foto des Objekts zu einem bestimmten Zeitpunkt: wo es ist, wie groß es ist, wie schräg es steht. Zwischen zwei Schlüsseln bewegt YopD das Objekt von selbst.</p>
+<div class="method"><ol><li>Unten ist die Zeitleiste. Der erste Schlüssel, bei 0 Sekunden, ist der Start. Der <strong>rote Strich</strong> zeigt den Zeitpunkt, an dem du gerade bist.</li><li>Zieh den roten Strich zum gewünschten Zeitpunkt, zum Beispiel 1 Sekunde.</li><li><strong>Zieh das Objekt</strong> in der Vorschau: Am roten Strich entsteht von selbst ein Schlüssel.</li><li>Schieb den roten Strich weiter und bewege das Objekt noch einmal: Das ist der nächste Schlüssel. Der Weg wird in der Vorschau gezeichnet.</li><li>Tippe auf <strong>▶ Abspielen</strong>, um es dir anzusehen.</li><li>Schreib einen Namen, tippe auf <strong>Speichern</strong> und dann auf <strong>In die Szene setzen</strong>: Das Objekt macht diese Bewegung, wenn das Spiel startet.</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="Der Weg des Pinguins in der echten Szene. Die Kreise auf der Zeitleiste sind die Schlüssel" loading="lazy"><figcaption>Der Weg des Pinguins in der echten Szene. Die Kreise auf der Zeitleiste sind die Schlüssel</figcaption></figure>
+<p>Um einen Schlüssel zu ändern, tippe auf seinen Kreis. Du kannst diesen Kreis nach links oder rechts ziehen, damit der Schlüssel früher oder später kommt, oder die Einstellungen rechts benutzen:</p>
+<div class="method"><ul><li><strong>Drehung</strong>: Das Objekt neigt sich oder macht eine ganze Drehung.</li><li><strong>Größe</strong>: Es wird größer oder kleiner. Am Start ist es immer so groß wie in der Szene.</li><li><strong>Transparenz</strong>: Es verschwindet oder erscheint nach und nach.</li><li><strong>Sanfter Start</strong>: Es fährt langsam an, statt auf einen Schlag loszulegen.</li><li><strong>Bild umdrehen</strong>: Ab diesem Schlüssel schaut es in die andere Richtung. Praktisch zum Umkehren.</li><li><strong>Schlüssel entfernen</strong>: Der Schlüssel verschwindet. Nur der erste bleibt immer.</li></ul></div>
+<p class="tip">💡 Wenn der Bildschirm klein ist, <strong>schieb das Menü rechts nach oben</strong>: Der Knopf <strong>Objekt ändern...</strong> ist ganz unten. Und <strong>Szene zeigen : nein</strong> blendet die Umgebung aus, wenn sie dich stört.</p>
+<p>Links wiederholt <strong>Endlos</strong> die Bewegung ohne Ende, <strong>Dauer</strong> stellt ihre Länge ein, und <strong>Rückgängig</strong> geht einen Schritt zurück, wenn du dich vertan hast.</p>
+<h2 id="blocs">5. Laufen und dabei vorankommen: die Bilderblöcke</h2>
+<p>Eine Figur, die gleitet, ohne die Füße zu bewegen, sieht komisch aus. Deshalb fügst du ihre Animation <strong>in</strong> die Bewegung ein:</p>
+<div class="method"><ol><li>Setz den roten Strich dorthin, wo sie zu laufen beginnt.</li><li>Tippe auf <strong>+ Bilder</strong> und wähle eine Animation, zum Beispiel „walk“. Unter der Zeitleiste erscheint ein Block.</li><li>Zieh den Block, um ihn zu verschieben. Zieh an seinen Rändern, um ihn länger zu machen: Die Animation wiederholt sich, solange der Block dauert.</li><li>Füge dahinter weitere Blöcke hinzu: laufen, springen, laufen …</li></ol></div>
+<p>Tippe auf einen Block, um <strong>Tempo</strong> und <strong>Dauer</strong> einzustellen oder um <strong>Animation ändern...</strong> zu benutzen. Zwischen zwei Blöcken zeigt die Figur wieder ihre normale Animation.</p>
+<p class="tip">💡 Das Projekt <strong>Animations-Test</strong> auf der Startseite von YopD, Reiter <strong>Beispiele</strong>, zeigt das alles: Ein Pinguin läuft, springt, dreht sich um und kommt zurück. Öffne seine Bewegung „promenade“ mit <strong>Animation ändern...</strong>, um zu sehen, wie sie gemacht ist.</p>
+<h2 id="noeuds">6. Eine Animation mit einem Knoten starten</h2>
+<p>Eine Bewegung, die in der Szene platziert ist, startet von selbst am Anfang des Spiels. Um sie <strong>zu einem bestimmten Zeitpunkt</strong> zu starten, nimmst du Knoten:</p>
+<div class="method"><ul><li><strong>Benannte Animation abspielen</strong>: Schreib den Namen deiner Animation oder deiner Bewegung hinein. Du kannst wählen, wie sie abgespielt wird: <strong>Einmal</strong> oder <strong>Endlos</strong>.</li><li><strong>Bewegung abspielen</strong> und <strong>Bewegung stoppen</strong>: für die Bewegungen aus Schritt 4.</li></ul></div>
+<p>Beispiel: Ein Stern dreht sich, wenn du ihn antippst.</p>
+<div class="method"><ol><li>Mach mit dem Werkzeug eine Bewegung namens „spin“: Der Stern steigt ein wenig auf, wird größer und macht eine ganze Drehung. Stelle <strong>Endlos</strong> auf „nein“ und tippe auf <strong>Speichern</strong>, ohne sie in die Szene zu setzen.</li><li>Öffne die Knoten und füge das Ereignis <strong>Bei Tipp auf Objekt</strong> hinzu, eingestellt auf den Stern.</li><li>Verbinde es mit dem Knoten <strong>Benannte Animation abspielen</strong>, eingestellt auf den Stern, mit dem Namen „spin“.</li><li>Starte das Spiel und tippe auf den Stern.</li></ol></div>
+<p class="tip attention">⚠️ Hat das Objekt eine Animation <strong>und</strong> eine Bewegung mit demselben Namen, spielt der Knoten die Animation ab. Gib ihnen verschiedene Namen.</p>
+<h2 id="ou">Wo sind meine Animationen?</h2>
+<p>Im Fenster <strong>Assets</strong>, Ordner <strong>Animationen</strong>. Jede Animation ist dort <strong>eine einzige Zeile</strong>, auch wenn sie zwanzig Bilder hat. Tippe sie an und dann auf <strong>Bearbeiten</strong>: Das Werkzeug öffnet sich direkt mit dieser Animation.</p>
+<h2 id="conseils">Ein paar Tipps</h2>
+<div class="method"><ul><li><strong>Weniger Schlüssel sehen schöner aus.</strong> Zwei oder drei Schlüssel ergeben oft eine weichere Bewegung als zehn.</li><li><strong>Für eine Schleife ohne Ruck</strong> muss der letzte Schlüssel wie der erste aussehen.</li><li><strong>Deine Bilder müssen alle gleich groß sein</strong>, sonst zittert die Figur. Bei einem Spritesheet, das YopD zerschnitten hat, gibt es dieses Problem nie.</li><li><strong>Für einen Gegner, der hin und her läuft</strong>, brauchst du keine Schlüssel: Die Bewegungsart <strong>Patrouille</strong> reicht aus.</li></ul></div>
+</main>
+<footer>YopD · eine Animation erstellen</footer>
+</body>
+</html>

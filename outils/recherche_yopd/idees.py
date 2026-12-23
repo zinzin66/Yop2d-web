@@ -53,7 +53,7 @@ I('joystick', 'perso', '🕹️', {
 I('animation', 'perso', '🎞️', {
     'fr': ("Animer un personnage", "animation animer animé images sprite marche repos planche dessin bouger"),
     'en': ("Animate a character", "animation animate animated frames sprite spritesheet walk idle drawing")},
-  noeuds=["Jouer l'animation nommée"], aussi=["Vitesse de l'animation"], outils=['Animation...', 'Pantin...'], projets=['robi_robot'])
+  noeuds=["Jouer l'animation nommée"], aussi=["Vitesse de l'animation"], outils=['Animation...', 'Pantin...'], guides=['animation'], projets=['essai_animation', 'robi_robot'])
 I('aller-doigt', 'perso', '👣', {
     'fr': ("Aller là où on touche", "aller toucher point cliquer destination chemin déplacer trouver contourner murs labyrinthe pathfinding clic"),
     'en': ("Go where the player taps", "go tap touch point click destination path move find around walls maze pathfinding")},
@@ -119,7 +119,7 @@ I('detruire', 'objets', '🗑️', {
 I('mouvement', 'objets', '🎈', {
     'fr': ("Faire bouger, tourner ou flotter un objet", "bouger tourner rotation flotter glisser avancer déplacer balancer mouvement aller-retour va-et-vient"),
     'en': ("Make an object move, spin or float", "move spin rotate rotation float glide slide swing motion back and forth")},
-  noeuds=['Flotter', 'Tourner', 'Aller-retour', 'Glisser vers un objet', 'Avancer', 'Jouer le mouvement'], aussi=['Régler la vitesse'])
+  noeuds=['Flotter', 'Tourner', 'Aller-retour', 'Glisser vers un objet', 'Avancer', 'Jouer le mouvement'], aussi=['Régler la vitesse'], outils=['Animation...'], guides=['animation#bouger'], projets=['essai_animation'])
 I('plateforme-mobile', 'objets', '🛗', {
     'fr': ("Une plateforme qui bouge, un ascenseur", "plateforme mobile ascenseur monter descendre bouge porter lift"),
     'en': ("A moving platform or a lift", "moving platform lift elevator up down carry")},
