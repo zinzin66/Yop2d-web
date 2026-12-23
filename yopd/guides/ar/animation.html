@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اصنع رسومًا متحركة | YopD</title>
+<meta name="description" content="بأداة الرسوم المتحركة في YopD تجعل شخصية تمشي انطلاقًا من عدة صور أو من لوحة صور، وتحرّك أي كائن في المشهد بسحبه بإصبعك. دون كتابة أي شيء، مع معاينة داخل المشهد الحقيقي.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<meta property="og:title" content="اصنع رسومًا متحركة | YopD">
+<meta property="og:description" content="بأداة الرسوم المتحركة في YopD تجعل شخصية تمشي انطلاقًا من عدة صور أو من لوحة صور، وتحرّك أي كائن في المشهد بسحبه بإصبعك. دون كتابة أي شيء، مع معاينة داخل المشهد الحقيقي.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="scripts.html">السكربتات في YopD</a>
+<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="musique.html">الموسيقى</a>
+<a href="langue.html">اختيار اللغة</a>
+<a href="particules.html">مؤثرات الجسيمات</a>
+<a href="animation.html" class="ici" aria-current="page">الرسوم المتحركة</a>
+</div></details>
+<a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>اصنع رسومًا متحركة</h1>
+<p>دليل · صور متتابعة مثل أفلام الكرتون، لوحة صور تُقص، كائن يتحرك</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <a href="../de/animation.html" hreflang="de">Deutsch</a> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <a href="../id/animation.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation.html" hreflang="zh">中文</a> · <a href="../ja/animation.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/animation.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لتطبيق YopD، ابتداءً من النسخة التجريبية 248. أداة الرسوم المتحركة تعمل في مشاهد 2D. الصور بالفرنسية.</p>
+<h2 id="deux">نوعان من التحريك</h2>
+<p>لتبثّ الحياة في لعبة تحتاج إلى شيئين مختلفين. يجمعهما YopD في <strong>أداة واحدة</strong>:</p>
+<div class="method"><ul><li><strong>بعدة صور</strong>: مثل أفلام الكرتون. رسوم متشابهة جدًا تتتابع بسرعة كبيرة، فتبدو الشخصية كأنها تمشي. إنها تمشي <strong>في مكانها</strong>.</li><li><strong>تحريك كائن</strong>: الكائن يتقدم أو يدور أو يكبر أو يختفي. أنت تبيّن أين يجب أن يكون في لحظات معينة، وYopD يكمل بقية الطريق.</li></ul></div>
+<p>ويمكنك أن <strong>تمزج الاثنين</strong>: بطريق يمشي بقدميه وهو يعبر الشاشة (انظر الخطوة 5).</p>
+<h2 id="ouvrir">1. فتح الأداة</h2>
+<div class="method"><ol><li>افتح مشروع 2D، ثم المس <strong>أدوات</strong> في الشريط العلوي.</li><li>المس <strong>رسوم متحركة...</strong>: تنفتح النافذة وتعرض بطاقتين.</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="بطاقتا أداة الرسوم المتحركة" loading="lazy"><figcaption>بطاقتا أداة الرسوم المتحركة</figcaption></figure>
+<p>زر <strong>تعديل رسوم متحركة...</strong> تحت البطاقتين يعيد فتح رسوم متحركة صنعتها من قبل.</p>
+<p class="tip">💡 تريد أن تثني ذراعي شخصية مرسومة قطعًا وساقيها؟ تلك أداة أخرى: <strong>أدوات</strong> ثم <strong>دمية...</strong>. ولوجه يتكلم، اقرأ <a href="portrait.html">الصورة الشخصية المتحركة</a>.</p>
+<h2 id="images">2. رسوم متحركة بعدة صور</h2>
+<p>المس بطاقة <strong>بعدة صور</strong>، ثم اتبع هذه الخطوات:</p>
+<div class="method"><ol><li>أعطِ الرسوم المتحركة اسمًا («walk» للمشي، «idle» للسكون، «jump» للقفز…) وأعطِ الشخصية اسمًا.</li><li>المس <strong>+ صور...</strong> واختر رسومك. إذا كانت أسماؤها متتابعة (walk_1، walk_2…) فإن <strong>السلسلة كلها</strong> يأخذها كلها دفعة واحدة. و<strong>استيراد...</strong> يجلب صورًا من جهازك.</li><li>تصطف الصور في الأسفل. المس واحدة لتختارها، ثم <strong>◀ أبكر</strong> أو <strong>لاحقًا ▶</strong> لنقلها، أو <strong>تكرار</strong> أو <strong>إزالة</strong>.</li><li>اضبط <strong>الصور في الثانية</strong>: العدد الصغير بطيء، والعدد الكبير سريع. بين 8 و12 يكون المشي جميلًا.</li><li>اختر ما يحدث <strong>في النهاية</strong> (انظر بعد قليل).</li><li>المس <strong>حفظ</strong>، ثم <strong>وضع في المشهد</strong> إذا أردت كائنًا جديدًا يعرض هذه الرسوم المتحركة.</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="مشي البطريق: المعاينة في الوسط، والصور بالترتيب في الأسفل" loading="lazy"><figcaption>مشي البطريق: المعاينة في الوسط، والصور بالترتيب في الأسفل</figcaption></figure>
+<p class="tip">💡 بعض الأسماء سحرية: الرسوم المتحركة المسماة «walk» أو «jump» تعمل <strong>وحدها</strong> عندما تمشي الشخصية أو تقفز، دون أي عقدة.</p>
+<p>يقدّم <strong>في النهاية</strong> ثلاثة اختيارات:</p>
+<div class="method"><ul><li><strong>باستمرار</strong>: تبدأ الرسوم المتحركة من جديد بلا نهاية (المشي، التنفس).</li><li><strong>التوقف</strong>: تبقى على الصورة الأخيرة (السقوط، فتح صندوق).</li><li><strong>ذهاب وإياب</strong>: تعود إلى الوراء ثم إلى الأمام من جديد (عشب في الريح).</li></ul></div>
+<h2 id="planche">3. قص لوحة صور</h2>
+<p>على الإنترنت، كثيرًا ما تكون كل رسوم الشخصية مجموعة <strong>في صورة كبيرة واحدة</strong>: هذه هي لوحة الصور. يقصها YopD لك.</p>
+<div class="method"><ol><li>في شاشة الخطوة 2، المس <strong>قص لوحة...</strong>، ثم اختر الصورة.</li><li>يجد YopD وحده عدد <strong>أعمدة</strong> و<strong>صفوف</strong>. إذا لم تكن الشبكة في مكانها الصحيح، فصحّحها بالزرين <strong>–</strong> و<strong>+</strong>. و<strong>ابحث عنها لي</strong> يعيد البحث.</li><li>في البداية يُحتفظ بالصف الأول فقط، لأن كل صف يحوي غالبًا رسومًا متحركة واحدة. المس صفًا آخر، أو <strong>الكل</strong> للاحتفاظ باللوحة كلها.</li><li>المس خانة للاحتفاظ بها أو لإزالتها. الخانات الفارغة مزالة من قبل.</li><li>انظر إلى المعاينة، ثم المس <strong>إنشاء الرسوم المتحركة</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="لوحة من 6 أعمدة وصفين، قُصّت تلقائيًا. احتُفظ بالصف الأول" loading="lazy"><figcaption>لوحة من 6 أعمدة وصفين، قُصّت تلقائيًا. احتُفظ بالصف الأول</figcaption></figure>
+<p class="tip attention">⚠️ يجب أن تكون خلفية لوحة الصور <strong>شفافة</strong>. إذا كانت خلفيتها بيضاء أو ملونة فسيجد YopD الخانات مع ذلك، لكن الخلفية ستبقى ظاهرة حول الشخصية.</p>
+<h2 id="bouger">4. تحريك كائن</h2>
+<p>المس في المشهد الكائن الذي تريد تحريكه، ثم <strong>أدوات</strong>، ثم <strong>رسوم متحركة...</strong>، ثم بطاقة <strong>تحريك كائن</strong>. يمكنك أيضًا أن تختاره بعد ذلك من القائمة: على اليمين، <strong>عناصر المشهد</strong> يعرض كل ما وضعته من قبل (صور، نصوص، أزرار، جسيمات…) و<strong>صور المشروع</strong> يعرض صورك.</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="القائمة التي تختار منها ما يتحرك: لكل كائن في المشهد صورته" loading="lazy"><figcaption>القائمة التي تختار منها ما يتحرك: لكل كائن في المشهد صورته</figcaption></figure>
+<p>كل شيء يقوم على <strong>المفاتيح</strong>. المفتاح صورة سريعة للكائن في لحظة معينة: أين هو، وما حجمه، وكم هو مائل. وبين مفتاحين، يحرّك YopD الكائن وحده.</p>
+<div class="method"><ol><li>في الأسفل تجد الخط الزمني. المفتاح الأول، عند الثانية 0، هو البداية. <strong>الخط الأحمر</strong> يبيّن اللحظة التي أنت فيها.</li><li>اسحب الخط الأحمر إلى اللحظة التي تريدها، مثلًا الثانية 1.</li><li><strong>اسحب الكائن</strong> في المعاينة: يوضع مفتاح وحده عند الخط الأحمر.</li><li>قدّم الخط الأحمر أكثر وانقل الكائن مرة أخرى: هذا مفتاح آخر. يُرسم المسار في المعاينة.</li><li>المس <strong>▶ تشغيل</strong> للمشاهدة.</li><li>اكتب اسمًا، والمس <strong>حفظ</strong>، ثم <strong>وضع في المشهد</strong>: سيقوم الكائن بهذه الحركة عندما تبدأ اللعبة.</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="مسار البطريق في المشهد الحقيقي. الدوائر على الخط الزمني هي المفاتيح" loading="lazy"><figcaption>مسار البطريق في المشهد الحقيقي. الدوائر على الخط الزمني هي المفاتيح</figcaption></figure>
+<p>لتغيير مفتاح، المس دائرته. يمكنك سحب هذه الدائرة لتقديم المفتاح أو تأخيره، أو استعمال الإعدادات على اليمين:</p>
+<div class="method"><ul><li><strong>الدوران</strong>: يميل الكائن أو يدور دورة كاملة.</li><li><strong>الحجم</strong>: يكبر أو يصغر. في البداية يكون دائمًا بالحجم نفسه الذي له في المشهد.</li><li><strong>الشفافية</strong>: يتلاشى أو يظهر شيئًا فشيئًا.</li><li><strong>بداية ناعمة</strong>: ينطلق ببطء بدل أن ينطلق فجأة.</li><li><strong>اقلب الصورة</strong>: ينظر إلى الجهة الأخرى ابتداءً من هذا المفتاح. مفيد عندما يستدير ليعود.</li><li><strong>إزالة المفتاح</strong>: يختفي المفتاح. أما الأول فيبقى دائمًا.</li></ul></div>
+<p class="tip">💡 إذا كانت الشاشة صغيرة، <strong>فاسحب القائمة اليمنى إلى الأعلى</strong>: زر <strong>تغيير الكائن...</strong> في أسفلها تمامًا. و<strong>إظهار المشهد : لا</strong> يخفي الديكور عندما يزعجك.</p>
+<p>على اليسار، <strong>باستمرار</strong> يكرر الحركة بلا نهاية، و<strong>المدة</strong> يضبط طولها، و<strong>تراجع</strong> يعيدك خطوة إلى الوراء إذا أخطأت.</p>
+<h2 id="blocs">5. المشي مع التقدم: كتل الصور</h2>
+<p>الشخصية التي تنزلق دون أن تحرّك قدميها تبدو غريبة. لذلك تضيف رسومها المتحركة <strong>داخل</strong> الحركة:</p>
+<div class="method"><ol><li>ضع الخط الأحمر حيث تبدأ بالمشي.</li><li>المس <strong>+ صور</strong> واختر رسومًا متحركة، مثلًا «walk». توضع كتلة تحت الخط الزمني.</li><li>اسحب الكتلة لنقلها. شدّ طرفيها لتطويلها: تتكرر الرسوم المتحركة ما دامت الكتلة مستمرة.</li><li>أضف كتلًا أخرى بعدها: مشي، قفز، مشي…</li></ol></div>
+<p>المس كتلة لتضبط <strong>السرعة</strong> أو <strong>المدة</strong>، أو لتستعمل <strong>تغيير الحركة...</strong>. وبين كتلتين تعود الشخصية إلى رسومها المتحركة العادية.</p>
+<p class="tip">💡 مشروع <strong>تجربة الرسوم المتحركة</strong>، في الشاشة الرئيسية لتطبيق YopD، تبويب <strong>أمثلة</strong>، يعرض كل هذا: بطريق يمشي ويقفز ويستدير ويعود. افتح حركته «promenade» بالزر <strong>تعديل رسوم متحركة...</strong> لترى كيف صُنعت.</p>
+<h2 id="noeuds">6. تشغيل رسوم متحركة بعقدة</h2>
+<p>الحركة الموضوعة في المشهد تنطلق وحدها في بداية اللعبة. لتشغيلها <strong>في لحظة محددة</strong>، استعمل العقد:</p>
+<div class="method"><ul><li><strong>تشغيل الحركة المسماة</strong>: اكتب اسم رسومك المتحركة أو اسم حركتك. يمكنك أن تختار تشغيلها <strong>مرة واحدة</strong> أو <strong>باستمرار</strong>.</li><li><strong>تشغيل الحركة</strong> و<strong>إيقاف الحركة</strong>: لحركات الخطوة 4.</li></ul></div>
+<p>مثال: نجمة تدور عندما تلمسها.</p>
+<div class="method"><ol><li>بالأداة، اصنع حركة اسمها «spin»: النجمة تصعد قليلًا وتكبر وتدور دورة كاملة. اضبط <strong>باستمرار</strong> على «لا»، ثم المس <strong>حفظ</strong>، دون وضعها في المشهد.</li><li>افتح العقد وأضف الحدث <strong>عند لمس عنصر</strong>، واضبطه على النجمة.</li><li>صِله بعقدة <strong>تشغيل الحركة المسماة</strong>، واضبطها على النجمة، مع الاسم «spin».</li><li>شغّل اللعبة والمس النجمة.</li></ol></div>
+<p class="tip attention">⚠️ إذا كان للكائن رسوم متحركة <strong>و</strong> حركة بالاسم نفسه، فالعقدة تشغّل الرسوم المتحركة. أعطهما اسمين مختلفين.</p>
+<h2 id="ou">أين رسومي المتحركة؟</h2>
+<p>في نافذة <strong>Assets</strong>، مجلد <strong>الحركات</strong>. كل رسوم متحركة هناك <strong>سطر واحد فقط</strong>، حتى لو كانت فيها عشرون صورة. المس السطر ثم <strong>تعديل</strong>: تنفتح الأداة عليها مباشرة.</p>
+<h2 id="conseils">بعض النصائح</h2>
+<div class="method"><ul><li><strong>المفاتيح القليلة أجمل.</strong> مفتاحان أو ثلاثة تعطي غالبًا حركة أنعم من عشرة.</li><li><strong>لتكرار دون قفزة مفاجئة</strong>، يجب أن يشبه المفتاح الأخير المفتاح الأول.</li><li><strong>يجب أن تكون صورك كلها بالحجم نفسه</strong>، وإلا اهتزت الشخصية. لوحة الصور التي يقصها YopD لا تعاني أبدًا من هذه المشكلة.</li><li><strong>لعدو يمشي ذهابًا وإيابًا</strong> لا تحتاج إلى مفاتيح: طريقة الحركة <strong>دورية</strong> تكفي.</li></ul></div>
+</main>
+<footer>YopD · اصنع رسومًا متحركة</footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自分だけのパーティクル効果を作る | YopD</title>
+<meta name="description" content="YopDの「パーティクル」ツールを使えば、何も書かずに自分だけの効果を作れます。見本（火、けむり、雪、爆発…）から始めて、結果をその場で見ながらスライダーで調整し、シーンに置くか、ノードで出します。2Dでも3Dでも使えます。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<meta property="og:title" content="自分だけのパーティクル効果を作る | YopD">
+<meta property="og:description" content="YopDの「パーティクル」ツールを使えば、何も書かずに自分だけの効果を作れます。見本（火、けむり、雪、爆発…）から始めて、結果をその場で見ながらスライダーで調整し、シーンに置くか、ノードで出します。2Dでも3Dでも使えます。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/particules.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/particules.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/particules.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/particules.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/particules.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/particules.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/particules.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/particules.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/particules.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/particules.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/particules.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/particules.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="musique.html">音楽</a>
+<a href="langue.html">言語を選ぶ</a>
+<a href="particules.html" class="ici" aria-current="page">パーティクル効果</a>
+<a href="animation.html">アニメーション</a>
+</div></details>
+<a class="chercher" href="../../ja/recherche.html">🔍 さがす</a>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>自分だけのパーティクル効果を作る</h1>
+<p>ガイド · 火、雪、火花、魔法… 2Dでも3Dでも</p>
+<p class="langues" dir="ltr"><a href="../particules.html" hreflang="fr">Français</a> · <a href="../en/particules.html" hreflang="en">English</a> · <a href="../es/particules.html" hreflang="es">Español</a> · <a href="../de/particules.html" hreflang="de">Deutsch</a> · <a href="../it/particules.html" hreflang="it">Italiano</a> · <a href="../pt/particules.html" hreflang="pt">Português</a> · <a href="../ru/particules.html" hreflang="ru">Русский</a> · <a href="../id/particules.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/particules.html" hreflang="tr">Türkçe</a> · <a href="../zh/particules.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/particules.html" hreflang="ar">العربية</a> · <a href="../fa/particules.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopDのテスト版247以降が対象です（このツールはテスト版235から、3Dはテスト版243から）。画面の写真はフランス語です。</p>
+<h2 id="quoi">パーティクルとは？</h2>
+<p>パーティクル効果とは、<strong>小さな画像を何十個もくり返したもの</strong>です。それぞれが動き、大きくなり、色を変えて、消えていきます。上にのぼる炎の画像なら火になります。下に落ちる雪のつぶなら雪になります。あちこちに飛ぶ星なら、魔法のきらめきになります。</p>
+<p>YopDでは、効果は専用のツールで作ります。<strong>何も書く必要はありません</strong>。スライダーを動かすと、すぐに結果が見えます。</p>
+<h2 id="ouvrir">1. ツールを開く</h2>
+<div class="method"><ol><li>プロジェクトを開き、上のバーの<strong>ツール</strong>をタッチします。</li><li><strong>パーティクル...</strong>をタッチすると、<strong>パーティクル</strong>ウィンドウが開きます。</li></ol></div>
+<figure class="capture"><img src="../img/particules_1.jpg" alt="パーティクルウィンドウ：左に見本、まん中にプレビュー、右に設定" loading="lazy"><figcaption>パーティクルウィンドウ：左に見本、まん中にプレビュー、右に設定</figcaption></figure>
+<div class="method"><ul><li><strong>左</strong>には<strong>テンプレート</strong>と、その下に<strong>自分のエフェクト</strong>（すでに保存した効果）があります。</li><li><strong>まん中</strong>は<strong>ライブプレビュー</strong>です。効果が目の前で動きます。</li><li><strong>右</strong>は設定で、<strong>動き</strong>と<strong>外観</strong>の2ページに分かれています。</li></ul></div>
+<p class="tip">💡 スマートフォンを縦に持っているときは、同じ部分が上から下へ並びます。プレビューがいちばん上、見本と設定がその下です。</p>
+<h2 id="modeles">2. 見本から始める</h2>
+<p>見本は<strong>12種類</strong>あります。どのボタンにも、その効果が<strong>小さく、動いて</strong>表示されます。タッチする前に、何を選ぶのかが見えます。</p>
+<div class="method"><ul><li><strong>ずっと続く</strong>効果：火、煙、火花、魔法、雪、泡、雨、ハート。</li><li><strong>一度だけ出る</strong>効果：爆発、紙吹雪、ほこり、星。</li></ul></div>
+<p>見本をタッチすると、すぐにプレビューに表示されます。そのまま使っても、すっかり作り変えてもかまいません。</p>
+<h2 id="mouvement">3. 動きを調整する</h2>
+<p><strong>動き</strong>ページでは、どの行にもスライダーと、細かく調整するための2つのボタン <strong>–</strong> と <strong>+</strong> があります：</p>
+<div class="method"><ul><li><strong>量</strong>：パーティクルを少なくするか、多くするか。</li><li><strong>速度</strong>：ゆっくり飛び出すか、とても速く飛び出すか。</li><li><strong>方向</strong>：上、下、左、右…</li><li><strong>広がり</strong>：細い噴き出し、おうぎ形、または全方向（360°）。</li><li><strong>寿命</strong>：1つのパーティクルが見えている時間。</li><li><strong>重さ</strong>：パーティクルが落ちる（火花のように）か、のぼる（けむりのように）か。</li><li><strong>出る範囲</strong>：全部が同じ点から生まれるか、広い範囲から生まれるか（たとえば画面いっぱいの雨）。</li></ul></div>
+<p class="tip">💡 プレビューの下：<strong>出し続ける</strong>はずっと続く効果を見せ、<strong>一回だけ</strong>は一度だけ出し、<strong>もう一度</strong>はもう一度再生し、<strong>背景</strong>は背景を変えます。明るい効果も暗い効果も、はっきり見えるようになります。</p>
+<h2 id="apparence">4. 見た目を調整する</h2>
+<figure class="capture"><img src="../img/particules_2.jpg" alt="外観ページ：画像、大きさ、不透明度、色" loading="lazy"><figcaption>外観ページ：画像、大きさ、不透明度、色</figcaption></figure>
+<div class="method"><ul><li><strong>画像を選ぶ...</strong>：くり返される画像です（次のステップを見てください）。</li><li><strong>最初の大きさ</strong>と<strong>最後の大きさ</strong>：炎は大きく生まれて小さく終わります。けむりはその逆です。</li><li><strong>不透明度</strong>：はっきり見えるパーティクルか、ほとんどすきとおったパーティクルか。</li><li><strong>最初の色</strong>と<strong>最後の色</strong>：パーティクルは消えるまでのあいだに、最初の色から最後の色へ変わります（火なら黄色から赤へ）。</li><li><strong>光る</strong>：パーティクルが重なって光ります。火や魔法にぴったりです。けむりやほこりではオフにしてください。</li><li><strong>回転する</strong>：パーティクルが1つずつ、その場で回ります。</li><li><strong>ランダムな色</strong>：紙ふぶきのように、パーティクルごとにちがう色になります。</li></ul></div>
+<h2 id="image">5. パーティクルの画像を選ぶ</h2>
+<p><strong>画像を選ぶ...</strong>をタッチします。いちばん上のメニューで、表示されている画像がどこのものかがわかります：</p>
+<div class="method"><ul><li><strong>YopD 付属の画像（自由に使えます）</strong>：いくつかのかんたんな形と、YopDに最初から入っている34枚の画像。</li><li><strong>インストールしたモジュールのテーマ</strong>：たとえば<strong>「パーティクル」</strong>モジュール（50枚の画像：葉っぱ、雪のつぶ、しずく、星、光のきらめき、ハート、音符…）。4つのテーマに分けられています。</li><li><strong>画像を追加（モジュール）...</strong>：ホーム画面の<strong>モジュール</strong>タブに移動して、ほかのモジュールをインストールできます。先に効果を保存してください。</li></ul></div>
+<figure class="capture"><img src="../img/particules_3.jpg" alt="画像を選ぶ：ここでは「パーティクル」モジュールの「光」テーマ" loading="lazy"><figcaption>画像を選ぶ：ここでは「パーティクル」モジュールの「光」テーマ</figcaption></figure>
+<p>いちばん下の<strong>自分の画像</strong>にはプロジェクトの画像が並び、<strong>インポート...</strong>で端末の中の画像を取りこめます。</p>
+<p class="tip">💡 白い画像がいちばん便利です。選んだ色にそのまま染まります。もともと色のついた画像は、その色を保ったまま、効果の色とまざります。</p>
+<p>選んだ画像は<strong>効果の中にコピーされます</strong>。あとでモジュールやプロジェクトの画像を消しても、効果はそのまま動きます。</p>
+<h2 id="enregistrer">6. 保存してシーンに置く</h2>
+<div class="method"><ol><li>左上の枠に名前を入力します（たとえば「たき火」）。</li><li><strong>保存</strong>をタッチすると、効果が<strong>自分のエフェクト</strong>に現れます。</li><li><strong>シーンに配置</strong>をタッチすると、あなたの効果を持った<strong>パーティクル</strong>オブジェクトがシーンに追加されます。好きな場所に動かしてください。</li></ol></div>
+<p><strong>新規</strong>は新しい効果から作り直します。<strong>削除</strong>は選んだ効果をリストから消します（まちがいを防ぐため、2回タッチが必要です）。</p>
+<p>あとで、すでに置いた効果を変えたいときは、シーンのオブジェクトをタッチします。インスペクターの<strong>エフェクト</strong>の行で別の効果を選べます。<strong>このエフェクトを調整...</strong>で、その効果のツールをもう一度開けます。<strong>保存</strong>すると、シーンのオブジェクトに新しい設定が反映されます。</p>
+<h2 id="noeuds">7. ノードで効果を出す</h2>
+<p>シーンに置いたオブジェクトは、効果をずっと再生します。<strong>決まった瞬間に</strong>効果を出したいときは、2つのノードを使います。あなたの効果は、YopDにもともとある効果といっしょに、ノードのリストに出てきます。</p>
+<div class="method"><ul><li><strong>パーティクル</strong>：オブジェクトの上で、ずっと続く効果をつけます（火がつくたいまつ、ロケットのエンジン）。</li><li><strong>パーティクルを一気に出す</strong>：オブジェクトのある場所で、一度だけ効果を出します（爆発、コインを取ったときの星）。</li></ul></div>
+<p>例：主人公がコインを取ったときに星を出す。</p>
+<div class="method"><ol><li>ツールで星の見本を選び、調整して名前をつけ、<strong>保存</strong>をタッチします。</li><li>コインのノードを開きます。</li><li>主人公がコインにふれたときに始まるイベントの後ろに、<strong>パーティクルを一気に出す</strong>ノードを追加します。</li><li>ノードの設定で、リストからあなたの効果を選びます。</li></ol></div>
+<p class="tip">💡 一度だけ出る効果（爆発、紙吹雪、ほこり、星）には<strong>パーティクルを一気に出す</strong>を使います。ずっと続く効果（火、雪、雨…）には、オブジェクトか<strong>パーティクル</strong>ノードを使います。</p>
+<h2 id="trois-d">8. 3Dでは？</h2>
+<p><strong>同じツール</strong>です。シーンが3Dなら、プレビューも3Dになります。プレビューの上で指をすべらせると、<strong>効果のまわりをぐるっと回って</strong>見られます。</p>
+<figure class="capture"><img src="../img/particules_4.jpg" alt="3Dシーンでの同じツール：指で効果のまわりを回って見られます" loading="lazy"><figcaption>3Dシーンでの同じツール：指で効果のまわりを回って見られます</figcaption></figure>
+<p><strong>動き</strong>ページに、設定が2つ増えます：</p>
+<div class="method"><ul><li><strong>手前 / 奥</strong>：パーティクルが手前や奥にも飛び出します。横と上だけではなくなります。</li><li>出発する場所の形：<strong>スタートの場所：平らな円</strong>（地面にふる雨や雪に）または<strong>スタートの場所：球</strong>（爆発に）。</li></ul></div>
+<p>保存した効果は<strong>どちらの世界でも</strong>使えます。2Dのシーンにも、3Dのシーンにも置けます。</p>
+<h2 id="conseils">いくつかのコツ</h2>
+<div class="method"><ul><li><strong>軽くしておきましょう。</strong>小さなスマートフォンでは、一度にパーティクルが多すぎるとゲームが遅くなります。まず<strong>量</strong>を下げ、次に<strong>寿命</strong>を下げてください。ちがいがわからないことも多いです。</li><li><strong>きれいな火</strong>：光るをオン、最初は黄色、最後は赤、最初は大きく、最後は小さく。</li><li><strong>きれいなけむり</strong>：光るをオフ、灰色、最初は小さく、最後は大きく、不透明度は低く。</li><li><strong>雨と雪</strong>：出る範囲を広く、方向は下向きにして、効果を画面の上に置きます。</li></ul></div>
+<h2 id="plus">もっと先へ</h2>
+<p>効果は物語をかざるのにも使えます。<a href="novel.html">Novelモード</a>を読んでみてください。キャラクターに命を吹きこむには、<a href="portrait.html">動く顔絵</a>をどうぞ。</p>
+</main>
+<footer>YopD · 自分だけのパーティクル効果を作る</footer>
+</body>
+</html>

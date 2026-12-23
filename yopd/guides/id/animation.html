@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membuat animasi | YopD</title>
+<meta name="description" content="Dengan alat Animasi di YopD, kamu membuat karakter berjalan dari beberapa gambar atau dari sebuah lembar gambar, dan kamu menggerakkan objek apa pun di adegan dengan menyeretnya memakai jari. Tanpa menulis apa pun, dengan pratinjau di adegan yang sebenarnya.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<meta property="og:title" content="Membuat animasi | YopD">
+<meta property="og:description" content="Dengan alat Animasi di YopD, kamu membuat karakter berjalan dari beberapa gambar atau dari sebuah lembar gambar, dan kamu menggerakkan objek apa pun di adegan dengan menyeretnya memakai jari. Tanpa menulis apa pun, dengan pratinjau di adegan yang sebenarnya.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="scripts.html">Skrip di YopD</a>
+<a href="noeud-script.html">Membuat node dengan skrip</a>
+<a href="novel.html">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="musique.html">Musik</a>
+<a href="langue.html">Memilih bahasa</a>
+<a href="particules.html">Efek partikel</a>
+<a href="animation.html" class="ici" aria-current="page">Animasi</a>
+</div></details>
+<a class="chercher" href="../../id/recherche.html">🔍 Cari</a>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Membuat animasi</h1>
+<p>Panduan · gambar berurutan ala kartun, lembar gambar, objek yang bergerak</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <a href="../de/animation.html" hreflang="de">Deutsch</a> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/animation.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation.html" hreflang="zh">中文</a> · <a href="../ja/animation.html" hreflang="ja">日本語</a> · <a href="../ar/animation.html" hreflang="ar">العربية</a> · <a href="../fa/animation.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD, mulai versi uji 248. Alat Animasi bekerja di adegan 2D. Tangkapan layar dalam bahasa Prancis.</p>
+<h2 id="deux">Dua jenis animasi</h2>
+<p>Untuk menghidupkan sebuah game, kamu butuh dua hal yang berbeda. YopD menaruh keduanya di <strong>satu alat saja</strong>:</p>
+<div class="method"><ul><li><strong>Dengan beberapa gambar</strong>: seperti film kartun. Gambar-gambar yang hampir sama muncul bergantian dengan sangat cepat, sehingga karakternya tampak berjalan. Ia berjalan <strong>di tempat</strong>.</li><li><strong>Gerakkan objek</strong>: objek maju, berputar, membesar, atau menghilang. Kamu menunjukkan di mana ia harus berada pada saat-saat tertentu, dan YopD mengerjakan sisa perjalanannya.</li></ul></div>
+<p>Kamu juga bisa <strong>menggabungkan keduanya</strong>: seekor penguin yang melangkahkan kakinya sambil menyeberangi layar (lihat langkah 5).</p>
+<h2 id="ouvrir">1. Membuka alatnya</h2>
+<div class="method"><ol><li>Buka sebuah proyek 2D, lalu sentuh <strong>Alat</strong> di bilah atas.</li><li>Sentuh <strong>Animasi...</strong>: jendelanya terbuka dan menampilkan dua kartu.</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="Dua kartu di alat Animasi" loading="lazy"><figcaption>Dua kartu di alat Animasi</figcaption></figure>
+<p>Tombol <strong>Ubah animasi...</strong>, di bawah kartu-kartu itu, membuka kembali animasi yang sudah kamu buat.</p>
+<p class="tip">💡 Ingin menekuk lengan dan kaki karakter yang digambar per bagian? Itu alat lain: <strong>Alat</strong>, lalu <strong>Boneka...</strong>. Dan untuk wajah yang berbicara, baca <a href="portrait.html">Potret animasi</a>.</p>
+<h2 id="images">2. Animasi dengan beberapa gambar</h2>
+<p>Sentuh kartu <strong>Dengan beberapa gambar</strong>, lalu ikuti langkah-langkah ini:</p>
+<div class="method"><ol><li>Beri nama animasinya (“walk”, “idle”, “jump”…) dan beri nama karakternya.</li><li>Sentuh <strong>+ Gambar...</strong> dan pilih gambar-gambarmu. Kalau namanya berurutan (walk_1, walk_2…), <strong>Seluruh seri</strong> mengambil semuanya sekaligus. <strong>Impor...</strong> mengambil gambar dari perangkatmu.</li><li>Gambar-gambar berjajar di bawah. Sentuh salah satu untuk memilihnya, lalu <strong>◀ Lebih awal</strong> atau <strong>Lebih akhir ▶</strong> untuk memindahkannya, <strong>Duplikat</strong>, atau <strong>Hapus</strong>.</li><li>Atur <strong>Frame per detik</strong>: angka kecil berarti lambat, angka besar berarti cepat. Antara 8 dan 12, gerakan berjalan sudah terlihat bagus.</li><li>Pilih apa yang terjadi <strong>Di akhir</strong> (lihat tepat di bawah ini).</li><li>Sentuh <strong>Simpan</strong>, lalu <strong>Taruh di adegan</strong> kalau kamu ingin objek baru yang memutar animasi ini.</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="Penguin berjalan: pratinjau di tengah, gambar-gambar berurutan di bawah" loading="lazy"><figcaption>Penguin berjalan: pratinjau di tengah, gambar-gambar berurutan di bawah</figcaption></figure>
+<p class="tip">💡 Beberapa nama itu ajaib: animasi bernama “walk” atau “jump” diputar <strong>dengan sendirinya</strong> saat karakter berjalan atau melompat, tanpa node apa pun.</p>
+<p><strong>Di akhir</strong> menawarkan tiga pilihan:</p>
+<div class="method"><ul><li><strong>Berulang</strong>: animasi mulai lagi tanpa henti (berjalan, bernapas).</li><li><strong>Berhenti</strong>: animasi berhenti di gambar terakhir (jatuh, membuka peti).</li><li><strong>Bolak-balik</strong>: animasi diputar mundur, lalu maju lagi (rumput tertiup angin).</li></ul></div>
+<h2 id="planche">3. Memotong lembar gambar</h2>
+<p>Di Internet, semua gambar sebuah karakter sering disimpan <strong>dalam satu gambar besar</strong>: itulah lembar gambar. YopD memotongnya untukmu.</p>
+<div class="method"><ol><li>Di layar langkah 2, sentuh <strong>Potong lembar...</strong>, lalu pilih gambarnya.</li><li>YopD mencari sendiri jumlah <strong>Kolom</strong> dan <strong>Baris</strong>. Kalau kotak-kotaknya tidak pas, perbaiki dengan <strong>–</strong> dan <strong>+</strong>. <strong>Carikan untukku</strong> mencarinya sekali lagi.</li><li>Awalnya, hanya baris pertama yang disimpan, karena sering kali ada satu animasi per baris. Sentuh baris lain, atau <strong>Semua</strong> untuk menyimpan seluruh lembar.</li><li>Sentuh sebuah kotak untuk menyimpannya atau membuangnya. Kotak yang kosong sudah dibuang.</li><li>Lihat pratinjaunya, lalu sentuh <strong>Buat animasi</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="Lembar dengan 6 kolom dan 2 baris, terpotong otomatis. Baris pertama disimpan" loading="lazy"><figcaption>Lembar dengan 6 kolom dan 2 baris, terpotong otomatis. Baris pertama disimpan</figcaption></figure>
+<p class="tip attention">⚠️ Lembar gambar harus punya latar <strong>transparan</strong>. Kalau latarnya putih atau berwarna, YopD tetap menemukan kotak-kotaknya, tetapi latar itu akan tetap terlihat di sekitar karakter.</p>
+<h2 id="bouger">4. Menggerakkan objek</h2>
+<p>Di adegan, sentuh objek yang ingin kamu gerakkan, lalu <strong>Alat</strong>, <strong>Animasi...</strong>, dan kartu <strong>Gerakkan objek</strong>. Kamu juga bisa memilihnya nanti, di daftar: di kanan, <strong>Objek adegan</strong> menampilkan semua yang sudah kamu taruh (gambar, teks, tombol, partikel…) dan <strong>Gambar proyek</strong> menampilkan gambar-gambarmu.</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="Daftar untuk memilih apa yang bergerak: setiap objek di adegan punya fotonya" loading="lazy"><figcaption>Daftar untuk memilih apa yang bergerak: setiap objek di adegan punya fotonya</figcaption></figure>
+<p>Semuanya bertumpu pada <strong>kunci</strong>. Kunci adalah foto objek pada satu saat: di mana ia berada, ukurannya, kemiringannya. Di antara dua kunci, YopD menggerakkan objek dengan sendirinya.</p>
+<div class="method"><ol><li>Di bawah ada garis waktu. Kunci pertama, di detik 0, adalah awalnya. <strong>Garis merah</strong> menunjukkan saat di mana kamu berada.</li><li>Seret garis merah ke saat yang kamu inginkan, misalnya 1 detik.</li><li><strong>Seret objeknya</strong> di pratinjau: sebuah kunci dipasang dengan sendirinya di garis merah.</li><li>Majukan lagi garis merah dan pindahkan lagi objeknya: jadilah kunci berikutnya. Jalurnya tergambar di pratinjau.</li><li>Sentuh <strong>▶ Putar</strong> untuk melihatnya.</li><li>Tulis sebuah nama, sentuh <strong>Simpan</strong>, lalu <strong>Taruh di adegan</strong>: objek akan melakukan gerakan ini saat game dimulai.</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="Jalur si penguin, di adegan yang sebenarnya. Lingkaran di garis waktu adalah kuncinya" loading="lazy"><figcaption>Jalur si penguin, di adegan yang sebenarnya. Lingkaran di garis waktu adalah kuncinya</figcaption></figure>
+<p>Untuk mengubah sebuah kunci, sentuh lingkarannya. Kamu bisa menyeret lingkaran itu supaya lebih awal atau lebih akhir, atau memakai pengaturan di kanan:</p>
+<div class="method"><ul><li><strong>Rotasi</strong>: objek miring atau berputar satu putaran penuh.</li><li><strong>Ukuran</strong>: objek membesar atau mengecil. Di awal, ukurannya selalu sama seperti di adegan.</li><li><strong>Transparansi</strong>: objek memudar atau muncul sedikit demi sedikit.</li><li><strong>Awal halus</strong>: objek mulai pelan-pelan, tidak langsung melesat.</li><li><strong>Balik gambar</strong>: objek menghadap ke arah lain mulai kunci ini. Praktis untuk berbalik arah.</li><li><strong>Hapus kunci</strong>: kuncinya hilang. Kunci pertama selalu tetap ada.</li></ul></div>
+<p class="tip">💡 Kalau layarnya kecil, <strong>geser menu kanan ke atas</strong>: tombol <strong>Ganti objek...</strong> ada di paling bawah. Dan <strong>Tampilkan adegan : tidak</strong> menyembunyikan latar kalau mengganggumu.</p>
+<p>Di kiri, <strong>Berulang</strong> mengulang gerakan tanpa henti, <strong>Durasi</strong> mengatur lamanya, dan <strong>Urungkan</strong> kembali ke langkah sebelumnya kalau kamu salah.</p>
+<h2 id="blocs">5. Berjalan sambil maju: blok gambar</h2>
+<p>Karakter yang meluncur tanpa menggerakkan kakinya terlihat aneh. Jadi, tambahkan animasinya <strong>di dalam</strong> gerakan:</p>
+<div class="method"><ol><li>Taruh garis merah di tempat karakter mulai berjalan.</li><li>Sentuh <strong>+ Gambar</strong> dan pilih sebuah animasi, misalnya “walk”. Sebuah blok dipasang di bawah garis waktu.</li><li>Seret blok itu untuk memindahkannya. Tarik tepinya untuk memanjangkannya: animasi berulang selama blok itu berlangsung.</li><li>Tambahkan blok lain sesudahnya: walk, jump, walk…</li></ol></div>
+<p>Sentuh sebuah blok untuk mengatur <strong>Kecepatan</strong> dan <strong>Durasi</strong>, atau untuk memakai <strong>Ganti animasi...</strong>. Di antara dua blok, karakter kembali ke animasi biasanya.</p>
+<p class="tip">💡 Proyek <strong>Uji coba animasi</strong>, di halaman awal YopD, tab <strong>Contoh</strong>, menunjukkan semua ini: seekor penguin berjalan, melompat, berbalik, lalu kembali. Buka gerakannya, “promenade”, dengan <strong>Ubah animasi...</strong> untuk melihat cara membuatnya.</p>
+<h2 id="noeuds">6. Menjalankan animasi dengan node</h2>
+<p>Gerakan yang ditaruh di adegan dimulai dengan sendirinya di awal game. Untuk memulainya <strong>pada saat tertentu</strong>, pakailah node:</p>
+<div class="method"><ul><li><strong>Putar animasi bernama</strong>: tulis nama animasimu atau gerakanmu. Kamu bisa memilih untuk memutarnya <strong>Sekali</strong> atau <strong>Berulang</strong>.</li><li><strong>Putar gerakan</strong> dan <strong>Hentikan gerakan</strong>: untuk gerakan dari langkah 4.</li></ul></div>
+<p>Contoh: sebuah bintang berputar saat disentuh.</p>
+<div class="method"><ol><li>Dengan alat ini, buat gerakan bernama “spin”: bintangnya naik sedikit, membesar, dan berputar satu putaran penuh. Atur <strong>Berulang</strong> ke “tidak”, lalu sentuh <strong>Simpan</strong>, tanpa menaruhnya di adegan.</li><li>Buka node dan tambahkan kejadian <strong>Saat objek disentuh</strong>, diatur ke bintang.</li><li>Hubungkan ke node <strong>Putar animasi bernama</strong>, diatur ke bintang, dengan nama “spin”.</li><li>Jalankan game dan sentuh bintangnya.</li></ol></div>
+<p class="tip attention">⚠️ Kalau objek punya animasi <strong>dan</strong> gerakan dengan nama yang sama, node akan memutar animasinya. Beri keduanya nama yang berbeda.</p>
+<h2 id="ou">Di mana animasi-animasiku?</h2>
+<p>Di jendela <strong>Assets</strong>, folder <strong>Animasi</strong>. Setiap animasi di sana <strong>hanya satu baris</strong>, meskipun punya dua puluh gambar. Sentuh animasinya, lalu <strong>Ubah</strong>: alatnya langsung membuka animasi itu.</p>
+<h2 id="conseils">Beberapa saran</h2>
+<div class="method"><ul><li><strong>Sedikit kunci lebih bagus.</strong> Dua atau tiga kunci sering memberi gerakan yang lebih halus daripada sepuluh.</li><li><strong>Untuk pengulangan yang tidak tersentak</strong>, kunci terakhir harus mirip dengan kunci pertama.</li><li><strong>Semua gambarmu harus berukuran sama</strong>, kalau tidak karakternya bergetar. Lembar yang dipotong oleh YopD tidak pernah punya masalah ini.</li><li><strong>Untuk musuh yang mondar-mandir</strong>, kamu tidak butuh kunci: cara bergerak <strong>Patroli</strong> sudah cukup.</li></ul></div>
+</main>
+<footer>YopD · membuat animasi</footer>
+</body>
+</html>

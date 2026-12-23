@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制作动画 | YopD</title>
+<meta name="description" content="用 YopD 的「动画」工具，你可以用几张图片或一张图集让角色走起来，也可以用手指拖动场景里的任何对象，让它动起来。不用写任何东西，还能在真实的场景里预览。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<meta property="og:title" content="制作动画 | YopD">
+<meta property="og:description" content="用 YopD 的「动画」工具，你可以用几张图片或一张图集让角色走起来，也可以用手指拖动场景里的任何对象，让它动起来。不用写任何东西，还能在真实的场景里预览。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html">用脚本创建节点</a>
+<a href="novel.html">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="musique.html">音乐</a>
+<a href="langue.html">选择语言</a>
+<a href="particules.html">粒子特效</a>
+<a href="animation.html" class="ici" aria-current="page">动画</a>
+</div></details>
+<a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>制作动画</h1>
+<p>指南 · 像动画片一样的连续图片、切割图集、会移动的物体</p>
+<p class="langues" dir="ltr"><a href="../animation.html" hreflang="fr">Français</a> · <a href="../en/animation.html" hreflang="en">English</a> · <a href="../es/animation.html" hreflang="es">Español</a> · <a href="../de/animation.html" hreflang="de">Deutsch</a> · <a href="../it/animation.html" hreflang="it">Italiano</a> · <a href="../pt/animation.html" hreflang="pt">Português</a> · <a href="../ru/animation.html" hreflang="ru">Русский</a> · <a href="../id/animation.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation.html" hreflang="tr">Türkçe</a> · <strong>中文</strong> · <a href="../ja/animation.html" hreflang="ja">日本語</a> · <a href="../ar/animation.html" hreflang="ar">العربية</a> · <a href="../fa/animation.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 YopD 测试版 248 及以后。「动画」工具用于 2D 场景。截图为法语界面。</p>
+<h2 id="deux">两种动画</h2>
+<p>要让游戏动起来，需要两种不同的东西。YopD 把它们放在<strong>同一个工具</strong>里：</p>
+<div class="method"><ul><li><strong>用多张图片</strong>：就像动画片。几张差不多的图画很快地一张接一张出现，看起来角色就在走路。它是在<strong>原地</strong>走。</li><li><strong>让物体动起来</strong>：对象会前进、旋转、变大或者消失。你告诉 YopD 它在某几个时刻应该在哪里，中间的路由 YopD 来完成。</li></ul></div>
+<p>你还可以<strong>把两种混在一起</strong>：一只企鹅一边迈着脚走路，一边穿过屏幕（见第 5 步）。</p>
+<h2 id="ouvrir">1. 打开工具</h2>
+<div class="method"><ol><li>打开一个 2D 项目，然后点按顶部栏里的<strong>工具</strong>。</li><li>点按<strong>动画...</strong>：窗口打开，里面有两张卡片。</li></ol></div>
+<figure class="capture"><img src="../img/animation_1.jpg" alt="「动画」工具的两张卡片" loading="lazy"><figcaption>「动画」工具的两张卡片</figcaption></figure>
+<p>卡片下面的<strong>修改动画...</strong>按钮，可以重新打开你已经做好的动画。</p>
+<p class="tip">💡 想让分成几块画的角色弯曲胳膊和腿？那是另一个工具：<strong>工具</strong>，然后<strong>人偶...</strong>。想做一张会说话的脸，请看<a href="portrait.html">动态头像</a>。</p>
+<h2 id="images">2. 用多张图片做动画</h2>
+<p>点按<strong>用多张图片</strong>卡片，然后按下面的步骤做：</p>
+<div class="method"><ol><li>给动画起个名字（“walk”“idle”“jump”……），再给角色起个名字。</li><li>点按<strong>+ 图片...</strong>，选择你的图画。如果它们的名字是连着的（walk_1、walk_2……），<strong>整个系列</strong>会一次全部选上。<strong>导入...</strong>可以从你的设备里取图片。</li><li>图片会在下面排成一排。点按一张来选中它，然后用<strong>◀ 往前</strong>或<strong>往后 ▶</strong>移动它，也可以<strong>复制</strong>或<strong>移除</strong>。</li><li>调整<strong>每秒帧数</strong>：数字小就慢，数字大就快。在 8 到 12 之间，走路就已经很好看了。</li><li>选择<strong>播放完后</strong>会怎么样（见下面）。</li><li>点按<strong>保存</strong>；如果你想要一个播放这个动画的新对象，再点按<strong>放到场景中</strong>。</li></ol></div>
+<figure class="capture"><img src="../img/animation_2.jpg" alt="企鹅走路：中间是预览，下面是按顺序排好的图片" loading="lazy"><figcaption>企鹅走路：中间是预览，下面是按顺序排好的图片</figcaption></figure>
+<p class="tip">💡 有些名字像有魔法一样：名叫“walk”或“jump”的动画，会在角色走路或跳跃时<strong>自动</strong>播放，不需要任何节点。</p>
+<p><strong>播放完后</strong>有三种选择：</p>
+<div class="method"><ul><li><strong>循环</strong>：动画不停地重新开始（走路、呼吸）。</li><li><strong>停止</strong>：停在最后一张图片上（摔倒、打开宝箱）。</li><li><strong>往返</strong>：先倒着放回去，再正着放（风中的小草）。</li></ul></div>
+<h2 id="planche">3. 切割图集</h2>
+<p>在网上，一个角色的所有图画常常放在<strong>一张大图片里</strong>：这就是图集。YopD 会帮你把它切开。</p>
+<div class="method"><ol><li>在第 2 步的界面里，点按<strong>切割图集...</strong>，然后选择图片。</li><li>YopD 会自己找出有多少<strong>列</strong>和多少<strong>行</strong>。如果格子没对准，用 <strong>–</strong> 和 <strong>+</strong> 来改。<strong>帮我找</strong>会重新找一次。</li><li>一开始只保留第一行，因为通常一行就是一个动画。点按另一行，或者点按<strong>全部</strong>保留整张图集。</li><li>点按一个格子，可以保留它或去掉它。空的格子已经自动去掉了。</li><li>看看预览，然后点按<strong>创建动画</strong>。</li></ol></div>
+<figure class="capture"><img src="../img/animation_3.jpg" alt="一张 6 列 2 行的图集，自动切好了。保留的是第一行" loading="lazy"><figcaption>一张 6 列 2 行的图集，自动切好了。保留的是第一行</figcaption></figure>
+<p class="tip attention">⚠️ 图集的背景必须是<strong>透明</strong>的。如果背景是白色或彩色的，YopD 还是能找到格子，但角色周围会一直看得到背景。</p>
+<h2 id="bouger">4. 让对象动起来</h2>
+<p>在场景里点按你想让它动的对象，然后依次点按<strong>工具</strong>、<strong>动画...</strong>和<strong>让物体动起来</strong>卡片。你也可以之后再从列表里选：在右边，<strong>场景中的对象</strong>显示你已经放好的所有东西（图片、文字、按钮、粒子……），<strong>项目图片</strong>显示你的图片。</p>
+<figure class="capture"><img src="../img/animation_4.jpg" alt="用来选择谁要动的列表：场景里的每个对象都有自己的小图" loading="lazy"><figcaption>用来选择谁要动的列表：场景里的每个对象都有自己的小图</figcaption></figure>
+<p>一切都靠<strong>关键点</strong>。关键点就像给对象在某个时刻拍的一张照片：它在哪里、有多大、有多斜。在两个关键点之间，YopD 会自动移动对象。</p>
+<div class="method"><ol><li>下面是时间线。第一个关键点在 0 秒，就是起点。<strong>红线</strong>表示你现在所在的时刻。</li><li>把红线拖到你想要的时刻，比如 1 秒。</li><li>在预览里<strong>拖动对象</strong>：红线的位置会自动放上一个关键点。</li><li>再把红线往后移，再移动对象：又多了一个关键点。走过的路线会画在预览里。</li><li>点按<strong>▶ 播放</strong>看看效果。</li><li>写一个名字，点按<strong>保存</strong>，然后点按<strong>放到场景中</strong>：游戏开始时，对象就会做这个运动。</li></ol></div>
+<figure class="capture"><img src="../img/animation_5.jpg" alt="企鹅的路线，就在真实的场景里。时间线上的圆点就是关键点" loading="lazy"><figcaption>企鹅的路线，就在真实的场景里。时间线上的圆点就是关键点</figcaption></figure>
+<p>要修改一个关键点，就点按它的圆点。你可以拖动这个圆点，让它早一点或晚一点，也可以用右边的设置：</p>
+<div class="method"><ul><li><strong>旋转</strong>：对象倾斜，或者转一整圈。</li><li><strong>大小</strong>：对象变大或变小。在起点，它总是和场景里一样大。</li><li><strong>透明度</strong>：对象慢慢消失，或者慢慢出现。</li><li><strong>平缓起步</strong>：慢慢地出发，而不是一下子冲出去。</li><li><strong>翻转图片</strong>：从这个关键点开始，它朝向另一边。掉头时很方便。</li><li><strong>删除关键点</strong>：去掉这个关键点。第一个关键点会一直保留。</li></ul></div>
+<p class="tip">💡 如果屏幕很小，<strong>把右边的菜单往上滑</strong>：<strong>更换对象...</strong>按钮就在最下面。背景挡住你的时候，可以用<strong>显示场景 : 否</strong>把它藏起来。</p>
+<p>在左边，<strong>循环</strong>让运动不停地重复，<strong>时长</strong>调整它有多长，如果弄错了，<strong>撤销</strong>可以退回上一步。</p>
+<h2 id="blocs">5. 一边前进一边走路：图片块</h2>
+<p>角色不动脚就滑过去，看起来很奇怪。所以我们把它的动画加到运动<strong>里面</strong>：</p>
+<div class="method"><ol><li>把红线放到它开始走路的地方。</li><li>点按<strong>+ 图片</strong>，选择一个动画，比如“walk”。时间线下面会出现一个图片块。</li><li>拖动图片块来移动它。拉它的边缘可以把它变长：图片块有多长，动画就重复多久。</li><li>在后面再加别的图片块：walk、jump、walk……</li></ol></div>
+<p>点按一个图片块，可以调整它的<strong>速度</strong>和<strong>时长</strong>，或者用<strong>更换动画...</strong>换一个动画。在两个图片块之间，角色会恢复它平常的动画。</p>
+<p class="tip">💡 YopD 主页的<strong>示例</strong>标签里有一个<strong>动画测试</strong>项目，这些全都能看到：一只企鹅走路、跳跃、转身，再走回来。用<strong>修改动画...</strong>打开它的运动“promenade”，看看它是怎么做的。</p>
+<h2 id="noeuds">6. 用节点播放动画</h2>
+<p>放在场景里的运动，会在游戏开始时自动播放。想让它在<strong>某个特定的时刻</strong>开始，就用节点：</p>
+<div class="method"><ul><li><strong>播放指定动画</strong>：写上你的动画或运动的名字。你可以选择播放<strong>一次</strong>或<strong>循环</strong>。</li><li><strong>播放运动</strong>和<strong>停止运动</strong>：用于第 4 步的运动。</li></ul></div>
+<p>例子：点按星星时，星星会转起来。</p>
+<div class="method"><ol><li>用这个工具做一个名叫“spin”的运动：星星往上升一点，变大，再转一整圈。把<strong>循环</strong>设为“否”，然后点按<strong>保存</strong>，不用把它放到场景里。</li><li>打开节点，添加事件<strong>点按对象时</strong>，对象选星星。</li><li>把它连到节点<strong>播放指定动画</strong>，对象选星星，名字写“spin”。</li><li>运行游戏，点按星星。</li></ol></div>
+<p class="tip attention">⚠️ 如果对象有一个动画<strong>和</strong>一个运动用了同样的名字，节点会播放动画。请给它们起不同的名字。</p>
+<h2 id="ou">我的动画在哪里？</h2>
+<p>在<strong>Assets</strong>窗口的<strong>动画</strong>文件夹里。每个动画在那里<strong>只占一行</strong>，哪怕它有二十张图片。点按它，再点按<strong>修改</strong>：工具就会直接打开这个动画。</p>
+<h2 id="conseils">几个小建议</h2>
+<div class="method"><ul><li><strong>关键点少一点更好看。</strong>两三个关键点做出的运动，常常比十个更流畅。</li><li><strong>想让循环接得上、不跳一下</strong>，最后一个关键点要和第一个差不多。</li><li><strong>你的图片必须一样大</strong>，不然角色会抖动。用 YopD 切割的图集不会有这个问题。</li><li><strong>想让敌人来回走动</strong>，不需要关键点：用<strong>巡逻</strong>这种移动方式就够了。</li></ul></div>
+</main>
+<footer>YopD · 制作动画</footer>
+</body>
+</html>
