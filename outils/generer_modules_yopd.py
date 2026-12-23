@@ -62,6 +62,80 @@ MODULES = [
          'Symboles': ['Simbol, panah, dan tanda', 'Simgeler, oklar ve işaretler', 'رموز وأسهم وعلامات', 'نماد، پیکان و نشانه'],
          'Visages': ['Wajah dan emosi', 'Yüzler ve duygular', 'وجوه ومشاعر', 'چهره و احساس'],
          'Voyage': ['Kendaraan dan tempat', 'Ulaşım ve yerler', 'مواصلات وأماكن', 'وسیله و مکان']}},
+    # Trois packs rangés pour YopD (zips de yopd/modules/ faits par outils/creer_modules_packs_yopd.py, à relancer AVANT ce script).
+    # Textes : fr en es de it pt ru zh ja id tr ar fa, traduits par Claude, PAS RELUS.
+    {'id': 'personnages', 'zip': 'yopd/modules/personnages-', 'categorie': 'images', 'essai_min': 240, 'libre': True,
+     'noms': ['Personnages pour histoires', 'Story characters', 'Personajes para historias', 'Figuren für Geschichten', 'Personaggi per storie',
+         'Personagens para histórias', 'Персонажи для историй', '故事角色', '物語のキャラクター', 'Tokoh cerita', 'Hikâye karakterleri', 'شخصيات للقصص', 'شخصیت‌های داستان'],
+     'pours': ['Pour vos histoires', 'For your stories', 'Para tus historias', 'Für deine Geschichten', 'Per le tue storie', 'Para suas histórias',
+         'Для ваших историй', '用于你的故事', '物語用', 'Untuk cerita Anda', 'Hikâyeleriniz için', 'لقصصك', 'برای داستان‌های شما'],
+     'descriptions': [
+         '4 personnages dessinés avec leurs émotions : Angie, Iris le fantôme, Lucy et Pen (Lucy et Pen ont 2 tenues). 43 images à ajouter à votre projet, pour le mode Novel (DoubleFree, CC0).',
+         '4 drawn characters with their emotions: Angie, Iris the ghost, Lucy and Pen (2 outfits each for Lucy and Pen). 43 images to add to your project, for Novel mode (DoubleFree, CC0).',
+         '4 personajes dibujados con sus emociones: Angie, Iris la fantasma, Lucy y Pen (Lucy y Pen con 2 atuendos cada personaje). 43 imágenes para añadir a tu proyecto, para el modo Novel (DoubleFree, CC0).',
+         '4 gezeichnete Figuren mit ihren Gefühlen: Angie, der Geist Iris, Lucy und Pen (Lucy und Pen mit je 2 Outfits). 43 Bilder für dein Projekt, für den Novel-Modus (DoubleFree, CC0).',
+         '4 personaggi disegnati con le loro emozioni: Angie, Iris il fantasma, Lucy e Pen (2 abiti ciascuno per Lucy e Pen). 43 immagini da aggiungere al progetto, per la modalità Novel (DoubleFree, CC0).',
+         '4 personagens desenhados com suas emoções: Angie, Iris a fantasma, Lucy e Pen (2 roupas para cada, Lucy e Pen). 43 imagens para adicionar ao seu projeto, para o modo Novel (DoubleFree, CC0).',
+         '4 нарисованных персонажа с эмоциями: Энджи, призрак Айрис, Люси и Пен (у Люси и Пен по 2 наряда). 43 картинки для вашего проекта, для режима Novel (DoubleFree, CC0).',
+         '4 个手绘角色和他们的表情：Angie、幽灵 Iris、Lucy 和 Pen（Lucy 和 Pen 各有 2 套服装）。43 张图片，可添加到项目，用于 Novel 模式（DoubleFree，CC0）。',
+         '表情つきのキャラクター4人：Angie、幽霊の Iris、Lucy、Pen（Lucy と Pen は衣装2種類ずつ）。プロジェクトに追加できる画像43枚、Novel モード用（DoubleFree、CC0）。',
+         '4 tokoh bergambar dengan emosinya: Angie, Iris si hantu, Lucy, dan Pen (Lucy dan Pen masing-masing 2 pakaian). 43 gambar untuk ditambahkan ke proyek Anda, untuk mode Novel (DoubleFree, CC0).',
+         'Duygularıyla çizilmiş 4 karakter: Angie, hayalet Iris, Lucy ve Pen (Lucy ve Pen için 2’şer kıyafet). Projenize ekleyebileceğiniz 43 resim, Novel modu için (DoubleFree, CC0).',
+         '4 شخصيات مرسومة بمشاعرها: Angie والشبح Iris وLucy وPen (زيّان لكل من Lucy وPen). 43 صورة تضيفها إلى مشروعك، لوضع Novel (DoubleFree, CC0).',
+         '۴ شخصیت نقاشی‌شده با احساساتشان: Angie، Iris شبح، Lucy و Pen (هر کدام از Lucy و Pen با ۲ لباس). ۴۳ تصویر برای افزودن به پروژه، برای حالت Novel (DoubleFree, CC0).'],
+     'themes13': {
+         'personnages/Angie': ['Angie'] * 13, 'personnages/Iris': ['Iris'] * 13, 'personnages/Lucy': ['Lucy'] * 13, 'personnages/Pen': ['Pen'] * 13,
+         'personnages/Lucy_robe_rouge': ['Lucy (robe rouge)', 'Lucy (red dress)', 'Lucy (vestido rojo)', 'Lucy (rotes Kleid)', 'Lucy (vestito rosso)',
+             'Lucy (vestido vermelho)', 'Lucy (красное платье)', 'Lucy（红裙）', 'Lucy（赤いドレス）', 'Lucy (gaun merah)', 'Lucy (kırmızı elbise)', 'Lucy (فستان أحمر)', 'Lucy (لباس قرمز)'],
+         'personnages/Pen_costume': ['Pen (costume)', 'Pen (suit)', 'Pen (traje)', 'Pen (Anzug)', 'Pen (completo)', 'Pen (terno)', 'Pen (костюм)', 'Pen（西装）',
+             'Pen（スーツ）', 'Pen (setelan jas)', 'Pen (takım elbise)', 'Pen (بدلة)', 'Pen (کت‌وشلوار)']}},
+    {'id': 'heros', 'zip': 'yopd/modules/heros-', 'categorie': 'images', 'essai_min': 240, 'libre': True,
+     'noms': ['Héros et monstres animés', 'Animated heroes and monsters', 'Héroes y monstruos animados', 'Animierte Helden und Monster', 'Eroi e mostri animati',
+         'Heróis e monstros animados', 'Анимированные герои и монстры', '动画英雄与怪物', '動く勇者とモンスター', 'Pahlawan dan monster beranimasi', 'Hareketli kahramanlar ve canavarlar',
+         'أبطال ووحوش متحركة', 'قهرمان‌ها و هیولاهای متحرک'],
+     'pours': list(POUR_JEUX.values()),
+     'descriptions': [
+         '30 héros, dragons et monstres en pixel art. Chacun a 5 animations : arrêt, marche, attaque, touché, mort (Open Duelyst, CC0).',
+         '30 pixel-art heroes, dragons and monsters. Each has 5 animations: idle, walk, attack, hit, death (Open Duelyst, CC0).',
+         '30 héroes, dragones y monstruos en pixel art. Cada uno tiene 5 animaciones: quieto, caminar, ataque, golpe recibido, muerte (Open Duelyst, CC0).',
+         '30 Helden, Drachen und Monster als Pixel-Art. Jede Figur hat 5 Animationen: Stehen, Gehen, Angriff, Treffer, Tod (Open Duelyst, CC0).',
+         '30 eroi, draghi e mostri in pixel art. Ognuno ha 5 animazioni: fermo, camminata, attacco, colpito, morte (Open Duelyst, CC0).',
+         '30 heróis, dragões e monstros em pixel art. Cada um tem 5 animações: parado, andar, ataque, atingido, morte (Open Duelyst, CC0).',
+         '30 героев, драконов и монстров в пиксель-арте. У каждого 5 анимаций: покой, ходьба, атака, ранение, смерть (Open Duelyst, CC0).',
+         '30 个像素风英雄、龙和怪物。每个都有 5 种动画：待机、行走、攻击、受击、死亡（Open Duelyst，CC0）。',
+         'ドット絵の勇者・ドラゴン・モンスター30体。それぞれ5つのアニメーションつき：待機、歩く、攻撃、ダメージ、倒れる（Open Duelyst、CC0）。',
+         '30 pahlawan, naga, dan monster pixel art. Masing-masing punya 5 animasi: diam, jalan, serang, terkena, mati (Open Duelyst, CC0).',
+         'Piksel sanatıyla 30 kahraman, ejderha ve canavar. Her birinin 5 animasyonu var: duruş, yürüyüş, saldırı, darbe alma, ölüm (Open Duelyst, CC0).',
+         '30 بطلًا وتنينًا ووحشًا بفن البكسل. لكل منها 5 رسوم متحركة: وقوف، مشي، هجوم، إصابة، موت (Open Duelyst, CC0).',
+         '۳۰ قهرمان، اژدها و هیولای پیکسلی. هر کدام ۵ انیمیشن دارد: ایستادن، راه رفتن، حمله، ضربه خوردن، مرگ (Open Duelyst, CC0).'],
+     'themes13': {
+         'heros/Heros': ['Héros', 'Heroes', 'Héroes', 'Helden', 'Eroi', 'Heróis', 'Герои', '英雄', '勇者', 'Pahlawan', 'Kahramanlar', 'أبطال', 'قهرمان‌ها'],
+         'heros/Creatures': ['Monstres et dragons', 'Monsters and dragons', 'Monstruos y dragones', 'Monster und Drachen', 'Mostri e draghi', 'Monstros e dragões',
+             'Монстры и драконы', '怪物与龙', 'モンスターとドラゴン', 'Monster dan naga', 'Canavarlar ve ejderhalar', 'وحوش وتنانين', 'هیولاها و اژدهاها']}},
+    {'id': 'donjon', 'zip': 'yopd/modules/donjon-', 'categorie': 'images', 'essai_min': 240, 'libre': True,
+     'noms': ['Donjon à construire', 'Dungeon builder', 'Mazmorra para construir', 'Dungeon-Baukasten', 'Dungeon da costruire', 'Masmorra para montar',
+         'Подземелье-конструктор', '地牢拼装', 'ダンジョン組み立て', 'Perakit ruang bawah tanah', 'Zindan yapım seti', 'زنزانة للبناء', 'سیاه‌چال ساختنی'],
+     'pours': list(POUR_JEUX.values()),
+     'descriptions': [
+         "Des salles vues de haut, à construire case par case : sols, trappes, piège à pics, murs et portes, coffres, torches… et 4 squelettes qui marchent dans 4 directions. Une case = 192 x 144 (KayKit, CC0).",
+         'Rooms seen from above, built tile by tile: floors, trapdoors, spike trap, walls and doors, chests, torches… and 4 skeletons walking in 4 directions. One tile = 192 x 144 (KayKit, CC0).',
+         'Salas vistas desde arriba, para construir casilla a casilla: suelos, trampillas, trampa de pinchos, muros y puertas, cofres, antorchas… y 4 esqueletos que caminan en 4 direcciones. Una casilla = 192 x 144 (KayKit, CC0).',
+         'Räume von oben, Feld für Feld gebaut: Böden, Falltüren, Stachelfalle, Wände und Türen, Truhen, Fackeln… und 4 Skelette, die in 4 Richtungen gehen. Ein Feld = 192 x 144 (KayKit, CC0).',
+         "Stanze viste dall'alto, da costruire casella per casella: pavimenti, botole, trappola a punte, muri e porte, forzieri, torce… e 4 scheletri che camminano in 4 direzioni. Una casella = 192 x 144 (KayKit, CC0).",
+         'Salas vistas de cima, para montar casa por casa: pisos, alçapões, armadilha de espinhos, paredes e portas, baús, tochas… e 4 esqueletos que andam em 4 direções. Uma casa = 192 x 144 (KayKit, CC0).',
+         'Комнаты с видом сверху, собираются клетка за клеткой: полы, люки, ловушка с шипами, стены и двери, сундуки, факелы… и 4 скелета, которые ходят в 4 направлениях. Клетка = 192 x 144 (KayKit, CC0).',
+         '俯视房间，一格一格搭建：地板、活板门、尖刺陷阱、墙和门、宝箱、火把…还有 4 个能朝 4 个方向行走的骷髅。一格 = 192 x 144（KayKit，CC0）。',
+         '上から見た部屋を1マスずつ組み立てます：床、落とし戸、トゲの罠、壁と扉、宝箱、たいまつ…4方向に歩くガイコツ4体つき。1マス = 192 x 144（KayKit、CC0）。',
+         'Ruangan tampak atas, disusun petak demi petak: lantai, pintu jebakan, jebakan duri, dinding dan pintu, peti, obor… dan 4 kerangka yang berjalan ke 4 arah. Satu petak = 192 x 144 (KayKit, CC0).',
+         'Yukarıdan görünen, kare kare kurulan odalar: zeminler, kapaklar, dikenli tuzak, duvarlar ve kapılar, sandıklar, meşaleler… ve 4 yöne yürüyen 4 iskelet. Bir kare = 192 x 144 (KayKit, CC0).',
+         'غرف تُرى من الأعلى وتُبنى مربعًا مربعًا: أرضيات، أبواب سرية، فخ أشواك، جدران وأبواب، صناديق، مشاعل… و4 هياكل عظمية تمشي في 4 اتجاهات. المربع = 192 × 144 (KayKit, CC0).',
+         'اتاق‌هایی از نمای بالا که خانه‌به‌خانه ساخته می‌شوند: کف، دریچه، تلهٔ خاردار، دیوار و در، صندوق، مشعل… و ۴ اسکلت که در ۴ جهت راه می‌روند. هر خانه = ۱۹۲ × ۱۴۴ (KayKit, CC0).'],
+     'themes13': {
+         'donjon/Sols': ['Sols', 'Floors', 'Suelos', 'Böden', 'Pavimenti', 'Pisos', 'Полы', '地板', '床', 'Lantai', 'Zeminler', 'أرضيات', 'کف‌ها'],
+         'donjon/Murs': ['Murs et portes', 'Walls and doors', 'Muros y puertas', 'Wände und Türen', 'Muri e porte', 'Paredes e portas', 'Стены и двери', '墙和门', '壁と扉',
+             'Dinding dan pintu', 'Duvarlar ve kapılar', 'جدران وأبواب', 'دیوارها و درها'],
+         'donjon/Objets': ['Objets', 'Objects', 'Objetos', 'Gegenstände', 'Oggetti', 'Objetos', 'Предметы', '物品', 'アイテム', 'Benda', 'Nesneler', 'أشياء', 'اشیا'],
+         'donjon/Squelettes': ['Squelettes', 'Skeletons', 'Esqueletos', 'Skelette', 'Scheletri', 'Esqueletos', 'Скелеты', '骷髅', 'ガイコツ', 'Kerangka', 'İskeletler', 'هياكل عظمية', 'اسکلت‌ها']}},
     # Pas un pack : un zip fait exprès pour YopD (yopd/modules/), par outils_essai/musique/module.py du dépôt yopd. Tous ses textes sont ici.
     {'id': 'instruments', 'zip': 'yopd/modules/instruments-', 'categorie': 'sons', 'essai_min': 242, 'libre': True,
      'noms': ['Instruments de musique', 'Musical instruments', 'Instrumentos musicales', 'Musikinstrumente', 'Strumenti musicali', 'Instrumentos musicais',
@@ -124,12 +198,16 @@ for m in MODULES:
         chemin, = glob.glob(os.path.join(RACINE, m['zip'] + '*.zip'))
         with zipfile.ZipFile(chemin) as z:
             place = sum(i.file_size for i in z.infolist())
+            ids = [t['id'] for t in json.loads(z.read('index.json'))['themes']]
+        assert sorted(ids) == sorted(m.get('themes13', {})), 'Thèmes sans traduction : ' + m['id']
+        assert all(len(v) == len(LANGUES) for v in m.get('themes13', {}).values())
         with open(os.path.join(RACINE, 'yopd', 'module_%s.png' % m['id']), 'rb'):
             pass  # Sa vignette est faite à la main (elle ne change pas)
         n = os.path.basename(chemin)
         liste.append({'id': m['id'], 'version': n[len(m['id']) + 1:-4], 'fichier': 'yopd/modules/' + n, 'taille': os.path.getsize(chemin), 'place': place,
                       'vignette': 'module_%s.png' % m['id'], 'categorie': m['categorie'], 'essai_min': m['essai_min'], 'libre': m['libre'],
-                      'nom': dict(zip(LANGUES, m['noms'])), 'pour': dict(zip(LANGUES, m['pours'])), 'description': dict(zip(LANGUES, m['descriptions'])), 'themes': {}})
+                      'nom': dict(zip(LANGUES, m['noms'])), 'pour': dict(zip(LANGUES, m['pours'])), 'description': dict(zip(LANGUES, m['descriptions'])),
+                      'themes': {k: dict(zip(LANGUES, v)) for k, v in m.get('themes13', {}).items()}})
         continue
     p = packs[m['id']]
     with zipfile.ZipFile(os.path.join(RACINE, 'packs', p['fichier'])) as z:

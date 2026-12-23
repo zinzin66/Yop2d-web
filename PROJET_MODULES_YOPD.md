@@ -37,6 +37,10 @@ Des outils installés comme des modules : celui qui en a besoin l'installe, les 
 - La liste lue par YopD : `yopd/modules.json` + `yopd/module_<id>.png`, fabriqués par `python3 outils/generer_modules_yopd.py` à partir des packs
   (`packs/*.zip`, pas recopiés ; textes en 13 langues, id / tr / ar / fa traduits par Claude, PAS RELUS). Le robot des packs le relance tout seul.
   Nouveau module = une entrée dans MODULES de ce script.
+- 23/12/2026 (soir) : l'utilisateur a vu l'onglet (« L'onglet est bien »). + Personnages pour histoires, Héros et monstres animés, Donjon à construire
+  (`outils/creer_modules_packs_yopd.py`), sans nouvel APK (essai 240 et suivants).
+- REMARQUE de l'utilisateur : une fois le module installé, on ne voit pas comment accéder à son contenu. PROPOSÉ (pas encore décidé) : une phrase
+  dans l'onglet après l'installation, et un bouton « Bibliothèque YopD » dans la fenêtre Assets.
 - 23/12/2026 : MAQUETTE montrée à l'utilisateur, validée (`maquettes/page_modules.html`, branche `zinzin/page-modules` de yopd) : 3e onglet
   « Modules » de l'accueil, même dessin que « Exemples » ; filtres dont « Installés », panneau Installer / Mettre à jour / Supprimer,
   progression, « Installer un fichier (zip)... », écran « Il manque les instruments » de l'outil Musique, page sans Internet.
