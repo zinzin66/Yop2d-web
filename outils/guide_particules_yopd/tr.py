@@ -4,7 +4,7 @@ MENU = "Parçacık efektleri"
 SOUS_TITRE = "Kılavuz · ateş, kar, kıvılcım, sihir… 2D ve 3D olarak"
 DESCRIPTION = "YopD'nin Parçacıklar aracıyla hiçbir şey yazmadan kendi efektlerini yaparsın: bir hazır örnekle başla (ateş, duman, kar, patlama…), sonucu canlı izlerken kaydırıcılarla ayarla, sonra efekti sahneye koy ya da bir düğümle başlat. 2D ve 3D olarak."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 246 numaralı deneme sürümünden itibaren (araç 235 numaralı deneme sürümünden beri, 3D ise 243 numaralı deneme sürümünden beri var). Ekran görüntüleri Fransızcadır."
+DEPUIS = "ℹ️ YopD için, 247 numaralı deneme sürümünden itibaren (araç 235 numaralı deneme sürümünden beri, 3D ise 243 numaralı deneme sürümünden beri var). Ekran görüntüleri Fransızcadır."
 PIED = "YopD · kendi parçacık efektlerini yap"
 BLOCS = [
  ('h2', "Parçacık nedir?", 'quoi'),

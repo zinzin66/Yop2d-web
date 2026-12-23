@@ -4,7 +4,7 @@ MENU = "Partikeleffekte"
 SOUS_TITRE = "Anleitung · Feuer, Schnee, Funken, Magie … in 2D und in 3D"
 DESCRIPTION = "Mit dem Partikel-Werkzeug von YopD machst du deine eigenen Effekte, ohne etwas zu schreiben: Du startest mit einer Vorlage (Feuer, Rauch, Schnee, Explosion …), stellst sie mit Schiebereglern ein und siehst das Ergebnis sofort. Dann setzt du den Effekt in die Szene oder startest ihn mit einem Knoten. In 2D und in 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 246 (das Werkzeug gibt es seit Testversion 235, 3D seit Testversion 243). Die Bildschirmfotos sind auf Französisch."
+DEPUIS = "ℹ️ Für YopD ab Testversion 247 (das Werkzeug gibt es seit Testversion 235, 3D seit Testversion 243). Die Bildschirmfotos sind auf Französisch."
 PIED = "YopD · eigene Partikeleffekte erstellen"
 BLOCS = [
  ('h2', "Was sind Partikel?", 'quoi'),

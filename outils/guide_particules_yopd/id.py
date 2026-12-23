@@ -4,7 +4,7 @@ MENU = "Efek partikel"
 SOUS_TITRE = "Panduan · api, salju, percikan, sihir… dalam 2D dan 3D"
 DESCRIPTION = "Dengan alat Partikel di YopD, kamu membuat efekmu sendiri tanpa menulis apa pun: mulai dari sebuah contoh (api, asap, salju, ledakan…), atur dengan penggeser sambil melihat hasilnya langsung, lalu taruh di adegan atau jalankan dengan sebuah node. Dalam 2D dan 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 246 (alat ini ada sejak versi uji 235, 3D sejak versi uji 243). Tangkapan layar dalam bahasa Prancis."
+DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 247 (alat ini ada sejak versi uji 235, 3D sejak versi uji 243). Tangkapan layar dalam bahasa Prancis."
 PIED = "YopD · membuat efek partikelmu sendiri"
 BLOCS = [
  ('h2', "Apa itu partikel?", 'quoi'),

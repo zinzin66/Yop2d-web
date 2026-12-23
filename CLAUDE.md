@@ -211,6 +211,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 : MODULES DE YOPD (essai 240) : `yopd/modules.json` + `yopd/module_<id>.png` = la liste de l'onglet « Modules » de YopD (Bruitages, Effets
   spéciaux, Emojis), fabriqués par `python3 outils/generer_modules_yopd.py` à partir de `packs/` (13 langues ; relancé par le robot des packs). NE PAS
   supprimer ces 3 packs. Suite du chantier : `PROJET_MODULES_YOPD.md`.
+  23/12/2026 : 59 projets : + « Sauve qui peut, poissons ! » (sauve_poissons, catégorie puzzle, essai_min 235, en tête de liste : 1er vrai jeu 2D de YopD, en
+  portrait, 20 niveaux ; on libère des poissons pliés dans le bon ordre). Fabriqué par `outils_essai/poissons/` de YopD. Textes du jeu et de projets.json en
+  13 langues traduits par Claude, PAS RELUS. Vignette = morceau du niveau 8, sans texte. generer_yopd.py relancé (nombre de projets).
   23/12/2026 : PAGE « JE VEUX FAIRE… » (demande de l'utilisateur : chercher ce qu'on veut faire -> tutoriels, exemples, nœuds) : `yopd/recherche.html` (fr) et
   `yopd/<langue>/recherche.html`, bouton « 🔍 Chercher » dans la barre YopD et carte sur l'accueil YopD. DANS LES 13 LANGUES de YopD (fr et en validés par l'utilisateur ; les
   11 autres ajoutées le 23/12, traduites par Claude, PAS RELUES : `outils/recherche_yopd/langues/<langue>.txt`, contrôle : `python3 outils/recherche_yopd/langues.py <langue>` ;
@@ -222,11 +225,13 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 (soir) : 5e MODULE « particules » (50 images de particules DESSINÉES par `python3 outils/creer_module_particules_yopd.py`, blanches, 128 x 128,
   4 thèmes Nature / Lumière / Formes / Fête, CC0 ; zip `yopd/modules/particules-<empreinte>.zip`, vignette `yopd/module_particules.png`, essai_min 240) :
   entrée « zip » dans MODULES de generer_modules_yopd.py avec la clé `themes13` (noms des thèmes en 13 langues, PAS RELUS). Lancer creer_module… PUIS
-  generer_modules_yopd.py. À partir de l'essai 246, l'outil « Particules » de YopD propose ces thèmes dans son choix d'image. (Les packs Kenney n'ont pas pu
+  generer_modules_yopd.py. À partir de l'essai 247, l'outil « Particules » de YopD propose ces thèmes dans son choix d'image. (Les packs Kenney n'ont pas pu
   être téléchargés par le robot : images dessinées à la place.)
   6e AIDE « Créer ses effets de particules » (`particules`, `outils/guide_particules_yopd/`, 13 langues, 11 traduites par des assistants, PAS RELUES ;
-  captures `yopd/guides/img/particules_1..4.jpg` du robot de YopD, essai 246, tablette) : modèles à vignettes animées, pages Mouvement / Apparence, choix de
+  captures `yopd/guides/img/particules_1..4.jpg` du robot de YopD, essai 247, tablette) : modèles à vignettes animées, pages Mouvement / Apparence, choix de
   l'image (fournies, thèmes des modules, Mes images), Enregistrer / Poser dans la scène, nœuds Particules et Salve de particules, la 3D. Sitemap fait.
+  `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. BOUTON DANS YOPD (23/12/2026, à partir de l'essai 246) : Outils → « Aide » → « Je veux faire... »
+  (sous-menu qui regroupe toutes les aides : recherche, Guides, Scripts (aide), Formules (aide), Discord ; `MenuAideYop.inl` du dépôt yopd). Guide « scripts » : chemin corrigé.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

@@ -5,7 +5,7 @@ MENU = "Effets de particules"
 SOUS_TITRE = "Guide · feu, neige, étincelles, magie… en 2D et en 3D"
 DESCRIPTION = "Avec l'outil Particules de YopD, on fabrique ses propres effets sans rien écrire : on part d'un modèle (feu, fumée, neige, explosion…), on le règle avec des curseurs en regardant le résultat en direct, puis on le pose dans la scène ou on le lance avec un nœud. En 2D comme en 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 246 (l'outil existe depuis l'essai 235, la 3D depuis l'essai 243). Les captures sont en français."
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 247 (l'outil existe depuis l'essai 235, la 3D depuis l'essai 243). Les captures sont en français."
 PIED = "YopD · créer ses effets de particules"
 BLOCS = [
  ('h2', "C'est quoi, des particules ?", 'quoi'),

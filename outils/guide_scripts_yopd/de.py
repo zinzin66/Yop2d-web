@@ -10,7 +10,7 @@ BLOCS = [
  ('h2', "Was ist ein Skript?", 'quoi'),
  ('p', "Ein Skript ist ein kurzer Text, der YopD Zeile für Zeile Befehle gibt. Es macht dieselbe Arbeit wie Knoten, aber mit ein paar Zeilen statt vielen Karten. Die Befehle schreibt man in allen Sprachen **auf Englisch**, genau so, wie sie sind."),
  ('p', "Skripte und Knoten arbeiten **zusammen**: Ein Knoten startet ein Skript, das Skript liest und ändert dieselben Variablen wie die Knoten, und ein Skript kann sogar selbst zu einem Knoten werden, den jeder platzieren kann, ohne den Text zu sehen."),
- ('tip', "Du musst nicht alles lernen: In YopD zeigt {N:Outils} → {N:Scripts (aide)...} die Liste aller Befehle, jeweils mit einer kurzen Erklärung."),
+ ('tip', "Du musst nicht alles lernen: In YopD zeigt {N:Outils} → {N:Aide} → {N:Scripts (aide)...} die Liste aller Befehle, jeweils mit einer kurzen Erklärung."),
 
  ('h2', "1. Dein erstes Skript erstellen", 'creer'),
  ('ol', [

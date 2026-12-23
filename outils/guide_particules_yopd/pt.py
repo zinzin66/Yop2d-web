@@ -4,7 +4,7 @@ MENU = "Efeitos de partículas"
 SOUS_TITRE = "Guia · fogo, neve, faíscas, magia… em 2D e em 3D"
 DESCRIPTION = "Com a ferramenta Partículas do YopD, você cria seus próprios efeitos sem escrever nada: comece por um modelo (fogo, fumaça, neve, explosão…), ajuste com controles deslizantes vendo o resultado na hora, depois coloque o efeito na cena ou dispare-o com um nó. Em 2D e em 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 246 (a ferramenta existe desde a versão de teste 235, o 3D desde a versão de teste 243). As capturas de tela estão em francês."
+DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 247 (a ferramenta existe desde a versão de teste 235, o 3D desde a versão de teste 243). As capturas de tela estão em francês."
 PIED = "YopD · crie seus próprios efeitos de partículas"
 BLOCS = [
  ('h2', "O que são partículas?", 'quoi'),

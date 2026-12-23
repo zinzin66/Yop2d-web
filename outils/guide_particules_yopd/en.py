@@ -4,7 +4,7 @@ MENU = "Particle effects"
 SOUS_TITRE = "Guide · fire, snow, sparks, magic… in 2D and in 3D"
 DESCRIPTION = "With YopD's Particles tool you make your own effects without writing anything: start from a template (fire, smoke, snow, explosion…), adjust it with sliders while watching the result live, then place it in the scene or launch it with a node. In 2D and in 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 246 (the tool exists since test build 235, 3D since test build 243). The screenshots are in French."
+DEPUIS = "ℹ️ For YopD, from test build 247 (the tool exists since test build 235, 3D since test build 243). The screenshots are in French."
 PIED = "YopD · create your own particle effects"
 BLOCS = [
  ('h2', "What are particles?", 'quoi'),
