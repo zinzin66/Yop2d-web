@@ -74,7 +74,7 @@ BLOCS = [
   "Toca **{N:Créer le son}**. YopD toca la música y la guarda en un archivo: unos segundos.",
   "Toca **{N:Musique de cette scène}**: la escena abierta tocará esta música.",
  ]),
- ('img', 'musique_7.png', "La música está lista: se guarda en los {N:Assets}, carpeta {N:Musiques}"),
+ ('img', 'musique_7.jpg', "La música está lista: se guarda en los {N:Assets}, carpeta {N:Musiques}"),
  ('p', "Con los nodos, es **{N:Jouer une musique}**: por ejemplo **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "El juego exportado solo se lleva el sonido: no necesita ni los instrumentos ni la herramienta."),
 

@@ -74,7 +74,7 @@ BLOCS = [
   "**{N:Créer le son}** düğmesine dokun. YopD müziği çalar ve bir dosyaya yazar: birkaç saniye sürer.",
   "**{N:Musique de cette scène}** düğmesine dokun: açık olan sahne bu müziği çalacak.",
  ]),
- ('img', 'musique_7.png', "Müzik hazır: {N:Assets} içinde, {N:Musiques} klasöründe duruyor"),
+ ('img', 'musique_7.jpg', "Müzik hazır: {N:Assets} içinde, {N:Musiques} klasöründe duruyor"),
  ('p', "Düğümlerle bu **{N:Jouer une musique}** olur: örneğin **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "Dışa aktarılan oyun yalnızca sesi taşır: çalgılara da araca da ihtiyacı yoktur."),
 

@@ -74,7 +74,7 @@ BLOCS = [
   "Sentuh **{N:Créer le son}**. YopD memainkan musiknya dan menyimpannya ke sebuah berkas: hanya beberapa detik.",
   "Sentuh **{N:Musique de cette scène}**: adegan yang sedang terbuka akan memainkan musik ini.",
  ]),
- ('img', 'musique_7.png', "Musiknya sudah siap: tersimpan di {N:Assets}, folder {N:Musiques}"),
+ ('img', 'musique_7.jpg', "Musiknya sudah siap: tersimpan di {N:Assets}, folder {N:Musiques}"),
  ('p', "Dengan node, pakai **{N:Jouer une musique}**: misalnya **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "Game yang diekspor hanya membawa suaranya: tidak butuh instrumen maupun alat Musik."),
 

@@ -74,7 +74,7 @@ BLOCS = [
   "**{N:Créer le son}**をタッチします。YopDが音楽を演奏して、ファイルに書きこみます。数秒かかります。",
   "**{N:Musique de cette scène}**をタッチします。開いているシーンでこの音楽が流れるようになります。",
  ]),
- ('img', 'musique_7.png', "音楽のできあがり：{N:Assets}の{N:Musiques}フォルダーに入っています"),
+ ('img', 'musique_7.jpg', "音楽のできあがり：{N:Assets}の{N:Musiques}フォルダーに入っています"),
  ('p', "ノードを使うなら**{N:Jouer une musique}**です。たとえば**{N:Au démarrage}** → **{N:Jouer une musique}**。"),
  ('tip', "書き出したゲームに入るのは音だけです。楽器もこのツールもいりません。"),
 

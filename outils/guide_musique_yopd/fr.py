@@ -76,7 +76,7 @@ BLOCS = [
   "Touche **{N:Créer le son}**. YopD joue la musique et l'écrit dans un fichier : quelques secondes.",
   "Touche **{N:Musique de cette scène}** : la scène ouverte jouera cette musique.",
  ]),
- ('img', 'musique_7.png', "La musique est prête : elle est rangée dans les {N:Assets}, dossier {N:Musiques}"),
+ ('img', 'musique_7.jpg', "La musique est prête : elle est rangée dans les {N:Assets}, dossier {N:Musiques}"),
  ('p', "Avec les nœuds, c'est **{N:Jouer une musique}** : par exemple **{N:Au démarrage}** → **{N:Jouer une musique}**."),
  ('tip', "Le jeu exporté n'emporte que le son : il n'a besoin ni des instruments, ni de l'outil."),
 

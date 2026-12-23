@@ -74,7 +74,7 @@ BLOCS = [
   "点按**{N:Créer le son}**。YopD 会播放音乐并把它写进一个文件：只要几秒钟。",
   "点按**{N:Musique de cette scène}**：打开着的场景就会播放这段音乐。",
  ]),
- ('img', 'musique_7.png', "音乐做好了：它存放在 {N:Assets} 的{N:Musiques}文件夹里"),
+ ('img', 'musique_7.jpg', "音乐做好了：它存放在 {N:Assets} 的{N:Musiques}文件夹里"),
  ('p', "用节点的话，就是**{N:Jouer une musique}**：比如**{N:Au démarrage}** → **{N:Jouer une musique}**。"),
  ('tip', "导出的游戏只带着声音：它既不需要乐器，也不需要这个工具。"),
 
