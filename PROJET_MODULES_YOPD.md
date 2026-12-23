@@ -33,6 +33,9 @@ Des outils installés comme des modules : celui qui en a besoin l'installe, les 
 - Piste pour plus tard : le lecteur de jeux web (7,5 Mo) et les polices chinoise et japonaise (2,7 Mo) pourraient devenir des modules.
 
 ## Étape 2 : la page « Modules » (à décider)
+- 23/12/2026 : MAQUETTE montrée à l'utilisateur, à valider (`maquettes/page_modules.html`, branche `zinzin/page-modules` de yopd) : 3e onglet
+  « Modules » de l'accueil, même dessin que « Exemples » ; filtres dont « Installés », panneau Installer / Mettre à jour / Supprimer,
+  progression, « Installer un fichier (zip)... », écran « Il manque les instruments » de l'outil Musique, page sans Internet.
 - Installer, supprimer, mettre à jour, voir la place prise.
 - Déjà là : `Telecharger(...)`, la lecture de `projets.json`, l'ouverture des zips. Attention : un seul téléchargement à la fois,
   et l'attente s'arrête au bout de 60 secondes (trop court pour un gros module).
