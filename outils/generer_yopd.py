@@ -28,7 +28,7 @@ LANGUES = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'id', 'tr', 'zh', 'ja', 'ar
 LANGUES_ACCUEIL = LANGUES
 SANS_YOP2D = ('tr',)   # langues que l'accueil de Yop2D n'a pas : « ← Yop2D » va vers l'anglais
 RTL = ('ar', 'fa')
-LANGUES_RECHERCHE = ['fr', 'en']   # la page « Je veux faire… » (generer_recherche_yopd.py) ; les autres langues n'ont pas encore le lien
+LANGUES_RECHERCHE = LANGUES   # la page « Je veux faire… » (generer_recherche_yopd.py)
 NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deutsch', 'it': 'Italiano', 'pt': 'Português',
                 'ru': 'Русский', 'zh': '中文', 'ja': '日本語', 'ar': 'العربية', 'fa': 'فارسی', 'id': 'Bahasa Indonesia', 'tr': 'Türkçe'}
 
@@ -199,7 +199,7 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
 def lien_recherche(langue, ici, actuel):
     if langue not in LANGUES_RECHERCHE:
         return []
-    from recherche_yopd.textes import TEXTES
+    from generer_recherche_yopd import TEXTES
     return ['<a class="chercher"%s href="%s">🔍 %s</a>' % (' aria-current="page"' if actuel == 'recherche' else '', relatif(ici, page_recherche(langue)),
                                                           html.escape(TEXTES[langue]['menu']))]
 
@@ -208,7 +208,7 @@ def carte_recherche(langue, ici):
     """Le grand lien vers « Je veux faire… » sur l'accueil de YopD."""
     if langue not in LANGUES_RECHERCHE:
         return []
-    from recherche_yopd.textes import TEXTES
+    from generer_recherche_yopd import TEXTES
     t = TEXTES[langue]
     return ['<div class="cartes" style="grid-template-columns:1fr"><a href="%s"><b>🔍 %s</b>%s</a></div>' % (relatif(ici, page_recherche(langue)), html.escape(t['titre']), html.escape(t['sous']))]
 
