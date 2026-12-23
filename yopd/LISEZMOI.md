@@ -26,5 +26,5 @@ Dans le dépôt de YopD : `YOPD_MOTS="photos photo1=3 gestes=0 fenetre=1920x1200
 
 ## Modules
 
-`modules.json` et `module_<id>.png` : la liste de l'onglet « Modules » de YopD (à partir de l'essai 239). Ne pas les modifier à la main :
+`modules.json` et `module_<id>.png` : la liste de l'onglet « Modules » de YopD (à partir de l'essai 240). Ne pas les modifier à la main :
 `python3 outils/generer_modules_yopd.py` les fabrique à partir des packs du site (`packs/`).

@@ -32,7 +32,7 @@ Des outils installés comme des modules : celui qui en a besoin l'installe, les 
 - Le tri se fait maintenant avec `outils_essai/trier_fichiers.py` du dépôt yopd (celui de ce site, plus ancien, a été retiré).
 - DÉCISION du 23/12/2026 : les polices chinoise et japonaise RESTENT dans YopD (on doit pouvoir démarrer tout de suite). Le lecteur de jeux web reste aussi.
 
-## Étape 2 : la page « Modules » (maquette VALIDÉE, construite le 23/12/2026 pour l'essai 239, à essayer sur tablette)
+## Étape 2 : la page « Modules » (maquette VALIDÉE, construite le 23/12/2026 pour l'essai 240, à essayer sur tablette)
 - FAIT : 3 premiers modules (Bruitages, Effets spéciaux, Emojis). Code et détails : `MODULES.md` du dépôt yopd (`ModulesYop.inl`).
 - La liste lue par YopD : `yopd/modules.json` + `yopd/module_<id>.png`, fabriqués par `python3 outils/generer_modules_yopd.py` à partir des packs
   (`packs/*.zip`, pas recopiés ; textes en 13 langues, id / tr / ar / fa traduits par Claude, PAS RELUS). Le robot des packs le relance tout seul.
