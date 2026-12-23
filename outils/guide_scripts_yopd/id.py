@@ -10,7 +10,7 @@ BLOCS = [
  ('h2', "Apa itu skrip?", 'quoi'),
  ('p', "Skrip adalah teks pendek yang memberi perintah kepada YopD, baris demi baris. Tugasnya sama seperti node, tetapi cukup dengan beberapa baris, tidak perlu banyak kartu. Perintahnya ditulis **dalam bahasa Inggris**, apa adanya, di semua bahasa."),
  ('p', "Skrip dan node bekerja **bersama**: node menjalankan skrip, skrip membaca dan mengubah variabel yang sama dengan node, dan skrip bahkan bisa menjadi node yang dapat dipasang siapa saja tanpa melihat teksnya."),
- ('tip', "Tidak perlu menghafal semuanya: di YopD, {N:Outils} → {N:Scripts (aide)...} menampilkan daftar semua perintah, masing-masing dengan penjelasan singkat."),
+ ('tip', "Tidak perlu menghafal semuanya: di YopD, {N:Outils} → {N:Aide} → {N:Scripts (aide)...} menampilkan daftar semua perintah, masing-masing dengan penjelasan singkat."),
 
  ('h2', "1. Membuat skrip pertamamu", 'creer'),
  ('ol', [
