@@ -7,7 +7,7 @@
 - Refait outils/recherche_yopd/reglages.json : façons de bouger, valeurs de départ, choix des menus, noms traduits.
 - S'ARRÊTE (sans rien écrire) s'il trouve un réglage sans fiche, ou une fiche dont le réglage n'existe plus.
 À lancer quand un essai de YopD ajoute ou renomme un réglage. Pour l'instant : l'Inspecteur (fenêtre « Réglages »),
-la fenêtre « Comportement » et la fenêtre « Écran du jeu ».
+les fenêtres « Comportement », « Écran du jeu » et « Réglages de la scène ».
 """
 import glob, json, os, re, sys
 
@@ -107,16 +107,39 @@ def lire(clone):
             elif texte:
                 titre = texte
                 ecran.add(texte)
-    return vus, choix, compo, ecran
+    # La fenêtre « Réglages de la scène » : les lignes de chaque page, puis la page « Image » (EtalonnageYop.inl) et la page des ciels
+    c = codes['ReglagesSceneYop.inl']
+    bloc = re.sub(r'(?m)//.*$', '', corps(c, c.index('void CreerFenetreScene()')))
+    scene = set()
+    for titre, liste in re.findall(r'(?:MenuReglage|CurseurReglage|CouleurReglage)\(\w+, ' + CHAINE + r', \d(?:, \{(.*?)\})?', bloc):
+        scene.add(titre)
+        if liste:
+            choix[titre] = re.findall(CHAINE, liste)
+    lignes = len(re.findall(r'\b(?:MenuReglage|CurseurReglage|CouleurReglage)\(', bloc))
+    scene |= {t for paire in re.findall(r'\? ' + CHAINE + ' : ' + CHAINE, bloc) for t in paire} | set(re.findall(r'\bTexte\(\w+, ' + CHAINE, bloc))
+    scene |= set(re.findall(CHAINE, re.search(r'BOUTONS_VUE\[3\] = (\{.*?\});', bloc).group(1)))
+    e = codes['EtalonnageYop.inl']
+    curseurs = re.findall(r'\{"\w+", ' + CHAINE + r', -?\d+, \d+, [01]\}', e)
+    if len(curseurs) != int(re.search(r'NB_CURSEURS_ET = (\d+)', e).group(1)) or lignes != 16:
+        sys.exit('« Réglages de la scène » a changé de forme (%d curseurs de la page Image, %d lignes ailleurs) : relire les fiches et ce script' % (len(curseurs), lignes))
+    scene |= set(curseurs)
+    for titre, liste in re.findall(r'= MenuEt\([^"]*' + CHAINE + r', \{(.*?)\}', e):
+        scene.add(titre)
+        choix[titre] = re.findall(CHAINE, liste)
+    choix['Style tout prêt'] = re.findall(r'(?m)^\s*\{' + CHAINE + r', \d, \d,', e)
+    scene.add(re.search(r'i == 0 \? String\(' + CHAINE + r'\) : cielsPhotos_', codes['CielYop.inl']).group(1))
+    scene.discard('')
+    return vus, choix, compo, ecran, scene
 
 
 def principal(clone):
-    vus, choix, compo, ecran = lire(clone)
+    vus, choix, compo, ecran, scene = lire(clone)
     fautes = []
-    inspecteur = {n for g in REGLAGES if g['lieu'] not in ('compo', 'ecran') for n in g['noms']}
-    fiches_ecran = {n for g in REGLAGES if g['lieu'] == 'ecran' for n in g['noms']}
-    if ecran != fiches_ecran:
-        fautes.append('Écran du jeu : sans fiche %s ; fiche en trop %s' % (sorted(ecran - fiches_ecran), sorted(fiches_ecran - ecran)))
+    inspecteur = {n for g in REGLAGES if g['lieu'] in ('haut', 'place', 'apparence', 'comportement', 'variables') for n in g['noms']}
+    for fenetre, lieu, lus in (('Écran du jeu', 'ecran', ecran), ('Réglages de la scène', 'scene-', scene)):
+        ecrits = {n for g in REGLAGES if g['lieu'].startswith(lieu) for n in g['noms']}
+        if lus != ecrits:
+            fautes.append('%s : sans fiche %s ; fiche en trop %s' % (fenetre, sorted(lus - ecrits), sorted(ecrits - lus)))
     sans = sorted(vus - inspecteur - SANS_FICHE)
     if sans:
         fautes.append("Réglages de l'Inspecteur sans fiche : " + ', '.join('« %s »' % x for x in sans))
@@ -135,6 +158,7 @@ def principal(clone):
     voulus |= {n for g in REGLAGES for t in g['textes'].values() for x in t if x for n in re.findall(r'\{N:([^}]+)\}', x)}
     voulus |= {n for _, titres, _ in LIEUX for t in titres.values() for n in re.findall(r'\{N:([^}]+)\}', t)}
     voulus |= {x for c in compo.values() for x in c['choix'] + c['pour']} | {x for l in choix.values() for x in l} | {'Personnage (joystick, saut)', 'Non', 'Oui'}
+    voulus = {n for n in voulus if not n.isdigit()}   # « 60 », « 30 » : pareils partout
     for langue, table in tables.items():
         manque = sorted(voulus - set(table))
         if manque:
@@ -143,7 +167,7 @@ def principal(clone):
         sys.exit('\n'.join(fautes) + '\n-> outils/recherche_yopd/reglages.py (rien écrit)')
     donnees = dict(compo=compo, choix=choix, noms={l: {n: t[n] for n in sorted(voulus)} for l, t in tables.items()})
     open(SORTIE, 'w', encoding='utf-8').write(json.dumps(donnees, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
-    print('OK : %d textes de l\'Inspecteur et %d réglages de « Comportement », %d de « Écran du jeu » vérifiés, %d fiches' % (len(vus), len(compo), len(ecran), len(REGLAGES)))
+    print('OK : %d textes de l\'Inspecteur et %d réglages de « Comportement », %d de « Écran du jeu », %d de « Réglages de la scène » vérifiés, %d fiches' % (len(vus), len(compo), len(ecran), len(scene), len(REGLAGES)))
 
 
 if __name__ == '__main__':

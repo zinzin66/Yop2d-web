@@ -252,9 +252,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   changent pas) : tout l'Inspecteur (fenêtre « Réglages ») et la fenêtre « Comportement ». Textes et MOTS PROCHES : `outils/recherche_yopd/reglages.py`. CONTRÔLE :
   `python3 outils/generer_reglages_yopd.py <clone de YopD>` lit le CODE de YopD, refait `reglages.json` (noms, départs, choix) et S'ARRÊTE si un réglage n'a pas
   de fiche ; puis `generer_recherche_yopd.py`. À LANCER à chaque essai de YopD qui ajoute ou renomme un réglage. Adresse directe : `?r=<id>` (pour un futur
-  bouton « ? » dans YopD). PAS FAIT : fenêtres « Style » et « Réglages de la scène » (une seule fiche chacune pour l'instant), 11 autres langues.
+  bouton « ? » dans YopD). PAS FAIT : fenêtre « Style » (une seule fiche pour l'instant), 11 autres langues.
   24/12/2026 (suite) : + 5 fiches pour Projet → « Écran du jeu... » (lieu 'ecran' de reglages.py : forme, taille, adapter, vitesse de « Déplacer de », voir le
   cadre), contrôlées elles aussi avec le code = 77 fiches. Les 24 questions d'essai ont toutes leur réponse.
+  24/12/2026 (suite 2) : + 26 fiches pour « Réglages de la scène » (lieux 'scene-…' de reglages.py, une par page de la fenêtre), contrôlées avec le code
+  (ReglagesSceneYop.inl, EtalonnageYop.inl, CielYop.inl) = 103 fiches. Les valeurs « Au départ » de ces fiches sont écrites à la main (pas contrôlées).
   23/12/2026 (soir) : 5e MODULE « particules » (50 images de particules DESSINÉES par `python3 outils/creer_module_particules_yopd.py`, blanches, 128 x 128,
   4 thèmes Nature / Lumière / Formes / Fête, CC0 ; zip `yopd/modules/particules-<empreinte>.zip`, vignette `yopd/module_particules.png`, essai_min 240) :
   entrée « zip » dans MODULES de generer_modules_yopd.py avec la clé `themes13` (noms des thèmes en 13 langues, PAS RELUS). Lancer creer_module… PUIS
