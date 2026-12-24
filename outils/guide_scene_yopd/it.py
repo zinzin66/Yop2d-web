@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "Perché la telecamera segua il tuo eroe, sceglilo in **{N:Suivre l'objet}**. Tutto qui."),
  ('img', 'scene_3.jpg', "La scheda {N:Caméra} di una scena 2D"),
+ ('img', 'scene_6.jpg', "La scheda {N:Caméra} di una scena 3D"),
  ('ul', [
   "**{N:Vue}** (in 3D): **{N:Comme dans l'éditeur}**, **{N:Derrière lui}**, **{N:Dans ses yeux}** o **{N:De dessus}**. Prima bisogna scegliere un oggetto da seguire.",
   "**{N:Champ de vision}** (in 3D): un numero grande mostra più scenario, uno piccolo ingrandisce.",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**In 2D** c'è una sola impostazione: **{N:Fond pendant le jeu}**. Tocca **{N:Changer}** per prendere un colore diverso dal nero. Lo vedrai avviando il gioco."),
  ('p', "**In 3D**, scegli prima un cielo tra le miniature: luce e nebbia si regolano da sole con lui. Poi puoi ritoccare:"),
+ ('img', 'scene_7.jpg', "La scheda {N:Ambiance} di una scena 3D"),
  ('ul', [
   "**{N:Ciel}**: il colore del cielo, se hai scelto **{N:Couleur unie}**.",
   "**{N:Lumière générale}**: la luce nelle zone in ombra.",

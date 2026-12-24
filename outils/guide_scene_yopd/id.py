@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "Agar kamera mengikuti pahlawanmu, pilih dia di **{N:Suivre l'objet}**. Itu saja."),
  ('img', 'scene_3.jpg', "Tab {N:Caméra} pada adegan 2D"),
+ ('img', 'scene_6.jpg', "Tab {N:Caméra} pada adegan 3D"),
  ('ul', [
   "**{N:Vue}** (dalam 3D): **{N:Comme dans l'éditeur}**, **{N:Derrière lui}**, **{N:Dans ses yeux}**, atau **{N:De dessus}**. Kamu harus memilih dulu objek yang diikuti.",
   "**{N:Champ de vision}** (dalam 3D): angka besar menampilkan lebih banyak pemandangan, angka kecil memperbesar.",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**Dalam 2D**, hanya ada satu pengaturan: **{N:Fond pendant le jeu}**. Sentuh **{N:Changer}** untuk memilih warna selain hitam. Kamu akan melihatnya saat menjalankan permainan."),
  ('p', "**Dalam 3D**, pilih dulu langit dari gambar kecil: cahaya dan kabut menyesuaikan sendiri. Setelah itu kamu bisa mengubah:"),
+ ('img', 'scene_7.jpg', "Tab {N:Ambiance} pada adegan 3D"),
  ('ul', [
   "**{N:Ciel}**: warna langit, jika kamu memilih **{N:Couleur unie}**.",
   "**{N:Lumière générale}**: cahaya di daerah teduh.",
