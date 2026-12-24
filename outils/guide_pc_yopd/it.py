@@ -8,7 +8,7 @@ PIED = "YopD · YopD su PC"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "È lo stesso YopD di Android, con il mouse e uno schermo grande. Puoi iniziare un gioco sul tablet e continuarlo sul PC. La versione PC sa anche creare un gioco per Windows, in un solo file **.exe**."),
- ('att', "È una versione di prova. Conserva una copia dei tuoi progetti e raccontaci cosa non va su [Discord](https://discord.gg/nHqCcqHZNQ)."),
+ ('tip', "La versione PC migliora a ogni versione di prova. Ricordati di conservare una copia dei tuoi progetti."),
 
  ('h2', "Installare YopD", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**La rotella**: zoom, nella scena e nella pagina dei nodi.",
   "**Il tasto destro o centrale, tenuto premuto**: spostare la vista della scena.",
   "**Il tasto F11**: entrare o uscire dallo schermo intero.",
-  "**Il tasto Esc**: ferma il gioco che stai provando. Attenzione: se nessun gioco è in corso, chiude YopD. Salva prima il progetto.",
+  "**Il tasto Esc**: ferma il gioco che stai provando. Se nessun gioco è in corso, chiude YopD. Salva prima il progetto.",
   "**Importare un'immagine o un suono**: si apre la solita finestra di Windows per scegliere il file.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "Sul PC: nella schermata iniziale, scegli **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dal PC al tablet è uguale. Il progetto importato è una copia: lavora su un solo dispositivo alla volta."),
- ('att', "Un progetto salvato con la versione di prova Windows 7 può perdere su Android (versioni 254 e 255) 5 immagini fornite con YopD: il folletto, la cassa, la palla, la moneta e la stella. Le tue immagini non sono coinvolte."),
+ ('tip', "Un progetto salvato con la versione di prova Windows 7 può perdere su Android (versioni 254 e 255) 5 immagini fornite con YopD: il folletto, la cassa, la palla, la moneta e la stella. Le tue immagini non sono coinvolte."),
 
  ('h2', "Pubblicare il gioco dal PC", 'publier'),
  ('p', "Apri **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),

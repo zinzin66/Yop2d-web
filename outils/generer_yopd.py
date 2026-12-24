@@ -56,7 +56,7 @@ GUIDES = [
     ('pc', 'guide_pc_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, EVOLUE   # textes de la page d'accueil de YopD
 
 # Bouton « Télécharger l'essai » (24/12/2026). L'APK de YopD est dans les « Releases » de CE dépôt (Yop2d-web), jamais dans celles de
 # zinzin66/yop2d (Yop2D y cherche ses mises à jour). Nouvel essai = nouvelle Release, tag « yopd-<numéro> », fichier nommé exactement
@@ -376,6 +376,7 @@ def faire_guide(guide, dossier, langue, noms, codes):
             s.append('</table>')
         else:
             sys.exit('%s/%s.py : bloc inconnu %r' % (dossier, langue, sorte))
+    s.append('<p class="tip">🚀 %s</p>' % f(EVOLUE[langue]))
     s += ['</main>', '<footer>%s</footer>' % html.escape(t.PIED), '</body>', '</html>', '']
     return '\n'.join(s)
 

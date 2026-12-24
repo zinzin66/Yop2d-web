@@ -8,7 +8,7 @@ PIED = "YopD · Bilgisayarda YopD"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "Android'dekiyle aynı YopD, ama fare ve büyük ekranla. Oyuna tabletinde başlayıp bilgisayarında devam edebilirsin. Bilgisayar sürümü, tek bir **.exe** dosyası hâlinde Windows oyunu da yapabilir."),
- ('att', "Bu bir deneme sürümüdür. Projelerinin bir kopyasını sakla ve sorunları bize [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden bildir."),
+ ('tip', "Bilgisayar sürümü her deneme sürümünde gelişiyor. Projelerinin bir kopyasını saklamayı unutma."),
 
  ('h2', "YopD'yi kurmak", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**Tekerlek**: hem sahnede hem düğümler sayfasında yakınlaştırma.",
   "**Sağ veya orta düğmeyi basılı tutmak**: sahnenin görünümünü kaydırır.",
   "**F11 tuşu**: tam ekrana geçer veya çıkar.",
-  "**Esc tuşu**: denediğin oyunu durdurur. Dikkat: çalışan oyun yoksa YopD'yi kapatır. Önce projeni kaydet.",
+  "**Esc tuşu**: denediğin oyunu durdurur. Çalışan oyun yoksa YopD'yi kapatır. Önce projeni kaydet.",
   "**Resim veya ses içe aktarmak**: dosyayı seçmek için Windows'un bildik penceresi açılır.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "Bilgisayarda: açılış ekranında **{N:Importer (zip)...}** seçeneğini seç.",
  ]),
  ('tip', "Bilgisayardan tablete de aynı şekilde olur. İçe aktarılan proje bir kopyadır: aynı anda tek cihazda çalış."),
- ('att', "Windows deneme sürümü 7 ile kaydedilen bir proje, Android'de (254 ve 255 sürümleri) YopD ile gelen 5 resmi kaybedebilir: cin, sandık, top, madeni para ve yıldız. Kendi resimlerin etkilenmez."),
+ ('tip', "Windows deneme sürümü 7 ile kaydedilen bir proje, Android'de (254 ve 255 sürümleri) YopD ile gelen 5 resmi kaybedebilir: cin, sandık, top, madeni para ve yıldız. Kendi resimlerin etkilenmez."),
 
  ('h2', "Oyunu bilgisayardan yayımlamak", 'publier'),
  ('p', "**{N:Projet}** → **{N:Publier le jeu (APK, page web)...}** yolunu aç."),

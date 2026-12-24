@@ -8,7 +8,7 @@ PIED = "YopD · YopD di PC"
 BLOCS = [
  ('h2', "Kegunaannya", 'but'),
  ('p', "Ini YopD yang sama seperti di Android, dengan mouse dan layar besar. Kamu bisa memulai game di tablet dan melanjutkannya di PC. Versi PC juga bisa membuat game untuk Windows, dalam satu file **.exe**."),
- ('att', "Ini versi uji coba. Simpan salinan proyekmu, dan ceritakan masalahnya di [Discord](https://discord.gg/nHqCcqHZNQ)."),
+ ('tip', "Versi PC menjadi lebih baik di setiap versi uji coba. Jangan lupa menyimpan salinan proyekmu."),
 
  ('h2', "Memasang YopD", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**Roda mouse**: zoom, di scene maupun di halaman node.",
   "**Tombol kanan atau tengah, ditahan**: menggeser tampilan scene.",
   "**Tombol F11**: masuk ke layar penuh atau keluar darinya.",
-  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Hati-hati: jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
+  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
   "**Mengimpor gambar atau suara**: jendela biasa Windows terbuka untuk memilih file.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "Di PC: di layar awal, pilih **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dari PC ke tablet caranya sama. Proyek yang diimpor adalah salinan: kerjakan di satu perangkat saja pada satu waktu."),
- ('att', "Proyek yang disimpan dengan versi uji coba Windows 7 bisa kehilangan, di Android (versi 254 dan 255), 5 gambar bawaan YopD: peri, peti, bola, koin, dan bintang. Gambar milikmu sendiri tidak terpengaruh."),
+ ('tip', "Proyek yang disimpan dengan versi uji coba Windows 7 bisa kehilangan, di Android (versi 254 dan 255), 5 gambar bawaan YopD: peri, peti, bola, koin, dan bintang. Gambar milikmu sendiri tidak terpengaruh."),
 
  ('h2', "Menerbitkan game dari PC", 'publier'),
  ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),

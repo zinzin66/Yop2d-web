@@ -8,7 +8,7 @@ PIED = "YopD · YopD auf dem PC"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
  ('p', "Es ist dasselbe YopD wie auf Android, mit Maus und großem Bildschirm. Du kannst ein Spiel auf dem Tablet beginnen und am PC weitermachen. Die PC-Version kann auch ein Spiel für Windows erstellen, in einer einzigen **.exe**-Datei."),
- ('att', "Das ist eine Testversion. Behalte eine Kopie deiner Projekte und sag uns auf [Discord](https://discord.gg/nHqCcqHZNQ), was nicht klappt."),
+ ('tip', "Die PC-Version wird mit jeder Testversion besser. Denk daran, eine Kopie deiner Projekte zu behalten."),
 
  ('h2', "YopD installieren", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**Das Mausrad**: zoomen, in der Szene und auf der Seite der Knoten.",
   "**Rechte oder mittlere Taste gedrückt halten**: die Ansicht der Szene verschieben.",
   "**Die Taste F11**: Vollbild ein- oder ausschalten.",
-  "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Achtung: Läuft kein Spiel, schließt sie YopD. Speichere dein Projekt vorher.",
+  "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Läuft kein Spiel, schließt sie YopD. Speichere dein Projekt vorher.",
   "**Ein Bild oder einen Ton importieren**: Das gewohnte Windows-Fenster öffnet sich zur Auswahl der Datei.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "Auf dem PC: Wähle auf dem Startbildschirm **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Vom PC auf das Tablet geht es genauso. Das importierte Projekt ist eine Kopie: Arbeite immer nur auf einem Gerät."),
- ('att', "Einem Projekt, das mit der Windows-Testversion 7 gespeichert wurde, können auf Android (Versionen 254 und 255) 5 mitgelieferte Bilder von YopD fehlen: Kobold, Kiste, Ball, Münze und Stern. Deine eigenen Bilder sind nicht betroffen."),
+ ('tip', "Einem Projekt, das mit der Windows-Testversion 7 gespeichert wurde, können auf Android (Versionen 254 und 255) 5 mitgelieferte Bilder von YopD fehlen: Kobold, Kiste, Ball, Münze und Stern. Deine eigenen Bilder sind nicht betroffen."),
 
  ('h2', "Das Spiel am PC veröffentlichen", 'publier'),
  ('p', "Öffne **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),

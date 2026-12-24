@@ -8,7 +8,7 @@ PIED = "YopD · YopD no PC"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
  ('p', "É o mesmo YopD do Android, com mouse e tela grande. Você pode começar um jogo no tablet e continuar no PC. A versão PC também cria jogos para Windows, em um único arquivo **.exe**."),
- ('att', "É uma versão de teste. Guarde uma cópia dos seus projetos e conte o que não funciona no [Discord](https://discord.gg/nHqCcqHZNQ)."),
+ ('tip', "A versão PC melhora a cada versão de teste. Lembre-se de guardar uma cópia dos seus projetos."),
 
  ('h2', "Instalar o YopD", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**A roda**: zoom, na cena e na página dos nós.",
   "**O botão direito ou o do meio, segurado**: mover a vista da cena.",
   "**A tecla F11**: entrar na tela cheia ou sair dela.",
-  "**A tecla Esc**: para o jogo que você está testando. Cuidado: se nenhum jogo estiver rodando, ela fecha o YopD. Salve seu projeto antes.",
+  "**A tecla Esc**: para o jogo que você está testando. Se nenhum jogo estiver rodando, ela fecha o YopD. Salve seu projeto antes.",
   "**Importar uma imagem ou um som**: a janela normal do Windows se abre para escolher o arquivo.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "No PC: na tela inicial, escolha **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Do PC para o tablet é igual. O projeto importado é uma cópia: trabalhe em um só aparelho de cada vez."),
- ('att', "Um projeto salvo com a versão de teste 7 para Windows pode perder no Android (versões 254 e 255) 5 imagens que vêm com o YopD: o duende, a caixa, a bola, a moeda e a estrela. Suas próprias imagens não são afetadas."),
+ ('tip', "Um projeto salvo com a versão de teste 7 para Windows pode perder no Android (versões 254 e 255) 5 imagens que vêm com o YopD: o duende, a caixa, a bola, a moeda e a estrela. Suas próprias imagens não são afetadas."),
 
  ('h2', "Publicar o jogo pelo PC", 'publier'),
  ('p', "Abra **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),

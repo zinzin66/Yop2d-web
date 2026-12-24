@@ -8,7 +8,7 @@ PIED = "YopD · YopD en PC"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
  ('p', "Es el mismo YopD que en Android, con ratón y pantalla grande. Puedes empezar un juego en la tableta y seguir en el PC. La versión PC también crea juegos para Windows, en un solo archivo **.exe**."),
- ('att', "Es una versión de prueba. Guarda una copia de tus proyectos y cuéntanos lo que falla en [Discord](https://discord.gg/nHqCcqHZNQ)."),
+ ('tip', "La versión PC mejora con cada versión de prueba. Recuerda guardar una copia de tus proyectos."),
 
  ('h2', "Instalar YopD", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**La rueda**: hacer zoom, en la escena y en la página de los nodos.",
   "**El botón derecho o el central, mantenido**: mover la vista de la escena.",
   "**La tecla F11**: entrar en pantalla completa o salir de ella.",
-  "**La tecla Esc**: detiene el juego que estás probando. Cuidado: si no hay ningún juego en marcha, cierra YopD. Guarda antes tu proyecto.",
+  "**La tecla Esc**: detiene el juego que estás probando. Si no hay ningún juego en marcha, cierra YopD. Guarda antes tu proyecto.",
   "**Importar una imagen o un sonido**: se abre la ventana habitual de Windows para elegir el archivo.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "En el PC: en la pantalla de inicio, elige **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Del PC a la tableta es igual. El proyecto importado es una copia: trabaja en un solo dispositivo a la vez."),
- ('att', "Un proyecto guardado con la versión de prueba 7 para Windows puede perder en Android (versiones 254 y 255) 5 imágenes incluidas en YopD: el duende, la caja, la pelota, la moneda y la estrella. Tus propias imágenes no se ven afectadas."),
+ ('tip', "Un proyecto guardado con la versión de prueba 7 para Windows puede perder en Android (versiones 254 y 255) 5 imágenes incluidas en YopD: el duende, la caja, la pelota, la moneda y la estrella. Tus propias imágenes no se ven afectadas."),
 
  ('h2', "Publicar el juego desde el PC", 'publier'),
  ('p', "Abre **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),

@@ -313,8 +313,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   l'essai Windows 6 (branche `zinzin/intelligent-euler-29hy3x` du dépôt yopd, `WINDOWS.md`) : installer, souris / clavier, tablette <-> PC par zip, export .exe (seulement sur PC), page web.
   PAS possible sur PC : APK, vidéos, écrire un script dans YopD. LE FICHIER WINDOWS EST SUR DISCORD (dit par l'utilisateur), pas dans les Releases. Ligne « 💻 » sous le bouton de l'accueil
   YopD (PC de accueil_yopd.py), une ligne de plus dans l'aide « projet », idée `pc` dans « Je veux faire… », STATUT de llms_yopd.py, sitemap. PAS DE CAPTURE : à demander à l'utilisateur.
-  Relue avec la réponse de la conversation PC (essai Windows 7) : Échap ferme YopD si aucun jeu ne tourne ; bloc ⚠️ de la section « passer » (5 images fournies perdues entre l'essai Windows 7 et
+  Relue avec la réponse de la conversation PC (essai Windows 7) : Échap ferme YopD si aucun jeu ne tourne ; astuce 💡 de la section « passer » (5 images fournies perdues entre l'essai Windows 7 et
   Android 254 / 255) À ENLEVER quand la version Android suivante sera sortie. Pas vérifié sur un vrai PC : le .exe (son, reprise d'une partie, icône).
+  24/12/2026 (demande de l'utilisateur) : petit mot 🚀 en bas de TOUTES les aides YopD (EVOLUE de accueil_yopd.py, 13 langues) : YopD s'améliore régulièrement, l'aide peut avoir un peu de retard,
+  venez essayer ou poser vos questions sur Discord. RÈGLE : ne pas faire peur au lecteur (pas de ⚠️ inutile). À NOUS DE TENIR LES AIDES À JOUR régulièrement : à chaque essai de YopD, relire les aides touchées.
   À CHANGER quand la version PC saura faire un APK ou lire les vidéos (section « limites », STATUT), ou si le zip change d'adresse. Noms des boutons (noms.json) pris dans la branche PC : tant
   qu'elle n'est pas fusionnée dans `yopd`, lancer generer_yopd.py SANS clone (sinon « Exporter le jeu pour Windows (.exe) » est inconnu).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D

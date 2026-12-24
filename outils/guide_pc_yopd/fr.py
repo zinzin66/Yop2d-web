@@ -8,7 +8,7 @@ PIED = "YopD · YopD sur PC"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
  ('p', "C'est le même YopD que sur Android, avec la souris et un grand écran. Tu peux commencer un jeu sur ta tablette et le continuer sur ton PC. La version PC sait aussi fabriquer un jeu pour Windows, en un seul fichier **.exe**."),
- ('att', "C'est une version de test. Garde une copie de tes projets, et raconte-nous ce qui ne va pas sur [le Discord](https://discord.gg/nHqCcqHZNQ)."),
+ ('tip', "La version PC s'améliore à chaque essai. Pense à garder une copie de tes projets."),
 
  ('h2', "Installer YopD", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**La molette** : zoomer, dans la scène comme sur la page des nœuds.",
   "**Le bouton droit ou celui du milieu, tenu** : déplacer la vue de la scène.",
   "**La touche F11** : passer en plein écran, ou en sortir.",
-  "**La touche Échap** : arrête le jeu que tu essaies. Attention : si aucun jeu ne tourne, elle ferme YopD. Enregistre ton projet avant.",
+  "**La touche Échap** : arrête le jeu que tu essaies. Si aucun jeu ne tourne, elle ferme YopD. Enregistre ton projet avant.",
   "**Importer une image ou un son** : la fenêtre habituelle de Windows s'ouvre pour choisir le fichier.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "Sur le PC : dans l'écran d'accueil, choisis **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Du PC vers la tablette, c'est pareil. Le projet importé est une copie : continue sur un seul appareil à la fois."),
- ('att', "Un projet enregistré avec l'essai Windows 7 peut perdre, sur Android (essais 254 et 255), 5 images fournies avec YopD : le lutin, la caisse, la balle, la pièce et l'étoile. Tes propres images ne sont pas touchées."),
+ ('tip', "Un projet enregistré avec l'essai Windows 7 peut perdre, sur Android (essais 254 et 255), 5 images fournies avec YopD : le lutin, la caisse, la balle, la pièce et l'étoile. Tes propres images ne sont pas touchées."),
 
  ('h2', "Publier le jeu depuis le PC", 'publier'),
  ('p', "Ouvre **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),

@@ -8,7 +8,7 @@ PIED = "YopD · YopD on PC"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "It is the same YopD as on Android, with a mouse and a big screen. You can start a game on your tablet and carry on with it on your PC. The PC version can also make a game for Windows, in a single **.exe** file."),
- ('att', "This is a test version. Keep a copy of your projects, and tell us what goes wrong on [Discord](https://discord.gg/nHqCcqHZNQ)."),
+ ('tip', "The PC version gets better with every test build. Remember to keep a copy of your projects."),
 
  ('h2', "Install YopD", 'installer'),
  ('ol', [
@@ -24,7 +24,7 @@ BLOCS = [
   "**The wheel**: zoom, in the scene and on the nodes page.",
   "**The right or middle button, held down**: move the view of the scene.",
   "**The F11 key**: enter or leave full screen.",
-  "**The Esc key**: stops the game you are testing. Careful: if no game is running, it closes YopD. Save your project first.",
+  "**The Esc key**: stops the game you are testing. If no game is running, it closes YopD. Save your project first.",
   "**Importing an image or a sound**: the usual Windows dialog opens so you can choose the file.",
  ]),
 
@@ -36,7 +36,7 @@ BLOCS = [
   "On the PC: on the home screen, choose **{N:Importer (zip)...}**.",
  ]),
  ('tip', "From PC to tablet, it works the same way. The imported project is a copy: work on one device at a time."),
- ('att', "A project saved with Windows test build 7 may lose, on Android (builds 254 and 255), 5 images supplied with YopD: the elf, the crate, the ball, the coin and the star. Your own images are not affected."),
+ ('tip', "A project saved with Windows test build 7 may lose, on Android (builds 254 and 255), 5 images supplied with YopD: the elf, the crate, the ball, the coin and the star. Your own images are not affected."),
 
  ('h2', "Publish the game from the PC", 'publier'),
  ('p', "Open **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
