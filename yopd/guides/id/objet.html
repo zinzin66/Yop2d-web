@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan objek di YopD | YopD</title>
+<meta name="description" content="Jendela “Pengaturan” di YopD, dalam 2D dan 3D: mengubah posisi, ukuran, gambar, warna, dan opasitas objek, bahannya, serta memberinya suara mesin.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/objet.html">
+<meta property="og:title" content="Pengaturan objek di YopD | YopD">
+<meta property="og:description" content="Jendela “Pengaturan” di YopD, dalam 2D dan 3D: mengubah posisi, ukuran, gambar, warna, dan opasitas objek, bahannya, serta memberinya suara mesin.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/objet.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/objet.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/objet.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/objet.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/objet.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/objet.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/objet.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/objet.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/objet.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/objet.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/objet.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/objet.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="accueil.html">Layar awal</a>
+<a href="scripts.html">Skrip di YopD</a>
+<a href="noeud-script.html">Membuat node dengan skrip</a>
+<a href="novel.html">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="musique.html">Musik</a>
+<a href="langue.html">Memilih bahasa</a>
+<a href="particules.html">Efek partikel</a>
+<a href="animation.html">Animasi</a>
+<a href="texte.html">Teks</a>
+<a href="titres.html">Judul</a>
+<a href="retouche.html">Retus</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html" class="ici" aria-current="page">Pengaturan objek</a>
+<a href="comportement.html">Perilaku</a>
+<a href="variables.html">Variabel</a>
+<a href="scene.html">Pengaturan adegan</a>
+</div></details>
+<a class="chercher" href="../../id/recherche.html">🔍 Cari</a>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Pengaturan objek di YopD</h1>
+<p>Panduan · dengan tangkapan layar</p>
+<p class="langues" dir="ltr"><a href="../objet.html" hreflang="fr">Français</a> · <a href="../en/objet.html" hreflang="en">English</a> · <a href="../es/objet.html" hreflang="es">Español</a> · <a href="../de/objet.html" hreflang="de">Deutsch</a> · <a href="../it/objet.html" hreflang="it">Italiano</a> · <a href="../pt/objet.html" hreflang="pt">Português</a> · <a href="../ru/objet.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/objet.html" hreflang="tr">Türkçe</a> · <a href="../zh/objet.html" hreflang="zh">中文</a> · <a href="../ja/objet.html" hreflang="ja">日本語</a> · <a href="../ar/objet.html" hreflang="ar">العربية</a> · <a href="../fa/objet.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris.</p>
+<h2 id="but">Untuk apa</h2>
+<p>Setiap objek di adeganmu punya pengaturan sendiri: nama, posisi, ukuran, tampilan, cara bergerak. Semuanya ada di jendela <strong>Pengaturan</strong>, di sebelah kanan.</p>
+<h2 id="ouvrir">Membuka jendela</h2>
+<div class="method"><ol><li>Sentuh objek di adegan, atau namanya di daftar <strong>Objek adegan</strong> di kiri.</li><li>Geser jari di jendela untuk melihat lanjutannya. Sentuh judul kuning untuk melipat atau membuka satu bagian.</li></ol></div>
+<figure class="capture"><img src="../img/objet_1.jpg" alt="Di atas, nama objek. Di bawahnya, bagian Tempat, Tampilan, Perilaku, dan Variabel" loading="lazy"><figcaption>Di atas, nama objek. Di bawahnya, bagian Tempat, Tampilan, Perilaku, dan Variabel</figcaption></figure>
+<p class="tip">💡 Tidak ada yang perlu disetujui: setiap perubahan langsung terlihat di adegan.</p>
+<h2 id="nom">Nama, gambar, dan tag</h2>
+<div class="method"><ul><li><strong>Pensil</strong>: mengubah nama. Node yang memakai objek ini ikut berubah sendiri.</li><li><strong>Ikon gambar</strong>: memilih gambar lain, atau model lain dalam 3D. Objek tetap menyimpan posisi, pengaturan, dan nodenya.</li><li><strong>Kuas</strong> (dalam 2D): memperbaiki gambar dengan alat <a href="retouche.html">Retus</a>.</li><li><strong>Tag</strong>: label untuk mengelompokkan objek, misalnya “musuh”. Satu node saja lalu bisa bekerja pada seluruh kelompok.</li></ul></div>
+<figure class="capture"><img src="../img/objet_3.jpg" alt="Ikon gambar menyala: sentuh gambar di pita bawah, gambar itu menggantikan gambar objek" loading="lazy"><figcaption>Ikon gambar menyala: sentuh gambar di pita bawah, gambar itu menggantikan gambar objek</figcaption></figure>
+<h2 id="place">Tempat</h2>
+<div class="method"><ul><li><strong>Posisi</strong>: letak bagian tengah objek. X dari kiri ke kanan, Y dari bawah ke atas.</li><li><strong>Lebar, tinggi</strong>: ukuran. Selama <strong>rantai</strong> kecil menyala, gambar tidak berubah bentuk. Matikan untuk mengubah satu angka saja.</li><li><strong>Rotasi (derajat)</strong>: ketik sudutnya, atau geser penggesernya. 90 = seperempat putaran.</li><li><strong>Z</strong> (dalam 2D): siapa yang di depan. Angka terbesar digambar di depan; + dan − mengubahnya satu langkah.</li></ul></div>
+<p class="tip">💡 Lebih cepat dengan jari: tarik objek untuk memindahkannya, kotak kecil untuk ukuran, bulatan untuk memutarnya. Kolom angka dipakai agar tepat.</p>
+<h2 id="apparence">Tampilan</h2>
+<figure class="capture"><img src="../img/objet_2.jpg" alt="Bagian Tampilan sebuah gambar, dalam 2D" loading="lazy"><figcaption>Bagian Tampilan sebuah gambar, dalam 2D</figcaption></figure>
+<div class="method"><ul><li><strong>Terlihat</strong>: hilangkan centang untuk menyembunyikan objek saat permainan dimulai. Node <strong>Tampilkan</strong> akan memunculkannya.</li><li><strong>Tetap di layar</strong> (dalam 2D): objek tetap di tempatnya walau kamera bergerak. Centang untuk skor atau tombol.</li><li><strong>Opasitas</strong>: 100 % = normal, 0 % = tidak terlihat lagi.</li><li><strong>Cermin</strong> dan <strong>Terbalik</strong> (dalam 2D): membalik gambar.</li><li><strong>Animasi diam</strong>: yang dimainkan objek saat diam, jika punya beberapa animasi.</li><li><strong>Warna</strong>: mewarnai gambar. Dengan putih, gambar tetap berwarna asli.</li></ul></div>
+<h2 id="trois-d">Objek 3D</h2>
+<figure class="capture"><img src="../img/objet_4.jpg" alt="Bentuk 3D: punya lebar, tinggi, dan kedalaman" loading="lazy"><figcaption>Bentuk 3D: punya lebar, tinggi, dan kedalaman</figcaption></figure>
+<div class="method"><ul><li><strong>Posisi</strong> punya kolom X dan Z. Untuk ketinggian, tarik <strong>panah hijau</strong> di adegan.</li><li>Bentuk (kubus, bola...) punya tiga ukuran. Model punya <strong>Ukuran (%)</strong>: 200 = dua kali lebih besar.</li><li><strong>Punya bayangan</strong>: hilangkan centang untuk objek kecil yang banyak, permainan akan lebih lancar.</li></ul></div>
+<h2 id="matieres">Material (dalam 3D)</h2>
+<p>Sentuh <strong>bola mengilap</strong> di samping ikon gambar. Di kiri kamu melihat objeknya: putar dengan jari, dan coba saat siang atau malam.</p>
+<figure class="capture"><img src="../img/objet_5.jpg" alt="Bahan sebuah kubus" loading="lazy"><figcaption>Bahan sebuah kubus</figcaption></figure>
+<div class="method"><ul><li><strong>Gaya siap pakai</strong>: krom, emas, kaca, karet... Ini cara tercepat untuk memulai.</li><li><strong>Kilap</strong> dan <strong>Logam</strong>: dari buram sampai seperti cermin.</li><li><strong>Cahaya sendiri</strong>: objek bersinar bahkan dalam gelap. <strong>Transparansi</strong>: bisa dilihat tembus.</li><li><strong>Bentuk sederhana</strong> untuk bentuk, atau <strong>Seperti di file</strong> untuk model: mengembalikan semuanya seperti semula.</li></ul></div>
+<p class="tip">💡 Untuk bentuk, bahan hanya mengubah objek ini. Untuk model, bahan mengubah semua objek yang memakai model itu.</p>
+<h2 id="moteur">Mesin, debu, dan jejak ban</h2>
+<p>Di bagian <strong>Perilaku</strong>, sentuh <strong>Suara mesin...</strong> lalu pilih mesin: mobil, truk, motor, kart... Pengaturan lain akan muncul. <strong>▶ Dengar</strong> dan <strong>Gas</strong> langsung memperdengarkannya.</p>
+<figure class="capture"><img src="../img/objet_6.jpg" alt="Jendela mesin: suara mengikuti kecepatan objek saat permainan" loading="lazy"><figcaption>Jendela mesin: suara mengikuti kecepatan objek saat permainan</figcaption></figure>
+<p>Dalam 3D, <strong>Debu dan jejak...</strong> menambahkan tanah, asap, atau salju di bawah roda, dan jejak di tanah. <strong>Buat selip</strong> menunjukkan hasilnya tanpa menjalankan permainan.</p>
+<figure class="capture"><img src="../img/objet_7.jpg" alt="Pilihan debu" loading="lazy"><figcaption>Pilihan debu</figcaption></figure>
+<p>Pengaturan lain di bagian ini ada di panduan <a href="comportement.html">Perilaku</a>.</p>
+<h2 id="souci">Kalau tidak berhasil</h2>
+<div class="method"><ul><li><strong>Objek tidak terlihat</strong>: periksa apakah <strong>Terlihat</strong> dicentang, lalu apakah <strong>Opasitas</strong> bukan 0 %.</li><li><strong>Objek tertutup objek lain</strong>: dalam 2D, beri <strong>Z</strong> yang lebih besar.</li><li><strong>Gambar berubah bentuk</strong>: nyalakan rantai sebelum mengubah ukuran.</li><li><strong>Warnanya tidak benar</strong>: gambar sedang diwarnai. Pilih putih untuk mengembalikan warnanya.</li><li><strong>Sudut tidak berubah saat permainan</strong>: itu sudut awal. Agar objek berputar, pakai node <strong>Putar</strong>.</li></ul></div>
+<h2 id="plus">Langkah berikutnya</h2>
+<p>Untuk memberi objek nyawa atau poin, baca <a href="variables.html">Variabel</a>. Untuk mengatur seluruh adegan, baca <a href="scene.html">Pengaturan adegan</a>.</p>
+</main>
+<footer>YopD · Pengaturan objek</footer>
+</body>
+</html>

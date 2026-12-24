@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إعدادات الكائن في YopD | YopD</title>
+<meta name="description" content="نافذة «الإعدادات» في YopD، في 2D و3D: تغيير مكان الكائن وحجمه وصورته ولونه وشفافيته ومادته، وإضافة صوت محرك إليه.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/objet.html">
+<meta property="og:title" content="إعدادات الكائن في YopD | YopD">
+<meta property="og:description" content="نافذة «الإعدادات» في YopD، في 2D و3D: تغيير مكان الكائن وحجمه وصورته ولونه وشفافيته ومادته، وإضافة صوت محرك إليه.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/objet.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/objet.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/objet.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/objet.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/objet.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/objet.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/objet.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/objet.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/objet.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/objet.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/objet.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/objet.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="accueil.html">الشاشة الرئيسية</a>
+<a href="scripts.html">السكربتات في YopD</a>
+<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="musique.html">الموسيقى</a>
+<a href="langue.html">اختيار اللغة</a>
+<a href="particules.html">مؤثرات الجسيمات</a>
+<a href="animation.html">الرسوم المتحركة</a>
+<a href="texte.html">نص</a>
+<a href="titres.html">عناوين</a>
+<a href="retouche.html">تنقيح</a>
+<a href="prefab.html">بريفاب</a>
+<a href="objet.html" class="ici" aria-current="page">إعدادات الكائن</a>
+<a href="comportement.html">السلوك</a>
+<a href="variables.html">المتغيرات</a>
+<a href="scene.html">إعدادات المشهد</a>
+</div></details>
+<a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>إعدادات الكائن في YopD</h1>
+<p>دليل · مع لقطات شاشة</p>
+<p class="langues" dir="ltr"><a href="../objet.html" hreflang="fr">Français</a> · <a href="../en/objet.html" hreflang="en">English</a> · <a href="../es/objet.html" hreflang="es">Español</a> · <a href="../de/objet.html" hreflang="de">Deutsch</a> · <a href="../it/objet.html" hreflang="it">Italiano</a> · <a href="../pt/objet.html" hreflang="pt">Português</a> · <a href="../ru/objet.html" hreflang="ru">Русский</a> · <a href="../id/objet.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/objet.html" hreflang="tr">Türkçe</a> · <a href="../zh/objet.html" hreflang="zh">中文</a> · <a href="../ja/objet.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/objet.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 254. لقطات الشاشة بالإنجليزية.</p>
+<h2 id="but">ما فائدتها</h2>
+<p>لكل كائن في مشهدك إعداداته الخاصة: اسمه ومكانه وحجمه ومظهره وطريقة حركته. كل ذلك في نافذة <strong>الإعدادات</strong> على اليمين.</p>
+<h2 id="ouvrir">فتح النافذة</h2>
+<div class="method"><ol><li>المس كائنًا في المشهد، أو اسمه في قائمة <strong>عناصر المشهد</strong> على اليسار.</li><li>مرر إصبعك داخل النافذة لترى البقية. المس عنوانًا أصفر لطي جزء أو فتحه.</li></ol></div>
+<figure class="capture"><img src="../img/objet_1.jpg" alt="في الأعلى اسم الكائن، وتحته الأجزاء الموضع و المظهر و السلوك و المتغيرات" loading="lazy"><figcaption>في الأعلى اسم الكائن، وتحته الأجزاء الموضع و المظهر و السلوك و المتغيرات</figcaption></figure>
+<p class="tip">💡 لا شيء يحتاج إلى تأكيد: كل تغيير يظهر فورًا في المشهد.</p>
+<h2 id="nom">الاسم والصورة والوسم</h2>
+<div class="method"><ul><li><strong>القلم</strong>: تغيير الاسم. العقد التي تستخدم الكائن تتبع الاسم الجديد وحدها.</li><li><strong>أيقونة الصورة</strong>: اختيار صورة أخرى، أو نموذج آخر في 3D. يحتفظ الكائن بمكانه وإعداداته وعقده.</li><li><strong>الفرشاة</strong> (في 2D): إصلاح الصورة بأداة <a href="retouche.html">تنقيح</a>.</li><li><strong>وسم</strong>: علامة تجمع كائنات في مجموعة، مثل «عدو». عندها تستطيع عقدة واحدة أن تؤثر في المجموعة كلها.</li></ul></div>
+<figure class="capture"><img src="../img/objet_3.jpg" alt="أيقونة الصورة مضاءة: المس صورة في الشريط فتحل محل صورة الكائن" loading="lazy"><figcaption>أيقونة الصورة مضاءة: المس صورة في الشريط فتحل محل صورة الكائن</figcaption></figure>
+<h2 id="place">الموضع</h2>
+<div class="method"><ul><li><strong>الموضع</strong>: مكان وسط الكائن. X من اليسار إلى اليمين، وY من الأسفل إلى الأعلى.</li><li><strong>العرض، الارتفاع</strong>: الحجم. ما دامت <strong>السلسلة</strong> الصغيرة مضاءة لا تتشوه الصورة. أطفئها لتغيير رقم واحد فقط.</li><li><strong>الدوران (بالدرجات)</strong>: اكتب زاوية، أو حرك المؤشر. 90 = ربع دورة.</li><li><strong>Z</strong> (في 2D): من يظهر في الأمام. الرقم الأكبر يُرسم في الأمام؛ والزران + و − يغيرانه درجة واحدة.</li></ul></div>
+<p class="tip">💡 الإصبع أسرع: اسحب الكائن لنقله، والمربعات لتغيير الحجم، والدائرة لتدويره. أما الخانات فللدقة.</p>
+<h2 id="apparence">المظهر</h2>
+<figure class="capture"><img src="../img/objet_2.jpg" alt="جزء المظهر لصورة في 2D" loading="lazy"><figcaption>جزء المظهر لصورة في 2D</figcaption></figure>
+<div class="method"><ul><li><strong>ظاهر</strong>: أزل العلامة لإخفاء الكائن عند بداية اللعبة. عقدة <strong>إظهار</strong> ستُظهره.</li><li><strong>مثبت على الشاشة</strong> (في 2D): يبقى الكائن في مكانه حتى عندما تتحرك الكاميرا. ضع العلامة للنقاط أو لزر.</li><li><strong>الشفافية</strong>: القيمة 100 % = عادي، و0 % = لا يُرى.</li><li><strong>مرآة</strong> و <strong>رأسًا على عقب</strong> (في 2D): قلب الصورة.</li><li><strong>حركة السكون</strong>: ما يعرضه الكائن عندما لا يفعل شيئًا، إن كانت له عدة رسوم متحركة.</li><li><strong>اللون</strong>: يلوّن الصورة. بالأبيض تحتفظ بألوانها الحقيقية.</li></ul></div>
+<h2 id="trois-d">كائن 3D</h2>
+<figure class="capture"><img src="../img/objet_4.jpg" alt="شكل 3D: له عرض وارتفاع وعمق" loading="lazy"><figcaption>شكل 3D: له عرض وارتفاع وعمق</figcaption></figure>
+<div class="method"><ul><li><strong>الموضع</strong> فيه خانتا X وZ. لتغيير الارتفاع اسحب <strong>السهم الأخضر</strong> في المشهد.</li><li>الشكل (مكعب، كرة...) له ثلاثة أبعاد. أما النموذج فله <strong>الحجم (%)</strong>: القيمة 200 = ضعف الحجم.</li><li><strong>يُلقي ظلًا</strong>: أزل العلامة عن الكائنات الصغيرة الكثيرة، فتصبح اللعبة أكثر سلاسة.</li></ul></div>
+<h2 id="matieres">المواد (في 3D)</h2>
+<p>المس <strong>الكرة اللامعة</strong> بجانب أيقونة الصورة. على اليسار ترى الكائن: أدره بإصبعك، وجربه في النهار أو في الليل.</p>
+<figure class="capture"><img src="../img/objet_5.jpg" alt="مواد مكعب" loading="lazy"><figcaption>مواد مكعب</figcaption></figure>
+<div class="method"><ul><li><strong>نمط جاهز</strong>: كروم، ذهب، زجاج، مطاط... هذه أسرع طريقة للبدء.</li><li><strong>اللمعان</strong> و <strong>معدن</strong>: من غير اللامع إلى المرآة.</li><li><strong>ضوء ذاتي</strong>: يضيء الكائن حتى في الظلام. <strong>الشفافية</strong>: يُرى ما خلفه.</li><li><strong>شكل بسيط</strong> للشكل، أو <strong>كما في الملف</strong> للنموذج: إعادة كل شيء كما كان.</li></ul></div>
+<p class="tip">💡 في الشكل، تغيّر المادة هذا الكائن فقط. وفي النموذج، تغيّر كل الكائنات المصنوعة بهذا النموذج.</p>
+<h2 id="moteur">المحرك والغبار وآثار الإطارات</h2>
+<p>في جزء <strong>السلوك</strong>، المس <strong>صوت المحرك...</strong> ثم اختر محركًا: سيارة، شاحنة، دراجة نارية، كارت... ستظهر إعدادات أخرى. <strong>▶ استماع</strong> و <strong>تسريع</strong> يُسمعانك الصوت فورًا.</p>
+<figure class="capture"><img src="../img/objet_6.jpg" alt="نافذة المحرك: يتبع الصوت سرعة الكائن أثناء اللعبة" loading="lazy"><figcaption>نافذة المحرك: يتبع الصوت سرعة الكائن أثناء اللعبة</figcaption></figure>
+<p>في 3D، يضيف <strong>الغبار والآثار...</strong> ترابًا أو دخانًا أو ثلجًا تحت العجلات، وآثارًا على الأرض. <strong>جعله ينزلق</strong> يعرض النتيجة دون تشغيل اللعبة.</p>
+<figure class="capture"><img src="../img/objet_7.jpg" alt="اختيار الغبار" loading="lazy"><figcaption>اختيار الغبار</figcaption></figure>
+<p>الإعدادات الأخرى لهذا الجزء في دليل <a href="comportement.html">السلوك</a>.</p>
+<h2 id="souci">إذا لم ينجح الأمر</h2>
+<div class="method"><ul><li><strong>الكائن غير مرئي</strong>: تأكد أن <strong>ظاهر</strong> عليه علامة، ثم أن <strong>الشفافية</strong> ليس 0 %.</li><li><strong>كائن آخر يخفيه</strong>: في 2D، أعطه <strong>Z</strong> أكبر.</li><li><strong>الصورة مشوهة</strong>: أضئ السلسلة قبل تغيير الحجم.</li><li><strong>اللون غير صحيح</strong>: الصورة ملوّنة. اختر الأبيض لاستعادة ألوانها.</li><li><strong>الزاوية لا تتغير أثناء اللعبة</strong>: إنها زاوية البداية. ليدور الكائن استخدم عقدة <strong>تدوير</strong>.</li></ul></div>
+<h2 id="plus">للمزيد</h2>
+<p>لإعطاء كائن حياة أو نقاطًا، اقرأ <a href="variables.html">المتغيرات</a>. ولضبط المشهد كله، اقرأ <a href="scene.html">إعدادات المشهد</a>.</p>
+</main>
+<footer>YopD · إعدادات الكائن</footer>
+</body>
+</html>

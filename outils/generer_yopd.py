@@ -47,7 +47,9 @@ GUIDES = [
     ('titres', 'guide_titres_yopd'),
     ('retouche', 'guide_retouche_yopd'),
     ('prefab', 'guide_prefab_yopd'),
+    ('objet', 'guide_objet_yopd'),
     ('comportement', 'guide_comportement_yopd'),
+    ('variables', 'guide_variables_yopd'),
     ('scene', 'guide_scene_yopd'),
 ]
 

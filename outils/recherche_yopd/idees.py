@@ -127,7 +127,7 @@ I('plateforme-mobile', 'objets', '🛗', {
 I('taille', 'objets', '🔍', {
     'fr': ("Changer la taille, la couleur ou l'image", "taille grandir agrandir rétrécir grossir couleur teinte colorer image changer apparence peinture remplir"),
     'en': ("Change size, colour or image", "size grow bigger shrink scale color colour tint image change look appearance paint fill")},
-  noeuds=['Changer la couleur', 'Changer la taille', 'Grandir en douceur', "Changer l'image", "Prendre l'image de"], projets=['color', 'bestiaire'])
+  noeuds=['Changer la couleur', 'Changer la taille', 'Grandir en douceur', "Changer l'image", "Prendre l'image de"], guides=['objet#apparence', 'objet#place'], projets=['color', 'bestiaire'])
 I('image', 'objets', '🖼️', {
     'fr': ("Mettre ses propres images", "image images photo dessin importer ajouter png fond personnage"),
     'en': ("Use your own images", "image images picture photo drawing import add png background")},
@@ -140,6 +140,9 @@ I('prefab', 'objets', '📚', {
     'fr': ("Réutiliser le même objet partout (prefab)", "prefab prefabs bloc groupe grouper regrouper modèle réutiliser copier copie dupliquer plusieurs ensemble suivre nom vie dessus tête personnage scène dans une scène"),
     'en': ("Reuse the same object everywhere (prefab)", "prefab prefabs block group grouping template reuse copy duplicate several together follow name life above head character scene inside a scene")},
   objets=['prefab'], guides=['prefab'])
+I('objet', 'objets', '🎛️', {
+    'fr': ("Régler un objet (place, taille, couleur, image)", "objet réglage réglages inspecteur propriétés place position angle tourner tag nom matière opacité transparent miroir chaîne déformé moteur poussière pneus"),
+    'en': ("Set up an object (position, size, colour, image)", "object setting settings inspector properties place position angle turn tag name material opacity transparent mirror chain distorted engine dust tyres")}, guides=['objet'])
 I('comportement', 'objets', '⚙️', {
     'fr': ("Choisir comment un objet bouge (comportement)", "comportement façon bouger réglage réglages fenêtre solide décor traverser traversable bloquer mur sol collision capteur échelle gravité tomber patrouille plateforme sans nœud"),
     'en': ("Choose how an object moves (behaviour)", "behaviour behavior way moving setting settings window solid scenery pass through block wall floor ground collision sensor ladder gravity fall patrol platform without node")},
@@ -165,7 +168,7 @@ I('decor-defile', 'objets', '🏞️', {
 I('score', 'partie', '🔢', {
     'fr': ("Compter et afficher un score", "score points compter compteur afficher nombre pièces total marquer texte"),
     'en': ("Count and show a score", "score points count counter show display number coins total text")},
-  noeuds=['Ajouter à variable'], aussi=['Modifier le texte', 'Afficher', 'Variable changée'], objets=['ui_compteur'],
+  noeuds=['Ajouter à variable'], aussi=['Modifier le texte', 'Afficher', 'Variable changée'], objets=['ui_compteur'], guides=['variables'],
   projets=['trois_gemmes', 'cueille_fleurs', 'lutin_pieces'])
 I('chrono', 'partie', '⏱️', {
     'fr': ("Un chronomètre ou un compte à rebours", "chrono chronomètre temps compte à rebours minuteur minuterie secondes limité timer durée"),
@@ -354,7 +357,7 @@ I('corde', 'physique', '🪢', {
 I('vehicule', 'physique', '🚗', {
     'fr': ("Une voiture, un véhicule qui roule", "voiture véhicule rouler roue roues moteur camion conduire course moto"),
     'en': ("A car, a rolling vehicle", "car vehicle drive wheel wheels motor truck driving race racing bike")},
-  noeuds=['Moteur de roue'], aussi=['Relier'], projets=['petit_bolide', 'balade_camion', 'camion_pousse_tout'])
+  noeuds=['Moteur de roue'], aussi=['Relier'], guides=['objet#moteur'], projets=['petit_bolide', 'balade_camion', 'camion_pousse_tout'])
 I('accrocher', 'physique', '📎', {
     'fr': ("Accrocher un objet à un autre", "accrocher attacher coller tenir porter main arme suivre suivi"),
     'en': ("Attach an object to another", "attach stick hold carry hand weapon follow parent")}, noeuds=['Accrocher à'])
@@ -429,7 +432,7 @@ I('hasard', 'logique', '🎲', {
 I('variable', 'logique', '📦', {
     'fr': ("Retenir une valeur (variable)", "variable valeur retenir mémoire nombre stocker chaque objet"),
     'en': ("Remember a value (variable)", "variable value remember memory number store each object")},
-  noeuds=['Modifier variable', 'Ajouter à variable', 'Valeur de variable', 'Variable changée'], guides=['scripts#variables'], projets=['potager'])
+  noeuds=['Modifier variable', 'Ajouter à variable', 'Valeur de variable', 'Variable changée'], guides=['variables', 'scripts#variables'], projets=['potager'])
 I('condition', 'logique', '❓', {
     'fr': ("Faire quelque chose seulement si…", "si condition alors sinon seulement quand vérifier comparer test"),
     'en': ("Do something only if…", "if condition then else only when check compare test")},
