@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le impostazioni della scena in YopD | YopD</title>
+<meta name="description" content="La finestra delle impostazioni della scena di YopD: immagini al secondo, telecamera che segue l&#x27;eroe, sfondo, cielo, gravità, musica e stile dell&#x27;immagine, senza nessun nodo.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scene.html">
+<meta property="og:title" content="Le impostazioni della scena in YopD | YopD">
+<meta property="og:description" content="La finestra delle impostazioni della scena di YopD: immagini al secondo, telecamera che segue l&#x27;eroe, sfondo, cielo, gravità, musica e stile dell&#x27;immagine, senza nessun nodo.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scene.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/scene.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scene.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scene.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scene.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scene.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scene.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scene.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/scene.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/scene.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scene.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/scene.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../it/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Aiuto ▾</summary><div class="liste">
+<a href="scripts.html">Gli script in YopD</a>
+<a href="noeud-script.html">Creare un nodo con uno script</a>
+<a href="novel.html">La modalità Novel</a>
+<a href="portrait.html">Ritratto animato</a>
+<a href="musique.html">Musica</a>
+<a href="langue.html">Scegliere la lingua</a>
+<a href="particules.html">Effetti di particelle</a>
+<a href="animation.html">Animazione</a>
+<a href="texte.html">Testo</a>
+<a href="titres.html">Titoli</a>
+<a href="retouche.html">Ritocco</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html">Comportamento</a>
+<a href="scene.html" class="ici" aria-current="page">Impostazioni della scena</a>
+</div></details>
+<a class="chercher" href="../../it/recherche.html">🔍 Cerca</a>
+<a class="retour" href="../../../it/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Le impostazioni della scena in YopD</h1>
+<p>Guida · con schermate</p>
+<p class="langues" dir="ltr"><a href="../scene.html" hreflang="fr">Français</a> · <a href="../en/scene.html" hreflang="en">English</a> · <a href="../es/scene.html" hreflang="es">Español</a> · <a href="../de/scene.html" hreflang="de">Deutsch</a> · <strong>Italiano</strong> · <a href="../pt/scene.html" hreflang="pt">Português</a> · <a href="../ru/scene.html" hreflang="ru">Русский</a> · <a href="../id/scene.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/scene.html" hreflang="tr">Türkçe</a> · <a href="../zh/scene.html" hreflang="zh">中文</a> · <a href="../ja/scene.html" hreflang="ja">日本語</a> · <a href="../ar/scene.html" hreflang="ar">العربية</a> · <a href="../fa/scene.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Per YopD, a partire dalla versione di prova 254. Le schermate sono in inglese.</p>
+<h2 id="but">A cosa serve</h2>
+<p>Questa finestra regola ciò che riguarda <strong>tutta la scena</strong> e non un solo oggetto: la telecamera, lo sfondo, la gravità, la musica, i colori dell'immagine.</p>
+<h2 id="ouvrir">Aprire la finestra</h2>
+<div class="method"><ol><li>Nella finestra <strong>Impostazioni</strong>, a destra, tocca <strong>Impostazioni della scena...</strong>, in alto. Il pulsante c'è anche se nessun oggetto è selezionato.</li><li>Tocca una delle 5 schede: <strong>Schermo</strong>, <strong>Telecamera</strong>, <strong>Atmosfera</strong>, <strong>Fisica, suono</strong> o <strong>Immagine</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/scene_1.jpg" alt="Il pulsante Impostazioni della scena... è subito sotto il nome e il tag dell&#x27;oggetto" loading="lazy"><figcaption>Il pulsante Impostazioni della scena... è subito sotto il nome e il tag dell'oggetto</figcaption></figure>
+<p class="tip">💡 È lo stato <strong>all'inizio</strong> della scena. Un nodo può cambiarlo dopo, durante il gioco, e vince il nodo.</p>
+<h2 id="affichage">Schermo</h2>
+<p>Attenzione: questa scheda vale per <strong>tutto il gioco</strong>, le altre solo per la scena aperta.</p>
+<figure class="capture"><img src="../img/scene_2.jpg" alt="La scheda Schermo" loading="lazy"><figcaption>La scheda Schermo</figcaption></figure>
+<div class="method"><ul><li><strong>Fotogrammi al secondo</strong>: <strong>Massimo</strong> per la massima fluidità, 60 o 30 per consumare meno batteria.</li><li><strong>Mostra i fotogrammi al secondo</strong>: un piccolo contatore durante il gioco, comodo per vedere se rallenta.</li><li><strong>Il giocatore può cambiare la qualità</strong>: durante il gioco appare un ingranaggio e il giocatore sceglie da solo.</li><li><strong>Qualità 3D</strong> (in 3D): con <strong>Automatica</strong>, la qualità si abbassa da sola se il dispositivo fa fatica.</li></ul></div>
+<h2 id="camera">Telecamera</h2>
+<p>Perché la telecamera segua il tuo eroe, sceglilo in <strong>Segui l'oggetto</strong>. Tutto qui.</p>
+<figure class="capture"><img src="../img/scene_3.jpg" alt="La scheda Telecamera di una scena 2D" loading="lazy"><figcaption>La scheda Telecamera di una scena 2D</figcaption></figure>
+<div class="method"><ul><li><strong>Vista</strong> (in 3D): <strong>Come nell'editor</strong>, <strong>Dietro di lui</strong>, <strong>Nei suoi occhi</strong> o <strong>Dall'alto</strong>. Prima bisogna scegliere un oggetto da seguire.</li><li><strong>Campo visivo</strong> (in 3D): un numero grande mostra più scenario, uno piccolo ingrandisce.</li><li><strong>Distanza visiva</strong> (in 3D): oltre, lo scenario non viene più disegnato.</li><li><strong>Tieni la vista attuale</strong> (in 3D): il gioco partirà sempre dalla vista che hai adesso nell'editor.</li></ul></div>
+<h2 id="ambiance">Atmosfera</h2>
+<p><strong>In 2D</strong> c'è una sola impostazione: <strong>Sfondo durante il gioco</strong>. Tocca <strong>Cambia</strong> per prendere un colore diverso dal nero. Lo vedrai avviando il gioco.</p>
+<p><strong>In 3D</strong>, scegli prima un cielo tra le miniature: luce e nebbia si regolano da sole con lui. Poi puoi ritoccare:</p>
+<div class="method"><ul><li><strong>Cielo</strong>: il colore del cielo, se hai scelto <strong>Tinta unita</strong>.</li><li><strong>Luce generale</strong>: la luce nelle zone in ombra.</li><li><strong>Nebbia</strong>: da <strong>Nessuno</strong> a fitta.</li><li><strong>Sole</strong>: altezza, direzione e forza. Basso sull'orizzonte, fa ombre lunghe.</li></ul></div>
+<h2 id="physique">Fisica, suono</h2>
+<p>Qui regoli come cadono gli oggetti e che cosa si sente.</p>
+<figure class="capture"><img src="../img/scene_4.jpg" alt="La scheda Fisica, suono" loading="lazy"><figcaption>La scheda Fisica, suono</figcaption></figure>
+<div class="method"><ul><li><strong>Gravità</strong>: più il numero è grande, più tutto cade in fretta. 0 = tutto galleggia.</li><li><strong>Musica</strong>: una musica dei tuoi Assets, <strong>Silenzio</strong>, oppure <strong>Non cambia nulla</strong> per tenere quella della scena precedente.</li><li><strong>Volume</strong>: il volume della musica.</li></ul></div>
+<h2 id="image">Immagine</h2>
+<p>Questa scheda cambia i colori di tutta l'immagine, come al cinema. Comincia da <strong>Stile pronto</strong>, per esempio <strong>Cinema</strong> o <strong>Sogno</strong>, poi ritocca i cursori se vuoi.</p>
+<figure class="capture"><img src="../img/scene_5.jpg" alt="La scheda Immagine e la sua prima pagina, Colori e nitidezza" loading="lazy"><figcaption>La scheda Immagine e la sua prima pagina, Colori e nitidezza</figcaption></figure>
+<div class="method"><ul><li><strong>Bordi smussati</strong>: i bordi degli oggetti sono meno a scalini.</li><li><strong>Esposizione</strong>: l'immagine è più chiara o più scura.</li><li><strong>Saturazione</strong>: 100 = normale, 0 = bianco e nero.</li><li><strong>Temperatura</strong>: a sinistra colori freddi, a destra colori caldi.</li><li><strong>Luci e obiettivo</strong>: la seconda pagina, con l'alone delle luci, gli angoli scuri, la grana e la sfocatura di movimento (visibile solo durante il gioco).</li></ul></div>
+<p class="tip">💡 Per togliere tutto in una volta, scegli lo stile <strong>Nessun effetto</strong>.</p>
+<h2 id="souci">Se non funziona</h2>
+<div class="method"><ul><li><strong>La telecamera non segue l'eroe</strong>: <strong>Segui l'oggetto</strong> è rimasto su <strong>Nessuno</strong>, oppure un nodo cambia la telecamera.</li><li><strong>Lo sfondo resta nero durante il gioco</strong>: in 2D, cambia <strong>Sfondo durante il gioco</strong> nella scheda <strong>Atmosfera</strong>.</li><li><strong>La musica non si sente</strong>: guarda <strong>Musica</strong> e <strong>Volume</strong>, poi l'audio del dispositivo.</li><li><strong>Il gioco va a scatti</strong>: scegli lo stile <strong>Nessun effetto</strong> e, in 3D, metti <strong>Qualità 3D</strong> su <strong>Bassa</strong>.</li></ul></div>
+<h2 id="plus">Per andare oltre</h2>
+<p>Per regolare un solo oggetto, leggi <a href="comportement.html">Il comportamento di un oggetto</a>. Per comporre la tua musica, leggi <a href="musique.html">Creare una musica</a>.</p>
+</main>
+<footer>YopD · Impostazioni della scena</footer>
+</body>
+</html>

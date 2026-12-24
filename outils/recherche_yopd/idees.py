@@ -144,6 +144,10 @@ I('comportement', 'objets', '⚙️', {
     'fr': ("Choisir comment un objet bouge (comportement)", "comportement façon bouger réglage réglages fenêtre solide décor traverser traversable bloquer mur sol collision capteur échelle gravité tomber patrouille plateforme sans nœud"),
     'en': ("Choose how an object moves (behaviour)", "behaviour behavior way moving setting settings window solid scenery pass through block wall floor ground collision sensor ladder gravity fall patrol platform without node")},
   noeuds=['Changer le comportement'], guides=['comportement'])
+I('reglages_scene', 'effets', '🎛️', {
+    'fr': ("Régler toute la scène (fond, couleurs, images par seconde)", "réglages scène fond arrière-plan couleur noir écran images seconde fps compteur qualité batterie étalonnage style cinéma contraste saturation exposition halo grain flou netteté"),
+    'en': ("Set up the whole scene (background, colours, frames per second)", "settings scene background backdrop colour color black screen frames second fps counter quality battery grading style cinema contrast saturation exposure glow grain blur sharpness")},
+  guides=['scene'])
 I('cle-porte', 'objets', '🔑', {
     'fr': ("Une clé qui ouvre une porte", "clé porte ouvrir fermée verrou coffre serrure passer cadenas code"),
     'en': ("A key that opens a door", "key door open locked lock chest unlock pass padlock code")},
@@ -299,7 +303,7 @@ I('flou', 'effets', '👕', {
 I('camera-suit', 'camera', '🎥', {
     'fr': ("Une caméra qui suit le héros", "caméra suivre suit héros niveau grand limites bords douceur"),
     'en': ("A camera that follows the hero", "camera follow follows hero big level limits edges smooth")},
-  noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
+  noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['scene#camera', 'scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
 I('zoom', 'camera', '🔎', {
     'fr': ("Zoomer, déplacer la caméra", "zoom zoomer dézoomer agrandir rapprocher éloigner caméra placer regarder"),
     'en': ("Zoom, move the camera", "zoom in out closer further camera place pan look")},
@@ -324,7 +328,7 @@ I('son', 'sons', '🔊', {
 I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},
-  noeuds=['Jouer une musique', 'Volume général'], projets=['color'])
+  noeuds=['Jouer une musique', 'Volume général'], guides=['scene#physique'], projets=['color'])
 I('creer_musique', 'sons', '🎹', {
     'fr': ("Créer ma propre musique", "créer composer inventer musique mélodie instrument piano guitare violon batterie notes accords rythme outil"),
     'en': ("Make my own music", "create compose invent music melody instrument piano guitar violin drums notes chords rhythm tool")},
@@ -338,7 +342,7 @@ I('video', 'sons', '📺', {
 I('gravite', 'physique', '🍎', {
     'fr': ("Des objets qui tombent et rebondissent", "gravité tomber rebondir rebond physique balle ballon rouler frottement glisse poids chute"),
     'en': ("Objects that fall and bounce", "gravity fall falling bounce bouncy physics ball roll friction slippery weight drop")},
-  noeuds=['Rebond et frottement', 'Gravité du monde', 'Figer / libérer'], comps=['2d2', '3d2'], guides=['comportement#tombe'], projets=['labo_billes'])
+  noeuds=['Rebond et frottement', 'Gravité du monde', 'Figer / libérer'], comps=['2d2', '3d2'], guides=['comportement#tombe', 'scene#physique'], projets=['labo_billes'])
 I('lancer', 'physique', '🚀', {
     'fr': ("Lancer ou pousser un objet avec force", "lancer pousser force élan catapulte jeter propulser frapper vitesse"),
     'en': ("Throw or push an object with force", "throw push force launch catapult toss propel kick impulse speed")},
@@ -412,7 +416,7 @@ I('vue-3d', '3d', '🎦', {
 I('ciel-3d', '3d', '☀️', {
     'fr': ("Le ciel, le soleil et la lumière en 3D", "3d ciel soleil lumière ombre éclairage projecteur lampe matin soir"),
     'en': ("Sky, sun and light in 3D", "3d sky sun light shadow lighting spotlight lamp morning evening")},
-  noeuds=['Ambiance 3D', 'Soleil (3D)'], objets=['forme_lampe', 'forme_projecteur'], projets=['bivouac'])
+  noeuds=['Ambiance 3D', 'Soleil (3D)'], objets=['forme_lampe', 'forme_projecteur'], guides=['scene#ambiance'], projets=['bivouac'])
 I('fluide-3d', '3d', '🐢', {
     'fr': ("Rendre un jeu 3D plus fluide", "3d fluide lent rame ramer saccade qualité performance fps"),
     'en': ("Make a 3D game smoother", "3d smooth slow lag laggy stutter quality performance fps")}, noeuds=['Qualité 3D'])

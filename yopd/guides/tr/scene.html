@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD&#x27;de sahne ayarları | YopD</title>
+<meta name="description" content="YopD&#x27;nin sahne ayarları penceresi: saniyedeki kare sayısı, kahramanı izleyen kamera, arka plan, gökyüzü, yerçekimi, müzik ve görüntü stili; tek bir düğüm olmadan.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scene.html">
+<meta property="og:title" content="YopD&#x27;de sahne ayarları | YopD">
+<meta property="og:description" content="YopD&#x27;nin sahne ayarları penceresi: saniyedeki kare sayısı, kahramanı izleyen kamera, arka plan, gökyüzü, yerçekimi, müzik ve görüntü stili; tek bir düğüm olmadan.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scene.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/scene.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scene.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scene.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scene.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scene.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scene.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scene.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/scene.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/scene.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scene.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/scene.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html">Animasyon</a>
+<a href="texte.html">Metin</a>
+<a href="titres.html">Başlıklar</a>
+<a href="retouche.html">Rötuş</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html">Davranış</a>
+<a href="scene.html" class="ici" aria-current="page">Sahne ayarları</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD&#x27;de sahne ayarları</h1>
+<p>Rehber · ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../scene.html" hreflang="fr">Français</a> · <a href="../en/scene.html" hreflang="en">English</a> · <a href="../es/scene.html" hreflang="es">Español</a> · <a href="../de/scene.html" hreflang="de">Deutsch</a> · <a href="../it/scene.html" hreflang="it">Italiano</a> · <a href="../pt/scene.html" hreflang="pt">Português</a> · <a href="../ru/scene.html" hreflang="ru">Русский</a> · <a href="../id/scene.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/scene.html" hreflang="zh">中文</a> · <a href="../ja/scene.html" hreflang="ja">日本語</a> · <a href="../ar/scene.html" hreflang="ar">العربية</a> · <a href="../fa/scene.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir.</p>
+<h2 id="but">Ne işe yarar</h2>
+<p>Bu pencere tek bir nesneyi değil, <strong>bütün sahneyi</strong> ilgilendiren şeyleri ayarlar: kamera, arka plan, yerçekimi, müzik, görüntünün renkleri.</p>
+<h2 id="ouvrir">Pencereyi aç</h2>
+<div class="method"><ol><li>Sağdaki <strong>Ayarlar</strong> penceresinde, üst tarafta <strong>Sahne ayarları...</strong> düğmesine dokun. Hiçbir nesne seçili olmasa da düğme oradadır.</li><li>5 sekmeden birine dokun: <strong>Görüntü</strong>, <strong>Kamera</strong>, <strong>Ortam</strong>, <strong>Fizik, ses</strong> ya da <strong>Resim</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/scene_1.jpg" alt="Sahne ayarları... düğmesi, nesnenin adının ve etiketinin hemen altındadır" loading="lazy"><figcaption>Sahne ayarları... düğmesi, nesnenin adının ve etiketinin hemen altındadır</figcaption></figure>
+<p class="tip">💡 Bu, sahnenin <strong>başlangıç</strong> durumudur. Oyun sırasında bir düğüm onu değiştirebilir; o zaman düğümün dediği olur.</p>
+<h2 id="affichage">Görüntü</h2>
+<p>Dikkat: bu sekme <strong>bütün oyun</strong> için geçerlidir, diğerleri yalnızca açık sahne için.</p>
+<figure class="capture"><img src="../img/scene_2.jpg" alt="Görüntü sekmesi" loading="lazy"><figcaption>Görüntü sekmesi</figcaption></figure>
+<div class="method"><ul><li><strong>Saniyedeki kare</strong>: en akıcı görüntü için <strong>En fazla</strong>, daha az pil harcamak için 60 ya da 30.</li><li><strong>Saniyedeki kareyi göster</strong>: oyun sırasında küçük bir sayaç; oyunun yavaşlayıp yavaşlamadığını görmek için kullanışlıdır.</li><li><strong>Oyuncu kaliteyi değiştirebilir</strong>: oyun sırasında bir dişli belirir ve oyuncu kendisi seçer.</li><li><strong>3D kalite</strong> (3D'de): <strong>Otomatik</strong> seçiliyse, cihaz zorlanınca kalite kendiliğinden düşer.</li></ul></div>
+<h2 id="camera">Kamera</h2>
+<p>Kameranın kahramanını izlemesi için onu <strong>Nesneyi izle</strong> ayarında seç. Hepsi bu.</p>
+<figure class="capture"><img src="../img/scene_3.jpg" alt="2D bir sahnenin Kamera sekmesi" loading="lazy"><figcaption>2D bir sahnenin Kamera sekmesi</figcaption></figure>
+<div class="method"><ul><li><strong>Görünüm</strong> (3D'de): <strong>Düzenleyicideki gibi</strong>, <strong>Arkasından</strong>, <strong>Gözünden</strong> ya da <strong>Üstten</strong>. Önce izlenecek bir nesne seçmek gerekir.</li><li><strong>Görüş alanı</strong> (3D'de): büyük sayı daha çok dekor gösterir, küçük sayı yakınlaştırır.</li><li><strong>Görüş uzaklığı</strong> (3D'de): bunun ötesinde dekor çizilmez.</li><li><strong>Şimdiki görünümü tut</strong> (3D'de): oyun her zaman şu anda düzenleyicide gördüğün görünümle başlar.</li></ul></div>
+<h2 id="ambiance">Ortam</h2>
+<p><strong>2D'de</strong> tek bir ayar vardır: <strong>Oyunda arka plan</strong>. Siyahtan başka bir renk almak için <strong>Değiştir</strong> düğmesine dokun. Rengi oyunu başlatınca görürsün.</p>
+<p><strong>3D'de</strong> önce küçük resimlerden bir gökyüzü seç: ışık ve sis ona göre kendiliğinden ayarlanır. Sonra şunları değiştirebilirsin:</p>
+<div class="method"><ul><li><strong>Gökyüzü</strong>: <strong>Düz renk</strong> seçtiysen gökyüzünün rengi.</li><li><strong>Genel ışık</strong>: gölgede kalan yerlerin ışığı.</li><li><strong>Sis</strong>: <strong>Yok</strong> seçeneğinden yoğun sise kadar.</li><li><strong>Güneş</strong>: yüksekliği, yönü ve gücü. Ufka yakınken uzun gölgeler yapar.</li></ul></div>
+<h2 id="physique">Fizik, ses</h2>
+<p>Burada nesnelerin nasıl düştüğünü ve ne duyulduğunu ayarlarsın.</p>
+<figure class="capture"><img src="../img/scene_4.jpg" alt="Fizik, ses sekmesi" loading="lazy"><figcaption>Fizik, ses sekmesi</figcaption></figure>
+<div class="method"><ul><li><strong>Yer çekimi</strong>: sayı büyüdükçe her şey daha hızlı düşer. 0 = her şey havada süzülür.</li><li><strong>Müzik</strong>: Assets'inden bir müzik, <strong>Sessizlik</strong> ya da önceki sahnenin müziğini sürdürmek için <strong>Değişmesin</strong>.</li><li><strong>Ses düzeyi</strong>: müziğin ses düzeyi.</li></ul></div>
+<h2 id="image">Resim</h2>
+<p>Bu sekme, sinemadaki gibi bütün görüntünün renklerini değiştirir. <strong>Hazır stil</strong> ile başla, örneğin <strong>Sinema</strong> ya da <strong>Rüya</strong>; sonra istersen kaydırıcıları değiştir.</p>
+<figure class="capture"><img src="../img/scene_5.jpg" alt="Resim sekmesi ve ilk sayfası, Renkler ve netlik" loading="lazy"><figcaption>Resim sekmesi ve ilk sayfası, Renkler ve netlik</figcaption></figure>
+<div class="method"><ul><li><strong>Yumuşak kenarlar</strong>: nesnelerin kenarları daha az basamaklı görünür.</li><li><strong>Pozlama</strong>: görüntü daha açık ya da daha koyu olur.</li><li><strong>Doygunluk</strong>: 100 = normal, 0 = siyah beyaz.</li><li><strong>Sıcaklık</strong>: solda soğuk renkler, sağda sıcak renkler.</li><li><strong>Işıklar ve mercek</strong>: ikinci sayfa; ışıkların parıltısı, koyu köşeler, gren ve hız bulanıklığı (yalnızca oyun sırasında görünür).</li></ul></div>
+<p class="tip">💡 Hepsini birden kaldırmak için <strong>Efekt yok</strong> stilini seç.</p>
+<h2 id="souci">Çalışmıyorsa</h2>
+<div class="method"><ul><li><strong>Kamera kahramanı izlemiyor</strong>: <strong>Nesneyi izle</strong> hâlâ <strong>Yok</strong> durumundadır ya da bir düğüm kamerayı değiştiriyordur.</li><li><strong>Oyun sırasında arka plan siyah kalıyor</strong>: 2D'de <strong>Ortam</strong> sekmesinde <strong>Oyunda arka plan</strong> ayarını değiştir.</li><li><strong>Müzik duyulmuyor</strong>: <strong>Müzik</strong> ve <strong>Ses düzeyi</strong> ayarlarına, sonra cihazın sesine bak.</li><li><strong>Oyun yavaş</strong>: <strong>Efekt yok</strong> stilini seç, 3D'de de <strong>3D kalite</strong> ayarını <strong>Düşük</strong> yap.</li></ul></div>
+<h2 id="plus">Daha ileri gitmek için</h2>
+<p>Tek bir nesneyi ayarlamak için <a href="comportement.html">Bir nesnenin davranışı</a> sayfasını, kendi müziğini yapmak için <a href="musique.html">Müzik yap</a> sayfasını oku.</p>
+</main>
+<footer>YopD · Sahne ayarları</footer>
+</body>
+</html>
