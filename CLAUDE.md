@@ -264,6 +264,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   23/12/2026 (nuit) : aide « Créer un prefab » (`prefab`, `outils/guide_prefab_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) pour le prefab en
   un seul bloc de YopD (essai 254, validé par l'utilisateur) : 5 captures de l'utilisateur `yopd/guides/img/prefab_1..5.jpg` (1 = fenêtre Scènes, 2 = + Ajouter, 3 = bandeau, 4 = bloc déplié,
   5 = en jeu). Idée `prefab` (thème Objets) dans « Je veux faire… ». Sitemap : 13 pages. À CHANGER si YopD a un jour le prefab « lié » (section 5 : les copies déjà posées ne changent pas).
+  24/12/2026 : BOUTON « TÉLÉCHARGER L'ESSAI » sur l'accueil YopD (13 langues, textes TELECHARGER de accueil_yopd.py ; hors fr / en PAS RELUS). L'APK de
+  YopD est dans les « Releases » de CE dépôt (Yop2d-web) : nouvel essai = nouvelle Release, tag `yopd-<numéro>`, fichier nommé exactement `YopD.apk`,
+  « latest » coché. Lien fixe à donner sur Discord : https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk. JAMAIS dans les Releases de
+  zinzin66/yop2d (Yop2D y cherche ses mises à jour). La page demande à GitHub le numéro de l'essai et le total des téléchargements (toutes les
+  Releases) ; sans fichier `YopD.apk` publié, le bouton est caché (DEPOT_APK / FICHIER_APK / SCRIPT_APK de generer_yopd.py).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

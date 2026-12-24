@@ -26,6 +26,12 @@
 <link rel="icon" href="../logo_yopd.png">
 <link rel="stylesheet" href="../../guides/guide.css">
 <style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
 .yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
 .yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
@@ -107,6 +113,27 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <main>
 <p class="presente"><strong>YopD 是 Yop2D 的全新引擎。Yop2D 是一款无需编程的 Android 游戏制作工具；全新的技术内核让它比原来的引擎走得更远。</strong></p>
 <p>我们保留了你喜欢的一切：在平板或手机上连接<strong>节点</strong>来做游戏。而底层全部换新。YopD 建立在一个用 <strong>C++</strong> 编写的全新内核上，这正是专业游戏引擎使用的语言。从第一个场景就能看出不同。</p>
+<div class="essai" id="essai">
+<a class="bouton" href="https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk">⬇ 下载测试版</a>
+<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>下载次数 : <bdi id="essai-total"></bdi></p>
+<p class="note">Android 的 APK 文件。这是测试版，可能还有问题，欢迎在 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 告诉我们。</p>
+</div>
+<script>
+fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
+  var total = 0, derniere = null;
+  liste.forEach(function (v) {
+    if (v.draft) return;
+    v.assets.forEach(function (a) { if (a.name === 'YopD.apk') { total += a.download_count; if (!derniere && !v.prerelease) derniere = v; } });
+  });
+  var bloc = document.getElementById('essai');
+  if (!derniere) { bloc.hidden = true; return; }
+  var numero = (derniere.tag_name.match(/\d+/) || [''])[0];
+  document.getElementById('essai-numero').textContent = numero ? 'YopD ' + numero : '';
+  document.getElementById('essai-point').hidden = !numero;
+  document.getElementById('essai-total').textContent = total.toLocaleString(document.documentElement.lang);
+  document.getElementById('essai-infos').hidden = false;
+}).catch(function () {});
+</script>
 <section class="bloc-yopd">
 <h2><span class="icone" aria-hidden="true">⚡</span>为速度而生的 C++ 内核</h2>
 <p>引擎、编辑器和你的节点都以为设备编译的代码运行，尽可能贴近图形芯片，中间没有虚拟机。在 3D 中，这意味着<strong>每秒帧数大幅提高</strong>：即使在普通的平板和手机上，游戏也更流畅。</p>

@@ -540,3 +540,22 @@ PORTRAIT = {
         ["YopD gözleri ve ağzı ilk seferinde kendiliğinden yerleştirir.", "Noktalar, parmakla çizim, iki parmakla yakınlaştırma: her şey tablette yapılır.", "Tam zamanında konuşturmak ve başını eğdirmek için iki düğüm."],
         "“Canlı portre” aracı: baş, gözler, ağız ve boyun tamam", "Videolu, adım adım yardıma bakın"),
 }
+
+# Bouton « Télécharger l'essai » (24/12/2026) : (texte du bouton, mot du compteur, note sous le bouton).
+# Le fichier est dans les « Releases » de CE dépôt (voir TELECHARGEMENT de generer_yopd.py). Hors fr / en : traduits par Claude, PAS RELUS.
+TELECHARGER = {
+ 'fr': ("Télécharger l'essai", "Téléchargements", "Fichier APK pour Android. C'est une version de test : il peut rester des défauts, dites-les-nous sur [le Discord](%s)."),
+ 'en': ("Download the test build", "Downloads", "APK file for Android. This is a test version: some defects may remain, tell us about them on [Discord](%s)."),
+ 'es': ("Descargar la versión de prueba", "Descargas", "Archivo APK para Android. Es una versión de prueba: pueden quedar defectos, cuéntanoslos en [Discord](%s)."),
+ 'de': ("Testversion herunterladen", "Downloads", "APK-Datei für Android. Das ist eine Testversion: Es können noch Fehler vorkommen, melde sie uns auf [Discord](%s)."),
+ 'it': ("Scarica la versione di prova", "Download", "File APK per Android. È una versione di prova: possono restare dei difetti, segnalaceli su [Discord](%s)."),
+ 'pt': ("Baixar a versão de teste", "Downloads", "Arquivo APK para Android. É uma versão de teste: ainda pode haver defeitos, conte-nos no [Discord](%s)."),
+ 'ru': ("Скачать тестовую версию", "Скачиваний", "Файл APK для Android. Это тестовая версия: в ней могут остаться недочёты, расскажите о них в [Discord](%s)."),
+ 'id': ("Unduh versi uji coba", "Unduhan", "File APK untuk Android. Ini versi uji coba: mungkin masih ada kekurangan, beri tahu kami di [Discord](%s)."),
+ 'tr': ("Deneme sürümünü indir", "İndirme", "Android için APK dosyası. Bu bir deneme sürümüdür: hatalar kalmış olabilir, bize [Discord](%s) üzerinden bildirin."),
+ 'zh': ("下载测试版", "下载次数", "Android 的 APK 文件。这是测试版，可能还有问题，欢迎在 [Discord](%s) 告诉我们。"),
+ 'ja': ("テスト版をダウンロード", "ダウンロード数", "Android 用の APK ファイルです。テスト版なので不具合が残っているかもしれません。[Discord](%s) で教えてください。"),
+ 'ar': ("تنزيل النسخة التجريبية", "مرات التنزيل", "ملف APK لنظام Android. هذه نسخة تجريبية: قد تبقى فيها بعض العيوب، أخبرنا بها على [Discord](%s)."),
+ 'fa': ("دانلود نسخهٔ آزمایشی", "تعداد دانلود", "فایل APK برای Android. این یک نسخهٔ آزمایشی است: ممکن است هنوز ایرادهایی داشته باشد، در [Discord](%s) به ما بگویید."),
+}
+TELECHARGER = {l: (b, c, n % DISCORD) for l, (b, c, n) in TELECHARGER.items()}
