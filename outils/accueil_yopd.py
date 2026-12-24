@@ -546,3 +546,20 @@ TELECHARGER = {
  'fa': ("دانلود نسخهٔ آزمایشی", "تعداد دانلود", "فایل APK برای Android. این یک نسخهٔ آزمایشی است: ممکن است هنوز ایرادهایی داشته باشد، در [Discord](%s) به ما بگویید."),
 }
 TELECHARGER = {l: (b, c, n % DISCORD) for l, (b, c, n) in TELECHARGER.items()}
+
+# La version PC (24/12/2026) : ligne sous le bouton de téléchargement ; le fichier Windows est sur Discord. Hors fr / en : PAS RELUS.
+PC = {
+ 'fr': "💻 YopD existe aussi pour **PC (Windows 10 et 11)**, en version de test : le fichier est sur [le Discord](https://discord.gg/nHqCcqHZNQ). [Installer YopD sur PC et exporter un jeu en .exe](guide:pc)",
+ 'en': "💻 YopD also exists for **PC (Windows 10 and 11)**, as a test version: the file is on [Discord](https://discord.gg/nHqCcqHZNQ). [Install YopD on PC and export a game as an .exe](guide:pc)",
+ 'es': "💻 YopD también existe para **PC (Windows 10 y 11)**, en versión de prueba: el archivo está en [Discord](https://discord.gg/nHqCcqHZNQ). [Instalar YopD en PC y exportar un juego en .exe](guide:pc)",
+ 'de': "💻 YopD gibt es auch für **PC (Windows 10 und 11)**, als Testversion: Die Datei liegt auf [Discord](https://discord.gg/nHqCcqHZNQ). [YopD auf dem PC installieren und ein Spiel als .exe exportieren](guide:pc)",
+ 'it': "💻 YopD esiste anche per **PC (Windows 10 e 11)**, in versione di prova: il file è su [Discord](https://discord.gg/nHqCcqHZNQ). [Installare YopD su PC ed esportare un gioco in .exe](guide:pc)",
+ 'pt': "💻 O YopD também existe para **PC (Windows 10 e 11)**, em versão de teste: o arquivo está no [Discord](https://discord.gg/nHqCcqHZNQ). [Instalar o YopD no PC e exportar um jogo em .exe](guide:pc)",
+ 'ru': "💻 YopD есть и для **ПК (Windows 10 и 11)**, в тестовой версии: файл лежит в [Discord](https://discord.gg/nHqCcqHZNQ). [Установить YopD на ПК и экспортировать игру в .exe](guide:pc)",
+ 'id': "💻 YopD juga ada untuk **PC (Windows 10 dan 11)**, dalam versi uji coba: filenya ada di [Discord](https://discord.gg/nHqCcqHZNQ). [Memasang YopD di PC dan mengekspor game ke .exe](guide:pc)",
+ 'tr': "💻 YopD **bilgisayar (Windows 10 ve 11)** için de var, deneme sürümü olarak: dosya [Discord](https://discord.gg/nHqCcqHZNQ) üzerinde. [YopD'yi bilgisayara kurmak ve oyunu .exe olarak aktarmak](guide:pc)",
+ 'zh': "💻 YopD 也有**电脑版（Windows 10 和 11）**，目前是测试版：文件在 [Discord](https://discord.gg/nHqCcqHZNQ)。[在电脑上安装 YopD 并把游戏导出为 .exe](guide:pc)",
+ 'ja': "💻 YopD には**パソコン版（Windows 10 / 11）**のテスト版もあります。ファイルは [Discord](https://discord.gg/nHqCcqHZNQ) にあります。[YopD をパソコンに入れて、ゲームを .exe で書き出す](guide:pc)",
+ 'ar': "💻 يتوفر YopD أيضًا **للحاسوب (Windows 10 و11)** كنسخة تجريبية: الملف موجود على [Discord](https://discord.gg/nHqCcqHZNQ). [تثبيت YopD على الحاسوب وتصدير لعبة بصيغة ‎.exe](guide:pc)",
+ 'fa': "💻 YopD برای **رایانه (Windows 10 و 11)** هم هست، به‌صورت نسخهٔ آزمایشی: فایل در [Discord](https://discord.gg/nHqCcqHZNQ) است. [نصب YopD روی رایانه و گرفتن خروجی ‎.exe](guide:pc)",
+}

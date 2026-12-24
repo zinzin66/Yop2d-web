@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}**: biarkan kosong, YopD yang mengurusnya. Jika diisi, tulis kata tanpa spasi, dipisahkan titik: `namaku.gameku`.",
   "**{N:Exporter le jeu en APK (Android)}**: file untuk dipasang di ponsel atau tablet Android.",
   "**{N:Exporter le jeu web (un fichier HTML)}**: halaman yang terbuka di browser, di komputer atau ponsel.",
+  "**{N:Exporter le jeu pour Windows (.exe)}**: game untuk Windows, hanya di versi PC YopD. Baca [YopD di PC](guide:pc).",
  ]),
  ('tip', "Untuk memperbarui game yang sudah terpasang, pakai nama dan ID yang sama, dan ekspor dari pemasangan YopD yang sama."),
 

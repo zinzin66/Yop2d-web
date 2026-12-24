@@ -53,9 +53,10 @@ GUIDES = [
     ('scene', 'guide_scene_yopd'),
     ('interface', 'guide_interface_yopd'),
     ('projet', 'guide_projet_yopd'),
+    ('pc', 'guide_pc_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC   # textes de la page d'accueil de YopD
 
 # Bouton « Télécharger l'essai » (24/12/2026). L'APK de YopD est dans les « Releases » de CE dépôt (Yop2d-web), jamais dans celles de
 # zinzin66/yop2d (Yop2D y cherche ses mises à jour). Nouvel essai = nouvelle Release, tag « yopd-<numéro> », fichier nommé exactement
@@ -283,7 +284,7 @@ def faire_accueil(langue, nb_projets):
     s = debut(langue, ici, h1, description, adresses, haut, None)
     donnees = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'YopD', 'url': SITE + ici,
                'description': NOUVEAU[langue][1], 'inLanguage': langue, 'applicationCategory': 'DeveloperApplication',
-               'operatingSystem': 'Android', 'image': SITE + 'yopd/logo_yopd.png',
+               'operatingSystem': 'Android, Windows 10, Windows 11', 'image': SITE + 'yopd/logo_yopd.png',
                'isBasedOn': {'@type': 'SoftwareApplication', 'name': 'Yop2D', 'url': SITE}}
     s.insert(s.index('</head>'), '<script type="application/ld+json">%s</script>'
              % json.dumps(donnees, ensure_ascii=False).replace('</', '<\\/'))
@@ -294,7 +295,7 @@ def faire_accueil(langue, nb_projets):
     bouton, compteur, note = TELECHARGER[langue]
     s += ['<div class="essai" id="essai">', '<a class="bouton" href="%s">⬇ %s</a>' % (TELECHARGEMENT, html.escape(bouton)),
           '<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>%s : <bdi id="essai-total"></bdi></p>' % html.escape(compteur),
-          '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK]
+          '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK, '<p class="tip">%s</p>' % f(PC[langue])]
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
               '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']

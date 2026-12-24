@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}** : laisse la case vide, YopD s'en occupe. Si tu la remplis, écris des mots sans accent ni espace, séparés par des points : `monnom.monjeu`.",
   "**{N:Exporter le jeu en APK (Android)}** : un fichier à installer sur un téléphone ou une tablette Android.",
   "**{N:Exporter le jeu web (un fichier HTML)}** : une page qui s'ouvre dans un navigateur, sur un ordinateur ou un téléphone.",
+  "**{N:Exporter le jeu pour Windows (.exe)}** : un jeu pour Windows, seulement dans la version PC de YopD. Lis [YopD sur PC](guide:pc).",
  ]),
  ('tip', "Pour mettre à jour un jeu déjà installé, garde le même nom et le même identifiant, et exporte-le avec la même installation de YopD."),
 

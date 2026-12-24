@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}**：空のままで、YopD におまかせです。書く場合は、英字の言葉を空白なしで、点で区切ります：`myname.mygame`。",
   "**{N:Exporter le jeu en APK (Android)}**：Android のスマホやタブレットに入れるファイルです。",
   "**{N:Exporter le jeu web (un fichier HTML)}**：パソコンやスマホのブラウザで開くページです。",
+  "**{N:Exporter le jeu pour Windows (.exe)}**：Windows 用のゲームです。パソコン版の YopD にだけあります。[パソコン版 YopD](guide:pc) を読んでください。",
  ]),
  ('tip', "すでに入れてあるゲームを更新するには、同じ名前と同じ ID のまま、同じ YopD から書き出してください。"),
 

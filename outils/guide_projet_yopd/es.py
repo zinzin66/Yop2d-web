@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}**: déjalo vacío, YopD se encarga. Si lo rellenas, escribe palabras sin acentos ni espacios, separadas por puntos: `minombre.mijuego`.",
   "**{N:Exporter le jeu en APK (Android)}**: un archivo para instalar en un teléfono o una tableta Android.",
   "**{N:Exporter le jeu web (un fichier HTML)}**: una página que se abre en un navegador, en un ordenador o un teléfono.",
+  "**{N:Exporter le jeu pour Windows (.exe)}**: un juego para Windows, solo en la versión PC de YopD. Lee [YopD en PC](guide:pc).",
  ]),
  ('tip', "Para actualizar un juego ya instalado, conserva el mismo nombre y el mismo identificador, y expórtalo con la misma instalación de YopD."),
 

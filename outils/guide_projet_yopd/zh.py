@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}**：留空就行，YopD 会处理。如果要填写，请用英文字母写成几个词，不要空格，用点隔开：`myname.mygame`。",
   "**{N:Exporter le jeu en APK (Android)}**：安装到 Android 手机或平板上的文件。",
   "**{N:Exporter le jeu web (un fichier HTML)}**：在电脑或手机的浏览器里打开的网页。",
+  "**{N:Exporter le jeu pour Windows (.exe)}**：Windows 游戏，只有电脑版 YopD 才有。请看[电脑版 YopD](guide:pc)。",
  ]),
  ('tip', "要更新已经安装的游戏，请保持同样的名字和同样的标识，并用同一个安装的 YopD 导出。"),
 

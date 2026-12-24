@@ -460,6 +460,9 @@ I('noeud-script', 'logique', '🧬', {
 I('projet', 'logique', '📤', {
     'fr': ("Publier, partager son jeu, régler l'écran", "publier partager exporter apk android web html zip copie sauvegarder projet installer donner ami identifiant écran portrait paysage debout couché bandes noires taille cadre jaune"),
     'en': ("Publish or share a game, set up the screen", "publish share export apk android web html zip copy backup project install give friend id screen portrait landscape upright sideways black bars size yellow frame")}, guides=['projet', 'projet#publier', 'projet#ecran'])
+I('pc', 'logique', '💻', {
+    'fr': ("Utiliser YopD sur un PC, exporter en .exe", "pc ordinateur windows exe exécutable souris clavier installer télécharger portable bureau linux mac tablette vers pc"),
+    'en': ("Use YopD on a PC, export an .exe", "pc computer windows exe executable mouse keyboard install download laptop desktop linux mac tablet to pc")}, guides=['pc', 'pc#exe', 'pc#passer'])
 I('accueil', 'logique', '🏠', {
     'fr': ("Se repérer sur l'écran d'accueil (projets, exemples, modules)", "accueil démarrage premier écran projet projets créer nouveau ouvrir renommer dupliquer supprimer copie sauvegarde récupérer version exemple module installer importer zip paramètres"),
     'en': ("Find your way on the home screen (projects, examples, modules)", "home start first screen project projects create new open rename duplicate delete backup restore version example module install import zip settings")}, guides=['accueil'])

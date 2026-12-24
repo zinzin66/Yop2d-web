@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}**: خالی بگذار، YopD خودش انجام می‌دهد. اگر پرش می‌کنی، کلمه‌هایی با حروف لاتین و بدون فاصله بنویس که با نقطه جدا شده‌اند: `myname.mygame`.",
   "**{N:Exporter le jeu en APK (Android)}**: فایلی برای نصب روی گوشی یا تبلت اندروید.",
   "**{N:Exporter le jeu web (un fichier HTML)}**: صفحه‌ای که در مرورگر باز می‌شود، روی رایانه یا گوشی.",
+  "**{N:Exporter le jeu pour Windows (.exe)}**: بازی برای Windows، فقط در نسخهٔ رایانهٔ YopD. [YopD روی رایانه](guide:pc) را بخوانید.",
  ]),
  ('tip', "برای به‌روز کردن بازی‌ای که نصب شده، همان نام و همان شناسه را نگه دار و آن را از همان نصب YopD برون‌بری کن."),
 

@@ -1,0 +1,72 @@
+"""Guide « YopD sur PC » (YopD), langue : en. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopD on PC (Windows): install it, export an .exe"
+MENU = "YopD on PC"
+SOUS_TITRE = "Guide · Windows version"
+DESCRIPTION = "YopD also exists for PCs running Windows 10 and 11: install the PC version, move a project from tablet to PC, and export your game as an .exe."
+DEPUIS = "ℹ️ For YopD on Windows, from Windows test build 6."
+PIED = "YopD · YopD on PC"
+BLOCS = [
+ ('h2', "What it is for", 'but'),
+ ('p', "It is the same YopD as on Android, with a mouse and a big screen. You can start a game on your tablet and carry on with it on your PC. The PC version can also make a game for Windows, in a single **.exe** file."),
+ ('att', "This is a test version. Keep a copy of your projects, and tell us what goes wrong on [Discord](https://discord.gg/nHqCcqHZNQ)."),
+
+ ('h2', "Install YopD", 'installer'),
+ ('ol', [
+  "Check your PC: it needs Windows 10 or 11, 64-bit.",
+  "Download the zip file of the Windows version from [Discord](https://discord.gg/nHqCcqHZNQ).",
+  "Right-click the zip, then “Extract All”. Do not start YopD from inside the zip.",
+  "Open the `YopD` folder, then double-click `YopD.exe`.",
+ ]),
+ ('tip', "Leave `YopD.pak` next to `YopD.exe`: YopD needs it to start."),
+
+ ('h2', "Mouse and keyboard", 'souris'),
+ ('ul', [
+  "**The wheel**: zoom, in the scene and on the nodes page.",
+  "**The right or middle button, held down**: move the view of the scene.",
+  "**The F11 key**: enter or leave full screen.",
+  "**Importing an image or a sound**: the usual Windows dialog opens so you can choose the file.",
+ ]),
+
+ ('h2', "From tablet to PC", 'passer'),
+ ('p', "A project moves from one device to another in a zip file."),
+ ('ol', [
+  "On the tablet: **{N:Projet}** → **{N:Partager le projet (zip)...}** → **{N:Exporter le projet (zip)}**.",
+  "Copy the zip file to the PC (USB cable, USB stick, email…).",
+  "On the PC: on the home screen, choose **{N:Importer (zip)...}**.",
+ ]),
+ ('tip', "From PC to tablet, it works the same way. The imported project is a copy: work on one device at a time."),
+
+ ('h2', "Publish the game from the PC", 'publier'),
+ ('p', "Open **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
+ ('ul', [
+  "**{N:Exporter le jeu pour Windows (.exe)}**: a game for Windows PCs. This button only exists in the PC version.",
+  "**{N:Exporter le jeu web (un fichier HTML)}**: a page that opens in a browser.",
+  "**{N:Exporter le jeu en APK (Android)}**: not possible on PC yet. Move your project to an Android device and export the APK there.",
+ ]),
+
+ ('h2', "The game as an .exe", 'exe'),
+ ('ul', [
+  "**A single file**, about 40 MB. Give it as it is: the player does not need YopD.",
+  "**Full screen**: the game starts in full screen. F11 switches mode. Esc leaves full screen, then closes the game.",
+  "**The icon**: add an image named `icon` to your project. Otherwise, the game uses the YopD icon.",
+  "**The Windows warning**: the player may see “Windows protected your PC”, because the file is not signed. Let them know.",
+  "**A new version**: keep the same game name, and players will find their saved games again.",
+ ]),
+
+ ('h2', "Not possible on PC yet", 'limites'),
+ ('ul', [
+  "**Making an APK**: you need an Android device.",
+  "**Playing videos**: for now they only work on Android and in the web game.",
+  "**Writing a script inside YopD**: it opens in Windows Notepad.",
+ ]),
+
+ ('h2', "If it does not work", 'souci'),
+ ('ul', [
+  "**“Windows protected your PC”**: the test version is not signed. If your file really comes from our Discord, choose “More info”, then “Run anyway”.",
+  "**YopD does not start**: check that the zip has been extracted and that `YopD.pak` is next to `YopD.exe`.",
+  "**It is slow, or something is wrong**: send us the `DIAGNOSTIC.txt` file, next to `YopD.exe`, on [Discord](https://discord.gg/nHqCcqHZNQ). There is nothing personal in it.",
+ ]),
+
+ ('h2', "Going further", 'plus'),
+ ('p', "For the game screen and the other exports, read [Project menu](guide:projet). To manage your projects, read [The home screen](guide:accueil)."),
+]

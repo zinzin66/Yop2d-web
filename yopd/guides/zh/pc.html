@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电脑版 YopD（Windows）：安装与导出 .exe | YopD</title>
+<meta name="description" content="YopD 也有适用于 Windows 10 和 11 的电脑版：安装电脑版，把项目从平板转到电脑，并把游戏导出为 .exe。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/pc.html">
+<meta property="og:title" content="电脑版 YopD（Windows）：安装与导出 .exe | YopD">
+<meta property="og:description" content="YopD 也有适用于 Windows 10 和 11 的电脑版：安装电脑版，把项目从平板转到电脑，并把游戏导出为 .exe。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pc.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/pc.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/pc.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/pc.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/pc.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/pc.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/pc.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/pc.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/pc.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/pc.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/pc.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/pc.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/pc.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/pc.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="accueil.html">主页</a>
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html">用脚本创建节点</a>
+<a href="novel.html">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="musique.html">音乐</a>
+<a href="langue.html">选择语言</a>
+<a href="particules.html">粒子特效</a>
+<a href="animation.html">动画</a>
+<a href="texte.html">文本</a>
+<a href="titres.html">标题</a>
+<a href="retouche.html">修图</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">对象设置</a>
+<a href="comportement.html">行为</a>
+<a href="variables.html">变量</a>
+<a href="scene.html">场景设置</a>
+<a href="interface.html">按钮和界面</a>
+<a href="projet.html">项目菜单</a>
+<a href="pc.html" class="ici" aria-current="page">电脑版 YopD</a>
+</div></details>
+<a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>电脑版 YopD（Windows）：安装与导出 .exe</h1>
+<p>教程 · Windows 版</p>
+<p class="langues" dir="ltr"><a href="../pc.html" hreflang="fr">Français</a> · <a href="../en/pc.html" hreflang="en">English</a> · <a href="../es/pc.html" hreflang="es">Español</a> · <a href="../de/pc.html" hreflang="de">Deutsch</a> · <a href="../it/pc.html" hreflang="it">Italiano</a> · <a href="../pt/pc.html" hreflang="pt">Português</a> · <a href="../ru/pc.html" hreflang="ru">Русский</a> · <a href="../id/pc.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/pc.html" hreflang="tr">Türkçe</a> · <strong>中文</strong> · <a href="../ja/pc.html" hreflang="ja">日本語</a> · <a href="../ar/pc.html" hreflang="ar">العربية</a> · <a href="../fa/pc.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 Windows 上的 YopD，从 Windows 测试版 6 开始。</p>
+<h2 id="but">有什么用</h2>
+<p>它和 Android 上的 YopD 一样，只是可以用鼠标和大屏幕。你可以在平板上开始做游戏，再到电脑上继续。电脑版还能制作 Windows 游戏，只有一个 <strong>.exe</strong> 文件。</p>
+<p class="tip attention">⚠️ 这是测试版。请保留项目的副本，遇到问题请在 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 告诉我们。</p>
+<h2 id="installer">安装 YopD</h2>
+<div class="method"><ol><li>检查你的电脑：需要 64 位的 Windows 10 或 11。</li><li>在 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 下载 Windows 版的 zip 文件。</li><li>右键点击 zip，然后选择“全部解压缩”。不要直接在 zip 里启动 YopD。</li><li>打开 <code>YopD</code> 文件夹，双击 <code>YopD.exe</code>。</li></ol></div>
+<p class="tip">💡 让 <code>YopD.pak</code> 留在 <code>YopD.exe</code> 旁边：YopD 启动时需要它。</p>
+<h2 id="souris">鼠标和键盘</h2>
+<div class="method"><ul><li><strong>滚轮</strong>：缩放，在场景和节点页面都可以用。</li><li><strong>按住右键或中键</strong>：移动场景的视图。</li><li><strong>F11 键</strong>：进入或退出全屏。</li><li><strong>导入图片或声音</strong>：会打开 Windows 常用的窗口来选择文件。</li></ul></div>
+<h2 id="passer">从平板到电脑</h2>
+<p>项目通过 zip 文件从一台设备转到另一台。</p>
+<div class="method"><ol><li>在平板上：<strong>项目</strong> → <strong>分享项目（zip）...</strong> → <strong>导出项目（zip）</strong>。</li><li>把 zip 文件复制到电脑（USB 线、U 盘、邮件……）。</li><li>在电脑上：在主页选择 <strong>导入（zip）...</strong>。</li></ol></div>
+<p class="tip">💡 从电脑到平板也一样。导入的项目是一个副本：同一时间只在一台设备上修改。</p>
+<h2 id="publier">在电脑上发布游戏</h2>
+<p>打开 <strong>项目</strong> → <strong>发布游戏（APK、网页）...</strong>。</p>
+<div class="method"><ul><li><strong>导出 Windows 游戏（.exe）</strong>：适用于 Windows 电脑的游戏。这个按钮只有电脑版才有。</li><li><strong>导出网页游戏（一个 HTML 文件）</strong>：可以在浏览器中打开的网页。</li><li><strong>将游戏导出为 APK（Android）</strong>：电脑版暂时还不行。请把项目转到 Android 设备，在那里导出 APK。</li></ul></div>
+<h2 id="exe">.exe 游戏</h2>
+<div class="method"><ul><li><strong>只有一个文件</strong>，约 40 MB。直接交给玩家即可，玩家不需要 YopD。</li><li><strong>全屏</strong>：游戏以全屏启动。F11 切换模式。Esc 先退出全屏，再关闭游戏。</li><li><strong>图标</strong>：在项目中添加一张名为 <code>icon</code> 的图片。否则游戏使用 YopD 的图标。</li><li><strong>Windows 的警告</strong>：玩家可能会看到“Windows 已保护你的电脑”，因为文件没有签名。请提前告诉玩家。</li><li><strong>新版本</strong>：保持相同的游戏名称，玩家就能找回自己的存档。</li></ul></div>
+<h2 id="limites">电脑版暂时还不能做的事</h2>
+<div class="method"><ul><li><strong>制作 APK</strong>：需要 Android 设备。</li><li><strong>播放视频</strong>：目前只能在 Android 和网页游戏中播放。</li><li><strong>在 YopD 里写脚本</strong>：脚本会在 Windows 记事本中打开。</li></ul></div>
+<h2 id="souci">如果不能用</h2>
+<div class="method"><ul><li><strong>“Windows 已保护你的电脑”</strong>：测试版没有签名。如果文件确实来自我们的 Discord，请选择“更多信息”，然后选择“仍要运行”。</li><li><strong>YopD 无法启动</strong>：检查 zip 是否已解压，以及 <code>YopD.pak</code> 是否在 <code>YopD.exe</code> 旁边。</li><li><strong>运行很慢，或者有问题</strong>：把 <code>YopD.exe</code> 旁边的 <code>DIAGNOSTIC.txt</code> 文件通过 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 发给我们。里面没有任何个人信息。</li></ul></div>
+<h2 id="plus">了解更多</h2>
+<p>关于游戏屏幕和其他导出方式，请看<a href="projet.html">项目菜单</a>。关于管理项目，请看<a href="accueil.html">主页</a>。</p>
+</main>
+<footer>YopD · 电脑版 YopD</footer>
+</body>
+</html>
