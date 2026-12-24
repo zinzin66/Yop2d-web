@@ -135,7 +135,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   344 000 : plantage « Cannot allocate descriptor sets » sur un Galaxy A25 à l'ouverture, jauge à 87 % ; en qualité Bas ça marchait).
   04/12/2026 (nuit) : Grand Prix version 2 (`essai_min` 323) : écran « Choisis ta voiture » (Changer le modèle (3D)), rivales sur « Suivre un
   parcours (3D) » ; Next : « Appeler un événement » passe du HUD à la scène (et l'inverse).
-- `yopd/` : **PROJETS EN LIGNE DE YOPD** (09/12/2026, nouveau moteur sur Urho3D, dépôt privé `zinzin66/yopd`) : `projets.json` (id, fichier,
+- `yopd/` : **PROJETS EN LIGNE DE YOPD** (09/12/2026, nouveau moteur, dépôt privé `zinzin66/yopd`) : `projets.json` (id, fichier,
   nom / theme / description par langue, essai_min) + `<id>-<version>.zip` (projet exporté de YopD), lus par l'onglet « En ligne » de l'accueil
   de YopD. Mode d'emploi : `yopd/LISEZMOI.md`. Décision de l'utilisateur : tout ce qu'on fabrique pour YopD peut aller dans ce dépôt public.
   Premier projet : boule_penche (pencher l'appareil).
@@ -230,7 +230,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   6 x 6, 8 x 8, 10 x 10, étoiles, records gardés, Undo ; UNIQUEMENT des nœuds ; textes du jeu EN ANGLAIS par décision de l'utilisateur, donc pas de
   `textes.json`). Sources (dessins, sons et musique calculés, générateur) : `outils/jeu_color_yopd/` (LISEZMOI.md dedans), à ranger dans le dépôt yopd.
   Textes de projets.json en 13 langues traduits par Claude, PAS RELUS. MANQUE TROUVÉ DANS YOPD : le hasard repart toujours du même point à l'ouverture
-  (`SetRandomSeed(1)` d'Urho3D, jamais changé) : les tirages sont les mêmes à chaque lancement ; contourné ici avec « Temps de jeu », à corriger dans YopD.
+  (départ du hasard jamais changé) : les tirages sont les mêmes à chaque lancement ; contourné ici avec « Temps de jeu », à corriger dans YopD.
   23/12/2026 : 60 projets : + « Essai animation » (essai_animation, demo, essai_min 245 ; le 245 n'a pas existé, le 246 convient). Fabriqué par `outils_essai/essai_animation/` de YopD (pingouin CC0 de packs/cartoon) ; 13 langues (Claude, PAS RELUES).
   23/12/2026 : MODULES DE YOPD (essai 240) : `yopd/modules.json` + `yopd/module_<id>.png` = la liste de l'onglet « Modules » de YopD (Bruitages, Effets
   spéciaux, Emojis), fabriqués par `python3 outils/generer_modules_yopd.py` à partir de `packs/` (13 langues ; relancé par le robot des packs). NE PAS
