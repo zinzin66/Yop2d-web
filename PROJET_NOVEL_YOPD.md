@@ -1,6 +1,6 @@
 # Projet : mode « Novel » de YopD (histoires à choix, façon visual novel)
 
-Idée discutée le 11/12/2026 avec l'utilisateur. **COMMENCÉ le 12/12/2026** dans YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`,
+Idée discutée le 11/12/2026 avec l'utilisateur. **COMMENCÉ le 12/12/2026** dans YopD (dépôt privé `zinzin66/yopd`,
 branche `yopd`). **MORCEAU 1 (le lecteur d'histoire) FAIT le 12/12/2026** : dans l'essai 153, essayé sur tablette par l'utilisateur
 (« ça marche bien » ; une phrase qui dépassait de la bulle : corrigé). **MORCEAU 2 (l'image en grand) FAIT le 12/12/2026**, sans APK :
 dans l'essai 154, essayé sur tablette par l'utilisateur (« ça s'est bien passé, on dirait que tout va bien » ; une remarque : deux
@@ -525,7 +525,7 @@ L'utilisateur : « Continue avec les effets et transitions ».
 ## inkcpp (outil repéré par l'utilisateur, 11/12/2026)
 
 Lu sur la page GitHub du projet (le site jbenda.github.io ne s'ouvrait pas depuis la session) :
-- C'est un **lecteur d'histoires « ink »** écrit en C++ (comme Urho3D, donc il peut s'intégrer à YopD).
+- C'est un **lecteur d'histoires « ink »** écrit en C++ (donc il peut s'intégrer à YopD).
   **ink** = langage d'écriture d'histoires à choix créé par le studio inkle (utilisé dans 80 Days, Heaven's Vault).
 - Licence : **MIT** (libre, on peut l'utiliser dans un logiciel fermé et gratuit ; il faut garder sa mention de licence
   dans l'appli, par exemple dans « À propos »). Ce n'est pas du CC0. À relire dans LICENSE.txt avant de l'utiliser.

@@ -7,7 +7,7 @@ le moment venu. La liste de sortie de Yop2D Next (prévue sur la même fiche Goo
 
 - Le Yop2D actuel (sur Google Play) a surtout des problèmes de **mémoire**, en général sur des **appareils d'entrée de gamme**
   (message de Google « trop de plantages » en novembre 2026). Même Next a planté sur un Galaxy A25 (Grand Prix en 3D).
-- YopD (moteur sur Urho3D, dépôt privé `zinzin66/yopd`) est **plus léger** : il devrait mieux marcher sur ces appareils.
+- YopD (dépôt privé `zinzin66/yopd`) est **plus léger** : il devrait mieux marcher sur ces appareils.
 - Le public de Yop2D (enfants, écoles, tablettes pas chères) a souvent ce genre d'appareil. Une appli stable est aussi mieux
   placée dans les recherches de Google Play.
 
