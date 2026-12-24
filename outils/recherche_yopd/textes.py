@@ -34,7 +34,7 @@ TEXTES = {
 MOTS_VIDES = {
     'fr': "je j veux voudrais voudrai peux peut on comment faire fait fais mettre met avoir avec sans dans sur sous un une des de du d le la les l ce cet cette ces mon ma mes "
           "son sa ses notre nos leur au aux a à et ou où en y qui que qu quoi pour par est sont être il elle ils elles se s ne n pas plus très jeu jeux yopd moteur "
-          "quand lorsque comme chose quelque autre moi créer ajouter utiliser besoin aide objet objets",
+          "quand lorsque comme chose quelque autre moi créer ajouter utiliser besoin aide objet objets inspecteur me te",
     'en': "i want would like to can could how do does make making made have get with without in on under a an the this that these those my its his her their our at and or of "
-          "for by is are be it he she they not when while as thing something some other me game games yopd engine create add use using need help please object objects",
+          "for by is are be it he she they not when while as thing something some other me game games yopd engine create add use using need help please object objects inspector",
 }

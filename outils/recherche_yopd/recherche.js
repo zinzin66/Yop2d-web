@@ -49,15 +49,15 @@ function pareil(a, b) { // de 0 (rien à voir) à 1 (le même mot)
   if (p === a.length && p >= 3) return 0.6;               // mot pas fini d'écrire
   return l >= 5 && uneFaute(a, b) ? 0.6 : 0;
 }
-D.idees.forEach(i => { i.mt = mots(i.t).filter(m => !vides.has(m)); i.mm = uniques(mots(i.m)); });
-const PNOM = D.projets.map(p => mots(p.n));
+[...D.idees, ...D.reglages].forEach(i => { i.mt = mots(i.t).filter(m => !vides.has(m)); i.mm = uniques(mots(i.m)); });
+const VERBES = new Set(coupe(T.verbes || '')), PNOM = D.projets.map(p => mots(p.n));
 
-function chercherIdees(liste) {
-  const notes = D.idees.map(i => liste.map(m => Math.max(0, ...i.mt.map(x => pareil(m, x) * 1.2), ...i.mm.map(x => pareil(m, x)))));
+function noter(base, liste, mini = 0) { // base = les idées ou les réglages ; mini : en dessous, deux mots ne se ressemblent pas assez
+  const notes = base.map(i => liste.map(m => { const v = Math.max(0, ...i.mt.map(x => pareil(m, x) * 1.2), ...i.mm.map(x => pareil(m, x))); return v < mini ? 0 : v; }));
   // un mot rare (« exploser ») compte plus qu'un mot qu'on trouve partout (« ennemi »)
-  const poids = liste.map((m, k) => { const n = notes.filter(v => v[k] >= 0.6).length; return n ? Math.log(1 + D.idees.length / n) : 2.5; });
+  const poids = liste.map((m, k) => { const n = notes.filter(v => v[k] >= 0.6).length; return n ? Math.log(1 + base.length / n) : 2.5; });
   const total = poids.reduce((a, b) => a + b, 0);
-  return D.idees.map((i, r) => {
+  return base.map((i, r) => {
     const v = notes[r];
     return { i, note: v.reduce((a, x, k) => a + x * poids[k], 0), part: v.reduce((a, x, k) => a + (x ? poids[k] : 0), 0) / total };
   }).filter(x => x.note > 0).sort((a, b) => b.note - a.note);
@@ -69,10 +69,15 @@ function el(nom, attrs, ...enfants) {
   e.append(...enfants.filter(x => x !== null));
   return e;
 }
+const gras = s => s.split('**').map((x, k) => k % 2 ? el('strong', {}, x) : x); // **nom d'un bouton**
+function fiche(r) {
+  return el('div', { class: 'reglage' }, el('b', {}, r.t), el('p', { class: 'chemin' }, '📍 ', ...gras(r.l.join(' → '))), el('p', {}, ...gras(r.x)),
+    r.s ? el('p', { class: 'bas' }, '⚠️ ' + T.seulement + ' ', ...gras(r.s)) : null, r.d ? el('p', { class: 'bas' }, r.d) : null);
+}
 const discord = () => el('a', { href: D.discord }, 'Discord');
 
 // strict : seulement le nœud touché, pas les autres exemples de ses idées
-function montrer({ titre, message, idees, noeud = -1, strict, projets, suite }) {
+function montrer({ titre, message, idees, noeud = -1, strict, projets, suite, reglages = [], apres }) {
   const ex = new Map(), guides = [], principaux = [], aussi = [], comps = [], objets = [], outils = [];
   if (noeud >= 0) {
     principaux.push(noeud);
@@ -90,10 +95,14 @@ function montrer({ titre, message, idees, noeud = -1, strict, projets, suite }) 
   if (titre) res.append(el('p', { class: 'pour' }, titre));
   if (message) res.append(el('p', { class: 'tip' }, message, ' ', discord(), '.'));
 
+  const fiches = () => reglages.length && res.append(el('h2', {}, '⚙️ ' + T.reglage), ...reglages.map(fiche));
+  if (!apres) fiches();
+  if (!idees.length && noeud < 0 && !(projets || []).length) return; // la réponse est seulement un réglage
   res.append(el('h2', {}, '📘 ' + T.tutos));
   uniques(guides).forEach(g => { const [t, a, s] = D.guides[g]; res.append(el('a', { class: 'tuto', href: a }, s || t, s ? el('small', {}, t) : null)); });
   if (!guides.length) res.append(el('p', { class: 'note' }, T.pas_tuto));
 
+  if (apres) fiches();
   res.append(el('h2', {}, '🎮 ' + T.exemples));
   if (ex.size) {
     res.append(el('p', { class: 'note' }, T.ouvrir));
@@ -121,38 +130,43 @@ function montrer({ titre, message, idees, noeud = -1, strict, projets, suite }) 
 }
 const voisines = (deja, plus) => uniques([...plus, ...D.idees.filter(i => i.h === deja[0].h)]).filter(i => !deja.includes(i)).slice(0, 5);
 
-function montrerNoeud(noeud) {
+function montrerNoeud(noeud, reglages) {
   const idees = D.idees.filter(i => i.n.includes(noeud));
-  montrer({ titre: D.noeuds[noeud][0], idees, noeud, strict: true, suite: idees.length ? voisines([{ h: idees[0].h }], idees) : [] });
+  montrer({ titre: D.noeuds[noeud][0], idees, noeud, strict: true, reglages, suite: idees.length ? voisines([{ h: idees[0].h }], idees) : [] });
 }
 const trouverNoeud = nom => D.noeuds.findIndex(x => norme(x[0]) === norme(nom));
 
 function chercher(texte) {
   const liste = uniques(mots(texte).filter(m => !vides.has(m))), noeud = trouverNoeud(texte);
-  const trouve = liste.length ? chercherIdees(liste) : [];
-  if (noeud >= 0 && (liste.length !== 1 || !trouve.length)) return montrerNoeud(noeud);
+  let trouve = liste.length ? noter(D.idees, liste) : [];
+  // les réglages qui répondent à (presque) tous les mots ; les idées qui répondent moins bien qu'eux s'effacent
+  const precis = liste.filter(m => !VERBES.has(m)), r = precis.length ? noter(D.reglages, precis, 0.75).filter(x => x.part >= 0.7) : [], reglages = r.filter(x => x.note >= 0.8 * r[0].note && x.part >= r[0].part - 0.05).slice(0, 3).map(x => x.i);
+  if (noeud >= 0 && (liste.length !== 1 || !trouve.length)) return montrerNoeud(noeud, reglages);
+  if (r.length) trouve = trouve.filter(x => x.part >= r[0].part - 0.05);
   // un projet dont le nom contient tous les mots
   const projets = liste.length ? D.projets.map((p, k) => k).filter(k => liste.every(m => PNOM[k].some(x => pareil(m, x) >= 0.75))) : [];
-  if (!trouve.length && !projets.length) {
+  if (!trouve.length && !projets.length && !reglages.length) {
     res.replaceChildren(el('p', { class: 'pour' }, T.rien.replace('{q}', texte.trim())), el('p', {}, T.rien2 + ' ', discord(), '.'));
     return false;
   }
   // si aucune idée n'a tous les mots, on ne garde que la meilleure (les autres vont dans « Voir aussi »)
   const tout = trouve.length && trouve[0].part > 0.95;
-  const gardees = trouve.filter(x => x.note >= (tout ? 0.75 : 0.95) * trouve[0].note).slice(0, tout ? 3 : 2), sur = projets.length || noeud >= 0 || gardees[0].part >= 0.45;
+  const gardees = trouve.filter(x => x.note >= (tout ? 0.75 : 0.95) * trouve[0].note).slice(0, tout ? 3 : 2), sur = projets.length || noeud >= 0 || reglages.length || gardees[0].part >= 0.45;
   const idees = gardees.map(x => x.i), suite = trouve.slice(gardees.length, gardees.length + 4).filter(x => x.note > 0.35 * trouve[0].note).map(x => x.i);
-  montrer({ titre: idees.length && sur ? idees.map(i => i.i + ' ' + i.t).join(' · ') : '', message: sur ? '' : T.presque.replace('{q}', texte.trim()), idees, noeud, projets: projets.slice(0, 2),
+  montrer({ titre: idees.length && sur ? idees.map(i => i.i + ' ' + i.t).join(' · ') : '', message: sur ? '' : T.presque.replace('{q}', texte.trim()), idees, noeud, reglages, projets: projets.slice(0, 2),
+    apres: r.length && gardees.length && gardees[0].note > r[0].note,
     suite: idees.length ? voisines(idees, suite) : [] });
 }
 
-function afficher() { // ce que dit l'adresse : ?q=mots, ?i=idée ou ?n=nœud
-  const a = new URLSearchParams(location.search), i = D.idees.find(x => x.id === a.get('i')), noeud = a.get('n') ? trouverNoeud(a.get('n')) : -1,
-    texte = i ? i.t : noeud >= 0 ? D.noeuds[noeud][0] : a.get('q') || '';
-  if (q.value !== texte && document.activeElement !== q || i || noeud >= 0) q.value = texte;
+function afficher() { // ce que dit l'adresse : ?q=mots, ?i=idée, ?r=réglage ou ?n=nœud
+  const a = new URLSearchParams(location.search), i = D.idees.find(x => x.id === a.get('i')), r = D.reglages.find(x => x.id === a.get('r')), noeud = a.get('n') ? trouverNoeud(a.get('n')) : -1,
+    texte = i ? i.t : r ? r.t : noeud >= 0 ? D.noeuds[noeud][0] : a.get('q') || '';
+  if (q.value !== texte && document.activeElement !== q || i || r || noeud >= 0) q.value = texte;
   $('x').hidden = !texte;
-  res.hidden = !mots(texte).some(m => !vides.has(m)) && noeud < 0 && trouverNoeud(texte) < 0 && !i; // rien, ou seulement « je veux faire un jeu »
+  res.hidden = !mots(texte).some(m => !vides.has(m)) && noeud < 0 && trouverNoeud(texte) < 0 && !i && !r; // rien, ou seulement « je veux faire un jeu »
   choix.hidden = !res.hidden;
   if (i) montrer({ titre: i.i + ' ' + i.t, idees: [i], suite: voisines([i], []) });
+  else if (r) montrer({ titre: '', idees: [], reglages: [r] });
   else if (noeud >= 0) montrerNoeud(noeud);
   else if (!res.hidden && chercher(texte) === false) choix.hidden = false;
 }
@@ -167,8 +181,8 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); }); // le 
 $('x').addEventListener('click', () => { history.pushState(null, '', location.pathname); q.value = ''; afficher(); q.focus(); });
 addEventListener('popstate', () => { q.blur(); q.value = ''; afficher(); });
 choix.addEventListener('click', e => {
-  const lien = e.target.closest('a[data-i]'), b = e.target.closest('button[data-t]');
-  if (lien) { e.preventDefault(); aller({ i: lien.dataset.i }); }
+  const lien = e.target.closest('a[data-i], a[data-r]'), b = e.target.closest('button[data-t]');
+  if (lien) { e.preventDefault(); aller(lien.dataset.r ? { r: lien.dataset.r } : { i: lien.dataset.i }); }
   if (b) {
     choix.querySelectorAll('.puces button').forEach(x => x.classList.toggle('on', x === b));
     choix.querySelectorAll('.idees > *').forEach(x => x.hidden = b.dataset.t && x.dataset.t !== b.dataset.t);
