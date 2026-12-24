@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os ajustes de um objeto no YopD | YopD</title>
+<meta name="description" content="A janela “Ajustes” do YopD, em 2D e em 3D: mudar o lugar, o tamanho, a imagem, a cor e a opacidade de um objeto, seu material, e dar a ele um som de motor.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/objet.html">
+<meta property="og:title" content="Os ajustes de um objeto no YopD | YopD">
+<meta property="og:description" content="A janela “Ajustes” do YopD, em 2D e em 3D: mudar o lugar, o tamanho, a imagem, a cor e a opacidade de um objeto, seu material, e dar a ele um som de motor.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/objet.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/objet.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/objet.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/objet.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/objet.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/objet.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/objet.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/objet.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/objet.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/objet.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/objet.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/objet.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../pt/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ajuda ▾</summary><div class="liste">
+<a href="accueil.html">A tela inicial</a>
+<a href="scripts.html">Os scripts no YopD</a>
+<a href="noeud-script.html">Criar um nó com um script</a>
+<a href="novel.html">O modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="musique.html">Música</a>
+<a href="langue.html">Escolher o idioma</a>
+<a href="particules.html">Efeitos de partículas</a>
+<a href="animation.html">Animação</a>
+<a href="texte.html">Texto</a>
+<a href="titres.html">Títulos</a>
+<a href="retouche.html">Retoque</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html" class="ici" aria-current="page">Ajustes de um objeto</a>
+<a href="comportement.html">Comportamento</a>
+<a href="variables.html">Variáveis</a>
+<a href="scene.html">Ajustes da cena</a>
+</div></details>
+<a class="chercher" href="../../pt/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../pt/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Os ajustes de um objeto no YopD</h1>
+<p>Guia · com capturas</p>
+<p class="langues" dir="ltr"><a href="../objet.html" hreflang="fr">Français</a> · <a href="../en/objet.html" hreflang="en">English</a> · <a href="../es/objet.html" hreflang="es">Español</a> · <a href="../de/objet.html" hreflang="de">Deutsch</a> · <a href="../it/objet.html" hreflang="it">Italiano</a> · <strong>Português</strong> · <a href="../ru/objet.html" hreflang="ru">Русский</a> · <a href="../id/objet.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/objet.html" hreflang="tr">Türkçe</a> · <a href="../zh/objet.html" hreflang="zh">中文</a> · <a href="../ja/objet.html" hreflang="ja">日本語</a> · <a href="../ar/objet.html" hreflang="ar">العربية</a> · <a href="../fa/objet.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para o YopD, a partir da versão de teste 254. As capturas estão em inglês.</p>
+<h2 id="but">Para que serve</h2>
+<p>Cada objeto da sua cena tem seus próprios ajustes: o nome, o lugar, o tamanho, a aparência, o jeito de se mover. Tudo está na janela <strong>Ajustes</strong>, à direita.</p>
+<h2 id="ouvrir">Abrir a janela</h2>
+<div class="method"><ol><li>Toque em um objeto na cena, ou no nome dele na lista <strong>Objetos da cena</strong> à esquerda.</li><li>Deslize o dedo na janela para ver o resto. Toque em um título amarelo para fechar ou abrir uma parte.</li></ol></div>
+<figure class="capture"><img src="../img/objet_1.jpg" alt="No alto, o nome do objeto. Embaixo, as partes Posição, Aparência, Comportamento e Variáveis" loading="lazy"><figcaption>No alto, o nome do objeto. Embaixo, as partes Posição, Aparência, Comportamento e Variáveis</figcaption></figure>
+<p class="tip">💡 Não há nada para confirmar: cada mudança aparece na hora na cena.</p>
+<h2 id="nom">O nome, a imagem e a etiqueta</h2>
+<div class="method"><ul><li><strong>O lápis</strong>: mudar o nome. Os nós que usam o objeto acompanham sozinhos.</li><li><strong>O quadro</strong>: escolher outra imagem, ou outro modelo em 3D. O objeto mantém o lugar, os ajustes e os nós.</li><li><strong>O pincel</strong> (em 2D): corrigir a imagem com a ferramenta <a href="retouche.html">Retoque</a>.</li><li><strong>Etiqueta</strong>: uma etiqueta para colocar objetos em um grupo, por exemplo “inimigo”. Um só nó pode então agir no grupo inteiro.</li></ul></div>
+<figure class="capture"><img src="../img/objet_3.jpg" alt="O quadro está aceso: toque em uma imagem da faixa, ela substitui a do objeto" loading="lazy"><figcaption>O quadro está aceso: toque em uma imagem da faixa, ela substitui a do objeto</figcaption></figure>
+<h2 id="place">Posição</h2>
+<div class="method"><ul><li><strong>Posição</strong>: onde fica o meio do objeto. X vai da esquerda para a direita, Y de baixo para cima.</li><li><strong>Largura, altura</strong>: o tamanho. Enquanto a pequena <strong>corrente</strong> está acesa, a imagem não se deforma. Apague-a para mudar um só número.</li><li><strong>Rotação (graus)</strong>: digite um ângulo, ou deslize o controle. 90 = um quarto de volta.</li><li><strong>Z</strong> (em 2D): quem passa na frente. O maior número é desenhado na frente; + e − mudam um passo.</li></ul></div>
+<p class="tip">💡 Mais rápido com o dedo: arraste o objeto para movê-lo, os quadrados para o tamanho, o círculo para girá-lo. As caixas servem para ser preciso.</p>
+<h2 id="apparence">Aparência</h2>
+<figure class="capture"><img src="../img/objet_2.jpg" alt="A parte Aparência de uma imagem, em 2D" loading="lazy"><figcaption>A parte Aparência de uma imagem, em 2D</figcaption></figure>
+<div class="method"><ul><li><strong>Visível</strong>: desmarque para esconder o objeto no começo do jogo. O nó <strong>Mostrar</strong> vai fazê-lo aparecer.</li><li><strong>Fixo no ecrã</strong> (em 2D): o objeto fica no lugar mesmo quando a câmera se move. Marque para uma pontuação ou um botão.</li><li><strong>Opacidade</strong>: 100 % = normal, 0 % = não dá mais para ver.</li><li><strong>Espelho</strong> e <strong>De cabeça para baixo</strong> (em 2D): virar a imagem.</li><li><strong>Animação em repouso</strong>: o que o objeto toca quando não faz nada, se ele tiver várias animações.</li><li><strong>Cor</strong>: tinge a imagem. Em branco, ela mantém suas cores de verdade.</li></ul></div>
+<h2 id="trois-d">Um objeto 3D</h2>
+<figure class="capture"><img src="../img/objet_4.jpg" alt="Uma forma 3D: ela tem largura, altura e profundidade" loading="lazy"><figcaption>Uma forma 3D: ela tem largura, altura e profundidade</figcaption></figure>
+<div class="method"><ul><li><strong>Posição</strong> tem as caixas X e Z. Para a altura, arraste a <strong>seta verde</strong> na cena.</li><li>Uma forma (cubo, bola...) tem três medidas. Um modelo tem <strong>Tamanho (%)</strong>: 200 = duas vezes maior.</li><li><strong>Faz sombra</strong>: desmarque nos objetos pequenos e numerosos, o jogo ficará mais fluido.</li></ul></div>
+<h2 id="matieres">Materiais (em 3D)</h2>
+<p>Toque na <strong>bola brilhante</strong>, ao lado do quadro. À esquerda você vê o objeto: gire-o com o dedo e experimente de dia ou de noite.</p>
+<figure class="capture"><img src="../img/objet_5.jpg" alt="Os materiais de um cubo" loading="lazy"><figcaption>Os materiais de um cubo</figcaption></figure>
+<div class="method"><ul><li><strong>Estilo pronto</strong>: cromo, ouro, vidro, borracha... É o jeito mais rápido de começar.</li><li><strong>Brilho</strong> e <strong>Metal</strong>: de fosco a espelho.</li><li><strong>Luz própria</strong>: o objeto brilha até no escuro. <strong>Transparência</strong>: dá para ver através dele.</li><li><strong>Forma simples</strong>, para uma forma, ou <strong>Como no ficheiro</strong>, para um modelo: deixar tudo como antes.</li></ul></div>
+<p class="tip">💡 Em uma forma, o material muda só este objeto. Em um modelo, muda todos os objetos feitos com esse modelo.</p>
+<h2 id="moteur">Motor, poeira e marcas de pneus</h2>
+<p>Na parte <strong>Comportamento</strong>, toque em <strong>Som do motor...</strong> e escolha um motor: carro, caminhão, moto, kart... Aparecem outros ajustes. <strong>▶ Ouvir</strong> e <strong>Acelerar</strong> deixam você ouvir na hora.</p>
+<figure class="capture"><img src="../img/objet_6.jpg" alt="A janela do motor: o som segue a velocidade do objeto durante o jogo" loading="lazy"><figcaption>A janela do motor: o som segue a velocidade do objeto durante o jogo</figcaption></figure>
+<p>Em 3D, <strong>Poeira e marcas...</strong> coloca terra, fumaça ou neve sob as rodas, e marcas no chão. <strong>Fazer derrapar</strong> mostra o resultado sem iniciar o jogo.</p>
+<figure class="capture"><img src="../img/objet_7.jpg" alt="A escolha da poeira" loading="lazy"><figcaption>A escolha da poeira</figcaption></figure>
+<p>Os outros ajustes desta parte estão no guia <a href="comportement.html">Comportamento</a>.</p>
+<h2 id="souci">Se não funcionar</h2>
+<div class="method"><ul><li><strong>O objeto está invisível</strong>: veja se <strong>Visível</strong> está marcado, e depois se <strong>Opacidade</strong> não está em 0 %.</li><li><strong>O objeto está escondido por outro</strong>: em 2D, dê a ele um <strong>Z</strong> maior.</li><li><strong>A imagem está deformada</strong>: acenda a corrente antes de mudar o tamanho.</li><li><strong>A cor não é a certa</strong>: uma imagem é tingida. Escolha o branco para recuperar as cores dela.</li><li><strong>O ângulo não muda durante o jogo</strong>: é o ângulo inicial. Para fazer o objeto girar, use o nó <strong>Girar</strong>.</li></ul></div>
+<h2 id="plus">Para ir mais longe</h2>
+<p>Para dar uma vida ou pontos a um objeto, leia <a href="variables.html">As variáveis</a>. Para ajustar a cena inteira, leia <a href="scene.html">Os ajustes da cena</a>.</p>
+</main>
+<footer>YopD · Ajustes de um objeto</footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD&#x27;de bir nesnenin ayarları | YopD</title>
+<meta name="description" content="YopD&#x27;nin “Ayarlar” penceresi, 2D ve 3D&#x27;de: bir nesnenin yerini, boyutunu, resmini, rengini, opaklığını ve malzemesini değiştir, ona motor sesi ver.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/objet.html">
+<meta property="og:title" content="YopD&#x27;de bir nesnenin ayarları | YopD">
+<meta property="og:description" content="YopD&#x27;nin “Ayarlar” penceresi, 2D ve 3D&#x27;de: bir nesnenin yerini, boyutunu, resmini, rengini, opaklığını ve malzemesini değiştir, ona motor sesi ver.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/objet.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/objet.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/objet.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/objet.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/objet.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/objet.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/objet.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/objet.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/objet.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/objet.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/objet.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/objet.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="accueil.html">Açılış ekranı</a>
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html">Animasyon</a>
+<a href="texte.html">Metin</a>
+<a href="titres.html">Başlıklar</a>
+<a href="retouche.html">Rötuş</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html" class="ici" aria-current="page">Nesne ayarları</a>
+<a href="comportement.html">Davranış</a>
+<a href="variables.html">Değişkenler</a>
+<a href="scene.html">Sahne ayarları</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD&#x27;de bir nesnenin ayarları</h1>
+<p>Rehber · ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../objet.html" hreflang="fr">Français</a> · <a href="../en/objet.html" hreflang="en">English</a> · <a href="../es/objet.html" hreflang="es">Español</a> · <a href="../de/objet.html" hreflang="de">Deutsch</a> · <a href="../it/objet.html" hreflang="it">Italiano</a> · <a href="../pt/objet.html" hreflang="pt">Português</a> · <a href="../ru/objet.html" hreflang="ru">Русский</a> · <a href="../id/objet.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/objet.html" hreflang="zh">中文</a> · <a href="../ja/objet.html" hreflang="ja">日本語</a> · <a href="../ar/objet.html" hreflang="ar">العربية</a> · <a href="../fa/objet.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir.</p>
+<h2 id="but">Ne işe yarar</h2>
+<p>Sahnendeki her nesnenin kendi ayarları vardır: adı, yeri, boyutu, görünümü, hareket biçimi. Hepsi sağdaki <strong>Ayarlar</strong> penceresindedir.</p>
+<h2 id="ouvrir">Pencereyi açmak</h2>
+<div class="method"><ol><li>Sahnede bir nesneye ya da soldaki <strong>Sahnenin nesneleri</strong> listesinde adına dokun.</li><li>Devamını görmek için parmağını pencerede kaydır. Bir bölümü kapatmak ya da açmak için sarı başlığa dokun.</li></ol></div>
+<figure class="capture"><img src="../img/objet_1.jpg" alt="Üstte nesnenin adı. Altında Yer, Görünüm, Davranış ve Değişkenler bölümleri" loading="lazy"><figcaption>Üstte nesnenin adı. Altında Yer, Görünüm, Davranış ve Değişkenler bölümleri</figcaption></figure>
+<p class="tip">💡 Onaylanacak bir şey yok: her değişiklik sahnede hemen görünür.</p>
+<h2 id="nom">Ad, resim ve etiket</h2>
+<div class="method"><ul><li><strong>Kalem</strong>: adını değiştirir. Nesneyi kullanan düğümler kendiliğinden uyum sağlar.</li><li><strong>Resim simgesi</strong>: başka bir resim, 3D'de başka bir model seçer. Nesne yerini, ayarlarını ve düğümlerini korur.</li><li><strong>Fırça</strong> (2D'de): resmi <a href="retouche.html">Rötuş</a> aracıyla düzeltir.</li><li><strong>Etiket</strong>: nesneleri bir grupta toplayan etiket, örneğin “düşman”. Böylece tek bir düğüm bütün grubu etkileyebilir.</li></ul></div>
+<figure class="capture"><img src="../img/objet_3.jpg" alt="Resim simgesi yanıyor: şeritteki bir resme dokun, nesnenin resminin yerine geçer" loading="lazy"><figcaption>Resim simgesi yanıyor: şeritteki bir resme dokun, nesnenin resminin yerine geçer</figcaption></figure>
+<h2 id="place">Yer</h2>
+<div class="method"><ul><li><strong>Konum</strong>: nesnenin ortasının yeri. X soldan sağa, Y aşağıdan yukarıya gider.</li><li><strong>Genişlik, yükseklik</strong>: boyut. Küçük <strong>zincir</strong> yanarken resim bozulmaz. Tek bir sayıyı değiştirmek için onu söndür.</li><li><strong>Döndürme (derece)</strong>: bir açı yaz ya da sürgüyü kaydır. 90 = çeyrek dönüş.</li><li><strong>Z</strong> (2D'de): kim önde. En büyük sayı önde çizilir; + ve − onu bir adım değiştirir.</li></ul></div>
+<p class="tip">💡 Parmakla daha hızlı: taşımak için nesneyi, boyut için kareleri, döndürmek için yuvarlağı sürükle. Kutular kesin değerler içindir.</p>
+<h2 id="apparence">Görünüm</h2>
+<figure class="capture"><img src="../img/objet_2.jpg" alt="2D&#x27;de bir resmin Görünüm bölümü" loading="lazy"><figcaption>2D'de bir resmin Görünüm bölümü</figcaption></figure>
+<div class="method"><ul><li><strong>Görünür</strong>: oyunun başında nesneyi gizlemek için işareti kaldır. <strong>Göster</strong> düğümü onu gösterir.</li><li><strong>Ekrana sabit</strong> (2D'de): kamera hareket etse bile nesne yerinde kalır. Skor ya da düğme için işaretle.</li><li><strong>Opaklık</strong>: 100 % = normal, 0 % = artık görünmez.</li><li><strong>Ayna</strong> ve <strong>Baş aşağı</strong> (2D'de): resmi ters çevirir.</li><li><strong>Bekleme animasyonu</strong>: birkaç animasyonu varsa, nesnenin hiçbir şey yapmazken oynattığı animasyon.</li><li><strong>Renk</strong>: resmi boyar. Beyazda resim gerçek renklerini korur.</li></ul></div>
+<h2 id="trois-d">Bir 3D nesne</h2>
+<figure class="capture"><img src="../img/objet_4.jpg" alt="Bir 3D şekil: genişliği, yüksekliği ve derinliği vardır" loading="lazy"><figcaption>Bir 3D şekil: genişliği, yüksekliği ve derinliği vardır</figcaption></figure>
+<div class="method"><ul><li><strong>Konum</strong> bölümünde X ve Z kutuları vardır. Yükseklik için sahnedeki <strong>yeşil oku</strong> sürükle.</li><li>Bir şeklin (küp, top...) üç ölçüsü vardır. Bir modelde ise <strong>Boyut (%)</strong> bulunur: 200 = iki kat büyük.</li><li><strong>Gölge yapar</strong>: çok sayıdaki küçük nesnelerde işareti kaldır, oyun daha akıcı olur.</li></ul></div>
+<h2 id="matieres">Malzemeler (3D'de)</h2>
+<p>Resim simgesinin yanındaki <strong>parlak topa</strong> dokun. Solda nesneyi görürsün: parmağınla döndür, gündüz ya da gece nasıl göründüğüne bak.</p>
+<figure class="capture"><img src="../img/objet_5.jpg" alt="Bir küpün malzemeleri" loading="lazy"><figcaption>Bir küpün malzemeleri</figcaption></figure>
+<div class="method"><ul><li><strong>Hazır stil</strong>: krom, altın, cam, kauçuk... Başlamanın en hızlı yolu budur.</li><li><strong>Parlaklık</strong> ve <strong>Metal</strong>: mattan aynaya kadar.</li><li><strong>Kendi ışığı</strong>: nesne karanlıkta bile parlar. <strong>Saydamlık</strong>: içinden görünür.</li><li>Şekil için <strong>Basit şekil</strong>, model için <strong>Dosyadaki gibi</strong>: her şeyi eski hâline getirir.</li></ul></div>
+<p class="tip">💡 Bir şekilde malzeme yalnızca bu nesneyi değiştirir. Bir modelde, o modelle yapılmış bütün nesneleri değiştirir.</p>
+<h2 id="moteur">Motor, toz ve lastik izleri</h2>
+<p><strong>Davranış</strong> bölümünde <strong>Motor sesi...</strong> düğmesine dokun, sonra bir motor seç: araba, kamyon, motosiklet, kart... Başka ayarlar da çıkar. <strong>▶ Dinle</strong> ve <strong>Hızlan</strong> sesi hemen dinletir.</p>
+<figure class="capture"><img src="../img/objet_6.jpg" alt="Motor penceresi: ses oyun sırasında nesnenin hızını izler" loading="lazy"><figcaption>Motor penceresi: ses oyun sırasında nesnenin hızını izler</figcaption></figure>
+<p>3D'de <strong>Toz ve izler...</strong> tekerleklerin altına toprak, duman ya da kar, yere de izler ekler. <strong>Kaydır</strong> oyunu başlatmadan sonucu gösterir.</p>
+<figure class="capture"><img src="../img/objet_7.jpg" alt="Toz seçimi" loading="lazy"><figcaption>Toz seçimi</figcaption></figure>
+<p>Bu bölümün diğer ayarları <a href="comportement.html">Davranış</a> rehberindedir.</p>
+<h2 id="souci">Çalışmıyorsa</h2>
+<div class="method"><ul><li><strong>Nesne görünmüyor</strong>: <strong>Görünür</strong> işaretli mi, sonra <strong>Opaklık</strong> 0 % olmasın diye bak.</li><li><strong>Nesneyi başka bir nesne kapatıyor</strong>: 2D'de ona daha büyük bir <strong>Z</strong> ver.</li><li><strong>Resim bozuldu</strong>: boyutu değiştirmeden önce zinciri yak.</li><li><strong>Renk doğru değil</strong>: resim boyanmıştır. Kendi renklerine dönmek için beyazı seç.</li><li><strong>Açı oyun sırasında değişmiyor</strong>: bu başlangıç açısıdır. Nesneyi döndürmek için <strong>Döndür</strong> düğümünü kullan.</li></ul></div>
+<h2 id="plus">Daha ileri gitmek için</h2>
+<p>Bir nesneye can ya da puan vermek için <a href="variables.html">Değişkenler</a> rehberini oku. Bütün sahneyi ayarlamak için <a href="scene.html">Sahne ayarları</a> rehberini oku.</p>
+</main>
+<footer>YopD · Nesne ayarları</footer>
+</body>
+</html>

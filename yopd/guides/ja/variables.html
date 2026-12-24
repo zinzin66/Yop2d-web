@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD の変数 | YopD</title>
+<meta name="description" content="YopD で変数を作り、スコアや残り回数を数えたり、名前を覚えたりします。ゲーム、シーン、オブジェクトの変数を画像付きで説明します。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/variables.html">
+<meta property="og:title" content="YopD の変数 | YopD">
+<meta property="og:description" content="YopD で変数を作り、スコアや残り回数を数えたり、名前を覚えたりします。ゲーム、シーン、オブジェクトの変数を画像付きで説明します。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/variables.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/variables.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/variables.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/variables.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/variables.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/variables.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/variables.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/variables.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/variables.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/variables.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/variables.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/variables.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/variables.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/variables.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="accueil.html">ホーム画面</a>
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="musique.html">音楽</a>
+<a href="langue.html">言語を選ぶ</a>
+<a href="particules.html">パーティクル効果</a>
+<a href="animation.html">アニメーション</a>
+<a href="texte.html">テキスト</a>
+<a href="titres.html">タイトル</a>
+<a href="retouche.html">レタッチ</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">オブジェクトの設定</a>
+<a href="comportement.html">動き方</a>
+<a href="variables.html" class="ici" aria-current="page">変数</a>
+<a href="scene.html">シーンの設定</a>
+</div></details>
+<a class="chercher" href="../../ja/recherche.html">🔍 さがす</a>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD の変数</h1>
+<p>ガイド · スクリーンショット付き</p>
+<p class="langues" dir="ltr"><a href="../variables.html" hreflang="fr">Français</a> · <a href="../en/variables.html" hreflang="en">English</a> · <a href="../es/variables.html" hreflang="es">Español</a> · <a href="../de/variables.html" hreflang="de">Deutsch</a> · <a href="../it/variables.html" hreflang="it">Italiano</a> · <a href="../pt/variables.html" hreflang="pt">Português</a> · <a href="../ru/variables.html" hreflang="ru">Русский</a> · <a href="../id/variables.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/variables.html" hreflang="tr">Türkçe</a> · <a href="../zh/variables.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/variables.html" hreflang="ar">العربية</a> · <a href="../fa/variables.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。</p>
+<h2 id="but">何に使うの？</h2>
+<p>変数は<strong>名前の付いた箱</strong>です。スコア、残り回数、見つけた鍵、プレイヤーの名前など、ゲーム中の値を覚えます。中身はノードで変えます。</p>
+<h2 id="portee">ゲーム、シーン、オブジェクト？</h2>
+<div class="method"><ul><li><strong>ゲーム</strong>：シーンが変わっても値が残ります。スコアや残り回数にぴったりです。</li><li><strong>シーン</strong>：このシーンだけで使い、毎回最初からになります。例：このレベルのコイン。</li><li><strong>オブジェクト</strong>：オブジェクトごとに 1 つずつ持ちます。例：敵それぞれの「体力」。</li></ul></div>
+<p class="tip">💡 迷ったら<strong>ゲーム</strong>にしましょう。どこでも使えます。</p>
+<h2 id="creer">変数を作る</h2>
+<div class="method"><ol><li>左の<strong>シーンのオブジェクト</strong>リストの下にある<strong>変数...</strong>をタップします</li><li><strong>+ 変数</strong>をタップすると、小さなウィンドウが開きます。</li><li><strong>ゲーム</strong>、<strong>シーン</strong>、<strong>オブジェクト</strong>から選びます。<strong>オブジェクト</strong>ボタンは、オブジェクトを選んでいるときに出ます。</li><li>名前（例：スコア）を書き、種類を選びます。</li><li><strong>最初</strong>：ゲーム開始時の値です。最後に<strong>決定</strong>をタップします。</li></ol></div>
+<figure class="capture"><img src="../img/variables_2.jpg" alt="新しい変数と 5 つの種類" loading="lazy"><figcaption>新しい変数と 5 つの種類</figcaption></figure>
+<h2 id="sortes">5 つの種類</h2>
+<div class="method"><ul><li><strong>整数</strong>：0、3、100。スコア、残り回数、コインに。</li><li><strong>小数</strong>：1.5 や 0.25。速さや時間に。</li><li><strong>テキスト</strong>：名前などの言葉や文。</li><li><strong>はい / いいえ</strong>：ドアが開いているか、いないか。</li><li><strong>リスト</strong>：持ち物のように、いくつもの物を並べたもの。最初の値は半角のコンマで区切ります：りんご, 鍵。</li></ul></div>
+<h2 id="fenetre">変数ウィンドウ</h2>
+<figure class="capture"><img src="../img/variables_1.jpg" alt="変数ウィンドウ：ゲーム、シーン、選んだオブジェクトの順に並びます" loading="lazy"><figcaption>変数ウィンドウ：ゲーム、シーン、選んだオブジェクトの順に並びます</figcaption></figure>
+<div class="method"><ul><li>変数をタップすると変更できます。名前を変えると、ノードも自動で変わります。</li><li><strong>削除</strong>は 2 回タップします。先に、いくつのノードが使っているかを YopD が教えてくれます。</li></ul></div>
+<h2 id="objet">1 つのオブジェクトだけに</h2>
+<div class="method"><ol><li>シーンのオブジェクトをタップします。</li><li><strong>設定</strong>ウィンドウのいちばん下で、<strong>+ 変数</strong>をタップします。</li><li>名前と最初の値を入れ、<strong>決定</strong>をタップします。</li></ol></div>
+<figure class="capture"><img src="../img/variables_3.jpg" alt="オブジェクトから開くと、だれの変数かが書かれています" loading="lazy"><figcaption>オブジェクトから開くと、だれの変数かが書かれています</figcaption></figure>
+<p class="tip">💡 オブジェクトをコピーすると、コピーも同じ変数を持ち、値は別々になります。</p>
+<h2 id="servir">使う</h2>
+<div class="method"><ul><li><strong>変数を変更</strong>：値を決めます。<strong>変数に加える</strong>：スコアに 1 を足す、−1 で残り回数を 1 減らす。</li><li><strong>もし変数が…なら</strong>：たとえばスコアが 10 を超えたときだけ、何かをします。</li><li><strong>変数が変わったとき</strong>：値が変わるとすぐに始まります。</li></ul></div>
+<p class="tip">💡 プレイヤーに見せるには、テキストの中で名前を波かっこで囲みます：<code>{スコア}</code>。オブジェクトの変数なら：<code>{敵.体力}</code>。</p>
+<p>すぐに試したいときは<strong>ゲーム中に表示</strong>にチェックします。名前と値が画面の上に出ます。ゲームとシーンの変数で使え、オブジェクトの変数では使えません。</p>
+<h2 id="souci">うまくいかないとき</h2>
+<div class="method"><ul><li><strong>名前が受け付けられない</strong>：文字で始め、記号は使いません。空白は下線 _ になります。</li><li><strong>シーンが変わるとスコアが 0 に戻る</strong>：シーンの変数だからです。開いて<strong>ゲーム</strong>を選びます。</li><li><strong>ノードが赤い</strong>：変数が削除されています。ノードで別の変数を選びます。</li><li><strong>ゲームを閉じると最初からになる</strong>：それがふつうです。値を残すには<strong>プレイデータを保存</strong>と<strong>プレイデータをロード</strong>のノードを使います。</li></ul></div>
+<h2 id="plus">さらに先へ</h2>
+<p>画面にきれいなスコアを書くには<a href="texte.html">テキスト</a>を、ほかの設定は<a href="objet.html">オブジェクトの設定</a>を読んでください。</p>
+</main>
+<footer>YopD · 変数</footer>
+</body>
+</html>
