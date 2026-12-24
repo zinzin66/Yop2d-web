@@ -16,6 +16,11 @@ des ordres de script, les projets en ligne ; appelée par generer_llms_full.py).
 `generer_accueil.py` PUIS `generer_llms_full.py`. Faits à dire aux IA (STATUT du script) : en test, pas sur Google Play, pas de date,
 remplace Next, l'appli à installer aujourd'hui reste Yop2D ; pour YopD seulement, les scripts Lua sont permis. Les phrases
 « Yop2D Next, bientôt disponible » de ces 2 fichiers sont corrigées (« ancienne version de test, remplacée par YopD »).
+ON NE PARLE PAS D'IMPORT (24/12/2026, demande de l'utilisateur) : Yop2D et YopD sont DEUX PROJETS DISTINCTS, les projets de l'un ne s'ouvrent
+pas dans l'autre (compatibilité « pratiquement impossible »). La puce « Vos projets du Yop2D actuel s'importent » est retirée de l'accueil YopD
+(13 langues, 'toujours' de accueil_yopd.py : 4 puces), de llms.txt, llms-full.txt et du README du dépôt public. Ne plus écrire qu'on peut importer.
+EN DISCUSSION, RIEN DE DÉCIDÉ (24/12) : annoncer franchement sur le site de Yop2D que YopD est son successeur (avis donné : dire « remplacé par »
+plutôt que « abandonné », et seulement quand YopD sera en test ouvert Discord / itch.io, puis test fermé Google Play = fiche séparée).
 PAS ENCORE FAIT (à décider avec l'utilisateur) : sur les PAGES du site, les bandeaux « Seulement dans Yop2D Next (bientôt disponible) »
 (29 nœuds, NOTICE_NEXT) et « Pour Yop2D Next » (fiches « Comment faire », pages de questions) disent encore que Next va sortir.
 
