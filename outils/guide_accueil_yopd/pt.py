@@ -31,7 +31,7 @@ BLOCS = [
   "Escolha a tela, **{N:Paysage (couché)}** ou **{N:Portrait (debout)}**, e toque em **{N:Créer}**.",
  ]),
  ('img', 'accueil_2.jpg', "A janela {N:Nouveau projet}"),
- ('tip', "Errou a tela? Dá para mudar depois, no projeto: **{N:Projet}** → **{N:Écran du jeu...}**."),
+ ('tip', "Errou a tela? Dá para mudar depois, no projeto: **{N:Projet}** → **{N:Écran du jeu...}**"),
 
  ('h2', "{N:Exemples}", 'exemples'),
  ('p', "Jogos e demos já prontos, para abrir e jogar ou para ver como funcionam."),

@@ -31,7 +31,7 @@ BLOCS = [
   "Pilih layar, **{N:Paysage (couché)}** atau **{N:Portrait (debout)}**, lalu sentuh **{N:Créer}**.",
  ]),
  ('img', 'accueil_2.jpg', "Jendela {N:Nouveau projet}"),
- ('tip', "Salah memilih layar? Bisa diubah nanti di dalam proyek: **{N:Projet}** → **{N:Écran du jeu...}**."),
+ ('tip', "Salah memilih layar? Bisa diubah nanti di dalam proyek: **{N:Projet}** → **{N:Écran du jeu...}**"),
 
  ('h2', "{N:Exemples}", 'exemples'),
  ('p', "Game dan demo yang sudah jadi, untuk dibuka dan dimainkan atau untuk melihat cara kerjanya."),

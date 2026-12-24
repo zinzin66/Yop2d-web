@@ -31,7 +31,7 @@ BLOCS = [
   "Choose the screen, **{N:Paysage (couché)}** or **{N:Portrait (debout)}**, then tap **{N:Créer}**.",
  ]),
  ('img', 'accueil_2.jpg', "The {N:Nouveau projet} window"),
- ('tip', "Wrong screen? You can change it later, in the project: **{N:Projet}** → **{N:Écran du jeu...}**."),
+ ('tip', "Wrong screen? You can change it later, in the project: **{N:Projet}** → **{N:Écran du jeu...}**"),
 
  ('h2', "{N:Exemples}", 'exemples'),
  ('p', "Ready-made games and demos, to open and play or to see how they work."),

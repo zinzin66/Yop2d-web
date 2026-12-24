@@ -31,7 +31,7 @@ BLOCS = [
   "Ekranı seç, **{N:Paysage (couché)}** ya da **{N:Portrait (debout)}**, sonra **{N:Créer}** düğmesine dokun.",
  ]),
  ('img', 'accueil_2.jpg', "{N:Nouveau projet} penceresi"),
- ('tip', "Yanlış ekranı mı seçtin? Sonradan projenin içinde değiştirebilirsin: **{N:Projet}** → **{N:Écran du jeu...}**."),
+ ('tip', "Yanlış ekranı mı seçtin? Sonradan projenin içinde değiştirebilirsin: **{N:Projet}** → **{N:Écran du jeu...}**"),
 
  ('h2', "{N:Exemples}", 'exemples'),
  ('p', "Hazır oyunlar ve demolar: açıp oynamak ya da nasıl çalıştıklarını görmek için."),

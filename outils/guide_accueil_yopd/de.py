@@ -31,7 +31,7 @@ BLOCS = [
   "Wähle den Bildschirm, **{N:Paysage (couché)}** oder **{N:Portrait (debout)}**, und tippe auf **{N:Créer}**.",
  ]),
  ('img', 'accueil_2.jpg', "Das Fenster {N:Nouveau projet}"),
- ('tip', "Falscher Bildschirm? Das lässt sich später im Projekt ändern: **{N:Projet}** → **{N:Écran du jeu...}**."),
+ ('tip', "Falscher Bildschirm? Das lässt sich später im Projekt ändern: **{N:Projet}** → **{N:Écran du jeu...}**"),
 
  ('h2', "{N:Exemples}", 'exemples'),
  ('p', "Fertige Spiele und Demos, zum Öffnen und Spielen oder um zu sehen, wie sie funktionieren."),
