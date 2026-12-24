@@ -247,6 +247,13 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   (poids des mots rares, fautes de frappe), `noms.json` (noms exacts des nœuds, refait avec le clone). Adresses directes pour un futur bouton dans YopD :
   `?q=mots`, `?i=<idée>`, `?n=<nom du nœud>`. BOUTON DANS YOPD (23/12/2026, à partir de l'essai 246) : Outils → « Aide » → « Je veux faire... »
   (sous-menu qui regroupe toutes les aides : recherche, Guides, Scripts (aide), Formules (aide), Discord ; `MenuAideYop.inl` du dépôt yopd). Guide « scripts » : chemin corrigé.
+  24/12/2026 : FICHES DES RÉGLAGES (demande de l'utilisateur : des questions restaient sans réponse quand la réponse est un réglage de l'Inspecteur) :
+  72 fiches ⚙️ (nom exact, chemin, explication, « Visible seulement », valeur de départ) dans « Je veux faire… », EN FR ET EN SEULEMENT (les 11 autres langues ne
+  changent pas) : tout l'Inspecteur (fenêtre « Réglages ») et la fenêtre « Comportement ». Textes et MOTS PROCHES : `outils/recherche_yopd/reglages.py`. CONTRÔLE :
+  `python3 outils/generer_reglages_yopd.py <clone de YopD>` lit le CODE de YopD, refait `reglages.json` (noms, départs, choix) et S'ARRÊTE si un réglage n'a pas
+  de fiche ; puis `generer_recherche_yopd.py`. À LANCER à chaque essai de YopD qui ajoute ou renomme un réglage. Adresse directe : `?r=<id>` (pour un futur
+  bouton « ? » dans YopD). PAS FAIT : fenêtres « Style », « Réglages de la scène » (une seule fiche pour l'instant), « Écran du jeu » (« mode portrait » et « taille
+  de l'écran » répondent encore à côté), 11 autres langues.
   23/12/2026 (soir) : 5e MODULE « particules » (50 images de particules DESSINÉES par `python3 outils/creer_module_particules_yopd.py`, blanches, 128 x 128,
   4 thèmes Nature / Lumière / Formes / Fête, CC0 ; zip `yopd/modules/particules-<empreinte>.zip`, vignette `yopd/module_particules.png`, essai_min 240) :
   entrée « zip » dans MODULES de generer_modules_yopd.py avec la clé `themes13` (noms des thèmes en 13 langues, PAS RELUS). Lancer creer_module… PUIS
