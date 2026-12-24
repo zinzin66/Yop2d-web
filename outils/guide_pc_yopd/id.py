@@ -1,0 +1,74 @@
+"""Guide « YopD sur PC » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "YopD di PC (Windows): memasang dan mengekspor ke .exe"
+MENU = "YopD di PC"
+SOUS_TITRE = "Panduan · versi Windows"
+DESCRIPTION = "YopD juga ada untuk PC dengan Windows 10 dan 11: pasang versi PC, pindahkan proyek dari tablet ke PC, dan ekspor game-mu ke .exe."
+DEPUIS = "ℹ️ Untuk YopD di Windows, mulai dari versi uji coba Windows 6."
+PIED = "YopD · YopD di PC"
+BLOCS = [
+ ('h2', "Kegunaannya", 'but'),
+ ('p', "Ini YopD yang sama seperti di Android, dengan mouse dan layar besar. Kamu bisa memulai game di tablet dan melanjutkannya di PC. Versi PC juga bisa membuat game untuk Windows, dalam satu file **.exe**."),
+ ('tip', "Versi PC menjadi lebih baik di setiap versi uji coba. Jangan lupa menyimpan salinan proyekmu."),
+
+ ('h2', "Memasang YopD", 'installer'),
+ ('ol', [
+  "Periksa PC-mu: perlu Windows 10 atau 11, 64-bit.",
+  "Unduh file zip versi Windows di [Discord](https://discord.gg/nHqCcqHZNQ).",
+  "Klik kanan zip itu, lalu “Extract All”. Jangan menjalankan YopD dari dalam zip.",
+  "Buka folder `YopD`, lalu klik dua kali `YopD.exe`.",
+ ]),
+ ('tip', "Biarkan `YopD.pak` di sebelah `YopD.exe`: YopD memerlukannya untuk mulai."),
+
+ ('h2', "Mouse dan keyboard", 'souris'),
+ ('ul', [
+  "**Roda mouse**: zoom, di scene maupun di halaman node.",
+  "**Tombol kanan atau tengah, ditahan**: menggeser tampilan scene.",
+  "**Tombol F11**: masuk ke layar penuh atau keluar darinya.",
+  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
+  "**Mengimpor gambar atau suara**: jendela biasa Windows terbuka untuk memilih file.",
+ ]),
+
+ ('h2', "Dari tablet ke PC", 'passer'),
+ ('p', "Proyek berpindah dari satu perangkat ke perangkat lain dalam file zip."),
+ ('ol', [
+  "Di tablet: **{N:Projet}** → **{N:Partager le projet (zip)...}** → **{N:Exporter le projet (zip)}**.",
+  "Salin file zip ke PC (kabel USB, flashdisk, email…).",
+  "Di PC: di layar awal, pilih **{N:Importer (zip)...}**.",
+ ]),
+ ('tip', "Dari PC ke tablet caranya sama. Proyek yang diimpor adalah salinan: kerjakan di satu perangkat saja pada satu waktu."),
+ ('tip', "Proyek yang disimpan dengan versi uji coba Windows 7 bisa kehilangan, di Android (versi 254 dan 255), 5 gambar bawaan YopD: peri, peti, bola, koin, dan bintang. Gambar milikmu sendiri tidak terpengaruh."),
+
+ ('h2', "Menerbitkan game dari PC", 'publier'),
+ ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
+ ('ul', [
+  "**{N:Exporter le jeu pour Windows (.exe)}**: game untuk PC Windows. Tombol ini hanya ada di versi PC.",
+  "**{N:Exporter le jeu web (un fichier HTML)}**: halaman yang terbuka di browser.",
+  "**{N:Exporter le jeu en APK (Android)}**: belum bisa di PC. Pindahkan proyekmu ke perangkat Android dan ekspor APK di sana.",
+ ]),
+
+ ('h2', "Game dalam bentuk .exe", 'exe'),
+ ('ul', [
+  "**Satu file saja**, sekitar 30-40 MB. Berikan apa adanya: pemain tidak memerlukan YopD.",
+  "**Layar penuh**: game dimulai dalam layar penuh. F11 mengganti mode. Esc keluar dari layar penuh, lalu menutup game.",
+  "**Ikon**: tambahkan gambar bernama `icon` ke proyekmu. Jika tidak, game memakai ikon YopD.",
+  "**Peringatan Windows**: pemain mungkin melihat “Windows protected your PC”, karena file ini tidak ditandatangani. Beri tahu mereka.",
+  "**Versi baru**: pakai nama game yang sama, dan pemain menemukan lagi permainan tersimpannya.",
+ ]),
+
+ ('h2', "Belum bisa di PC", 'limites'),
+ ('ul', [
+  "**Membuat APK**: perlu perangkat Android.",
+  "**Memutar video**: untuk saat ini hanya berjalan di Android dan di game web.",
+  "**Menulis skrip di dalam YopD**: skrip terbuka di Notepad Windows.",
+ ]),
+
+ ('h2', "Jika tidak berhasil", 'souci'),
+ ('ul', [
+  "**“Windows protected your PC”**: versi uji coba tidak ditandatangani. Jika file itu benar-benar dari Discord kami, pilih “More info”, lalu “Run anyway”.",
+  "**YopD tidak mau mulai**: pastikan zip sudah diekstrak dan `YopD.pak` ada di sebelah `YopD.exe`.",
+  "**Lambat, atau ada masalah**: kirimkan file `DIAGNOSTIC.txt`, di sebelah `YopD.exe`, di [Discord](https://discord.gg/nHqCcqHZNQ). Tidak ada data pribadi di dalamnya.",
+ ]),
+
+ ('h2', "Lebih jauh", 'plus'),
+ ('p', "Untuk layar game dan ekspor lainnya, baca [Menu Proyek](guide:projet). Untuk mengelola proyekmu, baca [Layar awal](guide:accueil)."),
+]

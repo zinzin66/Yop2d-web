@@ -39,6 +39,7 @@ BLOCS = [
   "**{N:Identifiant Android (vide = automatique)}**: boş bırak, YopD halleder. Doldurursan Türkçe harf ve boşluk olmadan, noktayla ayrılmış sözcükler yaz: `adim.oyunum`.",
   "**{N:Exporter le jeu en APK (Android)}**: Android telefona ya da tablete kurulacak bir dosya.",
   "**{N:Exporter le jeu web (un fichier HTML)}**: bilgisayarda ya da telefonda, tarayıcıda açılan bir sayfa.",
+  "**{N:Exporter le jeu pour Windows (.exe)}**: Windows için bir oyun, yalnızca YopD'nin bilgisayar sürümünde. [Bilgisayarda YopD](guide:pc) sayfasını oku.",
  ]),
  ('tip', "Kurulu bir oyunu güncellemek için aynı adı ve aynı kimliği koru, oyunu aynı YopD kurulumundan dışa aktar."),
 

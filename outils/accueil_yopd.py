@@ -546,3 +546,37 @@ TELECHARGER = {
  'fa': ("دانلود نسخهٔ آزمایشی", "تعداد دانلود", "فایل APK برای Android. این یک نسخهٔ آزمایشی است: ممکن است هنوز ایرادهایی داشته باشد، در [Discord](%s) به ما بگویید."),
 }
 TELECHARGER = {l: (b, c, n % DISCORD) for l, (b, c, n) in TELECHARGER.items()}
+
+# La version PC (24/12/2026) : ligne sous le bouton de téléchargement ; le fichier Windows est sur Discord. Hors fr / en : PAS RELUS.
+PC = {
+ 'fr': "💻 YopD existe aussi pour **PC (Windows 10 et 11)**, en version de test : le fichier est sur [le Discord](https://discord.gg/nHqCcqHZNQ). [Installer YopD sur PC et exporter un jeu en .exe](guide:pc)",
+ 'en': "💻 YopD also exists for **PC (Windows 10 and 11)**, as a test version: the file is on [Discord](https://discord.gg/nHqCcqHZNQ). [Install YopD on PC and export a game as an .exe](guide:pc)",
+ 'es': "💻 YopD también existe para **PC (Windows 10 y 11)**, en versión de prueba: el archivo está en [Discord](https://discord.gg/nHqCcqHZNQ). [Instalar YopD en PC y exportar un juego en .exe](guide:pc)",
+ 'de': "💻 YopD gibt es auch für **PC (Windows 10 und 11)**, als Testversion: Die Datei liegt auf [Discord](https://discord.gg/nHqCcqHZNQ). [YopD auf dem PC installieren und ein Spiel als .exe exportieren](guide:pc)",
+ 'it': "💻 YopD esiste anche per **PC (Windows 10 e 11)**, in versione di prova: il file è su [Discord](https://discord.gg/nHqCcqHZNQ). [Installare YopD su PC ed esportare un gioco in .exe](guide:pc)",
+ 'pt': "💻 O YopD também existe para **PC (Windows 10 e 11)**, em versão de teste: o arquivo está no [Discord](https://discord.gg/nHqCcqHZNQ). [Instalar o YopD no PC e exportar um jogo em .exe](guide:pc)",
+ 'ru': "💻 YopD есть и для **ПК (Windows 10 и 11)**, в тестовой версии: файл лежит в [Discord](https://discord.gg/nHqCcqHZNQ). [Установить YopD на ПК и экспортировать игру в .exe](guide:pc)",
+ 'id': "💻 YopD juga ada untuk **PC (Windows 10 dan 11)**, dalam versi uji coba: filenya ada di [Discord](https://discord.gg/nHqCcqHZNQ). [Memasang YopD di PC dan mengekspor game ke .exe](guide:pc)",
+ 'tr': "💻 YopD **bilgisayar (Windows 10 ve 11)** için de var, deneme sürümü olarak: dosya [Discord](https://discord.gg/nHqCcqHZNQ) üzerinde. [YopD'yi bilgisayara kurmak ve oyunu .exe olarak aktarmak](guide:pc)",
+ 'zh': "💻 YopD 也有**电脑版（Windows 10 和 11）**，目前是测试版：文件在 [Discord](https://discord.gg/nHqCcqHZNQ)。[在电脑上安装 YopD 并把游戏导出为 .exe](guide:pc)",
+ 'ja': "💻 YopD には**パソコン版（Windows 10 / 11）**のテスト版もあります。ファイルは [Discord](https://discord.gg/nHqCcqHZNQ) にあります。[YopD をパソコンに入れて、ゲームを .exe で書き出す](guide:pc)",
+ 'ar': "💻 يتوفر YopD أيضًا **للحاسوب (Windows 10 و11)** كنسخة تجريبية: الملف موجود على [Discord](https://discord.gg/nHqCcqHZNQ). [تثبيت YopD على الحاسوب وتصدير لعبة بصيغة ‎.exe](guide:pc)",
+ 'fa': "💻 YopD برای **رایانه (Windows 10 و 11)** هم هست، به‌صورت نسخهٔ آزمایشی: فایل در [Discord](https://discord.gg/nHqCcqHZNQ) است. [نصب YopD روی رایانه و گرفتن خروجی ‎.exe](guide:pc)",
+}
+
+# Mot d'accueil en bas de CHAQUE aide YopD (24/12/2026) : YopD avance vite, l'aide suit, Discord. Rassurer, ne pas faire peur. Hors fr / en : PAS RELUS.
+EVOLUE = {
+ 'fr': "**YopD s'améliore régulièrement !** Il peut avoir un peu d'avance sur cette aide : un bouton a peut-être changé de place, ou une nouveauté n'est pas encore expliquée. Envie d'essayer, une question, une idée ? Viens nous voir sur [le Discord](https://discord.gg/nHqCcqHZNQ), on te répondra avec plaisir.",
+ 'en': "**YopD gets better regularly!** It may be a little ahead of this help: a button may have moved, or something new may not be explained yet. Want to try it, have a question or an idea? Come and see us on [Discord](https://discord.gg/nHqCcqHZNQ), we will be happy to answer.",
+ 'es': "**¡YopD mejora con regularidad!** Puede ir un poco por delante de esta ayuda: quizá un botón haya cambiado de sitio o una novedad aún no esté explicada. ¿Quieres probarlo, tienes una pregunta o una idea? Ven a vernos en [Discord](https://discord.gg/nHqCcqHZNQ), te responderemos con mucho gusto.",
+ 'de': "**YopD wird regelmäßig besser!** Es kann dieser Hilfe ein wenig voraus sein: Vielleicht ist ein Knopf umgezogen oder etwas Neues noch nicht erklärt. Lust zum Testen, eine Frage oder eine Idee? Besuch uns auf [Discord](https://discord.gg/nHqCcqHZNQ), wir antworten dir gern.",
+ 'it': "**YopD migliora regolarmente!** Può essere un po' più avanti di questa guida: forse un pulsante ha cambiato posto o una novità non è ancora spiegata. Vuoi provarlo, hai una domanda o un'idea? Vieni a trovarci su [Discord](https://discord.gg/nHqCcqHZNQ), ti risponderemo con piacere.",
+ 'pt': "**O YopD melhora regularmente!** Ele pode estar um pouco à frente desta ajuda: talvez um botão tenha mudado de lugar ou uma novidade ainda não esteja explicada. Quer testar, tem uma pergunta ou uma ideia? Venha nos ver no [Discord](https://discord.gg/nHqCcqHZNQ), vamos responder com prazer.",
+ 'ru': "**YopD регулярно становится лучше!** Он может немного опережать эту справку: возможно, кнопка переехала или новинка ещё не описана. Хотите попробовать, есть вопрос или идея? Заходите к нам в [Discord](https://discord.gg/nHqCcqHZNQ), мы с радостью ответим.",
+ 'id': "**YopD rutin menjadi lebih baik!** YopD bisa sedikit lebih maju daripada bantuan ini: mungkin ada tombol yang pindah, atau hal baru yang belum dijelaskan. Ingin mencoba, punya pertanyaan atau ide? Temui kami di [Discord](https://discord.gg/nHqCcqHZNQ), kami senang menjawabnya.",
+ 'tr': "**YopD düzenli olarak gelişiyor!** Bu yardımın biraz önünde olabilir: belki bir düğmenin yeri değişmiştir ya da bir yenilik henüz anlatılmamıştır. Denemek mi istiyorsun, bir sorun ya da fikrin mi var? Bize [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden uğra, seve seve yanıtlarız.",
+ 'zh': "**YopD 一直在不断改进！** 它可能比这份帮助稍微新一点：也许某个按钮换了位置，或者某个新功能还没有写进来。想试试看，有问题或想法？欢迎来 [Discord](https://discord.gg/nHqCcqHZNQ) 找我们，我们很乐意回答。",
+ 'ja': "**YopD は定期的に良くなっています！** このヘルプより少し先に進んでいることがあります。ボタンの場所が変わっていたり、新しい機能の説明がまだなかったりするかもしれません。試してみたい、質問がある、アイデアがある、そんなときは [Discord](https://discord.gg/nHqCcqHZNQ) に気軽に来てください。喜んでお答えします。",
+ 'ar': "**يتحسّن YopD بانتظام!** قد يسبق هذه المساعدة قليلًا: ربما تغيّر مكان زر، أو لم تُشرح ميزة جديدة بعد. هل تريد التجربة، أو لديك سؤال أو فكرة؟ زُرنا على [Discord](https://discord.gg/nHqCcqHZNQ)، وسنجيبك بكل سرور.",
+ 'fa': "**YopD مرتب بهتر می‌شود!** شاید کمی از این راهنما جلوتر باشد: ممکن است جای دکمه‌ای عوض شده باشد یا چیز تازه‌ای هنوز توضیح داده نشده باشد. می‌خواهید امتحان کنید، سؤال یا ایده‌ای دارید؟ در [Discord](https://discord.gg/nHqCcqHZNQ) به ما سر بزنید، با کمال میل پاسخ می‌دهیم.",
+}

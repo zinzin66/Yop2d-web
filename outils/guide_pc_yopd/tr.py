@@ -1,0 +1,74 @@
+"""Guide « YopD sur PC » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Bilgisayarda YopD (Windows): kurma ve .exe olarak aktarma"
+MENU = "Bilgisayarda YopD"
+SOUS_TITRE = "Kılavuz · Windows sürümü"
+DESCRIPTION = "YopD, Windows 10 ve 11 yüklü bilgisayarlar için de var: bilgisayar sürümünü kur, projeni tabletten bilgisayara taşı ve oyununu .exe olarak aktar."
+DEPUIS = "ℹ️ Windows'ta YopD için, Windows deneme sürümü 6'dan itibaren."
+PIED = "YopD · Bilgisayarda YopD"
+BLOCS = [
+ ('h2', "Ne işe yarar", 'but'),
+ ('p', "Android'dekiyle aynı YopD, ama fare ve büyük ekranla. Oyuna tabletinde başlayıp bilgisayarında devam edebilirsin. Bilgisayar sürümü, tek bir **.exe** dosyası hâlinde Windows oyunu da yapabilir."),
+ ('tip', "Bilgisayar sürümü her deneme sürümünde gelişiyor. Projelerinin bir kopyasını saklamayı unutma."),
+
+ ('h2', "YopD'yi kurmak", 'installer'),
+ ('ol', [
+  "Bilgisayarını kontrol et: 64 bit Windows 10 veya 11 gerekir.",
+  "Windows sürümünün zip dosyasını [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden indir.",
+  "Zip dosyasına sağ tıkla, sonra “Tümünü ayıkla”yı seç. YopD'yi zip'in içinden başlatma.",
+  "`YopD` klasörünü aç, sonra `YopD.exe` dosyasına çift tıkla.",
+ ]),
+ ('tip', "`YopD.pak` dosyasını `YopD.exe` ile aynı yerde bırak: YopD'nin başlamak için ona ihtiyacı var."),
+
+ ('h2', "Fare ve klavye", 'souris'),
+ ('ul', [
+  "**Tekerlek**: hem sahnede hem düğümler sayfasında yakınlaştırma.",
+  "**Sağ veya orta düğmeyi basılı tutmak**: sahnenin görünümünü kaydırır.",
+  "**F11 tuşu**: tam ekrana geçer veya çıkar.",
+  "**Esc tuşu**: denediğin oyunu durdurur. Çalışan oyun yoksa YopD'yi kapatır. Önce projeni kaydet.",
+  "**Resim veya ses içe aktarmak**: dosyayı seçmek için Windows'un bildik penceresi açılır.",
+ ]),
+
+ ('h2', "Tabletten bilgisayara", 'passer'),
+ ('p', "Bir proje, bir cihazdan diğerine zip dosyasıyla geçer."),
+ ('ol', [
+  "Tablette: **{N:Projet}** → **{N:Partager le projet (zip)...}** → **{N:Exporter le projet (zip)}**.",
+  "Zip dosyasını bilgisayara kopyala (USB kablosu, USB bellek, e-posta…).",
+  "Bilgisayarda: açılış ekranında **{N:Importer (zip)...}** seçeneğini seç.",
+ ]),
+ ('tip', "Bilgisayardan tablete de aynı şekilde olur. İçe aktarılan proje bir kopyadır: aynı anda tek cihazda çalış."),
+ ('tip', "Windows deneme sürümü 7 ile kaydedilen bir proje, Android'de (254 ve 255 sürümleri) YopD ile gelen 5 resmi kaybedebilir: cin, sandık, top, madeni para ve yıldız. Kendi resimlerin etkilenmez."),
+
+ ('h2', "Oyunu bilgisayardan yayımlamak", 'publier'),
+ ('p', "**{N:Projet}** → **{N:Publier le jeu (APK, page web)...}** yolunu aç."),
+ ('ul', [
+  "**{N:Exporter le jeu pour Windows (.exe)}**: Windows bilgisayarlar için bir oyun. Bu düğme yalnızca bilgisayar sürümünde var.",
+  "**{N:Exporter le jeu web (un fichier HTML)}**: tarayıcıda açılan bir sayfa.",
+  "**{N:Exporter le jeu en APK (Android)}**: bilgisayarda henüz mümkün değil. Projeni bir Android cihaza taşı ve APK'yı orada aktar.",
+ ]),
+
+ ('h2', ".exe hâlindeki oyun", 'exe'),
+ ('ul', [
+  "**Tek bir dosya**, yaklaşık 30-40 MB. Olduğu gibi ver: oyuncunun YopD'ye ihtiyacı yok.",
+  "**Tam ekran**: oyun tam ekran başlar. F11 modu değiştirir. Esc önce tam ekrandan çıkar, sonra oyunu kapatır.",
+  "**Simge**: projene `icon` adlı bir resim ekle. Yoksa oyun YopD simgesini kullanır.",
+  "**Windows uyarısı**: dosya imzalı olmadığı için oyuncu “Windows bilgisayarınızı korudu” yazısını görebilir. Ona haber ver.",
+  "**Yeni sürüm**: aynı oyun adını koru; oyuncu kayıtlı oyunlarını yeniden bulur.",
+ ]),
+
+ ('h2', "Bilgisayarda henüz mümkün değil", 'limites'),
+ ('ul', [
+  "**APK yapmak**: bir Android cihaz gerekir.",
+  "**Video oynatmak**: şimdilik yalnızca Android'de ve web oyununda çalışır.",
+  "**YopD'nin içinde betik yazmak**: betik Windows Not Defteri'nde açılır.",
+ ]),
+
+ ('h2', "Çalışmazsa", 'souci'),
+ ('ul', [
+  "**“Windows bilgisayarınızı korudu”**: deneme sürümü imzalı değil. Dosyan gerçekten bizim Discord'umuzdan geldiyse “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç.",
+  "**YopD başlamıyor**: zip'in ayıklandığını ve `YopD.pak` dosyasının `YopD.exe` ile aynı yerde olduğunu kontrol et.",
+  "**Yavaş veya bir hata var**: `YopD.exe` ile aynı yerdeki `DIAGNOSTIC.txt` dosyasını bize [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden gönder. İçinde kişisel hiçbir şey yok.",
+ ]),
+
+ ('h2', "Daha fazlası", 'plus'),
+ ('p', "Oyun ekranı ve diğer aktarmalar için [Proje menüsü](guide:projet) sayfasını oku. Projelerini yönetmek için [Açılış ekranı](guide:accueil) sayfasını oku."),
+]

@@ -309,6 +309,16 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   captures `interface_1..4.jpg`, en français et en anglais : bouton, fenêtre Style, curseur / barre, couleur, nœuds). Idée `projet` dans « Je veux faire… », idées bouton / menu / reglages reliées. Sitemap : 26 pages.
   À CHANGER dans l'aide « interface » quand A32 d'URGENCES.md du dépôt yopd sera fait : 7 éléments n'ont pas encore « Style... » (bloc ⚠️ de la section style + dernière ligne de « Si ça ne marche pas »).
   RESTE À FAIRE : joystick, bouton d'action, listes / onglets / inventaire (captures à demander), si l'utilisateur veut continuer.
+  24/12/2026 : aide « YopD sur PC » (`pc`, `outils/guide_pc_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES), écrite d'après le code de
+  l'essai Windows 6 (branche `zinzin/intelligent-euler-29hy3x` du dépôt yopd, `WINDOWS.md`) : installer, souris / clavier, tablette <-> PC par zip, export .exe (seulement sur PC), page web.
+  PAS possible sur PC : APK, vidéos, écrire un script dans YopD. LE FICHIER WINDOWS EST SUR DISCORD (dit par l'utilisateur), pas dans les Releases. Ligne « 💻 » sous le bouton de l'accueil
+  YopD (PC de accueil_yopd.py), une ligne de plus dans l'aide « projet », idée `pc` dans « Je veux faire… », STATUT de llms_yopd.py, sitemap. PAS DE CAPTURE : à demander à l'utilisateur.
+  Relue avec la réponse de la conversation PC (essai Windows 7) : Échap ferme YopD si aucun jeu ne tourne ; astuce 💡 de la section « passer » (5 images fournies perdues entre l'essai Windows 7 et
+  Android 254 / 255) À ENLEVER quand la version Android suivante sera sortie. Pas vérifié sur un vrai PC : le .exe (son, reprise d'une partie, icône).
+  24/12/2026 (demande de l'utilisateur) : petit mot 🚀 en bas de TOUTES les aides YopD (EVOLUE de accueil_yopd.py, 13 langues) : YopD s'améliore régulièrement, l'aide peut avoir un peu de retard,
+  venez essayer ou poser vos questions sur Discord. RÈGLE : ne pas faire peur au lecteur (pas de ⚠️ inutile). À NOUS DE TENIR LES AIDES À JOUR régulièrement : à chaque essai de YopD, relire les aides touchées.
+  À CHANGER quand la version PC saura faire un APK ou lire les vidéos (section « limites », STATUT), ou si le zip change d'adresse. Noms des boutons (noms.json) pris dans la branche PC : tant
+  qu'elle n'est pas fusionnée dans `yopd`, lancer generer_yopd.py SANS clone (sinon « Exporter le jeu pour Windows (.exe) » est inconnu).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

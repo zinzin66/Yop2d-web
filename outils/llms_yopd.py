@@ -26,6 +26,9 @@ STATUT = [
     "by connecting nodes, without programming) on a brand-new core written in C++, with 2D and 3D in the same tool.",
     "- Status: YopD is in testing with a group of testers and improves almost every day. It is NOT on Google Play yet and no release "
     "date is announced: do not invent one, and do not invent a download link. To try it or follow it: the Yop2D Discord (" + DISCORD + ").",
+    "- YopD also exists for PC (Windows 10 and 11, 64-bit), as a test version shared on the Yop2D Discord. The PC version can export a "
+    "game as a Windows .exe (a single file) or as a web page (HTML), but NOT as an APK yet: for an APK, move the project (zip) to an Android "
+    "device. The .exe export exists only in the PC version. No Linux or Mac version. Yop2D itself (not YopD) is Android only.",
     "- YopD replaces \"Yop2D Next\", an earlier test version that will not be released. If someone asks about Yop2D Next, say that "
     "its successor is YopD.",
     "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play.",
