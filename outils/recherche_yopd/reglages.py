@@ -1,4 +1,5 @@
-"""Les RÉGLAGES de YopD pour la page « Je veux faire… » : une fiche par réglage de l'Inspecteur (fenêtre « Réglages ») et de « Comportement ».
+"""Les RÉGLAGES de YopD pour la page « Je veux faire… » : une fiche par réglage de l'Inspecteur (fenêtre « Réglages ») et de « Comportement », et de la fenêtre
+« Écran du jeu » (lieu 'ecran', menu Projet).
 
 G(identifiant, lieu, noms, {langue: (explication, visible seulement si… ou None, mots proches[, titre])})
   lieu   : une clé de LIEUX (le chemin est écrit tout seul) ; 'compo' = fenêtre « Comportement »
@@ -18,15 +19,16 @@ LIEUX = [  # (clé, titre du groupe, chemin après « choisis l'objet »)
     ('comportement', {'fr': "{N:Comportement}", 'en': "{N:Comportement}"}, ['Réglages', 'Comportement']),
     ('compo', {'fr': "Fenêtre {N:Comportement}", 'en': "{N:Comportement} window"}, ['Réglages', 'Comportement', 'Réglages...']),
     ('variables', {'fr': "{N:Variables}", 'en': "{N:Variables}"}, ['Réglages', 'Variables']),
+    ('ecran', {'fr': "{N:Écran du jeu}", 'en': "{N:Écran du jeu}"}, ['Projet', 'Écran du jeu...']),   # tout le projet, pas un objet
 ]
 
 TEXTES_REGLAGES = {
-    'fr': dict(titre="Le réglage", tous="Réglages d'un objet", choisir="Choisis l'objet dans la scène", droite="à droite", haut="tout en haut", seulement="Visible seulement :",
+    'fr': dict(titre="Le réglage", tous="Réglages", objet="Réglages d'un objet", projet="en haut à gauche", choisir="Choisis l'objet dans la scène", droite="à droite", haut="tout en haut", seulement="Visible seulement :",
                facons="pour", deuxd="en 2D", depart="Au départ :", choix="Choix :", coche="coché", pas_coche="pas coché",
-               verbes="changer modifier régler rendre donner choisir voir trouver trouve réglage option"),   # verbes : ignorés pour chercher un réglage
-    'en': dict(titre="The setting", tous="Object settings", choisir="Pick the object in the scene", droite="on the right", haut="at the top", seulement="Only shown:",
+               verbes="changer modifier régler rendre donner choisir voir trouver trouve réglage option trop x"),   # verbes : ignorés pour chercher un réglage
+    'en': dict(titre="The setting", tous="Settings", objet="Object settings", projet="top left", choisir="Pick the object in the scene", droite="on the right", haut="at the top", seulement="Only shown:",
                facons="for", deuxd="in 2D", depart="At first:", choix="Choices:", coche="ticked", pas_coche="not ticked",
-               verbes="change edit set adjust give choose pick see find setting option put another"),
+               verbes="change edit set adjust give choose pick see find setting option put another too x"),
 }
 
 # Textes du code de YopD qui n'ont pas besoin de fiche : lettres des axes, titres de fenêtre et de colonne, boutons déjà expliqués ailleurs
@@ -389,3 +391,38 @@ G('variables', 'variables', ['+ Variable', 'Variables'], {
            "variable variables vie vies points ennemi chaque propre nombre objet"),
     'en': ("The variables that belong to this object: for example “health”, one per enemy. {N:+ Variable} creates one.", None,
            "variable variables health life lives points enemy each own number object")})
+
+# ---------- Projet → « Écran du jeu... » (les choix des menus sont ajoutés tout seuls)
+G('ecran-forme', 'ecran', ["Forme de l'écran"], {
+    'fr': ("Le jeu se joue couché (paysage) ou debout (portrait). C'est le même choix pour toutes les scènes. Tu peux aussi le choisir en créant le projet.", None,
+           "portrait paysage debout couché vertical horizontal orientation sens mode tourner format forme écran téléphone"),
+    'en': ("The game is played sideways (landscape) or upright (portrait). It is the same choice for every scene. You can also pick it when you create the project.", None,
+           "portrait landscape upright sideways vertical horizontal orientation mode rotate format shape screen phone")})
+G('ecran-taille', 'ecran', ["Taille de l'écran (toutes les scènes)"], {
+    'fr': ("La taille du cadre jaune, en pixels : ce que voit le joueur. Un nombre plus grand montre plus de décor, et les objets paraissent plus petits. Une image de cette "
+           "taille remplit tout l'écran. Un projet neuf couché est en 1600 × 900.", "en 2D.",
+           "taille écran résolution pixels pixel dimension dimensions cadre jaune scène format 1920 1080 1280 720 1600 900 zoom fond grand petit"),
+    'en': ("The size of the yellow frame, in pixels: what the player sees. A larger number shows more scenery, and the objects look smaller. An image of this size fills the "
+           "whole screen. A new landscape project is 1600 × 900.", "in 2D.",
+           "size screen resolution pixels pixel dimension dimensions yellow frame scene format 1920 1080 1280 720 1600 900 zoom background big small")})
+G('ecran-adapter', 'ecran', ["Adapter à l'écran du joueur"], {
+    'fr': ("Ce qui se passe quand l'écran du joueur n'a pas la même forme que ton cadre jaune. {N:Garder la forme} : on voit exactement le cadre, avec des bandes noires autour. "
+           "{N:Étirer} : tout l'écran est rempli, les images peuvent être un peu déformées. {N:Remplir} : tout l'écran est rempli sans déformer, on voit le décor autour du "
+           "cadre. Au départ : {N:Garder la forme}.", "en 2D.",
+           "bandes bande noires noire bord bords côtés plein écran remplir étirer déformé adapter téléphone tablette joueur"),
+    'en': ("What happens when the player's screen does not have the same shape as your yellow frame. {N:Garder la forme}: exactly the frame is shown, with black bars around it. "
+           "{N:Étirer}: the whole screen is filled, the images may be slightly distorted. {N:Remplir}: the whole screen is filled without distortion, the scenery around the frame "
+           "is visible. At first: {N:Garder la forme}.", "in 2D.",
+           "black bars bar edge edges sides full fullscreen screen fill stretch distorted adapt fit phone tablet player")})
+G('ecran-vitesse', 'ecran', ["Vitesse de « Déplacer de »"], {
+    'fr': ("Utile si le nœud « {N:Déplacer de} » est lancé par « {N:À chaque image} ». {N:La même partout} : les objets vont à la même vitesse sur tous les appareils. "
+           "{N:Selon l'appareil} : ils vont plus vite sur un appareil rapide. Un projet neuf est sur {N:La même partout}, un ancien projet sur {N:Selon l'appareil}.", None,
+           "vitesse appareil appareils téléphone tablette différente différent pareille même plus vite rapide lent déplacer fps images seconde"),
+    'en': ("Useful if the “{N:Déplacer de}” node is started by “{N:À chaque image}”. {N:La même partout}: the objects move at the same speed on every device. "
+           "{N:Selon l'appareil}: they move faster on a fast device. A new project uses {N:La même partout}, an old project {N:Selon l'appareil}.", None,
+           "speed device devices phone tablet different same faster fast slow move fps frames second")})
+G('ecran-cadre', 'ecran', ["Voir le cadre"], {
+    'fr': ("Ramène la vue de l'éditeur sur le cadre jaune. Utile quand tu es perdu dans la scène. Le milieu du cadre est le point X 0, Y 0.", "en 2D.",
+           "cadre jaune perdu retrouver revenir vue centre centrer milieu zéro scène voir recentrer"),
+    'en': ("Brings the editor view back to the yellow frame. Useful when you are lost in the scene. The middle of the frame is the point X 0, Y 0.", "in 2D.",
+           "yellow frame lost find back view centre center middle zero scene see recenter")})
