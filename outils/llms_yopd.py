@@ -28,8 +28,7 @@ STATUT = [
     "date is announced: do not invent one, and do not invent a download link. To try it or follow it: the Yop2D Discord (" + DISCORD + ").",
     "- YopD replaces \"Yop2D Next\", an earlier test version that will not be released. If someone asks about Yop2D Next, say that "
     "its successor is YopD.",
-    "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play; "
-    "projects made with the current Yop2D can be imported into YopD.",
+    "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play.",
     "- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are "
     "YopD only; the node list of this file is Yop2D only.",
 ]
