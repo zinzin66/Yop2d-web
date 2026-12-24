@@ -34,6 +34,7 @@ NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deu
 
 # (nom de la page, dossier des textes) : l'ordre du menu « Aides »
 GUIDES = [
+    ('accueil', 'guide_accueil_yopd'),
     ('scripts', 'guide_scripts_yopd'),
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),

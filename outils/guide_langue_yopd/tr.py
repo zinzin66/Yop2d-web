@@ -4,7 +4,7 @@ MENU = "Dili seçmek"
 SOUS_TITRE = "Kılavuz · 13 dil, ekran görüntüleriyle"
 DESCRIPTION = "YopD 13 dil konuşuyor: Fransızca, İngilizce, İspanyolca, Almanca, İtalyanca, Portekizce, Rusça, Endonezce, Türkçe, Arapça, Farsça, Çince ve Japonca. İlk açılışta dilinizi nasıl seçeceğinizi ve sonradan nasıl değiştireceğinizi burada bulabilirsiniz."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 228 numaralı deneme sürümünden itibaren (13 dil; 216 numaralı deneme sürümünden beri 9 dil vardı). Ekran görüntüleri 217 numaralı deneme sürümünden alınmıştır ve Fransızcadır."
+DEPUIS = "ℹ️ YopD için, 228 numaralı deneme sürümünden itibaren (13 dil; 216 numaralı deneme sürümünden beri 9 dil vardı)."
 PIED = "YopD · dili seçmek"
 BLOCS = [
  ('h2', "YopD'nin 13 dili", 'langues'),
