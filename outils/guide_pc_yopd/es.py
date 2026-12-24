@@ -24,7 +24,7 @@ BLOCS = [
   "**La rueda**: hacer zoom, en la escena y en la página de los nodos.",
   "**El botón derecho o el central, mantenido**: mover la vista de la escena.",
   "**La tecla F11**: entrar en pantalla completa o salir de ella.",
-  "**La tecla Esc**: detiene el juego que estás probando. Si no hay ningún juego en marcha, cierra YopD. Guarda antes tu proyecto.",
+  "**La tecla Esc**: detiene el juego que estás probando o cierra la ventana abierta. En las versiones de prueba 6 y 7 para Windows, cierra YopD si no hay ningún juego en marcha.",
   "**Importar una imagen o un sonido**: se abre la ventana habitual de Windows para elegir el archivo.",
  ]),
 

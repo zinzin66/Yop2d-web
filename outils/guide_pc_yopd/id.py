@@ -24,7 +24,7 @@ BLOCS = [
   "**Roda mouse**: zoom, di scene maupun di halaman node.",
   "**Tombol kanan atau tengah, ditahan**: menggeser tampilan scene.",
   "**Tombol F11**: masuk ke layar penuh atau keluar darinya.",
-  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
+  "**Tombol Esc**: menghentikan game yang sedang kamu coba, atau menutup jendela yang terbuka. Di versi uji coba Windows 6 dan 7, tombol ini menutup YopD jika tidak ada game yang berjalan.",
   "**Mengimpor gambar atau suara**: jendela biasa Windows terbuka untuk memilih file.",
  ]),
 

@@ -24,7 +24,7 @@ BLOCS = [
   "**Tekerlek**: hem sahnede hem düğümler sayfasında yakınlaştırma.",
   "**Sağ veya orta düğmeyi basılı tutmak**: sahnenin görünümünü kaydırır.",
   "**F11 tuşu**: tam ekrana geçer veya çıkar.",
-  "**Esc tuşu**: denediğin oyunu durdurur. Çalışan oyun yoksa YopD'yi kapatır. Önce projeni kaydet.",
+  "**Esc tuşu**: denediğin oyunu durdurur ya da açık pencereyi kapatır. Windows deneme sürümü 6 ve 7'de, çalışan oyun yoksa YopD'yi kapatır.",
   "**Resim veya ses içe aktarmak**: dosyayı seçmek için Windows'un bildik penceresi açılır.",
  ]),
 

@@ -24,7 +24,7 @@ BLOCS = [
   "**La rotella**: zoom, nella scena e nella pagina dei nodi.",
   "**Il tasto destro o centrale, tenuto premuto**: spostare la vista della scena.",
   "**Il tasto F11**: entrare o uscire dallo schermo intero.",
-  "**Il tasto Esc**: ferma il gioco che stai provando. Se nessun gioco è in corso, chiude YopD. Salva prima il progetto.",
+  "**Il tasto Esc**: ferma il gioco che stai provando o chiude la finestra aperta. Nelle versioni di prova Windows 6 e 7 chiude YopD se nessun gioco è in corso.",
   "**Importare un'immagine o un suono**: si apre la solita finestra di Windows per scegliere il file.",
  ]),
 

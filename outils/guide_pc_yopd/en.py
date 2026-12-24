@@ -24,7 +24,7 @@ BLOCS = [
   "**The wheel**: zoom, in the scene and on the nodes page.",
   "**The right or middle button, held down**: move the view of the scene.",
   "**The F11 key**: enter or leave full screen.",
-  "**The Esc key**: stops the game you are testing. If no game is running, it closes YopD. Save your project first.",
+  "**The Esc key**: stops the game you are testing, or closes the open window. In Windows test builds 6 and 7, it closes YopD if no game is running.",
   "**Importing an image or a sound**: the usual Windows dialog opens so you can choose the file.",
  ]),
 

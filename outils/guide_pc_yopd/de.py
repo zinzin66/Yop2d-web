@@ -24,7 +24,7 @@ BLOCS = [
   "**Das Mausrad**: zoomen, in der Szene und auf der Seite der Knoten.",
   "**Rechte oder mittlere Taste gedrückt halten**: die Ansicht der Szene verschieben.",
   "**Die Taste F11**: Vollbild ein- oder ausschalten.",
-  "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Läuft kein Spiel, schließt sie YopD. Speichere dein Projekt vorher.",
+  "**Die Taste Esc**: hält das Spiel an, das du gerade testest, oder schließt das offene Fenster. In den Windows-Testversionen 6 und 7 schließt sie YopD, wenn kein Spiel läuft.",
   "**Ein Bild oder einen Ton importieren**: Das gewohnte Windows-Fenster öffnet sich zur Auswahl der Datei.",
  ]),
 
