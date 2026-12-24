@@ -24,6 +24,7 @@ BLOCS = [
   "**Roda mouse**: zoom, di scene maupun di halaman node.",
   "**Tombol kanan atau tengah, ditahan**: menggeser tampilan scene.",
   "**Tombol F11**: masuk ke layar penuh atau keluar darinya.",
+  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Hati-hati: jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
   "**Mengimpor gambar atau suara**: jendela biasa Windows terbuka untuk memilih file.",
  ]),
 
@@ -35,6 +36,7 @@ BLOCS = [
   "Di PC: di layar awal, pilih **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dari PC ke tablet caranya sama. Proyek yang diimpor adalah salinan: kerjakan di satu perangkat saja pada satu waktu."),
+ ('att', "Proyek yang disimpan dengan versi uji coba Windows 7 bisa kehilangan, di Android (versi 254 dan 255), 5 gambar bawaan YopD: peri, peti, bola, koin, dan bintang. Gambar milikmu sendiri tidak terpengaruh."),
 
  ('h2', "Menerbitkan game dari PC", 'publier'),
  ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -46,7 +48,7 @@ BLOCS = [
 
  ('h2', "Game dalam bentuk .exe", 'exe'),
  ('ul', [
-  "**Satu file saja**, sekitar 40 MB. Berikan apa adanya: pemain tidak memerlukan YopD.",
+  "**Satu file saja**, sekitar 30-40 MB. Berikan apa adanya: pemain tidak memerlukan YopD.",
   "**Layar penuh**: game dimulai dalam layar penuh. F11 mengganti mode. Esc keluar dari layar penuh, lalu menutup game.",
   "**Ikon**: tambahkan gambar bernama `icon` ke proyekmu. Jika tidak, game memakai ikon YopD.",
   "**Peringatan Windows**: pemain mungkin melihat “Windows protected your PC”, karena file ini tidak ditandatangani. Beri tahu mereka.",

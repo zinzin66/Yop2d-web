@@ -24,6 +24,7 @@ BLOCS = [
   "**The wheel**: zoom, in the scene and on the nodes page.",
   "**The right or middle button, held down**: move the view of the scene.",
   "**The F11 key**: enter or leave full screen.",
+  "**The Esc key**: stops the game you are testing. Careful: if no game is running, it closes YopD. Save your project first.",
   "**Importing an image or a sound**: the usual Windows dialog opens so you can choose the file.",
  ]),
 
@@ -35,6 +36,7 @@ BLOCS = [
   "On the PC: on the home screen, choose **{N:Importer (zip)...}**.",
  ]),
  ('tip', "From PC to tablet, it works the same way. The imported project is a copy: work on one device at a time."),
+ ('att', "A project saved with Windows test build 7 may lose, on Android (builds 254 and 255), 5 images supplied with YopD: the elf, the crate, the ball, the coin and the star. Your own images are not affected."),
 
  ('h2', "Publish the game from the PC", 'publier'),
  ('p', "Open **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -46,7 +48,7 @@ BLOCS = [
 
  ('h2', "The game as an .exe", 'exe'),
  ('ul', [
-  "**A single file**, about 40 MB. Give it as it is: the player does not need YopD.",
+  "**A single file**, about 30 to 40 MB. Give it as it is: the player does not need YopD.",
   "**Full screen**: the game starts in full screen. F11 switches mode. Esc leaves full screen, then closes the game.",
   "**The icon**: add an image named `icon` to your project. Otherwise, the game uses the YopD icon.",
   "**The Windows warning**: the player may see “Windows protected your PC”, because the file is not signed. Let them know.",

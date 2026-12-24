@@ -24,6 +24,7 @@ BLOCS = [
   "**La rotella**: zoom, nella scena e nella pagina dei nodi.",
   "**Il tasto destro o centrale, tenuto premuto**: spostare la vista della scena.",
   "**Il tasto F11**: entrare o uscire dallo schermo intero.",
+  "**Il tasto Esc**: ferma il gioco che stai provando. Attenzione: se nessun gioco è in corso, chiude YopD. Salva prima il progetto.",
   "**Importare un'immagine o un suono**: si apre la solita finestra di Windows per scegliere il file.",
  ]),
 
@@ -35,6 +36,7 @@ BLOCS = [
   "Sul PC: nella schermata iniziale, scegli **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dal PC al tablet è uguale. Il progetto importato è una copia: lavora su un solo dispositivo alla volta."),
+ ('att', "Un progetto salvato con la versione di prova Windows 7 può perdere su Android (versioni 254 e 255) 5 immagini fornite con YopD: il folletto, la cassa, la palla, la moneta e la stella. Le tue immagini non sono coinvolte."),
 
  ('h2', "Pubblicare il gioco dal PC", 'publier'),
  ('p', "Apri **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -46,7 +48,7 @@ BLOCS = [
 
  ('h2', "Il gioco in .exe", 'exe'),
  ('ul', [
-  "**Un solo file**, di circa 40 MB. Dallo così com'è: il giocatore non ha bisogno di YopD.",
+  "**Un solo file**, di circa 30-40 MB. Dallo così com'è: il giocatore non ha bisogno di YopD.",
   "**Schermo intero**: il gioco parte a schermo intero. F11 cambia modalità. Esc esce dallo schermo intero, poi chiude il gioco.",
   "**L'icona**: aggiungi al progetto un'immagine chiamata `icon`. Altrimenti il gioco usa l'icona di YopD.",
   "**L'avviso di Windows**: il giocatore può vedere «PC protetto da Windows», perché il file non è firmato. Avvisalo.",

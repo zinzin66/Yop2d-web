@@ -24,6 +24,7 @@ BLOCS = [
   "**Das Mausrad**: zoomen, in der Szene und auf der Seite der Knoten.",
   "**Rechte oder mittlere Taste gedrückt halten**: die Ansicht der Szene verschieben.",
   "**Die Taste F11**: Vollbild ein- oder ausschalten.",
+  "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Achtung: Läuft kein Spiel, schließt sie YopD. Speichere dein Projekt vorher.",
   "**Ein Bild oder einen Ton importieren**: Das gewohnte Windows-Fenster öffnet sich zur Auswahl der Datei.",
  ]),
 
@@ -35,6 +36,7 @@ BLOCS = [
   "Auf dem PC: Wähle auf dem Startbildschirm **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Vom PC auf das Tablet geht es genauso. Das importierte Projekt ist eine Kopie: Arbeite immer nur auf einem Gerät."),
+ ('att', "Einem Projekt, das mit der Windows-Testversion 7 gespeichert wurde, können auf Android (Versionen 254 und 255) 5 mitgelieferte Bilder von YopD fehlen: Kobold, Kiste, Ball, Münze und Stern. Deine eigenen Bilder sind nicht betroffen."),
 
  ('h2', "Das Spiel am PC veröffentlichen", 'publier'),
  ('p', "Öffne **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -46,7 +48,7 @@ BLOCS = [
 
  ('h2', "Das Spiel als .exe", 'exe'),
  ('ul', [
-  "**Eine einzige Datei**, etwa 40 MB groß. Gib sie so weiter, wie sie ist: Der Spieler braucht YopD nicht.",
+  "**Eine einzige Datei**, etwa 30-40 MB groß. Gib sie so weiter, wie sie ist: Der Spieler braucht YopD nicht.",
   "**Vollbild**: Das Spiel startet im Vollbild. F11 wechselt den Modus. Esc verlässt das Vollbild und schließt danach das Spiel.",
   "**Das Symbol**: Füge deinem Projekt ein Bild mit dem Namen `icon` hinzu. Sonst nimmt das Spiel das Symbol von YopD.",
   "**Die Warnung von Windows**: Der Spieler sieht vielleicht „Der Computer wurde durch Windows geschützt“, weil die Datei nicht signiert ist. Sag ihm vorher Bescheid.",

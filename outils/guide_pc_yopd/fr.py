@@ -24,6 +24,7 @@ BLOCS = [
   "**La molette** : zoomer, dans la scène comme sur la page des nœuds.",
   "**Le bouton droit ou celui du milieu, tenu** : déplacer la vue de la scène.",
   "**La touche F11** : passer en plein écran, ou en sortir.",
+  "**La touche Échap** : arrête le jeu que tu essaies. Attention : si aucun jeu ne tourne, elle ferme YopD. Enregistre ton projet avant.",
   "**Importer une image ou un son** : la fenêtre habituelle de Windows s'ouvre pour choisir le fichier.",
  ]),
 
@@ -35,6 +36,7 @@ BLOCS = [
   "Sur le PC : dans l'écran d'accueil, choisis **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Du PC vers la tablette, c'est pareil. Le projet importé est une copie : continue sur un seul appareil à la fois."),
+ ('att', "Un projet enregistré avec l'essai Windows 7 peut perdre, sur Android (essais 254 et 255), 5 images fournies avec YopD : le lutin, la caisse, la balle, la pièce et l'étoile. Tes propres images ne sont pas touchées."),
 
  ('h2', "Publier le jeu depuis le PC", 'publier'),
  ('p', "Ouvre **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -46,7 +48,7 @@ BLOCS = [
 
  ('h2', "Le jeu en .exe", 'exe'),
  ('ul', [
-  "**Un seul fichier**, d'environ 40 Mo. Donne-le tel quel : le joueur n'a pas besoin de YopD.",
+  "**Un seul fichier**, de 30 à 40 Mo environ. Donne-le tel quel : le joueur n'a pas besoin de YopD.",
   "**Plein écran** : le jeu démarre en plein écran. F11 change de mode. Échap sort du plein écran, puis ferme le jeu.",
   "**L'icône** : ajoute à ton projet une image nommée `icone`. Sinon, le jeu prend l'icône de YopD.",
   "**L'avertissement de Windows** : le joueur peut voir « Windows a protégé votre ordinateur », car le fichier n'est pas signé. Préviens-le.",
