@@ -7,7 +7,7 @@ On tape ce qu'on veut faire ; la page montre les tutoriels, les exemples en lign
 - Les EXEMPLES sont trouvés tout seuls : le script ouvre chaque zip de yopd/projets.json et regarde ses nœuds, objets et comportements.
   NOUVEAU PROJET EN LIGNE = relancer ce script.
 - Les idées et leurs mots proches : outils/recherche_yopd/idees.py. Les textes de la page : textes.py. Le moteur de recherche : recherche.js.
-- Les RÉGLAGES (Inspecteur, Comportement ; fr et en) : recherche_yopd/reglages.py, contrôlés avec le code de YopD par generer_reglages_yopd.py.
+- Les RÉGLAGES (Inspecteur, Comportement, Écran du jeu ; fr et en) : recherche_yopd/reglages.py, contrôlés avec le code de YopD par generer_reglages_yopd.py.
 - noms.json : les noms exacts des nœuds dans chaque langue, refaits quand on donne le clone de YopD (à faire quand YopD a de nouveaux nœuds).
 """
 import html, json, math, os, re, sys, zipfile
@@ -160,9 +160,9 @@ def reglages(langue):
     for g in REGLAGES:
         texte, seulement, mots, *titre = g['textes'][langue]
         chemin = [N(c) for c in chemins[g['lieu']]]
-        chemin[0] = '**%s** (%s)' % (chemin[0], t['droite'] + (', ' + t['haut'] if g['lieu'] == 'haut' else ''))
+        chemin[0] = '**%s** (%s)' % (chemin[0], t['projet'] if g['lieu'] == 'ecran' else t['droite'] + (', ' + t['haut'] if g['lieu'] == 'haut' else ''))
         chemin[1:] = ['**%s**' % c for c in chemin[1:]]
-        if g['id'] != 'reglages-scene':
+        if g['id'] != 'reglages-scene' and g['lieu'] != 'ecran':
             chemin.insert(0, t['choisir'])
         plus, c = [], info['compo'].get(g['id'])
         if c:
@@ -170,7 +170,7 @@ def reglages(langue):
             if c['choix']:
                 plus.append('%s %s' % (t['choix'], ', '.join(N(x) for x in c['choix'])))
             plus.append('%s %s' % (t['depart'], N(c['choix'][int(c['depart'])]) if c['choix'] else t['coche' if c['depart'] else 'pas_coche'] if c['sorte'] == 1 else nombre(c['depart'])))
-        elif len(g['noms']) == 1 and g['noms'][0] in info['choix'] and len(info['choix'][g['noms'][0]]) > 2:
+        elif len(g['noms']) == 1 and g['noms'][0] in info['choix'] and set(info['choix'][g['noms'][0]]) != {'Non', 'Oui'}:
             plus.append('%s %s' % (t['choix'], ', '.join(N(x) for x in info['choix'][g['noms'][0]])))
         noms = list(dict.fromkeys(N(n) for n in g['noms'] if '%1' not in n))
         fiches.append(dict(id=g['id'], g=g['lieu'], t=titre[0] if titre else ' / '.join(noms[:2]), l=chemin, x=propre(texte), s=propre(seulement or ''), d=' · '.join(plus),
@@ -241,7 +241,7 @@ def faire_page(langue, noms, projets):
         t.update(reglage=TEXTES_REGLAGES[langue]['titre'], seulement=TEXTES_REGLAGES[langue]['seulement'], verbes=TEXTES_REGLAGES[langue]['verbes'])
         for cle, nom, _ in LIEUX:
             nom = re.sub(r'\{N:([^}]+)\}', lambda m: m.group(1) if langue == 'fr' else NOMS_REGLAGES[langue][m.group(1)], nom[langue])
-            s.append('<h3 data-t="reglages">⚙️ %s : %s</h3>' % (html.escape(TEXTES_REGLAGES[langue]['tous']), html.escape(nom)))
+            s.append('<h3 data-t="reglages">⚙️ %s%s</h3>' % ('' if cle == 'ecran' else html.escape(TEXTES_REGLAGES[langue]['objet']) + ' : ', html.escape(nom)))
             s += ['<a href="?r=%s" data-r="%s" data-t="reglages">%s</a>' % (r['id'], r['id'], html.escape(r['t'])) for r in d['reglages'] if r['g'] == cle]
     # « --> » et « </script> » ne doivent pas fermer le script
     js = open(os.path.join(ICI, 'recherche_yopd', 'recherche.js'), encoding='utf-8').read()
