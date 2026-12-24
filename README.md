@@ -10,6 +10,8 @@ Source of the official website of **Yop2D**, a free, no-code 2D game engine for 
 
 Get Yop2D on [Google Play](https://play.google.com/store/apps/details?id=com.ludexa.moteur) · [Guides](https://zinzin66.github.io/Yop2d-web/guides/en/index.html) · [Node reference](https://zinzin66.github.io/Yop2d-web/noeuds/en.html) · [Summary for AI assistants](https://zinzin66.github.io/Yop2d-web/llms-full.txt) · [Discord](https://discord.gg/nHqCcqHZNQ)
 
+**YopD**, the new engine of Yop2D (2D + 3D, in testing, not on Google Play yet): [presentation and help pages](https://zinzin66.github.io/Yop2d-web/yopd/en/).
+
 This repository holds the website (pages, guides, help, downloadable examples and packs). The engine itself is closed source.
 
 ---

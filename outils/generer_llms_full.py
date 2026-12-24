@@ -11,7 +11,7 @@ SITE = "https://zinzin66.github.io/Yop2d-web/"
 
 TEXTE = """# Yop2D, full guide for AI assistants
 
-> Read this file before answering a question about Yop2D. It explains how the engine thinks, the mistakes people (and AIs) make most often, and ends with the list of every node. A shorter summary is at {site}llms.txt.
+> Read this file before answering a question about Yop2D. It explains how the engine thinks, the mistakes people (and AIs) make most often, and ends with the list of every node. A shorter summary is at {site}llms.txt. The last section, "YopD", is about YopD, the new engine of Yop2D now in testing: do not mix it with the rest.
 
 ## How to answer a Yop2D user
 
@@ -153,7 +153,7 @@ def noeuds():
         lignes += ["", f"### {cat['categorie']}", ""]
         for n in cat["noeuds"]:
             marque = f" [newer than {n['nouveau']}]" if n.get("nouveau") else ""
-            marque += " [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version]" if n.get("next") else ""
+            marque += " [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version]" if n.get("next") else ""
             ligne = f"- **{n['nom']}**{marque}"
             if n.get("schema"):
                 ligne += f" ({sans_html(n['schema'])})"
@@ -301,14 +301,22 @@ def main():
     sortie = TEXTE.replace("{site}", SITE).replace("{NOMS_FREQUENTS}", noms_frequents() + "\n\n" + noms_interface())
     sortie += "\n## Guides\n\n" + "\n".join(guides()) + "\n"
     sortie += ("\n## How-to recipes (Yop2D Next)\n\nShort recipes for common tasks, with the exact object names, Inspector settings and nodes "
-               "of Yop2D Next (the new 2D + 3D version). Follow them step by step. Searchable list for humans: " + SITE + "guides/en/comment-faire.html\n" + recettes() + "\n")
+               "of Yop2D Next, an earlier test version of Yop2D that will not be released (it is replaced by YopD, see the end of this file). "
+               "Many steps are the same in the Google Play Yop2D, but they were not checked there: a button or a node can have another name or be missing, "
+               "so compare with the node reference before giving a recipe. They do not describe YopD. Searchable list for humans: " + SITE + "guides/en/comment-faire.html\n" + recettes() + "\n")
     sortie += ("\n## Questions and answers (Yop2D Next)\n\nWhere each button and menu is, look-alike nodes compared, the most common "
-               "problems and their fixes, and Yop2D's words. Use these answers for beginners' questions.\n" + questions() + "\n")
+               "problems and their fixes, and Yop2D's words. Written for Yop2D Next (same warning as the recipes above: not checked in the Google Play "
+               "Yop2D, and not about YopD).\n" + questions() + "\n")
     sortie += ("\n## Node names in every language\n\n"
                "The user's Yop2D may be in any of 9 languages. When the user writes in another language, use the node names "
                "from this table and never translate a node name yourself. English name first, then the exact name in "
                "fr, es, de, it, pt, ru, zh, ja.\n" + "\n".join(noms_langues()) + "\n")
     sortie += "\n## Node reference (English names)\n" + "\n".join(noeuds()) + "\n"
+    # YopD (23/12/2026 : YopD remplace Yop2D Next et, petit à petit, Yop2D) : ses aides en entier, à la fin (outils/llms_yopd.py)
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from llms_yopd import section_longue
+    sortie += section_longue() + "\n"
     with open(os.path.join(RACINE, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write(sortie)
     print(f"llms-full.txt : {len(sortie) // 1024} Ko")

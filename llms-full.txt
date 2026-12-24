@@ -1,6 +1,6 @@
 # Yop2D, full guide for AI assistants
 
-> Read this file before answering a question about Yop2D. It explains how the engine thinks, the mistakes people (and AIs) make most often, and ends with the list of every node. A shorter summary is at https://zinzin66.github.io/Yop2d-web/llms.txt.
+> Read this file before answering a question about Yop2D. It explains how the engine thinks, the mistakes people (and AIs) make most often, and ends with the list of every node. A shorter summary is at https://zinzin66.github.io/Yop2d-web/llms.txt. The last section, "YopD", is about YopD, the new engine of Yop2D now in testing: do not mix it with the rest.
 
 ## How to answer a Yop2D user
 
@@ -359,7 +359,7 @@ Always use the exact node names of the node reference. A node marked `[newer tha
 
 ## How-to recipes (Yop2D Next)
 
-Short recipes for common tasks, with the exact object names, Inspector settings and nodes of Yop2D Next (the new 2D + 3D version). Follow them step by step. Searchable list for humans: https://zinzin66.github.io/Yop2d-web/guides/en/comment-faire.html
+Short recipes for common tasks, with the exact object names, Inspector settings and nodes of Yop2D Next, an earlier test version of Yop2D that will not be released (it is replaced by YopD, see the end of this file). Many steps are the same in the Google Play Yop2D, but they were not checked there: a button or a node can have another name or be missing, so compare with the node reference before giving a recipe. They do not describe YopD. Searchable list for humans: https://zinzin66.github.io/Yop2d-web/guides/en/comment-faire.html
 
 ### How to change the animation with the movement?
 (https://zinzin66.github.io/Yop2d-web/guides/en/faire-animations.html)
@@ -1334,7 +1334,7 @@ Tip: For walls: objects with the Ground / wall behaviour. The hero can't walk th
 
 ## Questions and answers (Yop2D Next)
 
-Where each button and menu is, look-alike nodes compared, the most common problems and their fixes, and Yop2D's words. Use these answers for beginners' questions.
+Where each button and menu is, look-alike nodes compared, the most common problems and their fixes, and Yop2D's words. Written for Yop2D Next (same warning as the recipes above: not checked in the Google Play Yop2D, and not about YopD).
 
 ### Where is…? Yop2D's buttons
 (https://zinzin66.github.io/Yop2d-web/guides/en/ou-trouver.html)
@@ -3412,14 +3412,14 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Local Event** (Input: Event name): Your own event, with the name you choose. It is started by the “Call event” node in the same Blueprint. Example: a “GameOver” event called from several places.
 - **On Action button**: Runs when the player presses the Action button: the one in the 3D hero's ready-made controls, a HUD button named "Action", or the action button of a gamepad. Example: talk to a character or open a door in an adventure game.
 - **If object touches Tag** (Inputs: Object, Tag): Runs once per contact when the chosen object touches an object with this tag. The touched object becomes the “Implied Object”. The "Touched side" setting limits the event to one side of the object (top, bottom, left, right): "top of the object" means something comes down on it, for example an elevator crushing it. "Anywhere" (default) ignores the side. Example: the player touches a coin (tag “piece”) → destroy the involved object and add 1 to the score.
-- **When an object has no health left** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Triggers when an object reaches zero health points (“Remove health points” node). Choose the object, or “# tag”. For example: add 10 to the score, launch an explosion.
-- **When the hero falls** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version]: Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Triggers when the 3D hero falls into the void: they come back by themselves to the last checkpoint touched (Object → 3D shapes → Checkpoint), or to their starting place. For example: link to “Add to a variable” (lives, -1).
-- **When an enemy attacks** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Triggers when a 3D enemy chasing the hero attacks them up close (the enemy's “Attacks within” setting). Choose the enemy, or “# tag” for all enemies with a tag. For example: link to “Add to a variable” (lives, -1).
-- **When the video ends** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the video of a “Video” object reaches the end (unless it loops). Example: after the intro cutscene, “Change scene” to the menu.
-- **When an interface element changes** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the player changes the value of an interface element: drop-down list, single choice, tabs, number − / +, scrolling list, inventory, stars, switch, checkbox, slider (when released). The choice number is read with =name.progression (from 0), its text with =name.texte.
-- **When the player has finished writing** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the player has finished writing in a text field (taps OK). The text is already in the field's variable, and can also be read with =name.texte. For example: connect to “Condition” (reponse = 42) to check an answer.
-- **When a rope is cut** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the finger slices a rope (“Link two objects” node, “The finger can cut it” = yes). The object tied to the rope becomes the involved object. Choose the object, or “# tag”. For example: play a “snip” sound.
-- **When a drawing is finished** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the player lifts the finger after a line (node “Draw with your finger”): the drawing has just become a physics object, it is the involved object. Choose “# tag” (the drawings' tag, “dessin” by default). For example: wake the ball up at the first drawing.
+- **When an object has no health left** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Triggers when an object reaches zero health points (“Remove health points” node). Choose the object, or “# tag”. For example: add 10 to the score, launch an explosion.
+- **When the hero falls** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version]: Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Triggers when the 3D hero falls into the void: they come back by themselves to the last checkpoint touched (Object → 3D shapes → Checkpoint), or to their starting place. For example: link to “Add to a variable” (lives, -1).
+- **When an enemy attacks** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Triggers when a 3D enemy chasing the hero attacks them up close (the enemy's “Attacks within” setting). Choose the enemy, or “# tag” for all enemies with a tag. For example: link to “Add to a variable” (lives, -1).
+- **When the video ends** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the video of a “Video” object reaches the end (unless it loops). Example: after the intro cutscene, “Change scene” to the menu.
+- **When an interface element changes** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the player changes the value of an interface element: drop-down list, single choice, tabs, number − / +, scrolling list, inventory, stars, switch, checkbox, slider (when released). The choice number is read with =name.progression (from 0), its text with =name.texte.
+- **When the player has finished writing** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the player has finished writing in a text field (taps OK). The text is already in the field's variable, and can also be read with =name.texte. For example: connect to “Condition” (reponse = 42) to check an answer.
+- **When a rope is cut** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the finger slices a rope (“Link two objects” node, “The finger can cut it” = yes). The object tied to the rope becomes the involved object. Choose the object, or “# tag”. For example: play a “snip” sound.
+- **When a drawing is finished** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fires when the player lifts the finger after a line (node “Draw with your finger”): the drawing has just become a physics object, it is the involved object. Choose “# tag” (the drawings' tag, “dessin” by default). For example: wake the ball up at the first drawing.
 
 ### Scene & HUD
 
@@ -3435,8 +3435,8 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Quit the game** (Output: none (end of script)): Closes the exported game. In the editor (▶), the game stops as with the ■ button; in a web game, the game starts over from the beginning. Example: a “Quit” button in the main menu.
 - **Reset the tilt to zero** [newer than 1262]: Needs Yop2D version 1262 or newer (the last number of the version, for example 1.0.1262). If your version is older, update Yop2D. The way the player holds their phone right now becomes the “zero” of the tilt: inclinaison.x and inclinaison.y are 0, and objects driven by “Tilt” or marbles stay still. Handy when the player settles into a new position, or at the start of a level. Without this node, the zero is the phone position when the game starts. Example: A “Recenter” button → this node: the marble calms down, even if the player changed position.
 - **Vibration** (Input: Duration (milliseconds, 1000 = 1 s)): Makes the phone vibrate for the chosen duration (in milliseconds). Without a vibration motor, nothing happens. Example: 100 ms when the player gets hit.
-- **Enable / disable an element** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, The element becomes): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Greys out an interface element (it no longer reacts to the finger) or makes it usable again. Also works for an ordinary touchable object. Example: “Buy” disabled while coins < 10.
-- **Change the choices of a list** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, The choices (separated by commas), Choice shown (0 = the 1st, -1 = no change)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Replaces the choices of a drop-down list, single choice, tabs, scrolling list or inventory, and can choose which one is shown. Example: choices “Sword, Bow, Staff”, choice shown 0.
+- **Enable / disable an element** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, The element becomes): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Greys out an interface element (it no longer reacts to the finger) or makes it usable again. Also works for an ordinary touchable object. Example: “Buy” disabled while coins < 10.
+- **Change the choices of a list** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, The choices (separated by commas), Choice shown (0 = the 1st, -1 = no change)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Replaces the choices of a drop-down list, single choice, tabs, scrolling list or inventory, and can choose which one is shown. Example: choices “Sword, Bow, Staff”, choice shown 0.
 
 ### Time
 
@@ -3494,9 +3494,9 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Restore state**: Puts the scene back as it was at the last “Save state”. If there is no save yet, nothing changes. Example: start again from the checkpoint after a fall.
 - **Save variables to a file** (Inputs: Save name, Variables (empty = all), Also object variables (life, attack…)): Writes the values of your variables (global ones and the scene's) to a file on the device, so they are still there when the player closes and reopens the game. “Save name” lets you keep several games. Leave “Variables” empty to keep everything, or type names separated by commas (score, lives). Unlike “Save state”, it survives closing the game. Example: When the player scores: “Add to Variable” on “score”, then “Save variables to a file”. The score is written to the file at every point.
 - **Load variables from a file** (Inputs: Save name, Variables (empty = all), Also object variables (life, attack…)  →  Outputs: Loaded / No save found): Brings back the values written by “Save variables to a file” (same save name). Every variable that still exists gets its saved value back. Output “Loaded” when it worked, “No save found” on the very first game. Often placed right after “At start”. Example: Right after “On Start”: “Load variables from a file”, then “Set a property” to show the score that was found.
-- **Delete a save** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Save name (* = all)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Deletes a slot written by “Save variables to a file” (same “Save name”). Handy for “New game” or to erase the player's data. Write * instead of the name to delete ALL saves of this game. If the slot does not exist, nothing happens.
-- **If a save exists** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Save name  →  Outputs: True / False): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Tells whether a save already exists (same “Save name” as “Save variables to a file”) without loading anything. “True” output if there is one, “False” otherwise. For example to show or hide the “Continue” button of a menu.
-- **Give a row's values (table)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Data table, Row (empty = the object's name)  →  Outputs: Found / Not found): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object receives all the values of a row of a data table (Add → Tools → Data tables): each column becomes an object variable (“Vie” → vie, “Gagne XP” → gagne_xp), an image column changes its image. Empty row: the row named like the object (“Slime 2” takes “Slime”), otherwise one of its tags. Example: at start, each monster gets its health and attack.
+- **Delete a save** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Save name (* = all)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Deletes a slot written by “Save variables to a file” (same “Save name”). Handy for “New game” or to erase the player's data. Write * instead of the name to delete ALL saves of this game. If the slot does not exist, nothing happens.
+- **If a save exists** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Save name  →  Outputs: True / False): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Tells whether a save already exists (same “Save name” as “Save variables to a file”) without loading anything. “True” output if there is one, “False” otherwise. For example to show or hide the “Continue” button of a menu.
+- **Give a row's values (table)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Data table, Row (empty = the object's name)  →  Outputs: Found / Not found): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object receives all the values of a row of a data table (Add → Tools → Data tables): each column becomes an object variable (“Vie” → vie, “Gagne XP” → gagne_xp), an image column changes its image. Empty row: the row named like the object (“Slime 2” takes “Slime”), otherwise one of its tags. Example: at start, each monster gets its health and attack.
 
 ### Texts & Dialogues
 
@@ -3504,7 +3504,7 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Modify Text** (Inputs: Object, New text): Replaces the text of a Text object. Start with = to show a calculation. Example: ="Score: " + score
 - **Write to the log (for debugging)** (Input: Message): Writes a message in the project log (diagnostic file), without showing anything in the game. Start with = to write a calculation. Example: ="health = " + vie, to check a value while testing.
 - **Show dialogue** (Inputs: Object, Sentence name (in the game texts), Letter by letter): Writes into the Text object the sentence matching the key, from the dialogue file (dialogues.txt). Several languages: write “hello.en = Hello”, “hello.fr = Bonjour”…; the game uses the language in the “langue” variable, otherwise the phone language. “\n” = new line. Example: the key “hello_merchant” shows the merchant's line.
-- **Show an alert window** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Title, Message, Button text, Pause the game while it is shown): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Shows a window with a title, a message and a button (OK). The game can pause meanwhile; what follows starts when the player taps the button.
+- **Show an alert window** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Title, Message, Button text, Pause the game while it is shown): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Shows a window with a title, a message and a button (OK). The game can pause meanwhile; what follows starts when the player taps the button.
 - **Append to text** (Inputs: Object, Variable, Text to add): Adds text at the end of a variable of type Text. Example: type a password letter by letter.
 
 ### Logic & Conditions
@@ -3521,8 +3521,8 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **If the object leaves the screen** (Inputs: Object, Margin (pixels)  →  Outputs: True / False / Then): True if the object is completely off the screen (plus the margin), False otherwise. Example: destroy bullets that leave the screen.
 - **If / Else** (Inputs: If (condition), Else if (condition)  →  Outputs: If / Else if / Else / Then): Tests the first condition, then the second: follows “If”, “Else if” or “Else”. “Then” runs afterwards. Example: if score >= 100 → gold, else if score >= 50 → silver, else → bronze.
 - **By value** (Inputs: Value to test, Case 1, Case 2, Case 3, Case 4, Case 5, Case 6  →  Outputs: 1 / 2 / 3 / 4 / 5 / 6 / None / Then): Compares the value to test with cases 1 to 6 and follows the output of the first matching case; “None” if nothing matches. An empty case is skipped. Example: depending on “weapon”: 1 = sword, 2 = bow, 3 = wand.
-- **For each table row** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Data table  →  Outputs: For each one / Done): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Goes through each row of a data table, right away, one after another: the “For each one” output runs once per row (the ligne_tableau variable holds its name, numero_ligne its number), then “Done”.
-- **For each object (with a tag)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Objects' tag  →  Outputs: For each one / Done): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Goes through each object that has a tag, right away, one after another: the “For each one” output runs once per object (it becomes the involved object; numero_objet = its number), then “Done”.
+- **For each table row** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Data table  →  Outputs: For each one / Done): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Goes through each row of a data table, right away, one after another: the “For each one” output runs once per row (the ligne_tableau variable holds its name, numero_ligne its number), then “Done”.
+- **For each object (with a tag)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Objects' tag  →  Outputs: For each one / Done): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Goes through each object that has a tag, right away, one after another: the “For each one” output runs once per object (it becomes the involved object; numero_objet = its number), then “Done”.
 
 ### Objects (create, destroy, shoot)
 
@@ -3539,7 +3539,7 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Destroy the object after a delay (seconds)** (Inputs: Object, Delay (seconds)): Removes the chosen object after a delay (in seconds). Handy to make an explosion disappear once its animation is over. Example: after “Generate clone (Spawner)” and “Play animation”, the explosion image is destroyed 0.4 seconds later.
 - **Set Progress** (Inputs: Object, New progress): Sets how full a progress bar is, between its minimum and maximum. Example: “New progress” = vie (health), for a health bar.
 - **Create object** (Inputs: Object, X position, Y position): Creates a copy of the chosen object (the model) at position X, Y. The copy becomes the “Implied Object”. Example: add a crate at an exact spot.
-- **Remove health points** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Points removed (negative = heal), Disappears at zero): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Removes health points from the object: its “Health points” in the Inspector (3D object), or the health given by “Give health to the object” (2D and 3D). At zero, the “When an object has no health left” event starts, then the object disappears (unless “Disappears at zero” = no). A negative number heals. Example: “If # bullet touches # enemy” -> Remove health points (Involved object, 1).
+- **Remove health points** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Points removed (negative = heal), Disappears at zero): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Removes health points from the object: its “Health points” in the Inspector (3D object), or the health given by “Give health to the object” (2D and 3D). At zero, the “When an object has no health left” event starts, then the object disappears (unless “Disappears at zero” = no). A negative number heals. Example: “If # bullet touches # enemy” -> Remove health points (Involved object, 1).
 
 ### Appearance & Objects
 
@@ -3548,7 +3548,7 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Bring to front / send back** (Inputs: Object, Depth (bigger = in front)): Changes the object's layer: the bigger the number, the more the object is in front of others. Example: put the player in front of a decoration.
 - **Grow / shrink** (Inputs: Object, Horizontal size (1 = normal), Vertical size (1 = normal)): Changes the object's size: 1 = normal, 2 = twice as big, 0.5 = half. Example: the player grows after eating a mushroom.
 - **Change Image** (Inputs: Object, Image): Replaces the object's image with another image from the project. Empty = no image. Example: the character looks left or right depending on the button.
-- **Change the text font** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Font (empty = normal font)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the font of a text object during the game. Tap the “Font” line to pick it in the library (preview “Abc 123”). The first card brings back the normal font. Handy for a shouting character, a subtitle or a warning message. For size and alignment, use “Set a property”.
+- **Change the text font** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Font (empty = normal font)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the font of a text object during the game. Tap the “Font” line to pick it in the library (preview “Abc 123”). The first card brings back the normal font. Handy for a shouting character, a subtitle or a warning message. For size and alignment, use “Set a property”.
 - **Modify Color** (Inputs: Object, Color): Changes the object's color. An image is tinted with this color (White = its original image); the object's transparency is kept. Example: a button turns green when the answer is right.
 - **Color Filter** (Inputs: Object, Filter): Applies a filter to the object: Black and White, Sepia, Invert, or None to remove it. Example: switch to black and white during a flashback.
 - **Color blending (light effect)** (Inputs: Object, Filter): Changes how the object blends with what is behind it (Additive, Multiply, Screen, Invert). Example: Additive for a glowing light or flame.
@@ -3589,7 +3589,7 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **If the cell is reachable** (Inputs: Column, Row, Zone name (optional)  →  Outputs: True / False): True if the cell (column, row) is one of the shown cells. By default: the cell the finger touches. False otherwise. Example: refuse a move that is too far with "too far!".
 - **Give a unit sheet** (Inputs: Object, Health points, Attack, Defense, Movement (steps), Attack range (cells), Other statistics (e.g. munitions = 3, armure = 2)): Gives the object its sheet: health, attack, defense, movement and range (object variables "vie", "attaque", "defense", "mouvement", "portee"). They can be read anywhere with a formula, e.g. =hero.mouvement for the number of steps of the reachable cells. Put this node "At start" of each unit, or in a reusable unit prefab. Example: create an archer: health 8, attack 4, defense 0, movement 4, range 3.
 - **Attack** (Inputs: Object A, Object B, Attack power (%), Count the defense of the target's terrain, Always at least 1 damage, Destroy the target when its health runs out, Free damage formula (e.g. attacker.attaque * 2 - target.armure); empty = normal calculation, Bonus by target tags (e.g. cavalry = 150, light = 120: % of damage), Bonus by attacker tags (e.g. spear = 130), Statistic used up at each attack (e.g. ammo: no attack at 0), Piercing: % of defense ignored (0 = none), Counterattack: % of the target's attack returned if it survives and the attacker is in its range (0 = none), Height bonus: % damage per level of difference (e.g. 15; higher = more, lower = less), Guard: tag of adjacent allies that strengthen the target's defense (e.g. spear), Guard: defense gained per adjacent ally  →  Outputs: Still alive / Out of health / Attacker destroyed (counterattack)): Object A attacks object B: damage = A's attack × power × bonuses − B's defense − B's terrain defense. Exits “Still alive” and “Out of health” (the target is destroyed if the box is ticked), and “Attacker destroyed” if a counterattack kills it. Both objects need a unit sheet. The “regle: spear > cavalry = 150” rules of donnees.txt apply by themselves. In advanced: bonuses by tags (“cavalry = 150”), PIERCING (percentage of defense ignored, for a spear or a crossbow), COUNTERATTACK (percentage of the target's attack returned if it survives and the attacker is in its range), HEIGHT BONUS (percentage of damage per level of difference: the one higher up hits harder), GUARD (each adjacent ally with the chosen tag adds defense to the target: a shield wall), a free formula, and a statistic used up at each attack (ammo). Example: the spear (piercing 40) against heavy cavalry; the archer on the hill (height +15%).
-- **Hit zone (fighting)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Who gets hit (tag of the target or its zones), Distance in front of the character (px), Zone width (px), Zone height (px), Start of the hit (seconds after the node), How long the zone is active (seconds), Damage taken off the target's life, Knockback: the target is pushed by (px), Vertical offset (px, negative = higher), Damage by zone hit (e.g. head=150, legs=70), Hit several targets at once, Direction of the hit, Show the zone in game (to adjust it)  →  Outputs: Hit / Missed): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. For fighting games: makes an invisible zone appear IN FRONT of the object that hits, after a short delay, and keeps it active for a short moment. Any object with the chosen tag that enters the zone is hit (only once per hit): its “life” goes down (see “Give a unit sheet”) and it is pushed back. If the target is a character with CHILD zones (head, body, legs, each with its own tag), “Damage by zone hit” (e.g. head=150, legs=70) changes the damage, and “the involved object” is the character that was hit. Outputs “Hit” (once) and “Missed” (at the end, if nobody was hit). Example: Punch button → “Play animation” attack → Hit zone (start 0.12 s, duration 0.12 s); “Hit” → “Hit stop” and a sound. Tick “Show the zone in game” to adjust the size.
+- **Hit zone (fighting)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Who gets hit (tag of the target or its zones), Distance in front of the character (px), Zone width (px), Zone height (px), Start of the hit (seconds after the node), How long the zone is active (seconds), Damage taken off the target's life, Knockback: the target is pushed by (px), Vertical offset (px, negative = higher), Damage by zone hit (e.g. head=150, legs=70), Hit several targets at once, Direction of the hit, Show the zone in game (to adjust it)  →  Outputs: Hit / Missed): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. For fighting games: makes an invisible zone appear IN FRONT of the object that hits, after a short delay, and keeps it active for a short moment. Any object with the chosen tag that enters the zone is hit (only once per hit): its “life” goes down (see “Give a unit sheet”) and it is pushed back. If the target is a character with CHILD zones (head, body, legs, each with its own tag), “Damage by zone hit” (e.g. head=150, legs=70) changes the damage, and “the involved object” is the character that was hit. Outputs “Hit” (once) and “Missed” (at the end, if nobody was hit). Example: Punch button → “Play animation” attack → Hit zone (start 0.12 s, duration 0.12 s); “Hit” → “Hit stop” and a sound. Tick “Show the zone in game” to adjust the size.
 - **Apply data (unit, weapon)** (Inputs: Object, Name in donnees.txt (e.g. Knight)  →  Outputs: Found / Not found): Gives object A every value of a unit or a weapon: a row with the same name in a data table (Object → Tools → Data tables; columns Vie (health), Attaque (attack), Défense (defense)… and a Tags column), or the donnees.txt file of a project from the old Yop2D (“unite Knight: vie=12, attaque=5, tags=cavalry heavy”). You change the game's balance by editing the table, without touching the nodes. Exits “Found” / “Not found”. Example: at the start of the game, for each hero: Apply data “Knight”.
 - **Set tile height** (Inputs: Start column, Start row, Number of columns, Number of rows, Height (0 = flat)): Gives a height (a level: 0 = flat, 1, 2, 3…) to a rectangle of grid tiles: start column and row, number of columns and rows. Heights drive the height bonus of “Attack” and block sight in the fog of war (a hill hides what is behind it). You can also write them in donnees.txt (“hauteur 3,4 = 2” or a “hauteurs:” block with one digit per tile). Read them with the formula hauteur(column, row) or with the green nodes “Height of the touched tile” / “Height of the tile under an object”. Example: a 3 x 2 tile hill at height 2, so an archer standing on it hits harder.
 - **Give a state (poison, slow…)** (Inputs: Object, State name (e.g. Poison; set in donnees.txt), Duration in turns (empty = from donnees.txt), Damage each turn (empty = donnees.txt), Statistic changed (e.g. mouvement; empty = donnees.txt), Change to this statistic (e.g. -2)): Gives the unit a state for a number of TURNS: poison (damage every turn), slow (movement drops), blessed (attack rises)… Everything can be written in donnees.txt (“etat Poison: duree=3, degats=2”, “etat Slow: duree=2, stat=mouvement, delta=-2”): then only the state's name is needed. Damage lands at the start of each turn of the unit's team, then the state loses a turn; at the end, the changed statistic goes back to normal. Giving the same state again extends it instead of doubling it. The unit keeps an “etat_” statistic (turns left), readable in a formula. Needs “Go to next turn”. Example: a poisoned arrow: Attack → still alive → give the “Poison” state to the target.
@@ -3608,7 +3608,7 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Change a statistic** (Inputs: Object, Statistic name (e.g. ammo), What to do, By how much): Changes a statistic you invented for an object (ammo, armor, mana, fuel…): add to it, subtract from it or set it to a value. If it does not exist yet, it is created at 0. You can then read it anywhere: =archer.ammo. Example: After a shot: Change a statistic → object “archer”, statistic “ammo”, Subtract 1.
 - **If the statistic…** (Inputs: Object, Statistic name (e.g. ammo), Comparison, Value  →  Outputs: True / False): Compares an object's statistic with a value and follows the “true” or “false” exit: for example “ammo is greater than 0”. A statistic that does not exist counts as 0. Example: Before shooting: If the archer's “ammo” statistic is greater than 0 → shoot; otherwise → show “Out of arrows”.
 - **Choose a target** (Inputs: Object, Tags of possible targets (comma-separated), Which target to pick?, Range in cells (0 = unlimited; e.g. =monster.portee), Minimum range (0 = none), Range shape, My positions (column,row; e.g. 2,1 ; -2,1), Statistic (for the “statistic” rules, e.g. defense), Range in pixels, as a circle (0 = use the range in cells)  →  Outputs: Target found / No target): Object A looks among the objects that carry one of the requested tags for those WITHIN ITS RANGE (same shapes as “Show reachable cells”), then picks one: the closest, the one with the least or the most health, or the lowest / highest value of a statistic. “Target found” output: it becomes “the involved object” (for Attack, Go to…). “No target” output: nobody in range. Perfect for the intelligence of a monster or a turret. A hidden object (a template placed off screen…) is never picked. Example: a monster: “Choose a target” (tag “hero”, the closest, range =monster.range), then “Attack” on “Target found”.
-- **Grid shape (hexagons, isometric)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Cell shape, Cell width in pixels (0 = automatic), Cell height in pixels (0 = automatic), Corner of cell 0,0: x position, Corner of cell 0,0: y position, Number of columns (0 = grid without edges), Number of rows (0 = grid without edges)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the SHAPE of the whole game's grid: "square" (as before), "hexagons" (6 neighbors, offset columns) or "isometric" (diamond cells, angled view). Place it under "At start". After that, ALL grid nodes adapt: “Show reachable cells”, “Go to the cell (path)”, “Move the piece one cell” (with its 4 diagonals), “Place on a cell (column, row)”, paths, range, “Attack”, turns. Column / row numbers stay the same (0, 1, 2…); the green nodes "Touched column" / "Touched row" give the right cell. To draw the map, place your cell images (hexagons or diamonds); a "Tile layer" can serve as an invisible data map (terrain, walls): same cell number. Cell width / height: in pixels (0 = automatic).
+- **Grid shape (hexagons, isometric)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Cell shape, Cell width in pixels (0 = automatic), Cell height in pixels (0 = automatic), Corner of cell 0,0: x position, Corner of cell 0,0: y position, Number of columns (0 = grid without edges), Number of rows (0 = grid without edges)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the SHAPE of the whole game's grid: "square" (as before), "hexagons" (6 neighbors, offset columns) or "isometric" (diamond cells, angled view). Place it under "At start". After that, ALL grid nodes adapt: “Show reachable cells”, “Go to the cell (path)”, “Move the piece one cell” (with its 4 diagonals), “Place on a cell (column, row)”, paths, range, “Attack”, turns. Column / row numbers stay the same (0, 1, 2…); the green nodes "Touched column" / "Touched row" give the right cell. To draw the map, place your cell images (hexagons or diamonds); a "Tile layer" can serve as an invisible data map (terrain, walls): same cell number. Cell width / height: in pixels (0 = automatic).
 
 ### Values (green wires)
 
@@ -3633,12 +3633,12 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 ### Puzzles and cards
 
 - **Fill the grid** (Inputs: Object, Columns, Rows, Model objects (names separated by commas)): Splits object A (the board) into columns and rows and puts in each cell a copy of a model object picked at random (at least 3 models, names separated by commas). There is never a match at the start, and the pieces drop in from the top. Use it before “Play on the grid (match 3)”. Example: at the start, an 8 x 8 grid of candies "red, orange, yellow, green, blue, pink".
-- **Connect the dots** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Columns, Rows, Dots' tag, Wire thickness (% of the cell), Finger: X, Finger: Y  →  Outputs: Pair connected / Everything connected): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Wire-connecting game (put it under “Finger pressed”): the grid = the chosen object, cut into columns x rows; the dots = objects with the chosen tag, their “couleur” variable (#rrggbb) makes the pairs. The finger pulls a wire cell by cell from a dot to its twin; going back shortens the wire; crossing another wire cuts it. Outputs “Pair connected” and “Everything connected”; variables “fils_relies” and “cases_remplies” (%). Example: Finger pressed -> Connect the dots (Grid, 5 x 5) -> Everything connected -> next level.
+- **Connect the dots** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Columns, Rows, Dots' tag, Wire thickness (% of the cell), Finger: X, Finger: Y  →  Outputs: Pair connected / Everything connected): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Wire-connecting game (put it under “Finger pressed”): the grid = the chosen object, cut into columns x rows; the dots = objects with the chosen tag, their “couleur” variable (#rrggbb) makes the pairs. The finger pulls a wire cell by cell from a dot to its twin; going back shortens the wire; crossing another wire cuts it. Outputs “Pair connected” and “Everything connected”; variables “fils_relies” and “cases_remplies” (%). Example: Finger pressed -> Connect the dots (Grid, 5 x 5) -> Everything connected -> next level.
 - **Play on the grid (match 3)** (Inputs: Object, Finger X position, Finger Y position  →  Outputs: For each matched piece / Move finished / Swap refused): The heart of a match-3 game (Candy Crush style), to put under “Finger held down”. Touching a piece selects it, touching its neighbour (or sliding the finger to it) swaps them. The swap only stays if it lines up 3 or more identical pieces; otherwise they go back (“Swap refused”). Each matched piece starts “For each matched piece” (the involved object is the piece), then disappears; pieces fall, new ones arrive and combos happen by themselves. When everything is still: “Move finished”. With no possible move, the grid shuffles itself. Example: “For each matched piece”: +10 points and sparkles on the piece; “Move finished”: one move less.
 - **Shuffle the grid** (Input: Object): Moves all the pieces of object A's grid to new places, without creating a match and keeping at least one possible move. Example: a "Shuffle" button when the player is stuck.
-- **Draw cards** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Deck tag, Hand tag, Cards in hand (fill up to), Row centre: X, Row centre: Y, Gap between cards (pixels)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fills the hand: takes random cards from the deck (objects with the deck tag) until the hand has the wanted number, gives them the hand tag instead, shows them and lines them up sorted by value. Each card can have a “valeur” variable (2 to 14, Ace = 14) and a “couleur” variable. Example: at start and after each hand played, “Draw cards” (paquet, main, 8).
-- **Arrange the cards** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Cards' tag, Row centre: X, Row centre: Y, Gap between cards (pixels), Tag of raised (chosen) cards, Height of raised cards (pixels)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Smoothly lines up the objects of a tag in a centred row, sorted by their “valeur” variable. Those that also have the raised-cards tag (“choisie”) sit a bit higher. Example: after tapping a card (it gets or loses the “choisie” tag), “Arrange the cards” (main) raises or lowers it.
-- **Card combination (poker)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Tag of the cards to check  →  Outputs: High card / Pair / Two pair / Three of a kind / Straight / Flush / Full house / Four of a kind / Straight flush / No card / Then): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Looks at the cards of a tag (variables “valeur” 2 to 14 and “couleur”) and leaves by the output of their poker combination: High card, Pair, Two pair, Three of a kind, Straight, Flush, Full house, Four of a kind, Straight flush (straight and flush need 5 cards). It also writes variables: “combinaison” (its name), “cartes_jetons” (2 to 10 = their value, Jack / Queen / King = 10, Ace = 11) and “cartes_nombre”. Example: “Play” button -> Combination (choisie) -> Pair -> Set Variable (mult, 2).
+- **Draw cards** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Deck tag, Hand tag, Cards in hand (fill up to), Row centre: X, Row centre: Y, Gap between cards (pixels)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Fills the hand: takes random cards from the deck (objects with the deck tag) until the hand has the wanted number, gives them the hand tag instead, shows them and lines them up sorted by value. Each card can have a “valeur” variable (2 to 14, Ace = 14) and a “couleur” variable. Example: at start and after each hand played, “Draw cards” (paquet, main, 8).
+- **Arrange the cards** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Cards' tag, Row centre: X, Row centre: Y, Gap between cards (pixels), Tag of raised (chosen) cards, Height of raised cards (pixels)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Smoothly lines up the objects of a tag in a centred row, sorted by their “valeur” variable. Those that also have the raised-cards tag (“choisie”) sit a bit higher. Example: after tapping a card (it gets or loses the “choisie” tag), “Arrange the cards” (main) raises or lowers it.
+- **Card combination (poker)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Tag of the cards to check  →  Outputs: High card / Pair / Two pair / Three of a kind / Straight / Flush / Full house / Four of a kind / Straight flush / No card / Then): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Looks at the cards of a tag (variables “valeur” 2 to 14 and “couleur”) and leaves by the output of their poker combination: High card, Pair, Two pair, Three of a kind, Straight, Flush, Full house, Four of a kind, Straight flush (straight and flush need 5 cards). It also writes variables: “combinaison” (its name), “cartes_jetons” (2 to 10 = their value, Jack / Queen / King = 10, Ace = 11) and “cartes_nombre”. Example: “Play” button -> Combination (choisie) -> Pair -> Set Variable (mult, 2).
 - **Shuffle places** (Input: Object): Randomly swaps the places of all objects with the chosen tag (Object A = "# tag"). Their child objects follow them. Example: shuffle the cards of a memory game at the start, or the cups of a shell game.
 
 ### Camera
@@ -3669,21 +3669,21 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Pause animation** (Input: Object): Pauses the animation on the current frame. Example: freeze the character during a pause.
 - **Resume animation** (Input: Object): Resumes the animation where it was paused. Example: after the pause.
 - **Animation speed** (Inputs: Object, Speed (frames/second)): Changes the animation speed (frames per second) without restarting it. Example: running faster = faster animation.
-- **Look at (character)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, Toward, On (no = stop)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A Workshop character turns its head toward the finger or an object (Object B) while it keeps moving. “On: no” stops it.
-- **Aim with the arm (character)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, Toward, On (no = stop)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A Workshop character points its front arm at the finger or an object (Object B): to shoot, point, aim. “On: no” stops it.
-- **Make it talk (portrait)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Duration (seconds, 0 = stop)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The mouth of an animated portrait (Animated portrait tool) moves for the chosen time, without a dialogue box: for example during a recorded voice. 0 stops it. In “Say a line”, its mouth already moves on its own.
-- **Change the expression (portrait)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Facial expression): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. An animated portrait smoothly takes the expression with this name (set in the Animated portrait tool: Happy, Sad, Surprised…). In “Say a line”, the line's emotion already picks the expression with the same name.
-- **Tilt the head (portrait)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Direction): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. An animated portrait tilts its head left or right (the angle from its settings) and stays that way, or stands straight. “On its own”: it starts moving its head by itself again. For example: a curious look during a question.
+- **Look at (character)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, Toward, On (no = stop)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A Workshop character turns its head toward the finger or an object (Object B) while it keeps moving. “On: no” stops it.
+- **Aim with the arm (character)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, Toward, On (no = stop)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A Workshop character points its front arm at the finger or an object (Object B): to shoot, point, aim. “On: no” stops it.
+- **Make it talk (portrait)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Duration (seconds, 0 = stop)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The mouth of an animated portrait (Animated portrait tool) moves for the chosen time, without a dialogue box: for example during a recorded voice. 0 stops it. In “Say a line”, its mouth already moves on its own.
+- **Change the expression (portrait)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Facial expression): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. An animated portrait smoothly takes the expression with this name (set in the Animated portrait tool: Happy, Sad, Surprised…). In “Say a line”, the line's emotion already picks the expression with the same name.
+- **Tilt the head (portrait)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Direction): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. An animated portrait tilts its head left or right (the angle from its settings) and stays that way, or stands straight. “On its own”: it starts moving its head by itself again. For example: a curious look during a question.
 
 ### Audio
 
 - **Play sound** (Inputs: Sound file, Volume (%, 100 = full)): Plays a sound effect. Several sounds can play at the same time. Example: a “bling” when a coin is picked up.
 - **Play music** (Inputs: Music file, Loop (yes / no), Volume (%, 100 = full)): Starts a music track, replacing the current one. Do not put it under “Every frame” (it would restart all the time). Example: the level music, at start.
 - **Stop music**: Stops the current music. Example: silence on the Game Over screen.
-- **Master volume** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Volume of all sounds (0 = muted, 100 = normal)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Sets at once the volume of EVERYTHING that plays in the game: music, sound effects, voices, videos, 3D sounds. 0 = muted, 100 = normal. Example: a 🔇 “Mute” button sets 0, a 🔊 button sets 100 again.
-- **Play the video** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, From the start): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Starts the video of a “Video” object (where it stopped, or from the start). The video's sound plays with it.
-- **Pause the video** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Stops the video on the current frame; “Play the video” resumes it there.
-- **Stop the video** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Stops the video and goes back to its first frame.
+- **Master volume** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Volume of all sounds (0 = muted, 100 = normal)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Sets at once the volume of EVERYTHING that plays in the game: music, sound effects, voices, videos, 3D sounds. 0 = muted, 100 = normal. Example: a 🔇 “Mute” button sets 0, a 🔊 button sets 100 again.
+- **Play the video** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, From the start): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Starts the video of a “Video” object (where it stopped, or from the start). The video's sound plays with it.
+- **Pause the video** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Stops the video on the current frame; “Play the video” resumes it there.
+- **Stop the video** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Stops the video and goes back to its first frame.
 
 ### Story and dialogues
 
@@ -3713,9 +3713,9 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 - **Launch (angle and speed)** (Inputs: Object, Angle (degrees: 0 = right, -90 = up, 90 = down, 180 = left), Starting speed (pixels per second), How): Launches a physics object in a direction: you give the angle (0 = to the right, -90 = up, 90 = down, 180 = to the left) and the starting speed. Gravity then does the rest: the object follows a curve. Ideal for a slingshot game, a cannon, a ball throw. The angle can be a formula (for example the angle between the object and the finger). Example: a slingshot: when the finger lets go, launch the bird at the angle of the elastic.
 - **Explosion (physics blast)** (Inputs: Object, Center: X position (empty = at the object's center), Center: Y position (empty = at the object's center), Blast radius (pixels), Force at the center (speed given, pixels per second), Only objects with this tag (empty = all)): Blasts every physics object around a point: the closer to the center, the harder they are thrown, and they start to spin. The center is the middle of the chosen object, or an (x, y) point if you write one. You set the blast radius and the force (the speed given at the center). Option: only objects with a certain tag. The node destroys nothing: combine it with “Particle effect” and “Destroy object” for a real explosion. Example: a bomb: when it touches the ground, explosion with radius 500 and force 1800, then destroy the bomb.
 - **Join two objects (physics)** (Inputs: Object A, Object B, Kind of link, Link name (to adjust or cut it later), Point of object A where the link is made, Point of object B (rod, spring, rope), Shift the point to the right (pixels), Shift the point downwards (pixels), Do the two objects collide?, Show the rope (spring, rod, rope), The finger can cut it, Length (pixels, 0 = the starting distance), Spring or suspension stiffness (1 = soft, 10 = firm), Damping (0 to 100: higher means less bouncing), Lower limit (degrees for a hinge, pixels for a slider; empty = none), Upper limit (degrees or pixels; empty = none), Rail or suspension direction (degrees: 0 = horizontal, 90 = vertical; empty = automatic), Motor: speed (degrees per second for a hinge or wheel, pixels per second for a slider; 0 = no motor), Motor or brake strength (1 = weak, 10 = normal, 100 = very strong)): Links two objects so they hold or move together, like in real life. Kind of link: hinge (swings around a point: door, pendulum), rigid rod (fixed distance), spring (elastic, with stiffness), rope (maximum length), slider (slides along a rail, with limits and motor), weld (stuck together), wheel with suspension (car: A = the body, B = the wheel, with motor), brake (top view). Object B is optional: without B, object A is attached to a fixed point of the scenery. Give the link a name to adjust it (“Adjust a link”) or cut it (“Cut a link”) later. In the advanced settings: point on each side, limits, rail direction, motor, collision between the two objects. Both objects need the “Realistic physics” behavior (except a fixed support). Example: a pendulum: A = the ball, B = a small fixed object at the top, type “Hinge” or “Rigid rod”; a bridge: planks linked by hinges.
-- **Place a body (ragdoll, car…)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Which body? (made in Assets → Body), X position of the centre (empty = middle of the screen), Y position of the centre (empty = middle of the screen), Name of this copy (empty = the body name)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Places in the scene a body made with the “Create a body” tool (Object button → Tools): a ragdoll, a car, a crane… All its parts arrive at once, already linked (hinges, springs, wheels…), and fall or roll with realistic physics. Each part is called “body name_part name” and carries the body's tag; each link is called “body name_link name” (to adjust it with “Adjust a link”). Placing the same body twice gives “Car” then “Car_2”.
-- **Assemble the parts** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Parts' tag, Wheels' tag, Wheel motor (degrees per second, 0 = free wheel), Motor strength, Wheels with suspension): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Builds a vehicle (or any object made of several pieces): moving physics objects with the parts' tag that touch each other are welded together; objects that also have the wheels' tag become wheels, mounted with suspension on the part above them. The motor turns the wheels (degrees per second, 0 = free wheel). Example: “Go!” button -> For each object (piece) -> Change physics object (dynamic), then Assemble the parts (piece, roue, motor 600).
-- **Draw with your finger** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: What to do?, Ink (total length in pixels, 0 = no limit), Line thickness (pixels), Line color, Drawings' tag, The drawing…, Drawing over objects is not allowed): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The finger draws lines in the scene: when it is lifted, the line becomes a real physics object (it falls, rolls, pushes) or stays in place. Ink runs out with the drawn length (variable “encre”, in %) and the variable “dessins” counts the lines. You cannot draw over a physics object (adjustable). “Stop drawing” puts the pencil away. Example: On Start -> Draw with your finger (ink 2500, thickness 16), then When a drawing is finished (# dessin) -> play a sound.
+- **Place a body (ragdoll, car…)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Which body? (made in Assets → Body), X position of the centre (empty = middle of the screen), Y position of the centre (empty = middle of the screen), Name of this copy (empty = the body name)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Places in the scene a body made with the “Create a body” tool (Object button → Tools): a ragdoll, a car, a crane… All its parts arrive at once, already linked (hinges, springs, wheels…), and fall or roll with realistic physics. Each part is called “body name_part name” and carries the body's tag; each link is called “body name_link name” (to adjust it with “Adjust a link”). Placing the same body twice gives “Car” then “Car_2”.
+- **Assemble the parts** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Parts' tag, Wheels' tag, Wheel motor (degrees per second, 0 = free wheel), Motor strength, Wheels with suspension): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Builds a vehicle (or any object made of several pieces): moving physics objects with the parts' tag that touch each other are welded together; objects that also have the wheels' tag become wheels, mounted with suspension on the part above them. The motor turns the wheels (degrees per second, 0 = free wheel). Example: “Go!” button -> For each object (piece) -> Change physics object (dynamic), then Assemble the parts (piece, roue, motor 600).
+- **Draw with your finger** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: What to do?, Ink (total length in pixels, 0 = no limit), Line thickness (pixels), Line color, Drawings' tag, The drawing…, Drawing over objects is not allowed): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The finger draws lines in the scene: when it is lifted, the line becomes a real physics object (it falls, rolls, pushes) or stays in place. Ink runs out with the drawn length (variable “encre”, in %) and the variable “dessins” counts the lines. You cannot draw over a physics object (adjustable). “Stop drawing” puts the pencil away. Example: On Start -> Draw with your finger (ink 2500, thickness 16), then When a drawing is finished (# dessin) -> play a sound.
 - **Adjust a link** (Inputs: Link name, Motor: speed (0 = stop the motor, empty = unchanged), Motor strength (empty = unchanged), Spring or suspension stiffness (empty = unchanged), New length (pixels, empty = unchanged), New lower limit (empty = unchanged), New upper limit (empty = unchanged), Limits): Changes a link already created by “Link two objects” (found by its name): start, stop or speed up its motor, set its strength, the stiffness of a spring or suspension, the length of a rod or rope, the limits. Any empty box stays as before. Example: a car whose wheel motor starts when a button is pressed. Example: “Gas” button: adjust the link “rear_wheel” with motor = 720; on release: motor = 0.
 - **Cut a link** (Inputs: Name of the link to cut, Or: name of an object whose links are all cut): Cuts a link: write its name, or write an object's name to cut all of its links. The objects separate and each falls on its own (a collapsing bridge, a cut rope, a detaching cabin). Example: a trapped bridge: when the hero touches the lever, cut the link “plank_3”.
 - **Grab with the finger (physics)** (Inputs: Action, Only objects with this tag (empty = all), Softness of the grip): Lets you grab a physics object with the finger and drag it, like in real life: the object follows the finger with a bit of elasticity, pushes the others and can get stuck. Put it under “Finger down” (action “Grab and drag”): while the finger is down, the object under it is dragged; as soon as the finger lifts, it is released by itself (or use the “Let go” action). You can restrict the grab to objects with a tag, and set the softness of the grip. Example: a crate puzzle: the player moves crates with a fingertip to build a tower.
@@ -3723,54 +3723,1189 @@ The user's Yop2D may be in any of 9 languages. When the user writes in another l
 
 ### 3D camera
 
-- **Hero 3D camera** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: View, Distance (m, 0 = automatic)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the camera that follows the hero of a 3D scene: behind them, top view, or through their eyes (first person). For example: top view in a dungeon, through their eyes when entering a house.
-- **Camera following an object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Distance (meters), Height (meters), Always behind it, Smoothness (0 = locked, 10 = very smooth)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The camera follows any 3D object (a car, a ball, a spaceship), not just the hero. "Always behind it" = it turns with it; otherwise it keeps its side. The "Hero 3D camera" node gives it back to the hero.
-- **Free camera (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Camera position: X (cm), Camera position: Y (height, cm), Camera position: Z (cm), Point looked at: X (cm), Point looked at: Y (height, cm), Point looked at: Z (cm), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Places the camera wherever you want and makes it look at a point (in cm). With a duration, it moves there smoothly. For example: a top view for a strategy game, a fixed shot in a corridor, a security camera. The "Hero 3D camera" node gives it back to the hero.
-- **Cinema camera (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Duration (seconds), Distance (meters), Height (meters), The hero waits): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A small movie scene: the camera goes to look at the chosen object (a door opening, a boss arriving) for the duration, then comes back to the hero. The next nodes start afterwards. The hero waits meanwhile (unless “The hero waits” = no).
-- **Camera in place of an object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The camera moves to the object's place and looks in front of it (where its front side faces), or toward object B if you choose one. Place small hidden objects in the scene (Visible in the game = no) as cameras: security cameras, shots of a cutscene, a horror game. "Hero 3D camera" gives the camera back to the hero.
-- **Rotate the camera with a finger (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Active): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The player turns the camera by sliding a finger in the scene: around the followed object ("Camera following an object"), around the point it looks at ("Free camera"), or around the starting view if there is no hero. For example: admiring an object from every angle, a 3D board game. The hero already has his own finger camera.
-- **Camera field of view (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Angle (degrees, 75 = normal), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the camera's viewing angle: smaller = you see closer (zoom, a rifle scope), bigger = wide angle (feeling of speed in a race). With a duration, the change is smooth. 75 = the normal view.
+- **Hero 3D camera** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: View, Distance (m, 0 = automatic)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the camera that follows the hero of a 3D scene: behind them, top view, or through their eyes (first person). For example: top view in a dungeon, through their eyes when entering a house.
+- **Camera following an object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Distance (meters), Height (meters), Always behind it, Smoothness (0 = locked, 10 = very smooth)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The camera follows any 3D object (a car, a ball, a spaceship), not just the hero. "Always behind it" = it turns with it; otherwise it keeps its side. The "Hero 3D camera" node gives it back to the hero.
+- **Free camera (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Camera position: X (cm), Camera position: Y (height, cm), Camera position: Z (cm), Point looked at: X (cm), Point looked at: Y (height, cm), Point looked at: Z (cm), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Places the camera wherever you want and makes it look at a point (in cm). With a duration, it moves there smoothly. For example: a top view for a strategy game, a fixed shot in a corridor, a security camera. The "Hero 3D camera" node gives it back to the hero.
+- **Cinema camera (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Duration (seconds), Distance (meters), Height (meters), The hero waits): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A small movie scene: the camera goes to look at the chosen object (a door opening, a boss arriving) for the duration, then comes back to the hero. The next nodes start afterwards. The hero waits meanwhile (unless “The hero waits” = no).
+- **Camera in place of an object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The camera moves to the object's place and looks in front of it (where its front side faces), or toward object B if you choose one. Place small hidden objects in the scene (Visible in the game = no) as cameras: security cameras, shots of a cutscene, a horror game. "Hero 3D camera" gives the camera back to the hero.
+- **Rotate the camera with a finger (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Active): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The player turns the camera by sliding a finger in the scene: around the followed object ("Camera following an object"), around the point it looks at ("Free camera"), or around the starting view if there is no hero. For example: admiring an object from every angle, a 3D board game. The hero already has his own finger camera.
+- **Camera field of view (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Angle (degrees, 75 = normal), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the camera's viewing angle: smaller = you see closer (zoom, a rifle scope), bigger = wide angle (feeling of speed in a race). With a duration, the change is smooth. 75 = the normal view.
 
 ### 3D movement
 
-- **Rotate (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, How, Turn around itself (degrees) (empty = no change), Tilt forward (degrees) (empty = no change), Tilt sideways (degrees) (empty = no change), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Rotates a 3D object in every direction: around itself, tilted forward or backward, tilted sideways. "Add" turns it further; "Set to" gives the exact angle. With a duration, it turns smoothly. For example: a door that swings, a plane that banks in turns. A physics object is turned by impacts instead.
-- **Move in its direction (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Forward (cm, negative = back up), Sideways (cm, + = right), Up (cm)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Moves a 3D object in the direction it is facing (or backward, or sideways). 100 cm = 1 meter. In "Every frame", it moves all the time: a drone, a fish, a spaceship. With "Rotate (3D)", you can make any home-made vehicle.
-- **Look at (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, Also look up or down, Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Turns the object (Object) so it faces another object (Object B), by the shortest way. For example: a turret that aims at the hero (in "Every frame"), a guard who turns around when he hears a noise. With "Also look up or down", it also aims in height.
-- **Look at a point (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, X (cm), Y (height, cm), Z (cm), Also look up or down, Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Turns the object toward a point in the scene (X, Y = height, Z, in cm). The boxes accept formulas: for example =Heros.x to aim at the hero, or the green wire "Touched point on the ground (3D)" to look where the finger touches.
-- **Move smoothly (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Offset X (cm), Offset Y, height (cm), Offset Z (cm), Turn by (degrees), Duration (seconds)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Moves a 3D object smoothly from its place: a door that rises (Y 300) or opens by turning (90 degrees), a bridge that lowers, a chest that opens. Its solid body follows: you can pass when the door is open.
-- **Follow a path (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Tag of the path points, Speed (m/s, 0 = stop), Loop, Looks where it goes): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object glides along a smooth curve that passes through all the objects of a tag, in the order of their names (Point1, Point2, Point3…). Place the points wherever you want (hide them afterwards). For example: a roller coaster car, a bird flying in circles, a movie camera, a patrol. Speed 0 = it stops.
-- **Follow an object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, How, Also turns with it): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object (Object) stays stuck to object B, keeping the same gap as when the node ran: a lamp that follows the hero, a sword in his hand, a flag on a boat. "Also turns with it": it turns around B when B turns. "Stop following" sets it free.
-- **Attach to a hand (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, How, Where, Exact bone name (optional)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object (Object) is held in the character's hand (object B, an animated 3D model) and follows all its moves: a sword that strikes with it, a torch, a hat on the head, a bag on the back. It keeps the orientation you gave it in the editor. "Detach" lets it go.
-- **Throw in an arc (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, Toward, X (cm), Y (height, cm), Z (cm), Height of the arc (meters), Points where it goes (arrow)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Throws the object in an arc so it lands right on object B (or on a point X, Y, Z): a grenade, a ball into a basket, an arrow shot into the air, a springboard that sends the hero onto a platform. No math to do: just choose the height of the arc. "On arrival" output when it has arrived.
-- **Move with the joystick (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Speed (m/s, 0 = stop), Looks where it goes): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The joystick (the HUD one, or the gamepad) moves the object along the ground, relative to the camera: up on the joystick = straight ahead on the screen. To steer any object, not just the hero: a marble, a ship, a robot. A physics object stops against walls; a simple object goes through them. Speed 0 = it no longer follows the joystick.
+- **Rotate (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, How, Turn around itself (degrees) (empty = no change), Tilt forward (degrees) (empty = no change), Tilt sideways (degrees) (empty = no change), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Rotates a 3D object in every direction: around itself, tilted forward or backward, tilted sideways. "Add" turns it further; "Set to" gives the exact angle. With a duration, it turns smoothly. For example: a door that swings, a plane that banks in turns. A physics object is turned by impacts instead.
+- **Move in its direction (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Forward (cm, negative = back up), Sideways (cm, + = right), Up (cm)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Moves a 3D object in the direction it is facing (or backward, or sideways). 100 cm = 1 meter. In "Every frame", it moves all the time: a drone, a fish, a spaceship. With "Rotate (3D)", you can make any home-made vehicle.
+- **Look at (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, Also look up or down, Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Turns the object (Object) so it faces another object (Object B), by the shortest way. For example: a turret that aims at the hero (in "Every frame"), a guard who turns around when he hears a noise. With "Also look up or down", it also aims in height.
+- **Look at a point (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, X (cm), Y (height, cm), Z (cm), Also look up or down, Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Turns the object toward a point in the scene (X, Y = height, Z, in cm). The boxes accept formulas: for example =Heros.x to aim at the hero, or the green wire "Touched point on the ground (3D)" to look where the finger touches.
+- **Move smoothly (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Offset X (cm), Offset Y, height (cm), Offset Z (cm), Turn by (degrees), Duration (seconds)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Moves a 3D object smoothly from its place: a door that rises (Y 300) or opens by turning (90 degrees), a bridge that lowers, a chest that opens. Its solid body follows: you can pass when the door is open.
+- **Follow a path (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Tag of the path points, Speed (m/s, 0 = stop), Loop, Looks where it goes): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object glides along a smooth curve that passes through all the objects of a tag, in the order of their names (Point1, Point2, Point3…). Place the points wherever you want (hide them afterwards). For example: a roller coaster car, a bird flying in circles, a movie camera, a patrol. Speed 0 = it stops.
+- **Follow an object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, How, Also turns with it): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object (Object) stays stuck to object B, keeping the same gap as when the node ran: a lamp that follows the hero, a sword in his hand, a flag on a boat. "Also turns with it": it turns around B when B turns. "Stop following" sets it free.
+- **Attach to a hand (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, How, Where, Exact bone name (optional)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object (Object) is held in the character's hand (object B, an animated 3D model) and follows all its moves: a sword that strikes with it, a torch, a hat on the head, a bag on the back. It keeps the orientation you gave it in the editor. "Detach" lets it go.
+- **Throw in an arc (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, Toward, X (cm), Y (height, cm), Z (cm), Height of the arc (meters), Points where it goes (arrow)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Throws the object in an arc so it lands right on object B (or on a point X, Y, Z): a grenade, a ball into a basket, an arrow shot into the air, a springboard that sends the hero onto a platform. No math to do: just choose the height of the arc. "On arrival" output when it has arrived.
+- **Move with the joystick (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Speed (m/s, 0 = stop), Looks where it goes): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The joystick (the HUD one, or the gamepad) moves the object along the ground, relative to the camera: up on the joystick = straight ahead on the screen. To steer any object, not just the hero: a marble, a ship, a robot. A physics object stops against walls; a simple object goes through them. Speed 0 = it no longer follows the joystick.
 
 ### 3D physics
 
-- **Push (3D physics)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Directions, Forward, or X (m/s), Up, or Y (m/s), To the right, or Z (m/s), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Gives momentum to a 3D physics object ("Physics object" behavior) or to the 3D hero. Duration 0 = a quick hit: kicking a ball, a trampoline, an explosion. With a duration: a push that lasts (wind, jet engine). The numbers are in meters per second.
-- **Set the speed (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Directions, Forward, or X (m/s) (empty = no change), Up, or Y (m/s) (empty = no change), To the right, or Z (m/s) (empty = no change)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Gives an exact speed to a 3D physics object or to the 3D hero (in meters per second). An empty box keeps the current speed in that direction. For example: 0 everywhere to stop it dead, or a conveyor belt that always gives the same speed.
-- **Gravity (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, For, Strength (%, 100 = normal, 0 = floats)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the force that makes physics objects, the hero and enemies fall: 100% = normal, 30% = on the Moon (you jump higher), 0 = everything floats, negative = everything falls upward. "The whole scene" or "Only this object" (a floating balloon).
-- **Attach two objects (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, How, Spring stiffness (1 = soft, 10 = hard)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Attaches a physics object (Object, "Physics object" behavior) at the spot where object B is. Hinge: a door that opens when pushed, a drawbridge. Ball joint: a pendulum, a chain (several objects hooked to each other). Spring: the object bounces around B. Welded: the two stay stuck together. If B is also a physics object, both move together; otherwise the object is hooked to that spot.
-- **Detach (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Removes all the object's attachments (hinges, ball joints, springs, welds) made with "Attach two objects (3D)". For example: the pendulum's rope breaks, the door falls off its hinges.
-- **Freeze / release a physics object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, How): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A frozen physics object no longer falls or moves, even when pushed. Released, it falls again. For example: a rock hanging up high that falls when the hero walks under it, a crate that only moves after a lever.
-- **Explosion blast (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Strength (m/s at the center), Radius (meters), Also blows the hero away): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Pushes everything away around the object, like an explosion: nearby physics objects fly outward (less strongly at the edge), and the hero too if you want. A negative strength pulls them toward the center. Use it with a particle effect and a screen shake.
-- **Set a physics object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Weight (kg) (empty = no change), Bounce (%, 0 = none, 100 = magic ball) (empty = no change), Slide (%, 0 = sticks, 100 = ice) (empty = no change), Doesn't tip over): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes a physics object ("Physics object" behavior) during the game: its weight (a heavy crate the hero can barely push), its bounce (a ball), how it slides (a puck on ice) and whether it can fall over ("Doesn't tip over" = it stays upright, like a skittle stuck to the ground or a homemade character).
+- **Push (3D physics)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Directions, Forward, or X (m/s), Up, or Y (m/s), To the right, or Z (m/s), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Gives momentum to a 3D physics object ("Physics object" behavior) or to the 3D hero. Duration 0 = a quick hit: kicking a ball, a trampoline, an explosion. With a duration: a push that lasts (wind, jet engine). The numbers are in meters per second.
+- **Set the speed (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Directions, Forward, or X (m/s) (empty = no change), Up, or Y (m/s) (empty = no change), To the right, or Z (m/s) (empty = no change)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Gives an exact speed to a 3D physics object or to the 3D hero (in meters per second). An empty box keeps the current speed in that direction. For example: 0 everywhere to stop it dead, or a conveyor belt that always gives the same speed.
+- **Gravity (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, For, Strength (%, 100 = normal, 0 = floats)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the force that makes physics objects, the hero and enemies fall: 100% = normal, 30% = on the Moon (you jump higher), 0 = everything floats, negative = everything falls upward. "The whole scene" or "Only this object" (a floating balloon).
+- **Attach two objects (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, How, Spring stiffness (1 = soft, 10 = hard)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Attaches a physics object (Object, "Physics object" behavior) at the spot where object B is. Hinge: a door that opens when pushed, a drawbridge. Ball joint: a pendulum, a chain (several objects hooked to each other). Spring: the object bounces around B. Welded: the two stay stuck together. If B is also a physics object, both move together; otherwise the object is hooked to that spot.
+- **Detach (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Object): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Removes all the object's attachments (hinges, ball joints, springs, welds) made with "Attach two objects (3D)". For example: the pendulum's rope breaks, the door falls off its hinges.
+- **Freeze / release a physics object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, How): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. A frozen physics object no longer falls or moves, even when pushed. Released, it falls again. For example: a rock hanging up high that falls when the hero walks under it, a crate that only moves after a lever.
+- **Explosion blast (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Strength (m/s at the center), Radius (meters), Also blows the hero away): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Pushes everything away around the object, like an explosion: nearby physics objects fly outward (less strongly at the edge), and the hero too if you want. A negative strength pulls them toward the center. Use it with a particle effect and a screen shake.
+- **Set a physics object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Weight (kg) (empty = no change), Bounce (%, 0 = none, 100 = magic ball) (empty = no change), Slide (%, 0 = sticks, 100 = ice) (empty = no change), Doesn't tip over): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes a physics object ("Physics object" behavior) during the game: its weight (a heavy crate the hero can barely push), its bounce (a ball), how it slides (a puck on ice) and whether it can fall over ("Doesn't tip over" = it stays upright, like a skittle stuck to the ground or a homemade character).
 
 ### 3D look and atmosphere
 
-- **Size (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Width (%) (empty = no change), Height (%) (empty = no change), Depth (%) (empty = no change), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the size of a 3D object, in width, height and depth separately. 100% = its size at the start of the game, 200% = twice as big, 50% = half. For example: a balloon that inflates, a mushroom that squashes when you jump on it (height 60%).
-- **Object material (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Shine (%, 0 = matte, 100 = mirror) (empty = no change), Metal (%) (empty = no change), Own light (%, 0 = none) (empty = no change), Color of its own light): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes how a 3D object looks: shiny or matte, made of metal, or glowing with its own light (a lamp, a crystal, eyes that light up). Also works on imported models. For color and transparency: "Modify Color" and "Transparency".
-- **Set a light (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, On?, Color (empty = no change), Strength (%) (empty = no change), Range (meters) (empty = no change), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Turns on, turns off or changes a light placed in the scene (lamp, torch, spotlight): its color, its strength, how far it lights. With a duration, the change happens smoothly. For example: a light switch, a red alarm, daylight rising in a room.
-- **Change the model (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object takes the look (the 3D model and its animations) of object B, often a hidden object placed nearby. It keeps its place, its size and its nodes. For example: a door that becomes a broken door, a character who changes outfit, an egg that becomes a dragon.
-- **Play a model animation (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Animation, Loop, Speed (%, 100 = normal), Blend with the previous animation (seconds)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Plays an animation of an imported 3D model (attack, wave, dance…), at the speed you want (50% = slow motion, 200% = twice as fast). The blend switches smoothly from the previous animation to the new one. At the end (without loop), the character goes back to its usual animations.
-- **Play a sound at this spot (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Sound, Volume (%), Heard up to (meters)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Plays a sound once, at the object's spot: louder when the camera is close, silent when it is far. For example: a distant explosion, a creaking door, a monster's footsteps. For a sound that loops (river, campfire), set the object's sound in the Inspector.
-- **3D atmosphere** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Time of day, Fog (0 to 100, empty = no change), Sun strength (0 to 200, empty = no change)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the atmosphere of the 3D scene during the game: time of day (morning, noon, evening, night), fog, sun strength. For example: night falls when the hero enters the forest. The scene settings come back in the next scene.
-- **Change 3D quality** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Input: Level): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the quality level of 3D scenes for the player (Low, Medium, High, or Automatic = your settings), right away and for their next games. Connect it to the buttons of your options menu.
+- **Size (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Width (%) (empty = no change), Height (%) (empty = no change), Depth (%) (empty = no change), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the size of a 3D object, in width, height and depth separately. 100% = its size at the start of the game, 200% = twice as big, 50% = half. For example: a balloon that inflates, a mushroom that squashes when you jump on it (height 60%).
+- **Object material (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Shine (%, 0 = matte, 100 = mirror) (empty = no change), Metal (%) (empty = no change), Own light (%, 0 = none) (empty = no change), Color of its own light): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes how a 3D object looks: shiny or matte, made of metal, or glowing with its own light (a lamp, a crystal, eyes that light up). Also works on imported models. For color and transparency: "Modify Color" and "Transparency".
+- **Set a light (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, On?, Color (empty = no change), Strength (%) (empty = no change), Range (meters) (empty = no change), Duration (seconds, 0 = instantly)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Turns on, turns off or changes a light placed in the scene (lamp, torch, spotlight): its color, its strength, how far it lights. With a duration, the change happens smoothly. For example: a light switch, a red alarm, daylight rising in a room.
+- **Change the model (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. The object takes the look (the 3D model and its animations) of object B, often a hidden object placed nearby. It keeps its place, its size and its nodes. For example: a door that becomes a broken door, a character who changes outfit, an egg that becomes a dragon.
+- **Play a model animation (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Animation, Loop, Speed (%, 100 = normal), Blend with the previous animation (seconds)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Plays an animation of an imported 3D model (attack, wave, dance…), at the speed you want (50% = slow motion, 200% = twice as fast). The blend switches smoothly from the previous animation to the new one. At the end (without loop), the character goes back to its usual animations.
+- **Play a sound at this spot (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Sound, Volume (%), Heard up to (meters)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Plays a sound once, at the object's spot: louder when the camera is close, silent when it is far. For example: a distant explosion, a creaking door, a monster's footsteps. For a sound that loops (river, campfire), set the object's sound in the Inspector.
+- **3D atmosphere** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Time of day, Fog (0 to 100, empty = no change), Sun strength (0 to 200, empty = no change)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the atmosphere of the 3D scene during the game: time of day (morning, noon, evening, night), fog, sun strength. For example: night falls when the hero enters the forest. The scene settings come back in the next scene.
+- **Change 3D quality** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Input: Level): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Changes the quality level of 3D scenes for the player (Low, Medium, High, or Automatic = your settings), right away and for their next games. Connect it to the buttons of your options menu.
 
 ### 3D detection and values
 
-- **Ray: what is in front? (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Direction, Range (meters), Only objects with the tag (empty = all), Variable that receives the distance (cm, optional)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Casts an invisible ray from the object (in front of it, behind, to the side, up or down) and looks at what it hits first. "Hits something" output: the hit object becomes the involved object. Otherwise: "Nothing". With a tag, other objects are passed through. For example: does the guard see the hero? Is there a wall ahead? A laser shot.
-- **If the object sees another one (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B, Field of view (degrees, 360 = all around), Range (meters), Walls block the view): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Checks if the object (Object) sees object B: close enough, in front of it (in its field of view), and not hidden behind a wall. "Sees it" output: object B becomes the involved object. For example: a guard who raises the alarm when he sees the hero (in "Every frame"), a stealth game.
-- **Touched point on the ground (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Gives, Ground height (cm)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Green wire: the spot on the ground the finger touches in the 3D scene (x, y or z, in cm). For example: "Glide to" this point to go where you touch, or place a tower there.
-- **3D value of an object** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Gives): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Green wire: a value specific to 3D. Speed (m/s); upward speed (negative when it falls); on the ground (1 = yes, 0 = no); tilts in degrees. In a formula: Heros.vitesse3d, Heros.vitesseHaut, Heros.auSol, Heros.rotationX, Heros.rotationZ.
-- **Angle toward an object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object A, Object B): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Green wire: the angle (in degrees) the object must turn to in order to look at object B, along the ground. Plug it into the "Turn around itself" box of "Rotate (3D)" (Set to); or compare it with the object's rotation. In a formula: angle3d(Garde, Heros).
-- **For each nearby object (3D)** [Next version only: Yop2D Next, the new 2D + 3D version in testing, not the current Google Play version] (Inputs: Object, Radius (meters), Tag (empty = all objects)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Runs the "For each one" branch once for each object less than "Radius" meters from the object, from nearest to farthest: it becomes the involved object. Then the "Done" branch. For example: a bomb that takes life from all the enemies around, a magnet that pulls nearby coins. The variable nombre_proches gives how many there are.
+- **Ray: what is in front? (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Direction, Range (meters), Only objects with the tag (empty = all), Variable that receives the distance (cm, optional)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Casts an invisible ray from the object (in front of it, behind, to the side, up or down) and looks at what it hits first. "Hits something" output: the hit object becomes the involved object. Otherwise: "Nothing". With a tag, other objects are passed through. For example: does the guard see the hero? Is there a wall ahead? A laser shot.
+- **If the object sees another one (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B, Field of view (degrees, 360 = all around), Range (meters), Walls block the view): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Checks if the object (Object) sees object B: close enough, in front of it (in its field of view), and not hidden behind a wall. "Sees it" output: object B becomes the involved object. For example: a guard who raises the alarm when he sees the hero (in "Every frame"), a stealth game.
+- **Touched point on the ground (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Gives, Ground height (cm)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Green wire: the spot on the ground the finger touches in the 3D scene (x, y or z, in cm). For example: "Glide to" this point to go where you touch, or place a tower there.
+- **3D value of an object** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Gives): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Green wire: a value specific to 3D. Speed (m/s); upward speed (negative when it falls); on the ground (1 = yes, 0 = no); tilts in degrees. In a formula: Heros.vitesse3d, Heros.vitesseHaut, Heros.auSol, Heros.rotationX, Heros.rotationZ.
+- **Angle toward an object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object A, Object B): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Green wire: the angle (in degrees) the object must turn to in order to look at object B, along the ground. Plug it into the "Turn around itself" box of "Rotate (3D)" (Set to); or compare it with the object's rotation. In a formula: angle3d(Garde, Heros).
+- **For each nearby object (3D)** [Next version only: Yop2D Next, an earlier test version replaced by YopD; NOT in the Google Play version] (Inputs: Object, Radius (meters), Tag (empty = all objects)): Next version: only in Yop2D Next, the new 2D + 3D version of Yop2D (coming soon): this node does not exist yet in the current version. Runs the "For each one" branch once for each object less than "Radius" meters from the object, from nearest to farthest: it becomes the involved object. Then the "Done" branch. For example: a bomb that takes life from all the enemies around, a magnet that pulls nearby coins. The variable nombre_proches gives how many there are.
+
+## YopD (the new engine of Yop2D, in testing)
+
+Everything ABOVE this section is about Yop2D, the app on Google Play. This section is about YopD only.
+
+- YopD is the new engine of Yop2D, by the same independent developer: the same idea (making games on an Android tablet or phone by connecting nodes, without programming) on a brand-new core written in C++, with 2D and 3D in the same tool.
+- Status: YopD is in testing with a group of testers and improves almost every day. It is NOT on Google Play yet and no release date is announced: do not invent one, and do not invent a download link. To try it or follow it: the Yop2D Discord (https://discord.gg/nHqCcqHZNQ).
+- YopD replaces "Yop2D Next", an earlier test version that will not be released. If someone asks about Yop2D Next, say that its successor is YopD.
+- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play; projects made with the current Yop2D can be imported into YopD.
+- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are YopD only; the node list of this file is Yop2D only.
+- How to answer a YopD question: use only what is written in this section (buttons, tools, script orders). If the answer is not here, say you are not sure and point to the YopD search page (https://zinzin66.github.io/Yop2d-web/yopd/en/recherche.html) and to the Discord. The rule "never write programming code" has one exception: for YopD, short Lua scripts are allowed, using ONLY the orders of the table "Scripts in YopD" below; nodes stay the first answer, scripts are optional.
+- The help pages give the test build they were written for ("from test build N"): a tester with an older build may not have the tool yet.
+- Presentation page: https://zinzin66.github.io/Yop2d-web/yopd/en/index.html . The pages exist in 13 languages (yopd/<language code>/…, French at yopd/…).
+
+### YopD help: Scripts in YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html)
+
+Writing small scripts in YopD: create a script, run it from a node, variables, objects, joystick, camera, and turning a script into a node.
+ℹ️ For YopD, from test build 202. Scripts are optional: all of YopD can be used without writing a single line.
+
+
+#### What is a script?
+
+A script is a short text that gives orders to YopD, line after line. It does the same job as nodes, but in a few lines instead of many cards. Orders are written **in English**, as they are, in every language.
+Scripts and nodes work **together**: a node runs a script, the script reads and changes the same variables as the nodes, and a script can even become a node that anyone can place without seeing the text.
+Tip: No need to learn everything: in YopD, Tools → Help → Scripts (help)... shows the list of all orders, with a short explanation for each.
+
+#### 1. Create your first script
+
+1. Tap Tools → Scripts...: the Assets window opens on the **Scripts** folder.
+2. Tap **Create**: an example script appears in the list.
+3. Tap **Edit**: the writing window opens, with the keyboard. Above the keyboard, a row gives the useful signs ( ) " = + − …
+4. Erase the example and write the line below, then tap **Save**.
+```lua
+message("Bonjour !")
+```
+When you tap a script in the list, YopD reads it again: it answers that the script is well written, or it shows the mistake and its line number.
+
+#### Writing upright, on a phone
+
+The writing window has 3 keys at the top: **↶** undoes the last typing, **↷** redoes it, and **↻** turns the screen so you can write **upright** (from test build 219). Upright, the screen is taller: you see more lines and the keyboard gets in the way less, which is much more comfortable on a phone. When you close the window, the screen lies back down on its own.
+Video: https://www.youtube.com/watch?v=uVZj8gs9XNE (The video: the ↻ key to write a script upright)
+Tip: **Close** never loses your work by mistake: if the text has changed, YopD asks “Close without saving?” before closing.
+
+#### 2. Run it from a node
+
+1. Open the **Nodes** page.
+2. Place the **On start** node, then the **Run a script** node (Game and scenes family), and link them.
+3. On the card, the **first menu** picks an object and the **second** picks the script.
+4. Start the game: the “Bonjour !” banner appears.
+Tip: The object picked in the first menu is called **`self`** in the script. It is “the object the script works on”.
+
+#### 3. Variables
+
+A game or scene variable is written **by its name**, as in nodes. If the script changes it, texts like “Score: {score}” and nodes see it right away. The word `local` creates a variable that only exists in the script.
+```lua
+score = score + 1
+
+local bonus = 5
+score = score + bonus
+```
+If the name has a space or an accent, use `get("my name")` and `set("my name", 5)`.
+
+#### 4. Objects
+
+`self` is the node's object. `object("Porte")` finds an object by its name, and `objects("ennemi")` gives all objects carrying that tag. After a dot, you read or change what you want: position, angle, size, visible, text…
+```lua
+self.x = self.x + 1
+self.angle = 45
+self.size = 2
+
+local porte = object("Porte")
+porte.visible = false
+
+for i, e in ipairs(objects("ennemi")) do
+    e:destroy()
+end
+```
+Positions and sizes are in **metres**, as in nodes (100 image pixels = 1 metre).
+
+#### 5. A short script, or a script that lasts
+
+An ordinary script does its job **in one go**, then it is over. To do something **every frame** (spin, move forward, watch), write a function called `update`. YopD calls it again and again; `dt` is the time since the previous frame.
+```lua
+function update(dt)
+    self.angle = self.angle + 180 * dt
+end
+```
+A lasting script stops with the **Stop a script** node, with the `stop()` order written in the script, when its object is destroyed, or when the scene changes.
+
+#### 6. Waiting
+
+`wait(1)` puts the script to sleep for 1 second. The game itself goes on. Then the script resumes at the next line: handy for a countdown or a little staging.
+```lua
+show("3")
+wait(1)
+show("2")
+wait(1)
+show("1")
+wait(1)
+show()
+```
+Warning: `wait` does not work inside `update`, nor in a green node: YopD says so in a banner.
+
+#### 7. Joystick, finger and buttons
+
+A script reads the joystick with `joystick_x` and `joystick_y` (from −1 to 1), the finger with `touch_x`, `touch_y` and `touching`, the tilted device with `tilt_x` and `tilt_y`. `button("jump")` tells whether a game button is held: `"left"`, `"right"`, `"jump"` or `"action"`.
+```lua
+function update(dt)
+    self.x = self.x + joystick_x * 5 * dt
+    self.y = self.y + joystick_y * 5 * dt
+    if button("action") then
+        sound(1)
+    end
+end
+```
+Tip: The joystick and the buttons show up on screen by themselves as soon as a script uses them.
+From test build 219, a script also knows **which object is under the finger**: `self.touched` says whether the finger is on the object, `touched_object` gives the touched object (or `nil` if there is none) and `object_at(x, y)` gives the object found at a place. The same words work in formulas, and there are the nodes **If finger is on object** and **Object under finger**. From test build 220, a script running on an object can also have an `on_tap()` function: it runs once, at the moment the finger lands on that object.
+```lua
+function update(dt)
+    if self.touched then
+        self.size = 1.3
+    else
+        self.size = 1
+    end
+
+    local o = touched_object
+    if o then show(o.name) end
+end
+```
+
+#### 8. Camera, jumping, pushing
+
+`camera(self)` makes the camera follow the object, `camera(0, 0)` places it somewhere, `camera()` leaves it fixed. `zoom` and `shake` set the zoom and shake the screen. `self:jump(2)` makes the object jump and `self:push(90, 5)` pushes it (angle, force): they do exactly what the nodes of the same name do.
+```lua
+camera(self)
+zoom(1.5)
+shake(0.4)
+
+self:jump(2)
+self:push(90, 5)
+```
+
+#### 9. A script becomes a node
+
+If a script starts with a **header**, it appears by itself in the “+” menu of nodes, in turquoise. A beginner can then place it like any other node, without ever seeing the text.
+```lua
+-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante >= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"
+```
+- `-- node: Soigner`: the name of the node.
+- `-- input: quantite = 10`: a **field** on the card, with its starting value. In the script, it is a variable of that name. Four fields at most (two before test build 220).
+- `-- outputs: soigne, deja_plein`: two named **outputs**. The script chooses with `return "soigne"`. Two outputs at most, besides “then”.
+A script can also **give a value** to a green node. Place the green node **Script value**, pick the script: its value is what the script returns with `return`.
+```lua
+-- input: n = 4
+return n * 2
+```
+
+#### 10. When it does not work
+
+- A typing mistake never breaks the game: a banner says **which script**, **which line** and why, then the game goes on.
+- A script that runs forever is stopped by YopD itself.
+- `print(n)` writes a value in the log of the Variables window, during the game: handy to understand what is going on.
+- A script cannot touch files or the phone: it only commands the game.
+
+#### 11. A complete example
+
+On YopD's home page, **Examples** tab, open **Flower rain (scripts)**: a whole little game made of 3 nodes and 2 scripts explained line by line. Open the Scripts folder of the Assets to read them, then change a number to see what it does.
+
+#### All the orders
+
+
+All the script orders (What you write: What it does):
+
+The basics:
+
+- `-- note`: A note for yourself: YopD does not read it
+- `local n = 0`: A variable of the script only
+- `score = score + 1`: A game or scene variable
+- `get("score")  set("score", 5)`: The same, by its name (spaces, accents)
+- `if n > 3 then ... else ... end`: If… else
+- `for i = 1, 10 do ... end`: Repeat 10 times
+- `function update(dt) ... end`: Every frame
+- `function on_tap() ... end`: When the object is tapped (build 220)
+- `wait(1.5)`: Wait 1.5 seconds, then go on
+- `stop()`: Stop this script
+- `math.random(1, 6)`: A random number from 1 to 6
+- `time()`: Seconds of play
+- `calc("len(nom)")`: A YopD formula
+- `joystick_x  joystick_y`: The joystick, from −1 to 1
+- `touch_x  touch_y  touching`: Where the finger is; is it down?
+- `touched_object  object_at(2, 3)`: The object under the finger; the object at this place (test build 219)
+- `tilt_x  tilt_y`: The tilted device
+- `button("jump")  "left"  "right"  "action"`: Is this game button held?
+
+The game:
+
+- `message("Bravo", 2)`: A banner for 2 seconds
+- `show("Gagné !")  show()`: A big text; erase it
+- `print(n)`: Write in the log
+- `sound("saut")  sound(1)`: Play a sound (its name, or 1 to 4)
+- `music("nom")  music()`: Play a music; stop it
+- `scene("Niveau 2")`: Go to a scene
+- `call("porte")`: Fire the “When called” event
+- `run("Mon nœud")`: Run one of “My nodes”
+
+Objects:
+
+- `self`: The object picked in the node
+- `other`: The other object, after a contact
+- `object("Lutin")`: An object by its name
+- `objects("ennemi")  objects()`: All objects of a tag; all objects
+- `create(self)`: A copy of the object
+- `self.x  self.y  self.z`: Its position
+- `self.width  self.height`: Its width, its height
+- `self.size  self.angle`: Its scale (1 = normal), its angle
+- `self.opacity  self.visible`: Its opacity (0 to 100); visible or not
+- `self.text  self.tag  self.name`: Its text, its tag, its name
+- `self.life  self.vie`: Its life; a variable of the object
+- `self.speedx  self.speedy`: Its speed
+- `self:touches(other)`: Do these two objects touch?
+- `self.touched`: Is the finger on it? (test build 219)
+- `self:push(90, 5)  self:jump(2)`: Push (angle, force); jump
+- `self:destroy()  self.exists`: Destroy it; does it still exist?
+
+The camera:
+
+- `camera(self)  camera(0, 0)  camera()`: The camera follows the object; is placed; stays fixed
+- `camera_x  camera_y`: Where the camera is
+- `zoom(1.5)  shake(0.4)`: Zoom; shake (seconds)
+
+### YopD help: Create a node with a script
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html)
+
+In YopD, turn a small Lua script into a node: write it, check it, find it in the “+” menu and connect it to other nodes.
+ℹ️ For YopD, from test build 199. The screenshots are in French.
+
+
+#### What we are going to do
+
+We write a small script that heals the hero, then use it like any other node: the **Soigner** (heal) node, with one box and two outputs. Once it is written, anyone can place it without ever seeing the script.
+Tip: Before you start: create a game variable named `sante` (health), worth 50 at the start (Nodes page, Variables button, then + Variable). The script uses it.
+
+#### 1. Open the scripts folder
+
+1. Tap Tools, then Scripts....
+The Assets window opens on the Scripts folder. It stays empty until a script is written.
+
+#### 2. Write the script
+
+1. Tap **Create**, type the name of the script and confirm: it appears in the list. (Before test build 219, it is simply named “Script”.)
+2. Tap **Edit**: the writing window opens, with the keyboard.
+3. Erase everything, then type (or paste) the script below.
+4. Tap **Save**.
+Tip: In the writing window, the ↶ and ↷ keys undo and redo the last typing, and ↻ rotates the screen so you can write upright (from test build 219).
+```lua
+-- node: Soigner
+-- input: quantite = 10
+-- outputs: soigne, deja_plein
+if sante >= 100 then return "deja_plein" end
+sante = math.min(100, sante + quantite)
+return "soigne"
+```
+The first three lines are the **header**. This is what turns the script into a node:
+- `-- node: Soigner`: the name of the node in the “+” menu.
+- `-- input: quantite = 10`: a **box** on the card, worth 10 at the start. In the script, it is the variable `quantite` (amount).
+- `-- outputs: soigne, deja_plein`: two named **outputs** (healed, already full). The script picks which one fires with `return "soigne"` or `return "deja_plein"`.
+
+#### 3. Check
+
+Tap the script in the list. The bottom line says what YopD understood: “Node “Soigner” · 1 box(es) · 2 output(s) · “+” menu of the nodes”. If there is a mistake, it says which one and on which line.
+Tip: The node name comes from the `-- node:` line, not from the file name. You can still give the file a clear name with Rename.
+
+#### 4. Find the node
+
+1. Open the **Nodes** page and tap the **+** button.
+2. In Search:, type “soi”. Your node is also in the Game and scenes family.
+Warning: There are **two** “Soigner” nodes! In the list, the **green** one is your script. The **blue** one is a node already built into YopD (Points and Maximum boxes). Pick the green one. To avoid confusion, give your nodes a name that does not already exist in YopD.
+On the placed card: the first menu picks the object (in the script it is called `self`), then comes the **quantite** box. On the right, three outputs: **soigne**, **deja_plein** and **then**.
+
+#### 5. Connect it to other nodes
+
+1. Place the **On start** node and connect it to **Soigner**.
+2. Connect the **soigne** output to a **Show text** node that writes: “Healed! Health: {sante}”.
+3. Connect the **deja_plein** output to another **Show text** that writes: “Already in great shape”.
+4. Tap **▶  Play**: health goes from 50 to 60, and the message says so.
+Tip: Change the **quantite** box on the card (for example 60): health goes up to 100 at most, and the next time it is the **deja_plein** output that fires.
+
+#### 6. Boxes with a menu
+
+Tip: From test build 219.
+A box does not have to be a number you type. What you put after the `=` decides what the card shows:
+- `-- input: cible = object`: a **menu of the objects** of the scene. The script receives the object itself: `cible.x`, `cible:hide()`… (or `nil` if nothing is chosen).
+- `-- input: actif = yes` (or `no`): a **Yes / No** menu. The script receives `true` or `false`.
+- `-- input: mode = lent | vite`: a **list of choices**. The script receives the chosen text.
+- `-- input: compteur = variable`: the **menu of variables**. The script receives the name of the variable: `get(compteur)`, `set(compteur, 5)`.
+```lua
+-- node: Viser
+-- input: cible = object
+-- input: mode = lent | vite
+if cible == nil then return end
+local pas = 1
+if mode == "vite" then pas = 3 end
+if cible.x > self.x then self.x = self.x + pas else self.x = self.x - pas end
+```
+Tip: A green node plugged into the box always wins over the menu.
+
+#### Rules to remember
+
+- **4 boxes at most** (four `-- input:` lines; 2 before test build 220). A box accepts a number or a formula; the first two also accept a green node.
+- **2 outputs at most**, plus “then”.
+- Without the `-- outputs:` line, the node has a single output, like an ordinary action.
+- If the script returns nothing (no `return`), only “then” fires.
+- If you change the header later, cards already placed update by themselves (from test build 219; before that, delete the card and place it again).
+- If the script uses a variable that does not exist (here `sante`), a banner says which line is the problem, and the game keeps running.
+
+#### Going further
+
+A script can also **give a value** without a node header: place the green node **Script value** and pick the script; its value is what the script returns with `return`.
+```lua
+-- input: n = 4
+return n * 2
+```
+Every command a script understands is in the guide Scripts in YopD (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html).
+
+### YopD help: Novel mode: a story made of cards
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html)
+
+In YopD, build a visual novel like a comic strip: every card is a real scene, you link the cards, choose when to move on to the next one, and add nodes only if you want to.
+ℹ️ For YopD. The screenshots come from test build 206, in French. This page will grow little by little.
+
+
+#### A story you build like a comic strip
+
+In **Novel** mode, your story is a **map**: every card is a scene, and arrows link them. You see your whole story at a glance, with its paths and its endings.
+Every card is a **real YopD scene**: background, characters, dialogue… and everything the engine can do. A complete story, with choices and several endings, is made **without a single node**. Nodes are there as an extra, to make a scene even more alive.
+
+#### 1. Create a Novel project
+
+1. On YopD's home screen, tap **+ Create a project...**.
+2. Type the **Name of the game**.
+3. Under **First scene**, choose **Novel**.
+4. Choose the screen: **Landscape (lying)** or **Portrait (standing)**.
+5. Tap **Create**.
+Tip: YopD makes a **Title screen** for you (the Start scene) and the **Player menu** (saves, history, auto reading…). They are ordinary scenes: change them as you like.
+
+#### 2. The story map
+
+The **Story** button at the top opens the map. Every card shows a picture of its scene.
+- **Tap** a card to select it; **tap it again** to open it.
+- **Drag** a card to move it; drag the background to move around the map.
+- The **Scenes** panel on the left: + New, Open, Duplicate, Rename, Start (the scene where the game starts), Duplicate without texts (the copy keeps the background, the characters and the arrows, but not the lines) and Delete.
+- The **Player menu** sits apart (“HUD” label): it shows on top of the whole story, you don't link it.
+
+#### 3. Link the cards
+
+1. Pull the small **▶** arrow on the right of a card onto another card: the two scenes are linked.
+2. Drop the arrow on an empty spot: YopD creates a **new scene**, already linked.
+3. Two arrows leaving the same card make a **choice**: the wires turn orange.
+
+#### 4. Inside a card: a real scene
+
+Open a card: it is a YopD scene, with its background and its characters. A bar at the bottom gathers everything you need to tell the story:
+- **Characters**: who is in the scene.
+- **Dialogue**: the lines, in a table (who speaks, the text, on tap or after a few seconds).
+- **Next**: when and to which scene the story goes on (see below).
+- **Mood**, **Style**: the atmosphere of the scene and the look of the texts.
+- **Timer**: a time limit to answer.
+- **Text field**: the player types something (their name, a code…).
+- **Languages**: the story in several languages.
+
+#### 5. The Next window: when to move on to the next scene
+
+Every arrow of the map appears here, with the name of the scene it leads to. For each one, **when:** says what sets it off:
+- **end of dialogue**: the story goes on as soon as the last line is read.
+- **an answer**: a button appears, with the text you type (here “Je vais vous aider !”, I'll help you!).
+- **a timer**: the story goes on after a few seconds.
+- **a tap**: the player taps an object in the scene (a door, a key…).
+- **a variable**: the story goes on if a variable has the right value (the right code, enough hearts…).
+Under an answer, **gives:** changes a variable when the player picks it: for example “amitie” adds 1. That is how you count friendship hearts.
+- **Select on the picture**: place the answer buttons wherever you want on the picture.
+- **See the map**: back to the story map.
+- **+ Run my node**: instead of going to a scene, the arrow runs one of your nodes (for example a short animation before going on).
+Tip: All this works **without nodes**: YopD reads the arrows by itself. A whole story, with its choices, its timers and several endings, is built with the map and the Next window.
+
+#### 6. Nodes, to go further (if you want)
+
+Since every card is a real scene, you can open its **Nodes** page and add anything YopD can do. A few ideas:
+- **A video**: put a Video object in the scene, then the Play video node (an intro, a memory, a TV screen…).
+- **Animations**: a character who hops, a door that opens, with Play an animation.
+- **A mini-game**: a scene can be a real little 2D game. When the player wins, a variable changes, and a “a variable” arrow carries the story on.
+- **The Novel nodes**: When the dialogue is over, Start the dialogue, Go to the dialogue line, Ask a choice…
+Whatever your imagination wants: the map tells the story, the nodes bring it to life.
+
+#### To go further
+
+To see a complete story, open the **Examples** tab of YopD's home screen and download “Where is Pompon?”: timer, hidden key, code chest, the player's name and 4 endings.
+Want a node of your own? Read Create a node with a script (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/noeud-script.html).
+
+### YopD help: The animated portrait: a picture that blinks and talks
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/portrait.html)
+
+In YopD, a single picture of a character seen from the front becomes a living portrait: it blinks, breathes, tilts its head and talks. You outline the head, the eyes and the mouth with your finger.
+ℹ️ For YopD, from test build 210. The video and the screenshots come from test build 211, in French.
+
+
+#### What we are going to do
+
+With **a single picture** of a character, YopD makes a living portrait: it **blinks**, **breathes**, **tilts its head** and **talks** (its mouth opens and closes). You only show YopD where the head, the eyes, the mouth and the neck are.
+Video: https://www.youtube.com/watch?v=k1eGkgPxdeE (The video: making an animated portrait from start to finish)
+Tip: Choose a picture where the character is **seen from the front**, eyes wide open. With a transparent background, the result is cleaner.
+
+#### 1. Import the character's picture
+
+1. Open the **Assets**, then the **Images** folder.
+2. Tap **Import...** and choose the picture on your tablet.
+
+#### 2. Open the Animated portrait tool
+
+1. Still in the Assets, scroll down to the **Portraits** folder.
+2. Tap **Create**.
+You can also open the tool with **Tools** → **Animated portrait...**. To change a portrait you already made: pick it in Portraits, then tap **Edit**.
+
+#### 3. Choose the picture and give a name
+
+1. Tap **Image...**: the project's pictures show as thumbnails. Tap yours.
+2. Type a **Name** (here “Portrait”).
+At the top, five tabs: **Head**, **Left eye**, **Right eye**, **Mouth** and **Neck**. A tick ✓ appears when a part is done.
+
+#### 4. Outline the head, the eyes and the mouth
+
+Start with the **Head** tab. The toolbar at the bottom is used to draw the outline:
+- **Points**: tap the picture to place a point. Drag a point to adjust it. Drag a **small circle** (in the middle of a side) to add a point.
+- **Circle**: go around the part with your finger, in one stroke.
+- **Hand**: move the picture without drawing anything.
+- **Move**: slide a whole part at once (a misplaced eye, for example).
+- **Remove**: tap a point without moving, it turns white; Remove deletes it.
+- **Undo**: goes back one step. **See all**: shows the whole picture.
+Tip: To **zoom**, spread two fingers on the picture, whatever tool is chosen. Nothing is drawn while you zoom.
+Once the head is outlined, YopD places the eyes and the mouth **by itself** a first time (the **Find for me** button does the same). Check each tab and fix what is misplaced. Tap an eye or the mouth on the picture to jump straight to that part.
+Warning: Outline the head **wide**, with its hair: a lock that sticks out of the outline stays still when the head tilts.
+Last tab, **Neck**: a yellow point sits under the chin. The head tilts around it. Drag it if needed.
+
+#### 5. Try, save, place in the scene
+
+- **Try**: the portrait comes to life (blinks, breathing, head tilting). **Edit** goes back to the outline.
+- **Talk**: the mouth opens and closes, to check the mouth.
+- **Save**: the portrait goes into the Portraits folder of the Assets.
+- **Place in scene**: a **Portrait** object appears in the scene, already animated.
+Tip: The portrait is a single file, with its picture: it leaves with your exported game by itself.
+
+#### 6. Make it talk with nodes
+
+Without doing anything, the portrait blinks, breathes and tilts its head from time to time. To go further, two nodes:
+- **Make talk (portrait)**: the mouth moves for the chosen number of seconds (0 = it stops talking).
+- **Tilt head (portrait)**: Left, Right, Straight or By itself.
+For example: **On start** → **Make talk (portrait)** for 3 seconds, while a text shows.
+
+#### To go further
+
+A portrait is perfect for stories: read Novel mode (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html) to build a story made of cards.
+
+### YopD help: Make music for your game
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/musique.html)
+
+In YopD, the Music tool makes the music of your game with no music theory at all: you place ready-made blocks, choose among 34 instruments, or let YopD invent a tune.
+ℹ️ For YopD, from test build 243. The screenshots are in French.
+
+
+#### What we are going to do
+
+The **Music** tool makes the music of your game, **with no music theory at all**. A tune is made of ready-made **blocks** (a melody, chords, a bass line, a rhythm) placed side by side, like bricks. Each row is played by an **instrument**.
+Tip: In a hurry? Tap **Invent...**, pick a mood, then **Create the sound**: your music is ready in three taps.
+
+#### 1. Open the tool
+
+In an open project, tap **Tools**, then **Music...**.
+You can also go through the **Assets**: **Music** folder, **Create** button. To change a tune you already made, pick it in that folder and tap **Edit**.
+
+#### 2. The tool's screen
+
+- **On the left**, the **Instruments**: one row per instrument. **Mute** silences it, **Solo** silences all the others, the **green slider** sets its volume.
+- **On the right**, the grid: the numbered columns are the **bars** (time passing). A coloured rectangle is a **block**.
+- **At the top**: the **name** of the tune, **▶ Listen**, the **Speed**, the number of bars (**–** and **+** buttons) and **Loop** (the music starts again with no gap).
+- **Undo** goes back, as many times as you need.
+Tip: With **two fingers** on the grid, you move around and zoom. One finger sliding on the instrument column scrolls it.
+
+#### 3. Let YopD invent
+
+1. Tap **Invent...**.
+2. Pick a mood: **Happy**, **Calm**, **Mystery**, **Dungeon**, **Pirate**…
+3. The music plays right away. Tap **the same mood again** for another idea.
+4. When you like it, tap **Keep this one**.
+Nothing is lost: **Undo** brings your previous tune back.
+
+#### 4. Place a block
+
+1. Tap an **empty cell** of the grid, on an instrument's row.
+2. Choose the family: **Melodies**, **Chords** or **Bass lines** (for a drum kit: **Beats**).
+3. The small **▶** button plays a block. Tap its name to place it.
+Tap a block already placed to set it up: **Edit the notes**, **Repeat after**, or remove it. To **move** it, drag it.
+Tip: A pleasant tune often has four rows: a melody, chords, a bass line and a rhythm, in the **same mood**.
+
+#### 5. Change the instrument
+
+1. Tap the **name of an instrument**, on the left.
+2. Tap **▶** to hear it, then its name to take it.
+Seven instruments are **always there** (Synth, Pad, Synth bass, Drum machine…). The **27 real instruments** (piano, guitars, violin, flutes, drums…) are in a small module: tap **Download** just once, with Internet.
+For one more row: **+ Instrument**, at the very bottom of the column. To remove one: tap its name, then **Remove this track**.
+
+#### 6. Draw your own notes
+
+In the Place a block window, tap **Draw my notes** (or **Edit the notes** on a placed block).
+- **Tap** a cell to place a note. **Drag to the right** to make it longer. **Tap it again** to remove it.
+- **Easy** keeps only the notes that always sound good together: ideal to begin. **White** shows the white keys of the piano, **All** shows everything.
+- **An idea?** writes a short melody for you.
+- **Scroll**: your finger moves the grid instead of drawing. Tap it again to draw.
+- **Clear** erases all the notes of the block.
+Warning: A block placed several times in the tune changes **everywhere** when you edit its notes. YopD then offers **Only this one**.
+
+#### 7. Create the sound and hear it in the game
+
+1. Tap **Create the sound**: a window opens, with the name, the length and the size of the tune.
+2. Change the **name** if you want, then tap **OK**. YopD then writes the file: a few seconds.
+3. Tap **Music for this scene**: the open scene will play this music.
+With nodes, it is **Play music**: for example **On start** → **Play music**.
+Tip: The exported game only carries the sound: it needs neither the instruments nor the tool.
+
+#### 8. A new tune, or reopen one
+
+- **New** starts again from an empty tune. The previous one comes back with Undo.
+- **Open...** shows the tunes of your project and ten **ready-made** tunes, to listen to and then transform.
+Tunes made with Yop2D or Yop2D Next (`.musique.json` files) also open with **Open...**.
+
+### YopD help: Choosing the language of YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/langue.html)
+
+YopD speaks 13 languages: French, English, Spanish, German, Italian, Portuguese, Russian, Indonesian, Turkish, Arabic, Persian, Chinese and Japanese. Here is how to pick your language on first launch and how to change it later.
+ℹ️ For YopD, from test build 228 (13 languages; 9 since test build 216). The screenshots come from test build 217, in French.
+
+
+#### The 13 languages of YopD
+
+All of YopD (buttons, menus, nodes, messages) exists in **13 languages**:
+- **Français** (French)
+- **English**
+- **Español** (Spanish)
+- **Deutsch** (German)
+- **Italiano** (Italian)
+- **Português** (Portuguese)
+- **Русский** (Russian)
+- **Bahasa Indonesia** (Indonesian)
+- **Türkçe** (Turkish)
+- **العربية** (Arabic)
+- **فارسی** (Persian)
+- **中文** (Chinese)
+- **日本語** (Japanese)
+Tip: Arabic and Persian are written from right to left: the texts are aligned on the right, the buttons stay in the same place as in the other languages.
+
+#### 1. On first launch
+
+The very first time, YopD opens the **Language / Langue** window. Each language is written **in its own language**: you can spot yours without reading French.
+1. Tap your language.
+2. That's all: the window closes and YopD is shown in that language.
+
+#### 2. Changing the language later
+
+You can change the language whenever you like, from the home page of YopD (the one that shows **My projects**):
+1. Tap the **gear ⚙**, at the top right: the **Settings** window opens.
+2. On the **Language** line, tap the button that shows the name of the current language (for example “English ›”).
+3. Tap the new language: YopD changes at once, without restarting.
+When a project is open, you can also get there from the **Tools** menu: tap the line that starts with “Editor language”.
+Tip: Did you pick a language you cannot read? Look for the gear ⚙ at the top right of the home page, then tap the **first button** of the small window: the list of languages comes back.
+
+#### What the language changes (and does not change)
+
+- **It changes**: every text of YopD, including the names of the nodes.
+- **It does not change** your projects: the names of your objects and scenes, and the texts of your game, stay as you wrote them.
+- A project made in one language opens fine in another: nothing is lost.
+Warning: The translations are recent and have not yet been checked by native speakers. A strange sentence or a word cut off? Tell us on the Yop2D Discord (the **Discord** button in Settings): it will be fixed.
+
+#### In the same window
+
+- **Size**: Normal, Large or Very large, to make the buttons and texts of YopD bigger.
+- **Anonymous statistics**: untick it if you do not want to send them.
+- **Guides**: opens the help pages of YopD (they exist in the 13 languages).
+
+#### Going further
+
+Want to tell a story? Read Novel mode (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html): a story can be written in several languages too.
+
+### YopD help: Create your own particle effects
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/particules.html)
+
+With YopD's Particles tool you make your own effects without writing anything: start from a template (fire, smoke, snow, explosion…), adjust it with sliders while watching the result live, then place it in the scene or launch it with a node. In 2D and in 3D.
+ℹ️ For YopD, from test build 247 (the tool exists since test build 235, 3D since test build 243). The screenshots are in French.
+
+
+#### What are particles?
+
+A particle effect is **one small image repeated dozens of times**, which moves, grows, changes color and then disappears. With a flame image that rises, you get a fire. With a snowflake that falls, snow. With a star flying in every direction, a burst of magic.
+In YopD you make your effects in a separate tool, **without writing anything**: you move sliders and see the result right away.
+
+#### 1. Open the tool
+
+1. Open a project, then tap **Tools** in the top bar.
+2. Tap **Particles...**: the **Particles** window opens.
+- **On the left**, the **Templates** and, below, **My effects** (the ones you have already saved).
+- **In the middle**, the **Live preview**: your effect is alive in front of you.
+- **On the right**, the settings, on two pages: **Movement** and **Look**.
+Tip: On a phone held upright, the same parts are stacked one under the other: the preview at the top, the templates and the settings below.
+
+#### 2. Start from a template
+
+There are **12 templates**. Each button shows its effect **in miniature, moving**: you see what you are choosing before you tap.
+- Effects **that last**: Fire, Smoke, Sparks, Magic, Snow, Bubbles, Rain, Hearts.
+- Effects **in a single burst**: Explosion, Confetti, Dust, Stars.
+Tap a template: the preview shows it at once. You can keep it as it is or change it completely.
+
+#### 3. Adjust the movement
+
+On the **Movement** page, each line has a slider and two buttons, **–** and **+**, for fine adjustment:
+- **Amount**: few or many particles.
+- **Speed**: they leave gently or very fast.
+- **Direction**: up, down, left, right…
+- **Spread**: a tight jet, a fan, or every direction (360°).
+- **Lifetime**: how long a particle stays visible.
+- **Weight**: the particles fall back (like sparks) or rise (like smoke).
+- **Start area**: they are all born at the same point, or across a wide area (for rain over the whole screen, for example).
+Tip: Under the preview: **Nonstop** shows an effect that lasts, **One burst** shows a single burst, **Replay** plays it again, and **Background** changes the background so you can see a light or a dark effect clearly.
+
+#### 4. Adjust the look
+
+- **Choose an image...**: the image that is repeated (see the next step).
+- **Start size** and **End size**: a flame is born big and ends small; smoke does the opposite.
+- **Opacity**: clearly visible particles, or almost see-through ones.
+- **Start color** and **End color**: each particle goes from one to the other during its life (yellow then red for a fire).
+- **Glowing**: the particles add up and shine, perfect for fire and magic. Turn it off for smoke or dust.
+- **Spins**: each particle spins on itself.
+- **Random colors**: each particle takes a different color, like confetti.
+
+#### 5. Choose the particle image
+
+Tap **Choose an image...**. A menu at the very top says where the images shown come from:
+- **Images included with YopD (free to use)**: a few simple shapes and 34 images already inside YopD.
+- **A theme of an installed module**: for example the **Particles** module (50 images: leaves, snowflakes, drops, stars, sparkles of light, hearts, notes…), sorted into four themes.
+- **More images (Modules)...**: takes you to the **Modules** tab of the home page to install more. Save your effect first.
+At the very bottom, **My images** offers the images of your project, and **Import...** fetches one from your device.
+Tip: White images are the handiest: they take exactly the color you choose. An image that is already colored keeps its colors, mixed with those of the effect.
+The chosen image is **copied into your effect**: you can then delete the module or the project image, and the effect keeps working.
+
+#### 6. Save and place in the scene
+
+1. Type a name in the box at the top left (for example “Campfire”).
+2. Tap **Save**: the effect appears in **My effects**.
+3. Tap **Place in scene**: a **Particles** object carrying your effect is added to the scene. Move it wherever you like.
+**New** starts again from a fresh effect; **Delete** removes the chosen effect from the list (you have to tap twice, to avoid accidents).
+Later, to change an effect that is already placed: tap the object in the scene then, in the Inspector, the **Effect** line lets you pick another one and **Adjust this effect...** reopens the tool on it. After **Save**, the object in the scene takes the new settings.
+
+#### 7. Launch an effect with nodes
+
+An object placed in the scene plays its effect all the time. For an effect that happens **at a precise moment**, use two nodes. Your effects are offered in their list, next to YopD's own.
+- **Particles**: turns on a lasting effect on an object (a torch catching fire, a rocket engine).
+- **Particle burst**: launches a single burst where the object is (an explosion, stars when a coin is picked up).
+Example: stars when the hero picks up a coin.
+1. In the tool, choose the Stars template, adjust it, give it a name and tap **Save**.
+2. Open the nodes of the coin.
+3. After the event that fires when the hero touches the coin, add the **Particle burst** node.
+4. In the node's settings, choose your effect in the list.
+Tip: A single-burst effect (Explosion, Confetti, Dust, Stars) goes with **Particle burst**. A lasting effect (Fire, Snow, Rain…) goes with the object or the **Particles** node.
+
+#### 8. What about 3D?
+
+It is **the same tool**. When your scene is in 3D, the preview is in 3D: drag your finger on it to **turn around the effect**.
+Two settings are added on the **Movement** page:
+- **Front / back**: the particles also leave toward the front or the back, no longer only sideways and upward.
+- The shape of the start area: **Start area: a flat disc** (for rain or snow falling on a terrain) or **Start area: a ball** (for an explosion).
+A saved effect works **in both worlds**: you can place it in a 2D scene as well as in a 3D scene.
+
+#### A few tips
+
+- **Keep it light.** On a small phone, too many particles at once slow the game down. Lower the **Amount** first, then the **Lifetime**: often you cannot see the difference.
+- **A good fire**: Glowing on, yellow at the start, red at the end, big at the start, small at the end.
+- **Good smoke**: Glowing off, gray, small at the start, big at the end, low opacity.
+- **Rain and snow**: a large Start area, a downward direction, and place the effect above the screen.
+
+#### Going further
+
+Your effects can also dress up a story: read Novel mode (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/novel.html). And to bring a character to life, Animated portrait (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/portrait.html).
+
+### YopD help: Create an animation
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html)
+
+With YopD's Animation tool, you make a character walk from several images or a sprite sheet, and you move any object of the scene by dragging it with your finger. Nothing to write, with a preview inside the real scene.
+ℹ️ For YopD, from test version 248. The Animation tool works in 2D scenes. The screenshots are in French.
+
+
+#### Two kinds of animation
+
+To bring a game to life, you need two different things. YopD puts them in **one single tool**:
+- **With several images**: like a cartoon. Drawings that are almost the same follow each other very quickly, and the character seems to walk. It walks **on the spot**.
+- **Move an object**: the object moves forward, turns, grows or disappears. You show where it must be at certain moments, and YopD does the rest of the way.
+And you can **mix both**: a penguin that walks with its feet while it crosses the screen (see step 5).
+
+#### 1. Open the tool
+
+1. Open a 2D project, then tap **Tools** in the top bar.
+2. Tap **Animation...**: the window opens and shows two cards.
+The **Edit an animation...** button, below the cards, reopens an animation you have already made.
+Tip: Do you want to bend the arms and legs of a character drawn in pieces? That is another tool: **Tools**, then **Puppet...**. And for a talking face, read Animated portrait (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/portrait.html).
+
+#### 2. An animation with several images
+
+Tap the **With several images** card, then follow these steps:
+1. Give the animation a name (“walk”, “idle”, “jump”…) and give the character a name.
+2. Tap **+ Images...** and choose your drawings. If their names follow each other (walk_1, walk_2…), **Whole series** takes them all at once. **Import...** gets some from your device.
+3. The images line up at the bottom. Tap one to select it, then **◀ Earlier** or **Later ▶** to move it, **Duplicate** or **Remove**.
+4. Set **Frames per second**: a small number is slow, a big number is fast. Between 8 and 12, a walk already looks nice.
+5. Choose what happens **At the end** (see just below).
+6. Tap **Save**, then **Place in scene** if you want a new object that plays this animation.
+Tip: Some names are magic: an animation named “walk” or “jump” plays **by itself** when the character walks or jumps, without any node.
+**At the end** offers three choices:
+- **In a loop**: the animation starts again endlessly (walking, breathing).
+- **Stop**: it stays on the last image (falling, opening a chest).
+- **Back and forth**: it plays backwards, then forwards again (grass in the wind).
+
+#### 3. Cut a sprite sheet
+
+On the Internet, all the drawings of a character are often stored **in one big image**: a sprite sheet. YopD cuts it for you.
+1. In the screen of step 2, tap **Cut a sheet...**, then choose the image.
+2. YopD finds the number of **Columns** and **Rows** by itself. If the grid is wrong, correct it with **–** and **+**. **Find for me** searches again.
+3. At first, only the first row is kept, because there is often one animation per row. Tap another row, or **All** to keep the whole sheet.
+4. Tap a cell to keep it or remove it. Empty cells are already removed.
+5. Look at the preview, then tap **Create the animation**.
+Warning: A sheet must have a **transparent** background. If its background is white or coloured, YopD still finds the cells, but the background will stay visible around the character.
+
+#### 4. Move an object
+
+In the scene, tap the object you want to move, then **Tools**, **Animation...** and the **Move an object** card. You can also choose it afterwards, in the list: on the right, **Scene objects** shows everything you have already placed (images, texts, buttons, particles…) and **Project images** shows your images.
+Everything is based on **keys**. A key is a snapshot of the object at one moment: where it is, its size, its tilt. Between two keys, YopD moves the object by itself.
+1. At the bottom is the timeline. The first key, at 0 seconds, is the start. The **red line** shows the moment you are at.
+2. Drag the red line to the moment you want, for example 1 second.
+3. **Drag the object** in the preview: a key is placed by itself at the red line.
+4. Move the red line further and move the object again: that is another key. The path is drawn in the preview.
+5. Tap **▶ Play** to watch.
+6. Type a name, tap **Save**, then **Place in scene**: the object will make this movement when the game starts.
+To change a key, tap its circle. You can drag this circle to make it earlier or later, or use the settings on the right:
+- **Rotation**: the object tilts or makes a full turn.
+- **Size**: it grows or shrinks. At the start, it always has the same size as in the scene.
+- **Transparency**: it fades out or appears little by little.
+- **Smooth start**: it starts slowly instead of leaving all at once.
+- **Flip the image**: it looks the other way from this key on. Handy for a U-turn.
+- **Remove key**: the key disappears. The first one always stays.
+Tip: If the screen is small, **slide the right-hand menu upwards**: the **Change object...** button is at the very bottom. And **Show the scene : no** hides the scenery when it gets in your way.
+On the left, **In a loop** repeats the movement endlessly, **Duration** sets its length, and **Undo** goes back if you made a mistake.
+
+#### 5. Walk while moving forward: image blocks
+
+A character that slides without moving its feet looks odd. So you add its animation **inside** the movement:
+1. Put the red line where it starts walking.
+2. Tap **+ Images** and choose an animation, for example “walk”. A block is placed below the timeline.
+3. Drag the block to move it. Pull its edges to make it longer: the animation repeats as long as the block lasts.
+4. Add other blocks after it: walk, jump, walk…
+Tap a block to set its **Speed**, its **Duration**, or to use **Change animation...**. Between two blocks, the character goes back to its normal animation.
+Tip: The **Animation test** project, on YopD's home page, **Examples** tab, shows all of this: a penguin walks, jumps, turns around and comes back. Open its movement “promenade” with **Edit an animation...** to see how it is made.
+
+#### 6. Start an animation with a node
+
+A movement placed in the scene starts by itself at the beginning of the game. To start it **at a precise moment**, use nodes:
+- **Play named animation**: type the name of your animation or of your movement. You can choose to play it **Once** or **In a loop**.
+- **Play the movement** and **Stop the movement**: for the movements of step 4.
+Example: a star spins when you tap it.
+1. With the tool, make a movement called “spin”: the star goes up a little, grows and makes a full turn. Set **In a loop** to “no”, then tap **Save**, without placing it in the scene.
+2. Open the nodes and add the event **When an object is tapped**, set to the star.
+3. Connect it to the node **Play named animation**, set to the star, with the name “spin”.
+4. Start the game and tap the star.
+Warning: If the object has an animation **and** a movement with the same name, the node plays the animation. Give them different names.
+
+#### Where are my animations?
+
+In the **Assets** window, **Animations** folder. Each animation is **a single line** there, even if it has twenty images. Tap it, then **Edit**: the tool opens directly on it.
+
+#### Some tips
+
+- **Fewer keys look better.** Two or three keys often give a smoother movement than ten.
+- **For a loop without a jump**, the last key must look like the first one.
+- **Your images must all have the same size**, otherwise the character shakes. A sheet cut by YopD never has this problem.
+- **For an enemy that paces back and forth**, you don't need keys: the **Patrol** way of moving is enough.
+
+### YopD help: Write and place text in your game
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html)
+
+In YopD, the Text window lets you write a score, an instruction or a message, place it with your finger on the real scene, and choose its font, color and outline.
+ℹ️ For YopD, from test build 252. The screenshots are in French.
+
+
+#### What we will do
+
+A score, an instruction, the label of a button: the **Text** window lets you **write**, **place** and **decorate** a text in one spot, with your real scene in view while you adjust it.
+Tip: For a big title with relief, gold or flames, see Make a beautiful title (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/titres.html) instead.
+
+#### 1. Open the window
+
+1. In a 2D scene, tap **+ Add** and place a **Text** object.
+2. **Tap it twice**: the window opens.
+Another way: select the text, then tap **Edit the text...** in its settings, on the right.
+It also works with buttons, panels, notes and bubbles. In a 3D scene, the text is written directly in its settings.
+
+#### 2. Write
+
+1. Stay on the **Write** page and tap **Write...**: the keyboard opens.
+2. Type your text. The Enter key starts a new line. The scene changes while you type.
+3. Tap **OK** when you are done.
+To show a number that changes, such as a score, tap **+ Variable** and choose your variable. It is written between braces, for example `{score}`, and the game replaces it with its value.
+Tip: A score can become very long. Tap **Test: big numbers** to see right away whether there is enough room.
+
+#### 3. Place
+
+- **With your finger**: drag the text. Pink guides appear when it is exactly in the middle or lined up near an edge.
+- **On the screen**: nine small squares send it to a corner, an edge or the center in one tap.
+- **The blue squares** change the size of the box, not of the letters. If the box is narrow, the text wraps by itself.
+- **The circle** above rotates the text.
+- **Full width** stretches the box from one edge of the screen to the other. **Fit to text** tightens it around the words.
+- **In the box**: the text sits on the left, in the center or on the right, and at the top, in the middle or at the bottom.
+- **Line spacing** spreads the lines apart, **Margin** leaves empty space around the text.
+**Zoom in** enlarges the view around the text. Tap it again to see the whole screen.
+Warning: A red banner warns you when the text overflows its box or leaves the screen. Its buttons fix it in one tap: **Enlarge the box**, **Shrink** or **Bring back on screen**.
+Tip: **Shrink to fit** is handy for a score or a game in several languages: the letters get smaller only when there is not enough room.
+
+#### 4. Add some style
+
+- **Quick start**: four ready-made styles, **Score**, **Dialogue**, **Comic** and **Pixel**. The easiest way to begin.
+- **Size** changes the size of the letters.
+- **Text colour**: twelve colors, and the **...** button to pick any other one.
+- **Outline**, **Shadow** or **No outline**: a dark outline keeps the text readable on any background.
+For a button or a panel, this page only sets the font and the color of the text.
+
+#### 5. Choose a font
+
+Tap **Font** at the top of the **Style** page. Each name is written in its own font.
+The included fonts are free to use, in a free game or in one you sell. **Import...** takes a `.ttf` or `.otf` file from your tablet.
+You can also change the font without opening the window, in the settings of the text, on the right.
+Warning: Before importing a font found on the Internet, check that its license allows you to use it in a game.
+
+#### 6. Keep or cancel
+
+- **↩** and **↪** undo or redo, as many times as you need.
+- **OK** keeps everything and closes the window.
+- **Cancel** closes the window and puts the text back as it was.
+In the game, the **Change the text** node changes the words. The box, the font and the colors stay.
+
+### YopD help: Make a beautiful title for your game
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/titres.html)
+
+In YopD, the Titles tool turns a text into a game logo: 12 templates, color palettes, relief, pictures inside the letters and animations, without a single node.
+ℹ️ For YopD, from test build 252. The screenshots are in French.
+
+
+#### What we will do
+
+The **Titles** tool turns a few words into a **real game title**: letters made of gold, ice or flames, with relief, a shadow and even an animation. You do everything by tapping, **without any drawing software**.
+Tip: In a hurry? Open the tool, write your title, tap a template, then **Place in scene**. That's it.
+
+#### 1. Open the tool
+
+In a 2D scene, tap **Tools**, then **Titles...**.
+Already have a text in your scene? Open the Text window (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html), **Style** page, and tap **Turn into a title...**: the tool opens with your words.
+
+#### 2. Write and choose a template
+
+1. Write your title in the field above the picture. **+ Line** adds a line, up to four.
+2. Tap one of the twelve **Templates** on the left: each one is written in its own style.
+3. With two fingers on the picture, zoom or move the view. **Fit** resets it, **Background** changes the color behind, to check that the title stays readable.
+Tip: Tap a part of the title in the picture, for example its outline: the tool opens the matching setting by itself.
+
+#### 3. Colors
+
+- **One tap changes it all**: twelve sets of colors that go well together. Start here.
+- **Surprise me** changes everything at random: template, colors, font, shape and animation. Tap again for another idea.
+- **Inside the letters**: **Plain**, **Gradient**, **Metal** or **Image**.
+- Below, each button changes a single color: the top, the bottom, the outline, the shadow…
+
+#### 4. The shape of the letters
+
+- **Straight**, **Arc**, **Wave**, **Bulge** or **Dancing**: the shape of the whole line.
+- **Letter spacing** and **Line spacing** loosen or tighten the text, **Slant** slants the letters.
+- **Font** changes the design of the letters. You can also use a font of your own.
+
+#### 5. Effects
+
+There are seven: **Outline**, **Second outline**, **3D depth**, **Bevel**, **Shine**, **Shadow** and **Glow**.
+Tip: A dark outline and a shadow are often enough to make a title readable anywhere.
+
+#### 6. A picture inside the letters
+
+Tap a picture: it fills the letters. **My images...** shows the ones in your project.
+
+#### 7. Animate the title
+
+- **Shine sweep**: a light sweeps across the letters.
+- **Breathe**: the title gently grows and shrinks.
+- **Float**: it goes up and down.
+- **Pop in**: it appears at the start of the scene.
+- **Neon**: it flickers like a neon sign.
+**Speed** sets the pace. The animation plays in the game **without a single node**.
+
+#### 8. Put it in the game
+
+1. Give your style a name, at the top left.
+2. Tap **Place in scene**: the title appears in the scene, and its style is kept in **My titles**.
+3. Drag it into place, like any other object.
+- Did you start from a text **already in the scene**? Tap **Save** instead: that text takes the style. Place in scene would add a second one.
+- In the **Library...**, the **Titles** choice shows your titles and the templates: one tap places them.
+A title is still a real text: the **Change the text** node works, and so does a score such as `{score}`. To give it back its plain letters, choose **None** under **Title style**, in its settings.
+Warning: Titles go in a 2D scene or in a HUD (the fixed display on top of the game), not among the objects of a 3D scene.
+
+### YopD help: Retouching an image in YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/retouche.html)
+
+In YopD, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten.
+ℹ️ For YopD, from test build 253. The screenshots are in French.
+
+
+#### What it is for
+
+An imported image often has a **small flaw**: a stray line, a white background hiding the scenery, empty space around the character, colours that are too dark. The **Retouch** tool fixes it **inside YopD**, with your finger, without any drawing software.
+Tip: The grey checkerboard behind the image is not part of the image: it shows what is **transparent**. In the game, the scenery will show through there.
+
+#### 1. Open an image
+
+There are three ways in, take the one that suits you:
+- **From the scene**: tap an object that shows one of your images, then tap the **brush icon** under its name, in the object's settings window.
+- **From the Assets**: open the **Images** folder, tap an image, then **Edit**.
+- **From the Tools menu**: tap **Retouch...**. If no image object is selected, thumbnails appear: tap the image you want to retouch.
+To switch to another image without closing the tool, tap **Image...** at the top right.
+Warning: You retouch the images **of your project** (the ones you imported). A very large image is brought down to 2048 pixels per side.
+
+#### 2. Move around and zoom
+
+- **Two fingers** spread or pinched: zoom in and out, with any tool.
+- The **Hand** tool: one finger moves the image, nothing gets drawn. Handy for looking around safely.
+- The frame button (to the right of the two arrows): see **the whole image** again.
+Tip: Is the toolbar in your way? Grab it by its **three-line handle**, on the left, and put it somewhere else.
+
+#### 3. The seven tools
+
+- **Hand**: move the image.
+- **Brush**: paint with the chosen colour.
+- **Eraser**: erase. What you erase becomes transparent.
+- **Pick**: tap the image to **pick its colour**; the previous tool comes back by itself.
+- **Bucket**: tap an area, it fills with the colour.
+- **Background**: tap the background, it becomes **transparent**. This is the tool for removing a white background.
+- **Select**: drag your finger to draw a frame, then **Crop** (keep only the frame), **Erase** or **Fill**. **All** takes the whole image.
+Under the top buttons, on the right, the **Tool** page only shows the settings that matter for the chosen tool:
+- **Colour**: 16 ready-made colours, or a code such as `#F5D94A`. The easiest for a touch-up: the **Pick**, which picks the colour right next to the flaw.
+- **Size**: from 1 pixel (a detail) to 200 pixels (a large area). The **−** and **+** buttons change the size step by step.
+- **Opacity**: at 100, the stroke covers everything; lower, it lets what is underneath show through.
+- **Hard edge** / **Soft edge**: tap the button to switch. Hard for pixel art, soft for a smooth drawing.
+- **Tolerance** (for Bucket and Background): at 0, only the exact colour is taken; higher, close colours too. Raise it if the background is not one single colour.
+- **Touched area** / **Whole image**: fill only the area you tap, or every place of that colour at once.
+
+#### 4. Change the whole image
+
+Tap **Image** (next to **Tool**) for the settings that affect the entire image:
+- **Mirror**: flip the image left to right. **Upside down**: top to bottom.
+- **Rotate**: a quarter turn.
+- **Trim empty**: remove the transparent emptiness all around. The object then has the true size of the drawing, and its contacts are more accurate.
+- **Brightness**, **Contrast**, **Saturation**: drag a slider, the result shows at once. **OK** keeps it, **Reset** goes back to how it was.
+
+#### 5. Make mistakes safely
+
+The **left arrow** undoes the last action, the **right arrow** redoes it. You can go back up to 30 actions.
+Tip: As long as you have not tapped **Save**, your original image has not changed.
+
+#### 6. Save or make a copy
+
+- **Save** **replaces** the image. Every object in your game that shows it changes at once.
+- **Copy** writes a **new image** next to it (its name ends with “copy”) and leaves the old one untouched. Handy for a variant: the same character with another T-shirt.
+A small star (*) next to the image name means there are changes not saved yet. If you close at that moment, the cross asks to be tapped a second time.
+Warning: **Save** cannot be undone once the tool is closed. If in doubt, make a **Copy** first.
+
+#### Three common touch-ups
+
+1. **Remove a white background**: **Background** tool, tap the white. If a pale fringe remains, raise the **Tolerance** a little and try again, or finish with the **Eraser** while zoomed in.
+2. **Erase a stray line**: zoom with two fingers, **Pick** on the colour next to it, then **Brush** at a small size. On an edge, use the **Eraser** instead.
+3. **A character too small in its image**: **Image** page, **Trim empty**, then **Save**.
+
+#### Going further
+
+Is your image clean? Bring it to life with the Animation tool (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html), or turn a face into an animated portrait (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/portrait.html).
+
+### YopD help: Create a prefab in YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html)
+
+In YopD, a prefab is a scene turned into a single object: a character with its name, an enemy, a button... Build it once, then place it anywhere, nodes included.
+ℹ️ For YopD, from test build 254. The screenshots are in French.
+
+
+#### What it is for
+
+A **prefab** is a small scene that you place inside another one **as a single object**. You build your enemy, your button or your character **only once**, then place it as many times as you like. Its images, texts, nodes and variables come with it.
+The example in this guide: a character with its name above its head. When the character moves, the name follows.
+
+#### 1. Prepare the prefab's scene
+
+1. Tap the scene name at the top of the screen: the **Scenes** window opens. Tap **+ 2D scene**.
+2. Tap **Rename...** and give it a clear name, for example “player”: this will be the name of the prefab.
+3. In this scene, place the **character** first, then the **text** above its head. Add nodes if you need them.
+4. Open the **Scenes** window again, choose your scene and tap **→ Prefab**. Done.
+Warning: Place the character **first**. The first object of the scene leads: during the game, all the others follow it.
+
+#### 2. Place the prefab in your game
+
+1. Open your game's scene and tap **+ Add...**.
+2. In the **Prefabs** family, choose **Prefab (a scene placed here)**, then tap **Add**.
+3. A strip opens at the bottom with all your prefabs. Tap yours: it lands in the middle of the view, in front of what is already there.
+
+#### 3. A single block
+
+A placed prefab behaves like **a single object**. An orange frame surrounds it. If you drag, rotate or enlarge it, everything inside follows.
+- **The small “+”** at the end of its line shows the objects inside, “−” folds them away. Tap one of them to adjust or move it **on its own**.
+- **Duplicate** places the prefab a second time, right beside it, with its nodes.
+- **Delete** removes the whole block.
+- **Ungroup** breaks the block: its objects become ordinary objects again.
+
+#### 4. During the game
+
+The **In game: together** button is already set: when the character moves, its name moves too, **without any node**.
+Want each object to move on its own? Tap this button: it becomes **In game: free**.
+Warning: The objects follow the **movements** of the first one. If it rotates or changes size during the game, the others do not.
+
+#### 5. Change a prefab
+
+Open its scene, change what you want, and that's it: the next time you place the prefab, it is up to date.
+Warning: Copies **already placed** do not change. Delete them and place the prefab again to get the new version.
+
+#### Some ideas
+
+- **A character and its life**: in the text, write `{life}` to show the “life” variable. The number stays above its head.
+- **An enemy**: its image and the nodes that make it walk. Place it ten times in your level.
+- **A menu button**: the background, the text and the node that changes scene, ready for all your screens.
+
+#### If it does not work
+
+- **The objects move separately**: this prefab was placed before test build 254. Delete its objects and place it again.
+- **The prefab is grey in the strip**: a 2D prefab goes in a 2D scene, a 3D prefab in a 3D scene.
+
+#### Going further
+
+Bring your character to life with the Animation tool (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html), or polish its name with the Text window (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html).
+
+### YopD online projects
+
+60 ready-made projects open from the "Online" tab of YopD's start screen (they are YopD projects: the current Yop2D cannot open them). Suggest one when it matches what the user wants to make.
+
+Games:
+
+- Chrome ball (from test build 231): A chrome ball rolls on its own through a pastel world, then at night under the spotlights: tap the screen to jump. Everything explodes, everything shines, and there isn't a single line of code. Moving lights, portal, meteors, slow motion and a final wall that shatters. A demanding game: for a comfortable device.
+- Tilt ball (from test build 110): Tilt the tablet to roll the ball to the flower, around the walls. Nodes: "Move by tilting", "When they touch".
+- The gem cave (from test build 135): Explore the cave with the joystick: you only see what your lamp and the torches light up. Nodes: "Darkness", "Light", "Particles", "When touching a tag", "Camera limits".
+- Pick the flowers (from test build 135): 20 seconds to touch as many flowers as you can. Nodes: "Countdown", "Time left", "Create a copy at", "Destroy after", "Say".
+- Pawn duel (from test build 135): Two players on the same tablet: in turn, touch a lit cell to move your pawn. First to 3 stars wins. Nodes: "Next turn", "Select", "Show reachable cells", "Go to the cell".
+- The guard and the thief (from test build 135): Take the 3 treasures without walking in front of the guard on patrol in the dark. Nodes: "Follow the route", "If it sees", "Move with the joystick", "Darkness", "Light".
+- The knight and the goblins (from test build 135): Move your knight on the lit cells: next to a goblin, it strikes. Then the goblins play by themselves. Nodes: "Move closer by cells", "Attack", "Bar above", "For each nearby object", "Next turn".
+- The frog and the flies (from test build 135): Touch a nearby lily pad: the frog jumps onto it. Catch the 5 flies. Nodes: "Jump to", "Float", "If closer than", "When it reaches the end of the path".
+- The watchtower (from test build 135): Slugs follow the road to the village. Move the tower: it strikes the nearest slug. Nodes: "Find the nearest", "Attack", "Follow the route", "Create a copy at", "Bar above".
+- The key and the treasure (from test build 135): Find the key in the yard, go through the door, then take the 4 gems of the treasure room. Nodes: "Go to scene with a fade", "Float", "When it touches a tag", "Move with the joystick", "Darkness".
+- Bombs and blobs (from test build 135): 8 bombs for 6 wandering blobs: touch the screen to drop one, it hurts everything nearby. Nodes: "Damage around", "Create a copy at", "Grow smoothly", "Bar above", "When it has no life left".
+- Imp and the coins (from test build 135): Title screen, two platform levels (day, night), end screen: coins and lives carry over from scene to scene. Nodes: "Go to scene", "Screen transition", "Falls into the void", "Back to start", "Call an event".
+- The shooting gallery (from test build 135): Touch the ducks crossing the screen, avoid the storm clouds. Nodes: "Passing in the background", "Stop the passings", "Electric shock", "Unlock an achievement", "Countdown".
+- Asteroid rain (from test build 135): The ship shoots the falling asteroids. Bullets and asteroids are copies: "When it touches a tag" (all its likes), "The other object", "No more often than", "Destroy after", "Freeze frame".
+- The cat and the mice (from test build 135): Top-down: catch the 6 mice that run away from you while the dog chases you. Cheese gives a life back. Nodes "Chase", "Flee", "Turn towards", "Distance between", "Wrap around the screen", "Heal", "Number of objects with the tag", "Game time", "Game speed", "Zoom"; the text "{Chat.vie}" shows the life points.
+- The little racer (from test build 135): A vehicle that really rolls over the bumps: two wheels linked to the chassis with "Link" ("Wheel" choice), the "Wheel motor" node on the buttons, the cab welded on ("Weld"). Collect the 6 stars and reach the flag.
+- The squad (from test build 135): Three soldiers, one move each per turn: collect the 5 crystals in as few turns as you can. Nodes "Fill the grid" (the board), "Centre on its square", "Mark as having played", "If has already played", "If is selected", "If the square is free", "Go to the next turn", and the green nodes "Square of an object" and "Game turn".
+- The turret (from test build 135): Put your finger down to aim, lift it to shoot: 20 shells to pop as many balloons as you can. Nodes "While the screen is touched", "End of touch", "Shoot", "Set the angle" with the green node "Angle towards", "Turn towards a point", "Repeat", "Make appear", "Move by", "Give a tag", "Take the image of", "If off screen", "Every frame".
+
+Puzzles:
+
+- Swim for it, little fish! (from test build 235): Free all the fish in the pond! Tap a fish: it swims straight ahead. If another one is in the way, it bumps and you lose a heart. 20 levels, bent fish more and more tangled, a lamp to help you and up to 3 stars per pond. A complete portrait game, with a level map and saved progress.
+- Color (from test build 232): Fill the whole board with a single color! Pick a paint pot: your blob changes color and swallows the neighboring cells of the same color. Three board sizes, stars, your best score saved, and an undo button. A complete game made only with nodes.
+- Crate pusher (from test build 135): Swipe to push the crates onto the yellow dots. Nodes: "When swiping", "If the next cell is free", "Move one cell", "If touching a tag".
+- The maze treasure (from test build 135): Touch a cell: the hero walks there by itself, around the walls. Nodes: "Go to the cell", "Touched cell", "When it reaches the end of the path", "When touching a tag".
+- Twenty-one (from test build 135): Draw cards to get close to 21 without going over. Each card has its own "valeur" variable. Nodes: "Pick at random by tag", "Arrange in a row", "Add a tag", "Write above", "Electric shock", "Unlock an achievement".
+- Three gems (from test build 135): Swap two neighbouring gems to line up 3 of a kind: they vanish and the others fall. Nodes: "Match-3 grid", "When a piece is matched", "When the move is over", "When the swap is refused", "Show a possible move".
+- Poker hand (from test build 135): Five random cards: pair, three of a kind, straight, flush, full house? Nodes: "Card combination" (green node), "Pick at random by tag", "Line up", object variables "valeur" and "couleur".
+- Cut the rope (from test build 135): The apple hangs from two ropes. Swipe across a rope to cut it, at the right moment, and drop the apple into the basket. Nodes: "Link" (rope), "Ropes and links" (cut with a finger), "When a rope is cut".
+- Connect the dots (from test build 135): Pull a wire from each dot to its twin of the same colour, without crossing the others, and fill every cell. Nodes: "Connect the dots", "When a pair is connected", "When everything is connected", "Cell size".
+- Pencil stroke (from test build 135): Draw a solid path with your finger, then release the ball: it must roll into the basket. Ink is limited! Nodes: "Draw with a finger", "When a drawing is finished", "Ink left" (green node), "Push (angle, force)".
+- The shape puzzle (from test build 135): Drag each shape into its hole; dropped elsewhere, it goes back to its place. "Dragged by finger" behaviour, nodes "When an object is picked up", "When an object is dropped", "Remember its place", "Go back to its place", "If they touch".
+- The mixed-up rainbow (from test build 136): Put the 7 colours back in order by swapping two neighbours, in as few moves as possible. Nodes "Select", "If an object is selected", "Distance in squares", "Swap places", and six very simple "Condition" nodes in a row.
+
+3D:
+
+- Truck ride (from test build 149): Drive the truck and pick up the 8 barrels. The Action button changes the view (behind, through its eyes, from above), the Jump button changes the sky. Nodes: "Camera view (3D)", "3D mood", "For each nearby object", "If closer than".
+- The push-it-all truck (from test build 135): The truck pushes the barrels into the green zone and knocks over the pile of crates. 3D behaviours: "Solid", "Falls", "Character (joystick, jump)".
+- The platform tower (from test build 135): Jump from block to block up to the star: a moving platform, a lift, a guard and a swinging ball. 3D behaviours "Patrol" and "Moving platform", "Link" node.
+- The camp (from test build 136): A 3D scene to look at: the camera turns around the camp, the Action button goes from morning to noon to evening, Left and Right change the zoom, Jump makes the barrels jump. Nodes "Turning camera (3D)", "Sun (3D)", "Field of view (3D)", "Height (3D)", "3D quality", "Push (3D)"; the balloon follows the formula "sin(timer * 40)".
+
+Stories (Novel mode):
+
+- The bridge keeper (from test build 135): The keeper talks to you: your answer changes what happens next. Nodes: "Say", "Ask a choice", "Give health", "Bar above", "When out of health".
+- The garden door (from test build 135): A very short story: an imp guards a door, your answer decides the ending. Nodes: "Say", "Ask a choice", "Change the background", "Show a character".
+- The midnight message (from test build 135): A story that starts with phone messages and goes on like a page of a book. Nodes "SMS mode", "Novel mode", "Ask a choice", "Unlock an achievement", "If achievement unlocked", "Show achievements", "Screen filter", "Write in the log".
+- Novel test (from test build 153): A short story to try the reader of the future Novel mode: backgrounds, characters that change expression, a dialogue box, 2 choices, a padlock (1 heart needed) and 2 endings. Touch the screen to go on. No nodes: the story is written in the project.
+- Where is Pompon? (from test build 193): A story made with Novel mode: write your name, choose your answers, find Tom's teddy bear before the timer runs out... and discover the secret ending! In English, French, Portuguese and Russian.
+
+Demos and tests:
+
+- Fireworks (from test build 135): Touch the screen: a burst goes off under your finger. Nodes: "Particle burst", "Place at" with =touch_x, "Draw at random", "Mood".
+- The rope bridge (from test build 135): A bridge of planks held by ropes. Touch a plank to cut its ropes. Nodes: "Link" (rope), "Cut the links", "Push (angle, force)".
+- Sunset walk (from test build 135): A platform level whose background scrolls on three layers. Nodes: "Background scrolling", "Camera follows", "Camera limits", "Mood", "Shadow on the ground".
+- The vegetable patch (from test build 135): Water each sprout 3 times: each one counts its own waterings in its own variable ("@.eau" = the variable of the touched object). Nodes: "Add to variable", "If variable", "Add a tag", "Write above", "Grow smoothly".
+- Robi the robot (from test build 135): A character made of its own pictures: 24 drawings stored in "Animations". It walks, jumps, climbs the ladder and celebrates by itself.
+- The adventurer's bag (from test build 135): Fill the bag (4 slots), empty it, save the game, rename the hero. Nodes: "Add to list", "Remove from list", "If list contains", "For each item", "Save the game", "Ask for a text".
+- The bestiary (from test build 135): Five monsters built from a table: one row = one monster, with its life, strength, cry and colour. Add a row to the table and one more monster appears. Nodes "For each row", "Fill from the table", "Table cell", "Change the colour", "Write above", "End of click on an object".
+- The marble lab (from test build 135): Twelve marbles to play with physics: the paddle follows your finger, a touched marble jumps, a long press freezes it, the buttons flip gravity, blow up the bomb or turn the marbles into rubber. Nodes "Follow the finger", "Jump", "Long press on an object", "Freeze / release", "World gravity", "Explosion", "Bounce and friction".
+- Postcards (from test build 135): Three pictures, one per scene: the village from morning to evening, the plain you look at by sliding your finger, the peaks where the camera goes and settles. Nodes "Day and night cycle", "Glow effect", "Launch forward", "Pause the game", "Camera with the finger", "Fixed camera", "Place the camera", "Next scene", "Previous scene", and the green node "Scene number".
+- The submarine (from test build 135): Dive to fetch the pearl in the dark cave, and come back up before you run out of air. The submarine moves WITH NODES: "Every frame", "Set the speed" and the green node "Joystick". Also: "If joystick", "Mirror", "If button held", "If moving", "If the object exists", "No longer touching", "Stop the countdown", and one of "My nodes" started by "Run my node".
+- The game menu (from test build 142): A game menu with 3 tabs, made with the interface elements: text field, dropdown list, single choice, number − / +, switch, checkbox, slider, round gauge, stars, inventory grid, scrolling list, progress bar, counter, panel, button with text, note. Nodes "When an interface element changes", "When the player has finished typing", "Change the progress", "Depending on the value". No formula: green nodes.
+- Like the current Yop2D (from test build 166): What YopD learned from the current Yop2D: a short story (expressions, entrances, effects, letters one by one), then the 32 screen filters and ten transition shapes. Watch above all whether a filter stays black or freezes the screen.
+- Flower rain (scripts) (from test build 202): Catch 15 flowers with the basket! The whole game fits in two small scripts explained line by line: open the Scripts folder of the Assets to read and change them.
+- Animation test (from test build 245): A penguin walks, jumps and turns around with a single animation made of keys and image blocks. Tap the star: the “Play named animation” node makes it spin. In the Assets, a sprite sheet to cut up yourself.
+- Scripts test (from test build 201): 15 buttons to try Lua scripts one by one: say hello, count, move, wait, copy an object, read the joystick… The sentence in the middle says what should happen.
+- Scripts test 4 (from test build 219): Menu fields on script nodes (object, Yes / No, list, variable) and the finger on an object: 5 buttons, then touch the star and the moon.
+- Scripts test 5 (from test build 220): A script node with 4 fields, and the on_tap() function that runs when the script's object is touched: 2 buttons, then touch the star and the moon.
+- Video test (from test build 204): A "Video" object that plays by itself, with sound. Play, Pause, Stop and From the start buttons. Nodes: "Play the video", "When the video ends".
+- Effects test (from test build 205): A knight to blur and give a new team colour, and below, a guard chasing the hero: the counter goes up when he attacks. Nodes: "Object blur", "Team colour", "When an enemy attacks".
+- Grids test (from test build 206): A pawn on a hex, square or isometric grid: forest (2 steps), lake, hill. Touch a blue cell to go there, "Attack" the enemy. Nodes: "Grid shape", "Cell terrain", "Cell height".
+- Portrait test (from test build 208): Pen blinks, breathes and tilts her head. Talk, Be quiet, Left, Right buttons… The picture is in the Assets so you can make your own portrait with the tool. Nodes: "Make talk (portrait)", "Tilt the head (portrait)".
+

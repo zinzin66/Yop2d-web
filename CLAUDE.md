@@ -7,7 +7,19 @@ Le code du moteur est dans le dépôt **PRIVÉ** `zinzin66/yop2d-moteur` (branch
 (Releases, fichier `Yop2D.apk`) : le bouton « Télécharger » du site et la recherche de mises à jour
 du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026).
 
-## DÉCISION DU 02/12/2026 : TOUT POUR YOP2D NEXT
+## DÉCISION DU 23/12/2026 : YOPD REMPLACE NEXT (et, petit à petit, Yop2D)
+Phrase de l'utilisateur : « YopD remplace Next. Et petit à petit va remplacer Yop2D. » Yop2D Next ne sortira pas : tout le nouveau travail
+est pour YOPD (`yopd/`). La décision du 02/12 ci-dessous est gardée pour mémoire.
+YOPD DANS LES FICHIERS POUR IA (23/12/2026, l'ancienne règle « PAS dans llms.txt » est ANNULÉE) : `outils/llms_yopd.py` fabrique la section
+« YopD » de `llms.txt` (courte, appelée par generer_accueil.py) et de `llms-full.txt` (à la fin : les aides anglaises en entier, le tableau
+des ordres de script, les projets en ligne ; appelée par generer_llms_full.py). NOUVELLE AIDE YOPD ou NOUVEAU PROJET EN LIGNE = relancer
+`generer_accueil.py` PUIS `generer_llms_full.py`. Faits à dire aux IA (STATUT du script) : en test, pas sur Google Play, pas de date,
+remplace Next, l'appli à installer aujourd'hui reste Yop2D ; pour YopD seulement, les scripts Lua sont permis. Les phrases
+« Yop2D Next, bientôt disponible » de ces 2 fichiers sont corrigées (« ancienne version de test, remplacée par YopD »).
+PAS ENCORE FAIT (à décider avec l'utilisateur) : sur les PAGES du site, les bandeaux « Seulement dans Yop2D Next (bientôt disponible) »
+(29 nœuds, NOTICE_NEXT) et « Pour Yop2D Next » (fiches « Comment faire », pages de questions) disent encore que Next va sortir.
+
+## DÉCISION DU 02/12/2026 (REMPLACÉE le 23/12/2026) : TOUT POUR YOP2D NEXT
 Le Yop2D actuel (Java) est ABANDONNÉ au profit de Yop2D Next : tous les nouveaux changements, améliorations, jeux, exemples,
 tutoriels sont pour NEXT UNIQUEMENT (exemples -> `exemples_next/`, modèles Next, `guides_next/`, fiches « Comment faire » Next).
 Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur Java), sauf demande contraire de l'utilisateur.
