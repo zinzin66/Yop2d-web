@@ -304,7 +304,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   `outils/guide_objet_yopd/`, captures `objet_1..7.jpg` : Inspecteur 2D et 3D, matières, son du moteur, poussière) et « Les variables » (`variables`, `outils/guide_variables_yopd/`, captures
   `variables_1..3.jpg`). Captures de l'utilisateur EN ANGLAIS. Idée `objet` dans « Je veux faire… », idées variable / score / taille / vehicule reliées. Sitemap : 26 pages. Défauts vus : A31 d'URGENCES.md du
   dépôt yopd (à corriger dans l'aide quand ils le seront : « Visible en jeu » ne marche pas pour une variable d'objet).
-  RESTE À FAIRE : Projet → Écran du jeu, réglages d'un texte et des éléments d'interface (bouton, joystick, barre...) : captures à demander.
+  24/12/2026 (suite) : + 2 AIDES (13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; contrôlées dans le code de l'essai 255) : « Le menu Projet » (`projet`,
+  `outils/guide_projet_yopd/`, captures `projet_1..4.jpg` : écran du jeu, partager en zip, publier en APK / page web) et « Boutons et interface » (`interface`, `outils/guide_interface_yopd/`,
+  captures `interface_1..4.jpg`, en français et en anglais : bouton, fenêtre Style, curseur / barre, couleur, nœuds). Idée `projet` dans « Je veux faire… », idées bouton / menu / reglages reliées. Sitemap : 26 pages.
+  À CHANGER dans l'aide « interface » quand A32 d'URGENCES.md du dépôt yopd sera fait : 7 éléments n'ont pas encore « Style... » (bloc ⚠️ de la section style + dernière ligne de « Si ça ne marche pas »).
+  RESTE À FAIRE : joystick, bouton d'action, listes / onglets / inventaire (captures à demander), si l'utilisateur veut continuer.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

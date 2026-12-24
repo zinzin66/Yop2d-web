@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню «Проект» в YopD: экран, обмен и публикация | YopD</title>
+<meta name="description" content="В YopD меню «Проект» настраивает экран игры, сохраняет проект в файл zip и собирает игру в APK для Android или в веб-страницу.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/projet.html">
+<meta property="og:title" content="Меню «Проект» в YopD: экран, обмен и публикация | YopD">
+<meta property="og:description" content="В YopD меню «Проект» настраивает экран игры, сохраняет проект в файл zip и собирает игру в APK для Android или в веб-страницу.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/projet.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/projet.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/projet.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/projet.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/projet.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/projet.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/projet.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/projet.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/projet.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/projet.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/projet.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/projet.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/projet.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/projet.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<a href="accueil.html">Начальный экран</a>
+<a href="scripts.html">Скрипты в YopD</a>
+<a href="noeud-script.html">Создать узел из скрипта</a>
+<a href="novel.html">Режим Novel</a>
+<a href="portrait.html">Живой портрет</a>
+<a href="musique.html">Музыка</a>
+<a href="langue.html">Выбор языка</a>
+<a href="particules.html">Эффекты из частиц</a>
+<a href="animation.html">Анимация</a>
+<a href="texte.html">Текст</a>
+<a href="titres.html">Заголовки</a>
+<a href="retouche.html">Ретушь</a>
+<a href="prefab.html">Префаб</a>
+<a href="objet.html">Настройки объекта</a>
+<a href="comportement.html">Поведение</a>
+<a href="variables.html">Переменные</a>
+<a href="scene.html">Настройки сцены</a>
+<a href="interface.html">Кнопки и интерфейс</a>
+<a href="projet.html" class="ici" aria-current="page">Меню «Проект»</a>
+</div></details>
+<a class="chercher" href="../../ru/recherche.html">🔍 Поиск</a>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Меню «Проект» в YopD: экран, обмен и публикация</h1>
+<p>Руководство · со снимками экрана</p>
+<p class="langues" dir="ltr"><a href="../projet.html" hreflang="fr">Français</a> · <a href="../en/projet.html" hreflang="en">English</a> · <a href="../es/projet.html" hreflang="es">Español</a> · <a href="../de/projet.html" hreflang="de">Deutsch</a> · <a href="../it/projet.html" hreflang="it">Italiano</a> · <a href="../pt/projet.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/projet.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/projet.html" hreflang="tr">Türkçe</a> · <a href="../zh/projet.html" hreflang="zh">中文</a> · <a href="../ja/projet.html" hreflang="ja">日本語</a> · <a href="../ar/projet.html" hreflang="ar">العربية</a> · <a href="../fa/projet.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой сборки 254. Снимки экрана на английском.</p>
+<h2 id="but">Зачем это нужно</h2>
+<p>Всё, что касается игры целиком, находится в меню <strong>Проект</strong> вверху слева.</p>
+<figure class="capture"><img src="../img/projet_1.jpg" alt="Меню Проект, вверху имя проекта" loading="lazy"><figcaption>Меню Проект, вверху имя проекта</figcaption></figure>
+<h2 id="ecran">Экран игры</h2>
+<p>В окне <strong>Экран игры...</strong> выбирают, что видит игрок.</p>
+<figure class="capture"><img src="../img/projet_2.jpg" alt="Жёлтая рамка в сцене показывает, что видит игрок" loading="lazy"><figcaption>Жёлтая рамка в сцене показывает, что видит игрок</figcaption></figure>
+<div class="method"><ul><li><strong>Форма экрана</strong>: лёжа или стоя. Выбор один для всех сцен.</li><li><strong>Размер экрана (все сцены)</strong>: размер жёлтой рамки в пикселях. Картинка такого размера заполняет её целиком.</li><li><strong>Подстроить под экран игрока</strong>: когда экран игрока другой формы. <strong>Сохранить форму</strong> добавляет чёрные полосы, <strong>Растянуть</strong> немного искажает картинки, <strong>Залить</strong> показывает декорации вокруг рамки.</li><li><strong>Скорость «Сдвинуть»</strong>: выбери <strong>Везде одинаково</strong>, и объекты будут двигаться с одной скоростью на всех устройствах.</li></ul></div>
+<p class="tip">💡 Выбери форму в начале. Если поменять её позже, объекты придётся расставить заново.</p>
+<h2 id="partager">Поделиться проектом</h2>
+<p>Окно <strong>Поделиться проектом (zip)...</strong> нужно, чтобы сохранить копию или передать проект тому, у кого есть YopD.</p>
+<figure class="capture"><img src="../img/projet_3.jpg" alt="Экспорт или импорт проекта" loading="lazy"><figcaption>Экспорт или импорт проекта</figcaption></figure>
+<div class="method"><ul><li><strong>Экспорт проекта (zip)</strong>: весь проект в одном файле, с картинками и звуками. Выбери, куда его сохранить.</li><li><strong>Импортировать проект (zip)...</strong>: полученный проект добавится к твоим. Открытый проект не изменится.</li></ul></div>
+<p class="tip">💡 Время от времени делай копию и храни её не только на планшете.</p>
+<h2 id="publier">Опубликовать игру</h2>
+<p>Окно <strong>Опубликовать игру (APK, веб-страница)...</strong> собирает готовую игру: игроку YopD не нужен.</p>
+<figure class="capture"><img src="../img/projet_4.jpg" alt="Название игры, затем кнопка для каждого вида игры" loading="lazy"><figcaption>Название игры, затем кнопка для каждого вида игры</figcaption></figure>
+<div class="method"><ul><li><strong>Название игры</strong>: имя под значком.</li><li><strong>ID Android (пусто = авто)</strong>: оставь пустым, YopD всё сделает. Если заполняешь, пиши слова латинскими буквами без пробелов, через точку: <code>myname.mygame</code>.</li><li><strong>Экспорт игры в APK (Android)</strong>: файл для установки на телефон или планшет Android.</li><li><strong>Экспорт веб-игры (один HTML-файл)</strong>: страница, которая открывается в браузере на компьютере или телефоне.</li></ul></div>
+<p class="tip">💡 Чтобы обновить уже установленную игру, сохрани то же название и тот же идентификатор и экспортируй её из той же установки YopD.</p>
+<h2 id="souci">Если не получается</h2>
+<div class="method"><ul><li><strong>Чёрные полосы вокруг игры</strong>: форма экрана не такая, как у рамки. Попробуй <strong>Залить</strong>.</li><li><strong>Android не устанавливает APK</strong>: разреши установку неизвестных приложений, когда он спросит.</li><li><strong>В веб-игре нет музыки</strong>: коснись экрана один раз, браузер этого ждёт.</li><li><strong>Идентификатор не принят</strong>: нужно хотя бы два слова через точку.</li></ul></div>
+<h2 id="plus">Что дальше</h2>
+<p>Чтобы сменить проект, читай <a href="accueil.html">Начальный экран</a>. Чтобы настроить одну сцену, читай <a href="scene.html">Настройки сцены</a>.</p>
+</main>
+<footer>YopD · Меню «Проект»</footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأزرار وأشرطة التمرير والتقدم: الواجهة في YopD | YopD</title>
+<meta name="description" content="وضع عناصر الواجهة في YopD وضبطها: زر مع نص، شريط تمرير، مفتاح، شريط تقدم، ولونها ونمطها، مع لقطات شاشة.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/interface.html">
+<meta property="og:title" content="الأزرار وأشرطة التمرير والتقدم: الواجهة في YopD | YopD">
+<meta property="og:description" content="وضع عناصر الواجهة في YopD وضبطها: زر مع نص، شريط تمرير، مفتاح، شريط تقدم، ولونها ونمطها، مع لقطات شاشة.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/interface.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/interface.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/interface.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/interface.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/interface.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/interface.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/interface.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/interface.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/interface.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/interface.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/interface.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/interface.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/interface.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/interface.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="accueil.html">الشاشة الرئيسية</a>
+<a href="scripts.html">السكربتات في YopD</a>
+<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="musique.html">الموسيقى</a>
+<a href="langue.html">اختيار اللغة</a>
+<a href="particules.html">مؤثرات الجسيمات</a>
+<a href="animation.html">الرسوم المتحركة</a>
+<a href="texte.html">نص</a>
+<a href="titres.html">عناوين</a>
+<a href="retouche.html">تنقيح</a>
+<a href="prefab.html">بريفاب</a>
+<a href="objet.html">إعدادات الكائن</a>
+<a href="comportement.html">السلوك</a>
+<a href="variables.html">المتغيرات</a>
+<a href="scene.html">إعدادات المشهد</a>
+<a href="interface.html" class="ici" aria-current="page">الأزرار والواجهة</a>
+<a href="projet.html">قائمة المشروع</a>
+</div></details>
+<a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>الأزرار وأشرطة التمرير والتقدم: الواجهة في YopD</h1>
+<p>دليل · مع لقطات شاشة</p>
+<p class="langues" dir="ltr"><a href="../interface.html" hreflang="fr">Français</a> · <a href="../en/interface.html" hreflang="en">English</a> · <a href="../es/interface.html" hreflang="es">Español</a> · <a href="../de/interface.html" hreflang="de">Deutsch</a> · <a href="../it/interface.html" hreflang="it">Italiano</a> · <a href="../pt/interface.html" hreflang="pt">Português</a> · <a href="../ru/interface.html" hreflang="ru">Русский</a> · <a href="../id/interface.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/interface.html" hreflang="tr">Türkçe</a> · <a href="../zh/interface.html" hreflang="zh">中文</a> · <a href="../ja/interface.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/interface.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 254.</p>
+<h2 id="but">ما فائدتها</h2>
+<p>عناصر الواجهة هي ما يلمسه اللاعب أو يقرؤه على الشاشة: زر، شريط تمرير، شريط حياة، عداد.</p>
+<h2 id="poser">وضع عنصر</h2>
+<div class="method"><ol><li>في مشهد 2D، المس <strong>+ إضافة</strong>.</li><li>اختر عنصرًا، مثل <strong>زر مع نص</strong> أو <strong>شريط تمرير</strong> أو <strong>مفتاح</strong> أو <strong>خانة اختيار</strong> أو <strong>شريط تقدم</strong>.</li><li>اسحبه إلى مكانه، ثم اضبطه في نافذة <strong>الإعدادات</strong> على اليمين.</li></ol></div>
+<p class="tip">💡 إذا كانت الكاميرا تتحرك في لعبتك، ضع علامة على <strong>مثبت على الشاشة</strong>: يبقى العنصر في مكانه على الشاشة.</p>
+<h2 id="bouton">ضبط زر</h2>
+<figure class="capture"><img src="../img/interface_1.jpg" alt="إعدادات زر، في جزء المظهر" loading="lazy"><figcaption>إعدادات زر، في جزء المظهر</figcaption></figure>
+<div class="method"><ul><li><strong>النص</strong>: ما هو مكتوب عليه. الزر <strong>تعديل النص...</strong> يفتح النافذة الكبيرة، وشرحها في <a href="texte.html">نص</a>.</li><li><strong>زر ON / OFF</strong>: عند اختيار «نعم» يبقى الزر مضغوطًا مثل المفتاح.</li><li><strong>اللون</strong>: لون الزر.</li></ul></div>
+<h2 id="style">تغيير النمط</h2>
+<p>تحت اللون، يفتح الزر <strong>النمط...</strong> نافذة صغيرة.</p>
+<figure class="capture"><img src="../img/interface_2.jpg" alt="نافذة نمط الزر" loading="lazy"><figcaption>نافذة نمط الزر</figcaption></figure>
+<div class="method"><ul><li><strong>لون النص</strong>: الاختيار <strong>تلقائي</strong> يختار وحده حروفًا فاتحة أو داكنة.</li><li><strong>الخط</strong>: خط الكتابة.</li><li><strong>لون الإطار</strong>: خط حول الزر. إذا كان السُمك 0 فلا يوجد خط.</li><li><strong>استدارة الزوايا</strong>: من مربعة إلى مستديرة تمامًا.</li><li><strong>صورة</strong>: صورة داخل الزر، بجانب النص أو فوقه أو وحدها.</li></ul></div>
+<p><strong>النمط الأصلي</strong> يعيد كل شيء كما كان في البداية.</p>
+<p class="tip attention">⚠️ بعض العناصر ليس لها هذه النافذة بعد: شريط التقدم، المفتاح، خانة الاختيار، شريط التمرير، النجوم، عصا التحكم، وزر الفعل.</p>
+<h2 id="curseur">شريط تمرير أو شريط تقدم</h2>
+<p><strong>البداية، الأدنى، الأقصى</strong>: القيمة عند بداية اللعبة، ثم الأصغر، ثم الأكبر.</p>
+<figure class="capture"><img src="../img/interface_3.jpg" alt="شريط تمرير يبدأ من 25، بين 0 و100" loading="lazy"><figcaption>شريط تمرير يبدأ من 25، بين 0 و100</figcaption></figure>
+<h2 id="couleur">اختيار لون</h2>
+<p>خذ لونًا جاهزًا، أو مرر إصبعك في المربع الكبير، أو اكتب رمزه. القطارة تأخذ لونًا من المشهد.</p>
+<figure class="capture"><img src="../img/interface_4.jpg" alt="اختيار اللون، مفتوحًا من اللون" loading="lazy"><figcaption>اختيار اللون، مفتوحًا من اللون</figcaption></figure>
+<h2 id="noeuds">ربطها بالعقد</h2>
+<div class="method"><ul><li><strong>عند لمس عنصر</strong>: يلمس اللاعب زرًا.</li><li><strong>عند تغير عنصر واجهة</strong>: غيّر اللاعب مفتاحًا أو خانة أو شريط تمرير.</li><li><strong>قيمة عنصر</strong>، مضبوطة على <strong>التقدم</strong>: قراءة قيمة شريط تمرير أو شريط تقدم.</li><li><strong>تعديل التقدم</strong>: ملء شريط أو تفريغه.</li></ul></div>
+<h2 id="souci">إذا لم ينجح الأمر</h2>
+<div class="method"><ul><li><strong>الزر لا يفعل شيئًا</strong>: يحتاج إلى عقدة <strong>عند لمس عنصر</strong>.</li><li><strong>الزر مخفي خلف غيره</strong>: أعطه <strong>Z</strong> أكبر.</li><li><strong>لا يوجد زر للنمط</strong>: هذا العنصر ليس له ذلك بعد، أو أن المشهد 3D.</li></ul></div>
+<h2 id="plus">للمزيد</h2>
+<p>للمكان والحجم والشفافية، اقرأ <a href="objet.html">إعدادات الكائن</a>. ولتذكر نقاط أو اختيار، اقرأ <a href="variables.html">المتغيرات</a>.</p>
+</main>
+<footer>YopD · الأزرار والواجهة</footer>
+</body>
+</html>
