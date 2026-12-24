@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutons, curseurs et barres : l&#x27;interface dans YopD | YopD</title>
+<meta name="description" content="Poser et régler les éléments d&#x27;interface de YopD : bouton avec texte, curseur, interrupteur, barre de progression, leur couleur et leur style, avec des captures.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/interface.html">
+<meta property="og:title" content="Boutons, curseurs et barres : l&#x27;interface dans YopD | YopD">
+<meta property="og:description" content="Poser et régler les éléments d&#x27;interface de YopD : bouton avec texte, curseur, interrupteur, barre de progression, leur couleur et leur style, avec des captures.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/interface.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/interface.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/interface.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/interface.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/interface.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/interface.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/interface.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/interface.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/interface.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/interface.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/interface.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/interface.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/interface.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/interface.html">
+<link rel="icon" href="../logo_yopd.png">
+<link rel="stylesheet" href="../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Aides ▾</summary><div class="liste">
+<a href="accueil.html">L&#x27;écran d&#x27;accueil</a>
+<a href="scripts.html">Les scripts dans YopD</a>
+<a href="noeud-script.html">Créer un nœud avec un script</a>
+<a href="novel.html">Le mode Novel</a>
+<a href="portrait.html">Portrait animé</a>
+<a href="musique.html">Musique</a>
+<a href="langue.html">Choisir la langue</a>
+<a href="particules.html">Effets de particules</a>
+<a href="animation.html">Animation</a>
+<a href="texte.html">Texte</a>
+<a href="titres.html">Titres</a>
+<a href="retouche.html">Retouche</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">Réglages d&#x27;un objet</a>
+<a href="comportement.html">Comportement</a>
+<a href="variables.html">Variables</a>
+<a href="scene.html">Réglages de la scène</a>
+<a href="interface.html" class="ici" aria-current="page">Boutons et interface</a>
+<a href="projet.html">Menu Projet</a>
+</div></details>
+<a class="chercher" href="../recherche.html">🔍 Chercher</a>
+<a class="retour" href="../../fr/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Boutons, curseurs et barres : l&#x27;interface dans YopD</h1>
+<p>Guide · avec des captures</p>
+<p class="langues" dir="ltr"><strong>Français</strong> · <a href="en/interface.html" hreflang="en">English</a> · <a href="es/interface.html" hreflang="es">Español</a> · <a href="de/interface.html" hreflang="de">Deutsch</a> · <a href="it/interface.html" hreflang="it">Italiano</a> · <a href="pt/interface.html" hreflang="pt">Português</a> · <a href="ru/interface.html" hreflang="ru">Русский</a> · <a href="id/interface.html" hreflang="id">Bahasa Indonesia</a> · <a href="tr/interface.html" hreflang="tr">Türkçe</a> · <a href="zh/interface.html" hreflang="zh">中文</a> · <a href="ja/interface.html" hreflang="ja">日本語</a> · <a href="ar/interface.html" hreflang="ar">العربية</a> · <a href="fa/interface.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour YopD, à partir de l'essai 254.</p>
+<h2 id="but">À quoi ça sert</h2>
+<p>Les éléments d'interface sont ce que le joueur touche ou lit à l'écran : un bouton, un curseur, une barre de vie, un compteur.</p>
+<h2 id="poser">Poser un élément</h2>
+<div class="method"><ol><li>Dans une scène 2D, touche <strong>+ Ajouter</strong>.</li><li>Choisis un élément, par exemple <strong>Bouton avec texte</strong>, <strong>Curseur</strong>, <strong>Interrupteur</strong>, <strong>Case à cocher</strong> ou <strong>Barre de progression</strong>.</li><li>Tire-le à sa place, puis règle-le dans la fenêtre <strong>Réglages</strong>, à droite.</li></ol></div>
+<p class="tip">💡 Si la caméra bouge dans ton jeu, coche <strong>Fixé à l'écran</strong> : l'élément reste à sa place sur l'écran.</p>
+<h2 id="bouton">Régler un bouton</h2>
+<figure class="capture"><img src="img/interface_1.jpg" alt="Les réglages d&#x27;un bouton, dans la partie Apparence" loading="lazy"><figcaption>Les réglages d'un bouton, dans la partie Apparence</figcaption></figure>
+<div class="method"><ul><li><strong>Le texte</strong> : ce qui est écrit dessus. Le bouton <strong>Modifier le texte...</strong> ouvre la grande fenêtre, expliquée dans <a href="texte.html">Texte</a>.</li><li><strong>Bouton ON / OFF</strong> : sur Oui, le bouton reste enfoncé, comme un interrupteur.</li><li><strong>Couleur</strong> : la couleur du bouton.</li></ul></div>
+<h2 id="style">Changer le style</h2>
+<p>Sous la couleur, le bouton <strong>Style...</strong> ouvre une petite fenêtre.</p>
+<figure class="capture"><img src="img/interface_2.jpg" alt="La fenêtre du style d&#x27;un bouton" loading="lazy"><figcaption>La fenêtre du style d'un bouton</figcaption></figure>
+<div class="method"><ul><li><strong>Couleur du texte</strong> : <strong>Auto</strong> choisit tout seul des lettres claires ou foncées.</li><li><strong>Police</strong> : l'écriture du texte.</li><li><strong>Couleur du cadre</strong> : un trait autour du bouton. Avec une épaisseur de 0, il n'y a pas de trait.</li><li><strong>L'arrondi des coins</strong> : de carré à tout rond.</li><li><strong>Image</strong> : une image dans le bouton, à côté du texte, au-dessus ou toute seule.</li></ul></div>
+<p><strong>Style de départ</strong> remet tout comme au début.</p>
+<p class="tip attention">⚠️ Certains éléments n'ont pas encore cette fenêtre : barre de progression, interrupteur, case à cocher, curseur, étoiles, joystick et bouton d'action.</p>
+<h2 id="curseur">Un curseur ou une barre</h2>
+<p><strong>Départ, min, max</strong> : la valeur au début du jeu, la plus petite et la plus grande.</p>
+<figure class="capture"><img src="img/interface_3.jpg" alt="Un curseur qui commence à 25, entre 0 et 100" loading="lazy"><figcaption>Un curseur qui commence à 25, entre 0 et 100</figcaption></figure>
+<h2 id="couleur">Choisir une couleur</h2>
+<p>Prends une couleur toute prête, glisse le doigt dans le grand carré, ou écris son code. La pipette prend une couleur dans la scène.</p>
+<figure class="capture"><img src="img/interface_4.jpg" alt="Le choix de la couleur, ouvert depuis Couleur" loading="lazy"><figcaption>Le choix de la couleur, ouvert depuis Couleur</figcaption></figure>
+<h2 id="noeuds">Les brancher avec des nœuds</h2>
+<div class="method"><ul><li><strong>Au clic sur un objet</strong> : le joueur touche un bouton.</li><li><strong>Quand un élément d'interface change</strong> : le joueur a changé un interrupteur, une case ou un curseur.</li><li><strong>Valeur d'un objet</strong>, réglé sur <strong>Progression</strong> : lire la valeur d'un curseur ou d'une barre.</li><li><strong>Modifier la progression</strong> : remplir ou vider une barre.</li></ul></div>
+<h2 id="souci">Si ça ne marche pas</h2>
+<div class="method"><ul><li><strong>Le bouton ne fait rien</strong> : il lui faut un nœud <strong>Au clic sur un objet</strong>.</li><li><strong>Le bouton est caché</strong> : donne-lui un <strong>Z</strong> plus grand.</li><li><strong>Pas de bouton pour le style</strong> : cet élément ne l'a pas encore, ou la scène est en 3D.</li></ul></div>
+<h2 id="plus">Pour aller plus loin</h2>
+<p>Pour la place, la taille et l'opacité, lis <a href="objet.html">Réglages d'un objet</a>. Pour retenir un score ou un choix, lis <a href="variables.html">Variables</a>.</p>
+</main>
+<footer>YopD · Boutons et interface</footer>
+</body>
+</html>

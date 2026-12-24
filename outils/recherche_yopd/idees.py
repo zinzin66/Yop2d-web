@@ -198,19 +198,19 @@ I('deux-joueurs', 'partie', '👥', {
 
 # ----- Boutons et menus -----
 I('bouton', 'interface', '🔘', {
-    'fr': ("Un bouton à toucher", "bouton cliquer clic toucher appuyer presser touche jouer action"),
-    'en': ("A button to tap", "button click tap touch press key play action")},
-  noeuds=['Au clic sur un objet', 'Bouton appuyé'], aussi=['Bouton relâché'], objets=['ui_bouton'], projets=['menu_jeu', 'essai_video'])
+    'fr': ("Un bouton à toucher", "bouton cliquer clic toucher appuyer presser touche jouer action style arrondi cadre"),
+    'en': ("A button to tap", "button click tap touch press key play action style rounded border")},
+  noeuds=['Au clic sur un objet', 'Bouton appuyé'], aussi=['Bouton relâché'], objets=['ui_bouton'], guides=['interface'], projets=['menu_jeu', 'essai_video'])
 I('menu', 'interface', '📋', {
     'fr': ("Un menu, un écran titre", "menu écran titre accueil démarrer jouer options réglages onglets panneau fenêtre quitter"),
     'en': ("A menu or a title screen", "menu title screen home start play options settings tabs panel window quit")},
-  noeuds=['Quitter le jeu'], aussi=['Aller à la scène', "Quand un élément d'interface change"], objets=['ui_onglets', 'ui_panneau'],
+  noeuds=['Quitter le jeu'], aussi=['Aller à la scène', "Quand un élément d'interface change"], objets=['ui_onglets', 'ui_panneau'], guides=['interface'],
   projets=['menu_jeu', 'color', 'lutin_pieces'])
 I('reglages', 'interface', '🎚️', {
     'fr': ("Un curseur, une case à cocher, un interrupteur", "curseur slider glissière volume case cocher interrupteur réglage liste choix déroulante étoiles jauge barre progression"),
     'en': ("A slider, a checkbox, a switch", "slider volume checkbox check switch toggle setting dropdown list choice stars gauge progress bar")},
   noeuds=["Quand un élément d'interface change", 'Modifier la progression'],
-  objets=['ui_curseur', 'ui_case', 'ui_interrupteur', 'ui_liste', 'ui_choix', 'ui_nombre', 'ui_etoiles', 'ui_jauge', 'barre_progression'], projets=['menu_jeu'])
+  objets=['ui_curseur', 'ui_case', 'ui_interrupteur', 'ui_liste', 'ui_choix', 'ui_nombre', 'ui_etoiles', 'ui_jauge', 'barre_progression'], guides=['interface#curseur'], projets=['menu_jeu'])
 I('ecrire', 'interface', '⌨️', {
     'fr': ("Demander au joueur d'écrire (son prénom…)", "écrire taper prénom nom clavier champ texte saisir demander réponse mot de passe"),
     'en': ("Ask the player to type (their name…)", "type write name keyboard text field input enter ask answer password")},
@@ -457,6 +457,9 @@ I('noeud-script', 'logique', '🧬', {
     'fr': ("Créer son propre nœud", "créer inventer nouveau nœud personnalisé propre fabriquer"),
     'en': ("Create your own node", "create make new custom node own")},
   noeuds=['Nœud de script', 'Nœud de script (sorties)', 'Lancer mon nœud'], guides=['noeud-script', 'scripts#noeud'], projets=['essai_scripts5'])
+I('projet', 'logique', '📤', {
+    'fr': ("Publier, partager son jeu, régler l'écran", "publier partager exporter apk android web html zip copie sauvegarder projet installer donner ami identifiant écran portrait paysage debout couché bandes noires taille cadre jaune"),
+    'en': ("Publish or share a game, set up the screen", "publish share export apk android web html zip copy backup project install give friend id screen portrait landscape upright sideways black bars size yellow frame")}, guides=['projet', 'projet#publier', 'projet#ecran'])
 I('accueil', 'logique', '🏠', {
     'fr': ("Se repérer sur l'écran d'accueil (projets, exemples, modules)", "accueil démarrage premier écran projet projets créer nouveau ouvrir renommer dupliquer supprimer copie sauvegarde récupérer version exemple module installer importer zip paramètres"),
     'en': ("Find your way on the home screen (projects, examples, modules)", "home start first screen project projects create new open rename duplicate delete backup restore version example module install import zip settings")}, guides=['accueil'])

@@ -51,6 +51,8 @@ GUIDES = [
     ('comportement', 'guide_comportement_yopd'),
     ('variables', 'guide_variables_yopd'),
     ('scene', 'guide_scene_yopd'),
+    ('interface', 'guide_interface_yopd'),
+    ('projet', 'guide_projet_yopd'),
 ]
 
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER   # textes de la page d'accueil de YopD
