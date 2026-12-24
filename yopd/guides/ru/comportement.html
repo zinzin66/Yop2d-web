@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поведение объекта в YopD | YopD</title>
+<meta name="description" content="В YopD поведение заставляет объект ходить, прыгать, падать или патрулировать без единого узла. Все 8 способов движения и их настройки, со снимками экрана.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<meta property="og:title" content="Поведение объекта в YopD | YopD">
+<meta property="og:description" content="В YopD поведение заставляет объект ходить, прыгать, падать или патрулировать без единого узла. Все 8 способов движения и их настройки, со снимками экрана.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/comportement.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/comportement.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<a href="scripts.html">Скрипты в YopD</a>
+<a href="noeud-script.html">Создать узел из скрипта</a>
+<a href="novel.html">Режим Novel</a>
+<a href="portrait.html">Живой портрет</a>
+<a href="musique.html">Музыка</a>
+<a href="langue.html">Выбор языка</a>
+<a href="particules.html">Эффекты из частиц</a>
+<a href="animation.html">Анимация</a>
+<a href="texte.html">Текст</a>
+<a href="titres.html">Заголовки</a>
+<a href="retouche.html">Ретушь</a>
+<a href="prefab.html">Префаб</a>
+<a href="comportement.html" class="ici" aria-current="page">Поведение</a>
+</div></details>
+<a class="chercher" href="../../ru/recherche.html">🔍 Поиск</a>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Поведение объекта в YopD</h1>
+<p>Руководство · со снимками экрана</p>
+<p class="langues" dir="ltr"><a href="../comportement.html" hreflang="fr">Français</a> · <a href="../en/comportement.html" hreflang="en">English</a> · <a href="../es/comportement.html" hreflang="es">Español</a> · <a href="../de/comportement.html" hreflang="de">Deutsch</a> · <a href="../it/comportement.html" hreflang="it">Italiano</a> · <a href="../pt/comportement.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/comportement.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/comportement.html" hreflang="tr">Türkçe</a> · <a href="../zh/comportement.html" hreflang="zh">中文</a> · <a href="../ja/comportement.html" hreflang="ja">日本語</a> · <a href="../ar/comportement.html" hreflang="ar">العربية</a> · <a href="../fa/comportement.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой сборки 254. Снимки экрана на английском.</p>
+<h2 id="but">Зачем это нужно</h2>
+<p><strong>Поведение</strong> говорит, как объект движется во время игры: преграждает путь, падает, бегает и прыгает, ходит в дозор... Ты выбираешь из списка, задаёшь несколько чисел, и всё работает <strong>без единого узла</strong>.</p>
+<p>Узлы нужны потом для остального: считать монеты, терять жизнь, открывать дверь.</p>
+<h2 id="ouvrir">1. Открыть окно</h2>
+<div class="method"><ol><li>Коснись объекта в сцене. Справа откроется окно <strong>Настройки</strong>.</li><li>Прокрути вниз до раздела <strong>Поведение</strong>. Меню показывает, как движется объект: его можно сменить прямо здесь.</li><li>Коснись <strong>Настройки...</strong> чуть ниже: откроется большое окно <strong>Поведение</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/comportement_1.jpg" alt="Выбран объект «pantin 1». Справа раздел Поведение и его кнопка Настройки..." loading="lazy"><figcaption>Выбран объект «pantin 1». Справа раздел Поведение и его кнопка Настройки...</figcaption></figure>
+<h2 id="fenetre">2. Что есть в окне</h2>
+<div class="method"><ul><li><strong>Способ движения</strong>: 8 вариантов. Короткая фраза внизу объясняет выбранный.</li><li><strong>Движение</strong>: скорость, прыжок, расстояние...</li><li><strong>Физика</strong>: вес, отскок, гравитация...</li><li><strong>Также это...</strong>: дополнительные галочки, например <strong>Лестница</strong>.</li></ul></div>
+<p class="tip">💡 Окно показывает только настройки, нужные для текущего выбора. Подтверждать ничего не надо: закрой окно крестиком и коснись <strong>▶  Играть</strong>, чтобы проверить.</p>
+<h2 id="decor">Декорация и твёрдый объект</h2>
+<p><strong>Декор (проходимый)</strong>: объект ничего не преграждает, мимо него можно пройти. Подходит для фона, облака, цветка.</p>
+<p><strong>Твёрдый (не двигается)</strong>: объект преграждает путь другим и не двигается. Подходит для пола, стены, неподвижного ящика.</p>
+<figure class="capture"><img src="../img/comportement_2.jpg" alt="Способ Твёрдый (не двигается) и три его галочки" loading="lazy"><figcaption>Способ Твёрдый (не двигается) и три его галочки</figcaption></figure>
+<div class="method"><ul><li><strong>Датчик (без столкновений)</strong>: сквозь объект можно пройти, но такие узлы, как <strong>При касании</strong>, всё равно работают. Удобно для монеты или линии финиша.</li><li><strong>Проходима снизу</strong>: персонаж прыгает сквозь платформу и встаёт на неё.</li><li><strong>Лестница</strong>: персонаж, у которого включено <strong>Лазает по лестницам</strong>, может по нему забраться. Для лестницы лучше выбрать <strong>Декор (проходимый)</strong>: твёрдый объект загородит проход.</li></ul></div>
+<h2 id="tombe">Падение</h2>
+<p>С <strong>Падает (гравитация)</strong> объект падает, катится, отскакивает, и его можно толкать: мяч, ящик, камень.</p>
+<figure class="capture"><img src="../img/comportement_3.jpg" alt="Способ Падает (гравитация): всё настраивается в колонке Физика" loading="lazy"><figcaption>Способ Падает (гравитация): всё настраивается в колонке Физика</figcaption></figure>
+<div class="method"><ul><li><strong>Вес (плотность)</strong>: чем больше число, тем труднее толкать объект. Быстрее он не падает.</li><li><strong>Отскок (0–1)</strong>: 0 = без отскока. Для мяча попробуй <code>0.8</code>.</li><li><strong>Трение (0 = лёд)</strong>: 0 = скользит, как по льду.</li><li><strong>Гравитация (0 = парит)</strong>: 1 = обычная, 2 = сильнее, 0 = объект парит, отрицательное число = поднимается.</li><li><strong>Торможение</strong> и <strong>Торможение вращения</strong>: чем больше число, тем быстрее объект замедляется или перестаёт вращаться.</li><li><strong>Не вращается</strong>: объект остаётся прямым и не опрокидывается.</li><li><strong>Очень быстрый объект (пуля)</strong>: включи, если очень быстро брошенный объект пролетает сквозь стены.</li></ul></div>
+<h2 id="plateforme">Персонаж платформера</h2>
+<p>С <strong>Персонаж-платформер</strong> герой ходит, прыгает и карабкается. Кнопки для игрока сами появляются на экране во время игры.</p>
+<figure class="capture"><img src="../img/comportement_4.jpg" alt="Способ Персонаж-платформер и настройки прыжка" loading="lazy"><figcaption>Способ Персонаж-платформер и настройки прыжка</figcaption></figure>
+<div class="method"><ul><li><strong>Управление</strong>: <strong>Кнопки</strong> (клавиши &lt; и &gt;), <strong>Джойстик</strong>, <strong>Наклон</strong> (наклоном устройства) или <strong>Нет</strong> (этим занимаются твои узлы).</li><li><strong>Скорость (м/с)</strong>: 4 = он проходит 4 метра в секунду.</li><li><strong>Высота прыжка (м)</strong>: чем больше число, тем выше он прыгает.</li><li><strong>Прыжков подряд</strong>: 2 = двойной прыжок.</li><li><strong>Лазает по лестницам</strong>: он забирается по объектам, где включено <strong>Лестница</strong>, если отвести джойстик вверх или удерживать кнопку прыжка.</li><li><strong>Картинка поворачивается</strong>: картинка смотрит туда, куда он идёт. Рисуй её лицом вправо.</li></ul></div>
+<p class="tip">💡 Короткое нажатие даёт маленький прыжок, долгое — большой.</p>
+<p class="tip attention">⚠️ Пол должен быть настроен как <strong>Твёрдый (не двигается)</strong>. Иначе персонаж провалится сквозь него.</p>
+<h2 id="dessus">Персонаж, вид сверху</h2>
+<p>С <strong>Персонаж (вид сверху)</strong> персонаж движется во все стороны и не падает: приключение, лабиринт, космический корабль.</p>
+<figure class="capture"><img src="../img/comportement_5.jpg" alt="Способ Персонаж (вид сверху): джойстик уже выбран" loading="lazy"><figcaption>Способ Персонаж (вид сверху): джойстик уже выбран</figcaption></figure>
+<div class="method"><ul><li><strong>Управление</strong>: <strong>Джойстик</strong>, <strong>Наклон</strong> или <strong>Нет</strong>.</li><li><strong>Направления</strong>: можно запретить диагонали с помощью <strong>4 направления</strong> или оставить только влево и вправо либо вверх и вниз.</li></ul></div>
+<h2 id="patrouille">Патруль</h2>
+<p>С <strong>Патруль</strong> объект сам ходит туда и обратно и разворачивается у стены: враг, охранник.</p>
+<figure class="capture"><img src="../img/comportement_6.jpg" alt="Способ Патруль и его настройка Преследует героя (м)" loading="lazy"><figcaption>Способ Патруль и его настройка Преследует героя (м)</figcaption></figure>
+<div class="method"><ul><li><strong>Начинает движение</strong>: куда он идёт сначала. Вверх или вниз — он летает.</li><li><strong>Расстояние (м)</strong>: как далеко он идёт от места, куда ты его поставил.</li><li><strong>Пауза в конце (с)</strong>: сколько он ждёт, прежде чем идти обратно.</li><li><strong>Разворот у края</strong>: он не падает со своей платформы.</li><li><strong>Преследует героя (м)</strong>: если герой ближе этого расстояния, враг бежит за ним. 0 = никогда.</li></ul></div>
+<p class="tip attention">⚠️ Враг преследует только объекты со способом <strong>Персонаж-платформер</strong>, и только если у них <strong>Управление</strong> не стоит на <strong>Нет</strong>.</p>
+<h2 id="mobile">Движущаяся платформа</h2>
+<p>С <strong>Движущаяся платформа</strong> объект ездит туда и обратно и везёт персонажа, который на нём стоит. Для лифта поставь <strong>Начинает движение</strong> на <strong>Вверх</strong>.</p>
+<figure class="capture"><img src="../img/comportement_7.jpg" alt="Способ Движущаяся платформа: скорость, направление, расстояние и пауза" loading="lazy"><figcaption>Способ Движущаяся платформа: скорость, направление, расстояние и пауза</figcaption></figure>
+<p>Она не останавливается у стены: всегда проходит всё расстояние. Включи <strong>Проходима снизу</strong>, если герой должен запрыгивать на неё снизу.</p>
+<h2 id="glisse">Перетаскивание пальцем</h2>
+<p>С <strong>Перетаскивается пальцем</strong> игрок берёт объект и двигает его пальцем. Если отпустить, объект падает. Для головоломки поставь <strong>Гравитация (0 = парит)</strong> на 0: он останется там, где его отпустили.</p>
+<h2 id="3d">В 3D</h2>
+<p>Окно то же самое, но настроек меньше. <strong>Персонаж-платформер</strong> называется <strong>Персонаж (джойстик, прыжок)</strong>, а <strong>Персонаж (вид сверху)</strong> там нет.</p>
+<h2 id="jeu">Изменить во время игры</h2>
+<p>Узел <strong>Сменить поведение</strong> даёт объекту другой способ движения прямо во время игры: твёрдый ящик начинает падать, охранник останавливается. Когда ты останавливаешь игру, всё возвращается как было.</p>
+<h2 id="souci">Если не получается</h2>
+<div class="method"><ul><li><strong>Объект падает за экран</strong>: под ним нет ничего твёрдого. Настрой пол как <strong>Твёрдый (не двигается)</strong>.</li><li><strong>Объект проваливается сквозь пол</strong>: проверь, не включено ли <strong>Датчик (без столкновений)</strong> у него или у пола, и сними галочку.</li><li><strong>Персонаж не двигается</strong>: проверь <strong>Управление</strong>, возможно, там стоит <strong>Нет</strong>, и убедись, что скорость не равна 0.</li><li><strong>Враг никого не преследует</strong>: <strong>Преследует героя (м)</strong> равно 0, или у героя не выбрано <strong>Персонаж-платформер</strong>.</li><li><strong>Персонаж не поднимается по лестнице</strong>: нужны две галочки, <strong>Лазает по лестницам</strong> у него и <strong>Лестница</strong> у лестницы.</li></ul></div>
+<h2 id="plus">Что дальше</h2>
+<p>Оживи ноги героя с помощью <a href="animation.html">инструмента «Анимация»</a> или сохрани готового врага в <a href="prefab.html">префаб</a>, чтобы поставить его десять раз.</p>
+</main>
+<footer>YopD · Поведение</footer>
+</body>
+</html>

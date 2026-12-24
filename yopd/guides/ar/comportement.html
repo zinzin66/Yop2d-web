@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلوك الكائن في YopD | YopD</title>
+<meta name="description" content="في YopD، يجعل السلوك الكائن يمشي أو يقفز أو يسقط أو يقوم بدورية من دون أي عقدة. الطرق الثماني للحركة وكل إعداداتها، مع لقطات شاشة.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<meta property="og:title" content="سلوك الكائن في YopD | YopD">
+<meta property="og:description" content="في YopD، يجعل السلوك الكائن يمشي أو يقفز أو يسقط أو يقوم بدورية من دون أي عقدة. الطرق الثماني للحركة وكل إعداداتها، مع لقطات شاشة.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/comportement.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/comportement.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<a href="scripts.html">السكربتات في YopD</a>
+<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
+<a href="novel.html">وضع Novel</a>
+<a href="portrait.html">الصورة الشخصية المتحركة</a>
+<a href="musique.html">الموسيقى</a>
+<a href="langue.html">اختيار اللغة</a>
+<a href="particules.html">مؤثرات الجسيمات</a>
+<a href="animation.html">الرسوم المتحركة</a>
+<a href="texte.html">نص</a>
+<a href="titres.html">عناوين</a>
+<a href="retouche.html">تنقيح</a>
+<a href="prefab.html">بريفاب</a>
+<a href="comportement.html" class="ici" aria-current="page">السلوك</a>
+</div></details>
+<a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>سلوك الكائن في YopD</h1>
+<p>دليل · مع لقطات شاشة</p>
+<p class="langues" dir="ltr"><a href="../comportement.html" hreflang="fr">Français</a> · <a href="../en/comportement.html" hreflang="en">English</a> · <a href="../es/comportement.html" hreflang="es">Español</a> · <a href="../de/comportement.html" hreflang="de">Deutsch</a> · <a href="../it/comportement.html" hreflang="it">Italiano</a> · <a href="../pt/comportement.html" hreflang="pt">Português</a> · <a href="../ru/comportement.html" hreflang="ru">Русский</a> · <a href="../id/comportement.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/comportement.html" hreflang="tr">Türkçe</a> · <a href="../zh/comportement.html" hreflang="zh">中文</a> · <a href="../ja/comportement.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/comportement.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 254. لقطات الشاشة بالإنجليزية.</p>
+<h2 id="but">ما فائدته</h2>
+<p><strong>السلوك</strong> يحدد كيف يتحرك الكائن أثناء اللعب: يسدّ الطريق، يسقط، يجري ويقفز، يقوم بدوريته... تختار من قائمة، وتضبط بعض الأرقام، فيعمل <strong>من دون أي عقدة</strong>.</p>
+<p>أما العُقد فتفيد بعد ذلك في الباقي: عدّ القطع النقدية، خسارة حياة، فتح باب.</p>
+<h2 id="ouvrir">1. فتح النافذة</h2>
+<div class="method"><ol><li>المس كائنك في المشهد. تُفتح نافذة <strong>الإعدادات</strong> على الجانب.</li><li>انزل حتى قسم <strong>السلوك</strong>. تعرض القائمة طريقة حركة الكائن، ويمكنك تغييرها من هنا.</li><li>المس <strong>الإعدادات...</strong> أسفلها مباشرة: تُفتح نافذة <strong>السلوك</strong> الكبيرة.</li></ol></div>
+<figure class="capture"><img src="../img/comportement_1.jpg" alt="الكائن «pantin 1» محدد. على الجانب قسم السلوك وزره الإعدادات..." loading="lazy"><figcaption>الكائن «pantin 1» محدد. على الجانب قسم السلوك وزره الإعدادات...</figcaption></figure>
+<h2 id="fenetre">2. قراءة النافذة</h2>
+<div class="method"><ul><li><strong>طريقة الحركة</strong>: الاختيارات الثمانية. جملة قصيرة في الأسفل تشرح الاختيار الحالي.</li><li><strong>حركة</strong>: السرعة والقفز والمسافة...</li><li><strong>الفيزياء</strong>: الوزن والارتداد والجاذبية...</li><li><strong>وهو أيضا...</strong>: خانات إضافية يمكن تحديدها، مثل <strong>سلم</strong>.</li></ul></div>
+<p class="tip">💡 لا تعرض النافذة إلا الإعدادات المفيدة للاختيار الحالي. لا شيء يحتاج إلى تأكيد: أغلقها بعلامة الإغلاق ثم المس <strong>▶  تشغيل</strong> للتجربة.</p>
+<h2 id="decor">الديكور والصلب</h2>
+<p><strong>خلفية (يمكن عبورها)</strong>: الكائن لا يسدّ شيئًا، ويمكن المرور أمامه أو خلفه. مناسب لخلفية أو سحابة أو زهرة.</p>
+<p><strong>صلب (لا يتحرك)</strong>: الكائن يسدّ طريق غيره ولا يتحرك. مناسب لأرضية أو جدار أو صندوق ثابت.</p>
+<figure class="capture"><img src="../img/comportement_2.jpg" alt="طريقة صلب (لا يتحرك) وخاناتها الثلاث" loading="lazy"><figcaption>طريقة صلب (لا يتحرك) وخاناتها الثلاث</figcaption></figure>
+<div class="method"><ul><li><strong>مستشعر (يكشف، بلا تصادم)</strong>: يمكن المرور عبره، لكن عُقدًا مثل <strong>عند التلامس</strong> تبقى تعمل. مفيد لقطعة نقدية أو خط نهاية.</li><li><strong>يمكن عبوره من الأسفل</strong>: تقفز الشخصية عبر المنصة من تحتها وتقف فوقها.</li><li><strong>سلم</strong>: يمكن لشخصية لديها <strong>يتسلق السلالم</strong> أن تصعد عليه. للسلّم اختر <strong>خلفية (يمكن عبورها)</strong>: فالكائن الصلب يسدّ الطريق.</li></ul></div>
+<h2 id="tombe">السقوط</h2>
+<p>مع <strong>يسقط (الجاذبية)</strong>، يسقط الكائن ويتدحرج ويرتد ويمكن دفعه: كرة أو صندوق أو صخرة.</p>
+<figure class="capture"><img src="../img/comportement_3.jpg" alt="طريقة يسقط (الجاذبية): كل شيء يُضبط في عمود الفيزياء" loading="lazy"><figcaption>طريقة يسقط (الجاذبية): كل شيء يُضبط في عمود الفيزياء</figcaption></figure>
+<div class="method"><ul><li><strong>الوزن (الكثافة)</strong>: كلما كبر الرقم صار دفع الكائن أصعب. لكنه لا يسقط أسرع.</li><li><strong>الارتداد (0 إلى 1)</strong>: 0 = بلا ارتداد. للكرة جرّب <code>0.8</code>.</li><li><strong>الاحتكاك (0 = جليد)</strong>: 0 = ينزلق كأنه على الجليد.</li><li><strong>الجاذبية (0 = يطفو)</strong>: 1 = عادية، 2 = أقوى، 0 = يطفو، رقم سالب = يصعد.</li><li><strong>الكبح</strong> و<strong>كبح الدوران</strong>: كلما كبر الرقم تباطأ الكائن أسرع، أو توقف عن الدوران أسرع.</li><li><strong>لا يدور</strong>: يبقى الكائن مستقيمًا ولا ينقلب.</li><li><strong>عنصر سريع جدا (رصاصة)</strong>: حدّده إذا كان الكائن المقذوف بسرعة كبيرة يخترق الجدران.</li></ul></div>
+<h2 id="plateforme">شخصية ألعاب المنصات</h2>
+<p>مع <strong>شخصية منصات</strong>، يمشي بطلك ويقفز ويتسلق. تظهر أزرار اللاعب وحدها على الشاشة أثناء اللعب.</p>
+<figure class="capture"><img src="../img/comportement_4.jpg" alt="طريقة شخصية منصات وإعدادات القفز" loading="lazy"><figcaption>طريقة شخصية منصات وإعدادات القفز</figcaption></figure>
+<div class="method"><ul><li><strong>التحكم</strong>: <strong>الأزرار</strong> (الزران &lt; و &gt;)، أو <strong>عصا تحكم</strong>، أو <strong>إمالة</strong> (بإمالة الجهاز)، أو <strong>لا شيء</strong> (تتولى عُقدك الأمر).</li><li><strong>السرعة (m/s)</strong>: 4 = يتقدم 4 أمتار في الثانية.</li><li><strong>ارتفاع القفز (m)</strong>: كلما كبر الرقم قفز أعلى.</li><li><strong>عدد القفزات المتتالية</strong>: 2 = قفزة مزدوجة.</li><li><strong>يتسلق السلالم</strong>: يصعد على الكائنات التي حددت لها <strong>سلم</strong>، بدفع عصا التحكم إلى الأعلى أو بالاستمرار في الضغط على زر القفز.</li><li><strong>الصورة تنقلب</strong>: تنظر الصورة إلى جهة السير. ارسمها متجهة إلى اليمين.</li></ul></div>
+<p class="tip">💡 الضغطة القصيرة تعطي قفزة صغيرة، والطويلة تعطي قفزة كبيرة.</p>
+<p class="tip attention">⚠️ يجب ضبط الأرضية على <strong>صلب (لا يتحرك)</strong>. وإلا مرّت الشخصية عبرها وسقطت.</p>
+<h2 id="dessus">شخصية من منظور علوي</h2>
+<p>مع <strong>شخصية من الأعلى</strong>، تتحرك الشخصية في كل الاتجاهات ولا تسقط: لعبة مغامرات أو متاهة أو سفينة فضاء.</p>
+<figure class="capture"><img src="../img/comportement_5.jpg" alt="طريقة شخصية من الأعلى: عصا التحكم مختارة مسبقًا" loading="lazy"><figcaption>طريقة شخصية من الأعلى: عصا التحكم مختارة مسبقًا</figcaption></figure>
+<div class="method"><ul><li><strong>التحكم</strong>: <strong>عصا تحكم</strong> أو <strong>إمالة</strong> أو <strong>لا شيء</strong>.</li><li><strong>الاتجاهات</strong>: يمكنك منع الحركة المائلة مع <strong>4 اتجاهات</strong>، أو الاكتفاء باليسار واليمين، أو بالأعلى والأسفل.</li></ul></div>
+<h2 id="patrouille">الدورية</h2>
+<p>مع <strong>دورية</strong>، يذهب الكائن ويعود وحده ويستدير عند الجدار: عدو أو حارس.</p>
+<figure class="capture"><img src="../img/comportement_6.jpg" alt="طريقة دورية وإعدادها يطارد البطل (م)" loading="lazy"><figcaption>طريقة دورية وإعدادها يطارد البطل (م)</figcaption></figure>
+<div class="method"><ul><li><strong>البداية نحو</strong>: الجهة التي يبدأ بها. إلى الأعلى أو الأسفل يطير.</li><li><strong>المسافة (m)</strong>: إلى أي مدى يذهب من المكان الذي وضعته فيه.</li><li><strong>التوقف عند الطرف (s)</strong>: كم ينتظر قبل أن يعود.</li><li><strong>يستدير عند الحافة</strong>: لا يسقط عن منصته.</li><li><strong>يطارد البطل (م)</strong>: إذا كان البطل أقرب من هذه المسافة جرى العدو خلفه. 0 = أبدًا.</li></ul></div>
+<p class="tip attention">⚠️ لا يطارد العدو إلا الكائنات المضبوطة على <strong>شخصية منصات</strong>، وفقط إذا لم يكن إعداد <strong>التحكم</strong> لديها على <strong>لا شيء</strong>.</p>
+<h2 id="mobile">المنصة المتحركة</h2>
+<p>مع <strong>منصة متحركة</strong>، يذهب الكائن ويعود ويحمل الشخصية الواقفة فوقه. للمصعد، اضبط <strong>البداية نحو</strong> على <strong>أعلى</strong>.</p>
+<figure class="capture"><img src="../img/comportement_7.jpg" alt="طريقة منصة متحركة: السرعة والاتجاه والمسافة والتوقف" loading="lazy"><figcaption>طريقة منصة متحركة: السرعة والاتجاه والمسافة والتوقف</figcaption></figure>
+<p>لا تتوقف عند الجدار: تقطع دائمًا مسافتها كاملة. حدّد <strong>يمكن عبوره من الأسفل</strong> إذا كان على البطل أن يصعد إليها من الأسفل.</p>
+<h2 id="glisse">السحب بالإصبع</h2>
+<p>مع <strong>يُسحب بالإصبع</strong>، يمسك اللاعب الكائن ويحركه بإصبعه. وعندما يتركه يسقط. للأحجية اضبط <strong>الجاذبية (0 = يطفو)</strong> على 0: يبقى حيث تُرك.</p>
+<h2 id="3d">في 3D</h2>
+<p>النافذة نفسها لكن بإعدادات أقل. <strong>شخصية منصات</strong> اسمها <strong>شخصية (عصا التحكم، قفز)</strong>، أما <strong>شخصية من الأعلى</strong> فغير موجودة.</p>
+<h2 id="jeu">التغيير أثناء اللعب</h2>
+<p>تعطي عقدة <strong>تغيير السلوك</strong> الكائن طريقة حركة أخرى أثناء اللعب: صندوق صلب يبدأ بالسقوط، أو حارس يتوقف. ويعود كل شيء كما كان عندما توقف اللعبة.</p>
+<h2 id="souci">إذا لم ينجح الأمر</h2>
+<div class="method"><ul><li><strong>الكائن يسقط خارج الشاشة</strong>: لا يوجد شيء صلب تحته. اضبط الأرضية على <strong>صلب (لا يتحرك)</strong>.</li><li><strong>الكائن يخترق الأرضية</strong>: انظر هل <strong>مستشعر (يكشف، بلا تصادم)</strong> محدد عليه أو على الأرضية، وألغِ تحديده.</li><li><strong>الشخصية لا تتحرك</strong>: انظر إلى <strong>التحكم</strong> فقد يكون على <strong>لا شيء</strong>، وتأكد أن السرعة ليست 0.</li><li><strong>العدو لا يطارد أحدًا</strong>: قيمة <strong>يطارد البطل (م)</strong> هي 0، أو أن البطل غير مضبوط على <strong>شخصية منصات</strong>.</li><li><strong>الشخصية لا تصعد السلّم</strong>: يلزم تحديد خانتين، <strong>يتسلق السلالم</strong> على الشخصية و<strong>سلم</strong> على السلّم.</li></ul></div>
+<h2 id="plus">للمزيد</h2>
+<p>حرّك ساقي بطلك مع <a href="animation.html">أداة التحريك</a>، أو احفظ عدوك الجاهز في <a href="prefab.html">بريفاب</a> لتضعه عشر مرات.</p>
+</main>
+<footer>YopD · السلوك</footer>
+</body>
+</html>

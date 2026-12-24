@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le comportement d&#x27;un objet dans YopD | YopD</title>
+<meta name="description" content="Dans YopD, le comportement d&#x27;un objet le fait marcher, sauter, tomber ou patrouiller sans aucun nœud. Les 8 façons de bouger et tous leurs réglages, avec des captures.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<meta property="og:title" content="Le comportement d&#x27;un objet dans YopD | YopD">
+<meta property="og:description" content="Dans YopD, le comportement d&#x27;un objet le fait marcher, sauter, tomber ou patrouiller sans aucun nœud. Les 8 façons de bouger et tous leurs réglages, avec des captures.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/comportement.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/comportement.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="icon" href="../logo_yopd.png">
+<link rel="stylesheet" href="../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Aides ▾</summary><div class="liste">
+<a href="scripts.html">Les scripts dans YopD</a>
+<a href="noeud-script.html">Créer un nœud avec un script</a>
+<a href="novel.html">Le mode Novel</a>
+<a href="portrait.html">Portrait animé</a>
+<a href="musique.html">Musique</a>
+<a href="langue.html">Choisir la langue</a>
+<a href="particules.html">Effets de particules</a>
+<a href="animation.html">Animation</a>
+<a href="texte.html">Texte</a>
+<a href="titres.html">Titres</a>
+<a href="retouche.html">Retouche</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html" class="ici" aria-current="page">Comportement</a>
+</div></details>
+<a class="chercher" href="../recherche.html">🔍 Chercher</a>
+<a class="retour" href="../../fr/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Le comportement d&#x27;un objet dans YopD</h1>
+<p>Guide · avec des captures</p>
+<p class="langues" dir="ltr"><strong>Français</strong> · <a href="en/comportement.html" hreflang="en">English</a> · <a href="es/comportement.html" hreflang="es">Español</a> · <a href="de/comportement.html" hreflang="de">Deutsch</a> · <a href="it/comportement.html" hreflang="it">Italiano</a> · <a href="pt/comportement.html" hreflang="pt">Português</a> · <a href="ru/comportement.html" hreflang="ru">Русский</a> · <a href="id/comportement.html" hreflang="id">Bahasa Indonesia</a> · <a href="tr/comportement.html" hreflang="tr">Türkçe</a> · <a href="zh/comportement.html" hreflang="zh">中文</a> · <a href="ja/comportement.html" hreflang="ja">日本語</a> · <a href="ar/comportement.html" hreflang="ar">العربية</a> · <a href="fa/comportement.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Pour YopD, à partir de l'essai 254. Les captures sont en anglais.</p>
+<h2 id="but">À quoi ça sert</h2>
+<p>Le <strong>comportement</strong> dit comment un objet bouge pendant le jeu : il bloque, il tombe, il court et saute, il fait sa ronde... Tu choisis dans une liste, tu règles quelques nombres, et ça marche <strong>sans aucun nœud</strong>.</p>
+<p>Les nœuds servent ensuite pour le reste : compter les pièces, perdre une vie, ouvrir une porte.</p>
+<h2 id="ouvrir">1. Ouvrir la fenêtre</h2>
+<div class="method"><ol><li>Touche ton objet dans la scène. La fenêtre <strong>Réglages</strong> s'ouvre à droite.</li><li>Descends jusqu'à la partie <strong>Comportement</strong>. Le menu montre la façon de bouger de l'objet : tu peux déjà la changer ici.</li><li>Touche <strong>Réglages...</strong> juste en dessous : la grande fenêtre <strong>Comportement</strong> s'ouvre.</li></ol></div>
+<figure class="capture"><img src="img/comportement_1.jpg" alt="L&#x27;objet « pantin 1 » est choisi. À droite, la partie Comportement et son bouton Réglages..." loading="lazy"><figcaption>L'objet « pantin 1 » est choisi. À droite, la partie Comportement et son bouton Réglages...</figcaption></figure>
+<h2 id="fenetre">2. Lire la fenêtre</h2>
+<div class="method"><ul><li><strong>Façon de bouger</strong> : les 8 choix. Une petite phrase en dessous explique celui qui est choisi.</li><li><strong>Mouvement</strong> : la vitesse, le saut, la distance...</li><li><strong>Physique</strong> : le poids, le rebond, la gravité...</li><li><strong>Il est aussi...</strong> : des cases à cocher en plus, par exemple <strong>Une échelle</strong>.</li></ul></div>
+<p class="tip">💡 La fenêtre ne montre que les réglages utiles au choix en cours. Rien à valider : ferme avec la croix, puis touche <strong>▶  Jouer</strong> pour essayer.</p>
+<h2 id="decor">Décor et solide</h2>
+<p><strong>Décor (traversable)</strong> : l'objet ne bloque rien, on passe devant ou derrière. C'est le bon choix pour un fond, un nuage, une fleur.</p>
+<p><strong>Solide (ne bouge pas)</strong> : l'objet bloque les autres et ne bouge pas. C'est le bon choix pour un sol, un mur, une caisse fixe.</p>
+<figure class="capture"><img src="img/comportement_2.jpg" alt="La façon Solide (ne bouge pas) et ses trois cases à cocher" loading="lazy"><figcaption>La façon Solide (ne bouge pas) et ses trois cases à cocher</figcaption></figure>
+<div class="method"><ul><li><strong>Capteur (détecte, sans choc)</strong> : on passe à travers, mais les nœuds comme <strong>Quand se touchent</strong> marchent quand même. Pratique pour une pièce ou une ligne d'arrivée.</li><li><strong>Traversable par dessous</strong> : le personnage saute à travers la plateforme et se pose dessus.</li><li><strong>Une échelle</strong> : un personnage qui a <strong>Grimpe aux échelles</strong> peut y monter. Choisis plutôt <strong>Décor (traversable)</strong> pour une échelle : un objet solide barre le passage.</li></ul></div>
+<h2 id="tombe">Tombe</h2>
+<p>Avec <strong>Tombe (gravité)</strong>, l'objet tombe, roule, rebondit et se fait pousser : un ballon, une caisse, un rocher.</p>
+<figure class="capture"><img src="img/comportement_3.jpg" alt="La façon Tombe (gravité) : tout se règle dans la colonne Physique" loading="lazy"><figcaption>La façon Tombe (gravité) : tout se règle dans la colonne Physique</figcaption></figure>
+<div class="method"><ul><li><strong>Poids (densité)</strong> : plus le nombre est grand, plus l'objet est dur à pousser. Il ne tombe pas plus vite.</li><li><strong>Rebond (0 à 1)</strong> : 0 = aucun rebond. Pour un ballon, essaie <code>0.8</code>.</li><li><strong>Frottement (0 = glace)</strong> : 0 = ça glisse comme sur la glace.</li><li><strong>Gravité (0 = flotte)</strong> : 1 = normal, 2 = plus fort, 0 = il flotte, un nombre négatif = il monte.</li><li><strong>Freinage</strong> et <strong>Freinage de rotation</strong> : plus le nombre est grand, plus l'objet ralentit vite, ou s'arrête vite de tourner.</li><li><strong>Ne tourne pas</strong> : l'objet reste droit, il ne bascule pas.</li><li><strong>Objet très rapide (balle)</strong> : à cocher si un objet lancé très fort traverse les murs.</li></ul></div>
+<h2 id="plateforme">Personnage de plateforme</h2>
+<p>Avec <strong>Personnage de plateforme</strong>, ton héros marche, saute et grimpe. Les boutons du joueur apparaissent tout seuls à l'écran pendant le jeu.</p>
+<figure class="capture"><img src="img/comportement_4.jpg" alt="La façon Personnage de plateforme et ses réglages de saut" loading="lazy"><figcaption>La façon Personnage de plateforme et ses réglages de saut</figcaption></figure>
+<div class="method"><ul><li><strong>Commandes</strong> : <strong>Boutons</strong> (les touches &lt; et &gt;), <strong>Joystick</strong>, <strong>Pencher</strong> (en penchant l'appareil) ou <strong>Aucune</strong> (tes nœuds s'en occupent).</li><li><strong>Vitesse (m/s)</strong> : 4 = il avance de 4 mètres par seconde.</li><li><strong>Hauteur de saut (m)</strong> : plus le nombre est grand, plus il saute haut.</li><li><strong>Sauts à la suite</strong> : 2 = double saut.</li><li><strong>Grimpe aux échelles</strong> : il monte aux objets où tu as coché <strong>Une échelle</strong>, avec le joystick vers le haut ou en gardant le doigt sur le bouton de saut.</li><li><strong>L'image se retourne</strong> : l'image regarde du côté où il va. Dessine-la tournée vers la droite.</li></ul></div>
+<p class="tip">💡 Un appui court fait un petit saut, un appui long fait un grand saut.</p>
+<p class="tip attention">⚠️ Le sol doit être réglé sur <strong>Solide (ne bouge pas)</strong>. Sinon, le personnage passe à travers et tombe.</p>
+<h2 id="dessus">Personnage vu de dessus</h2>
+<p>Avec <strong>Personnage vu de dessus</strong>, le personnage va dans tous les sens et ne tombe pas : un jeu d'aventure, un labyrinthe, un vaisseau.</p>
+<figure class="capture"><img src="img/comportement_5.jpg" alt="La façon Personnage vu de dessus : le joystick est déjà choisi" loading="lazy"><figcaption>La façon Personnage vu de dessus : le joystick est déjà choisi</figcaption></figure>
+<div class="method"><ul><li><strong>Commandes</strong> : <strong>Joystick</strong>, <strong>Pencher</strong> ou <strong>Aucune</strong>.</li><li><strong>Directions</strong> : tu peux interdire les diagonales avec <strong>4 directions</strong>, ou ne garder que gauche et droite, ou haut et bas.</li></ul></div>
+<h2 id="patrouille">Patrouille</h2>
+<p>Avec <strong>Patrouille</strong>, l'objet fait des allers-retours tout seul et fait demi-tour contre un mur : un ennemi, un garde.</p>
+<figure class="capture"><img src="img/comportement_6.jpg" alt="La façon Patrouille et son réglage Poursuit le héros (m)" loading="lazy"><figcaption>La façon Patrouille et son réglage Poursuit le héros (m)</figcaption></figure>
+<div class="method"><ul><li><strong>Départ vers</strong> : le côté où il part en premier. Vers le haut ou le bas, il vole.</li><li><strong>Distance (m)</strong> : jusqu'où il va, à partir de l'endroit où tu l'as posé.</li><li><strong>Pause au bout (s)</strong> : le temps d'attente avant de repartir.</li><li><strong>Demi-tour au bord du vide</strong> : il ne tombe pas de sa plateforme.</li><li><strong>Poursuit le héros (m)</strong> : si le héros est plus près que cette distance, l'ennemi court après lui. 0 = jamais.</li></ul></div>
+<p class="tip attention">⚠️ L'ennemi ne poursuit que les objets réglés sur <strong>Personnage de plateforme</strong>, et seulement si leurs <strong>Commandes</strong> ne sont pas sur <strong>Aucune</strong>.</p>
+<h2 id="mobile">Plateforme mobile</h2>
+<p>Avec <strong>Plateforme mobile</strong>, l'objet va et vient et emporte le personnage posé dessus. Pour un ascenseur, règle <strong>Départ vers</strong> sur <strong>Haut</strong>.</p>
+<figure class="capture"><img src="img/comportement_7.jpg" alt="La façon Plateforme mobile : vitesse, direction, distance et pause" loading="lazy"><figcaption>La façon Plateforme mobile : vitesse, direction, distance et pause</figcaption></figure>
+<p>Elle ne s'arrête pas contre un mur : elle fait toujours toute sa distance. Coche <strong>Traversable par dessous</strong> si le héros doit pouvoir monter dessus par en dessous.</p>
+<h2 id="glisse">Glissé au doigt</h2>
+<p>Avec <strong>Glissé au doigt</strong>, le joueur prend l'objet et le déplace au doigt. Quand il le lâche, l'objet tombe. Pour un puzzle, mets <strong>Gravité (0 = flotte)</strong> à 0 : il reste où on le lâche.</p>
+<h2 id="3d">En 3D</h2>
+<p>La fenêtre est la même, avec moins de réglages. <strong>Personnage de plateforme</strong> s'appelle <strong>Personnage (joystick, saut)</strong>, et <strong>Personnage vu de dessus</strong> n'existe pas.</p>
+<h2 id="jeu">Changer pendant le jeu</h2>
+<p>Le nœud <strong>Changer le comportement</strong> donne une autre façon de bouger à un objet pendant la partie : une caisse solide qui se met à tomber, un garde qui s'arrête. Tout revient comme avant quand tu arrêtes le jeu.</p>
+<h2 id="souci">Si ça ne marche pas</h2>
+<div class="method"><ul><li><strong>L'objet tombe hors de l'écran</strong> : il n'y a rien de solide dessous. Règle le sol sur <strong>Solide (ne bouge pas)</strong>.</li><li><strong>L'objet traverse le sol</strong> : regarde si <strong>Capteur (détecte, sans choc)</strong> est coché, sur lui ou sur le sol, et décoche-le.</li><li><strong>Le personnage ne bouge pas</strong> : regarde <strong>Commandes</strong>, il est peut-être sur <strong>Aucune</strong>, et vérifie que la vitesse n'est pas à 0.</li><li><strong>L'ennemi ne poursuit personne</strong> : <strong>Poursuit le héros (m)</strong> est à 0, ou le héros n'est pas réglé sur <strong>Personnage de plateforme</strong>.</li><li><strong>Le personnage ne monte pas à l'échelle</strong> : il faut deux cases, <strong>Grimpe aux échelles</strong> sur lui et <strong>Une échelle</strong> sur l'échelle.</li></ul></div>
+<h2 id="plus">Pour aller plus loin</h2>
+<p>Fais marcher les jambes de ton héros avec <a href="animation.html">l'outil Animation</a>, ou range ton ennemi tout réglé dans <a href="prefab.html">un prefab</a> pour le poser dix fois.</p>
+</main>
+<footer>YopD · Comportement</footer>
+</body>
+</html>

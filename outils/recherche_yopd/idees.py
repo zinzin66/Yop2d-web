@@ -44,12 +44,12 @@ def I(ident, theme, icone, textes, noeuds=(), aussi=(), comps=(), objets=(), out
 I('plateforme', 'perso', '🦘', {
     'fr': ("Un héros qui court et qui saute", "sauter saut courir marcher plateforme plateformer mario niveau personnage joueur bouger déplacer gravité échelle grimper"),
     'en': ("A hero who runs and jumps", "jump jumping run walk platform platformer mario level character player move gravity ladder climb")},
-  noeuds=['Sauter'], aussi=['Tombe dans le vide', 'Remettre au départ', 'Si au sol'], comps=['2d3', '3d3'], guides=['scripts#camera'],
+  noeuds=['Sauter'], aussi=['Tombe dans le vide', 'Remettre au départ', 'Si au sol'], comps=['2d3', '3d3'], guides=['comportement#plateforme', 'scripts#camera'],
   projets=['lutin_pieces', 'tour_plateformes', 'balade_soleil'])
 I('joystick', 'perso', '🕹️', {
     'fr': ("Déplacer un personnage au joystick", "joystick manette stick bouger déplacer marcher contrôler diriger commander vu de dessus personnage joueur héros"),
     'en': ("Move a character with the joystick", "joystick gamepad controller stick move walk control steer top-down topdown character player hero")},
-  noeuds=['Bouger au joystick', 'Joystick', 'Si joystick'], comps=['2d4'], guides=['scripts#manette'], projets=['cle_tresor', 'garde_voleur'])
+  noeuds=['Bouger au joystick', 'Joystick', 'Si joystick'], comps=['2d4'], guides=['comportement#dessus', 'scripts#manette'], projets=['cle_tresor', 'garde_voleur'])
 I('animation', 'perso', '🎞️', {
     'fr': ("Animer un personnage", "animation animer animé images sprite marche repos planche dessin bouger"),
     'en': ("Animate a character", "animation animate animated frames sprite spritesheet walk idle drawing")},
@@ -79,11 +79,11 @@ I('viser', 'ennemis', '🎯', {
 I('poursuivre', 'ennemis', '🐕', {
     'fr': ("Un ennemi qui poursuit le héros (ou qui fuit)", "poursuivre suivre chasser attraper ennemi monstre fuir s'enfuir intelligence ia"),
     'en': ("An enemy that chases the hero (or runs away)", "chase follow hunt catch enemy monster flee escape run away ai")},
-  noeuds=['Poursuivre', 'Fuir', "S'approcher par les cases"], aussi=['Si plus près que', 'Distance entre'], projets=['chat_souris'])
+  noeuds=['Poursuivre', 'Fuir', "S'approcher par les cases"], aussi=['Si plus près que', 'Distance entre'], guides=['comportement#patrouille'], projets=['chat_souris'])
 I('ronde', 'ennemis', '💂', {
     'fr': ("Un garde ou un ennemi qui fait sa ronde", "patrouille ronde garde aller-retour va-et-vient parcours chemin route suivre ennemi trajet"),
     'en': ("A guard or enemy on patrol", "patrol guard back and forth route path follow enemy waypoint")},
-  noeuds=['Suivre le parcours', 'Aller-retour'], comps=['2d5', '3d5'], projets=['garde_voleur', 'tour_garde'])
+  noeuds=['Suivre le parcours', 'Aller-retour'], comps=['2d5', '3d5'], guides=['comportement#patrouille'], projets=['garde_voleur', 'tour_garde'])
 I('voir', 'ennemis', '👁️', {
     'fr': ("Un ennemi qui voit le héros ou réagit de près", "voir vision regard repérer détecter proche distance près alarme infiltration discret"),
     'en': ("An enemy that sees the hero or reacts up close", "see sight vision spot detect near close distance alarm stealth")},
@@ -123,7 +123,7 @@ I('mouvement', 'objets', '🎈', {
 I('plateforme-mobile', 'objets', '🛗', {
     'fr': ("Une plateforme qui bouge, un ascenseur", "plateforme mobile ascenseur monter descendre bouge porter lift"),
     'en': ("A moving platform or a lift", "moving platform lift elevator up down carry")},
-  comps=['2d6', '3d6'], aussi=['Aller-retour'], projets=['tour_plateformes'])
+  comps=['2d6', '3d6'], aussi=['Aller-retour'], guides=['comportement#mobile'], projets=['tour_plateformes'])
 I('taille', 'objets', '🔍', {
     'fr': ("Changer la taille, la couleur ou l'image", "taille grandir agrandir rétrécir grossir couleur teinte colorer image changer apparence peinture remplir"),
     'en': ("Change size, colour or image", "size grow bigger shrink scale color colour tint image change look appearance paint fill")},
@@ -140,6 +140,10 @@ I('prefab', 'objets', '📚', {
     'fr': ("Réutiliser le même objet partout (prefab)", "prefab prefabs bloc groupe grouper regrouper modèle réutiliser copier copie dupliquer plusieurs ensemble suivre nom vie dessus tête personnage scène dans une scène"),
     'en': ("Reuse the same object everywhere (prefab)", "prefab prefabs block group grouping template reuse copy duplicate several together follow name life above head character scene inside a scene")},
   objets=['prefab'], guides=['prefab'])
+I('comportement', 'objets', '⚙️', {
+    'fr': ("Choisir comment un objet bouge (comportement)", "comportement façon bouger réglage réglages fenêtre solide décor traverser traversable bloquer mur sol collision capteur échelle gravité tomber patrouille plateforme sans nœud"),
+    'en': ("Choose how an object moves (behaviour)", "behaviour behavior way moving setting settings window solid scenery pass through block wall floor ground collision sensor ladder gravity fall patrol platform without node")},
+  noeuds=['Changer le comportement'], guides=['comportement'])
 I('cle-porte', 'objets', '🔑', {
     'fr': ("Une clé qui ouvre une porte", "clé porte ouvrir fermée verrou coffre serrure passer cadenas code"),
     'en': ("A key that opens a door", "key door open locked lock chest unlock pass padlock code")},
@@ -230,7 +234,7 @@ I('glisser', 'doigt', '✋', {
     'fr': ("Glisser-déposer un objet au doigt", "glisser déposer prendre lâcher déplacer attraper doigt drag drop puzzle"),
     'en': ("Drag and drop an object", "drag drop pick release move grab finger puzzle")},
   noeuds=['Quand on prend un objet', 'Quand on lâche un objet', 'Suivre le doigt'], aussi=['Mémoriser sa place', 'Revenir à sa place'],
-  comps=['2d7', '3d7'], projets=['puzzle_formes'])
+  comps=['2d7', '3d7'], guides=['comportement#glisse'], projets=['puzzle_formes'])
 I('swipe', 'doigt', '👉', {
     'fr': ("Glisser le doigt dans une direction", "glisser doigt balayer swipe direction geste haut bas gauche droite"),
     'en': ("Swipe in a direction", "swipe finger slide direction gesture up down left right")},
@@ -334,7 +338,7 @@ I('video', 'sons', '📺', {
 I('gravite', 'physique', '🍎', {
     'fr': ("Des objets qui tombent et rebondissent", "gravité tomber rebondir rebond physique balle ballon rouler frottement glisse poids chute"),
     'en': ("Objects that fall and bounce", "gravity fall falling bounce bouncy physics ball roll friction slippery weight drop")},
-  noeuds=['Rebond et frottement', 'Gravité du monde', 'Figer / libérer'], comps=['2d2', '3d2'], projets=['labo_billes'])
+  noeuds=['Rebond et frottement', 'Gravité du monde', 'Figer / libérer'], comps=['2d2', '3d2'], guides=['comportement#tombe'], projets=['labo_billes'])
 I('lancer', 'physique', '🚀', {
     'fr': ("Lancer ou pousser un objet avec force", "lancer pousser force élan catapulte jeter propulser frapper vitesse"),
     'en': ("Throw or push an object with force", "throw push force launch catapult toss propel kick impulse speed")},

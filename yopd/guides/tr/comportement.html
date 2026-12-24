@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD&#x27;de bir nesnenin davranışı | YopD</title>
+<meta name="description" content="YopD&#x27;de davranış, bir nesneyi tek bir düğüm olmadan yürütür, zıplatır, düşürür ya da devriye gezdirir. 8 hareket biçimi ve tüm ayarları, ekran görüntüleriyle.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<meta property="og:title" content="YopD&#x27;de bir nesnenin davranışı | YopD">
+<meta property="og:description" content="YopD&#x27;de davranış, bir nesneyi tek bir düğüm olmadan yürütür, zıplatır, düşürür ya da devriye gezdirir. 8 hareket biçimi ve tüm ayarları, ekran görüntüleriyle.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/comportement.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/comportement.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html">Animasyon</a>
+<a href="texte.html">Metin</a>
+<a href="titres.html">Başlıklar</a>
+<a href="retouche.html">Rötuş</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html" class="ici" aria-current="page">Davranış</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD&#x27;de bir nesnenin davranışı</h1>
+<p>Rehber · ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../comportement.html" hreflang="fr">Français</a> · <a href="../en/comportement.html" hreflang="en">English</a> · <a href="../es/comportement.html" hreflang="es">Español</a> · <a href="../de/comportement.html" hreflang="de">Deutsch</a> · <a href="../it/comportement.html" hreflang="it">Italiano</a> · <a href="../pt/comportement.html" hreflang="pt">Português</a> · <a href="../ru/comportement.html" hreflang="ru">Русский</a> · <a href="../id/comportement.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/comportement.html" hreflang="zh">中文</a> · <a href="../ja/comportement.html" hreflang="ja">日本語</a> · <a href="../ar/comportement.html" hreflang="ar">العربية</a> · <a href="../fa/comportement.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir.</p>
+<h2 id="but">Ne işe yarar</h2>
+<p><strong>Davranış</strong>, bir nesnenin oyun sırasında nasıl hareket ettiğini söyler: yolu keser, düşer, koşup zıplar, devriye gezer... Listeden seçersin, birkaç sayı ayarlarsın ve <strong>tek bir düğüm olmadan</strong> çalışır.</p>
+<p>Düğümler sonra geri kalan işler içindir: para saymak, can kaybetmek, kapı açmak.</p>
+<h2 id="ouvrir">1. Pencereyi aç</h2>
+<div class="method"><ol><li>Sahnede nesnene dokun. Sağda <strong>Ayarlar</strong> penceresi açılır.</li><li><strong>Davranış</strong> bölümüne kadar in. Menü, nesnenin nasıl hareket ettiğini gösterir: burada hemen değiştirebilirsin.</li><li>Hemen altındaki <strong>Ayarlar...</strong> düğmesine dokun: büyük <strong>Davranış</strong> penceresi açılır.</li></ol></div>
+<figure class="capture"><img src="../img/comportement_1.jpg" alt="“pantin 1” nesnesi seçili. Sağda Davranış bölümü ve Ayarlar... düğmesi" loading="lazy"><figcaption>“pantin 1” nesnesi seçili. Sağda Davranış bölümü ve Ayarlar... düğmesi</figcaption></figure>
+<h2 id="fenetre">2. Pencereyi tanı</h2>
+<div class="method"><ul><li><strong>Hareket şekli</strong>: 8 seçenek. Alttaki kısa cümle seçili olanı açıklar.</li><li><strong>Hareket</strong>: hız, zıplama, mesafe...</li><li><strong>Fizik</strong>: ağırlık, sekme, yerçekimi...</li><li><strong>Ayrıca...</strong>: işaretlenecek ek kutular, örneğin <strong>Bir merdiven</strong>.</li></ul></div>
+<p class="tip">💡 Pencere yalnızca seçtiğin biçime yarayan ayarları gösterir. Onaylanacak bir şey yok: çarpıyla kapat, denemek için <strong>▶  Oynat</strong> düğmesine dokun.</p>
+<h2 id="decor">Dekor ve katı</h2>
+<p><strong>Dekor (içinden geçilir)</strong>: nesne hiçbir şeyi engellemez, önünden ya da arkasından geçilir. Arka plan, bulut, çiçek için doğru seçimdir.</p>
+<p><strong>Katı (hareket etmez)</strong>: nesne diğerlerini engeller ve hareket etmez. Zemin, duvar, sabit kasa için doğru seçimdir.</p>
+<figure class="capture"><img src="../img/comportement_2.jpg" alt="Katı (hareket etmez) biçimi ve üç kutusu" loading="lazy"><figcaption>Katı (hareket etmez) biçimi ve üç kutusu</figcaption></figure>
+<div class="method"><ul><li><strong>Algılayıcı (sezer, çarpmaz)</strong>: içinden geçilir ama <strong>Birbirine değince</strong> gibi düğümler yine çalışır. Para ya da bitiş çizgisi için kullanışlıdır.</li><li><strong>Alttan geçilebilir</strong>: karakter platformun içinden zıplar ve üstüne konar.</li><li><strong>Bir merdiven</strong>: <strong>Merdivene tırmanır</strong> ayarı açık olan bir karakter ona tırmanabilir. Merdiven için <strong>Dekor (içinden geçilir)</strong> seçmek daha iyidir: katı bir nesne yolu kapatır.</li></ul></div>
+<h2 id="tombe">Düşer</h2>
+<p><strong>Düşer (yer çekimi)</strong> ile nesne düşer, yuvarlanır, seker ve itilebilir: bir top, bir kasa, bir kaya.</p>
+<figure class="capture"><img src="../img/comportement_3.jpg" alt="Düşer (yer çekimi) biçimi: her şey Fizik sütununda ayarlanır" loading="lazy"><figcaption>Düşer (yer çekimi) biçimi: her şey Fizik sütununda ayarlanır</figcaption></figure>
+<div class="method"><ul><li><strong>Ağırlık (yoğunluk)</strong>: sayı büyüdükçe nesneyi itmek zorlaşır. Daha hızlı düşmez.</li><li><strong>Sekme (0 - 1)</strong>: 0 = sekme yok. Top için <code>0.8</code> dene.</li><li><strong>Sürtünme (0 = buz)</strong>: 0 = buzdaki gibi kayar.</li><li><strong>Yer çekimi (0 = süzülür)</strong>: 1 = normal, 2 = daha güçlü, 0 = havada süzülür, eksi bir sayı = yükselir.</li><li><strong>Frenleme</strong> ve <strong>Dönüş frenlemesi</strong>: sayı büyüdükçe nesne daha çabuk yavaşlar ya da dönmeyi daha çabuk bırakır.</li><li><strong>Dönmez</strong>: nesne dik kalır, devrilmez.</li><li><strong>Çok hızlı nesne (mermi)</strong>: çok hızlı fırlatılan bir nesne duvarlardan geçiyorsa işaretle.</li></ul></div>
+<h2 id="plateforme">Platform karakteri</h2>
+<p><strong>Platform karakteri</strong> ile kahramanın yürür, zıplar ve tırmanır. Oyuncunun düğmeleri oyun sırasında ekranda kendiliğinden belirir.</p>
+<figure class="capture"><img src="../img/comportement_4.jpg" alt="Platform karakteri biçimi ve zıplama ayarları" loading="lazy"><figcaption>Platform karakteri biçimi ve zıplama ayarları</figcaption></figure>
+<div class="method"><ul><li><strong>Kontroller</strong>: <strong>Düğmeler</strong> (&lt; ve &gt; tuşları), <strong>Joystick</strong>, <strong>Eğme</strong> (cihazı eğerek) ya da <strong>Yok</strong> (düğümlerin ilgilenir).</li><li><strong>Hız (m/s)</strong>: 4 = saniyede 4 metre ilerler.</li><li><strong>Zıplama yüksekliği (m)</strong>: sayı büyüdükçe daha yükseğe zıplar.</li><li><strong>Art arda zıplama</strong>: 2 = çift zıplama.</li><li><strong>Merdivene tırmanır</strong>: <strong>Bir merdiven</strong> kutusunu işaretlediğin nesnelere tırmanır; joystick'i yukarı iterek ya da zıplama düğmesini basılı tutarak.</li><li><strong>Resim ters döner</strong>: resim gittiği yöne bakar. Onu sağa bakacak şekilde çiz.</li></ul></div>
+<p class="tip">💡 Kısa basış küçük, uzun basış büyük zıplatır.</p>
+<p class="tip attention">⚠️ Zemin <strong>Katı (hareket etmez)</strong> olarak ayarlanmalıdır. Yoksa karakter içinden geçip düşer.</p>
+<h2 id="dessus">Üstten görünen karakter</h2>
+<p><strong>Üstten görünen karakter</strong> ile karakter her yöne gider ve düşmez: bir macera oyunu, bir labirent, bir uzay gemisi.</p>
+<figure class="capture"><img src="../img/comportement_5.jpg" alt="Üstten görünen karakter biçimi: joystick zaten seçili" loading="lazy"><figcaption>Üstten görünen karakter biçimi: joystick zaten seçili</figcaption></figure>
+<div class="method"><ul><li><strong>Kontroller</strong>: <strong>Joystick</strong>, <strong>Eğme</strong> ya da <strong>Yok</strong>.</li><li><strong>Yönler</strong>: <strong>4 yön</strong> ile çapraz gitmeyi yasaklayabilir ya da yalnızca sağ-solu veya yukarı-aşağıyı bırakabilirsin.</li></ul></div>
+<h2 id="patrouille">Devriye</h2>
+<p><strong>Devriye</strong> ile nesne kendi kendine gidip gelir ve duvarda geri döner: bir düşman, bir bekçi.</p>
+<figure class="capture"><img src="../img/comportement_6.jpg" alt="Devriye biçimi ve Kahramanı kovalar (m) ayarı" loading="lazy"><figcaption>Devriye biçimi ve Kahramanı kovalar (m) ayarı</figcaption></figure>
+<div class="method"><ul><li><strong>Başlangıç yönü</strong>: ilk gittiği yön. Yukarı ya da aşağı giderse uçar.</li><li><strong>Uzaklık (m)</strong>: onu koyduğun yerden ne kadar uzağa gittiği.</li><li><strong>Uçta bekleme (sn)</strong>: geri dönmeden önce ne kadar beklediği.</li><li><strong>Boşluğun kenarında geri döner</strong>: platformundan düşmez.</li><li><strong>Kahramanı kovalar (m)</strong>: kahraman bu mesafeden daha yakınsa düşman peşinden koşar. 0 = hiçbir zaman.</li></ul></div>
+<p class="tip attention">⚠️ Düşman yalnızca <strong>Platform karakteri</strong> olarak ayarlanmış nesneleri kovalar, o da <strong>Kontroller</strong> ayarları <strong>Yok</strong> değilse.</p>
+<h2 id="mobile">Hareketli platform</h2>
+<p><strong>Hareketli platform</strong> ile nesne gidip gelir ve üstündeki karakteri taşır. Asansör için <strong>Başlangıç yönü</strong> ayarını <strong>Üst</strong> yap.</p>
+<figure class="capture"><img src="../img/comportement_7.jpg" alt="Hareketli platform biçimi: hız, yön, mesafe ve bekleme" loading="lazy"><figcaption>Hareketli platform biçimi: hız, yön, mesafe ve bekleme</figcaption></figure>
+<p>Duvarda durmaz: her zaman bütün mesafesini gider. Kahraman ona alttan çıkabilsin istiyorsan <strong>Alttan geçilebilir</strong> kutusunu işaretle.</p>
+<h2 id="glisse">Parmakla sürüklenen</h2>
+<p><strong>Parmakla sürüklenir</strong> ile oyuncu nesneyi tutar ve parmağıyla taşır. Bırakınca nesne düşer. Yapboz için <strong>Yer çekimi (0 = süzülür)</strong> ayarını 0 yap: bırakıldığı yerde kalır.</p>
+<h2 id="3d">3D'de</h2>
+<p>Pencere aynıdır, ayarlar daha azdır. <strong>Platform karakteri</strong> orada <strong>Karakter (joystick, zıplama)</strong> adını alır, <strong>Üstten görünen karakter</strong> ise yoktur.</p>
+<h2 id="jeu">Oyun sırasında değiştirmek</h2>
+<p><strong>Davranışı değiştir</strong> düğümü, oyun sürerken bir nesneye başka bir hareket biçimi verir: düşmeye başlayan katı bir kasa, duran bir bekçi. Oyunu durdurunca her şey eski hâline döner.</p>
+<h2 id="souci">Çalışmıyorsa</h2>
+<div class="method"><ul><li><strong>Nesne ekranın dışına düşüyor</strong>: altında katı bir şey yok. Zemini <strong>Katı (hareket etmez)</strong> yap.</li><li><strong>Nesne zeminin içinden geçiyor</strong>: nesnede ya da zeminde <strong>Algılayıcı (sezer, çarpmaz)</strong> işaretli mi bak, işaretliyse kaldır.</li><li><strong>Karakter hareket etmiyor</strong>: <strong>Kontroller</strong> ayarına bak, <strong>Yok</strong> olabilir; hızın 0 olmadığını da kontrol et.</li><li><strong>Düşman kimseyi kovalamıyor</strong>: <strong>Kahramanı kovalar (m)</strong> 0'dır ya da kahraman <strong>Platform karakteri</strong> olarak ayarlanmamıştır.</li><li><strong>Karakter merdivene tırmanmıyor</strong>: iki kutu gerekir, karakterde <strong>Merdivene tırmanır</strong> ve merdivende <strong>Bir merdiven</strong>.</li></ul></div>
+<h2 id="plus">Daha ileri gitmek için</h2>
+<p>Kahramanının bacaklarını <a href="animation.html">Animasyon aracıyla</a> yürüt ya da hazır düşmanını on kez koymak için <a href="prefab.html">bir prefab</a> içinde sakla.</p>
+</main>
+<footer>YopD · Davranış</footer>
+</body>
+</html>
