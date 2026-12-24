@@ -26,6 +26,12 @@
 <link rel="icon" href="../logo_yopd.png">
 <link rel="stylesheet" href="../../guides/guide.css">
 <style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
 .yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
 .yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
@@ -107,6 +113,27 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <main>
 <p class="presente"><strong>YopD موتور جدید Yop2D است، سازندهٔ بازی بدون برنامه‌نویسی برای اندروید: هسته‌ای فنی و کاملاً تازه برای رفتن فراتر از موتور اصلی.</strong></p>
 <p>آنچه دوست دارید را نگه داشتیم: ساختن بازی روی تبلت یا گوشی با وصل کردن <strong>گره‌ها</strong>. و همهٔ زیرساخت را عوض کردیم. YopD روی هسته‌ای تازه ساخته شده که به زبان <strong>⁦C++⁩</strong> نوشته شده، زبان موتورهای بازی حرفه‌ای. تفاوت از همان صحنهٔ اول پیداست.</p>
+<div class="essai" id="essai">
+<a class="bouton" href="https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk">⬇ دانلود نسخهٔ آزمایشی</a>
+<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>تعداد دانلود : <bdi id="essai-total"></bdi></p>
+<p class="note">فایل APK برای Android. این یک نسخهٔ آزمایشی است: ممکن است هنوز ایرادهایی داشته باشد، در <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> به ما بگویید.</p>
+</div>
+<script>
+fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
+  var total = 0, derniere = null;
+  liste.forEach(function (v) {
+    if (v.draft) return;
+    v.assets.forEach(function (a) { if (a.name === 'YopD.apk') { total += a.download_count; if (!derniere && !v.prerelease) derniere = v; } });
+  });
+  var bloc = document.getElementById('essai');
+  if (!derniere) { bloc.hidden = true; return; }
+  var numero = (derniere.tag_name.match(/\d+/) || [''])[0];
+  document.getElementById('essai-numero').textContent = numero ? 'YopD ' + numero : '';
+  document.getElementById('essai-point').hidden = !numero;
+  document.getElementById('essai-total').textContent = total.toLocaleString(document.documentElement.lang);
+  document.getElementById('essai-infos').hidden = false;
+}).catch(function () {});
+</script>
 <section class="bloc-yopd">
 <h2><span class="icone" aria-hidden="true">⚡</span>هسته‌ای به زبان ⁦C++⁩، ساخته‌شده برای سرعت</h2>
 <p>موتور، ویرایشگر و گره‌های شما به‌صورت کدِ کامپایل‌شده برای دستگاه اجرا می‌شوند، تا جای ممکن نزدیک به تراشهٔ گرافیکی، بدون ماشین مجازی در میانه. در سه‌بعدی یعنی <strong>فریم‌های بسیار بیشتر در ثانیه</strong>: بازی‌های روان‌تر، حتی روی تبلت‌ها و گوشی‌های معمولی.</p>

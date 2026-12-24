@@ -48,9 +48,39 @@ GUIDES = [
     ('prefab', 'guide_prefab_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER   # textes de la page d'accueil de YopD
 
-STYLE = '''.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+# Bouton « Télécharger l'essai » (24/12/2026). L'APK de YopD est dans les « Releases » de CE dépôt (Yop2d-web), jamais dans celles de
+# zinzin66/yop2d (Yop2D y cherche ses mises à jour). Nouvel essai = nouvelle Release, tag « yopd-<numéro> », fichier nommé exactement
+# FICHIER_APK : le lien ci-dessous donne toujours la dernière. Le petit programme de la page demande à GitHub le numéro de l'essai et
+# le nombre de téléchargements (toutes les Releases additionnées) ; s'il n'y a pas encore de fichier, le bouton est caché.
+DEPOT_APK = 'zinzin66/Yop2d-web'
+FICHIER_APK = 'YopD.apk'
+TELECHARGEMENT = 'https://github.com/%s/releases/latest/download/%s' % (DEPOT_APK, FICHIER_APK)
+SCRIPT_APK = '''<script>
+fetch('https://api.github.com/repos/%s/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
+  var total = 0, derniere = null;
+  liste.forEach(function (v) {
+    if (v.draft) return;
+    v.assets.forEach(function (a) { if (a.name === '%s') { total += a.download_count; if (!derniere && !v.prerelease) derniere = v; } });
+  });
+  var bloc = document.getElementById('essai');
+  if (!derniere) { bloc.hidden = true; return; }
+  var numero = (derniere.tag_name.match(/\\d+/) || [''])[0];
+  document.getElementById('essai-numero').textContent = numero ? 'YopD ' + numero : '';
+  document.getElementById('essai-point').hidden = !numero;
+  document.getElementById('essai-total').textContent = total.toLocaleString(document.documentElement.lang);
+  document.getElementById('essai-infos').hidden = false;
+}).catch(function () {});
+</script>''' % (DEPOT_APK, FICHIER_APK)
+
+STYLE = '''.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
 .yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
 .yopd-barre .marque img { height: 30px; width: auto; }
@@ -254,6 +284,10 @@ def faire_accueil(langue, nb_projets):
           '<h1 class="titre-yopd">%s</h1>' % html.escape(h1),
           '<p class="accroche">%s</p>' % html.escape(a['accroche']), ligne_langues(langue, ici, adresses), '</header>', '<main>',
           '<p class="presente"><strong>%s</strong></p>' % html.escape(phrase), '<p>%s</p>' % f(a['intro'])]
+    bouton, compteur, note = TELECHARGER[langue]
+    s += ['<div class="essai" id="essai">', '<a class="bouton" href="%s">⬇ %s</a>' % (TELECHARGEMENT, html.escape(bouton)),
+          '<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>%s : <bdi id="essai-total"></bdi></p>' % html.escape(compteur),
+          '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK]
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
               '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']

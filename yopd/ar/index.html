@@ -26,6 +26,12 @@
 <link rel="icon" href="../logo_yopd.png">
 <link rel="stylesheet" href="../../guides/guide.css">
 <style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
 .yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
 .yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
@@ -107,6 +113,27 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <main>
 <p class="presente"><strong>YopD هو المحرّك الجديد لـ Yop2D، أداة صنع الألعاب بلا برمجة على أندرويد: نواة تقنية جديدة كليًا للذهاب أبعد من المحرّك الأصلي.</strong></p>
 <p>احتفظنا بما تحبه: صنع الألعاب على جهازك اللوحي أو هاتفك بوصل <strong>العُقد</strong>. وغيّرنا كل ما في الداخل. يقوم YopD على نواة جديدة مكتوبة بلغة <strong>⁦C++⁩</strong>، لغة محركات الألعاب الاحترافية. ويظهر الفرق من المشهد الأول.</p>
+<div class="essai" id="essai">
+<a class="bouton" href="https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk">⬇ تنزيل النسخة التجريبية</a>
+<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>مرات التنزيل : <bdi id="essai-total"></bdi></p>
+<p class="note">ملف APK لنظام Android. هذه نسخة تجريبية: قد تبقى فيها بعض العيوب، أخبرنا بها على <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>.</p>
+</div>
+<script>
+fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
+  var total = 0, derniere = null;
+  liste.forEach(function (v) {
+    if (v.draft) return;
+    v.assets.forEach(function (a) { if (a.name === 'YopD.apk') { total += a.download_count; if (!derniere && !v.prerelease) derniere = v; } });
+  });
+  var bloc = document.getElementById('essai');
+  if (!derniere) { bloc.hidden = true; return; }
+  var numero = (derniere.tag_name.match(/\d+/) || [''])[0];
+  document.getElementById('essai-numero').textContent = numero ? 'YopD ' + numero : '';
+  document.getElementById('essai-point').hidden = !numero;
+  document.getElementById('essai-total').textContent = total.toLocaleString(document.documentElement.lang);
+  document.getElementById('essai-infos').hidden = false;
+}).catch(function () {});
+</script>
 <section class="bloc-yopd">
 <h2><span class="icone" aria-hidden="true">⚡</span>نواة بلغة ⁦C++⁩، مصمّمة للسرعة</h2>
 <p>يعمل المحرّك والمحرّر وعُقدك كشيفرة مُترجَمة للجهاز، أقرب ما يمكن إلى شريحة الرسوميات، دون آلة افتراضية في الوسط. في الألعاب ثلاثية الأبعاد يعني ذلك <strong>عددًا أكبر بكثير من الإطارات في الثانية</strong>: ألعاب أكثر سلاسة، حتى على الأجهزة اللوحية والهواتف المتواضعة.</p>
