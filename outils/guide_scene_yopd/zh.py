@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "想让摄像机跟随主角，在**{N:Suivre l'objet}**中选中它就行了。"),
  ('img', 'scene_3.jpg', "2D 场景的{N:Caméra}标签页"),
+ ('img', 'scene_6.jpg', "3D 场景的{N:Caméra}标签页"),
  ('ul', [
   "**{N:Vue}**（3D）：**{N:Comme dans l'éditeur}**、**{N:Derrière lui}**、**{N:Dans ses yeux}**或**{N:De dessus}**。要先选好跟随的对象。",
   "**{N:Champ de vision}**（3D）：数字大，看到的景物多；数字小，画面拉近。",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**2D 中**只有一个设置：**{N:Fond pendant le jeu}**。点**{N:Changer}**可以选黑色以外的颜色。启动游戏时就能看到。"),
  ('p', "**3D 中**先从缩略图里选一个天空，光线和雾会自动配合。然后可以再调整："),
+ ('img', 'scene_7.jpg', "3D 场景的{N:Ambiance}标签页"),
  ('ul', [
   "**{N:Ciel}**：选了**{N:Couleur unie}**时，天空的颜色。",
   "**{N:Lumière générale}**：阴影处的光线。",

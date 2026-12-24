@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "To make the camera follow your hero, pick it in **{N:Suivre l'objet}**. That is all."),
  ('img', 'scene_3.jpg', "The {N:Caméra} tab of a 2D scene"),
+ ('img', 'scene_6.jpg', "The {N:Caméra} tab of a 3D scene"),
  ('ul', [
   "**{N:Vue}** (in 3D): **{N:Comme dans l'éditeur}**, **{N:Derrière lui}**, **{N:Dans ses yeux}** or **{N:De dessus}**. You must first pick an object to follow.",
   "**{N:Champ de vision}** (in 3D): a large number shows more scenery, a small one zooms in.",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**In 2D** there is a single setting: **{N:Fond pendant le jeu}**. Tap **{N:Changer}** to pick a colour other than black. You will see it when you start the game."),
  ('p', "**In 3D**, first pick a sky from the thumbnails: light and fog adjust to it by themselves. Then you can fine-tune:"),
+ ('img', 'scene_7.jpg', "The {N:Ambiance} tab of a 3D scene"),
  ('ul', [
   "**{N:Ciel}**: the colour of the sky, if you chose **{N:Couleur unie}**.",
   "**{N:Lumière générale}**: the light in shaded areas.",

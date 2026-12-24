@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "Pour que la caméra suive ton héros, choisis-le dans **{N:Suivre l'objet}**. C'est tout."),
  ('img', 'scene_3.jpg', "L'onglet {N:Caméra} d'une scène 2D"),
+ ('img', 'scene_6.jpg', "L'onglet {N:Caméra} d'une scène 3D"),
  ('ul', [
   "**{N:Vue}** (en 3D) : **{N:Comme dans l'éditeur}**, **{N:Derrière lui}**, **{N:Dans ses yeux}** ou **{N:De dessus}**. Il faut d'abord choisir un objet à suivre.",
   "**{N:Champ de vision}** (en 3D) : un grand nombre montre plus de décor, un petit fait un zoom.",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**En 2D**, il y a un seul réglage : **{N:Fond pendant le jeu}**. Touche **{N:Changer}** pour prendre une autre couleur que le noir. Tu la verras en lançant le jeu."),
  ('p', "**En 3D**, choisis d'abord un ciel parmi les vignettes : la lumière et le brouillard se règlent tout seuls avec lui. Ensuite, tu peux retoucher :"),
+ ('img', 'scene_7.jpg', "L'onglet {N:Ambiance} d'une scène 3D"),
  ('ul', [
   "**{N:Ciel}** : la couleur du ciel, si tu as choisi **{N:Couleur unie}**.",
   "**{N:Lumière générale}** : la lumière dans les zones à l'ombre.",

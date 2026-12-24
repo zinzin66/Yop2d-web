@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "カメラに主人公を追わせるには、**{N:Suivre l'objet}** で主人公を選びます。それだけです。"),
  ('img', 'scene_3.jpg', "2D シーンの {N:Caméra} タブ"),
+ ('img', 'scene_6.jpg', "3D シーンの {N:Caméra} タブ"),
  ('ul', [
   "**{N:Vue}**（3D）：**{N:Comme dans l'éditeur}**、**{N:Derrière lui}**、**{N:Dans ses yeux}**、**{N:De dessus}**。先に、追うオブジェクトを選んでください。",
   "**{N:Champ de vision}**（3D）：数字が大きいと広く見え、小さいとズームになります。",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**2D** の設定は 1 つだけ、**{N:Fond pendant le jeu}** です。**{N:Changer}** をタッチすると、黒以外の色を選べます。色はゲームを始めると見えます。"),
  ('p', "**3D** では、まず小さな画像から空を選びます。光と霧は自動で合わせられます。そのあとで調整できます："),
+ ('img', 'scene_7.jpg', "3D シーンの {N:Ambiance} タブ"),
  ('ul', [
   "**{N:Ciel}**：**{N:Couleur unie}** を選んだときの空の色。",
   "**{N:Lumière générale}**：影になっている所の明るさ。",

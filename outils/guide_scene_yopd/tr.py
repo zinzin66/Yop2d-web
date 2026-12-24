@@ -31,6 +31,7 @@ BLOCS = [
  ('h2', "{N:Caméra}", 'camera'),
  ('p', "Kameranın kahramanını izlemesi için onu **{N:Suivre l'objet}** ayarında seç. Hepsi bu."),
  ('img', 'scene_3.jpg', "2D bir sahnenin {N:Caméra} sekmesi"),
+ ('img', 'scene_6.jpg', "3D bir sahnenin {N:Caméra} sekmesi"),
  ('ul', [
   "**{N:Vue}** (3D'de): **{N:Comme dans l'éditeur}**, **{N:Derrière lui}**, **{N:Dans ses yeux}** ya da **{N:De dessus}**. Önce izlenecek bir nesne seçmek gerekir.",
   "**{N:Champ de vision}** (3D'de): büyük sayı daha çok dekor gösterir, küçük sayı yakınlaştırır.",
@@ -41,6 +42,7 @@ BLOCS = [
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**2D'de** tek bir ayar vardır: **{N:Fond pendant le jeu}**. Siyahtan başka bir renk almak için **{N:Changer}** düğmesine dokun. Rengi oyunu başlatınca görürsün."),
  ('p', "**3D'de** önce küçük resimlerden bir gökyüzü seç: ışık ve sis ona göre kendiliğinden ayarlanır. Sonra şunları değiştirebilirsin:"),
+ ('img', 'scene_7.jpg', "3D bir sahnenin {N:Ambiance} sekmesi"),
  ('ul', [
   "**{N:Ciel}**: **{N:Couleur unie}** seçtiysen gökyüzünün rengi.",
   "**{N:Lumière générale}**: gölgede kalan yerlerin ışığı.",
