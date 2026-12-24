@@ -19,6 +19,11 @@ remplace Next, l'appli à installer aujourd'hui reste Yop2D ; pour YopD seulemen
 PAS ENCORE FAIT (à décider avec l'utilisateur) : sur les PAGES du site, les bandeaux « Seulement dans Yop2D Next (bientôt disponible) »
 (29 nœuds, NOTICE_NEXT) et « Pour Yop2D Next » (fiches « Comment faire », pages de questions) disent encore que Next va sortir.
 
+STATISTIQUES DE YOPD (24/12/2026, avant la mise au téléchargement de YopD sur GitHub) : `confidentialite.html` a une section « YopD » (fr `#yopd`, en `#yopd-en`)
+qui liste ses signaux. DÉCISION : YopD reste dans le MÊME projet PostHog que Yop2D (on le trie avec le filtre `app = YopD`). Ajouts faits dans YopD
+(`StatsPlusYop.inl` du dépôt yopd, dans l'APK qui suit l'essai 254) : nom de l'exemple / projet en ligne / module, signal `tool_opened` (quel outil), modèle de
+l'appareil, langue choisie dans YopD. NOUVEAU SIGNAL dans YopD = le dire dans cette section (fr et en).
+
 ## DÉCISION DU 02/12/2026 (REMPLACÉE le 23/12/2026) : TOUT POUR YOP2D NEXT
 Le Yop2D actuel (Java) est ABANDONNÉ au profit de Yop2D Next : tous les nouveaux changements, améliorations, jeux, exemples,
 tutoriels sont pour NEXT UNIQUEMENT (exemples -> `exemples_next/`, modèles Next, `guides_next/`, fiches « Comment faire » Next).
