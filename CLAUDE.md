@@ -292,7 +292,12 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   la fenêtre Comportement, les 8 façons de bouger et leurs réglages, contrôlés dans le code (essai 254). 7 captures de l'utilisateur EN ANGLAIS
   `yopd/guides/img/comportement_1..7.jpg`. Idée `comportement` (thème Objets) dans « Je veux faire… » ; 8 idées reliées à ses sections. Sitemap : 13 pages.
   PIÈGE : la branche `yopd` du dépôt yopd peut être EN RETARD sur le dernier essai (le générateur s'arrête sur un « Nom de YopD inconnu ») : prendre la
-  branche la plus récente. RESTE À FAIRE : une aide « Les réglages » (Inspecteur, roue ⚙, Projet → Écran du jeu), captures à demander à l'utilisateur.
+  branche la plus récente (étiquette de l'essai).
+  24/12/2026 : aide « Les réglages de la scène » (`scene`, `outils/guide_scene_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) : les 5 onglets
+  de la fenêtre, contrôlés dans le code (essai 254). 5 captures de l'utilisateur EN ANGLAIS `yopd/guides/img/scene_1..5.jpg` (projet 2D). Idée `reglages_scene`
+  (thème Effets) dans « Je veux faire… » + 4 idées reliées. Sitemap : 13 pages. La capture de l'onglet Ambiance n'est pas montrée : un titre y est caché
+  (défaut A29 d'URGENCES.md du dépôt yopd : la fenêtre ne s'agrandit pas) ; REFAIRE LES CAPTURES quand A29 sera corrigé, + une capture Ambiance d'une scène 3D.
+  RESTE À FAIRE : une aide « Les réglages d'un objet » (Inspecteur), Projet → Écran du jeu, roue ⚙ de YopD : captures à demander.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

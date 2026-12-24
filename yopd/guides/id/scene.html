@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan adegan di YopD | YopD</title>
+<meta name="description" content="Jendela pengaturan adegan di YopD: gambar per detik, kamera yang mengikuti pahlawan, latar, langit, gravitasi, musik, dan gaya gambar, tanpa satu node pun.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scene.html">
+<meta property="og:title" content="Pengaturan adegan di YopD | YopD">
+<meta property="og:description" content="Jendela pengaturan adegan di YopD: gambar per detik, kamera yang mengikuti pahlawan, latar, langit, gravitasi, musik, dan gaya gambar, tanpa satu node pun.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/scene.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/scene.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/scene.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/scene.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/scene.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/scene.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/scene.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/scene.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/scene.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/scene.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/scene.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/scene.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="scripts.html">Skrip di YopD</a>
+<a href="noeud-script.html">Membuat node dengan skrip</a>
+<a href="novel.html">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="musique.html">Musik</a>
+<a href="langue.html">Memilih bahasa</a>
+<a href="particules.html">Efek partikel</a>
+<a href="animation.html">Animasi</a>
+<a href="texte.html">Teks</a>
+<a href="titres.html">Judul</a>
+<a href="retouche.html">Retus</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html">Perilaku</a>
+<a href="scene.html" class="ici" aria-current="page">Pengaturan adegan</a>
+</div></details>
+<a class="chercher" href="../../id/recherche.html">🔍 Cari</a>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Pengaturan adegan di YopD</h1>
+<p>Panduan · dengan tangkapan layar</p>
+<p class="langues" dir="ltr"><a href="../scene.html" hreflang="fr">Français</a> · <a href="../en/scene.html" hreflang="en">English</a> · <a href="../es/scene.html" hreflang="es">Español</a> · <a href="../de/scene.html" hreflang="de">Deutsch</a> · <a href="../it/scene.html" hreflang="it">Italiano</a> · <a href="../pt/scene.html" hreflang="pt">Português</a> · <a href="../ru/scene.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/scene.html" hreflang="tr">Türkçe</a> · <a href="../zh/scene.html" hreflang="zh">中文</a> · <a href="../ja/scene.html" hreflang="ja">日本語</a> · <a href="../ar/scene.html" hreflang="ar">العربية</a> · <a href="../fa/scene.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris.</p>
+<h2 id="but">Untuk apa</h2>
+<p>Jendela ini mengatur hal yang menyangkut <strong>seluruh adegan</strong>, bukan satu objek: kamera, latar, gravitasi, musik, warna gambar.</p>
+<h2 id="ouvrir">Membuka jendelanya</h2>
+<div class="method"><ol><li>Di jendela <strong>Pengaturan</strong>, di kanan, sentuh <strong>Pengaturan adegan...</strong> di bagian atas. Tombolnya ada walaupun tidak ada objek yang dipilih.</li><li>Sentuh salah satu dari 5 tab: <strong>Tampilan</strong>, <strong>Kamera</strong>, <strong>Suasana</strong>, <strong>Fisika, suara</strong>, atau <strong>Gambar</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/scene_1.jpg" alt="Tombol Pengaturan adegan... ada tepat di bawah nama dan tag objek" loading="lazy"><figcaption>Tombol Pengaturan adegan... ada tepat di bawah nama dan tag objek</figcaption></figure>
+<p class="tip">💡 Ini keadaan <strong>saat adegan dimulai</strong>. Sebuah node bisa mengubahnya nanti saat permainan, dan node yang menang.</p>
+<h2 id="affichage">Tampilan</h2>
+<p>Perhatian: tab ini berlaku untuk <strong>seluruh game</strong>, yang lain hanya untuk adegan yang terbuka.</p>
+<figure class="capture"><img src="../img/scene_2.jpg" alt="Tab Tampilan" loading="lazy"><figcaption>Tab Tampilan</figcaption></figure>
+<div class="method"><ul><li><strong>Frame per detik</strong>: <strong>Maksimum</strong> untuk yang paling mulus, 60 atau 30 agar baterai lebih hemat.</li><li><strong>Tampilkan frame per detik</strong>: penghitung kecil saat permainan, praktis untuk melihat apakah game melambat.</li><li><strong>Pemain bisa mengubah kualitas</strong>: roda gigi muncul saat permainan, dan pemain memilih sendiri.</li><li><strong>Kualitas 3D</strong> (dalam 3D): dengan <strong>Otomatis</strong>, kualitas turun sendiri jika perangkat kewalahan.</li></ul></div>
+<h2 id="camera">Kamera</h2>
+<p>Agar kamera mengikuti pahlawanmu, pilih dia di <strong>Ikuti objek</strong>. Itu saja.</p>
+<figure class="capture"><img src="../img/scene_3.jpg" alt="Tab Kamera pada adegan 2D" loading="lazy"><figcaption>Tab Kamera pada adegan 2D</figcaption></figure>
+<div class="method"><ul><li><strong>Tampilan</strong> (dalam 3D): <strong>Seperti di editor</strong>, <strong>Di belakangnya</strong>, <strong>Dari matanya</strong>, atau <strong>Dari atas</strong>. Kamu harus memilih dulu objek yang diikuti.</li><li><strong>Bidang pandang</strong> (dalam 3D): angka besar menampilkan lebih banyak pemandangan, angka kecil memperbesar.</li><li><strong>Jarak pandang</strong> (dalam 3D): lebih jauh dari itu, pemandangan tidak digambar lagi.</li><li><strong>Simpan pandangan ini</strong> (dalam 3D): permainan selalu dimulai dari tampilan yang sekarang ada di editor.</li></ul></div>
+<h2 id="ambiance">Suasana</h2>
+<p><strong>Dalam 2D</strong>, hanya ada satu pengaturan: <strong>Latar saat bermain</strong>. Sentuh <strong>Ganti</strong> untuk memilih warna selain hitam. Kamu akan melihatnya saat menjalankan permainan.</p>
+<p><strong>Dalam 3D</strong>, pilih dulu langit dari gambar kecil: cahaya dan kabut menyesuaikan sendiri. Setelah itu kamu bisa mengubah:</p>
+<div class="method"><ul><li><strong>Langit</strong>: warna langit, jika kamu memilih <strong>Warna polos</strong>.</li><li><strong>Cahaya umum</strong>: cahaya di daerah teduh.</li><li><strong>Kabut</strong>: dari <strong>Tidak ada</strong> sampai tebal.</li><li><strong>Matahari</strong>: tinggi, arah, dan kekuatannya. Rendah di cakrawala, bayangannya panjang.</li></ul></div>
+<h2 id="physique">Fisika, suara</h2>
+<p>Di sini kamu mengatur cara objek jatuh dan apa yang terdengar.</p>
+<figure class="capture"><img src="../img/scene_4.jpg" alt="Tab Fisika, suara" loading="lazy"><figcaption>Tab Fisika, suara</figcaption></figure>
+<div class="method"><ul><li><strong>Gravitasi</strong>: makin besar angkanya, makin cepat semuanya jatuh. 0 = semua melayang.</li><li><strong>Musik</strong>: musik dari Assets-mu, <strong>Hening</strong>, atau <strong>Tidak berubah</strong> untuk mempertahankan musik adegan sebelumnya.</li><li><strong>Volume</strong>: volume musik.</li></ul></div>
+<h2 id="image">Gambar</h2>
+<p>Tab ini mengubah warna seluruh gambar, seperti di film. Mulailah dengan <strong>Gaya siap pakai</strong>, misalnya <strong>Sinema</strong> atau <strong>Mimpi</strong>, lalu ubah penggesernya jika mau.</p>
+<figure class="capture"><img src="../img/scene_5.jpg" alt="Tab Gambar dan halaman pertamanya, Warna dan ketajaman" loading="lazy"><figcaption>Tab Gambar dan halaman pertamanya, Warna dan ketajaman</figcaption></figure>
+<div class="method"><ul><li><strong>Tepi halus</strong>: tepi objek terlihat tidak terlalu bergerigi.</li><li><strong>Pencahayaan</strong>: gambar lebih terang atau lebih gelap.</li><li><strong>Saturasi</strong>: 100 = normal, 0 = hitam putih.</li><li><strong>Suhu warna</strong>: warna dingin di kiri, warna hangat di kanan.</li><li><strong>Cahaya dan lensa</strong>: halaman kedua, dengan pendar cahaya, sudut gelap, butiran, dan kabur gerak (hanya terlihat saat permainan).</li></ul></div>
+<p class="tip">💡 Untuk menghapus semuanya sekaligus, pilih gaya <strong>Tanpa efek</strong>.</p>
+<h2 id="souci">Kalau tidak berhasil</h2>
+<div class="method"><ul><li><strong>Kamera tidak mengikuti pahlawan</strong>: <strong>Ikuti objek</strong> masih <strong>Tidak ada</strong>, atau ada node yang mengubah kamera.</li><li><strong>Latar tetap hitam saat permainan</strong>: dalam 2D, ubah <strong>Latar saat bermain</strong> di tab <strong>Suasana</strong>.</li><li><strong>Musik tidak terdengar</strong>: lihat <strong>Musik</strong> dan <strong>Volume</strong>, lalu suara perangkat.</li><li><strong>Permainan lambat</strong>: pilih gaya <strong>Tanpa efek</strong>, dan dalam 3D atur <strong>Kualitas 3D</strong> ke <strong>Rendah</strong>.</li></ul></div>
+<h2 id="plus">Langkah berikutnya</h2>
+<p>Untuk mengatur satu objek, baca <a href="comportement.html">Perilaku objek</a>. Untuk membuat musikmu, baca <a href="musique.html">Membuat musik</a>.</p>
+</main>
+<footer>YopD · Pengaturan adegan</footer>
+</body>
+</html>
