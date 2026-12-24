@@ -79,6 +79,8 @@ BLOCS = [
  ]),
  ('p', "Ein Skript kann auch einem grünen Knoten **einen Wert liefern**. Platziere den grünen Knoten **{N:Valeur d'un script}** und wähle das Skript: Sein Wert ist das, was das Skript mit `return` zurückgibt."),
  ('code', 'vert'),
+ ('att', "Der grüne Knoten **liest das Skript jedes Mal von vorn**, wenn sein Wert gebraucht wird, in einem Zug: `update` wird dabei nicht aufgerufen, und die `local`-Variablen beginnen wieder bei null. Er sieht auch nicht die Variablen eines Skripts, das mit {N:Lancer un script} gestartet wurde: Jeder Start hat seine eigenen. Um den Knoten einen in `update` berechneten Wert zu geben, lege ihn in einer Spiel- oder Szenenvariable ab (im Fenster {N:Variables} angelegt): Die Knoten lesen sie direkt."),
+ ('code', 'partager'),
 
  ('h2', "10. Wenn es nicht klappt", 'erreurs'),
  ('ul', [

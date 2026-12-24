@@ -79,6 +79,8 @@ BLOCS = [
  ]),
  ('p', "Skrip juga bisa **memberikan nilai** ke node hijau. Pasang node hijau **{N:Valeur d'un script}**, lalu pilih skripnya: nilainya adalah apa yang dikembalikan skrip dengan `return`."),
  ('code', 'vert'),
+ ('att', "Node hijau **membaca ulang skrip dari awal** setiap kali nilainya diminta, sekaligus: di situ `update` tidak dipanggil dan variabel `local` mulai lagi dari nol. Node ini juga tidak melihat variabel milik skrip yang dijalankan dengan {N:Lancer un script}: setiap kali dijalankan, skrip punya variabelnya sendiri. Untuk memberi node sebuah nilai yang dihitung di `update`, simpan nilai itu di variabel game atau adegan (dibuat di jendela {N:Variables}): node membacanya langsung."),
+ ('code', 'partager'),
 
  ('h2', "10. Kalau tidak berhasil", 'erreurs'),
  ('ul', [

@@ -198,6 +198,13 @@ return "soigne"</code></pre>
 <p>スクリプトは、緑のノードに<strong>値を返す</strong>こともできます。緑のノード<strong>スクリプトの値</strong>を置いて、スクリプトを選んでください。スクリプトが <code>return</code> で返したものが、その値になります。</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
+<p class="tip attention">⚠️ 緑のノードは、値が必要になるたびに<strong>スクリプトを最初から読み直します</strong>。一気に実行されるので、そこでは <code>update</code> は呼ばれず、<code>local</code> 変数もゼロからやり直しになります。スクリプトを実行 で実行したスクリプトの変数も見えません。実行ごとに別の変数を持つからです。<code>update</code> で計算した値をノードに渡すには、ゲーム変数かシーン変数（変数 ウィンドウで作ったもの）に入れてください。ノードはそれを直接読めます。</p>
+<pre><code>local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end</code></pre>
 <h2 id="erreurs">10. うまく動かないとき</h2>
 <div class="method"><ul><li>書き間違いでゲームが壊れることはありません。お知らせが、<strong>どのスクリプト</strong>の<strong>どの行</strong>か、そしてその理由を教えてくれて、ゲームはそのまま続きます。</li><li>いつまでも終わらないスクリプトは、YopDが自動で止めます。</li><li><code>print(n)</code> は、ゲーム中に変数のウィンドウのログへ値を書きます。何が起きているかを知るのに便利です。</li><li>スクリプトは、ファイルやスマホにはさわれません。動かせるのはゲームだけです。</li></ul></div>
 <h2 id="exemple">11. まるごと1つのサンプル</h2>

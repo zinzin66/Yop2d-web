@@ -198,6 +198,13 @@ return "soigne"</code></pre>
 <p>Un script también puede <strong>dar un valor</strong> a un nodo verde. Pon el nodo verde <strong>Valor de un script</strong> y elige el script: su valor es lo que el script devuelve con <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
+<p class="tip attention">⚠️ El nodo verde <strong>vuelve a leer el script desde el principio</strong> cada vez que se le pide su valor, de una sola vez: ahí no se llama a <code>update</code> y las variables <code>local</code> vuelven a empezar de cero. Tampoco ve las variables de un script lanzado con Lanzar un script: cada lanzamiento tiene las suyas. Para dar a los nodos un valor calculado en <code>update</code>, guárdalo en una variable del juego o de la escena (creada en la ventana Variables): los nodos la leen directamente.</p>
+<pre><code>local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end</code></pre>
 <h2 id="erreurs">10. Cuando no funciona</h2>
 <div class="method"><ul><li>Un error al escribir nunca rompe el juego: un aviso dice <strong>qué script</strong>, <strong>qué línea</strong> y por qué, y el juego continúa.</li><li>Si un script no termina nunca, YopD lo detiene por sí solo.</li><li><code>print(n)</code> escribe un valor en el registro de la ventana Variables, durante el juego: es útil para entender lo que pasa.</li><li>Un script no puede tocar los archivos ni el teléfono: solo manda en el juego.</li></ul></div>
 <h2 id="exemple">11. Un ejemplo completo</h2>

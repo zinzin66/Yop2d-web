@@ -198,6 +198,13 @@ return "soigne"</code></pre>
 <p>Skrip juga bisa <strong>memberikan nilai</strong> ke node hijau. Pasang node hijau <strong>Nilai skrip</strong>, lalu pilih skripnya: nilainya adalah apa yang dikembalikan skrip dengan <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
+<p class="tip attention">⚠️ Node hijau <strong>membaca ulang skrip dari awal</strong> setiap kali nilainya diminta, sekaligus: di situ <code>update</code> tidak dipanggil dan variabel <code>local</code> mulai lagi dari nol. Node ini juga tidak melihat variabel milik skrip yang dijalankan dengan Jalankan skrip: setiap kali dijalankan, skrip punya variabelnya sendiri. Untuk memberi node sebuah nilai yang dihitung di <code>update</code>, simpan nilai itu di variabel game atau adegan (dibuat di jendela Variabel): node membacanya langsung.</p>
+<pre><code>local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end</code></pre>
 <h2 id="erreurs">10. Kalau tidak berhasil</h2>
 <div class="method"><ul><li>Salah tulis tidak pernah merusak game: pesan singkat memberi tahu <strong>skrip mana</strong>, <strong>baris mana</strong>, dan sebabnya, lalu game berlanjut.</li><li>Skrip yang berputar tanpa akhir dihentikan sendiri oleh YopD.</li><li><code>print(n)</code> menulis sebuah nilai di log jendela Variabel selama game berjalan: praktis untuk memahami apa yang terjadi.</li><li>Skrip tidak bisa menyentuh file maupun ponselmu: skrip hanya mengatur game.</li></ul></div>
 <h2 id="exemple">11. Contoh lengkap</h2>
