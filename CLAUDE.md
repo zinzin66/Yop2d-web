@@ -20,7 +20,7 @@ PAS ENCORE FAIT (à décider avec l'utilisateur) : sur les PAGES du site, les ba
 (29 nœuds, NOTICE_NEXT) et « Pour Yop2D Next » (fiches « Comment faire », pages de questions) disent encore que Next va sortir.
 
 STATISTIQUES DE YOPD (24/12/2026, avant la mise au téléchargement de YopD sur GitHub) : `confidentialite.html` a une section « YopD » (fr `#yopd`, en `#yopd-en`)
-qui liste ses signaux. DÉCISION : YopD reste dans le MÊME projet PostHog que Yop2D (on le trie avec le filtre `app = YopD`). Ajouts faits dans YopD
+qui liste ses signaux. AVIS DONNÉ à l'utilisateur (pas de refus) : YopD reste dans le MÊME projet PostHog que Yop2D (on le trie avec le filtre `app = YopD`). Ajouts faits dans YopD
 (`StatsPlusYop.inl` du dépôt yopd, dans l'APK qui suit l'essai 254) : nom de l'exemple / projet en ligne / module, signal `tool_opened` (quel outil), modèle de
 l'appareil, langue choisie dans YopD. NOUVEAU SIGNAL dans YopD = le dire dans cette section (fr et en).
 
