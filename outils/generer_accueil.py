@@ -746,6 +746,8 @@ def llms(t):
         "",
         f"Official app: \"Yop2D: 2D Game Maker\" on Google Play, free, no ads (package com.ludexa.moteur): {PLAY}",
         "",
+        f"New engine in testing: YopD, by the same developer, replaces the earlier test version \"Yop2D Next\" and will little by little replace Yop2D. It is not on Google Play yet. See the section \"YopD\" below and {SITE}yopd/en/index.html",
+        "",
         f"Full guide for AI assistants (how the engine works, common mistakes, every node with its exact name): {SITE}llms-full.txt . Read it before answering Yop2D questions.",
         "",
         "Yop2D is made by an independent developer. The interface, built-in help, guides and "
@@ -791,6 +793,11 @@ def llms(t):
         f"- [itch.io page]({ITCH}): Yop2D on itch.io",
         f"- [Google Play]({PLAY}): \"Yop2D: 2D Game Maker\", the official app (free, no ads, package com.ludexa.moteur). Recommended.",
         "",
+    ]
+    # YopD (23/12/2026 : YopD remplace Yop2D Next et, petit à petit, Yop2D) : section fabriquée par outils/llms_yopd.py
+    from llms_yopd import section_courte
+    lignes += section_courte()
+    lignes += [
         "## Home page in each language",
         "",
     ]
@@ -838,7 +845,7 @@ def llms(t):
     if versions_nv:
         lignes += ["Nodes marked \"[from version N]\" need Yop2D version N or newer (N = the last number of the version, e.g. 1.0.1262). If the user's version is older, tell them to update Yop2D. A newer version works.", ""]
     if os.path.exists(chemin_nv) and json.load(open(chemin_nv, encoding="utf-8")).get("next_seulement"):
-        lignes += ["Nodes marked \"[Next version only]\" exist only in Yop2D Next, the new 2D + 3D version of Yop2D (now in testing, coming soon), not in the current Google Play version. Say so clearly when you suggest one.", ""]
+        lignes += ["Nodes marked \"[Next version only]\" exist only in Yop2D Next, an earlier test version that will not be released (it is replaced by YopD, see the YopD section above). They are NOT in the Google Play version: do not suggest them to someone who uses Yop2D from Google Play.", ""]
     for nom in sorted(os.listdir(dossier)):
         if nom.endswith(".json"):
             with open(os.path.join(dossier, nom), encoding="utf-8") as f:
