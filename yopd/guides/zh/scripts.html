@@ -204,6 +204,13 @@ return "soigne"</code></pre>
 <p>脚本也可以给绿色节点<strong>返回一个值</strong>。放置绿色节点<strong>脚本的值</strong>，选择脚本：它的值就是脚本用 <code>return</code> 返回的内容。</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
+<p class="tip attention">⚠️ 每次需要绿色节点的值时，它都会<strong>从头重新读一遍脚本</strong>，一次读完：这里不会调用 <code>update</code>，<code>local</code> 变量也会重新从零开始。它也看不到用 运行脚本 运行的脚本里的变量：每次运行都有自己的变量。要把 <code>update</code> 里算出的值交给节点，请把它存进游戏变量或场景变量（在 变量 窗口里创建）：节点可以直接读取。</p>
+<pre><code>local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end</code></pre>
 <h2 id="erreurs">10. 出问题的时候</h2>
 <div class="method"><ul><li>写错了也不会弄坏游戏：横幅会告诉你是<strong>哪个脚本</strong>、<strong>哪一行</strong>以及原因，然后游戏继续。</li><li>停不下来的脚本会被 YopD 自动停止。</li><li><code>print(n)</code> 会在游戏运行时，把一个值写到变量窗口的日志里：方便弄清楚发生了什么。</li><li>脚本不能碰文件，也不能碰手机：它只能控制游戏。</li></ul></div>
 <h2 id="exemple">11. 一个完整的示例</h2>

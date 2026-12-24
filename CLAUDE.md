@@ -208,6 +208,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   22/12/2026 (soir) : 56 projets : + « Essai des scripts 4 » (essai_scripts4, essai_min 219 : cases à menu, doigt sur un objet) et « Essai des
   scripts 5 » (essai_scripts5, essai_min 220 : 4 cases, on_tap), vignettes -hd et textes dans les 9 langues (traduits par Claude, PAS RELUS).
   Ce sont les zips `exemples_en_ligne/essai_scripts-4.zip` et `-5.zip` du dépôt yopd, renommés `<id>-1.zip`. « Essai des scripts » (essai_scripts-3) reste.
+  24/12/2026 : guide « scripts », section 9 : avertissement + exemple `partager` de codes.py (13 langues ; 11 traduites par Claude, PAS RELUES) après une question de testeur : le nœud vert « Valeur d'un script » relit le script depuis le début à chaque lecture (pas d'`update`, `local` remis à zéro, variables séparées de celles d'un script lancé) ; pour passer une valeur aux nœuds : l'écrire dans une variable du jeu / de la scène. PIÈGE : la branche par défaut du dépôt yopd n'a pas les noms du guide « prefab » : lancer `generer_yopd.py` SANS clone (noms.json) et annuler les `recherche.html` qui changent.
   OÙ ON EN EST (scripts Lua de YopD) : essais 219 et 220 validés sur tablette, guides et projets d'essai faits ; rien en attente.
   22/12/2026 (suite) : yopd/projets.json : nom / theme / description des 54 projets dans les 9 LANGUES de YopD (+ es, de, it, id, tr ; traduits
   par Claude, PAS RELUS ; noms de nœuds = ceux de bin/Data/Yop/langues/<langue>.json de YopD ; avant, ces langues voyaient l'anglais). RÈGLE :

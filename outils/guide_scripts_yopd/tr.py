@@ -79,6 +79,8 @@ BLOCS = [
  ]),
  ('p', "Betik, yeşil bir düğüme **değer de verebilir**. Yeşil **{N:Valeur d'un script}** düğümünü yerleştirin ve betiği seçin: değeri, betiğin `return` ile döndürdüğü şeydir."),
  ('code', 'vert'),
+ ('att', "Yeşil düğüm, değeri her istendiğinde betiği **baştan yeniden okur**, tek seferde: orada `update` çağrılmaz ve `local` değişkenler yeniden sıfırdan başlar. {N:Lancer un script} ile başlatılan bir betiğin değişkenlerini de görmez: her çalıştırmanın kendi değişkenleri vardır. `update` içinde hesaplanan bir değeri düğümlere vermek için onu bir oyun ya da sahne değişkenine yazın ({N:Variables} penceresinde oluşturulmuş): düğümler onu doğrudan okur."),
+ ('code', 'partager'),
 
  ('h2', "10. Çalışmadığında", 'erreurs'),
  ('ul', [

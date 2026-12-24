@@ -79,6 +79,8 @@ BLOCS = [
  ]),
  ('p', "Um script também pode **devolver um valor** a um nó verde. Coloque o nó verde **{N:Valeur d'un script}**, escolha o script: o seu valor é o que o script devolve com `return`."),
  ('code', 'vert'),
+ ('att', "O nó verde **volta a ler o script desde o início** cada vez que lhe pedem o valor, de uma só vez: aí `update` não é chamada e as variáveis `local` recomeçam do zero. Também não vê as variáveis de um script lançado por {N:Lancer un script}: cada lançamento tem as suas. Para dar aos nós um valor calculado em `update`, guarde-o numa variável do jogo ou da cena (criada na janela {N:Variables}): os nós leem-na diretamente."),
+ ('code', 'partager'),
 
  ('h2', "10. Quando não funciona", 'erreurs'),
  ('ul', [

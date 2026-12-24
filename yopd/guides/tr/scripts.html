@@ -204,6 +204,13 @@ return "soigne"</code></pre>
 <p>Betik, yeşil bir düğüme <strong>değer de verebilir</strong>. Yeşil <strong>Betik değeri</strong> düğümünü yerleştirin ve betiği seçin: değeri, betiğin <code>return</code> ile döndürdüğü şeydir.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
+<p class="tip attention">⚠️ Yeşil düğüm, değeri her istendiğinde betiği <strong>baştan yeniden okur</strong>, tek seferde: orada <code>update</code> çağrılmaz ve <code>local</code> değişkenler yeniden sıfırdan başlar. Betik çalıştır ile başlatılan bir betiğin değişkenlerini de görmez: her çalıştırmanın kendi değişkenleri vardır. <code>update</code> içinde hesaplanan bir değeri düğümlere vermek için onu bir oyun ya da sahne değişkenine yazın (Değişkenler penceresinde oluşturulmuş): düğümler onu doğrudan okur.</p>
+<pre><code>local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end</code></pre>
 <h2 id="erreurs">10. Çalışmadığında</h2>
 <div class="method"><ul><li>Bir yazım hatası oyunu asla bozmaz: bir şerit <strong>hangi betikte</strong>, <strong>hangi satırda</strong> ve neden hata olduğunu söyler, sonra oyun devam eder.</li><li>Hiç bitmeyen bir betiği YopD kendisi durdurur.</li><li><code>print(n)</code> oyun sırasında Değişkenler penceresinin günlüğüne bir değer yazar: neler olduğunu anlamak için kullanışlıdır.</li><li>Bir betik dosyalara ya da telefona dokunamaz: yalnızca oyunu yönetir.</li></ul></div>
 <h2 id="exemple">11. Eksiksiz bir örnek</h2>

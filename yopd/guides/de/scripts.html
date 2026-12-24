@@ -204,6 +204,13 @@ return "soigne"</code></pre>
 <p>Ein Skript kann auch einem grünen Knoten <strong>einen Wert liefern</strong>. Platziere den grünen Knoten <strong>Wert eines Skripts</strong> und wähle das Skript: Sein Wert ist das, was das Skript mit <code>return</code> zurückgibt.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
+<p class="tip attention">⚠️ Der grüne Knoten <strong>liest das Skript jedes Mal von vorn</strong>, wenn sein Wert gebraucht wird, in einem Zug: <code>update</code> wird dabei nicht aufgerufen, und die <code>local</code>-Variablen beginnen wieder bei null. Er sieht auch nicht die Variablen eines Skripts, das mit Skript starten gestartet wurde: Jeder Start hat seine eigenen. Um den Knoten einen in <code>update</code> berechneten Wert zu geben, lege ihn in einer Spiel- oder Szenenvariable ab (im Fenster Variablen angelegt): Die Knoten lesen sie direkt.</p>
+<pre><code>local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end</code></pre>
 <h2 id="erreurs">10. Wenn es nicht klappt</h2>
 <div class="method"><ul><li>Ein Tippfehler macht das Spiel nie kaputt: Ein Hinweis sagt, <strong>welches Skript</strong>, <strong>welche Zeile</strong> und warum, dann läuft das Spiel weiter.</li><li>Ein Skript, das endlos läuft, stoppt YopD von selbst.</li><li><code>print(n)</code> schreibt während des Spiels einen Wert ins Protokoll des Fensters Variablen: praktisch, um zu verstehen, was passiert.</li><li>Ein Skript kommt nicht an die Dateien oder das Handy heran: Es steuert nur das Spiel.</li></ul></div>
 <h2 id="exemple">11. Ein vollständiges Beispiel</h2>

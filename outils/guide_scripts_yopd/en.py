@@ -79,6 +79,8 @@ BLOCS = [
  ]),
  ('p', "A script can also **give a value** to a green node. Place the green node **{N:Valeur d'un script}**, pick the script: its value is what the script returns with `return`."),
  ('code', 'vert'),
+ ('att', "The green node **reads the script again from the top** each time its value is asked for, in one go: `update` is not called there and `local` variables start again from zero. It does not see the variables of a script started by {N:Lancer un script} either: each run has its own. To give nodes a value worked out in `update`, store it in a game or scene variable (created in the {N:Variables} window): nodes read it directly."),
+ ('code', 'partager'),
 
  ('h2', "10. When it does not work", 'erreurs'),
  ('ul', [
