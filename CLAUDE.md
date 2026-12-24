@@ -297,7 +297,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   de la fenêtre, contrôlés dans le code (essai 254). 7 captures de l'utilisateur EN ANGLAIS `yopd/guides/img/scene_1..7.jpg` (2, 6 et 7 = scène 3D). Idée `reglages_scene`
   (thème Effets) dans « Je veux faire… » + 4 idées reliées. Sitemap : 13 pages. La capture de l'onglet Ambiance en 2D n'est pas montrée : un titre y est caché
   (défaut A29 d'URGENCES.md du dépôt yopd : la fenêtre ne s'agrandit pas) ; REFAIRE LES CAPTURES quand A29 sera corrigé.
-  RESTE À FAIRE : une aide « Les réglages d'un objet » (Inspecteur), Projet → Écran du jeu, roue ⚙ de YopD : captures à demander.
+  24/12/2026 : aide « L'écran d'accueil » (`accueil`, `outils/guide_accueil_yopd/`, 1re du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) :
+  Mes projets, Nouveau projet, Exemples, Modules, roue ⚙, contrôlés dans le code de l'essai 255. 5 captures de l'utilisateur EN ANGLAIS `yopd/guides/img/accueil_1..5.jpg`. Idée `accueil`
+  dans « Je veux faire… ». Sitemap : 13 pages. Aide « langue » : `langue_2.jpg` montre maintenant les 13 langues. Défauts vus : A30 d'URGENCES.md du dépôt yopd.
+  RESTE À FAIRE : une aide « Les réglages d'un objet » (Inspecteur) et Projet → Écran du jeu : captures à demander.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

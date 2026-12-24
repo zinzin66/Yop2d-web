@@ -454,6 +454,9 @@ I('noeud-script', 'logique', '🧬', {
     'fr': ("Créer son propre nœud", "créer inventer nouveau nœud personnalisé propre fabriquer"),
     'en': ("Create your own node", "create make new custom node own")},
   noeuds=['Nœud de script', 'Nœud de script (sorties)', 'Lancer mon nœud'], guides=['noeud-script', 'scripts#noeud'], projets=['essai_scripts5'])
+I('accueil', 'logique', '🏠', {
+    'fr': ("Se repérer sur l'écran d'accueil (projets, exemples, modules)", "accueil démarrage premier écran projet projets créer nouveau ouvrir renommer dupliquer supprimer copie sauvegarde récupérer version exemple module installer importer zip paramètres"),
+    'en': ("Find your way on the home screen (projects, examples, modules)", "home start first screen project projects create new open rename duplicate delete backup restore version example module install import zip settings")}, guides=['accueil'])
 I('langue', 'logique', '🌍', {
     'fr': ("Changer la langue de YopD", "langue traduire traduction français anglais espagnol"),
     'en': ("Change the language of YopD", "language translate translation english french spanish")}, guides=['langue'])
