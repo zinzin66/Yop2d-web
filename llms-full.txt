@@ -3936,6 +3936,15 @@ A script can also **give a value** to a green node. Place the green node **Scrip
 -- input: n = 4
 return n * 2
 ```
+Warning: The green node **reads the script again from the top** each time its value is asked for, in one go: `update` is not called there and `local` variables start again from zero. It does not see the variables of a script started by Run a script either: each run has its own. To give nodes a value worked out in `update`, store it in a game or scene variable (created in the Variables window): nodes read it directly.
+```lua
+local force = 0
+
+function update(dt)
+    force = joystick_x * 10
+    puissance = force
+end
+```
 
 #### 10. When it does not work
 
@@ -4829,6 +4838,108 @@ Warning: Copies **already placed** do not change. Delete them and place the pref
 #### Going further
 
 Bring your character to life with the Animation tool (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html), or polish its name with the Text window (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/texte.html).
+
+### YopD help: An object's behaviour in YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html)
+
+In YopD, an object's behaviour makes it walk, jump, fall or patrol without a single node. The 8 ways of moving and all their settings, with screenshots.
+ℹ️ For YopD, from test build 254. The screenshots are in English.
+
+
+#### What it is for
+
+The **behaviour** says how an object moves during the game: it blocks, it falls, it runs and jumps, it goes on patrol... You pick from a list, set a few numbers, and it works **without a single node**.
+Nodes then take care of the rest: counting coins, losing a life, opening a door.
+
+#### 1. Open the window
+
+1. Tap your object in the scene. The **Settings** window opens on the right.
+2. Scroll down to the **Behaviour** part. The menu shows how the object moves: you can already change it here.
+3. Tap **Settings...** just below: the large **Behaviour** window opens.
+
+#### 2. Read the window
+
+- **Way of moving**: the 8 choices. A short sentence below explains the selected one.
+- **Movement**: speed, jump, distance...
+- **Physics**: weight, bounce, gravity...
+- **It is also...**: extra boxes to tick, for example **A ladder**.
+Tip: The window only shows the settings that matter for the current choice. Nothing to confirm: close it with the cross, then tap **▶  Play** to try.
+
+#### Scenery and solid
+
+**Scenery (pass through)**: the object blocks nothing, you pass in front of it or behind it. The right choice for a background, a cloud, a flower.
+**Solid (does not move)**: the object blocks the others and does not move. The right choice for a floor, a wall, a fixed crate.
+- **Sensor (detects, no collision)**: you go through it, but nodes such as **When they touch** still work. Handy for a coin or a finish line.
+- **One-way (pass from below)**: the character jumps through the platform and lands on it.
+- **A ladder**: a character with **Climbs ladders** can climb it. Prefer **Scenery (pass through)** for a ladder: a solid object blocks the way.
+
+#### Falls
+
+With **Falls (gravity)**, the object falls, rolls, bounces and can be pushed: a ball, a crate, a rock.
+- **Weight (density)**: the larger the number, the harder the object is to push. It does not fall faster.
+- **Bounce (0 to 1)**: 0 = no bounce. For a ball, try `0.8`.
+- **Friction (0 = ice)**: 0 = it slides like on ice.
+- **Gravity (0 = floats)**: 1 = normal, 2 = stronger, 0 = it floats, a negative number = it rises.
+- **Damping** and **Spin damping**: the larger the number, the sooner the object slows down, or stops spinning.
+- **Does not rotate**: the object stays upright, it does not tip over.
+- **Very fast object (bullet)**: tick it if an object thrown very hard goes through walls.
+
+#### Platformer character
+
+With **Platformer character**, your hero walks, jumps and climbs. The player's buttons appear on the screen by themselves during the game.
+- **Controls**: **Buttons** (the < and > keys), **Joystick**, **Tilt** (by tilting the device) or **None** (your nodes take care of it).
+- **Speed (m/s)**: 4 = it moves 4 metres per second.
+- **Jump height (m)**: the larger the number, the higher it jumps.
+- **Jumps in a row**: 2 = double jump.
+- **Climbs ladders**: it climbs the objects on which you ticked **A ladder**, with the joystick pushed up or by holding the jump button.
+- **The image turns around**: the image faces the way it is going. Draw it facing right.
+Tip: A short press makes a small jump, a long press makes a big one.
+Warning: The floor must be set to **Solid (does not move)**. Otherwise the character goes through it and falls.
+
+#### Top-down character
+
+With **Top-down character**, the character goes in every direction and does not fall: an adventure game, a maze, a spaceship.
+- **Controls**: **Joystick**, **Tilt** or **None**.
+- **Directions**: you can forbid diagonals with **4 directions**, or keep only left and right, or up and down.
+
+#### Patrol
+
+With **Patrol**, the object goes back and forth by itself and turns around at a wall: an enemy, a guard.
+- **Starts towards**: the side it goes to first. Upwards or downwards, it flies.
+- **Distance (m)**: how far it goes, from the place where you put it.
+- **Pause at the end (s)**: how long it waits before going back.
+- **Turns around at an edge**: it does not fall off its platform.
+- **Chases the hero (m)**: if the hero is closer than this distance, the enemy runs after it. 0 = never.
+Warning: The enemy only chases objects set to **Platformer character**, and only if their **Controls** are not set to **None**.
+
+#### Moving platform
+
+With **Moving platform**, the object goes back and forth and carries the character standing on it. For a lift, set **Starts towards** to **Up**.
+It does not stop at a wall: it always covers its whole distance. Tick **One-way (pass from below)** if the hero must be able to get on it from below.
+
+#### Dragged by finger
+
+With **Dragged by finger**, the player grabs the object and moves it with a finger. When released, it falls. For a puzzle, set **Gravity (0 = floats)** to 0: it stays where it is dropped.
+
+#### In 3D
+
+The window is the same, with fewer settings. **Platformer character** is called **Character (joystick, jump)**, and **Top-down character** does not exist.
+
+#### Change it during the game
+
+The **Change behaviour** node gives an object another way of moving during the game: a solid crate that starts to fall, a guard that stops. Everything goes back to how it was when you stop the game.
+
+#### If it does not work
+
+- **The object falls off the screen**: there is nothing solid below. Set the floor to **Solid (does not move)**.
+- **The object goes through the floor**: check whether **Sensor (detects, no collision)** is ticked, on the object or on the floor, and untick it.
+- **The character does not move**: check **Controls**, it may be set to **None**, and make sure the speed is not 0.
+- **The enemy chases no one**: **Chases the hero (m)** is 0, or the hero is not set to **Platformer character**.
+- **The character does not climb the ladder**: two boxes are needed, **Climbs ladders** on the character and **A ladder** on the ladder.
+
+#### Going further
+
+Make your hero's legs move with the Animation tool (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation.html), or store your finished enemy in a prefab (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prefab.html) to place it ten times.
 
 ### YopD online projects
 

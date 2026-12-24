@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il comportamento di un oggetto in YopD | YopD</title>
+<meta name="description" content="In YopD, il comportamento di un oggetto lo fa camminare, saltare, cadere o pattugliare senza nessun nodo. Gli 8 modi di muoversi e tutte le loro impostazioni, con schermate.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<meta property="og:title" content="Il comportamento di un oggetto in YopD | YopD">
+<meta property="og:description" content="In YopD, il comportamento di un oggetto lo fa camminare, saltare, cadere o pattugliare senza nessun nodo. Gli 8 modi di muoversi e tutte le loro impostazioni, con schermate.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/comportement.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/comportement.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../it/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Aiuto ▾</summary><div class="liste">
+<a href="scripts.html">Gli script in YopD</a>
+<a href="noeud-script.html">Creare un nodo con uno script</a>
+<a href="novel.html">La modalità Novel</a>
+<a href="portrait.html">Ritratto animato</a>
+<a href="musique.html">Musica</a>
+<a href="langue.html">Scegliere la lingua</a>
+<a href="particules.html">Effetti di particelle</a>
+<a href="animation.html">Animazione</a>
+<a href="texte.html">Testo</a>
+<a href="titres.html">Titoli</a>
+<a href="retouche.html">Ritocco</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html" class="ici" aria-current="page">Comportamento</a>
+</div></details>
+<a class="chercher" href="../../it/recherche.html">🔍 Cerca</a>
+<a class="retour" href="../../../it/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Il comportamento di un oggetto in YopD</h1>
+<p>Guida · con schermate</p>
+<p class="langues" dir="ltr"><a href="../comportement.html" hreflang="fr">Français</a> · <a href="../en/comportement.html" hreflang="en">English</a> · <a href="../es/comportement.html" hreflang="es">Español</a> · <a href="../de/comportement.html" hreflang="de">Deutsch</a> · <strong>Italiano</strong> · <a href="../pt/comportement.html" hreflang="pt">Português</a> · <a href="../ru/comportement.html" hreflang="ru">Русский</a> · <a href="../id/comportement.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/comportement.html" hreflang="tr">Türkçe</a> · <a href="../zh/comportement.html" hreflang="zh">中文</a> · <a href="../ja/comportement.html" hreflang="ja">日本語</a> · <a href="../ar/comportement.html" hreflang="ar">العربية</a> · <a href="../fa/comportement.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Per YopD, a partire dalla versione di prova 254. Le schermate sono in inglese.</p>
+<h2 id="but">A cosa serve</h2>
+<p>Il <strong>comportamento</strong> dice come si muove un oggetto durante il gioco: blocca, cade, corre e salta, fa la ronda... Scegli da una lista, regoli qualche numero, e funziona <strong>senza nessun nodo</strong>.</p>
+<p>I nodi servono poi per il resto: contare le monete, perdere una vita, aprire una porta.</p>
+<h2 id="ouvrir">1. Aprire la finestra</h2>
+<div class="method"><ol><li>Tocca il tuo oggetto nella scena. A destra si apre la finestra <strong>Impostazioni</strong>.</li><li>Scendi fino alla parte <strong>Comportamento</strong>. Il menu mostra come si muove l'oggetto: puoi già cambiarlo qui.</li><li>Tocca <strong>Impostazioni...</strong> subito sotto: si apre la grande finestra <strong>Comportamento</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/comportement_1.jpg" alt="L&#x27;oggetto «pantin 1» è selezionato. A destra, la parte Comportamento e il suo pulsante Impostazioni..." loading="lazy"><figcaption>L'oggetto «pantin 1» è selezionato. A destra, la parte Comportamento e il suo pulsante Impostazioni...</figcaption></figure>
+<h2 id="fenetre">2. Leggere la finestra</h2>
+<div class="method"><ul><li><strong>Modo di muoversi</strong>: le 8 scelte. Una breve frase sotto spiega quella selezionata.</li><li><strong>Movimento</strong>: la velocità, il salto, la distanza...</li><li><strong>Fisica</strong>: il peso, il rimbalzo, la gravità...</li><li><strong>È anche...</strong>: altre caselle da spuntare, per esempio <strong>Una scala</strong>.</li></ul></div>
+<p class="tip">💡 La finestra mostra solo le impostazioni utili alla scelta attuale. Non c'è nulla da confermare: chiudi con la croce, poi tocca <strong>▶  Gioca</strong> per provare.</p>
+<h2 id="decor">Scenario e solido</h2>
+<p><strong>Scenario (attraversabile)</strong>: l'oggetto non blocca nulla, si passa davanti o dietro. È la scelta giusta per uno sfondo, una nuvola, un fiore.</p>
+<p><strong>Solido (non si muove)</strong>: l'oggetto blocca gli altri e non si muove. È la scelta giusta per un pavimento, un muro, una cassa fissa.</p>
+<figure class="capture"><img src="../img/comportement_2.jpg" alt="Il modo Solido (non si muove) e le sue tre caselle" loading="lazy"><figcaption>Il modo Solido (non si muove) e le sue tre caselle</figcaption></figure>
+<div class="method"><ul><li><strong>Sensore (rileva, senza urto)</strong>: ci si passa attraverso, ma i nodi come <strong>Quando si toccano</strong> funzionano lo stesso. Comodo per una moneta o un traguardo.</li><li><strong>Attraversabile da sotto</strong>: il personaggio salta attraverso la piattaforma e ci si posa sopra.</li><li><strong>Una scala</strong>: un personaggio che ha <strong>Sale le scale</strong> può salirci. Per una scala scegli piuttosto <strong>Scenario (attraversabile)</strong>: un oggetto solido sbarra la strada.</li></ul></div>
+<h2 id="tombe">Cade</h2>
+<p>Con <strong>Cade (gravità)</strong>, l'oggetto cade, rotola, rimbalza e si può spingere: un pallone, una cassa, una roccia.</p>
+<figure class="capture"><img src="../img/comportement_3.jpg" alt="Il modo Cade (gravità): tutto si regola nella colonna Fisica" loading="lazy"><figcaption>Il modo Cade (gravità): tutto si regola nella colonna Fisica</figcaption></figure>
+<div class="method"><ul><li><strong>Peso (densità)</strong>: più il numero è grande, più l'oggetto è difficile da spingere. Non cade più in fretta.</li><li><strong>Rimbalzo (da 0 a 1)</strong>: 0 = nessun rimbalzo. Per un pallone, prova <code>0.8</code>.</li><li><strong>Attrito (0 = ghiaccio)</strong>: 0 = scivola come sul ghiaccio.</li><li><strong>Gravità (0 = galleggia)</strong>: 1 = normale, 2 = più forte, 0 = galleggia, un numero negativo = sale.</li><li><strong>Freno</strong> e <strong>Freno di rotazione</strong>: più il numero è grande, prima l'oggetto rallenta o smette di girare.</li><li><strong>Non ruota</strong>: l'oggetto resta dritto, non si ribalta.</li><li><strong>Oggetto molto veloce (proiettile)</strong>: da spuntare se un oggetto lanciato molto forte attraversa i muri.</li></ul></div>
+<h2 id="plateforme">Personaggio da piattaforme</h2>
+<p>Con <strong>Personaggio da piattaforme</strong>, il tuo eroe cammina, salta e si arrampica. I pulsanti del giocatore compaiono da soli sullo schermo durante il gioco.</p>
+<figure class="capture"><img src="../img/comportement_4.jpg" alt="Il modo Personaggio da piattaforme e le sue impostazioni di salto" loading="lazy"><figcaption>Il modo Personaggio da piattaforme e le sue impostazioni di salto</figcaption></figure>
+<div class="method"><ul><li><strong>Comandi</strong>: <strong>Pulsanti</strong> (i tasti &lt; e &gt;), <strong>Joystick</strong>, <strong>Inclina</strong> (inclinando il dispositivo) o <strong>Nessuna</strong> (se ne occupano i tuoi nodi).</li><li><strong>Velocità (m/s)</strong>: 4 = avanza di 4 metri al secondo.</li><li><strong>Altezza del salto (m)</strong>: più il numero è grande, più salta in alto.</li><li><strong>Salti di fila</strong>: 2 = doppio salto.</li><li><strong>Sale le scale</strong>: sale sugli oggetti dove hai spuntato <strong>Una scala</strong>, con il joystick verso l'alto o tenendo premuto il pulsante di salto.</li><li><strong>L'immagine si gira</strong>: l'immagine guarda dalla parte in cui va. Disegnala rivolta a destra.</li></ul></div>
+<p class="tip">💡 Una pressione breve fa un salto piccolo, una lunga fa un salto grande.</p>
+<p class="tip attention">⚠️ Il pavimento deve essere impostato su <strong>Solido (non si muove)</strong>. Altrimenti il personaggio lo attraversa e cade.</p>
+<h2 id="dessus">Personaggio visto dall'alto</h2>
+<p>Con <strong>Personaggio visto dall'alto</strong>, il personaggio va in tutte le direzioni e non cade: un gioco d'avventura, un labirinto, un'astronave.</p>
+<figure class="capture"><img src="../img/comportement_5.jpg" alt="Il modo Personaggio visto dall&#x27;alto: il joystick è già scelto" loading="lazy"><figcaption>Il modo Personaggio visto dall'alto: il joystick è già scelto</figcaption></figure>
+<div class="method"><ul><li><strong>Comandi</strong>: <strong>Joystick</strong>, <strong>Inclina</strong> o <strong>Nessuna</strong>.</li><li><strong>Direzioni</strong>: puoi vietare le diagonali con <strong>4 direzioni</strong>, oppure lasciare solo sinistra e destra, o su e giù.</li></ul></div>
+<h2 id="patrouille">Pattuglia</h2>
+<p>Con <strong>Pattuglia</strong>, l'oggetto va avanti e indietro da solo e si gira contro un muro: un nemico, una guardia.</p>
+<figure class="capture"><img src="../img/comportement_6.jpg" alt="Il modo Pattuglia e la sua impostazione Insegue l&#x27;eroe (m)" loading="lazy"><figcaption>Il modo Pattuglia e la sua impostazione Insegue l'eroe (m)</figcaption></figure>
+<div class="method"><ul><li><strong>Parte verso</strong>: il lato verso cui parte per primo. Verso l'alto o il basso, vola.</li><li><strong>Distanza (m)</strong>: fin dove va, a partire da dove l'hai messo.</li><li><strong>Pausa alla fine (s)</strong>: quanto aspetta prima di ripartire.</li><li><strong>Si gira sul bordo del vuoto</strong>: non cade dalla sua piattaforma.</li><li><strong>Insegue l'eroe (m)</strong>: se l'eroe è più vicino di questa distanza, il nemico gli corre dietro. 0 = mai.</li></ul></div>
+<p class="tip attention">⚠️ Il nemico insegue solo gli oggetti impostati su <strong>Personaggio da piattaforme</strong>, e solo se i loro <strong>Comandi</strong> non sono su <strong>Nessuna</strong>.</p>
+<h2 id="mobile">Piattaforma mobile</h2>
+<p>Con <strong>Piattaforma mobile</strong>, l'oggetto va avanti e indietro e porta il personaggio che ci sta sopra. Per un ascensore, imposta <strong>Parte verso</strong> su <strong>Alto</strong>.</p>
+<figure class="capture"><img src="../img/comportement_7.jpg" alt="Il modo Piattaforma mobile: velocità, direzione, distanza e pausa" loading="lazy"><figcaption>Il modo Piattaforma mobile: velocità, direzione, distanza e pausa</figcaption></figure>
+<p>Non si ferma contro un muro: fa sempre tutta la sua distanza. Spunta <strong>Attraversabile da sotto</strong> se l'eroe deve poterci salire da sotto.</p>
+<h2 id="glisse">Trascinato con il dito</h2>
+<p>Con <strong>Trascinato col dito</strong>, il giocatore prende l'oggetto e lo sposta con il dito. Quando lo lascia, cade. Per un puzzle, metti <strong>Gravità (0 = galleggia)</strong> a 0: resta dove lo si lascia.</p>
+<h2 id="3d">In 3D</h2>
+<p>La finestra è la stessa, con meno impostazioni. <strong>Personaggio da piattaforme</strong> si chiama <strong>Personaggio (joystick, salto)</strong>, e <strong>Personaggio visto dall'alto</strong> non esiste.</p>
+<h2 id="jeu">Cambiarlo durante il gioco</h2>
+<p>Il nodo <strong>Cambia il comportamento</strong> dà a un oggetto un altro modo di muoversi durante la partita: una cassa solida che comincia a cadere, una guardia che si ferma. Tutto torna come prima quando fermi il gioco.</p>
+<h2 id="souci">Se non funziona</h2>
+<div class="method"><ul><li><strong>L'oggetto cade fuori dallo schermo</strong>: sotto non c'è nulla di solido. Imposta il pavimento su <strong>Solido (non si muove)</strong>.</li><li><strong>L'oggetto attraversa il pavimento</strong>: guarda se <strong>Sensore (rileva, senza urto)</strong> è spuntato, su di lui o sul pavimento, e togli la spunta.</li><li><strong>Il personaggio non si muove</strong>: guarda <strong>Comandi</strong>, forse è su <strong>Nessuna</strong>, e controlla che la velocità non sia 0.</li><li><strong>Il nemico non insegue nessuno</strong>: <strong>Insegue l'eroe (m)</strong> è a 0, oppure l'eroe non è impostato su <strong>Personaggio da piattaforme</strong>.</li><li><strong>Il personaggio non sale sulla scala</strong>: servono due caselle, <strong>Sale le scale</strong> su di lui e <strong>Una scala</strong> sulla scala.</li></ul></div>
+<h2 id="plus">Per andare oltre</h2>
+<p>Fai muovere le gambe del tuo eroe con <a href="animation.html">lo strumento Animazione</a>, o conserva il tuo nemico già pronto in <a href="prefab.html">un prefab</a> per metterlo dieci volte.</p>
+</main>
+<footer>YopD · Comportamento</footer>
+</body>
+</html>

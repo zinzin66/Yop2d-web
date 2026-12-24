@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD のオブジェクトの動き方 | YopD</title>
+<meta name="description" content="YopD では、オブジェクトの動き方を選ぶだけで、ノードなしで歩く、跳ぶ、落ちる、見回るができます。8 種類の動き方とすべての設定を、画像付きで説明します。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<meta property="og:title" content="YopD のオブジェクトの動き方 | YopD">
+<meta property="og:description" content="YopD では、オブジェクトの動き方を選ぶだけで、ノードなしで歩く、跳ぶ、落ちる、見回るができます。8 種類の動き方とすべての設定を、画像付きで説明します。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/comportement.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/comportement.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/comportement.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/comportement.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/comportement.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/comportement.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/comportement.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/comportement.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/comportement.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/comportement.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/comportement.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/comportement.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="musique.html">音楽</a>
+<a href="langue.html">言語を選ぶ</a>
+<a href="particules.html">パーティクル効果</a>
+<a href="animation.html">アニメーション</a>
+<a href="texte.html">テキスト</a>
+<a href="titres.html">タイトル</a>
+<a href="retouche.html">レタッチ</a>
+<a href="prefab.html">Prefab</a>
+<a href="comportement.html" class="ici" aria-current="page">動き方</a>
+</div></details>
+<a class="chercher" href="../../ja/recherche.html">🔍 さがす</a>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD のオブジェクトの動き方</h1>
+<p>ガイド · スクリーンショット付き</p>
+<p class="langues" dir="ltr"><a href="../comportement.html" hreflang="fr">Français</a> · <a href="../en/comportement.html" hreflang="en">English</a> · <a href="../es/comportement.html" hreflang="es">Español</a> · <a href="../de/comportement.html" hreflang="de">Deutsch</a> · <a href="../it/comportement.html" hreflang="it">Italiano</a> · <a href="../pt/comportement.html" hreflang="pt">Português</a> · <a href="../ru/comportement.html" hreflang="ru">Русский</a> · <a href="../id/comportement.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/comportement.html" hreflang="tr">Türkçe</a> · <a href="../zh/comportement.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/comportement.html" hreflang="ar">العربية</a> · <a href="../fa/comportement.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。</p>
+<h2 id="but">何に使うの？</h2>
+<p><strong>動き方</strong>は、ゲーム中にオブジェクトがどう動くかを決めます。道をふさぐ、落ちる、走って跳ぶ、見回る……。リストから選んで数字をいくつか決めれば、<strong>ノードなしで</strong>動きます。</p>
+<p>ノードはそのほかのことに使います。コインを数える、ライフを減らす、ドアを開けるなどです。</p>
+<h2 id="ouvrir">1. ウィンドウを開く</h2>
+<div class="method"><ol><li>シーンのオブジェクトをタッチします。右に <strong>設定</strong> ウィンドウが開きます。</li><li><strong>動作</strong> の部分まで下にスクロールします。メニューに今の動き方が表示され、ここでも変更できます。</li><li>すぐ下の <strong>設定...</strong> をタッチすると、大きな <strong>動作</strong> ウィンドウが開きます。</li></ol></div>
+<figure class="capture"><img src="../img/comportement_1.jpg" alt="オブジェクト「pantin 1」を選んだところ。右に 動作 の部分と 設定... ボタン" loading="lazy"><figcaption>オブジェクト「pantin 1」を選んだところ。右に 動作 の部分と 設定... ボタン</figcaption></figure>
+<h2 id="fenetre">2. ウィンドウの見方</h2>
+<div class="method"><ul><li><strong>動き方</strong>：8 つの選択肢。下の短い文が、選んだものを説明します。</li><li><strong>動き</strong>：速さ、ジャンプ、距離など。</li><li><strong>物理</strong>：重さ、はね返り、重力など。</li><li><strong>さらに...</strong>：追加のチェック項目。たとえば <strong>はしご</strong>。</li></ul></div>
+<p class="tip">💡 今の動き方に必要な設定だけが表示されます。決定ボタンはありません。× で閉じて、<strong>▶  再生</strong> をタッチして試しましょう。</p>
+<h2 id="decor">背景と固いもの</h2>
+<p><strong>背景（通り抜けられる）</strong>：何もふさがず、前や後ろを通れます。背景、雲、花に向いています。</p>
+<p><strong>固い（動かない）</strong>：ほかのオブジェクトをふさぎ、動きません。地面、壁、動かない箱に向いています。</p>
+<figure class="capture"><img src="../img/comportement_2.jpg" alt="固い（動かない） と 3 つのチェック項目" loading="lazy"><figcaption>固い（動かない） と 3 つのチェック項目</figcaption></figure>
+<div class="method"><ul><li><strong>センサー（検知のみ、衝突なし）</strong>：通り抜けられますが、<strong>触れ合ったとき</strong> のようなノードは働きます。コインやゴールラインに便利です。</li><li><strong>下から通り抜けられる</strong>：キャラクターが下から足場を通り抜けて、上に乗れます。</li><li><strong>はしご</strong>：<strong>はしごを登る</strong> がオンのキャラクターが登れます。はしごには <strong>背景（通り抜けられる）</strong> がおすすめです。固いオブジェクトは道をふさぐからです。</li></ul></div>
+<h2 id="tombe">落ちる</h2>
+<p><strong>落ちる（重力）</strong> を選ぶと、落ちる、転がる、はねる、押される動きをします。ボール、箱、岩などです。</p>
+<figure class="capture"><img src="../img/comportement_3.jpg" alt="落ちる（重力）：設定はすべて 物理 の列にあります" loading="lazy"><figcaption>落ちる（重力）：設定はすべて 物理 の列にあります</figcaption></figure>
+<div class="method"><ul><li><strong>重さ（密度）</strong>：数字が大きいほど押しにくくなります。速く落ちるわけではありません。</li><li><strong>はね返り（0～1）</strong>：0 = はねない。ボールなら <code>0.8</code> を試しましょう。</li><li><strong>摩擦（0 = 氷）</strong>：0 = 氷の上のようにすべります。</li><li><strong>重力（0 = 浮く）</strong>：1 = ふつう、2 = 強い、0 = 浮かぶ、マイナス = 上がっていく。</li><li><strong>減速</strong> と <strong>回転の減速</strong>：数字が大きいほど、早く減速し、早く回転が止まります。</li><li><strong>回転しない</strong>：まっすぐ立ったまま、倒れません。</li><li><strong>とても速いオブジェクト（弾）</strong>：とても速く投げたオブジェクトが壁を抜けるときにチェックします。</li></ul></div>
+<h2 id="plateforme">横スクロールのキャラクター</h2>
+<p><strong>横から見たキャラクター</strong> を選ぶと、主人公が歩き、跳び、登ります。プレイヤー用のボタンは、ゲーム中に自動で画面に出ます。</p>
+<figure class="capture"><img src="../img/comportement_4.jpg" alt="横から見たキャラクター とジャンプの設定" loading="lazy"><figcaption>横から見たキャラクター とジャンプの設定</figcaption></figure>
+<div class="method"><ul><li><strong>操作</strong>：<strong>ボタン</strong>（&lt; と &gt; のボタン）、<strong>ジョイスティック</strong>、<strong>傾ける</strong>（本体を傾ける）、<strong>なし</strong>（ノードで動かす）。</li><li><strong>速度 (m/s)</strong>：4 = 1 秒に 4 メートル進みます。</li><li><strong>ジャンプの高さ (m)</strong>：数字が大きいほど高く跳びます。</li><li><strong>連続ジャンプ数</strong>：2 = 二段ジャンプ。</li><li><strong>はしごを登る</strong>：<strong>はしご</strong> をチェックしたオブジェクトを登ります。ジョイスティックを上に倒すか、ジャンプボタンを押し続けます。</li><li><strong>画像を反転</strong>：画像が進む方向を向きます。右向きに描いてください。</li></ul></div>
+<p class="tip">💡 短く押すと小さなジャンプ、長く押すと大きなジャンプになります。</p>
+<p class="tip attention">⚠️ 地面は <strong>固い（動かない）</strong> にしてください。そうしないと、キャラクターが通り抜けて落ちます。</p>
+<h2 id="dessus">見下ろし型のキャラクター</h2>
+<p><strong>上から見たキャラクター</strong> を選ぶと、どの方向にも動け、落ちません。冒険ゲーム、迷路、宇宙船などに。</p>
+<figure class="capture"><img src="../img/comportement_5.jpg" alt="上から見たキャラクター：ジョイスティックが最初から選ばれています" loading="lazy"><figcaption>上から見たキャラクター：ジョイスティックが最初から選ばれています</figcaption></figure>
+<div class="method"><ul><li><strong>操作</strong>：<strong>ジョイスティック</strong>、<strong>傾ける</strong>、<strong>なし</strong>。</li><li><strong>方向</strong>：<strong>4方向</strong> でななめ移動をなくせます。左右だけ、上下だけにもできます。</li></ul></div>
+<h2 id="patrouille">見回り</h2>
+<p><strong>パトロール</strong> を選ぶと、自分で行ったり来たりし、壁で引き返します。敵や見張りに。</p>
+<figure class="capture"><img src="../img/comportement_6.jpg" alt="パトロール と 主人公を追いかける（m） の設定" loading="lazy"><figcaption>パトロール と 主人公を追いかける（m） の設定</figcaption></figure>
+<div class="method"><ul><li><strong>最初の向き</strong>：最初に進む向き。上か下にすると、飛びます。</li><li><strong>距離 (m)</strong>：置いた場所からどこまで進むか。</li><li><strong>端で止まる時間 (s)</strong>：引き返す前に待つ時間。</li><li><strong>がけの端で向きを変える</strong>：足場から落ちません。</li><li><strong>主人公を追いかける（m）</strong>：主人公がこの距離より近づくと、敵が追いかけます。0 = 追いかけません。</li></ul></div>
+<p class="tip attention">⚠️ 敵が追いかけるのは <strong>横から見たキャラクター</strong> のオブジェクトだけです。その <strong>操作</strong> が <strong>なし</strong> のときは追いかけません。</p>
+<h2 id="mobile">動く足場</h2>
+<p><strong>動く足場</strong> を選ぶと、行ったり来たりし、上に乗ったキャラクターを運びます。エレベーターにするには、<strong>最初の向き</strong> を <strong>上</strong> にします。</p>
+<figure class="capture"><img src="../img/comportement_7.jpg" alt="動く足場：速さ、向き、距離、休み時間" loading="lazy"><figcaption>動く足場：速さ、向き、距離、休み時間</figcaption></figure>
+<p>壁では止まらず、いつも決めた距離を全部進みます。主人公が下から乗れるようにするには、<strong>下から通り抜けられる</strong> をチェックします。</p>
+<h2 id="glisse">指で動かす</h2>
+<p><strong>指でドラッグ</strong> を選ぶと、プレイヤーが指でつかんで動かせます。放すと落ちます。パズルなら <strong>重力（0 = 浮く）</strong> を 0 にすると、放した場所にとどまります。</p>
+<h2 id="3d">3D では</h2>
+<p>ウィンドウは同じですが、設定は少なめです。<strong>横から見たキャラクター</strong> は <strong>キャラクター（ジョイスティック、ジャンプ）</strong> という名前になり、<strong>上から見たキャラクター</strong> はありません。</p>
+<h2 id="jeu">ゲーム中に変える</h2>
+<p><strong>動作を変更</strong> ノードを使うと、ゲームの途中で動き方を変えられます。固い箱が落ち始める、見張りが止まる、などです。ゲームを止めると、すべて元に戻ります。</p>
+<h2 id="souci">うまくいかないとき</h2>
+<div class="method"><ul><li><strong>オブジェクトが画面の外へ落ちる</strong>：下に固いものがありません。地面を <strong>固い（動かない）</strong> にします。</li><li><strong>オブジェクトが地面を通り抜ける</strong>：オブジェクトか地面の <strong>センサー（検知のみ、衝突なし）</strong> がチェックされていないか見て、外します。</li><li><strong>キャラクターが動かない</strong>：<strong>操作</strong> が <strong>なし</strong> になっていないか、速さが 0 になっていないか確かめます。</li><li><strong>敵がだれも追いかけない</strong>：<strong>主人公を追いかける（m）</strong> が 0 か、主人公が <strong>横から見たキャラクター</strong> になっていません。</li><li><strong>キャラクターがはしごを登らない</strong>：チェックが 2 つ必要です。キャラクターに <strong>はしごを登る</strong>、はしごに <strong>はしご</strong>。</li></ul></div>
+<h2 id="plus">さらに先へ</h2>
+<p><a href="animation.html">アニメーションツール</a>で主人公の足を動かしたり、設定した敵を <a href="prefab.html">Prefab</a> にして何度も置いたりしましょう。</p>
+</main>
+<footer>YopD · 動き方</footer>
+</body>
+</html>

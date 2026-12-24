@@ -288,6 +288,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   « latest » coché. Lien fixe à donner sur Discord : https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk. JAMAIS dans les Releases de
   zinzin66/yop2d (Yop2D y cherche ses mises à jour). La page demande à GitHub le numéro de l'essai et le total des téléchargements (toutes les
   Releases) ; sans fichier `YopD.apk` publié, le bouton est caché (DEPOT_APK / FICHIER_APK / SCRIPT_APK de generer_yopd.py).
+  24/12/2026 : aide « Le comportement d'un objet » (`comportement`, `outils/guide_comportement_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) :
+  la fenêtre Comportement, les 8 façons de bouger et leurs réglages, contrôlés dans le code (essai 254). 7 captures de l'utilisateur EN ANGLAIS
+  `yopd/guides/img/comportement_1..7.jpg`. Idée `comportement` (thème Objets) dans « Je veux faire… » ; 8 idées reliées à ses sections. Sitemap : 13 pages.
+  PIÈGE : la branche `yopd` du dépôt yopd peut être EN RETARD sur le dernier essai (le générateur s'arrête sur un « Nom de YopD inconnu ») : prendre la
+  branche la plus récente. RESTE À FAIRE : une aide « Les réglages » (Inspecteur, roue ⚙, Projet → Écran du jeu), captures à demander à l'utilisateur.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit
