@@ -8,7 +8,8 @@ llms-full.txt pour les IA (liste_ia(), appelée par llms_yopd.py).
   (refait seulement quand on donne le clone de YopD ; sans clone, le fichier gardé sert).
 - Explications : noeuds_yopd/<langue>.txt, une ligne par nœud. NOUVEAU NŒUD DANS YOPD = lancer avec le clone : le script S'ARRÊTE et dit
   quels nœuds n'ont pas d'explication (ou lesquels n'existent plus). 2D / 3D seulement : noeuds_yopd/modes.txt.
-- NOUVELLE LANGUE = un fichier <langue>.txt, ses textes dans PAGE ci-dessous, 1 page au sitemap. Les autres langues ouvrent la page anglaise.
+- 13 langues : <langue>.txt + page_<langue>.json (les textes de la page ; fr et en sont dans PAGE ci-dessous). NOUVEAU NŒUD = une ligne dans chacun des 13
+  fichiers ; contrôle : python3 outils/noeuds_yopd/verifier.py [langue].
 - Adresses directes : noeuds.html#glisser_point (l'identifiant du code, sans « N_ », en minuscules) ou noeuds.html?q=mots.
 """
 import html, json, os, re, sys
@@ -16,7 +17,7 @@ import html, json, os, re, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 DOSSIER = os.path.join(ICI, 'noeuds_yopd')
-LANGUES_NOEUDS = ['fr', 'en']
+LANGUES_NOEUDS = [l for l in ('fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'id', 'tr', 'zh', 'ja', 'ar', 'fa') if os.path.exists(os.path.join(DOSSIER, l + '.txt'))]
 VALEURS = 99          # le « groupe » des nœuds verts
 ICONES = {0: '⚡', 1: '🏃', 2: '📦', 3: '🔢', 4: '💬', 5: '🎮', 6: '❓', 7: '🎨', 8: '🎥', 9: '🧲', 10: '⏱️', 99: '🟢'}
 BOUCLES = ('N_POUR_ELEMENT', 'N_POUR_LIGNE', 'N_FOIS', 'N_POUR_TAG', 'N_POUR_PROCHE')
@@ -67,6 +68,9 @@ PAGE = {
   reperes=dict(SCENES="the scenes of the project", TABLEAUX="the data tables of the project", FONCTIONS="your \"My nodes\"", POLICES="YopD's font or a font of the project",
                SCRIPTS="the scripts of the project", MUSIQUES="the music files of the project", SONS="{s}, or a sound of the project")),
 }
+PAGE.update({l: json.load(open(os.path.join(DOSSIER, 'page_%s.json' % l), encoding='utf-8')) for l in LANGUES_NOEUDS if l not in PAGE})
+# Ce qui sépare un titre de son explication
+DEUX_POINTS = {'fr': ' : ', 'zh': '：', 'ja': '：'}
 
 
 def lire_textes(langue):
@@ -166,7 +170,6 @@ def nombre(v):
 def reglages(d, langue, N):
     """[(titre du réglage, explication)], dans l'ordre de la carte."""
     p, r = PAGE[langue], []
-    dp = (lambda titre: '%s : ' % titre) if langue == 'fr' else (lambda titre: '%s: ' % titre)
     if d['objets']:
         r.append((p['objet'], p['objet%d' % d['objets']]))
     if d.get('variable') or d['id'] == 'N_V_VARIABLE':
@@ -238,13 +241,13 @@ def faire_page(langue, data, gen):
         for d in sorted((d for d in data['noeuds'] if d['groupe'] == g), key=lambda d: trier(N(d['nom']))):
             badges = [p['d2'] if d['mode'] == '2D' else p['d3']] if d['mode'] else []
             badges += [p['novel']] if d.get('novel') else []
-            lignes = ''.join('<li><b>%s</b>%s</li>' % (html.escape(a), html.escape((' : ' if langue == 'fr' else ': ') + b) if b else '') for a, b in reglages(d, langue, N))
+            lignes = ''.join('<li><b>%s</b>%s</li>' % (html.escape(a), html.escape(DEUX_POINTS.get(langue, ': ') + b) if b else '') for a, b in reglages(d, langue, N))
             liens = []
             if compte[d['nom']]:
                 liens.append('<a href="%s?n=%s">%s</a>' % (gen.relatif(ici, gen.page_recherche(langue)), html.escape(url(N(d['nom']))), html.escape(pluriel(p['exemples'], compte[d['nom']]))))
             for guide, cible in list(aides.get(d['nom'], {}).items())[:2]:
                 adresse, _, point = cible.partition('#')
-                liens.append('<a href="%s%s">%s : %s</a>' % (gen.relatif(ici, gen.page_guide(adresse, langue)), '#' + point if point else '', p['aides'], html.escape(titres[guide])))
+                liens.append('<a href="%s%s">%s%s%s</a>' % (gen.relatif(ici, gen.page_guide(adresse, langue)), '#' + point if point else '', p['aides'], DEUX_POINTS.get(langue, ': '), html.escape(titres[guide])))
             s.append('<article class="noeud %s" id="%s" data-m="%s"><h3>%s%s</h3><p>%s</p>%s%s</article>'
                      % ({'evenement': 'ev', 'condition': 'co', 'valeur': 'va'}.get(d['famille'], 'ac'), ancre(d), html.escape(' '.join(dict.fromkeys(' '.join(mots.get(d['nom'], [])).split()))),
                         html.escape(N(d['nom'])), ''.join(' <span class="badge">%s</span>' % html.escape(b) for b in badges), forme(d['texte'][langue]),
@@ -267,7 +270,7 @@ def url(texte):
 
 def trier(nom):
     import unicodedata
-    return unicodedata.normalize('NFD', nom.lower()).encode('ascii', 'ignore').decode() or nom
+    return re.sub('[\u0300-\u036f]', '', unicodedata.normalize('NFD', nom.lower())).replace('ı', 'i')
 
 
 def titre_recherche(langue):
@@ -310,16 +313,20 @@ STYLE = '''.groupe, #liste { display: flex; flex-direction: column; }
 [hidden] { display: none !important; }'''
 
 JS = r'''const $ = id => document.getElementById(id), q = $('q'), fiches = [...document.querySelectorAll('.noeud')], groupes = [...document.querySelectorAll('.groupe')];
-const norme = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const COLLE = /^(zh|ja)/.test(document.documentElement.lang); // chinois, japonais : pas d'espaces entre les mots
+const LETTRES = { œ: 'oe', ß: 'ss', ı: 'i', ى: 'ي', ی: 'ي', ک: 'ك', ة: 'ه', ـ: '' };
+const norme = s => s.normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u200c-\u200f]/g, '').normalize('NFC').toLowerCase()
+  .replace(/[œßıىیکةـ]/g, c => LETTRES[c]).replace(/[^\p{L}\p{N}\p{M}ー]+/gu, ' ').trim();
 fiches.forEach(f => { f.n = ' ' + norme(f.querySelector('h3').textContent); f.t = f.n + ' ' + norme(f.textContent) + ' '; f.m = f.t + norme(f.dataset.m) + ' '; });
+const AL = document.documentElement.lang === 'ar'; // « القفز » répond aussi à « قفز »
 let groupe = '';
 function filtrer() {
   // le début de chaque mot, « s » final oublié ; d'abord le nom, sinon toute la fiche, sinon les mots proches
-  const mots = norme(q.value).split(' ').filter(m => m.length > 1 || /\d/.test(m)).map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m);
+  const mots = norme(q.value).split(' ').filter(m => m.length > (COLLE ? 0 : 1) || /\d/.test(m)).map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m);
   // (un mot de 3 lettres ou moins doit être entier dans le texte : « vie » ne trouve pas « vient »)
-  const bon = (f, ou) => mots.every(m => f[ou].includes(' ' + m + (ou !== 'n' && m.length < 4 ? ' ' : '')));
+  const bon = (f, ou) => mots.every(m => f[ou].includes(COLLE ? m : ' ' + m + (ou !== 'n' && m.length < 4 ? ' ' : '')) || (AL && f[ou].includes(' ال' + m)));
   let ou = ['n', 't', 'm'].find(o => fiches.some(f => bon(f, o)));
-  if (ou && ou !== 'm' && fiches.filter(f => bon(f, 't')).length < 4) ou = 'm'; // peu de réponses : les mots proches en plus
+  if (ou === 't' || ou === 'n' && fiches.filter(f => bon(f, 't')).length < 4) ou = 'm'; // aucun nom trouvé, ou peu de réponses : les mots proches en plus
   let n = 0;
   fiches.forEach(f => {
     const vu = (!mots.length || (ou && (bon(f, 'n') || bon(f, ou === 'm' ? 'm' : 't')))) && (!groupe || f.closest('.groupe').dataset.g === groupe);
