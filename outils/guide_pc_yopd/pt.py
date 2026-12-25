@@ -25,6 +25,7 @@ BLOCS = [
   "**O botão direito ou o do meio, segurado**: mover a vista da cena.",
   "**A tecla F11**: entrar na tela cheia ou sair dela.",
   "**A tecla Esc**: para o jogo que você está testando. Se nenhum jogo estiver rodando, ela fecha o YopD. Salve seu projeto antes.",
+  "**Ctrl + Z e Ctrl + Y**: desfazer e refazer.",
   "**Importar uma imagem ou um som**: a janela normal do Windows se abre para escolher o arquivo.",
  ]),
 

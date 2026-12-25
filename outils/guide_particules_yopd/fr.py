@@ -110,6 +110,7 @@ BLOCS = [
   "**Un feu réussi** : {N:Lumineux} allumé, jaune au départ, rouge à la fin, grand au départ, petit à la fin.",
   "**Une fumée réussie** : {N:Lumineux} éteint, gris, petite au départ, grande à la fin, peu d'opacité.",
   "**Pluie et neige** : une grande {N:Zone de départ}, une direction vers le bas, et pose l'effet au-dessus de l'écran.",
+  "**↶** et **↷** reviennent en arrière ou refont, autant de fois qu'il faut (à partir de l'essai 259).",
  ]),
 
  ('h2', "Pour aller plus loin", 'plus'),

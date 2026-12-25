@@ -109,6 +109,7 @@ BLOCS = [
   "**Api yang bagus**: {N:Lumineux} dinyalakan, kuning di awal, merah di akhir, besar di awal, kecil di akhir.",
   "**Asap yang bagus**: {N:Lumineux} dimatikan, abu-abu, kecil di awal, besar di akhir, kepekatan rendah.",
   "**Hujan dan salju**: {N:Zone de départ} yang lebar, arah ke bawah, dan taruh efeknya di atas layar.",
+  "**↶** dan **↷** membatalkan atau mengulangi, sebanyak yang kamu perlukan (mulai versi uji 259).",
  ]),
 
  ('h2', "Lebih jauh lagi", 'plus'),

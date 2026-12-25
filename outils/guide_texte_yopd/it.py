@@ -63,7 +63,7 @@ BLOCS = [
 
  ('h2', "6. Tenere o annullare", 'garder'),
  ('ul', [
-  "**↩** e **↪** tornano indietro o rifanno, tutte le volte che serve.",
+  "**↶** e **↷** tornano indietro o rifanno, tutte le volte che serve.",
   "**{N:Valider}** tiene tutto e chiude la finestra.",
   "**{N:Annuler}** chiude la finestra e rimette il testo com'era prima.",
  ]),

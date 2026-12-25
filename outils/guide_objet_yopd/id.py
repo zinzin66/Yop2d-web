@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "Pilihan debu"),
  ('p', "Pengaturan lain di bagian ini ada di panduan [Perilaku](guide:comportement)."),
 
+ ('h2', "Membatalkan kesalahan", 'annuler'),
+ ('p', "Di bagian atas layar, di samping tab, ada dua panah: **↶** membatalkan yang baru saja dilakukan, **↷** mengulanginya (mulai versi uji 259). Keduanya berfungsi di halaman **{N:Scène}** dan **{N:Nœuds}**, untuk variabel dan untuk cerita, hingga 60 kali berturut-turut."),
+ ('p', "Setiap alat (musik, animasi, partikel…) punya panahnya sendiri. File yang dihapus (gambar, suara…) tidak kembali."),
+
  ('h2', "Kalau tidak berhasil", 'souci'),
  ('ul', [
   "**Objek tidak terlihat**: periksa apakah **{N:Visible}** dicentang, lalu apakah **{N:Opacité}** bukan 0 %.",

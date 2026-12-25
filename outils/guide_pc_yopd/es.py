@@ -25,6 +25,7 @@ BLOCS = [
   "**El botón derecho o el central, mantenido**: mover la vista de la escena.",
   "**La tecla F11**: entrar en pantalla completa o salir de ella.",
   "**La tecla Esc**: detiene el juego que estás probando. Si no hay ningún juego en marcha, cierra YopD. Guarda antes tu proyecto.",
+  "**Ctrl + Z y Ctrl + Y**: deshacer y rehacer.",
   "**Importar una imagen o un sonido**: se abre la ventana habitual de Windows para elegir el archivo.",
  ]),
 

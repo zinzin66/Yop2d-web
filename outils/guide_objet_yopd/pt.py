@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "A escolha da poeira"),
  ('p', "Os outros ajustes desta parte estão no guia [Comportamento](guide:comportement)."),
 
+ ('h2', "Desfazer um erro", 'annuler'),
+ ('p', "No topo da tela, ao lado das abas, há duas setas: **↶** desfaz o que acabou de ser feito, **↷** refaz (a partir do teste 259). Elas funcionam nas páginas **{N:Scène}** e **{N:Nœuds}**, com as variáveis e com as histórias, até 60 vezes seguidas."),
+ ('p', "Cada ferramenta (música, animação, partículas…) tem as suas próprias setas. Um arquivo apagado (imagem, som…) não volta."),
+
  ('h2', "Se não funcionar", 'souci'),
  ('ul', [
   "**O objeto está invisível**: veja se **{N:Visible}** está marcado, e depois se **{N:Opacité}** não está em 0 %.",

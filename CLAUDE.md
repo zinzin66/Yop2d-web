@@ -322,6 +322,11 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   venez essayer ou poser vos questions sur Discord. RÈGLE : ne pas faire peur au lecteur (pas de ⚠️ inutile). À NOUS DE TENIR LES AIDES À JOUR régulièrement : à chaque essai de YopD, relire les aides touchées.
   À CHANGER quand la version PC saura faire un APK ou lire les vidéos (section « limites », STATUT), ou si le zip change d'adresse. Noms des boutons (noms.json) pris dans la branche PC : tant
   qu'elle n'est pas fusionnée dans `yopd`, lancer generer_yopd.py SANS clone (sinon « Exporter le jeu pour Windows (.exe) » est inconnu).
+  25/12/2026 : FLÈCHES ANNULER / REFAIRE ↶ ↷ (essai 259 de YopD, Windows 11 ; demande de l'utilisateur) : les aides ne disent plus « bouton Annuler » mais **↶** et **↷**
+  (13 langues ; hors fr / en traduites par Claude, PAS RELUES) : musique, animation, portrait, texte (↩ ↪ remplacés par ↶ ↷), un conseil de plus dans « particules », section
+  « Annuler une erreur » (ancre `#annuler`) dans l'aide « objet » (2 flèches en haut de l'écran : Scène, Nœuds, variables, histoires, 60 fois ; un fichier supprimé ne revient pas),
+  ligne Ctrl + Z / Ctrl + Y dans l'aide « pc ». Idée `annuler` (thème Objets) dans « Je veux faire… » (13 langues). Les CAPTURES montrent encore l'ancien bouton « Annuler »
+  (musique_2, animation, portrait…) : à refaire quand l'utilisateur en enverra. Le repère `{N:Annuler (outil)}` n'est plus utilisé par aucune aide.
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

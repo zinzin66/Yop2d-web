@@ -78,7 +78,7 @@ BLOCS = [
   "**{N:Enlever la clé}**: the key disappears. The first one always stays.",
  ]),
  ('tip', "If the screen is small, **slide the right-hand menu upwards**: the **{N:Changer l'objet...}** button is at the very bottom. And **{N:Voir la scène} : {N:non}** hides the scenery when it gets in your way."),
- ('p', "On the left, **{N:En boucle}** repeats the movement endlessly, **{N:Durée}** sets its length, and **{N:Annuler (outil)}** goes back if you made a mistake."),
+ ('p', "On the left, **{N:En boucle}** repeats the movement endlessly, **{N:Durée}** sets its length, and **↶** goes back if you made a mistake. **↷** redoes what was undone (from test build 259)."),
 
  ('h2', "5. Walk while moving forward: image blocks", 'blocs'),
  ('p', "A character that slides without moving its feet looks odd. So you add its animation **inside** the movement:"),

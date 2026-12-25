@@ -25,6 +25,7 @@ BLOCS = [
   "**Il tasto destro o centrale, tenuto premuto**: spostare la vista della scena.",
   "**Il tasto F11**: entrare o uscire dallo schermo intero.",
   "**Il tasto Esc**: ferma il gioco che stai provando. Se nessun gioco è in corso, chiude YopD. Salva prima il progetto.",
+  "**Ctrl + Z e Ctrl + Y**: annullare e rifare.",
   "**Importare un'immagine o un suono**: si apre la solita finestra di Windows per scegliere il file.",
  ]),
 

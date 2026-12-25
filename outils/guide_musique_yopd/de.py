@@ -22,7 +22,7 @@ BLOCS = [
   "**Links** stehen die **{N:Instruments}**: eine Zeile pro Instrument. **{N:Muet}** schaltet es stumm, **{N:Seul}** schaltet alle anderen stumm, der **grüne Regler** stellt seine Lautstärke ein.",
   "**Rechts** ist das Raster: Die nummerierten Spalten sind die **Takte** (die Zeit, die vergeht). Ein farbiges Rechteck ist ein **Block**.",
   "**Oben**: der **Name** der Musik, **{N:▶ Écouter}**, die **{N:Vitesse}**, die Anzahl der Takte (Knöpfe **–** und **+**) und **{N:Boucle}** (die Musik fängt ohne Pause wieder von vorne an).",
-  "**{N:Annuler (outil)|Annuler}** geht einen Schritt zurück, so oft du willst.",
+  "**↶** und **↷** machen einen Schritt rückgängig oder stellen ihn wieder her, so oft du willst (ab Testversion 259).",
  ]),
  ('tip', "Mit **zwei Fingern** auf dem Raster verschiebst und vergrößerst du die Ansicht. Wenn du mit einem Finger über die Spalte der Instrumente streichst, rollt sie weiter."),
 
@@ -34,7 +34,7 @@ BLOCS = [
   "Wenn sie dir gefällt, tippe auf **{N:Garder celle-ci}**.",
  ]),
  ('img', 'musique_3.jpg', "{N:Inventer une musique}: eine Stimmung, und YopD sucht die Blöcke und die Instrumente aus"),
- ('p', "Nichts geht verloren: **{N:Annuler (outil)|Annuler}** holt deine vorherige Musik zurück."),
+ ('p', "Nichts geht verloren: **↶** holt deine vorherige Musik zurück."),
 
  ('h2', "4. Einen Block setzen", 'bloc'),
  ('ol', [
@@ -82,7 +82,7 @@ BLOCS = [
  ('h2', "8. Eine neue Musik oder eine wieder öffnen", 'nouvelle'),
  ('img', 'musique_8.jpg', "Eine ganz neue Musik, nach {N:Nouvelle (musique)|Nouvelle}"),
  ('ul', [
-  "**{N:Nouvelle (musique)|Nouvelle}** fängt mit einer leeren Musik neu an. Die vorherige kommt mit {N:Annuler (outil)|Annuler} zurück.",
+  "**{N:Nouvelle (musique)|Nouvelle}** fängt mit einer leeren Musik neu an. Die vorherige kommt mit ↶ zurück.",
   "**{N:Ouvrir...}** zeigt die Musikstücke deines Projekts und zehn **fertige** Musikstücke zum Anhören und Verändern.",
  ]),
  ('p', "Musik, die mit Yop2D oder Yop2D Next gemacht wurde (Dateien `.musique.json`), lässt sich auch mit **{N:Ouvrir...}** öffnen."),

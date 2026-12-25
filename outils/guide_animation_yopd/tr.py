@@ -78,7 +78,7 @@ BLOCS = [
   "**{N:Enlever la clé}**: anahtar kaybolur. Yalnızca ilk anahtar hep kalır.",
  ]),
  ('tip', "Ekran küçükse **sağdaki menüyü yukarı kaydır**: **{N:Changer l'objet...}** düğmesi en alttadır. **{N:Voir la scène} : {N:non}** düğmesi de sahnenin geri kalanı seni rahatsız edince onu gizler."),
- ('p', "Solda **{N:En boucle}** ayarı hareketi hiç bitmeden tekrarlar, **{N:Durée}** ayarı uzunluğunu belirler, **{N:Annuler (outil)}** düğmesi de yanlış yaptığında bir adım geri döner."),
+ ('p', "Solda **{N:En boucle}** ayarı hareketi hiç bitmeden tekrarlar, **{N:Durée}** ayarı uzunluğunu belirler, **↶** düğmesi de yanlış yaptığında bir adım geri döner. **↷** geri alınanı yeniden yapar (259 numaralı deneme sürümünden itibaren)."),
 
  ('h2', "5. İlerlerken yürümek: resim blokları", 'blocs'),
  ('p', "Ayaklarını oynatmadan kayan bir karakter tuhaf görünür. Bu yüzden animasyonunu hareketin **içine** eklersin:"),

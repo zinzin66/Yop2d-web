@@ -45,7 +45,7 @@ BLOCS = [
   "**{N:Main}** : déplace l'image sans rien dessiner.",
   "**{N:Bouger}** : fait glisser toute une partie d'un coup (un œil mal placé, par exemple).",
   "**{N:Enlever}** : touche un point sans bouger, il devient blanc ; {N:Enlever} le supprime.",
-  "**{N:Annuler (outil)|Annuler}** : revient en arrière. **{N:Tout voir}** : montre l'image entière.",
+  "**↶** et **↷** reviennent en arrière ou refont, autant de fois qu'il faut (à partir de l'essai 259). **{N:Tout voir}** : montre l'image entière.",
  ]),
  ('tip', "Pour **zoomer**, écarte deux doigts sur l'image, quel que soit l'outil choisi. Rien ne se dessine pendant le zoom."),
  ('img', 'portrait_4.jpg', "Le contour de l'œil gauche, en points : le point blanc est choisi, {N:Enlever} est prêt"),

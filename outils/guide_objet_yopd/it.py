@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "La scelta della polvere"),
  ('p', "Le altre impostazioni di questa parte sono nella guida [Comportamento](guide:comportement)."),
 
+ ('h2', "Annullare un errore", 'annuler'),
+ ('p', "In alto sullo schermo, accanto alle schede, ci sono due frecce: **↶** annulla ciò che è appena stato fatto, **↷** lo rifà (dalla versione di prova 259). Funzionano nelle pagine **{N:Scène}** e **{N:Nœuds}**, per le variabili e per le storie, fino a 60 volte di seguito."),
+ ('p', "Ogni strumento (musica, animazione, particelle…) ha le sue frecce. Un file eliminato (immagine, suono…) non torna."),
+
  ('h2', "Se non funziona", 'souci'),
  ('ul', [
   "**L'oggetto è invisibile**: guarda se **{N:Visible}** è spuntato, poi se **{N:Opacité}** non è a 0 %.",

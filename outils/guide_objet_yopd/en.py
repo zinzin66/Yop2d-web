@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "Choosing the dust"),
  ('p', "The other settings of this section are in the [Behaviour](guide:comportement) guide."),
 
+ ('h2', "Undo a mistake", 'annuler'),
+ ('p', "At the top of the screen, next to the tabs, there are two arrows: **↶** undoes what was just done, **↷** redoes it (from test build 259). They work on the **{N:Scène}** and **{N:Nœuds}** pages, for variables and for stories, up to 60 times in a row."),
+ ('p', "Each tool (music, animation, particles…) has its own arrows. A deleted file (image, sound…) does not come back."),
+
  ('h2', "If it does not work", 'souci'),
  ('ul', [
   "**The object is invisible**: check that **{N:Visible}** is ticked, then that **{N:Opacité}** is not at 0 %.",

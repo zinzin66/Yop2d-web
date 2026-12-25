@@ -43,7 +43,7 @@ BLOCS = [
   "**{N:Main}**: hiçbir şey çizmeden resmi kaydırın.",
   "**{N:Bouger}**: bir parçanın tamamını birden kaydırın (örneğin yanlış yerdeki bir gözü).",
   "**{N:Enlever}**: parmağınızı kaydırmadan bir noktaya dokunun, nokta beyaz olur; {N:Enlever} onu siler.",
-  "**{N:Annuler (outil)|Annuler}**: bir adım geri döner. **{N:Tout voir}**: resmin tamamını gösterir.",
+  "**↶** ve **↷** geri alır ya da yineler, istediğin kadar (259 numaralı deneme sürümünden itibaren). **{N:Tout voir}**: resmin tamamını gösterir.",
  ]),
  ('tip', "**Yakınlaştırmak** için, hangi araç seçili olursa olsun, resmin üzerinde iki parmağınızı açın. Yakınlaştırırken hiçbir şey çizilmez."),
  ('img', 'portrait_4.jpg', "Sol gözün noktalardan oluşan çevresi: beyaz nokta seçili, {N:Enlever} hazır"),

@@ -22,7 +22,7 @@ BLOCS = [
   "**Di kiri**, ada **{N:Instruments}**: satu baris untuk tiap instrumen. **{N:Muet}** membuatnya diam, **{N:Seul}** membuat semua yang lain diam, **penggeser hijau** mengatur volumenya.",
   "**Di kanan**, ada kisi: kolom-kolom bernomor adalah **birama** (waktu yang berjalan). Persegi panjang berwarna adalah sebuah **blok**.",
   "**Di atas**: **nama** musik, **{N:▶ Écouter}**, **{N:Vitesse}**, jumlah birama (tombol **–** dan **+**), dan **{N:Boucle}** (musik mulai lagi tanpa jeda).",
-  "**{N:Annuler (outil)|Annuler}** membawamu mundur, sebanyak yang kamu perlukan.",
+  "**↶** dan **↷** membatalkan atau mengulangi, sebanyak yang kamu perlukan (mulai versi uji 259).",
  ]),
  ('tip', "Dengan **dua jari** di kisi, kamu bisa bergeser dan memperbesar. Satu jari yang digeser di kolom instrumen akan menggulirnya."),
 
@@ -34,7 +34,7 @@ BLOCS = [
   "Kalau kamu sudah suka, sentuh **{N:Garder celle-ci}**.",
  ]),
  ('img', 'musique_3.jpg', "{N:Inventer une musique}: satu suasana, dan YopD memilih blok serta instrumennya"),
- ('p', "Tidak ada yang hilang: **{N:Annuler (outil)|Annuler}** mengembalikan musikmu yang sebelumnya."),
+ ('p', "Tidak ada yang hilang: **↶** mengembalikan musikmu yang sebelumnya."),
 
  ('h2', "4. Menaruh blok", 'bloc'),
  ('ol', [
@@ -82,7 +82,7 @@ BLOCS = [
  ('h2', "8. Musik baru, atau membuka musik lama", 'nouvelle'),
  ('img', 'musique_8.jpg', "Musik yang masih baru, setelah {N:Nouvelle (musique)|Nouvelle}"),
  ('ul', [
-  "**{N:Nouvelle (musique)|Nouvelle}** memulai lagi dari musik kosong. Musik sebelumnya bisa kembali dengan {N:Annuler (outil)|Annuler}.",
+  "**{N:Nouvelle (musique)|Nouvelle}** memulai lagi dari musik kosong. Musik sebelumnya bisa kembali dengan ↶.",
   "**{N:Ouvrir...}** menampilkan musik-musik di proyekmu dan sepuluh musik **siap pakai**, untuk didengarkan lalu diubah sesukamu.",
  ]),
  ('p', "Musik yang dibuat dengan Yop2D atau Yop2D Next (berkas `.musique.json`) juga bisa dibuka dengan **{N:Ouvrir...}**."),

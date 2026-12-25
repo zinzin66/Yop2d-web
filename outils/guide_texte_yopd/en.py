@@ -63,7 +63,7 @@ BLOCS = [
 
  ('h2', "6. Keep or cancel", 'garder'),
  ('ul', [
-  "**↩** and **↪** undo or redo, as many times as you need.",
+  "**↶** and **↷** undo or redo, as many times as you need.",
   "**{N:Valider}** keeps everything and closes the window.",
   "**{N:Annuler}** closes the window and puts the text back as it was.",
  ]),

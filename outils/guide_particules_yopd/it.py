@@ -109,6 +109,7 @@ BLOCS = [
   "**Un bel fuoco**: {N:Lumineux} attivato, giallo all'inizio, rosso alla fine, grande all'inizio, piccolo alla fine.",
   "**Un bel fumo**: {N:Lumineux} disattivato, grigio, piccolo all'inizio, grande alla fine, poca opacità.",
   "**Pioggia e neve**: una {N:Zone de départ} grande, una direzione verso il basso, e metti l'effetto sopra lo schermo.",
+  "**↶** e **↷** tornano indietro o rifanno, tutte le volte che serve (dalla versione di prova 259).",
  ]),
 
  ('h2', "Per andare oltre", 'plus'),

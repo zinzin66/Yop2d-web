@@ -109,6 +109,7 @@ BLOCS = [
   "**Un buen fuego**: {N:Lumineux} activado, amarillo al principio, rojo al final, grande al principio, pequeño al final.",
   "**Un buen humo**: {N:Lumineux} desactivado, gris, pequeño al principio, grande al final, poca opacidad.",
   "**Lluvia y nieve**: una {N:Zone de départ} grande, una dirección hacia abajo, y coloca el efecto por encima de la pantalla.",
+  "**↶** y **↷** deshacen o rehacen, tantas veces como haga falta (a partir de la versión de prueba 259).",
  ]),
 
  ('h2', "Para ir más lejos", 'plus'),

@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "La elección del polvo"),
  ('p', "Los demás ajustes de esta parte están en la guía [Comportamiento](guide:comportement)."),
 
+ ('h2', "Deshacer un error", 'annuler'),
+ ('p', "En la parte superior de la pantalla, junto a las pestañas, hay dos flechas: **↶** deshace lo que se acaba de hacer, **↷** lo rehace (a partir de la versión de prueba 259). Funcionan en las páginas **{N:Scène}** y **{N:Nœuds}**, con las variables y con las historias, hasta 60 veces seguidas."),
+ ('p', "Cada herramienta (música, animación, partículas…) tiene sus propias flechas. Un archivo eliminado (imagen, sonido…) no vuelve."),
+
  ('h2', "Si no funciona", 'souci'),
  ('ul', [
   "**El objeto no se ve**: mira si **{N:Visible}** está marcado, y luego si **{N:Opacité}** no está en 0 %.",

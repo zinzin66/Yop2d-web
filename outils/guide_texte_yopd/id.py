@@ -63,7 +63,7 @@ BLOCS = [
 
  ('h2', "6. Menyimpan atau membatalkan", 'garder'),
  ('ul', [
-  "**↩** dan **↪** membatalkan atau mengulangi, sebanyak yang kamu perlukan.",
+  "**↶** dan **↷** membatalkan atau mengulangi, sebanyak yang kamu perlukan.",
   "**{N:Valider}** menyimpan semuanya dan menutup jendela.",
   "**{N:Annuler}** menutup jendela dan mengembalikan teks seperti semula.",
  ]),

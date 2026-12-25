@@ -25,6 +25,7 @@ BLOCS = [
   "**Sağ veya orta düğmeyi basılı tutmak**: sahnenin görünümünü kaydırır.",
   "**F11 tuşu**: tam ekrana geçer veya çıkar.",
   "**Esc tuşu**: denediğin oyunu durdurur. Çalışan oyun yoksa YopD'yi kapatır. Önce projeni kaydet.",
+  "**Ctrl + Z ve Ctrl + Y**: geri al ve yinele.",
   "**Resim veya ses içe aktarmak**: dosyayı seçmek için Windows'un bildik penceresi açılır.",
  ]),
 

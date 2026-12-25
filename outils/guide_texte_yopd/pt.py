@@ -63,7 +63,7 @@ BLOCS = [
 
  ('h2', "6. Guardar ou cancelar", 'garder'),
  ('ul', [
-  "**↩** e **↪** desfazem ou refazem, quantas vezes você precisar.",
+  "**↶** e **↷** desfazem ou refazem, quantas vezes você precisar.",
   "**{N:Valider}** guarda tudo e fecha a janela.",
   "**{N:Annuler}** fecha a janela e deixa o texto como estava antes.",
  ]),

@@ -63,7 +63,7 @@ BLOCS = [
 
  ('h2', "6. Behalten oder abbrechen", 'garder'),
  ('ul', [
-  "**↩** und **↪** machen einen Schritt rückgängig oder stellen ihn wieder her, so oft du willst.",
+  "**↶** und **↷** machen einen Schritt rückgängig oder stellen ihn wieder her, so oft du willst.",
   "**{N:Valider}** behält alles und schließt das Fenster.",
   "**{N:Annuler}** schließt das Fenster und stellt den Text wieder so her, wie er vorher war.",
  ]),

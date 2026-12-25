@@ -43,7 +43,7 @@ BLOCS = [
   "**{N:Main}**: verschiebt das Bild, ohne etwas zu zeichnen.",
   "**{N:Bouger}**: verschiebt einen ganzen Teil auf einmal (zum Beispiel ein falsch sitzendes Auge).",
   "**{N:Enlever}**: Tippe auf einen Punkt, ohne den Finger zu bewegen: Er wird weiß. {N:Enlever} löscht ihn.",
-  "**{N:Annuler (outil)|Annuler}**: geht einen Schritt zurück. **{N:Tout voir}**: zeigt das ganze Bild.",
+  "**↶** und **↷** machen einen Schritt rückgängig oder stellen ihn wieder her, so oft du willst (ab Testversion 259). **{N:Tout voir}**: zeigt das ganze Bild.",
  ]),
  ('tip', "Zum **Zoomen** spreizt du zwei Finger auf dem Bild, egal welches Werkzeug gewählt ist. Beim Zoomen wird nichts gezeichnet."),
  ('img', 'portrait_4.jpg', "Der Umriss des linken Auges aus Punkten: Der weiße Punkt ist gewählt, {N:Enlever} ist bereit"),

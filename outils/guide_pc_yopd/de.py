@@ -25,6 +25,7 @@ BLOCS = [
   "**Rechte oder mittlere Taste gedrückt halten**: die Ansicht der Szene verschieben.",
   "**Die Taste F11**: Vollbild ein- oder ausschalten.",
   "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Läuft kein Spiel, schließt sie YopD. Speichere dein Projekt vorher.",
+  "**Strg + Z und Strg + Y**: rückgängig machen und wiederherstellen.",
   "**Ein Bild oder einen Ton importieren**: Das gewohnte Windows-Fenster öffnet sich zur Auswahl der Datei.",
  ]),
 

@@ -109,6 +109,7 @@ BLOCS = [
   "**Ein schönes Feuer**: {N:Lumineux} an, Gelb am Anfang, Rot am Ende, groß am Anfang, klein am Ende.",
   "**Ein schöner Rauch**: {N:Lumineux} aus, grau, klein am Anfang, groß am Ende, wenig Deckkraft.",
   "**Regen und Schnee**: eine große {N:Zone de départ}, eine Richtung nach unten, und setze den Effekt über den Bildschirm.",
+  "**↶** und **↷** machen einen Schritt rückgängig oder stellen ihn wieder her, so oft du willst (ab Testversion 259).",
  ]),
 
  ('h2', "Noch mehr entdecken", 'plus'),
