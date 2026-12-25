@@ -3784,8 +3784,8 @@ Everything ABOVE this section is about Yop2D, the app on Google Play. This secti
 - YopD also exists for PC (Windows 10 and 11, 64-bit), as a test version (same page). The PC version can export a game as a Windows .exe (a single file) or as a web page (HTML), but NOT as an APK yet: for an APK, move the project (zip) to an Android device. The .exe export exists only in the PC version. No Linux or Mac version. Yop2D itself (not YopD) is Android only.
 - YopD replaces "Yop2D Next", an earlier test version that will not be released. If someone asks about Yop2D Next, say that its successor is YopD.
 - Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play. They are two separate apps: a project made with one does not open in the other.
-- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are YopD only; the node list of this file is Yop2D only.
-- How to answer a YopD question: use only what is written in this section (buttons, tools, script orders). If the answer is not here, say you are not sure and point to the YopD search page (https://zinzin66.github.io/Yop2d-web/yopd/en/recherche.html) and to the Discord. The rule "never write programming code" has one exception: for YopD, short Lua scripts are allowed, using ONLY the orders of the table "Scripts in YopD" below; nodes stay the first answer, scripts are optional.
+- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are YopD only. The two apps each have their own node list: the YopD nodes are on https://zinzin66.github.io/Yop2d-web/yopd/en/noeuds.html (full text in llms-full.txt, section "YopD: all the nodes"); any other node list in this file is Yop2D only.
+- How to answer a YopD question: use only what is written in this section (nodes, buttons, tools, script orders). If the answer is not here, say you are not sure and point to the YopD search page (https://zinzin66.github.io/Yop2d-web/yopd/en/recherche.html) and to the Discord. The rule "never write programming code" has one exception: for YopD, short Lua scripts are allowed, using ONLY the orders of the table "Scripts in YopD" below; nodes stay the first answer, scripts are optional.
 - The help pages give the test build they were written for ("from test build N"): a tester with an older build may not have the tool yet.
 - Presentation page: https://zinzin66.github.io/Yop2d-web/yopd/en/index.html . The pages exist in 13 languages (yopd/<language code>/…, French at yopd/…).
 
@@ -5566,6 +5566,388 @@ Open **Project** → **Publish the game (APK, web page)...**. On a PC, you can m
 #### Going further
 
 For the game screen and the other exports, read Project menu (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/projet.html). To manage your projects, read The home screen (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/accueil.html).
+
+### YopD: all the nodes
+(https://zinzin66.github.io/Yop2d-web/yopd/en/noeuds.html)
+
+The complete list of the 331 nodes of YopD (test build 259): exact English name, French name in brackets, what it does, its settings. Use ONLY these names and settings when you explain a YopD game; if a node is not in this list, YopD does not have it. Direct link to a node: the page above + the #anchor given after its name.
+
+How to read the list:
+
+- A node is a small card. Cards are joined by a wire: when the first one is done, the next one starts.
+- "Events": they start a chain ("when something is touched…"). The other nodes go behind them.
+- "Conditions": they ask a question. The chain leaves through "yes" or "no", then through "then" in both cases.
+- Green nodes: they give a value. Plug them in with the small green button next to a box or a slider; they are not in the "+" menu.
+- "The object involved": the object that has just started the chain (the one that was touched, the copy that has just appeared…). Many nodes offer it at the top of their list of objects.
+- Distances are in meters. A 100-pixel image is 1 meter wide.
+- A slider or a box also accepts a green node. A box also accepts a formula that starts with =.
+
+#### YopD nodes, "Events" group of the "+" menu
+
+- On start [Au démarrage] (#demarrage): Fires once, as soon as the scene starts. Use it to prepare the game: score at 0, music, camera that follows.
+- On screen touch [Au toucher de l'écran] (#toucher): Fires when a finger lands on the screen, anywhere.
+- Button pressed [Bouton appuyé] (#bouton): Fires when the player presses this game button. The button appears on the screen by itself if a node uses it. Settings: Choices: Left · Right · Jump · Action.
+- Button released [Bouton relâché] (#relache): Fires when the player releases this game button. Settings: Choices: Left · Right · Jump · Action.
+- When they touch [Quand se touchent] (#contact): Fires at the moment the two objects start touching. "The object involved" is the second one; "The other object" is the first one. Settings: Object: two objects of the scene; Choices: This object only · All of its kind.
+- Falls into the void [Tombe dans le vide] (#tombe): Fires when the object has fallen far below everything in the scene. Settings: Object: one object of the scene.
+- Every [Toutes les] (#repeter): Fires again and again, each time this time has passed. Example: one more enemy every 5 seconds. Settings: Slider: from 0.5 to 20 s (at first: 2 s).
+- Variable changed [Variable changée] (#change): Fires every time the value of this variable changes. Settings: Variable: a variable to choose.
+- When an object is tapped [Au clic sur un objet] (#clic): Fires when the finger lands on this object. "The object involved" is the one that is touched. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When tilted [Quand on penche] (#penche): Fires when the player tilts the device to this side. Settings: Choices: Left · Right · Up · Down.
+- Every frame [À chaque image] (#image): Fires on every frame of the game, dozens of times per second (not during a pause). Keep it for things that must be followed all the time.
+- Touch ends [Fin du toucher] (#fin_toucher): Fires when the finger leaves the screen.
+- While touching the screen [Tant qu'on touche l'écran] (#touche_tenu): Fires on every frame while a finger stays on the screen.
+- Click on an object ends [Fin de clic sur un objet] (#fin_clic): Fires when the finger that touched this object is lifted. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- Long press on an object [Appui long sur un objet] (#maintenu): Fires when the finger stays on the object for half a second. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- No longer touching [Ne se touchent plus] (#fin_contact): Fires at the moment the two objects stop touching. Settings: Object: two objects of the scene; Choices: This object only · All of its kind.
+- When touching a tag [Quand touche un tag] (#contact_tag): Fires when the object touches any object with this tag. "The object involved" is the tagged one; "The other object" is yours (or its copy, with "All of its kind"). Settings: Object: one object of the scene; Choices: This object only · All of its kind; Tag.
+- When out of health [Quand n'a plus de vie] (#sans_vie): Fires when the object's health reaches 0, after "Remove health", "Attack" or "Damage around". Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When leaving the screen [Quand sort de l'écran] (#sort_ecran): Fires when the object is completely off the screen. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When called [Quand on appelle] (#evenement): Fires when "Call an event" calls this name. Use it to run the same chain from several places. Settings: Event name.
+- Device shaken [Appareil secoué] (#secoue): Fires when the player shakes the device.
+- Back button [Bouton retour] (#retour): Fires when the player presses the device's "back" button. Without this node, the button quits the game.
+- When swiping [Quand on glisse le doigt] (#glisse_doigt): Fires after a quick swipe of the finger in this direction. Settings: Choices: To the left · To the right · Upwards · Downwards · Any direction.
+- Countdown finished [Fin du compte à rebours] (#minuteur_fini): Fires when the countdown with this name reaches 0. Settings: Name: at first: timer.
+- When an object is picked up [Quand on prend un objet] (#pris): Fires when the finger grabs an object that is "Dragged by finger". Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When an object is dropped [Quand on lâche un objet] (#lache): Fires when the finger lets go of an object that is "Dragged by finger". Perfect to check whether it is in the right place. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When the turn changes [Quand le tour change] (#tour_change): Fires at each "Next turn".
+- When it reaches the end of the path [Quand arrive au bout du chemin] (#arrive): Fires when the object has finished its trip: "Go to the cell", "Move closer by cells", "Follow the route" or "Jump to". Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When a piece is matched [Quand une pièce est alignée] (#a3_piece): Fires for each matched piece, just before it disappears. "The object involved" is the piece.
+- When the move is over [Quand le coup est fini] (#a3_fin): Fires after a good swap, when nothing is falling any more.
+- When the swap is refused [Quand l'échange est refusé] (#a3_refus): Fires when the swap matches nothing: the two pieces go back.
+- When a rope is cut [Quand une corde est coupée] (#corde_coupee) (2D only): Fires when the player cuts a rope. "The object involved" is the one that can fall.
+- When a pair is connected [Quand une paire est reliée] (#fils_paire) (2D only): Fires when two dots of the same color have just been connected.
+- When everything is connected [Quand tout est relié] (#fils_tout) (2D only): Fires when everything is connected: the player wins.
+- When a drawing is finished [Quand un dessin est terminé] (#dessin_fini) (2D only): Fires when the player lifts the finger after a line.
+- When an interface element changes [Quand un élément d'interface change] (#valeur_ui): Fires when the player changes a switch, a checkbox, a slider (when they let go of it), a list… Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When the player has finished writing [Quand le joueur a fini d'écrire] (#champ_fini): Fires when the player confirms what they typed in a text field. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When the dialogue is over [Quand le dialogue est fini] (#dialogue_fini) (only offered in a Novel project): Fires after the last line of the scene's dialogue.
+- When video ends [Quand la vidéo est finie] (#video_finie) (2D only): Fires at the end of the video (never if it is looping). Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+- When an enemy attacks [Quand un ennemi attaque] (#ennemi_attaque): Fires when an enemy set to "Patrol" that chases the hero reaches the hero, then every second while it stays there. "The object involved" is the enemy. Settings: Object: one object of the scene; Choices: This object only · All of its kind.
+
+#### YopD nodes, "Movement" group of the "+" menu
+
+- Move [Avancer] (#avancer): The object moves by itself at this speed until "Stop". A negative number makes it go backwards. In 2D: to the right; in 3D: straight ahead. Settings: Object: one object of the scene; Slider: from -10 to 10 m/s (at first: 3 m/s).
+- Rotate [Tourner] (#tourner): The object turns by itself at this speed until "Stop". Settings: Object: one object of the scene; Slider: from -180 to 180 °/s (at first: 45 °/s).
+- Jump [Sauter] (#sauter): The object jumps to this height, only if it is standing on something. Settings: Object: one object of the scene; Slider: from 0.5 to 8 m (at first: 2 m).
+- Stop [Arrêter] (#arreter): Stops every movement of the object: moving, turning, following a path, chasing… Settings: Object: one object of the scene.
+- Back and forth [Aller-retour] (#patrouille): The object goes back and forth by itself over this distance. Settings: Object: one object of the scene; Slider: from 0.5 to 10 m (at first: 3 m).
+- Throw forward [Lancer devant soi] (#lancer): The object goes off in front of itself at this speed, like a thrown ball. Settings: Object: one object of the scene; Slider: from 1 to 20 m/s (at first: 8 m/s).
+- Move by tilting [Bouger en penchant] (#pencher): The player steers the object by tilting the device. This value is its top speed. Settings: Object: one object of the scene; Slider: from 0.5 to 15 m/s (at first: 5 m/s).
+- Change behaviour [Changer le comportement] (#comportement): Changes the way the object moves during the game. Its original behavior comes back when the game stops. Settings: Object: one object of the scene; Choices: Scenery (pass through) · Solid (does not move) · Falls (gravity) · Platformer character · Top-down character · Patrol · Moving platform · Dragged by finger.
+- Place at [Placer à] (#placer): Puts the object at this place at once. 0, 0 = the center of the frame; in 2D, Y goes up. In 3D, the boxes are X and Z (on the ground). Settings: Object: one object of the scene; X; Y.
+- Move by [Déplacer de] (#deplacer): Shifts the object from where it is, in meters. Negative X = to the left. In 3D, the boxes are X and Z (on the ground). Settings: Object: one object of the scene; Added X: at first: 1; Added Y: at first: 0.
+- Glide to an object [Glisser vers un objet] (#glisser): The first object smoothly joins the second one, in this time. Settings: Object: two objects of the scene; Slider: from 0.25 to 10 s (at first: 1 s).
+- Glide to a point [Glisser vers un point] (#glisser_point): The object smoothly goes to this point, in this time. In 3D, the boxes are X and Z (on the ground). Settings: Object: one object of the scene; Choices: 0.25 s · 0.5 s · 1 s · 2 s · 4 s; X; Y.
+- Chase [Poursuivre] (#poursuivre): The first object keeps running toward the second one, until "Stop". Settings: Object: two objects of the scene; Slider: from 0.5 to 15 m/s (at first: 2 m/s).
+- Flee [Fuir] (#fuir): The first object keeps running away from the second one, until "Stop". Settings: Object: two objects of the scene; Slider: from 0.5 to 15 m/s (at first: 2 m/s).
+- Turn towards [Orienter vers] (#orienter): The first object turns once toward the second one. Settings: Object: two objects of the scene.
+- Set the angle [Régler l'angle] (#angle): Gives the object this angle. 0 = straight. Settings: Object: one object of the scene; Slider: from -180 to 180° (at first: 0°).
+- Push (angle, force) [Pousser (angle, force)] (#pousser): Gives the object a push in a direction: 0° = to the right, 90° = up. The strength is a speed in m/s. For a solid object in 3D: "Push (3D)". Settings: Object: one object of the scene; Angle (°): at first: 90; Strength: at first: 5.
+- Set the speed [Régler la vitesse] (#vitesse): Gives the object a speed to the right (X) and up (Y), in m/s. For a solid object in 3D: "Set speed (3D)". Settings: Object: one object of the scene; Speed X: at first: 0; Speed Y: at first: 0.
+- Keep on screen [Garder dans l'écran] (#garder_ecran) (2D only): The object can no longer leave the screen. Settings: Object: one object of the scene; Choices: Yes · No.
+- Wrap around the screen [Traverser l'écran] (#traverser) (2D only): When the object leaves one side of the screen, it comes back on the other side. Settings: Object: one object of the scene; Choices: Yes · No.
+- Attach to [Accrocher à] (#lier): The first object follows the second one as if glued to it, keeping the same gap. Example: a sword in the hero's hand. Settings: Object: two objects of the scene; Choices: Attach · Detach.
+- Cell size [Taille des cases] (#cases): Sets the size of the cells for all the cell nodes. Cell 0, 0 is at the center of the scene. Settings: Slider: from 0.1 to 10 m (at first: 1 m).
+- Place on the cell [Placer sur la case] (#case_placer): Puts the object in the middle of this cell. Settings: Object: one object of the scene; Column; Row.
+- Move one cell [Avancer d'une case] (#case_avancer): The object slides to the next cell. Settings: Object: one object of the scene; Choices: Right · Left · Up · Down.
+- Centre on its cell [Centrer sur sa case] (#case_centrer): The object goes to the middle of the cell it is in. Settings: Object: one object of the scene.
+- Height (3D) [Hauteur (3D)] (#hauteur) (3D only): Puts the object at this height above the ground. Settings: Object: one object of the scene; Slider: from -10 to 50 m (at first: 1 m).
+- Follow the finger [Suivre le doigt] (#suit_doigt): The object goes toward the finger on the screen, at this speed. 0 = it no longer follows it. Settings: Object: one object of the scene; Slider: from 0 to 50 m/s (at first: 10 m/s).
+- Go to the cell [Aller à la case] (#case_aller): The object goes to this cell, going around the occupied cells. If there is no path, it stays where it is. Settings: Object: one object of the scene; Column; Row.
+- Remember its place [Mémoriser sa place] (#memoriser): Remembers the place where the object is now. Settings: Object: one object of the scene.
+- Go back to its place [Revenir à sa place] (#revenir): The object goes back at once to the place remembered by "Remember its place". Settings: Object: one object of the scene.
+- Follow the route [Suivre le parcours] (#parcours): The object goes through all the objects with this tag, in the order of the list of objects. "Race (in a loop)": like a car that brakes before the bends. Settings: Object: one object of the scene; Choices: Once · In a loop · Back and forth · Race (in a loop) · Race with overtaking (in a loop); Tag of the steps; Speed: at first: 3.
+- Move closer by cells [S'approcher par les cases] (#case_approcher): The object gets closer to the nearest object with the tag, by this many cells at most. Use it to make the computer play. Settings: Object: one object of the scene; Tag; Cells: at first: 3.
+- Move with the joystick [Bouger au joystick] (#joystick_bouge): The joystick steers the object at this speed. It appears on the screen by itself. 0 = it no longer steers it. Settings: Object: one object of the scene; Slider: from 0 to 20 m/s (at first: 4 m/s).
+- Float [Flotter] (#flotter): The object gently goes up and down on the spot. Height 0 = it stops. Settings: Object: one object of the scene; Height: at first: 0.2; Seconds: at first: 1.5.
+- Jump to [Sauter vers] (#saut_vers): The first object jumps in an arc to the second one. "When it reaches the end of the path" fires on arrival. Settings: Object: two objects of the scene; Height: at first: 1; Seconds: at first: 0.5.
+- Swap places [Échanger les places] (#echanger): The two objects each slide to the other's place. Settings: Object: two objects of the scene; Slider: from 0.1 to 2 s (at first: 0.3 s).
+- Turn towards a point [Orienter vers un point] (#vers_point): The object turns once toward this point. In 3D, the boxes are X and Z (on the ground). Settings: Object: one object of the scene; X; Y.
+- Play the movement [Jouer le mouvement] (#jouer_mouvement) (2D only): Plays on the object a movement made with the Animation tool. Settings: Object: one object of the scene; Movement name.
+- Stop the movement [Arrêter le mouvement] (#arreter_mouvement) (2D only): Stops the movement started by "Play the movement". Settings: Object: one object of the scene.
+- Grid shape [Forme de la grille] (#gr_forme): Chooses square cells, hexagons or diamonds. 0 = from "Cell size". Do it before the heights and the terrains. Settings: Choices: Square · Hexagons · Isometric; Width (m): at first: 0; Height (m): at first: 0.
+- Cell height [Hauteur de cases] (#gr_hauteur): Gives this height to all the cells under the object: place a rectangle in the scene. Attacking from above does more damage. Settings: Object: one object of the scene; Slider: from 0 to 10 (at first: 1).
+- Cell terrain [Terrain de cases] (#gr_terrain): The cells under the object become this terrain: how many steps to enter it (0 = no way through) and how much damage it takes off. Settings: Object: one object of the scene; Choices: Defence 0 · Defence 1 · Defence 2 · Defence 3 · Defence 4; Name: at first: Forest; Cost (steps): at first: 2.
+
+#### YopD nodes, "Objects" group of the "+" menu
+
+- Spawn [Faire apparaître] (#apparaitre): A copy of the first object appears next to the second one. In what follows, the object involved is that copy. 150 copies in the game at most. Settings: Object: two objects of the scene.
+- Destroy [Détruire] (#detruire): The object disappears from the game. Settings: Object: one object of the scene.
+- Put back at start [Remettre au départ] (#replacer): The object goes back to its starting place, even if it had been destroyed. Settings: Object: one object of the scene.
+- Hide [Cacher] (#cacher): The object becomes invisible and no longer touches anything. "Show" brings it back. Settings: Object: one object of the scene.
+- Show [Montrer] (#montrer): The hidden object becomes visible again. Settings: Object: one object of the scene.
+- Change size [Changer la taille] (#taille): Changes the size of the object at once. 1 = its starting size, 2 = twice as big. Settings: Object: one object of the scene; Slider: from 0.25 to 4 x (at first: 1.5 x).
+- Play an animation [Jouer une animation] (#animer): Plays the attack or hit animation once; "Death" stays on its last picture. The object must have this animation. Settings: Object: one object of the scene; Choices: Attack · Hit · Death.
+- Give a tag [Donner un tag] (#tag): Gives the object this tag and removes the ones it had. A tag is a label used to talk about several objects at once. Settings: Object: one object of the scene; Tag.
+- Destroy by tag [Détruire par tag] (#detruire_tag): Destroys all the objects with this tag at once. Settings: Tag.
+- Destroy after [Détruire après] (#detruire_apres): The object will disappear by itself after this time. Settings: Object: one object of the scene; Slider: from 0.5 to 30 s (at first: 2 s).
+- Shoot [Tirer] (#tirer): A copy of the second object (the bullet) leaves in front of the first one, on the side it is facing. In what follows, the object involved is the bullet. Settings: Object: two objects of the scene; Slider: from 1 to 30 m/s (at first: 8 m/s); Choices: Destroy off screen · Keep.
+- Create a copy at [Créer une copie à] (#creer): A copy of the object appears at this place. In what follows, the object involved is that copy. In 3D, the boxes are X and Z. Settings: Object: one object of the scene; X; Y.
+- Give health [Donner de la vie] (#vie): Gives the object this many health points. Settings: Object: one object of the scene; Health points: at first: 3.
+- Remove health [Enlever de la vie] (#degats): Takes health points away. At 0, "When out of health" fires. Settings: Object: one object of the scene; How much: at first: 1.
+- Shuffle the places [Mélanger les places] (#melanger): The objects with this tag swap places at random. Example: a memory game. Settings: Tag.
+- Fill the grid [Remplir la grille] (#grille_remplir): Fills a grid with copies of the object, one per cell, to the right and downward. Settings: Object: one object of the scene; Columns: at first: 5; Rows: at first: 3.
+- Add a tag [Ajouter un tag] (#tag_plus): Gives the object one more tag; it keeps the others. Settings: Object: one object of the scene; Tag.
+- Remove a tag [Retirer un tag] (#tag_moins): Removes this tag from the object; it keeps the others. Settings: Object: one object of the scene; Tag.
+- Arrange in a row [Ranger en ligne] (#ranger): The objects with the tag line up side by side, around the chosen object. They are sorted by their object variable "valeur" (this exact name). Example: cards in a hand. Settings: Object: one object of the scene; Tag: at first: card; Spacing: at first: 1.2.
+- Set a property [Modifier une propriété] (#propriete): The do-it-all node: choose what to change (position, size, text, opacity, tag…) and write the value. Opacity from 0 to 100; scale 1 = normal size. Settings: Object: one object of the scene; Choices: Position X · Position Y · Width · Height · Angle · Opacity · Visible · Scale X · Scale Y · Speed X · Speed Y · Text · Tag · Progress · Order (Z) · Walking speed · Z position (3D) · Wheel smoke (%); Value: at first: 0.
+- Combine two objects [Combiner deux objets] (#combiner): The two objects disappear and a copy of a third one appears. Example: key + padlock = open chest. Settings: Object: two objects of the scene; Result object name.
+
+#### YopD nodes, "Variables" group of the "+" menu
+
+- Set variable [Modifier variable] (#modifier): Gives the variable a new value (the old one is replaced). Settings: Variable: a variable to choose; New value.
+- Add to variable [Ajouter à variable] (#ajouter): Adds this number to the variable. A negative number takes away. For a text variable, the piece is added at the end. Settings: Variable: a variable to choose; How much more.
+- Limit variable [Limiter variable] (#limiter): Keeps the variable between these two limits. Example: a health between 0 and 100. Settings: Variable: a variable to choose; Not less than; Not more than.
+- Add to list [Ajouter à la liste] (#liste_ajouter): Puts one more item at the end of a list. Example: a key in the bag. Settings: Variable: a variable to choose; What to add.
+- Remove from list [Retirer de la liste] (#liste_retirer): Removes an item from the list (only one, even if there are several identical ones). Settings: Variable: a variable to choose; What to remove.
+- Empty the list [Vider la liste] (#liste_vider): The list has no items left. Settings: Variable: a variable to choose.
+- For each item [Pour chaque élément] (#pour_element): Runs the "each" output for each item of the list. "Current item" gives the item. Settings: Variable: a variable to choose; Outputs: each · end.
+- For each row [Pour chaque ligne] (#pour_ligne): Runs the "each" output for each row of the data table. "Current item" gives the name of the row. Settings: List: the data tables of the project; Outputs: each · end.
+- Ask for a text [Demander un texte] (#demander): Opens a small window where the player types; the answer goes into the variable. The chain waits for the answer. Settings: Variable: a variable to choose; The question.
+- Pick at random [Tirer au hasard] (#hasard): Puts in the variable a random whole number between these two numbers (both included). Settings: Variable: a variable to choose; From: at first: 1; To: at first: 6.
+- Delete the saved game [Effacer la partie gardée] (#effacer_partie): Deletes the game saved by "Save the game".
+- Fill from the table [Remplir depuis le tableau] (#ligne_tableau): The object's variables take the values of a row of the table. Each variable must have the name of its column. The row is given by its name or its number. Settings: Object: one object of the scene; List: the data tables of the project; Row: at first: 1.
+- Write to the log [Noter dans le journal] (#journal): Writes a line for you, in the "Variables" window during the game. Handy to look for a mistake. The last 8 lines stay. Settings: The text: at first: Here.
+
+#### YopD nodes, "Display and sounds" group of the "+" menu
+
+- Play a sound [Jouer un son] (#son): Plays a sound once: one of the 4 built-in sounds or a sound from the project's Sounds folder. Settings: List: Coin, Jump, Explosion, Hit, or a sound of the project.
+- Play music [Jouer une musique] (#musique): Plays a music file of the project in a loop. Only one at a time; it goes on from one scene to the next. Settings: List: the music files of the project.
+- Stop music [Arrêter la musique] (#stop_musique): Stops the music.
+- Show text [Afficher] (#afficher): Writes a big message on the screen, until "Clear the message". Write {score} to show a variable: the number updates by itself. Settings: The text.
+- Clear the message [Effacer le message] (#effacer): Removes the message of "Show text".
+- Write above [Écrire au-dessus] (#ecrire): Writes a small text above the object, which follows it. An empty text removes it. Settings: Object: one object of the scene; The text.
+- Change the text [Modifier le texte] (#texte): Changes what is written on a Text object, a button with text, a panel… {score} shows a variable. Settings: Object: one object of the scene; The text.
+- Small message [Petit message] (#toast): Shows a small message at the bottom of the screen for 2.5 seconds. Settings: The text: at first: Bravo !.
+- Add to the text [Ajouter au texte] (#texte_ajouter): Adds a piece at the end of the text already written on the object. Settings: Object: one object of the scene; The text.
+- Master volume [Volume général] (#volume): Sets the volume of everything, of the music only or of the sounds only. Settings: Slider: from 0 to 100% (at first: 100%); Choices: All · Music · Sounds.
+- Say [Dire] (#dire): Shows a sentence in a panel at the bottom of the screen. The chain waits for the player to touch. Settings: Who is speaking; The text: at first: Hello!.
+- Ask a choice [Poser un choix] (#choix): Shows answer buttons. Each answer has its output: 1 and 2. Outputs 3, 4 and the last one are only used by projects made with 4 answers or a time limit. Settings: Choice 1: at first: Yes; Choice 2: at first: No; Outputs: 1 · 2 · 3 · 4 · temps.
+- Bar above [Barre au-dessus] (#barre) (2D only): Shows a bar above the object, like a health bar. Run this node again when the value changes. Maximum 0 = remove it. Settings: Object: one object of the scene; Value: at first: 50; Maximum: at first: 100.
+- Grow smoothly [Grandir en douceur] (#taille_douce): The object changes size little by little. 1 = its starting size. Settings: Object: one object of the scene; Size: at first: 2; Seconds: at first: 0.5.
+- Glow effect [Effet lumineux] (#effet_lumineux) (2D only): The image is added to what is behind it: perfect for fire, a laser, magic. Settings: Object: one object of the scene; Choices: Yes · No.
+- Show a character [Montrer un personnage] (#personnage) (2D only): The character of a story slides in to this place, or leaves. Settings: Object: one object of the scene; Choices: Left · In the centre · Right · Hide it.
+- Change the background [Changer le décor] (#decor) (2D only): This object's image fills the screen, behind everything. The old background fades out. Settings: Object: one object of the scene.
+- Show the achievements [Montrer les succès] (#succes_liste): Shows the player the list of achievements they have earned.
+- Novel mode [Mode roman] (#roman): The sentences of "Say" add up on a page that fills the screen, like a book. "Dialogue box" goes back to normal. Settings: Choices: Full-screen text · New page · Dialogue box.
+- Text message mode [Mode SMS] (#sms): The sentences of "Say" arrive as bubbles, like on a phone. The ones said by "My name" go to the right. Settings: Choices: Phone conversation · Clear the conversation · Dialogue box; My name: at first: Me.
+- Vibration [Vibration] (#vibrer): Makes the device vibrate. 1000 ms = 1 second. Settings: Slider: from 50 to 2000 ms (at first: 100 ms).
+- Change font [Changer la police] (#police): Changes the font of a Text object during the game. Settings: Object: one object of the scene; List: YopD's font or a font of the project.
+- Set progress [Modifier la progression] (#progression): Changes the value of a progress bar, a slider, a gauge, stars… It stays between its minimum and its maximum. Settings: Object: one object of the scene; Choices: Set to · Add; Value: at first: 100.
+- Enable / disable an element [Activer / désactiver un élément] (#activer_ui): Grays out a button or another object: the finger no longer does anything to it. "Enable" makes it usable again. Settings: Object: one object of the scene; Choices: Disable (greyed out) · Enable · The opposite of now.
+- Change the choices of a list [Changer les choix d'une liste] (#changer_choix): Changes the choices of a list, tabs or an inventory. Separate them with commas. Choice shown: 0 = the first one, -1 = do not change. Settings: Object: one object of the scene; Choices: at first: Épée, Arc, Bâton; Choice shown: at first: -1.
+- Start the dialogue [Lancer le dialogue] (#lancer_dialogue) (only offered in a Novel project): The scene's dialogue starts again from its first line.
+- Go to the dialogue line [Aller à la ligne du dialogue] (#ligne_dialogue) (only offered in a Novel project): The dialogue jumps to this line of its table. Settings: Row: at first: 1.
+- Auto reading [Lecture auto] (#lecture_auto) (only offered in a Novel project): 1: the sentences go by on their own. 0: the player has to touch. Settings: Yes = 1, no = 0: at first: 1.
+- Story list [Liste de l'histoire] (#liste_histoire) (only offered in a Novel project): Fills a list variable with the sentences already read, or with the saved games. Settings: Variable: a variable to choose; Choices: History · Saved games.
+- Previous line [Phrase d'avant] (#phrase_avant) (only offered in a Novel project): Goes back to the previous sentence, even in the previous scene.
+- Skip read text [Passer le déjà lu] (#passer_lu) (only offered in a Novel project): Quickly skips the sentences the player has already read. Run again, it stops.
+- Hide the dialogue [Cacher le dialogue] (#cacher_dialogue) (only offered in a Novel project): Hides the dialogue and the menu to see the whole picture. A touch brings them back.
+- Show a dialogue line [Afficher un dialogue] (#dialogue): Writes on a text object a sentence from the data table named "Textes" (this exact name), in the player's language: one row per sentence, one column per language (fr, en…). Settings: Object: one object of the scene; Phrase name.
+- End the story [Terminer l'histoire] (#fin_histoire): Closes the dialogue; the characters and the background leave. An ending that has a name is remembered forever. Settings: Name of the ending (optional).
+- Story title screen [Écran titre de l'histoire] (#titre_histoire): Shows the title screen of a story: Continue, New game, Endings. The chain goes on with "New game". Settings: Title.
+- Replayable scene (gallery) [Scène à rejouer (galerie)] (#scene_rejouable): Marks the start and the end of a part of the story. Once seen, the player can replay it from the title screen. Settings: Choices: Start of the scene · End of the scene; Scene name (gallery).
+- Play video [Jouer la vidéo] (#video_jouer) (2D only): Plays the video of a Video object. Settings: Object: one object of the scene; Choices: Where it was · From the start.
+- Pause video [Mettre la vidéo en pause] (#video_pause) (2D only): The video stops where it is; "Play video" resumes it. Settings: Object: one object of the scene.
+- Stop video [Arrêter la vidéo] (#video_arreter) (2D only): Stops the video and goes back to its beginning. Settings: Object: one object of the scene.
+- Make talk (portrait) [Faire parler (portrait)] (#pt_parler) (2D only): The mouth of a Portrait object moves for this long. 0 = it stops. Settings: Object: one object of the scene; Slider: from 0 to 30 s (at first: 2 s).
+- Tilt head (portrait) [Pencher la tête (portrait)] (#pt_pencher) (2D only): The portrait tilts its head to this side. "By itself": from time to time. Settings: Object: one object of the scene; Choices: Left · Right · Straight · By itself.
+
+#### YopD nodes, "Game and scenes" group of the "+" menu
+
+- Restart the game [Recommencer le jeu] (#recommencer): Everything starts over: objects in their place, variables at their starting value.
+- Go to scene [Aller à la scène] (#scene): Goes to another scene. The game variables keep their value. Settings: List: the scenes of the project.
+- Run my node [Lancer mon nœud] (#fonction): Runs one of your "My nodes": a chain of nodes written once and used everywhere. Settings: List: your "My nodes".
+- Save the game [Garder la partie] (#sauver): Keeps the game variables on the device: they will still be there next time. Not the scene or object variables.
+- Load the game [Reprendre la partie] (#charger): Gives the game variables the values kept by "Save the game".
+- Next scene [Scène suivante] (#scene_suivante): Goes to the next scene in the list of scenes. On the last one, nothing happens.
+- Previous scene [Scène précédente] (#scene_precedente): Goes to the previous scene in the list of scenes. On the first one, nothing happens.
+- Restart the scene [Recommencer la scène] (#recommencer_scene): The scene starts over. The game variables keep their value: reset them yourself if needed.
+- Quit the game [Quitter le jeu] (#quitter): Closes the game. In the editor, the game stops.
+- Call an event [Appeler un événement] (#appeler): Runs every "When called" that has this name. Settings: Event name.
+- Reset the tilt [Inclinaison à zéro] (#penche_zero): The way the device is held right now becomes the "straight" position.
+- Next turn [Passer au tour suivant] (#tour_suivant): It is the next player's turn. All objects can play again and "When the turn changes" fires. Settings: Number of players: at first: 2.
+- Show reachable cells [Montrer les cases accessibles] (#cases_montrer): Colors the cells the object can reach in this many steps. In 3D, they are not drawn. Settings: Object: one object of the scene; Slider: from 1 to 12 cases (at first: 3 cases).
+- Hide the cells [Cacher les cases] (#cases_cacher): Removes the colored cells.
+- Select [Sélectionner] (#selectionner): Selects this object (only one at a time). In 2D, a yellow ring surrounds it. Settings: Object: one object of the scene.
+- Deselect [Désélectionner] (#deselectionner): No object is selected any more.
+- Attack [Attaquer] (#attaquer): The first object leaps at the second one, which loses health and blinks. At 0, "When out of health" fires. Settings: Object: two objects of the scene; Damage: at first: 1.
+- Go to scene with a fade [Aller à la scène en fondu] (#scene_fondu): The screen turns black, the scene changes, then the picture comes back. Settings: Slider: from 0.25 to 3 s (at first: 0.5 s); List: the scenes of the project.
+- Mark as played [Marquer comme ayant joué] (#a_joue): Notes that this object has already played this turn. "Next turn" resets everyone. Settings: Object: one object of the scene; Choices: Has played · Can play again.
+- Heal [Soigner] (#soigner): Gives health points back, without going over the maximum. Maximum 0 = no limit. Settings: Object: one object of the scene; Points: at first: 1; Maximum: at first: 5.
+- Damage around [Dégâts autour] (#degats_zone): Takes health from all the objects that have some, at this distance or closer. The object itself does not lose any. Settings: Object: one object of the scene; Metres: at first: 2; Damage: at first: 1.
+- Unlock an achievement [Débloquer un succès] (#succes): The player earns this achievement: a banner says so the first time. It stays earned from one game to the next. Settings: Name: at first: First step.
+- Match-3 grid [Grille à aligner 3] (#a3): Builds a match-3 game by itself. Give the same tag to at least 3 different objects: they are the kinds of pieces. Settings: Object: one object of the scene; Columns: at first: 6; Rows: at first: 6.
+- Show a possible move [Montrer un coup possible] (#a3_indice): A piece to move grows for a moment, to help the player.
+- Connect the dots [Relier les points] (#fils) (2D only): The player connects dots of the same color with a finger, cell by cell. The chosen object is the board. Settings: Object: one object of the scene; Choices: Connect the pairs · And fill every cell; Tag of the dots: at first: point.
+- Draw with a finger [Dessiner au doigt] (#dessin) (2D only): The player draws a solid line with a finger: a ball can roll on it. The chosen object is the model of the line. Ink 0 = no limit. Settings: Object: one object of the scene; Choices: Start · Stop · Erase the lines; Ink: at first: 20.
+- Place a scene [Placer une scène] (#placer_scene): Copies another scene of the project (objects and nodes) into the current scene, at this place. Example: a group of enemies. Settings: List: the scenes of the project; X: at first: 0; Y: at first: 0.
+- Remove placed scene [Retirer la scène placée] (#retirer_scene): Removes all the copies of this scene placed by "Place a scene". Settings: List: the scenes of the project.
+- Open HUD [Ouvrir le HUD] (#hud_ouvrir): Puts a 2D scene on top of the game, fixed to the screen: score, buttons, pause menu. It stays when the scene changes. Settings: List: the scenes of the project.
+- Close HUD [Fermer le HUD] (#hud_fermer): Removes the HUD.
+- Game in a slot [Partie dans un emplacement] (#partie_empl) (only offered in a Novel project): Saves, loads or deletes a game in one of the 6 slots. "Continue" resumes the automatically saved game. Settings: Choices: Save · Load · Erase · Continue; Slot (1 to 6): at first: 1.
+- Run a script [Lancer un script] (#script): Runs a Lua script of the Scripts folder. The chosen object is called self in the script. Settings: Object: one object of the scene; List: the scripts of the project.
+- Stop a script [Arrêter un script] (#script_stop): Stops this script. Settings: List: the scripts of the project.
+
+#### YopD nodes, "Conditions" group of the "+" menu
+
+- If variable [Si variable] (#si_variable): Compares a variable with a value and chooses the output. Example: if "score" is at least 10. Settings: Variable: a variable to choose; Choices: is at least · is at most · is greater than · is less than · is equal to · is different from; Outputs: yes · no · then.
+- Condition [Condition] (#condition): Chooses the output from a formula or a green node that gives yes or no. Added from the menu, it already comes connected to "Compare two values". Settings: True if; Outputs: yes · no · then.
+- If list contains [Si liste contient] (#si_contient): Yes if this item is in the list. Example: if the bag contains the key. Settings: Variable: a variable to choose; What to look for; Outputs: yes · no · then.
+- If a game is saved [Si partie gardée] (#si_sauvegarde): Yes if the player already has a saved game. Handy to show a "Continue" button. Settings: Outputs: yes · no · then.
+- If on the ground [Si au sol] (#si_sol): Yes if the object is standing on something. Settings: Object: one object of the scene; Outputs: yes · no · then.
+- If moving [Si en mouvement] (#si_bouge): Yes if the object is moving. Settings: Object: one object of the scene; Outputs: yes · no · then.
+- If touching [Si se touchent] (#si_touche): Yes if the two objects are touching right now. Settings: Object: two objects of the scene; Outputs: yes · no · then.
+- If off screen [Si hors de l'écran] (#si_hors): Yes if the object is off the screen. Settings: Object: one object of the scene; Outputs: yes · no · then.
+- If the object exists [Si l'objet existe] (#si_existe): Yes if the object has not been destroyed. Settings: Object: one object of the scene; Outputs: yes · no · then.
+- If it has the tag [Si a le tag] (#si_tag): Yes if the object has this tag. Settings: Object: one object of the scene; Tag; Outputs: yes · no · then.
+- If button pressed [Si bouton appuyé] (#si_bouton): Yes if the player is holding this game button right now. Settings: Choices: Left · Right · Jump · Action; Outputs: yes · no · then.
+- If joystick [Si joystick] (#si_joystick): Yes if the joystick is pushed to this side. "Moved": in any direction. Settings: Choices: Left · Right · Up · Down · Moved; Outputs: yes · no · then.
+- If the screen is touched [Si on touche l'écran] (#si_doigt): Yes if a finger is on the screen right now. Settings: Outputs: yes · no · then.
+- Chance out of 100 [Une chance sur 100] (#si_hasard): Yes at random. 50% = one time out of two, 10% = about one time out of ten. Settings: Slider: from 0 to 100% (at first: 50%); Outputs: yes · no · then.
+- For each object with the tag [Pour chaque objet du tag] (#pour_tag): Runs the "each" output for each object with this tag. On each turn, the object involved is that object. Settings: Tag; Outputs: each · end.
+- If the next cell is free [Si la case voisine est libre] (#si_case_libre): Yes if nothing occupies the neighboring cell ("Scenery (pass through)" objects do not count). "No" output: the object involved is the one occupying it. Settings: Object: one object of the scene; Choices: Right · Left · Up · Down; Outputs: yes · no · then.
+- If touching a tag [Si touche un tag] (#si_touche_tag): Yes if the object touches an object with this tag. "The object involved" becomes the one that is touched. Settings: Object: one object of the scene; Tag; Outputs: yes · no · then.
+- For each nearby object [Pour chaque objet proche] (#pour_proche): Runs the "each" output for each object at this distance or closer. On each turn, the object involved is that object. Settings: Object: one object of the scene; Slider: from 0.5 to 50 m (at first: 3 m); Outputs: each · end.
+- If closer than [Si plus près que] (#si_proche): Yes if the two objects are closer to each other than this distance. Settings: Object: two objects of the scene; Slider: from 0.5 to 50 m (at first: 2 m); Outputs: yes · no · then.
+- If it is the turn of [Si c'est le tour de] (#si_tour): Yes if it is this player's turn (the first one is number 1). Settings: Player: at first: 1; Outputs: yes · no · then.
+- If the touched cell is reachable [Si la case touchée est accessible] (#si_accessible): Yes if the player touched one of the cells colored by "Show reachable cells". Settings: Outputs: yes · no · then.
+- If the cell is free [Si la case est libre] (#si_case_vide): Yes if nothing occupies this cell. "No" output: the object involved is the one occupying it. Settings: Column; Row; Outputs: yes · no · then.
+- If it is selected [Si est sélectionné] (#si_selectionne): Yes if this object is the selected one. Settings: Object: one object of the scene; Outputs: yes · no · then.
+- If an object is selected [Si un objet est sélectionné] (#si_selection): Yes if an object is selected. "The object involved" becomes that one. Settings: Outputs: yes · no · then.
+- If it sees [Si voit] (#si_voit): Yes if the second object is in front of the first one, at this distance or closer. Walls do not block the view. Settings: Object: two objects of the scene; Slider: from 1 to 100 m (at first: 8 m); Outputs: yes · no · then.
+- Find the nearest [Trouver le plus proche] (#trouver_proche): Looks for the nearest object with the tag. "Yes" output: the object involved is the one found. 0 meters = no limit. Settings: Object: one object of the scene; Tag; Metres: at first: 5; Outputs: yes · no · then.
+- If has already played [Si a déjà joué] (#si_a_joue): Yes if the object was marked by "Mark as played". Settings: Object: one object of the scene; Outputs: yes · no · then.
+- Pick at random by tag [Choisir au hasard par tag] (#au_hasard): Picks an object with the tag at random. "Yes" output: the object involved is the one picked. Settings: Tag: at first: card; Outputs: yes · no · then.
+- If achievement unlocked [Si succès débloqué] (#si_succes): Yes if the player has already earned this achievement. Settings: Name: at first: First step; Outputs: yes · no · then.
+- Sequence [Séquence] (#sequence): First does the whole chain of output 1, then the one of output 2. Settings: Outputs: 1 · 2.
+- Switch on value [Selon la valeur] (#selon): If the variable equals case 1, output "1"; case 2, output "2"; otherwise "none". For more cases, put another one at the end of "none". Settings: Variable: a variable to choose; Case 1: at first: 1; Case 2: at first: 2; Outputs: 1 · 2 · none.
+- If a game is saved [Si une partie est gardée] (#si_partie) (only offered in a Novel project): Yes if there is a saved game, automatic or in this slot. Settings: Choices: Auto save · Slot; Slot (1 to 6): at first: 1; Outputs: yes · no · then.
+- If finger is on object [Si le doigt est sur l'objet] (#do_si): Yes if the finger is on this object right now. Settings: Object: one object of the scene; Choices: This object only · All of its kind; Outputs: yes · no · then.
+
+#### YopD nodes, "Look" group of the "+" menu
+
+- Opacity [Opacité] (#opacite): Makes the object more or less transparent. 100 = normal, 0 = invisible. Settings: Object: one object of the scene; Slider: from 0 to 100% (at first: 50%).
+- Fade [Fondu] (#fondu): The object appears or disappears little by little, in this time. Settings: Object: one object of the scene; Slider: from 0.25 to 10 s (at first: 1 s); Choices: Fade in · Fade out.
+- Blink [Clignoter] (#clignoter): The object blinks for this long. Example: the hero has just been hit. Settings: Object: one object of the scene; Slider: from 0.25 to 10 s (at first: 1 s).
+- Mirror [Miroir] (#miroir) (2D only): Flips the object's image like in a mirror. "Right way round" removes all flips. Settings: Object: one object of the scene; Choices: Left / right · Up / down · Right way round.
+- In front / behind [Devant / derrière] (#ordre) (2D only): Moves the object in front of or behind the others. Settings: Object: one object of the scene; Choices: To front · To back · One step forward · One step back.
+- Change the colour [Changer la couleur] (#couleur): Changes the color of the object, with a code such as #ff0000 (red). Settings: Object: one object of the scene; Colour (#rrggbb): at first: #ff0000.
+- Take the image of [Prendre l'image de] (#image_de): The first object takes the image of the second one. In 3D, it takes its model. Settings: Object: two objects of the scene.
+- Animation speed [Vitesse de l'animation] (#vitesse_anim): Speeds up or slows down the object's animation. 0 = stopped. Settings: Object: one object of the scene; Slider: from 0 to 3 x (at first: 1 x).
+- Particles [Particules] (#particules): Attaches a lasting effect to the object: fire, smoke, rain… or an effect made with the Particles tool. "Stop" removes it. Settings: Object: one object of the scene; Choices: Fire · Smoke · Sparks · Magic · Rain · Snow · Bubbles · Trail · Stop.
+- Particle burst [Salve de particules] (#salve): Launches a short effect at the object's place: explosion, confetti… Settings: Object: one object of the scene; Choices: Explosion · Confetti · Sparks · Dust · Stars.
+- Light [Lumière] (#lumiere): The object lights up what is around it, up to this distance, when there is "Darkness". 0 = off. Settings: Object: one object of the scene; Slider: from 0 to 30 m (at first: 4 m).
+- Glow [Halo lumineux] (#halo): Puts a glow of this color around the object. In 3D, on a spotlight, it is a beam of light. Settings: Object: one object of the scene; Choices: White · Yellow · Orange · Red · Green · Blue · Purple · Remove.
+- Shadow on the ground [Ombre au sol] (#ombre) (2D only): Puts a small round shadow under the object. Settings: Object: one object of the scene; Choices: Add · Remove.
+- Electric shock [Électrocution] (#elec): The object flashes blue and yellow and throws sparks for this long. Settings: Object: one object of the scene; Slider: from 0.1 to 5 s (at first: 0.6 s).
+- Passing in the background [Passage dans le décor] (#passage) (2D only): Copies of the object cross the screen at its height: clouds, birds… A new one leaves each time these seconds have passed. Negative speed = to the left. Settings: Object: one object of the scene; Seconds: at first: 4; Speed: at first: 2.
+- Stop the passings [Arrêter les passages] (#passage_stop) (2D only): No more copies leave ("Passing in the background").
+- Play named animation [Jouer l'animation nommée] (#anim_nom): Plays the animation with this name, or a movement of the Animation tool with this name. Settings: Object: one object of the scene; Choices: Once · In a loop · Back to automatic; Name: at first: marche.
+- Bounce around [Sautiller] (#sautiller) (2D only): The object's image shakes on the spot, without moving the object. Strength 0.1 = small shake. Settings: Object: one object of the scene; Choices: For the duration · While it moves · Stop; Strength: at first: 0.1; Seconds: at first: 0.5.
+- Change image [Changer l'image] (#changer_image) (2D only): The object takes an image of the project: write its name, for example star. Settings: Object: one object of the scene; Image name.
+- Object blur [Flou de l'objet] (#flou) (2D only): Makes the object's image blurry. 0 = sharp. Works with an image, not with a shape or a text. Settings: Object: one object of the scene; Slider: from 0 to 60 px (at first: 4 px).
+- Team colour [Couleur d'équipe] (#equipe) (2D only): Replaces a color of the image with the team's color. Draw the part to change in bright pink #FF00FF. Settings: Object: one object of the scene; Choices: Normal · Precise · Wide; Colour: at first: #3A7BFF; To replace: at first: #FF00FF.
+
+#### YopD nodes, "Camera and screen" group of the "+" menu
+
+- Camera follows [La caméra suit] (#camera): The camera follows this object during the game. Settings: Object: one object of the scene.
+- Fixed camera [Caméra fixe] (#camera_fixe): The camera stops following and stays where it is.
+- Place the camera [Placer la caméra] (#camera_placer): Puts the camera at this place. It no longer follows an object. Settings: X; Y.
+- Zoom [Zoom] (#zoom): Smoothly brings the view closer or farther. 1 = normal, 2 = twice as close. Settings: Slider: from 0.2 to 5 x (at first: 1.5 x).
+- Screen shake [Tremblement] (#trembler): The whole screen shakes for this long. Example: an explosion. Settings: Slider: from 0.1 to 3 s (at first: 0.4 s).
+- Flash [Flash] (#flash): A white flash covers the whole screen. Settings: Slider: from 0.1 to 3 s (at first: 0.3 s).
+- Screen fade [Fondu de l'écran] (#fondu_ecran): The screen turns black little by little, or the picture comes back from black. Settings: Slider: from 0.25 to 5 s (at first: 1 s); Choices: To black · From black.
+- Background scrolling [Défilement du décor] (#parallaxe) (2D only): The scenery follows part of the camera's movement: a distant background seems to move more slowly. 100% = fixed to the screen. Settings: Object: one object of the scene; Slider: from 0 to 100% (at first: 50%).
+- Camera limits [Limites de la caméra] (#camera_limites) (2D only): The camera never shows anything beyond this object. Choose the background image of the level. Settings: Object: one object of the scene.
+- Camera smoothness [Douceur de la caméra] (#camera_douceur): The camera follows with a small, smoother delay. 0 = glued to the object. Settings: Slider: from 0 to 100% (at first: 30%).
+- Move the camera by finger [Caméra au doigt] (#camera_doigt): The player can move the view by sliding a finger. Settings: Choices: Yes · No.
+- Screen tint [Teinte de l'écran] (#teinte_ecran): Puts a veil of color over the whole screen. Example: blue for the night. Settings: Choices: Light · Medium · Strong · Remove; Colour (#rrggbb): at first: #203080.
+- Darkness [Obscurité] (#obscurite): Brings night down on the scene. Objects that have a "Light" light up what is around them. Settings: Slider: from 0 to 100% (at first: 80%).
+- Darkened edges [Bords assombris] (#vignette): Darkens the edges of the screen. Settings: Slider: from 0 to 100% (at first: 50%).
+- Mood [Ambiance] (#ambiance): Puts rain, snow, night, fog or a sunset over the whole screen. Settings: Choices: Rain · Snow · Night · Fog · Sunset · None.
+- Camera view (3D) [Vue de la caméra (3D)] (#camera_vue) (3D only): Puts the camera behind the object, in its eyes or above it, and follows it. "Normal view" goes back to the starting view. Settings: Object: one object of the scene; Choices: Behind it · Through its eyes · From above · Normal view.
+- Field of view (3D) [Champ de vision (3D)] (#fov) (3D only): Sets how wide the camera sees. Small = like binoculars, large = very wide. Settings: Slider: from 20 to 120° (at first: 60°).
+- 3D mood [Ambiance 3D] (#ambiance_3d) (3D only): Changes the sky, the fog and the sun of a 3D scene. Settings: Choices: Day · Sunset · Night · Fog · Space · As at the start.
+- Day and night cycle [Cycle jour et nuit] (#cycle_jour): Day and night follow each other by themselves. The time set is that of one full day; 0 stops it. Settings: Slider: from 0 to 600 s (at first: 60 s).
+- Rotating camera (3D) [Caméra qui tourne (3D)] (#camera_tourne) (3D only): The camera turns around the scene by itself. 0 = it stops. Settings: Slider: from -180 to 180 °/s (at first: 20 °/s).
+- Screen transition [Transition de l'écran] (#transition): A black circle or curtain closes or opens the screen. After "Closing circle", the screen stays black until "Opening circle", even in another scene. Settings: Slider: from 0.25 to 3 s (at first: 0.5 s); Choices: Closing circle · Opening circle · Closing curtain · Opening curtain.
+- Screen filter [Filtre d'écran] (#filtre): Changes the whole picture of the game: black and white, glow, blur. The game's counters and buttons do not change. Settings: Choices: Black and white · Glow · Blur · None.
+- Sun (3D) [Soleil (3D)] (#soleil) (3D only): Places the sun, in degrees. Height 90 = noon, 10 = very low sun. Settings: Height: at first: 52; Direction: at first: 35.
+- 3D quality [Qualité 3D] (#qualite) (3D only): Sets how beautiful the 3D is. "Low" removes the shadows: faster on a small device. Settings: Choices: Low · Medium · High.
+- Cinema shot (3D) [Plan de cinéma (3D)] (#plan_cinema) (3D only): Films the object like in a movie or on TV, until the next camera node. Smooth change 0 = clean cut. Settings: Object: one object of the scene; Choices: TV camera · Alongside · In front, facing it · Circles around · Helicopter · Low on the road · In the driver's seat · Tracking shot behind the scenery; Smooth change (s): at first: 0.
+
+#### YopD nodes, "Physics" group of the "+" menu
+
+- World gravity [Gravité du monde] (#gravite): Changes the force that pulls the objects of this scene. Y = -9.81 is normal gravity, 0 = no gravity, X pushes sideways. Settings: X: at first: 0; Y: at first: -9.81.
+- Explosion [Explosion] (#explosion): Pushes away the objects around this one, up to 6 meters. Scenery and "Solid (does not move)" objects are not pushed. Settings: Object: one object of the scene; Slider: from 1 to 50 force (at first: 10 force).
+- Link [Relier] (#relier): Attaches two objects: rope, rod, spring, hinge, weld. "Wheel": the first object is the wheel, the second one is the car. Settings: Object: two objects of the scene; Choices: Rope · Rod · Spring · Hinge · Weld · Wheel.
+- Cut the links [Couper les liaisons] (#couper): Removes everything "Link" had attached to this object. Settings: Object: one object of the scene.
+- Bounce and friction [Rebond et frottement] (#rebond): Sets how much the object bounces and how much it slides. Friction 0 = like on ice. Settings: Object: one object of the scene; Bounce (%): at first: 50; Friction (%): at first: 20.
+- Freeze / release [Figer / libérer] (#figer): The object no longer moves at all, even when pushed. "Release" lets it go again. Settings: Object: one object of the scene; Choices: Freeze · Release.
+- Ropes and links [Cordes et liaisons] (#cordes) (2D only): Shows or hides the ropes of "Link", or lets the player cut them by sliding a finger. Settings: Choices: Visible · Hidden · Cut with a finger.
+- Push (3D) [Pousser (3D)] (#pousser3d) (3D only): Gives the object a push, in front of it and upward. Settings: Object: one object of the scene; To front: at first: 5; Upwards: at first: 0.
+- Set speed (3D) [Régler la vitesse (3D)] (#vitesse3d) (3D only): Gives the object a speed in front of it and upward. 0 and 0 = stopped dead. Settings: Object: one object of the scene; To front: at first: 0; Upwards: at first: 0.
+- Wheel motor [Moteur de roue] (#moteur_roue) (2D only): Makes a wheel attached by "Link" turn by itself. Plus = to the right, 0 = free wheel. Settings: Object: one object of the scene; Slider: from -20 to 20 tours/s (at first: 2 tours/s).
+
+#### YopD nodes, "Time" group of the "+" menu
+
+- Wait [Attendre] (#attendre): Waits this long before going on with the chain. The rest of the game does not stop. Settings: Slider: from 0.5 to 10 s (at first: 1 s).
+- Repeat [Répéter] (#fois): Runs the "each" output this many times, right away, then goes to "end". To wait between two times: "Repeat every". Settings: How many times: at first: 3; Outputs: each · end.
+- Game speed [Vitesse du jeu] (#vitesse_jeu): Slows down or speeds up the whole game. 1 = normal, 0.5 = slow motion, 2 = twice as fast. Settings: Slider: from 0 to 3 x (at first: 0.5 x).
+- Pause the game [Pause du jeu] (#pause): Pauses the game or resumes it. The buttons of a HUD still work during the pause. Settings: Choices: Pause · Resume.
+- Freeze frame [Arrêt sur image] (#gel): Everything freezes for a very short moment, to give strength to an impact. Settings: Slider: from 0.05 to 2 s (at first: 0.2 s).
+- No more often than [Pas plus souvent que] (#delai_mini): Yes the first time, then no until this time has passed. For example, it prevents shooting too fast. Settings: Slider: from 0.1 to 30 s (at first: 1 s); Outputs: yes · no · then.
+- Countdown [Compte à rebours] (#minuteur): Starts a countdown. The same name restarts it. "Time left" gives the seconds left, "Countdown finished" fires at 0. Settings: Name: at first: timer; Seconds: at first: 10.
+- Stop the countdown [Arrêter le compte à rebours] (#stop_minuteur): Stops the countdown with this name. Settings: Name: at first: timer.
+- Repeat every [Répéter toutes les] (#repeter_toutes): A timer: "start" fires right away, "each" every time this time has passed, "end" after the last time. 0 times = endless. Settings: Seconds: at first: 1; Times (0: forever): at first: 0; Outputs: start · each · end.
+- No more than once every [Pas plus d'une fois toutes les] (#delai): Like "No more often than", but each object has its own delay, for example each enemy. "No" output: the time has not passed yet. Settings: Object: one object of the scene; Slider: from 0.05 to 10 s (at first: 0.5 s); Outputs: yes · no · then.
+
+#### YopD green nodes (values to plug into a box or a slider)
+
+- Variable value [Valeur de variable] (#v_variable): Gives the value of a variable. Settings: Variable: a variable to choose.
+- Random number [Nombre au hasard] (#v_hasard): Gives a random whole number between these two numbers (both included), a new one each time. Settings: From; To.
+- Calculation [Calcul] (#v_calcul): Does a calculation with two values, or joins two texts. Dividing by 0 gives 0. Settings: Choices: A + B · A − B · A × B · A ÷ B · Join A and B · The smaller · The larger; A; B.
+- Object value [Valeur d'un objet] (#v_objet): Gives a piece of information about an object: its position, health, speed, size… "Visible" and "Touched by finger" give yes or no. Settings: Object: one object of the scene; Choices: Position X · Position Y · Size · Angle · Speed X · Speed Y · Health · Opacity · Z position (3D) · Width · Height · Visible · Progress · Touched by finger.
+- Distance between [Distance entre] (#v_distance): Gives the distance between two objects, in meters. Settings: Object: two objects of the scene.
+- Current item [Élément en cours] (#v_element): In a "For each…" loop, gives the item of the current turn.
+- Current number [Numéro en cours] (#v_numero): In a loop, gives the number of the current turn: 1, 2, 3…
+- List size [Taille de la liste] (#v_taille): Gives the number of items in the list. Settings: Variable: a variable to choose.
+- Table cell [Case du tableau] (#v_case): Gives a cell of a data table. The row and the column are given by their name or their number. Settings: List: the data tables of the project; Row; Column.
+- Play time [Temps de jeu] (#v_temps): Gives the seconds passed since the start of the game. Settings: Choices: In seconds · With hundredths.
+- Tilt [Penchement] (#v_penche): Tells how much the device is tilted, from -1 to 1. Settings: Choices: X · Y.
+- Joystick [Joystick] (#v_joystick): Tells how far the joystick is pushed, from -1 to 1. Settings: Choices: X · Y.
+- Finger position [Position du doigt] (#v_doigt): Gives the place of the scene touched by the finger (or touched last). Settings: Choices: X · Y.
+- Number of objects with the tag [Nombre d'objets du tag] (#v_compte): Gives the number of objects with this tag. Example: how many enemies are left. Settings: Tag.
+- Angle towards [Angle vers] (#v_angle): Gives the angle to go from the first object toward the second one. Plug it into "Set the angle". Settings: Object: two objects of the scene.
+- Scene number [Numéro de la scène] (#v_scene): Gives the number of the current scene (the first one is 1).
+- Time left [Temps restant] (#v_minuteur): Gives the seconds left on this countdown. Settings: Name: at first: timer.
+- Cell of an object [Case d'un objet] (#v_case_objet): Gives the column or the row of the cell where the object is. Settings: Object: one object of the scene; Choices: Column · Row.
+- Touched cell [Case touchée] (#v_case_doigt): Gives the column or the row of the cell touched by the finger. Settings: Choices: Column · Row.
+- Game turn [Tour de jeu] (#v_tour): Gives the number of the player whose turn it is, or the number of the turn. Settings: Choices: Current player · Turn number.
+- Distance in cells [Distance en cases] (#v_cases_entre): Gives the number of steps between the cells of two objects, not counting obstacles. Settings: Object: two objects of the scene.
+- Card combination [Combinaison de cartes] (#v_poker): Gives the best poker hand of the cards with the tag, from 0 (no card) to 9 (straight flush). Each card has two object variables with these exact names: "valeur" (2 to 14) and "couleur" (its suit). Settings: Choices: Its rank (0 to 9) · Its name; Tag: at first: main.
+- Connected wires [Fils reliés] (#v_fils) (2D only): Tells how far the player has got in "Connect the dots". Settings: Choices: Connected pairs · Filled cells.
+- Ink left [Encre restante] (#v_encre) (2D only): Gives the ink left for "Draw with a finger", from 100 (full) to 0.
+- Transform a number [Transformer un nombre] (#v_nombre): Transforms a number: round it, remove the decimals, remove the minus sign… Sine and cosine are in degrees. Settings: Choices: Round · Drop the decimals · Drop the minus sign · Square root · Sine · Cosine; Number: at first: 0.
+- Compare two values [Comparer deux valeurs] (#v_comparer): Compares two values and gives yes or no. Plug it into "Condition". Settings: Choices: A = B · A ≠ B · A > B · A < B · A ≥ B · A ≤ B; A: at first: 0; B: at first: 0.
+- And / Or [Et / Ou] (#v_logique): Combines two yes / no answers. "A and B": both are needed. "A or B": one is enough. Settings: Choices: A and B · A or B · The opposite of A; A; B.
+- List contains [La liste contient] (#v_contient): Gives yes if this item is in the list. Settings: Variable: a variable to choose; What to look for.
+- List item [Élément de la liste] (#v_element_liste): Gives the item of the list with this number (the first one is 1). Settings: Variable: a variable to choose; Number: at first: 1.
+- Table rows [Lignes du tableau] (#v_lignes): Gives the number of rows of the data table. Settings: List: the data tables of the project.
+- Number of letters [Nombre de lettres] (#v_lettres): Gives the number of letters of a text. Settings: Text.
+- Number of same objects [Nombre d'objets pareils] (#v_pareils): Tells how many objects have the same name as this one: itself and its copies. Settings: Object: one object of the scene.
+- Variable by its name [Variable par son nom] (#v_var_nom): Gives the value of the variable whose name you write. The name can be built, for example "score" joined to a number. Settings: Name.
+- Script value [Valeur d'un script] (#v_script): Gives what a Lua script answers (with return). The script is read again from the start each time. Settings: Object: one object of the scene; List: the scripts of the project.
+- Touched cell height [Hauteur de la case touchée] (#v_hauteur_doigt): Gives the height of the touched cell ("Cell height").
+- Height under object [Hauteur sous un objet] (#v_hauteur_objet): Gives the height of the cell where the object is. Settings: Object: one object of the scene.
+- Touched cell terrain [Terrain de la case touchée] (#v_terrain_doigt): Gives the name of the terrain of the touched cell (empty if there is none).
+- Touched cell cost [Coût de la case touchée] (#v_cout_doigt): Gives the number of steps needed to enter the touched cell (1 without a terrain).
+- Terrain under object [Terrain sous un objet] (#v_terrain_objet): Gives the name of the terrain where the object is. Settings: Object: one object of the scene.
+- Defence under object [Défense sous un objet] (#v_defense_objet): Gives the defense of the terrain where the object is. Settings: Object: one object of the scene.
+- Object under finger [Objet sous le doigt] (#v_do_sous): Gives the name of the object under the finger (empty if there is none).
+- Object at this place [Objet à cet endroit] (#v_do_ici): Gives the name of the object at this place of the screen (empty if there is none). Settings: X: at first: 0; Y: at first: 0.
 
 ### YopD online projects
 

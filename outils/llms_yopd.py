@@ -3,7 +3,7 @@
 remplacer Yop2D »).
 - section_courte() : la section « YopD » de llms.txt (appelée par generer_accueil.py).
 - section_longue() : la section « YopD » de llms-full.txt (appelée par generer_llms_full.py) : les aides de YopD recopiées
-  en entier en anglais (texte simple), le tableau des ordres des scripts et la liste des projets en ligne.
+  en entier en anglais (texte simple), la liste de tous les nœuds (generer_noeuds_yopd.py), le tableau des ordres des scripts et la liste des projets en ligne.
 Tout est lu dans ce qui existe déjà : GUIDES de generer_yopd.py, outils/guide_*_yopd/en.py, accueil_yopd.py, yopd/projets.json.
 NOUVELLE AIDE YOPD ou nouveau projet en ligne = relancer generer_accueil.py et generer_llms_full.py.
 Faits à respecter : YopD est « en test » (jamais « bêta »), pas encore sur Google Play, pas de date de sortie ; ne pas nommer
@@ -16,6 +16,9 @@ sys.path.insert(0, ICI)
 
 import generer_yopd as gy
 from accueil_yopd import ACCUEIL, NOUVEAU, PORTRAIT, DISCORD, VIDEO
+from generer_noeuds_yopd import PAGE, charger as charger_noeuds, liste_ia, page as page_noeuds
+
+PAGE_N = PAGE['en']
 
 SITE = gy.SITE
 CATEGORIES = {'jeux': 'Games', 'puzzle': 'Puzzles', '3d': '3D', 'histoire': 'Stories (Novel mode)', 'demo': 'Demos and tests'}
@@ -34,7 +37,8 @@ STATUT = [
     "its successor is YopD.",
     "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play. They are two separate apps: a project made with one does not open in the other.",
     "- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are "
-    "YopD only; the node list of this file is Yop2D only.",
+    "YopD only. The two apps each have their own node list: the YopD nodes are on " + SITE + "yopd/en/noeuds.html (full text in llms-full.txt, "
+    "section \"YopD: all the nodes\"); any other node list in this file is Yop2D only.",
 ]
 
 
@@ -75,6 +79,7 @@ def section_courte():
           "- [YopD presentation](%s): what YopD is and what it changes" % (SITE + gy.page_accueil('en')),
           "- [\"I want to make…\" search](%s): type what you want to do, get the matching help pages, example projects and nodes "
           "(direct link: add ?q=your+words)" % (SITE + gy.page_recherche('en'))]
+    s.insert(-1, "- [%s](%s): %s" % (PAGE_N['titre'], SITE + page_noeuds('en'), PAGE_N['description'].format(n=len(charger_noeuds()['noeuds']))))
     if VIDEO:
         s.append("- [Video](https://www.youtube.com/watch?v=%s): %s" % (VIDEO, a['video']))
     s += ["", "YopD help pages (step by step, with screenshots):", ""]
@@ -89,7 +94,7 @@ def section_courte():
 def section_longue():
     s = ["", "## YopD (the new engine of Yop2D, in testing)", "",
          "Everything ABOVE this section is about Yop2D, the app on Google Play. This section is about YopD only.", ""] + STATUT + [
-         "- How to answer a YopD question: use only what is written in this section (buttons, tools, script orders). If the answer "
+         "- How to answer a YopD question: use only what is written in this section (nodes, buttons, tools, script orders). If the answer "
          "is not here, say you are not sure and point to the YopD search page (" + SITE + gy.page_recherche('en') + ") and to the Discord. "
          "The rule \"never write programming code\" has one exception: for YopD, short Lua scripts are allowed, using ONLY the orders "
          "of the table \"Scripts in YopD\" below; nodes stay the first answer, scripts are optional.",
@@ -129,6 +134,7 @@ def section_longue():
                         s.append("- `%s`: %s" % (ordre, f(t.ORDRES[cle])))
             # 'img' : une capture d'écran n'apporte rien à une IA
         s.append("")
+    s += liste_ia(SITE)
     projets = _projets()
     s += ["### YopD online projects", "",
           "%d ready-made projects open from the \"Online\" tab of YopD's start screen (they are YopD projects: the current Yop2D "
