@@ -311,7 +311,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   elles-mêmes (décision de l'utilisateur : chacun essaie). Lien depuis l'aide « scene », idées `vue-3d` et `camera-suit` de « Je veux faire… ». Sitemap : 13 pages.
 25/12/2026 : aide « Les bases avec les nœuds » (`bases`, `outils/guide_bases_yopd/`, 2e du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; idée de l'utilisateur : ne plus
   répéter les mêmes réponses aux débutants) : 12 MINI FICHES (une image de 2 à 4 nœuds reliés + les réglages), chacune avec son lien direct (`bases.html#deplacer-bouton`, `#tenir`, `#sauter`, `#afficher-score`, `#ramasser`,
-  `#perdre-vie`, `#recommencer`, `#score-10`, `#changer-scene`, `#cacher-montrer`, `#jouer-son`, `#attendre`). PAS DE CAPTURE À DEMANDER : `recettes.py` (mode d'emploi en tête) fait jouer chaque recette par le robot de
+  `#perdre-vie`, `#recommencer`, `#score-10`, `#changer-scene`, `#cacher-montrer`, `#jouer-son`, `#attendre`). + 12 AUTRES (24 en tout) : `#tirer`, `#toucher-ennemi`,
+  `#poursuivre`, `#apparaitre`, `#toucher-detruire`, `#cle-porte`, `#tomber`, `#camera-suit`, `#temps`, `#hasard`, `#musique`, `#garder-partie`. IDÉES POUR LA SUITE : pause, dialogue (Dire),
+  changer d'image ou de taille, suivre le doigt, plateforme mobile, meilleur score. PAS DE CAPTURE À DEMANDER : `recettes.py` (mode d'emploi en tête) fait jouer chaque recette par le robot de
   YopD (`essai`) puis photographie les nœuds dans les 13 langues (`photos` -> `yopd/guides/img/bases/<langue>/`) ; il faut YopD compilé pour ordinateur (`outils_essai/controle/compiler.sh` du dépôt yopd, libgl1-mesa-dev
   installé AVANT). `{langue}` dans le nom d'une image = une image par langue. NOUVELLE FICHE (question qui revient sur Discord) = une ligne dans recettes(), un bloc dans les 13 langues, relier l'idée dans idees.py.
   RÈGLES : la façon la plus simple, 3 nœuds au plus à la suite ; distances de YopD en MÈTRES (x + 10 = hors de l'écran).

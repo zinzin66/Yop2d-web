@@ -3872,6 +3872,18 @@ The names **btn1**, **player**, **coin**… are examples: use the names of your 
 - Hide and show an object (#cacher-montrer)
 - Play a sound (#jouer-son)
 - Wait, then act (#attendre)
+- Shoot a bullet (#tirer)
+- Destroy an enemy with a bullet (#toucher-ennemi)
+- An enemy that chases the player (#poursuivre)
+- Make enemies appear (#apparaitre)
+- Tap an object to make it disappear (#toucher-detruire)
+- A key that opens a door (#cle-porte)
+- Go back to the start after a fall (#tomber)
+- The camera follows the player (#camera-suit)
+- A countdown (#temps)
+- A random number (#hasard)
+- Add music (#musique)
+- Keep the score when the game is closed (#garder-partie)
 
 #### Move an object with a button
 
@@ -3969,6 +3981,97 @@ Tip: The sounds you added to your project are in the same list.
 - **Wait**: 2 s.
 - **Hide**: choose **player**.
 Tip: While waiting, the rest of the game goes on.
+
+#### Shoot a bullet
+
+Each tap on **btn1** makes **player** shoot a bullet straight ahead.
+- **First**: place a **bullet** object off screen. It's the model: each shot makes a copy of it.
+- **When an object is tapped**: choose **btn1**.
+- **Shoot**: choose **player**, **bullet**, 8 m/s.
+Tip: In **Shoot**, first choose who shoots, then the bullet. The bullet disappears by itself when it leaves the screen.
+
+#### Destroy an enemy with a bullet
+
+When a bullet touches an enemy, the enemy disappears.
+- **First**: write **enemy** in the **Tag** box of each enemy.
+- **When touching a tag**: choose **bullet**, **All of its kind**, **Tag** = **enemy**.
+- **Destroy**: choose **The object involved**. It's the enemy that was just hit.
+Tip: This card goes with “Shoot a bullet”. To earn points, connect **Add to variable** at the end.
+
+#### An enemy that chases the player
+
+As soon as the game starts, the enemy moves toward **player** and follows it everywhere.
+- **Chase**: choose **enemy**, **player**, 2 m/s.
+Tip: First choose who chases, then who is chased. To give the player a chance, keep the enemy slower.
+
+#### Make enemies appear
+
+Every 2 seconds, a new enemy falls from the top of the screen, never in the same place.
+- **First**: place an **enemy** object off screen, with the **Falls (gravity)** behavior (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html). It's the model.
+- **Every**: 2 s.
+- **Create a copy at**: choose **enemy**, **Y** = 5.
+- **Random number**: **From** = -6, **To** = 6. Connect its green diamond to the **X** box.
+Tip: The green node gives a different number each time. To make enemies always arrive in the same place, remove it and write a number in **X**.
+
+#### Tap an object to make it disappear
+
+Tap the balloon: it disappears and you earn 1 point.
+- **When an object is tapped**: choose **balloon**.
+- **Destroy**: choose **balloon**.
+- **Add to variable**: choose **score**, **How much more** = 1.
+Tip: An object can be tapped just like a button: no need to put a button on top.
+
+#### A key that opens a door
+
+When **player** touches the key, the key and the door disappear. The way is clear!
+- **First**: the door's behavior is **Solid (does not move)**: it blocks the way.
+- **When they touch**: choose **player**, **key**.
+- **Destroy**: choose **key**.
+- **Destroy**: choose **door**.
+Tip: For a door sound, connect **Play a sound** at the end.
+
+#### Go back to the start after a fall
+
+If **player** falls into a hole, it returns to where it was at the beginning.
+- **Falls into the void**: choose **player**.
+- **Put back at start**: choose **player**.
+Tip: To lose a life too, connect **Add to variable** at the end, with **lives** and -1.
+
+#### The camera follows the player
+
+The view moves with **player**: your level can be much bigger than the screen.
+- **Camera follows**: choose **player**.
+Tip: Put some scenery in the scene. On an empty background, you can't see the camera move.
+
+#### A countdown
+
+The time goes down by 1 every second and stops at 0.
+- **First**: create a **time** variable that starts at 30, and place a **Text** object where you write `Time: {time}`.
+- **Every**: 1 s.
+- **If variable**: choose **time**, **is greater than**, 0.
+- **Add to variable**: choose **time**, **How much more** = -1.
+Tip: To do something when time is up, use the card Do something when the score is 10 (#score-10), with **time** and 0. Make sure the last node is connected to the **yes** output.
+
+#### A random number
+
+Each tap on **btn1** draws a number from 1 to 6, like a die.
+- **First**: create a **number** variable, and place a **Text** object where you write `{number}`.
+- **When an object is tapped**: choose **btn1**.
+- **Pick at random**: choose **number**, **From** = 1, **To** = 6.
+Tip: For a one-in-two chance, draw a number from 1 to 2.
+
+#### Add music
+
+The music starts with the game and loops.
+- **First**: add a music file to your project's **Assets**, or create one with the Music tool (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/musique.html).
+- **Play music**: choose **game**.
+Tip: The music keeps playing when you change scenes. To stop it: **Stop music**.
+
+#### Keep the score when the game is closed
+
+The score is saved every time it changes, and it comes back when you restart the game.
+- **Variable changed**: choose **score**.
+Tip: All the game's variables are saved, not only the score. To start from zero: **Delete the saved game**.
 
 ### YopD help: Scripts in YopD
 (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html)
