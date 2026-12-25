@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основы работы с узлами | YopD</title>
+<meta name="description" content="Мини-карточки для начинающих в YopD: движение объекта, прыжок, счёт, жизни, смена сцены, звук… Картинка соединённых узлов и их настройки.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bases.html">
+<meta property="og:title" content="Основы работы с узлами | YopD">
+<meta property="og:description" content="Мини-карточки для начинающих в YopD: движение объекта, прыжок, счёт, жизни, смена сцены, звук… Картинка соединённых узлов и их настройки.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/bases.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bases.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/bases.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/bases.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bases.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bases.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/bases.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bases.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bases.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bases.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/bases.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/bases.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<a href="accueil.html">Начальный экран</a>
+<a href="bases.html" class="ici" aria-current="page">Основы работы с узлами</a>
+<a href="scripts.html">Скрипты в YopD</a>
+<a href="noeud-script.html">Создать узел из скрипта</a>
+<a href="novel.html">Режим Novel</a>
+<a href="portrait.html">Живой портрет</a>
+<a href="musique.html">Музыка</a>
+<a href="langue.html">Выбор языка</a>
+<a href="particules.html">Эффекты из частиц</a>
+<a href="animation.html">Анимация</a>
+<a href="texte.html">Текст</a>
+<a href="titres.html">Заголовки</a>
+<a href="retouche.html">Ретушь</a>
+<a href="prefab.html">Префаб</a>
+<a href="objet.html">Настройки объекта</a>
+<a href="comportement.html">Поведение</a>
+<a href="variables.html">Переменные</a>
+<a href="scene.html">Настройки сцены</a>
+<a href="camera-3d.html">Камера 3D-сцены</a>
+<a href="interface.html">Кнопки и интерфейс</a>
+<a href="projet.html">Меню «Проект»</a>
+<a href="pc.html">YopD на ПК</a>
+</div></details>
+<a class="chercher" href="../../ru/recherche.html">🔍 Поиск</a>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Основы работы с узлами</h1>
+<p>Мини-карточки: одна картинка, несколько узлов, настройки. И всё.</p>
+<p class="langues" dir="ltr"><a href="../bases.html" hreflang="fr">Français</a> · <a href="../en/bases.html" hreflang="en">English</a> · <a href="../es/bases.html" hreflang="es">Español</a> · <a href="../de/bases.html" hreflang="de">Deutsch</a> · <a href="../it/bases.html" hreflang="it">Italiano</a> · <a href="../pt/bases.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/bases.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/bases.html" hreflang="tr">Türkçe</a> · <a href="../zh/bases.html" hreflang="zh">中文</a> · <a href="../ja/bases.html" hreflang="ja">日本語</a> · <a href="../ar/bases.html" hreflang="ar">العربية</a> · <a href="../fa/bases.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">Имена <strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… — это примеры: используй имена своих объектов.</p>
+<div class="method"><ul><li><a href="#deplacer-bouton">Двигать объект кнопкой</a></li><li><a href="#tenir">Двигаться, пока кнопка нажата</a></li><li><a href="#sauter">Прыжок по кнопке</a></li><li><a href="#afficher-score">Показать счёт</a></li><li><a href="#ramasser">Подобрать монету</a></li><li><a href="#perdre-vie">Потерять жизнь</a></li><li><a href="#recommencer">Начать заново, когда жизни кончились</a></li><li><a href="#score-10">Сделать что-то, когда счёт равен 10</a></li><li><a href="#changer-scene">Сменить сцену</a></li><li><a href="#cacher-montrer">Спрятать и показать объект</a></li><li><a href="#jouer-son">Воспроизвести звук</a></li><li><a href="#attendre">Подождать, потом действовать</a></li></ul></div>
+<h2 id="deplacer-bouton">Двигать объект кнопкой</h2>
+<p>При каждом нажатии на <strong>btn1</strong> объект <strong>player</strong> сдвигается на один метр вправо.</p>
+<figure class="capture"><img src="../img/bases/ru/deplacer_bouton.png" alt="При нажатии на объект → Сдвинуть на" loading="lazy"><figcaption>При нажатии на объект → Сдвинуть на</figcaption></figure>
+<div class="method"><ul><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Сдвинуть на</strong>: выбери <strong>player</strong>, <strong>Добавить к X</strong> = 1, <strong>Добавить к Y</strong> = 0.</li></ul></div>
+<p class="tip">💡 Влево: X = -1. Вверх: X = 0 и Y = 1. Расстояния указаны в метрах: с числом 10 объект быстро уйдёт с экрана.</p>
+<h2 id="tenir">Двигаться, пока кнопка нажата</h2>
+<p><strong>player</strong> движется, пока палец на <strong>btn1</strong>, и останавливается, когда палец убран.</p>
+<figure class="capture"><img src="../img/bases/ru/tenir.png" alt="При нажатии на объект → Двигаться · Конец нажатия на объект → Стоп" loading="lazy"><figcaption>При нажатии на объект → Двигаться · Конец нажатия на объект → Стоп</figcaption></figure>
+<div class="method"><ul><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Двигаться</strong>: выбери <strong>player</strong>, 3 m/s.</li><li><strong>Конец нажатия на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Стоп</strong>: выбери <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Это две отдельные короткие цепочки. Чтобы двигаться влево, поставь -3.</p>
+<h2 id="sauter">Прыжок по кнопке</h2>
+<p>При каждом нажатии на <strong>btn1</strong> объект <strong>player</strong> прыгает.</p>
+<figure class="capture"><img src="../img/bases/ru/sauter.png" alt="При нажатии на объект → Прыгнуть" loading="lazy"><figcaption>При нажатии на объект → Прыгнуть</figcaption></figure>
+<div class="method"><ul><li><strong>Сначала</strong>: поведение <strong>player</strong> — <strong>Падает (гравитация)</strong>, поведение земли — <strong>Твёрдый (не двигается)</strong>.</li><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Прыгнуть</strong>: выбери <strong>player</strong>, 2 m.</li></ul></div>
+<p class="tip">💡 С <a href="comportement.html">поведением</a> <strong>Персонаж-платформер</strong> кнопка прыжка уже есть: узлы не нужны.</p>
+<h2 id="afficher-score">Показать счёт</h2>
+<p>Каждое нажатие на <strong>btn1</strong> добавляет 1 очко, а текст на экране обновляется сам.</p>
+<figure class="capture"><img src="../img/bases/ru/afficher_score.png" alt="При нажатии на объект → Прибавить к переменной" loading="lazy"><figcaption>При нажатии на объект → Прибавить к переменной</figcaption></figure>
+<div class="method"><ul><li><strong>Сначала</strong>: создай переменную <strong>score</strong>, целое число, которое начинается с 0 (<a href="variables.html">как это сделать</a>).</li><li><strong>Текст</strong>: добавь объект <strong>Текст</strong> и напиши в нём <code>Score: {score}</code>. Во время игры <code>{score}</code> превращается в число. Узлы для этого не нужны!</li><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Прибавить к переменной</strong>: выбери <strong>score</strong>, <strong>Сколько добавить</strong> = 1.</li></ul></div>
+<p class="tip">💡 Это работает со всеми твоими переменными, например <code>Lives: {lives}</code>.</p>
+<h2 id="ramasser">Подобрать монету</h2>
+<p>Когда <strong>player</strong> касается монеты, она исчезает, а счёт растёт на 1. Эти 3 узла работают для всех монет.</p>
+<figure class="capture"><img src="../img/bases/ru/ramasser.png" alt="Когда касается тега → Уничтожить → Прибавить к переменной" loading="lazy"><figcaption>Когда касается тега → Уничтожить → Прибавить к переменной</figcaption></figure>
+<div class="method"><ul><li><strong>Сначала</strong>: в настройках каждой монеты напиши <strong>coin</strong> в поле <strong>Тег</strong>. Это общая метка для нескольких объектов.</li><li><strong>Когда касается тега</strong>: выбери <strong>player</strong>, <strong>Тег</strong> = <strong>coin</strong>.</li><li><strong>Уничтожить</strong>: выбери <strong>Затронутый объект</strong>. Это монета, которой только что коснулись.</li><li><strong>Прибавить к переменной</strong>: выбери <strong>score</strong>, <strong>Сколько добавить</strong> = 1.</li></ul></div>
+<p class="tip">💡 Чтобы добавить звук, присоедини в конце <strong>Играть звук</strong>.</p>
+<h2 id="perdre-vie">Потерять жизнь</h2>
+<p>Когда <strong>player</strong> касается врага, он теряет жизнь.</p>
+<figure class="capture"><img src="../img/bases/ru/perdre_vie.png" alt="Когда касается тега → Прибавить к переменной" loading="lazy"><figcaption>Когда касается тега → Прибавить к переменной</figcaption></figure>
+<div class="method"><ul><li><strong>Сначала</strong>: создай переменную <strong>lives</strong>, которая начинается с 3, и напиши <strong>enemy</strong> в поле <strong>Тег</strong> каждого врага.</li><li><strong>Когда касается тега</strong>: выбери <strong>player</strong>, <strong>Тег</strong> = <strong>enemy</strong>.</li><li><strong>Прибавить к переменной</strong>: выбери <strong>lives</strong>, <strong>Сколько добавить</strong> = -1.</li></ul></div>
+<p class="tip">💡 Чтобы получить жизнь, сделай то же самое с 1 вместо -1.</p>
+<h2 id="recommencer">Начать заново, когда жизни кончились</h2>
+<p>Как только <strong>lives</strong> доходит до 0, игра начинается сначала, со всеми жизнями.</p>
+<figure class="capture"><img src="../img/bases/ru/recommencer.png" alt="Переменная изменилась → Если переменная → Начать игру заново" loading="lazy"><figcaption>Переменная изменилась → Если переменная → Начать игру заново</figcaption></figure>
+<div class="method"><ul><li><strong>Переменная изменилась</strong>: выбери <strong>lives</strong>.</li><li><strong>Если переменная</strong>: выбери <strong>lives</strong>, <strong>не больше</strong>, 0.</li></ul></div>
+<p class="tip">💡 Последний узел соедини с выходом <strong>да</strong>. Эта карточка дополняет «Потерять жизнь».</p>
+<h2 id="score-10">Сделать что-то, когда счёт равен 10</h2>
+<p>Как только <strong>score</strong> доходит до 10, появляется сообщение.</p>
+<figure class="capture"><img src="../img/bases/ru/score_10.png" alt="Переменная изменилась → Если переменная → Короткое сообщение" loading="lazy"><figcaption>Переменная изменилась → Если переменная → Короткое сообщение</figcaption></figure>
+<div class="method"><ul><li><strong>Переменная изменилась</strong>: выбери <strong>score</strong>.</li><li><strong>Если переменная</strong>: выбери <strong>score</strong>, <strong>равна</strong>, 10.</li><li><strong>Короткое сообщение</strong>: <strong>Текст</strong> = <strong>Победа!</strong></li></ul></div>
+<p class="tip">💡 Если счёт может перескочить с 9 на 12, выбери <strong>не меньше</strong> вместо <strong>равна</strong>. Последний узел соедини с выходом <strong>да</strong>.</p>
+<h2 id="changer-scene">Сменить сцену</h2>
+<p>Нажатие на <strong>btn1</strong> открывает другую сцену.</p>
+<figure class="capture"><img src="../img/bases/ru/changer_scene.png" alt="При нажатии на объект → Перейти на сцену" loading="lazy"><figcaption>При нажатии на объект → Перейти на сцену</figcaption></figure>
+<div class="method"><ul><li><strong>Сначала</strong>: создай вторую сцену.</li><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Перейти на сцену</strong>: выбери <strong>Level 2</strong>.</li></ul></div>
+<p class="tip">💡 Для более плавного перехода возьми узел <strong>Перейти к сцене с затемнением</strong>.</p>
+<h2 id="cacher-montrer">Спрятать и показать объект</h2>
+<p><strong>btn1</strong> прячет <strong>player</strong>, <strong>btn2</strong> возвращает его.</p>
+<figure class="capture"><img src="../img/bases/ru/cacher_montrer.png" alt="При нажатии на объект → Скрыть · При нажатии на объект → Показать" loading="lazy"><figcaption>При нажатии на объект → Скрыть · При нажатии на объект → Показать</figcaption></figure>
+<div class="method"><ul><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Скрыть</strong>: выбери <strong>player</strong>.</li><li><strong>При нажатии на объект</strong>: выбери <strong>btn2</strong>.</li><li><strong>Показать</strong>: выбери <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 С узлом <strong>Уничтожить</strong> объект исчезает навсегда. С узлом <strong>Скрыть</strong> он может вернуться.</p>
+<h2 id="jouer-son">Воспроизвести звук</h2>
+<p>При каждом нажатии на <strong>btn1</strong> слышен звук.</p>
+<figure class="capture"><img src="../img/bases/ru/jouer_son.png" alt="При нажатии на объект → Играть звук" loading="lazy"><figcaption>При нажатии на объект → Играть звук</figcaption></figure>
+<div class="method"><ul><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Играть звук</strong>: выбери <strong>Монета</strong>.</li></ul></div>
+<p class="tip">💡 Звуки, добавленные в твой проект, находятся в том же списке.</p>
+<h2 id="attendre">Подождать, потом действовать</h2>
+<p>Через 2 секунды после нажатия на <strong>btn1</strong> объект <strong>player</strong> исчезает.</p>
+<figure class="capture"><img src="../img/bases/ru/attendre.png" alt="При нажатии на объект → Ждать → Скрыть" loading="lazy"><figcaption>При нажатии на объект → Ждать → Скрыть</figcaption></figure>
+<div class="method"><ul><li><strong>При нажатии на объект</strong>: выбери <strong>btn1</strong>.</li><li><strong>Ждать</strong>: 2 s.</li><li><strong>Скрыть</strong>: выбери <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Во время ожидания остальная игра продолжается.</p>
+<p class="tip">🚀 <strong>YopD регулярно становится лучше!</strong> Он может немного опережать эту справку: возможно, кнопка переехала или новинка ещё не описана. Хотите попробовать, есть вопрос или идея? Заходите к нам в <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, мы с радостью ответим.</p>
+</main>
+<footer>YopD · Основы работы с узлами</footer>
+</body>
+</html>

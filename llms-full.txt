@@ -3854,6 +3854,122 @@ Tap the gear ⚙, at the top right.
 
 To set up your first scene, read The scene settings (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html). To make your hero move, read The behaviour of an object (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html).
 
+### YopD help: The basics with nodes
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html)
+
+Mini cards for beginners in YopD: move an object, jump, score, lives, change scene, play a sound… A picture of the connected nodes and their settings.
+The names **btn1**, **player**, **coin**… are examples: use the names of your own objects.
+
+- Move an object with a button (#deplacer-bouton)
+- Move while the button is held (#tenir)
+- Jump with a button (#sauter)
+- Show the score (#afficher-score)
+- Collect a coin (#ramasser)
+- Lose a life (#perdre-vie)
+- Restart when there are no lives left (#recommencer)
+- Do something when the score is 10 (#score-10)
+- Change scene (#changer-scene)
+- Hide and show an object (#cacher-montrer)
+- Play a sound (#jouer-son)
+- Wait, then act (#attendre)
+
+#### Move an object with a button
+
+Each tap on **btn1** moves **player** one metre to the right.
+- **When an object is tapped**: choose **btn1**.
+- **Move by**: choose **player**, **Added X** = 1, **Added Y** = 0.
+Tip: To the left: X = -1. Up: X = 0 and Y = 1. Distances are in metres: with 10, the object would soon leave the screen.
+
+#### Move while the button is held
+
+**player** moves as long as the finger stays on **btn1**, and stops when it is lifted.
+- **When an object is tapped**: choose **btn1**.
+- **Move**: choose **player**, 3 m/s.
+- **Click on an object ends**: choose **btn1**.
+- **Stop**: choose **player**.
+Tip: These are two small separate chains. To go left, use -3.
+
+#### Jump with a button
+
+Each tap on **btn1** makes **player** jump.
+- **First**: the behavior of **player** is **Falls (gravity)**, and the ground is **Solid (does not move)**.
+- **When an object is tapped**: choose **btn1**.
+- **Jump**: choose **player**, 2 m.
+Tip: With the **Platformer character** behavior (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html), the jump button is already there: no node needed.
+
+#### Show the score
+
+Each tap on **btn1** adds 1 point, and the text on screen updates by itself.
+- **First**: create a variable **score**, a whole number starting at 0 (how to (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/variables.html)).
+- **Text**: add a **Text** object and write `Score: {score}` in it. During the game, `{score}` becomes the number. No node for that!
+- **When an object is tapped**: choose **btn1**.
+- **Add to variable**: choose **score**, **How much more** = 1.
+Tip: This works with all your variables, for example `Lives: {lives}`.
+
+#### Collect a coin
+
+When **player** touches a coin, it disappears and the score goes up by 1. These 3 nodes work for all the coins.
+- **First**: in the settings of each coin, write **coin** in the **Tag** box. A tag is a label shared by several objects.
+- **When touching a tag**: choose **player**, **Tag** = **coin**.
+- **Destroy**: choose **The object involved**. That is the coin that was just touched.
+- **Add to variable**: choose **score**, **How much more** = 1.
+Tip: To add a sound, connect **Play a sound** at the end.
+
+#### Lose a life
+
+When **player** touches an enemy, it loses a life.
+- **First**: create a variable **lives** starting at 3, and write **enemy** in the **Tag** box of each enemy.
+- **When touching a tag**: choose **player**, **Tag** = **enemy**.
+- **Add to variable**: choose **lives**, **How much more** = -1.
+Tip: To gain a life, do the same with 1 instead of -1.
+
+#### Restart when there are no lives left
+
+As soon as **lives** reaches 0, the game starts again from the beginning, with all the lives.
+- **Variable changed**: choose **lives**.
+- **If variable**: choose **lives**, **is at most**, 0.
+Tip: Make sure the last node is connected to the **yes** output. This card goes with “Lose a life”.
+
+#### Do something when the score is 10
+
+As soon as **score** reaches 10, a message appears.
+- **Variable changed**: choose **score**.
+- **If variable**: choose **score**, **is equal to**, 10.
+- **Small message**: **The text** = **You win!**
+Tip: If the score can jump from 9 to 12, choose **is at least** instead of **is equal to**. Make sure the last node is connected to the **yes** output.
+
+#### Change scene
+
+A tap on **btn1** opens another scene.
+- **First**: create the second scene.
+- **When an object is tapped**: choose **btn1**.
+- **Go to scene**: choose **Level 2**.
+Tip: For a smoother change, use the **Go to scene with a fade** node.
+
+#### Hide and show an object
+
+**btn1** hides **player**, **btn2** brings it back.
+- **When an object is tapped**: choose **btn1**.
+- **Hide**: choose **player**.
+- **When an object is tapped**: choose **btn2**.
+- **Show**: choose **player**.
+Tip: With **Destroy**, the object is gone for good. With **Hide**, it can come back.
+
+#### Play a sound
+
+Each tap on **btn1** plays a sound.
+- **When an object is tapped**: choose **btn1**.
+- **Play a sound**: choose **Coin**.
+Tip: The sounds you added to your project are in the same list.
+
+#### Wait, then act
+
+2 seconds after the tap on **btn1**, **player** disappears.
+- **When an object is tapped**: choose **btn1**.
+- **Wait**: 2 s.
+- **Hide**: choose **player**.
+Tip: While waiting, the rest of the game goes on.
+
 ### YopD help: Scripts in YopD
 (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html)
 

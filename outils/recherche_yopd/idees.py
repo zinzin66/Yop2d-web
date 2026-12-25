@@ -44,7 +44,7 @@ def I(ident, theme, icone, textes, noeuds=(), aussi=(), comps=(), objets=(), out
 I('plateforme', 'perso', '🦘', {
     'fr': ("Un héros qui court et qui saute", "sauter saut courir marcher plateforme plateformer mario niveau personnage joueur bouger déplacer gravité échelle grimper"),
     'en': ("A hero who runs and jumps", "jump jumping run walk platform platformer mario level character player move gravity ladder climb")},
-  noeuds=['Sauter'], aussi=['Tombe dans le vide', 'Remettre au départ', 'Si au sol'], comps=['2d3', '3d3'], guides=['comportement#plateforme', 'scripts#camera'],
+  noeuds=['Sauter'], aussi=['Tombe dans le vide', 'Remettre au départ', 'Si au sol'], comps=['2d3', '3d3'], guides=['bases#sauter', 'comportement#plateforme', 'scripts#camera'],
   projets=['lutin_pieces', 'tour_plateformes', 'balade_soleil'])
 I('joystick', 'perso', '🕹️', {
     'fr': ("Déplacer un personnage au joystick", "joystick manette stick bouger déplacer marcher contrôler diriger commander vu de dessus personnage joueur héros"),
@@ -91,7 +91,7 @@ I('voir', 'ennemis', '👁️', {
 I('vie', 'ennemis', '❤️', {
     'fr': ("Points de vie, barre de vie et dégâts", "vie vies pv santé dégâts blesser barre de vie coeur mourir mort soigner potion attaquer frapper combat"),
     'en': ("Health, health bar and damage", "life lives hp health damage hurt hit bar heart die death heal potion attack fight combat")},
-  noeuds=['Barre au-dessus', "Quand n'a plus de vie", 'Donner de la vie', 'Enlever de la vie', 'Attaquer', 'Soigner', 'Dégâts autour'],
+  noeuds=['Barre au-dessus', "Quand n'a plus de vie", 'Donner de la vie', 'Enlever de la vie', 'Attaquer', 'Soigner', 'Dégâts autour'], guides=['bases#perdre-vie', 'bases#recommencer'],
   projets=['chevalier_gobelins', 'gardien_pont'])
 I('vagues', 'ennemis', '🌊', {
     'fr': ("Faire apparaître des ennemis ou des objets", "apparaître apparition vague spawn générer créer copie cloner dupliquer ennemis pluie infini"),
@@ -106,20 +106,20 @@ I('defense', 'ennemis', '🏰', {
 I('ramasser', 'objets', '🪙', {
     'fr': ("Ramasser des pièces ou des objets", "ramasser pièce pièces attraper collecter étoile gemme toucher disparaître bonus trésor prendre"),
     'en': ("Collect coins or items", "collect coin coins pick up pickup grab star gem touch disappear bonus treasure take")},
-  noeuds=['Quand touche un tag', 'Quand se touchent'], aussi=['Détruire', 'Ajouter à variable', 'Jouer un son'],
+  noeuds=['Quand touche un tag', 'Quand se touchent'], guides=['bases#ramasser'], aussi=['Détruire', 'Ajouter à variable', 'Jouer un son'],
   projets=['lutin_pieces', 'grotte_gemmes', 'balade_camion', 'cle_tresor'])
 I('toucher', 'objets', '💥', {
     'fr': ("Savoir quand deux objets se touchent", "collision contact toucher touchent cogner heurter détecter choc entrer zone"),
     'en': ("Know when two objects touch", "collision collide contact touch hit bump detect overlap enter zone")},
-  noeuds=['Quand se touchent', 'Quand touche un tag', 'Si se touchent', 'Si touche un tag', 'Ne se touchent plus'], projets=['boule_penche'])
+  noeuds=['Quand se touchent', 'Quand touche un tag', 'Si se touchent', 'Si touche un tag', 'Ne se touchent plus'], guides=['bases#ramasser', 'bases#perdre-vie'], projets=['boule_penche'])
 I('detruire', 'objets', '🗑️', {
     'fr': ("Faire disparaître un objet", "détruire supprimer disparaître enlever effacer cacher montrer invisible apparaître"),
     'en': ("Make an object disappear", "destroy delete remove disappear erase hide show invisible appear")},
-  noeuds=['Détruire', 'Détruire après', 'Détruire par tag', 'Cacher'], aussi=['Montrer', 'Fondu'])
+  noeuds=['Détruire', 'Détruire après', 'Détruire par tag', 'Cacher'], guides=['bases#cacher-montrer', 'bases#attendre'], aussi=['Montrer', 'Fondu'])
 I('mouvement', 'objets', '🎈', {
     'fr': ("Faire bouger, tourner ou flotter un objet", "bouger tourner rotation flotter glisser avancer déplacer balancer mouvement aller-retour va-et-vient"),
     'en': ("Make an object move, spin or float", "move spin rotate rotation float glide slide swing motion back and forth")},
-  noeuds=['Flotter', 'Tourner', 'Aller-retour', 'Glisser vers un objet', 'Avancer', 'Jouer le mouvement'], aussi=['Régler la vitesse'], outils=['Animation...'], guides=['animation#bouger'], projets=['essai_animation'])
+  noeuds=['Flotter', 'Tourner', 'Aller-retour', 'Glisser vers un objet', 'Avancer', 'Jouer le mouvement'], aussi=['Régler la vitesse'], outils=['Animation...'], guides=['bases#deplacer-bouton', 'bases#tenir', 'animation#bouger'], projets=['essai_animation'])
 I('plateforme-mobile', 'objets', '🛗', {
     'fr': ("Une plateforme qui bouge, un ascenseur", "plateforme mobile ascenseur monter descendre bouge porter lift"),
     'en': ("A moving platform or a lift", "moving platform lift elevator up down carry")},
@@ -172,7 +172,7 @@ I('decor-defile', 'objets', '🏞️', {
 I('score', 'partie', '🔢', {
     'fr': ("Compter et afficher un score", "score points compter compteur afficher nombre pièces total marquer texte"),
     'en': ("Count and show a score", "score points count counter show display number coins total text")},
-  noeuds=['Ajouter à variable'], aussi=['Modifier le texte', 'Afficher', 'Variable changée'], objets=['ui_compteur'], guides=['variables'],
+  noeuds=['Ajouter à variable'], aussi=['Modifier le texte', 'Afficher', 'Variable changée'], objets=['ui_compteur'], guides=['bases#afficher-score', 'bases#score-10', 'variables'],
   projets=['trois_gemmes', 'cueille_fleurs', 'lutin_pieces'])
 I('chrono', 'partie', '⏱️', {
     'fr': ("Un chronomètre ou un compte à rebours", "chrono chronomètre temps compte à rebours minuteur minuterie secondes limité timer durée"),
@@ -181,7 +181,7 @@ I('chrono', 'partie', '⏱️', {
 I('gagner', 'partie', '🏁', {
     'fr': ("Gagner, perdre et recommencer", "gagner perdre victoire défaite fin game over gameover recommencer rejouer partie niveau réussi"),
     'en': ("Win, lose and restart", "win lose victory defeat end game over gameover restart replay retry level complete")},
-  noeuds=['Recommencer le jeu', 'Recommencer la scène'], aussi=['Si variable', 'Dire'], projets=['cueille_fleurs', 'trois_gemmes', 'chat_souris'])
+  noeuds=['Recommencer le jeu', 'Recommencer la scène'], guides=['bases#score-10', 'bases#recommencer'], aussi=['Si variable', 'Dire'], projets=['cueille_fleurs', 'trois_gemmes', 'chat_souris'])
 I('sauvegarde', 'partie', '💾', {
     'fr': ("Garder la partie ou le record", "sauvegarder sauvegarde garder enregistrer partie progression record meilleur score reprendre continuer"),
     'en': ("Save the game or the best score", "save saving saved load progress record best high score highscore resume continue")},
@@ -204,7 +204,7 @@ I('deux-joueurs', 'partie', '👥', {
 I('bouton', 'interface', '🔘', {
     'fr': ("Un bouton à toucher", "bouton cliquer clic toucher appuyer presser touche jouer action style arrondi cadre"),
     'en': ("A button to tap", "button click tap touch press key play action style rounded border")},
-  noeuds=['Au clic sur un objet', 'Bouton appuyé'], aussi=['Bouton relâché'], objets=['ui_bouton'], guides=['interface'], projets=['menu_jeu', 'essai_video'])
+  noeuds=['Au clic sur un objet', 'Bouton appuyé'], aussi=['Bouton relâché'], objets=['ui_bouton'], guides=['bases#deplacer-bouton', 'bases#tenir', 'interface'], projets=['menu_jeu', 'essai_video'])
 I('menu', 'interface', '📋', {
     'fr': ("Un menu, un écran titre", "menu écran titre accueil démarrer jouer options réglages onglets panneau fenêtre quitter"),
     'en': ("A menu or a title screen", "menu title screen home start play options settings tabs panel window quit")},
@@ -318,7 +318,7 @@ I('zoom', 'camera', '🔎', {
 I('niveaux', 'camera', '🚪', {
     'fr': ("Passer au niveau suivant, changer de scène", "niveau niveaux scène suivant changer passer aller porte monde pièce salle"),
     'en': ("Go to the next level, change scene", "level levels scene next change go door world room")},
-  noeuds=['Aller à la scène', 'Aller à la scène en fondu', 'Scène suivante', 'Scène précédente'], projets=['lutin_pieces', 'cle_tresor'])
+  noeuds=['Aller à la scène', 'Aller à la scène en fondu', 'Scène suivante', 'Scène précédente'], guides=['bases#changer-scene'], projets=['lutin_pieces', 'cle_tresor'])
 I('transition', 'camera', '🎬', {
     'fr': ("Une belle transition entre deux écrans", "transition passage fondu écran noir rideau rond tourbillon cinéma"),
     'en': ("A nice transition between two screens", "transition fade black screen curtain circle wipe swirl cinema")},
@@ -331,7 +331,7 @@ I('bords', 'camera', '🖼️', {
 # ----- Sons et vidéo -----
 I('son', 'sons', '🔊', {
     'fr': ("Jouer un bruitage", "son bruit bruitage jouer audio effet sonore"),
-    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'])
+    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], guides=['bases#jouer-son'])
 I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},
@@ -436,15 +436,15 @@ I('hasard', 'logique', '🎲', {
 I('variable', 'logique', '📦', {
     'fr': ("Retenir une valeur (variable)", "variable valeur retenir mémoire nombre stocker chaque objet"),
     'en': ("Remember a value (variable)", "variable value remember memory number store each object")},
-  noeuds=['Modifier variable', 'Ajouter à variable', 'Valeur de variable', 'Variable changée'], guides=['variables', 'scripts#variables'], projets=['potager'])
+  noeuds=['Modifier variable', 'Ajouter à variable', 'Valeur de variable', 'Variable changée'], guides=['bases#afficher-score', 'variables', 'scripts#variables'], projets=['potager'])
 I('condition', 'logique', '❓', {
     'fr': ("Faire quelque chose seulement si…", "si condition alors sinon seulement quand vérifier comparer test"),
     'en': ("Do something only if…", "if condition then else only when check compare test")},
-  noeuds=['Si variable', 'Condition', 'Selon la valeur', 'Comparer deux valeurs'], projets=['arc_en_ciel', 'menu_jeu'])
+  noeuds=['Si variable', 'Condition', 'Selon la valeur', 'Comparer deux valeurs'], guides=['bases#score-10'], projets=['arc_en_ciel', 'menu_jeu'])
 I('attendre', 'logique', '⏳', {
     'fr': ("Attendre, répéter toutes les secondes", "attendre délai pause répéter boucle chaque seconde toutes les régulièrement plus tard"),
     'en': ("Wait, repeat every second", "wait delay repeat loop every second regularly later interval")},
-  noeuds=['Toutes les', 'Attendre', 'Répéter', 'À chaque image'], aussi=['Pas plus souvent que'], guides=['scripts#attendre'])
+  noeuds=['Toutes les', 'Attendre', 'Répéter', 'À chaque image'], aussi=['Pas plus souvent que'], guides=['bases#attendre', 'scripts#attendre'])
 I('tableau', 'logique', '📊', {
     'fr': ("Un tableau de données (monstres, objets…)", "tableau données ligne colonne liste monstres fiches statistiques excel"),
     'en': ("A data table (monsters, items…)", "table data row column list monsters stats sheet excel array")},

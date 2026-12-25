@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O básico com os nós | YopD</title>
+<meta name="description" content="Mini fichas para começar no YopD: mover um objeto, pular, pontuação, vidas, trocar de cena, tocar um som… Uma imagem dos nós ligados e os seus ajustes.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bases.html">
+<meta property="og:title" content="O básico com os nós | YopD">
+<meta property="og:description" content="Mini fichas para começar no YopD: mover um objeto, pular, pontuação, vidas, trocar de cena, tocar um som… Uma imagem dos nós ligados e os seus ajustes.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/bases.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bases.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/bases.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/bases.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bases.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bases.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/bases.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bases.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bases.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bases.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/bases.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/bases.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../pt/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ajuda ▾</summary><div class="liste">
+<a href="accueil.html">A tela inicial</a>
+<a href="bases.html" class="ici" aria-current="page">O básico com os nós</a>
+<a href="scripts.html">Os scripts no YopD</a>
+<a href="noeud-script.html">Criar um nó com um script</a>
+<a href="novel.html">O modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="musique.html">Música</a>
+<a href="langue.html">Escolher o idioma</a>
+<a href="particules.html">Efeitos de partículas</a>
+<a href="animation.html">Animação</a>
+<a href="texte.html">Texto</a>
+<a href="titres.html">Títulos</a>
+<a href="retouche.html">Retoque</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">Ajustes de um objeto</a>
+<a href="comportement.html">Comportamento</a>
+<a href="variables.html">Variáveis</a>
+<a href="scene.html">Ajustes da cena</a>
+<a href="camera-3d.html">Câmera de uma cena 3D</a>
+<a href="interface.html">Botões e interface</a>
+<a href="projet.html">Menu Projeto</a>
+<a href="pc.html">YopD no PC</a>
+</div></details>
+<a class="chercher" href="../../pt/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../pt/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>O básico com os nós</h1>
+<p>Mini fichas: uma imagem, alguns nós, os ajustes. Só isso.</p>
+<p class="langues" dir="ltr"><a href="../bases.html" hreflang="fr">Français</a> · <a href="../en/bases.html" hreflang="en">English</a> · <a href="../es/bases.html" hreflang="es">Español</a> · <a href="../de/bases.html" hreflang="de">Deutsch</a> · <a href="../it/bases.html" hreflang="it">Italiano</a> · <strong>Português</strong> · <a href="../ru/bases.html" hreflang="ru">Русский</a> · <a href="../id/bases.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/bases.html" hreflang="tr">Türkçe</a> · <a href="../zh/bases.html" hreflang="zh">中文</a> · <a href="../ja/bases.html" hreflang="ja">日本語</a> · <a href="../ar/bases.html" hreflang="ar">العربية</a> · <a href="../fa/bases.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">Os nomes <strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… são exemplos: use os nomes dos seus objetos.</p>
+<div class="method"><ul><li><a href="#deplacer-bouton">Mover um objeto com um botão</a></li><li><a href="#tenir">Avançar enquanto se pressiona</a></li><li><a href="#sauter">Pular com um botão</a></li><li><a href="#afficher-score">Mostrar a pontuação</a></li><li><a href="#ramasser">Pegar uma moeda</a></li><li><a href="#perdre-vie">Perder uma vida</a></li><li><a href="#recommencer">Recomeçar quando acabam as vidas</a></li><li><a href="#score-10">Fazer algo quando a pontuação é 10</a></li><li><a href="#changer-scene">Trocar de cena</a></li><li><a href="#cacher-montrer">Esconder e mostrar um objeto</a></li><li><a href="#jouer-son">Tocar um som</a></li><li><a href="#attendre">Esperar e depois agir</a></li></ul></div>
+<h2 id="deplacer-bouton">Mover um objeto com um botão</h2>
+<p>A cada toque em <strong>btn1</strong>, <strong>player</strong> avança um metro para a direita.</p>
+<figure class="capture"><img src="../img/bases/pt/deplacer_bouton.png" alt="Ao tocar num objeto → Deslocar de" loading="lazy"><figcaption>Ao tocar num objeto → Deslocar de</figcaption></figure>
+<div class="method"><ul><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Deslocar de</strong>: escolha <strong>player</strong>, <strong>X a mais</strong> = 1, <strong>Y a mais</strong> = 0.</li></ul></div>
+<p class="tip">💡 Para a esquerda: X = -1. Para cima: X = 0 e Y = 1. As distâncias são em metros: com 10, o objeto logo sairia da tela.</p>
+<h2 id="tenir">Avançar enquanto se pressiona</h2>
+<p><strong>player</strong> avança enquanto o dedo fica em <strong>btn1</strong> e para quando ele é levantado.</p>
+<figure class="capture"><img src="../img/bases/pt/tenir.png" alt="Ao tocar num objeto → Avançar · Fim do clique num objeto → Parar" loading="lazy"><figcaption>Ao tocar num objeto → Avançar · Fim do clique num objeto → Parar</figcaption></figure>
+<div class="method"><ul><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Avançar</strong>: escolha <strong>player</strong>, 3 m/s.</li><li><strong>Fim do clique num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Parar</strong>: escolha <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 São duas pequenas sequências separadas. Para ir para a esquerda, use -3.</p>
+<h2 id="sauter">Pular com um botão</h2>
+<p>A cada toque em <strong>btn1</strong>, <strong>player</strong> pula.</p>
+<figure class="capture"><img src="../img/bases/pt/sauter.png" alt="Ao tocar num objeto → Pular" loading="lazy"><figcaption>Ao tocar num objeto → Pular</figcaption></figure>
+<div class="method"><ul><li><strong>Antes</strong>: o comportamento de <strong>player</strong> é <strong>Cai (gravidade)</strong>, e o do chão é <strong>Sólido (não se move)</strong>.</li><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Pular</strong>: escolha <strong>player</strong>, 2 m.</li></ul></div>
+<p class="tip">💡 Com o <a href="comportement.html">comportamento</a> <strong>Personagem de plataforma</strong>, o botão de pulo já existe: nenhum nó é necessário.</p>
+<h2 id="afficher-score">Mostrar a pontuação</h2>
+<p>Cada toque em <strong>btn1</strong> soma 1 ponto, e o texto na tela se atualiza sozinho.</p>
+<figure class="capture"><img src="../img/bases/pt/afficher_score.png" alt="Ao tocar num objeto → Somar à variável" loading="lazy"><figcaption>Ao tocar num objeto → Somar à variável</figcaption></figure>
+<div class="method"><ul><li><strong>Antes</strong>: crie uma variável <strong>score</strong>, um número inteiro que começa em 0 (<a href="variables.html">como fazer</a>).</li><li><strong>Texto</strong>: coloque um objeto <strong>Texto</strong> e escreva nele <code>Score: {score}</code>. Durante o jogo, <code>{score}</code> vira o número. Nenhum nó para isso!</li><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Somar à variável</strong>: escolha <strong>score</strong>, <strong>Quanto a mais</strong> = 1.</li></ul></div>
+<p class="tip">💡 Funciona com todas as suas variáveis, por exemplo <code>Lives: {lives}</code>.</p>
+<h2 id="ramasser">Pegar uma moeda</h2>
+<p>Quando <strong>player</strong> toca uma moeda, ela desaparece e a pontuação aumenta 1. Estes 3 nós servem para todas as moedas.</p>
+<figure class="capture"><img src="../img/bases/pt/ramasser.png" alt="Quando toca numa etiqueta → Destruir → Somar à variável" loading="lazy"><figcaption>Quando toca numa etiqueta → Destruir → Somar à variável</figcaption></figure>
+<div class="method"><ul><li><strong>Antes</strong>: nos ajustes de cada moeda, escreva <strong>coin</strong> na caixa <strong>Etiqueta</strong>. É uma etiqueta comum a vários objetos.</li><li><strong>Quando toca numa etiqueta</strong>: escolha <strong>player</strong>, <strong>Etiqueta</strong> = <strong>coin</strong>.</li><li><strong>Destruir</strong>: escolha <strong>O objeto envolvido</strong>. É a moeda que acabou de ser tocada.</li><li><strong>Somar à variável</strong>: escolha <strong>score</strong>, <strong>Quanto a mais</strong> = 1.</li></ul></div>
+<p class="tip">💡 Para adicionar um som, ligue <strong>Tocar um som</strong> no fim.</p>
+<h2 id="perdre-vie">Perder uma vida</h2>
+<p>Quando <strong>player</strong> toca um inimigo, perde uma vida.</p>
+<figure class="capture"><img src="../img/bases/pt/perdre_vie.png" alt="Quando toca numa etiqueta → Somar à variável" loading="lazy"><figcaption>Quando toca numa etiqueta → Somar à variável</figcaption></figure>
+<div class="method"><ul><li><strong>Antes</strong>: crie uma variável <strong>lives</strong> que começa em 3 e escreva <strong>enemy</strong> na caixa <strong>Etiqueta</strong> de cada inimigo.</li><li><strong>Quando toca numa etiqueta</strong>: escolha <strong>player</strong>, <strong>Etiqueta</strong> = <strong>enemy</strong>.</li><li><strong>Somar à variável</strong>: escolha <strong>lives</strong>, <strong>Quanto a mais</strong> = -1.</li></ul></div>
+<p class="tip">💡 Para ganhar uma vida, faça o mesmo com 1 em vez de -1.</p>
+<h2 id="recommencer">Recomeçar quando acabam as vidas</h2>
+<p>Assim que <strong>lives</strong> chega a 0, o jogo recomeça do início, com todas as vidas.</p>
+<figure class="capture"><img src="../img/bases/pt/recommencer.png" alt="Variável mudou → Se variável → Recomeçar o jogo" loading="lazy"><figcaption>Variável mudou → Se variável → Recomeçar o jogo</figcaption></figure>
+<div class="method"><ul><li><strong>Variável mudou</strong>: escolha <strong>lives</strong>.</li><li><strong>Se variável</strong>: escolha <strong>lives</strong>, <strong>é no máximo</strong>, 0.</li></ul></div>
+<p class="tip">💡 Ligue o último nó à saída <strong>sim</strong>. Esta ficha combina com “Perder uma vida”.</p>
+<h2 id="score-10">Fazer algo quando a pontuação é 10</h2>
+<p>Assim que <strong>score</strong> chega a 10, aparece uma mensagem.</p>
+<figure class="capture"><img src="../img/bases/pt/score_10.png" alt="Variável mudou → Se variável → Pequena mensagem" loading="lazy"><figcaption>Variável mudou → Se variável → Pequena mensagem</figcaption></figure>
+<div class="method"><ul><li><strong>Variável mudou</strong>: escolha <strong>score</strong>.</li><li><strong>Se variável</strong>: escolha <strong>score</strong>, <strong>é igual a</strong>, 10.</li><li><strong>Pequena mensagem</strong>: <strong>O texto</strong> = <strong>Você venceu!</strong></li></ul></div>
+<p class="tip">💡 Se a pontuação puder passar de 9 para 12, escolha <strong>é pelo menos</strong> em vez de <strong>é igual a</strong>. Ligue o último nó à saída <strong>sim</strong>.</p>
+<h2 id="changer-scene">Trocar de cena</h2>
+<p>Um toque em <strong>btn1</strong> abre outra cena.</p>
+<figure class="capture"><img src="../img/bases/pt/changer_scene.png" alt="Ao tocar num objeto → Ir para a cena" loading="lazy"><figcaption>Ao tocar num objeto → Ir para a cena</figcaption></figure>
+<div class="method"><ul><li><strong>Antes</strong>: crie a segunda cena.</li><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Ir para a cena</strong>: escolha <strong>Level 2</strong>.</li></ul></div>
+<p class="tip">💡 Para uma troca mais suave, use o nó <strong>Ir para a cena com fundido</strong>.</p>
+<h2 id="cacher-montrer">Esconder e mostrar um objeto</h2>
+<p><strong>btn1</strong> esconde <strong>player</strong>, <strong>btn2</strong> o traz de volta.</p>
+<figure class="capture"><img src="../img/bases/pt/cacher_montrer.png" alt="Ao tocar num objeto → Esconder · Ao tocar num objeto → Mostrar" loading="lazy"><figcaption>Ao tocar num objeto → Esconder · Ao tocar num objeto → Mostrar</figcaption></figure>
+<div class="method"><ul><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Esconder</strong>: escolha <strong>player</strong>.</li><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn2</strong>.</li><li><strong>Mostrar</strong>: escolha <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Com <strong>Destruir</strong>, o objeto some de vez. Com <strong>Esconder</strong>, ele pode voltar.</p>
+<h2 id="jouer-son">Tocar um som</h2>
+<p>A cada toque em <strong>btn1</strong>, ouve-se um som.</p>
+<figure class="capture"><img src="../img/bases/pt/jouer_son.png" alt="Ao tocar num objeto → Tocar um som" loading="lazy"><figcaption>Ao tocar num objeto → Tocar um som</figcaption></figure>
+<div class="method"><ul><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Tocar um som</strong>: escolha <strong>Moeda</strong>.</li></ul></div>
+<p class="tip">💡 Os sons que você adicionou ao projeto estão na mesma lista.</p>
+<h2 id="attendre">Esperar e depois agir</h2>
+<p>2 segundos depois do toque em <strong>btn1</strong>, <strong>player</strong> desaparece.</p>
+<figure class="capture"><img src="../img/bases/pt/attendre.png" alt="Ao tocar num objeto → Esperar → Esconder" loading="lazy"><figcaption>Ao tocar num objeto → Esperar → Esconder</figcaption></figure>
+<div class="method"><ul><li><strong>Ao tocar num objeto</strong>: escolha <strong>btn1</strong>.</li><li><strong>Esperar</strong>: 2 s.</li><li><strong>Esconder</strong>: escolha <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Durante a espera, o resto do jogo continua.</p>
+<p class="tip">🚀 <strong>O YopD melhora regularmente!</strong> Ele pode estar um pouco à frente desta ajuda: talvez um botão tenha mudado de lugar ou uma novidade ainda não esteja explicada. Quer testar, tem uma pergunta ou uma ideia? Venha nos ver no <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, vamos responder com prazer.</p>
+</main>
+<footer>YopD · O básico com os nós</footer>
+</body>
+</html>

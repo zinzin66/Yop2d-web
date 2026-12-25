@@ -9,7 +9,7 @@ dans cet ordre) et « Yop2D » (accueil du site).
 NOUVEAU GUIDE = un dossier outils/<dossier>/ avec un fichier par langue de LANGUES (fr.py, en.py... : TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
 mêmes blocs dans toutes les langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
 Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
-('img', fichier de yopd/guides/img/, légende), et ('ordres',) pour la table des ordres du guide des scripts.
+('img', fichier de yopd/guides/img/, légende ; {langue} dans le nom = une image par langue), et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
@@ -35,6 +35,7 @@ NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deu
 # (nom de la page, dossier des textes) : l'ordre du menu « Aides »
 GUIDES = [
     ('accueil', 'guide_accueil_yopd'),
+    ('bases', 'guide_bases_yopd'),
     ('scripts', 'guide_scripts_yopd'),
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),
@@ -348,9 +349,10 @@ def faire_guide(guide, dossier, langue, noms, codes):
         elif sorte == 'code':
             s.append('<pre><code>%s</code></pre>' % html.escape(codes.CODES[bloc[1]], quote=False))
         elif sorte == 'img':
-            fichier = os.path.join(RACINE, 'yopd/guides/img', bloc[1])
+            image = bloc[1].replace('{langue}', langue)   # une photo par langue (guide « bases »)
+            fichier = os.path.join(RACINE, 'yopd/guides/img', image)
             if not os.path.exists(fichier):
-                sys.exit('Image manquante : yopd/guides/img/%s' % bloc[1])
+                sys.exit('Image manquante : yopd/guides/img/%s' % image)
             legende = f(bloc[2])
             # Une capture « debout » (plus haute que large) ne prend pas toute la largeur : elle serait immense sur ordinateur.
             debout = ''
@@ -362,7 +364,7 @@ def faire_guide(guide, dossier, langue, noms, codes):
             except ImportError:
                 pass
             s.append('<figure class="capture"%s><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
-                     % (debout, relatif(ici, 'yopd/guides/img/' + bloc[1]), html.escape(re.sub('<[^>]+>', '', legende)), legende))
+                     % (debout, relatif(ici, 'yopd/guides/img/' + image), html.escape(re.sub('<[^>]+>', '', legende)), legende))
         elif sorte == 'video':   # ('video', identifiant YouTube, légende)
             s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
                      'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'
