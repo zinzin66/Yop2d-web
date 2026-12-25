@@ -11,6 +11,17 @@
 <meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
 <link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/noeuds.html">
 <link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/en/noeuds.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/es/noeuds.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/de/noeuds.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/it/noeuds.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/pt/noeuds.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/ru/noeuds.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/id/noeuds.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/tr/noeuds.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/zh/noeuds.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/ja/noeuds.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/ar/noeuds.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/fa/noeuds.html">
 <link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/en/noeuds.html">
 <link rel="icon" href="logo_yopd.png">
 <link rel="stylesheet" href="../guides/guide.css">
@@ -143,7 +154,7 @@ main [id] { scroll-margin-top: 5rem; }
 <h1>Tous les nœuds de YopD</h1>
 <p>Chaque nœud expliqué simplement, avec ses réglages. Il y en a 331.</p>
 <div class="boite"><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Chercher un nœud : sauter, vie, caméra…" aria-label="Chercher un nœud : sauter, vie, caméra…"><button id="x" type="button" aria-label="Effacer" hidden>✕</button></div>
-<p class="langues" dir="ltr"><strong>Français</strong> · <a href="en/noeuds.html" hreflang="en">English</a></p>
+<p class="langues" dir="ltr"><strong>Français</strong> · <a href="en/noeuds.html" hreflang="en">English</a> · <a href="es/noeuds.html" hreflang="es">Español</a> · <a href="de/noeuds.html" hreflang="de">Deutsch</a> · <a href="it/noeuds.html" hreflang="it">Italiano</a> · <a href="pt/noeuds.html" hreflang="pt">Português</a> · <a href="ru/noeuds.html" hreflang="ru">Русский</a> · <a href="id/noeuds.html" hreflang="id">Bahasa Indonesia</a> · <a href="tr/noeuds.html" hreflang="tr">Türkçe</a> · <a href="zh/noeuds.html" hreflang="zh">中文</a> · <a href="ja/noeuds.html" hreflang="ja">日本語</a> · <a href="ar/noeuds.html" hreflang="ar">العربية</a> · <a href="fa/noeuds.html" hreflang="fa">فارسی</a></p>
 </header>
 <main>
 <div class="puces" id="groupes"><button type="button" class="on" data-g="">Tous</button><button type="button" data-g="0">⚡ Événements</button><button type="button" data-g="1">🏃 Mouvement</button><button type="button" data-g="2">📦 Objets</button><button type="button" data-g="3">🔢 Variables</button><button type="button" data-g="4">💬 Affichage et sons</button><button type="button" data-g="5">🎮 Jeu et scènes</button><button type="button" data-g="6">❓ Conditions</button><button type="button" data-g="7">🎨 Apparence</button><button type="button" data-g="8">🎥 Caméra et écran</button><button type="button" data-g="9">🧲 Physique</button><button type="button" data-g="10">⏱️ Temps</button><button type="button" data-g="99">🟢 Valeurs (nœuds verts)</button></div>
@@ -512,16 +523,20 @@ main [id] { scroll-margin-top: 5rem; }
 <footer>YopD · Tous les nœuds de YopD</footer>
 <script>const TROUVES="{n} nœud(s)";
 const $ = id => document.getElementById(id), q = $('q'), fiches = [...document.querySelectorAll('.noeud')], groupes = [...document.querySelectorAll('.groupe')];
-const norme = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const COLLE = /^(zh|ja)/.test(document.documentElement.lang); // chinois, japonais : pas d'espaces entre les mots
+const LETTRES = { œ: 'oe', ß: 'ss', ı: 'i', ى: 'ي', ی: 'ي', ک: 'ك', ة: 'ه', ـ: '' };
+const norme = s => s.normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u200c-\u200f]/g, '').normalize('NFC').toLowerCase()
+  .replace(/[œßıىیکةـ]/g, c => LETTRES[c]).replace(/[^\p{L}\p{N}\p{M}ー]+/gu, ' ').trim();
 fiches.forEach(f => { f.n = ' ' + norme(f.querySelector('h3').textContent); f.t = f.n + ' ' + norme(f.textContent) + ' '; f.m = f.t + norme(f.dataset.m) + ' '; });
+const AL = document.documentElement.lang === 'ar'; // « القفز » répond aussi à « قفز »
 let groupe = '';
 function filtrer() {
   // le début de chaque mot, « s » final oublié ; d'abord le nom, sinon toute la fiche, sinon les mots proches
-  const mots = norme(q.value).split(' ').filter(m => m.length > 1 || /\d/.test(m)).map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m);
+  const mots = norme(q.value).split(' ').filter(m => m.length > (COLLE ? 0 : 1) || /\d/.test(m)).map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m);
   // (un mot de 3 lettres ou moins doit être entier dans le texte : « vie » ne trouve pas « vient »)
-  const bon = (f, ou) => mots.every(m => f[ou].includes(' ' + m + (ou !== 'n' && m.length < 4 ? ' ' : '')));
+  const bon = (f, ou) => mots.every(m => f[ou].includes(COLLE ? m : ' ' + m + (ou !== 'n' && m.length < 4 ? ' ' : '')) || (AL && f[ou].includes(' ال' + m)));
   let ou = ['n', 't', 'm'].find(o => fiches.some(f => bon(f, o)));
-  if (ou && ou !== 'm' && fiches.filter(f => bon(f, 't')).length < 4) ou = 'm'; // peu de réponses : les mots proches en plus
+  if (ou === 't' || ou === 'n' && fiches.filter(f => bon(f, 't')).length < 4) ou = 'm'; // aucun nom trouvé, ou peu de réponses : les mots proches en plus
   let n = 0;
   fiches.forEach(f => {
     const vu = (!mots.length || (ou && (bon(f, 'n') || bon(f, ou === 'm' ? 'm' : 't')))) && (!groupe || f.closest('.groupe').dataset.g === groupe);

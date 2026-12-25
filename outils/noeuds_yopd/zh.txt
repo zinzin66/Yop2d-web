@@ -1,0 +1,331 @@
+N_DEMARRAGE: 场景一开始就触发一次。用来做游戏的准备：分数归 0、播放音乐、让摄像机跟随。
+N_TOUCHER: 手指落在屏幕上任意位置时触发。
+N_BOUTON: 玩家按下这个游戏按钮时触发。只要有节点用到它，按钮就会自动出现在屏幕上。
+N_RELACHE: 玩家松开这个游戏按钮时触发。
+N_CONTACT: 两个对象刚开始接触的那一刻触发。{N:L'objet concerné}是第二个，{N:L'autre objet}是第一个。
+N_TOMBE: 对象掉到比整个场景低很多的地方时触发。
+N_REPETER: 每过这么长时间就触发一次，不断重复。例如：每 5 秒多出现一个敌人。
+N_CHANGE: 这个变量的值每次改变时触发。
+N_AVANCER: 对象以这个速度自动前进，直到用{N:Arrêter}节点让它停下。填负数就会后退。2D 中向右走，3D 中朝正前方走。
+N_TOURNER: 对象以这个速度自动旋转，直到用{N:Arrêter}节点让它停下。
+N_SAUTER: 对象跳到这个高度，只有站在东西上面时才能跳。
+N_ARRETER: 停止对象的所有动作：移动、旋转、沿路线走、追赶……
+N_PATROUILLE: 对象在这段距离内自动来回走动。
+N_LANCER: 对象以这个速度朝自己前方飞出去，就像扔出的球。
+N_APPARAITRE: 第一个对象的副本出现在第二个对象旁边。在后面的节点里，相关对象就是这个副本。游戏中最多 150 个副本。
+N_DETRUIRE: 对象从游戏中消失。
+N_REPLACER: 对象回到最开始的位置，就算它已经被销毁也一样。
+N_CACHER: 对象变得看不见，也不再碰到任何东西。用{N:Montrer}节点可以让它回来。
+N_MONTRER: 让隐藏的对象重新出现。
+N_TAILLE: 立刻改变对象的大小。1 = 最初的大小，2 = 大一倍。
+N_CAMERA: 游戏过程中，摄像机一直跟着这个对象。
+N_SON: 播放一次声音：可以选 4 个自带声音之一，或项目“声音”文件夹里的声音。
+N_MUSIQUE: 循环播放项目里的一首音乐。同一时间只能播放一首；切换场景时音乐不会中断。
+N_STOP_MUSIQUE: 停止播放音乐。
+N_MODIFIER: 给变量一个新的值（旧的值会被替换）。
+N_AJOUTER: 给变量加上这个数字。填负数就是减去。如果是文本变量，内容会接在末尾。
+N_LIMITER: 让变量始终保持在这两个界限之间。例如：生命值在 0 到 100 之间。
+N_AFFICHER: 在屏幕上显示一条大字消息，直到用{N:Effacer le message}节点去掉它。写 {score} 可以显示变量，数字会自动更新。
+N_EFFACER: 去掉{N:Afficher}节点显示的消息。
+N_RECOMMENCER: 一切从头开始：对象回到原位，变量恢复初始值。
+N_SCENE: 切换到另一个场景。游戏变量的值会保留。
+N_FONCTION: 运行一个“我的节点”：一串节点只写一次，到处都能用。
+N_ATTENDRE: 等待这么长时间，再继续后面的节点。游戏的其他部分不会停下。
+N_SI_VARIABLE: 把变量和一个值作比较，再选择出口。例如：如果“score”至少为 10。
+N_CONDITION: 根据公式，或给出“是”“否”的绿色节点来选择出口。从菜单添加时，它已经连好了{N:Comparer deux valeurs}节点。
+N_LISTE_AJOUTER: 在列表末尾多放一个元素。例如：把钥匙放进背包。
+N_LISTE_RETIRER: 从列表中去掉一个元素（就算有几个相同的，也只去掉一个）。
+N_LISTE_VIDER: 列表里不再有任何元素。
+N_SI_CONTIENT: 如果列表里有这个元素，就走“是”。例如：背包里有没有钥匙。
+N_SAUVER: 把游戏变量保存在设备上，下次打开游戏时还在。场景变量和对象变量不会保存。
+N_CHARGER: 让游戏变量恢复成{N:Garder la partie}节点保存的值。
+N_SI_SAUVEGARDE: 如果玩家已经有保存的进度，就走“是”。适合用来决定是否显示“继续”按钮。
+N_POUR_ELEMENT: 列表里有多少个元素，“每个”出口就运行多少次。{N:Élément en cours}节点会给出当前的元素。
+N_POUR_LIGNE: 数据表里有多少行，“每个”出口就运行多少次。{N:Élément en cours}节点会给出当前行的名称。
+N_DEMANDER: 打开一个小窗口让玩家输入，回答会存进变量。后面的节点会等玩家回答完再运行。
+N_ANIMER: 播放一次攻击或受击动画；选{N:Mort}时会停在最后一张图。对象必须有这个动画。
+N_ECRIRE: 在对象上方写一小段文字，文字会跟着对象走。留空就会去掉文字。
+N_CLIC: 手指点到这个对象时触发。{N:L'objet concerné}就是被点到的那个。
+N_TEXTE: 更改文本对象、带文字的按钮、面板等上面的文字。写 {score} 可以显示变量。
+N_PENCHER: 玩家倾斜设备来控制对象移动。这个值是它的最高速度。
+N_PENCHE: 玩家把设备向这一侧倾斜时触发。
+N_COMPORTEMENT: 在游戏中改变对象的移动方式。游戏停止后，会恢复原来的行为。
+N_IMAGE: 游戏的每一帧都触发，每秒几十次（暂停时除外）。只用于需要一直关注的事情。
+N_FIN_TOUCHER: 手指离开屏幕时触发。
+N_TOUCHE_TENU: 只要手指还按在屏幕上，每一帧都触发。
+N_FIN_CLIC: 点到这个对象的手指抬起时触发。
+N_MAINTENU: 手指在对象上按住半秒时触发。
+N_FIN_CONTACT: 两个对象刚分开的那一刻触发。
+N_CONTACT_TAG: 对象碰到任何带这个标签的对象时触发。{N:L'objet concerné}是带标签的那个，{N:L'autre objet}是你选的那个（如果选了{N:Tous ses pareils}，也可能是它的副本）。
+N_SANS_VIE: 用过{N:Enlever de la vie}、{N:Attaquer}或{N:Dégâts autour}节点后，对象的生命值降到 0 时触发。
+N_SORT_ECRAN: 对象完全离开屏幕时触发。
+N_EVENEMENT: {N:Appeler un événement}节点调用这个名称时触发。这样就能从多个地方运行同一串节点。
+N_SECOUE: 玩家摇晃设备时触发。
+N_RETOUR: 玩家按下设备的“返回”键时触发。没有这个节点时，按返回键会退出游戏。
+N_FOIS: 立刻把“每个”出口连续运行这么多次，然后走“结束”出口。如果每次之间需要间隔，请用{N:Répéter toutes les}节点。
+N_VITESSE_JEU: 让整个游戏变慢或变快。1 = 正常，0.5 = 慢动作，2 = 快一倍。
+N_PAUSE: 暂停或恢复游戏。暂停时，HUD 上的按钮仍然可以使用。
+N_GEL: 所有画面定住很短的一瞬间，让撞击更有力量感。
+N_DELAI_MINI: 第一次走“是”，之后在这段时间过去之前都走“否”。例如可以防止射击太快。
+N_SI_SOL: 如果对象站在某样东西上，就走“是”。
+N_SI_BOUGE: 如果对象正在移动，就走“是”。
+N_SI_TOUCHE: 如果两个对象此刻正在接触，就走“是”。
+N_SI_HORS: 如果对象在屏幕外，就走“是”。
+N_SI_EXISTE: 如果对象没有被销毁，就走“是”。
+N_SI_TAG: 如果对象有这个标签，就走“是”。
+N_SI_BOUTON: 如果玩家此刻正按着这个游戏按钮，就走“是”。
+N_SI_JOYSTICK: 如果摇杆推向这一侧，就走“是”。{N:Bougé}：推向任何方向都算。
+N_SI_DOIGT: 如果此刻有手指按在屏幕上，就走“是”。
+N_SI_HASARD: 随机走“是”。50% = 两次里有一次，10% = 大约十次里有一次。
+N_POUR_TAG: 有多少个对象带这个标签，“每个”出口就运行多少次。每一次，相关对象就是当前的那个对象。
+N_PLACER: 立刻把对象放到这个位置。0, 0 = 画面框的中心；在 2D 中，Y 越大越靠上。在 3D 中，两个框是 X 和 Z（地面上的位置）。
+N_DEPLACER: 让对象从现在的位置移开一段距离，单位是米。X 为负数 = 向左。在 3D 中，两个框是 X 和 Z（地面上的位置）。
+N_GLISSER: 第一个对象在这段时间内平滑地移动到第二个对象那里。
+N_GLISSER_POINT: 对象在这段时间内平滑地移动到这个点。在 3D 中，两个框是 X 和 Z（地面上的位置）。
+N_POURSUIVRE: 第一个对象一直朝第二个对象跑，直到用{N:Arrêter}节点让它停下。
+N_FUIR: 第一个对象一直远离第二个对象，直到用{N:Arrêter}节点让它停下。
+N_ORIENTER: 第一个对象转向第二个对象，只转一次。
+N_ANGLE: 把对象转到这个角度。0 = 摆正。
+N_POUSSER: 朝一个方向推对象一下：0° = 向右，90° = 向上。力其实就是速度，单位是 m/s。3D 中的固体对象请用{N:Pousser (3D)}节点。
+N_VITESSE: 给对象一个向右（X）和向上（Y）的速度，单位是 m/s。3D 中的固体对象请用{N:Régler la vitesse (3D)}节点。
+N_GARDER_ECRAN: 对象再也不能离开屏幕。
+N_TRAVERSER: 对象从屏幕一边出去后，会从另一边回来。
+N_LIER: 第一个对象像粘住一样跟着第二个对象，距离保持不变。例如：主角手里的剑。
+N_TAG: 给对象这个标签，并去掉它原有的标签。标签用来一次指定多个对象。
+N_DETRUIRE_TAG: 一次销毁所有带这个标签的对象。
+N_DETRUIRE_APRES: 过了这段时间，对象会自动消失。
+N_TIRER: 第二个对象（子弹）的副本从第一个对象前面飞出，朝它面对的方向。在后面的节点里，相关对象就是子弹。
+N_CREER: 对象的副本出现在这个位置。在后面的节点里，相关对象就是这个副本。在 3D 中，两个框是 X 和 Z。
+N_VIE: 把对象的生命值设为这个数字。
+N_DEGATS: 减少生命值。降到 0 时，会触发{N:Quand n'a plus de vie}。
+N_HASARD: 把这两个数字之间的一个随机整数放进变量（包括这两个数字）。
+N_OPACITE: 让对象变得更透明或更不透明。100 = 正常，0 = 看不见。
+N_FONDU: 对象在这段时间内慢慢出现或慢慢消失。
+N_CLIGNOTER: 对象在这段时间内不停闪烁。例如：主角刚刚被打中。
+N_MIROIR: 像照镜子一样翻转对象的图片。选{N:À l'endroit}会取消所有翻转。
+N_ORDRE: 把对象移到其他对象的前面或后面。
+N_COULEUR: 用颜色代码更改对象的颜色，例如 #ff0000（红色）。
+N_IMAGE_DE: 第一个对象换成第二个对象的图片。在 3D 中，换的是模型。
+N_TOAST: 在屏幕底部显示一条小消息，持续 2.5 秒。
+N_TEXTE_AJOUTER: 在对象已有文字的末尾再接上一段。
+N_VOLUME: 调节全部声音的音量，或只调音乐、只调音效。
+N_CAMERA_FIXE: 摄像机不再跟随，停在当前位置。
+N_CAMERA_PLACER: 把摄像机放到这个位置。它不再跟随对象。
+N_ZOOM: 平滑地拉近或拉远画面。1 = 正常，2 = 近一倍。
+N_TREMBLER: 整个屏幕在这段时间内震动。例如：爆炸。
+N_FLASH: 整个屏幕闪过一道白光。
+N_FONDU_ECRAN: 屏幕慢慢变黑，或画面从黑色中慢慢恢复。
+N_SCENE_SUIVANTE: 切换到场景列表中的下一个场景。如果已经是最后一个，什么也不会发生。
+N_SCENE_PRECEDENTE: 切换到场景列表中的上一个场景。如果已经是第一个，什么也不会发生。
+N_RECOMMENCER_SCENE: 场景从头开始。游戏变量的值会保留：需要时请自己重新设置。
+N_QUITTER: 关闭游戏。在编辑器里，游戏会停止运行。
+N_APPELER: 运行所有使用这个名称的{N:Quand on appelle}节点。
+N_GRAVITE: 改变拉动这个场景中对象的力。Y = -9.81 是正常重力，0 = 没有重力，X 会往旁边推。
+N_EXPLOSION: 把周围的对象推开，最远 6 米。背景和{N:Solide (ne bouge pas)}的对象不会被推动。
+N_RELIER: 把两个对象连在一起：绳子、硬杆、弹簧、铰链、焊接。选{N:Roue}时，第一个对象是车轮，第二个是车身。
+N_COUPER: 去掉{N:Relier}节点给这个对象连上的所有东西。
+N_GLISSE_DOIGT: 手指朝这个方向快速一划后触发。
+N_MINUTEUR_FINI: 使用这个名称的倒计时到 0 时触发。
+N_DIRE: 在屏幕底部的面板里显示一句话。玩家点按后，才会继续后面的节点。
+N_CHOIX: 显示回答按钮。每个回答都有自己的出口：1 和 2。出口 3、4 和最后一个，只用于有 4 个回答或限时的项目。
+N_MINUTEUR: 开始一个倒计时。再次使用同一个名称会重新计时。{N:Temps restant}节点给出剩余秒数，到 0 时会触发{N:Fin du compte à rebours}。
+N_STOP_MINUTEUR: 停止使用这个名称的倒计时。
+N_PARALLAXE: 背景只跟着摄像机移动一部分：远处的背景看起来动得更慢。100% = 固定在屏幕上。
+N_CAMERA_LIMITES: 摄像机不会拍到这个对象以外的地方。请选择关卡的背景图。
+N_CAMERA_DOUCEUR: 摄像机稍微慢一点跟上，画面更柔和。0 = 紧紧跟着对象。
+N_CAMERA_DOIGT: 玩家可以滑动手指来移动画面。
+N_TEINTE_ECRAN: 给整个屏幕蒙上一层颜色。例如：用蓝色表现夜晚。
+N_VITESSE_ANIM: 让对象的动画变快或变慢。0 = 停住。
+N_EFFACER_PARTIE: 删除{N:Garder la partie}节点保存的进度。
+N_PENCHE_ZERO: 把现在拿设备的姿势当作“水平”位置。
+N_LIGNE_TABLEAU: 用表格某一行的值填入对象的变量。每个变量必须和对应的列同名。行可以用名称或编号来指定。
+N_PARTICULES: 给对象加上持续的特效：火焰、烟雾、下雨……或用粒子工具制作的特效。选{N:Arrêter}会去掉它。
+N_SALVE: 在对象的位置放出一次短暂的特效：爆炸、彩纸……
+N_PRIS: 手指拿起设为{N:Glissé au doigt}的对象时触发。
+N_LACHE: 手指放开设为{N:Glissé au doigt}的对象时触发。非常适合检查它有没有放对地方。
+N_CASES: 设置格子的大小，对所有格子节点都有效。格子 0, 0 在场景中心。
+N_CASE_PLACER: 把对象放到这个格子的正中间。
+N_CASE_AVANCER: 对象滑到旁边的格子。
+N_CASE_CENTRER: 对象移到它所在格子的正中间。
+N_SI_CASE_LIBRE: 如果相邻的格子里没有东西，就走“是”（{N:Décor (traversable)}的对象不算）。走“否”出口时，相关对象就是占着格子的那个。
+N_OBSCURITE: 让场景进入黑夜。带有{N:Lumière}的对象会照亮周围。
+N_LUMIERE: 场景里有{N:Obscurité}时，对象会照亮周围这个距离以内的地方。0 = 关灯。
+N_VIGNETTE: 让屏幕边缘变暗。
+N_AMBIANCE: 给整个屏幕加上雨、雪、夜晚、雾或日落。
+N_HALO: 在对象周围加上这种颜色的光晕。在 3D 中，如果对象是聚光灯，就是一道光束。
+N_OMBRE: 在对象下方加上一个小小的圆形影子。
+N_BARRE: 在对象上方显示一根条，比如血条。值改变时，请再运行一次这个节点。最大值为 0 = 去掉它。
+N_REBOND: 设置对象弹跳的程度和滑动的程度。摩擦为 0 = 像在冰上一样。
+N_FIGER: 对象完全不动，被推也不动。选{N:Libérer}可以让它重新活动。
+N_SI_TOUCHE_TAG: 如果对象碰到带这个标签的对象，就走“是”。{N:L'objet concerné}会变成被碰到的那个。
+N_TOUR_CHANGE: 每次运行{N:Passer au tour suivant}节点时触发。
+N_CAMERA_VUE: 把摄像机放在对象身后、眼睛处或上方，并跟着它。选{N:Vue normale}会回到最初的视角。
+N_FOV: 设置摄像机能看到多宽。小 = 像用望远镜看，大 = 非常宽广。
+N_HAUTEUR: 把对象放到离地面这么高的地方。
+N_AMBIANCE_3D: 更改 3D 场景的天空、雾和太阳。
+N_POUR_PROCHE: 对这个距离以内的每个对象，都运行一次“每个”出口。每一次，相关对象就是当前的那个对象。
+N_SI_PROCHE: 如果两个对象之间比这个距离更近，就走“是”。
+N_TOUR_SUIVANT: 轮到下一位玩家。所有对象都可以再次行动，并触发{N:Quand le tour change}。
+N_SI_TOUR: 如果轮到这位玩家，就走“是”（第一位玩家的编号是 1）。
+N_MELANGER: 带这个标签的对象随机交换位置。例如：记忆翻牌游戏。
+N_SUIT_DOIGT: 对象以这个速度朝屏幕上的手指移动。0 = 不再跟随。
+N_ARRIVE: 对象走完路程时触发，适用于{N:Aller à la case}、{N:S'approcher par les cases}、{N:Suivre le parcours}和{N:Sauter vers}节点。
+N_CASE_ALLER: 对象绕开被占用的格子，走到这个格子。如果没有路，就留在原地。
+N_CASES_MONTRER: 给对象在这个步数内能到达的格子涂上颜色。在 3D 中不会画出来。
+N_CASES_CACHER: 去掉涂了颜色的格子。
+N_SI_ACCESSIBLE: 如果玩家点按了{N:Montrer les cases accessibles}节点涂上颜色的格子，就走“是”。
+N_SI_CASE_VIDE: 如果这个格子里没有东西，就走“是”。走“否”出口时，相关对象就是占着格子的那个。
+N_SELECTIONNER: 选中这个对象（一次只能选一个）。在 2D 中，它周围会出现黄色圆环。
+N_DESELECTIONNER: 不再选中任何对象。
+N_SI_SELECTIONNE: 如果选中的就是这个对象，就走“是”。
+N_SI_SELECTION: 如果有对象被选中，就走“是”。{N:L'objet concerné}会变成选中的那个。
+N_MEMORISER: 记住对象现在的位置。
+N_REVENIR: 对象立刻回到{N:Mémoriser sa place}节点记住的地方。
+N_TAILLE_DOUCE: 对象慢慢改变大小。1 = 最初的大小。
+N_CYCLE_JOUR: 白天和黑夜自动交替。设置的时间是一整天的长度；0 会停止交替。
+N_EFFET_LUMINEUX: 图片会和后面的画面叠加发亮：非常适合火焰、激光、魔法。
+N_CAMERA_TOURNE: 摄像机自动绕着场景转。0 = 停下。
+N_SI_VOIT: 如果第二个对象在第一个对象前方，并且在这个距离以内，就走“是”。墙不会挡住视线。
+N_GRILLE_REMPLIR: 用对象的副本填满网格，每格一个，向右再向下排列。
+N_PARCOURS: 对象依次经过所有带这个标签的对象，按对象列表里的顺序。{N:Course (en boucle)}：像赛车一样，转弯前会减速。
+N_CASE_APPROCHER: 对象向最近的带标签的对象靠近，最多走这么多格。可以用来让电脑当对手。
+N_JOYSTICK_BOUGE: 摇杆以这个速度控制对象移动。摇杆会自动出现在屏幕上。0 = 不再控制它。
+N_JOURNAL: 游戏运行时，在“变量”窗口里写一行给你自己看的内容。适合用来找错误。只保留最后 8 行。
+N_PERSONNAGE: 故事里的角色滑入到这个位置，或者离开。
+N_DECOR: 用这个对象的图片铺满屏幕，放在所有东西后面。旧背景会慢慢消失。
+N_ATTAQUER: 第一个对象扑向第二个对象，后者会损失生命值并闪烁。降到 0 时，会触发{N:Quand n'a plus de vie}。
+N_SCENE_FONDU: 屏幕变黑，切换场景，然后画面恢复。
+N_FLOTTER: 对象在原地轻轻地上下浮动。高度为 0 = 停下。
+N_SAUT_VERS: 第一个对象沿弧线跳到第二个对象那里。到达时会触发{N:Quand arrive au bout du chemin}。
+N_TROUVER_PROCHE: 寻找最近的带标签的对象。走“是”出口时，相关对象就是找到的那个。0 米 = 不限距离。
+N_A_JOUE: 记下这个对象本回合已经行动过。{N:Passer au tour suivant}节点会让所有对象重新可以行动。
+N_SI_A_JOUE: 如果对象已被{N:Marquer comme ayant joué}节点标记，就走“是”。
+N_ECHANGER: 两个对象各自滑到对方的位置。
+N_SOIGNER: 恢复生命值，但不会超过最大值。最大值为 0 = 没有上限。
+N_TAG_PLUS: 给对象再加一个标签；其他标签保留。
+N_TAG_MOINS: 去掉对象的这个标签；其他标签保留。
+N_DEGATS_ZONE: 这个距离以内，所有有生命值的对象都会损失生命值。对象自己不会受伤。
+N_TRANSITION: 用黑色圆形或幕布关闭或打开画面。使用{N:Rond qui se ferme}后，屏幕会一直是黑的，直到使用{N:Rond qui s'ouvre}，换了场景也一样。
+N_FILTRE: 改变整个游戏画面：黑白、发光、模糊。游戏的计数和按钮不会改变。
+N_VERS_POINT: 对象转向这个点，只转一次。在 3D 中，两个框是 X 和 Z（地面上的位置）。
+N_SOLEIL: 设置太阳的位置，单位是度。高度 90 = 正午，10 = 太阳很低。
+N_QUALITE: 设置 3D 画面有多精美。选{N:Basse}会去掉阴影：在性能较弱的设备上更流畅。
+N_ELEC: 对象在这段时间内闪着蓝光和黄光，并冒出火花。
+N_PASSAGE: 对象的副本在它所在的高度横穿屏幕：云、鸟……每过这么多秒就会出现一个新的。速度为负数 = 向左。
+N_PASSAGE_STOP: 不再出现新的副本（针对{N:Passage dans le décor}节点）。
+N_RANGER: 带标签的对象以所选对象为中心，并排成一行。它们按对象变量“valeur”（名称必须完全一样）排序。例如：手里的牌。
+N_AU_HASARD: 随机选一个带标签的对象。走“是”出口时，相关对象就是选中的那个。
+N_SUCCES: 玩家获得这个成就：第一次获得时会出现横幅提示。之后每次玩都会保留。
+N_SI_SUCCES: 如果玩家已经获得这个成就，就走“是”。
+N_A3: 自动做出一个 3 消游戏。给至少 3 个不同的对象设置同一个标签：它们就是方块的种类。
+N_A3_PIECE: 每个被消除的方块在消失前触发。{N:L'objet concerné}就是这个方块。
+N_A3_FIN: 成功交换后，等所有方块都落定时触发。
+N_A3_REFUS: 交换后没有任何方块连成一线时触发：两个方块会回到原位。
+N_A3_INDICE: 一个可以移动的方块会变大一下，给玩家提示。
+N_SUCCES_LISTE: 给玩家看已经获得的成就列表。
+N_ROMAN: {N:Dire}节点的句子会一句句累积在铺满屏幕的页面上，像看书一样。选{N:Boîte de dialogue}会恢复正常。
+N_CORDES: 显示或隐藏{N:Relier}节点的绳子，或让玩家滑动手指切断它们。
+N_CORDE_COUPEE: 玩家切断绳子时触发。{N:L'objet concerné}就是可能会掉下来的那个。
+N_FILS: 玩家用手指一格一格地把相同颜色的点连起来。所选对象就是棋盘。
+N_FILS_PAIRE: 两个相同颜色的点刚连好时触发。
+N_FILS_TOUT: 全部连好时触发：玩家赢了。
+N_SMS: {N:Dire}节点的句子以气泡形式出现，像手机聊天一样。{N:Mon nom}说的话显示在右边。
+N_DESSIN: 玩家用手指画出一条实心的线：球可以在上面滚动。所选对象是线条的模板。墨水为 0 = 不限量。
+N_DESSIN_FINI: 玩家画完一条线、抬起手指时触发。
+N_ANIM_NOM: 播放使用这个名称的动画，或动画工具里使用这个名称的运动。
+N_POUSSER3D: 把对象朝它的前方和上方推一下。
+N_VITESSE3D: 给对象一个向前和向上的速度。0 和 0 = 立刻停住。
+N_MOTEUR_ROUE: 让用{N:Relier}节点连上的车轮自动转动。正数 = 向右，0 = 车轮自由转动。
+N_SEQUENCE: 先运行完出口 1 的整串节点，再运行出口 2 的。
+N_VIBRER: 让设备振动。1000 ms = 1 秒。
+N_SELON: 如果变量等于情况 1，走出口“1”；等于情况 2，走出口“2”；否则走“无”。需要更多情况时，在“无”后面再接一个这样的节点。
+N_POLICE: 在游戏中更改文本对象的字体。
+N_PLACER_SCENE: 把项目里另一个场景（对象和节点）复制到当前场景的这个位置。例如：一群敌人。
+N_RETIRER_SCENE: 去掉用{N:Placer une scène}节点放进来的这个场景的所有副本。
+N_HUD_OUVRIR: 把一个 2D 场景放在游戏上面，固定在屏幕上：分数、按钮、暂停菜单。切换场景时它也会留着。
+N_HUD_FERMER: 去掉 HUD。
+N_PROGRESSION: 更改进度条、滑块、仪表、星星等的值。它始终在最小值和最大值之间。
+N_VALEUR_UI: 玩家改变开关、复选框、滑块（松开手指时）、列表等时触发。
+N_CHAMP_FINI: 玩家在输入框里写完并确认时触发。
+N_ACTIVER_UI: 让按钮或其他对象变灰：手指点它也没有反应。选{N:Activer}可以让它重新能用。
+N_CHANGER_CHOIX: 更改列表、标签页或背包的选项。用逗号分开。显示的选项：0 = 第一个，-1 = 不改变。
+N_DIALOGUE_FINI: 场景对话的最后一句结束后触发。
+N_LANCER_DIALOGUE: 场景的对话从第一句重新开始。
+N_LIGNE_DIALOGUE: 对话跳到它的表格里的这一行。
+N_LECTURE_AUTO: 1：句子自动往下播放。0：需要玩家点按。
+N_LISTE_HISTOIRE: 把已经读过的句子，或已保存的进度，放进一个列表变量。
+N_PARTIE_EMPL: 在 6 个存档位之一保存、读取或删除进度。“继续”会接着玩自动保存的进度。
+N_PHRASE_AVANT: 回到上一句，就算它在上一个场景里也可以。
+N_PASSER_LU: 快速跳过玩家已经读过的句子。再运行一次就会停止。
+N_SI_PARTIE: 如果有自动保存的进度，或这个存档位里有进度，就走“是”。
+N_CACHER_DIALOGUE: 隐藏对话和菜单，方便看完整的画面。点按一下就会恢复。
+N_PROPRIETE: 万能节点：选择要改什么（位置、大小、文字、不透明度、标签……），再写上值。不透明度从 0 到 100；缩放 1 = 正常大小。
+N_SAUTILLER: 对象的图片在原地抖动，对象本身不移动。力为 0.1 = 轻轻抖动。
+N_REPETER_TOUTES: 一个定时器：“开始”立刻运行，每过这么长时间运行一次“每个”，最后一次之后运行“结束”。0 次 = 永不停止。
+N_DIALOGUE: 从名为“Textes”（名称必须完全一样）的数据表里取一句话，用玩家的语言写到文本对象上：每句话一行，每种语言一列（fr、en……）。
+N_CHANGER_IMAGE: 对象换成项目里的一张图片：写上图片的名称，例如 star。
+N_FIN_HISTOIRE: 关闭对话，角色和背景也会离开。有名称的结局会永远记录下来。
+N_JOUER_MOUVEMENT: 让对象播放用动画工具制作的运动。
+N_ARRETER_MOUVEMENT: 停止{N:Jouer le mouvement}节点开始的运动。
+N_TITRE_HISTOIRE: 显示故事的标题画面：继续、新游戏、结局。选“新游戏”时，会继续后面的节点。
+N_SCENE_REJOUABLE: 标记故事中一段内容的开始和结束。看过之后，玩家可以从标题画面重看。
+N_COMBINER: 两个对象消失，第三个对象的副本出现。例如：钥匙 + 挂锁 = 打开的箱子。
+N_DELAI: 和{N:Pas plus souvent que}一样，但每个对象各算各的时间，例如每个敌人。“否”出口：时间还没到。
+N_PLAN_CINEMA: 像电影或电视那样拍摄对象，直到下一个摄像机节点。平滑切换为 0 = 直接切换。
+N_SCRIPT: 运行脚本文件夹里的一个 Lua 脚本。在脚本里，所选对象叫作 self。
+N_SCRIPT_STOP: 停止这个脚本。
+N_VIDEO_JOUER: 播放视频对象里的视频。
+N_VIDEO_PAUSE: 视频停在当前位置；用{N:Jouer la vidéo}节点可以接着播放。
+N_VIDEO_ARRETER: 停止视频，并回到开头。
+N_VIDEO_FINIE: 视频播放完时触发（循环播放时永远不会触发）。
+N_FLOU: 让对象的图片变模糊。0 = 清晰。对图片有效，对形状和文本无效。
+N_EQUIPE: 把图片中的一种颜色换成队伍的颜色。请把要换的部分画成亮粉色 #FF00FF。
+N_ENNEMI_ATTAQUE: 设为{N:Patrouille}并会追赶主角的敌人追上主角时触发，之后只要还贴着主角，每秒触发一次。{N:L'objet concerné}就是这个敌人。
+N_GR_FORME: 选择方形、六边形或菱形的格子。0 = 按照{N:Taille des cases}节点的设置。请在设置高度和地形之前使用。
+N_GR_HAUTEUR: 让对象下方的所有格子都变成这个高度：可以在场景里放一个矩形。从高处攻击伤害更大。
+N_GR_TERRAIN: 对象下方的格子变成这种地形：进入需要几步（0 = 无法通过），以及能抵消多少伤害。
+N_PT_PARLER: 让头像对象的嘴巴在这段时间内动起来。0 = 停下。
+N_PT_PENCHER: 头像把头歪向这一侧。{N:Toute seule}：时不时自己歪一下。
+N_DO_SI: 如果手指此刻在这个对象上，就走“是”。
+N_V_VARIABLE: 给出变量的值。
+N_V_HASARD: 给出这两个数字之间的一个随机整数（包括这两个数字），每次都重新抽取。
+N_V_CALCUL: 用两个值做计算，或把两段文字接在一起。除以 0 时结果是 0。
+N_V_OBJET: 给出对象的一项信息：位置、生命值、速度、大小……{N:Visible}和{N:Touché par le doigt}给出“是”或“否”。
+N_V_DISTANCE: 给出两个对象之间的距离，单位是米。
+N_V_ELEMENT: 在“对每个……”的循环中，给出当前这一次的元素。
+N_V_NUMERO: 在循环中，给出现在是第几次：1、2、3……
+N_V_TAILLE: 给出列表里有多少个元素。
+N_V_CASE: 给出数据表中一个单元格的内容。行和列可以用名称或编号来指定。
+N_V_TEMPS: 给出游戏开始后过了多少秒。
+N_V_PENCHE: 告诉你设备倾斜了多少，从 -1 到 1。
+N_V_JOYSTICK: 告诉你摇杆推了多远，从 -1 到 1。
+N_V_DOIGT: 给出手指在场景中点按的位置（或最后一次点按的位置）。
+N_V_COMPTE: 给出有多少个对象带这个标签。例如：还剩几个敌人。
+N_V_ANGLE: 给出从第一个对象朝向第二个对象的角度。可以连接到{N:Régler l'angle}节点。
+N_V_SCENE: 给出当前场景的编号（第一个是 1）。
+N_V_MINUTEUR: 给出这个倒计时还剩多少秒。
+N_V_CASE_OBJET: 给出对象所在格子的列或行。
+N_V_CASE_DOIGT: 给出手指点按的格子的列或行。
+N_V_TOUR: 给出现在轮到几号玩家，或现在是第几回合。
+N_V_CASES_ENTRE: 给出两个对象的格子之间相隔几步，不考虑障碍物。
+N_V_POKER: 给出带标签的牌能组成的最好的扑克牌型，从 0（没有牌）到 9（同花顺）。每张牌有两个对象变量，名称必须完全一样：“valeur”（2 到 14）和“couleur”（花色）。
+N_V_FILS: 告诉你玩家在{N:Relier les points}里完成了多少。
+N_V_ENCRE: 给出{N:Dessiner au doigt}节点剩下的墨水，从 100（满）到 0。
+N_V_NOMBRE: 转换数字：四舍五入、去掉小数、去掉负号……正弦和余弦以度为单位。
+N_V_COMPARER: 比较两个值，给出“是”或“否”。可以连接到{N:Condition}节点。
+N_V_LOGIQUE: 把两个“是 / 否”的答案合在一起。{N:A et B}：两个都要是“是”。{N:A ou B}：有一个就够了。
+N_V_CONTIENT: 如果列表里有这个元素，就给出“是”。
+N_V_ELEMENT_LISTE: 给出列表中这个编号的元素（第一个是 1）。
+N_V_LIGNES: 给出数据表有多少行。
+N_V_LETTRES: 给出一段文字有多少个字。
+N_V_PAREILS: 告诉你有多少个对象和这个对象同名：它自己和它的副本。
+N_V_VAR_NOM: 写上变量的名称，就给出它的值。名称可以拼出来，例如“score”接上一个数字。
+N_V_SCRIPT: 给出 Lua 脚本的回答（用 return）。每次都会从头重新读取脚本。
+N_V_HAUTEUR_DOIGT: 给出点按的格子的高度（由{N:Hauteur de cases}节点设置）。
+N_V_HAUTEUR_OBJET: 给出对象所在格子的高度。
+N_V_TERRAIN_DOIGT: 给出点按的格子的地形名称（没有地形就是空的）。
+N_V_COUT_DOIGT: 给出进入点按的格子需要几步（没有地形时是 1）。
+N_V_TERRAIN_OBJET: 给出对象所在地形的名称。
+N_V_DEFENSE_OBJET: 给出对象所在地形的防御值。
+N_V_DO_SOUS: 给出手指下方对象的名称（没有对象就是空的）。
+N_V_DO_ICI: 给出屏幕上这个位置的对象名称（没有对象就是空的）。
