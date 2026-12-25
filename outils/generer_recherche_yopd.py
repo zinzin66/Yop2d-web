@@ -135,13 +135,23 @@ def donnees(langue, noms, projets, ici):
         idees.append(dict(id=i['id'], h=i['theme'], i=i['icone'], t=titre, m=mots, n=[rang[n] for n in i['noeuds']], a=[rang[n] for n in i['aussi']],
                           c=list(dict.fromkeys(N(COMPS[c]) for c in i['comps'] if c not in ('2d1', '3d1'))),
                           o=list(dict.fromkeys(N(OBJETS[o]) for o in i['objets'])), u=[N(o) for o in i['outils']], g=i['guides'], e=ex))
-    noeuds = []
+    noeuds, fiches_n = [], fiches_noeuds(langue, ici)
     for n in liste:
         qui = [num for num, p in enumerate(projets) if n in p['_noeuds']]
         qui.sort(key=lambda num: -valeur(projets[num], [n], compte))
-        noeuds.append([N(n), compte[n], qui[:MAX_EXEMPLES]])
+        noeuds.append([N(n), compte[n], qui[:MAX_EXEMPLES]] + fiches_n.get(n, []))
     pr = [dict(n=p['nom'][langue], t=p['theme'][langue], d=p['description'][langue], v=gen.relatif(ici, 'yopd/' + p['vignette']), s=p['essai_min']) for p in projets]
     return dict(idees=idees, noeuds=noeuds, projets=pr, guides=guides, reglages=reglages(langue))
+
+
+def fiches_noeuds(langue, ici):
+    """{nom français: [explication, adresse de la fiche]} (page « Tous les nœuds » ; rien pour une langue qui ne l'a pas encore)."""
+    import generer_noeuds_yopd as gn
+    if langue not in gn.LANGUES_NOEUDS:
+        return {}
+    data = gn.charger()
+    traduire, adresse = data['traduire'](langue), gen.relatif(ici, gn.page(langue))
+    return {d['nom']: [re.sub(r'\{N:([^}]+)\}', lambda m: '**%s**' % traduire(m.group(1)), d['texte'][langue]), adresse + '#' + gn.ancre(d)] for d in data['noeuds']}
 
 
 def reglages(langue):

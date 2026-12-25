@@ -95,6 +95,8 @@ function montrer({ titre, message, idees, noeud = -1, strict, projets, suite, re
   if (titre) res.append(el('p', { class: 'pour' }, titre));
   if (message) res.append(el('p', { class: 'tip' }, message, ' ', discord(), '.'));
 
+  const f = noeud >= 0 && D.noeuds[noeud];
+  if (f && f[3]) res.append(el('a', { class: 'tuto', href: f[4] }, '🧩 ' + f[0], el('small', {}, ...gras(f[3]))));
   const fiches = () => reglages.length && res.append(el('h2', {}, '⚙️ ' + T.reglage), ...reglages.map(fiche));
   if (!apres) fiches();
   if (!idees.length && noeud < 0 && !(projets || []).length) return; // la réponse est seulement un réglage

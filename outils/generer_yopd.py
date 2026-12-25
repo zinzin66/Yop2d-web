@@ -14,6 +14,7 @@ et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
+Page « Tous les nœuds » : outils/generer_noeuds_yopd.py (lancé à la fin aussi).
 Page de recherche « Je veux faire… » : outils/generer_recherche_yopd.py (lancé à la fin).
 Textes de l'accueil de YopD : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
 """
@@ -254,7 +255,7 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
     s += ['<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + adresses['en'])]
     s += ['<link rel="icon" href="%s">' % relatif(ici, 'yopd/logo_yopd.png'),
           '<link rel="stylesheet" href="%sguides/guide.css">' % haut, '<style>', STYLE, '</style>', '</head>', '<body>']
-    liens = []
+    liens = lien_noeuds(langue, ici, actuel)
     for guide, t in textes_guides(langue):
         cible = relatif(ici, page_guide(guide, langue_guides(langue)))
         classe = ' class="ici" aria-current="page"' if guide == actuel else ''
@@ -275,6 +276,21 @@ def lien_recherche(langue, ici, actuel):
     from generer_recherche_yopd import TEXTES
     return ['<a class="chercher"%s href="%s">🔍 %s</a>' % (' aria-current="page"' if actuel == 'recherche' else '', relatif(ici, page_recherche(langue)),
                                                           html.escape(TEXTES[langue]['menu']))]
+
+
+def lien_noeuds(langue, ici, actuel):
+    """« Tous les nœuds », 1re ligne du menu « Aides » (generer_noeuds_yopd.py ; page en anglais pour les langues qui ne l'ont pas encore)."""
+    from generer_noeuds_yopd import PAGE, langue_noeuds, page
+    l = langue_noeuds(langue)
+    return ['<a%s href="%s"%s>🧩 %s</a>' % (' class="ici" aria-current="page"' if actuel == 'noeuds' else '', relatif(ici, page(l)),
+                                            '' if l == langue else ' lang="en" dir="ltr"', html.escape(PAGE[l]['menu']))]
+
+
+def carte_noeuds(langue, ici):
+    from generer_noeuds_yopd import PAGE, langue_noeuds, page, charger as charger_noeuds
+    l = langue_noeuds(langue)
+    return ['<a href="%s"%s><b>🧩 %s</b>%s</a>' % (relatif(ici, page(l)), '' if l == langue else ' lang="en" dir="ltr"', html.escape(PAGE[l]['titre']),
+                                                  html.escape(PAGE[l]['description'].format(n=len(charger_noeuds()['noeuds']))))]
 
 
 def carte_recherche(langue, ici):
@@ -346,7 +362,7 @@ def faire_accueil(langue, nb_projets):
     s += ['<h2>%s</h2>' % html.escape(a['toujours_titre']),
           '<div class="method"><ul>' + ''.join('<li>%s</li>' % f(x.replace('{n}', str(nb_projets))) for x in a['toujours']) + '</ul></div>',
           '<p class="tip">🧪 %s</p>' % f(a['test']),
-          '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), *carte_recherche(langue, ici), '<div class="cartes">']
+          '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), *carte_recherche(langue, ici), '<div class="cartes">', *carte_noeuds(langue, ici)]
     for guide, t in textes_guides(langue):
         s.append('<a href="%s"><b>%s</b>%s</a>' % (relatif(ici, page_guide(guide, langue_guides(langue))), html.escape(t.TITRE), html.escape(t.DESCRIPTION)))
     s += ['</div>', '<p>%s</p>' % html.escape(a['aides_plus']), '</main>', '<footer>%s</footer>' % html.escape(a['pied']), '</body>', '</html>', '']
@@ -446,6 +462,8 @@ def main():
             ecrire(page_guide(guide, langue), faire_guide(guide, dossier, langue, noms, codes))
     for langue in LANGUES_ACCUEIL:
         ecrire(page_accueil(langue), faire_accueil(langue, nb_projets))
+    from generer_noeuds_yopd import faire_noeuds   # la page « Tous les nœuds »
+    faire_noeuds(clone)
     from generer_recherche_yopd import faire_recherche   # la page « Je veux faire… »
     faire_recherche(clone)
 
