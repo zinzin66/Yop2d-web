@@ -6,6 +6,7 @@ DESCRIPTION = "YopD'ye yeni başlayanlar için mini kartlar: nesne hareket ettir
 DEPUIS = "**btn1**, **player**, **coin**… adları örnektir: kendi nesnelerinin adlarını kullan."
 PIED = "YopD · Düğümlerle temel bilgiler"
 BLOCS = [
+
  ('h2', "Bir nesneyi düğmeyle hareket ettirmek", 'deplacer-bouton'),
  ('p', "**btn1** düğmesine her dokunuşta **player** bir metre sağa gider."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**: seç: **player**, 2 m.",
  ]),
  ('tip', "Telefonda kullanışlıdır: düğme gerekmez."),
+
+ ('h2', "Joystick ile hareket etmek", 'joystick'),
+ ('p', "Oyuncu joystick'i iter, **player** o yöne gider."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**: seç: **player**, 4 m/s.",
+ ]),
+ ('tip', "Joystick oyun sırasında ekranda kendiliğinden belirir. Daha hızlı gitmek için m/s değerini artır."),
+
+ ('h2', "Ekranın içinde kalmak", 'rester-ecran'),
+ ('p', "Ekranın kenarları **player** nesnesini durdurur."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**: seç: **player**, **{N:Oui}**.",
+ ]),
+ ('tip', "Diğer taraftan geri gelmesi için bunun yerine **{N:Traverser l'écran}** kullan."),
+
+ ('h2', "Bir nesneyi doğru yere koymak", 'poser'),
+ ('p', "**apple** parmakla sürüklenir. **basket** üzerine bırakılırsa kazanırsın."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**Önce**: **apple** nesnesinin davranışı **{N:Glissé au doigt}**, **{N:Gravité (0 = flotte)}** = 0 ve **{N:Freinage}** = 10 olmalı: bırakıldığı yerde kalır.",
+  "**{N:Quand on lâche un objet}**: seç: **apple**.",
+  "**{N:Si se touchent}**: seç: **apple**, **basket**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Kazandın!**",
+ ]),
+ ('tip', "**{N:non}** çıkışıyla nesneyi yerine geri gönderebilirsin: **{N:Remettre au départ}** düğümünü bağla."),
+
+ ('h2', "Bir yazıyı değiştirmek", 'changer-texte'),
+ ('p', "**btn1** düğmesine dokununca ekrandaki yazı değişir."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**Önce**: bir **{N:Texte}** nesnesi ekle ve adını **text** yap.",
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Modifier le texte}**: seç: **text**, **{N:Le texte}** = **Merhaba!**",
+ ]),
+ ('tip', "Bir değişkeni göstermek için adını süslü parantez içinde yaz, örneğin `{score}`."),
+
+ ('h2', "Vurulunca yanıp sönmek", 'clignoter'),
+ ('p', "**player** bir düşmana dokununca 1 saniye yanıp söner."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**Önce**: her düşmanın **{N:Tag}** kutusuna **enemy** yaz.",
+  "**{N:Quand touche un tag}**: seç: **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Clignoter}**: seç: **player**, 1 s.",
+ ]),
+ ('tip', "Bir can da kaybetmek için [Can kaybetmek](#perdre-vie) kartını kullan ve ardından **{N:Clignoter}** düğümünü bağla."),
+
+ ('h2', "3 vuruşa dayanan düşman", 'plusieurs-coups'),
+ ('p', "Düşmana her dokunuş bir canını götürür. Üçüncüde kaybolur."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**: seç: **enemy**, **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}**: seç: **enemy**.",
+  "**{N:Enlever de la vie}**: seç: **enemy**, **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}**: seç: **enemy**.",
+  "**{N:Détruire}**: seç: **enemy**.",
+ ]),
+ ('tip', "Mermiyle: [Mermiyle düşmanı yok etmek](#toucher-ennemi) kartındaki gibi **{N:Quand touche un tag}** ile başla ve **{N:Enlever de la vie}** içinde **{N:L'objet concerné}** seç."),
+
+ ('h2', "Can çubuğu", 'barre-vie'),
+ ('p', "**player** üstündeki küçük çubuk kalan canları gösterir."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Önce**: 3'ten başlayan bir tam sayı olan **lives** değişkenini oluştur.",
+  "**{N:Barre au-dessus}**: seç: **player**, **{N:Maximum}** = 3.",
+  "**{N:Variable changée}**: seç: **lives**.",
+  "**{N:Valeur de variable}**: seç: **lives**. Yeşil baklavasını **{N:Valeur}** kutusuna bağla.",
+ ]),
+ ('tip', "İki olay da aynı düğüme gider: çubuk baştan beri oradadır ve her kaybedilen canda değişir. Can kaybetmek için: [Can kaybetmek](#perdre-vie)."),
+
+ ('h2', "Çok hızlı ateş etmemek", 'tir-delai'),
+ ('p', "**btn1** düğmesine çok hızlı dokunulsa bile 0,5 saniyede en fazla bir mermi çıkar."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**Önce**: mermiyi [Mermi atmak](#tirer) kartındaki gibi hazırla.",
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Pas plus souvent que}**: 0.5 s.",
+  "**{N:Tirer}**: seç: **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "**{N:Tirer}** düğümünü **{N:oui}** çıkışına bağladığından emin ol. Zıplama veya kılıç vuruşu için de işe yarar."),
+
+ ('h2', "Süre bitince yeniden başlamak", 'temps-fini'),
+ ('p', "30 saniye sonra sahne yeniden başlar."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**: **{N:Nom}** = **timer**, **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}**: **{N:Nom}** = **timer**.",
+ ]),
+ ('tip', "İki düğüme de aynı adı yaz. Saniyeleri ekranda göstermek için [Geri sayım](#temps) kartını kullan."),
+
+ ('h2', "Sahneyi yumuşakça değiştirmek", 'fondu'),
+ ('p', "**btn1** düğmesine dokununca ekran kararır, sonra yeni sahne belirir."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Aller à la scène en fondu}**: seç: **Level 2**, 0.5 s.",
+ ]),
+ ('tip', "Daha yavaş bir geçiş için 1 s yap."),
+
+ ('h2', "Sesi kapatıp açmak", 'couper-son'),
+ ('p', "**btn1** bütün sesleri kapatır, **btn2** yeniden açar."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Volume général}**: seç: **{N:Tout}**, 0 %.",
+  "**{N:Au clic sur un objet}**: seç: **btn2**.",
+  "**{N:Volume général}**: seç: **{N:Tout}**, 100 %.",
+ ]),
+ ('tip', "Yalnızca müziği kapatmak için **{N:Tout}** yerine **{N:Musique}** seç."),
+
+ ('h2', "Çıkış düğmesi", 'quitter'),
+ ('p', "**btn1** düğmesine dokununca oyun kapanır."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+ ]),
+ ('tip', "YopD içinde oyun durur ve projene dönersin."),
 ]

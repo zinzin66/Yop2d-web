@@ -49,7 +49,7 @@ I('plateforme', 'perso', '🦘', {
 I('joystick', 'perso', '🕹️', {
     'fr': ("Déplacer un personnage au joystick", "joystick manette stick bouger déplacer marcher contrôler diriger commander vu de dessus personnage joueur héros"),
     'en': ("Move a character with the joystick", "joystick gamepad controller stick move walk control steer top-down topdown character player hero")},
-  noeuds=['Bouger au joystick', 'Joystick', 'Si joystick'], comps=['2d4'], guides=['comportement#dessus', 'scripts#manette'], projets=['cle_tresor', 'garde_voleur'])
+  noeuds=['Bouger au joystick', 'Joystick', 'Si joystick'], comps=['2d4'], guides=['bases#joystick', 'comportement#dessus', 'scripts#manette'], projets=['cle_tresor', 'garde_voleur'])
 I('animation', 'perso', '🎞️', {
     'fr': ("Animer un personnage", "animation animer animé images sprite marche repos planche dessin bouger"),
     'en': ("Animate a character", "animation animate animated frames sprite spritesheet walk idle drawing")},
@@ -71,7 +71,7 @@ I('retourner', 'perso', '↔️', {
 I('tirer', 'ennemis', '🔫', {
     'fr': ("Tirer des balles", "tirer tir balle projectile pistolet arme laser canon missile obus viser shooter shoot vaisseau"),
     'en': ("Shoot bullets", "shoot shooting bullet projectile gun weapon laser cannon missile aim shooter fire spaceship")},
-  noeuds=['Tirer', 'Lancer devant soi'], guides=['bases#tirer', 'bases#toucher-ennemi'], aussi=['Détruire après', 'Pas plus souvent que', 'Quand touche un tag'], projets=['pluie_asteroides', 'tourelle'])
+  noeuds=['Tirer', 'Lancer devant soi'], guides=['bases#tirer', 'bases#toucher-ennemi', 'bases#tir-delai'], aussi=['Détruire après', 'Pas plus souvent que', 'Quand touche un tag'], projets=['pluie_asteroides', 'tourelle'])
 I('viser', 'ennemis', '🎯', {
     'fr': ("Viser ou tourner vers quelque chose", "viser orienter tourner vers regarder direction angle pointer cible tourelle suivre"),
     'en': ("Aim or turn towards something", "aim turn rotate towards look at direction angle point target turret")},
@@ -91,7 +91,7 @@ I('voir', 'ennemis', '👁️', {
 I('vie', 'ennemis', '❤️', {
     'fr': ("Points de vie, barre de vie et dégâts", "vie vies pv santé dégâts blesser barre de vie coeur mourir mort soigner potion attaquer frapper combat"),
     'en': ("Health, health bar and damage", "life lives hp health damage hurt hit bar heart die death heal potion attack fight combat")},
-  noeuds=['Barre au-dessus', "Quand n'a plus de vie", 'Donner de la vie', 'Enlever de la vie', 'Attaquer', 'Soigner', 'Dégâts autour'], guides=['bases#perdre-vie', 'bases#recommencer'],
+  noeuds=['Barre au-dessus', "Quand n'a plus de vie", 'Donner de la vie', 'Enlever de la vie', 'Attaquer', 'Soigner', 'Dégâts autour'], guides=['bases#perdre-vie', 'bases#recommencer', 'bases#barre-vie', 'bases#plusieurs-coups', 'bases#clignoter'],
   projets=['chevalier_gobelins', 'gardien_pont'])
 I('vagues', 'ennemis', '🌊', {
     'fr': ("Faire apparaître des ennemis ou des objets", "apparaître apparition vague spawn générer créer copie cloner dupliquer ennemis pluie infini"),
@@ -177,11 +177,11 @@ I('score', 'partie', '🔢', {
 I('chrono', 'partie', '⏱️', {
     'fr': ("Un chronomètre ou un compte à rebours", "chrono chronomètre temps compte à rebours minuteur minuterie secondes limité timer durée"),
     'en': ("A timer or a countdown", "timer time countdown stopwatch clock seconds limited duration")},
-  noeuds=['Compte à rebours', 'Temps restant', 'Fin du compte à rebours', 'Temps de jeu'], guides=['bases#temps'], aussi=['Arrêter le compte à rebours'], projets=['cueille_fleurs'])
+  noeuds=['Compte à rebours', 'Temps restant', 'Fin du compte à rebours', 'Temps de jeu'], guides=['bases#temps', 'bases#temps-fini'], aussi=['Arrêter le compte à rebours'], projets=['cueille_fleurs'])
 I('gagner', 'partie', '🏁', {
     'fr': ("Gagner, perdre et recommencer", "gagner perdre victoire défaite fin game over gameover recommencer rejouer partie niveau réussi"),
     'en': ("Win, lose and restart", "win lose victory defeat end game over gameover restart replay retry level complete")},
-  noeuds=['Recommencer le jeu', 'Recommencer la scène'], guides=['bases#score-10', 'bases#recommencer'], aussi=['Si variable', 'Dire'], projets=['cueille_fleurs', 'trois_gemmes', 'chat_souris'])
+  noeuds=['Recommencer le jeu', 'Recommencer la scène'], guides=['bases#score-10', 'bases#recommencer', 'bases#temps-fini'], aussi=['Si variable', 'Dire'], projets=['cueille_fleurs', 'trois_gemmes', 'chat_souris'])
 I('sauvegarde', 'partie', '💾', {
     'fr': ("Garder la partie ou le record", "sauvegarder sauvegarde garder enregistrer partie progression record meilleur score reprendre continuer"),
     'en': ("Save the game or the best score", "save saving saved load progress record best high score highscore resume continue")},
@@ -208,13 +208,13 @@ I('bouton', 'interface', '🔘', {
 I('menu', 'interface', '📋', {
     'fr': ("Un menu, un écran titre", "menu écran titre accueil démarrer jouer options réglages onglets panneau fenêtre quitter"),
     'en': ("A menu or a title screen", "menu title screen home start play options settings tabs panel window quit")},
-  noeuds=['Quitter le jeu'], aussi=['Aller à la scène', "Quand un élément d'interface change"], objets=['ui_onglets', 'ui_panneau'], guides=['interface'],
+  noeuds=['Quitter le jeu'], aussi=['Aller à la scène', "Quand un élément d'interface change"], objets=['ui_onglets', 'ui_panneau'], guides=['bases#quitter', 'interface'],
   projets=['menu_jeu', 'color', 'lutin_pieces'])
 I('reglages', 'interface', '🎚️', {
     'fr': ("Un curseur, une case à cocher, un interrupteur", "curseur slider glissière volume case cocher interrupteur réglage liste choix déroulante étoiles jauge barre progression"),
     'en': ("A slider, a checkbox, a switch", "slider volume checkbox check switch toggle setting dropdown list choice stars gauge progress bar")},
   noeuds=["Quand un élément d'interface change", 'Modifier la progression'],
-  objets=['ui_curseur', 'ui_case', 'ui_interrupteur', 'ui_liste', 'ui_choix', 'ui_nombre', 'ui_etoiles', 'ui_jauge', 'barre_progression'], guides=['interface#curseur'], projets=['menu_jeu'])
+  objets=['ui_curseur', 'ui_case', 'ui_interrupteur', 'ui_liste', 'ui_choix', 'ui_nombre', 'ui_etoiles', 'ui_jauge', 'barre_progression'], guides=['bases#couper-son', 'interface#curseur'], projets=['menu_jeu'])
 I('ecrire', 'interface', '⌨️', {
     'fr': ("Demander au joueur d'écrire (son prénom…)", "écrire taper prénom nom clavier champ texte saisir demander réponse mot de passe"),
     'en': ("Ask the player to type (their name…)", "type write name keyboard text field input enter ask answer password")},
@@ -222,7 +222,7 @@ I('ecrire', 'interface', '⌨️', {
 I('texte', 'interface', '🔤', {
     'fr': ("Afficher un texte ou un message", "texte message afficher écrire mot information bulle au-dessus notification"),
     'en': ("Show a text or a message", "text message show display write word info above notification toast")},
-  noeuds=['Petit message', 'Modifier le texte', 'Afficher', 'Écrire au-dessus'], aussi=['Effacer le message', 'Ajouter au texte'], guides=['texte'])
+  noeuds=['Petit message', 'Modifier le texte', 'Afficher', 'Écrire au-dessus'], aussi=['Effacer le message', 'Ajouter au texte'], guides=['bases#changer-texte', 'texte'])
 I('titre', 'interface', '🅰️', {
     'fr': ("Un beau titre, un logo de jeu", "titre logo lettres police or néon feu relief contour brillant stylé écriture nom du jeu"),
     'en': ("A beautiful title, a game logo", "title logo letters font gold neon fire relief outline shiny fancy lettering game name")},
@@ -245,7 +245,7 @@ I('glisser', 'doigt', '✋', {
     'fr': ("Glisser-déposer un objet au doigt", "glisser déposer prendre lâcher déplacer attraper doigt drag drop puzzle"),
     'en': ("Drag and drop an object", "drag drop pick release move grab finger puzzle")},
   noeuds=['Quand on prend un objet', 'Quand on lâche un objet', 'Suivre le doigt'], aussi=['Mémoriser sa place', 'Revenir à sa place'],
-  comps=['2d7', '3d7'], guides=['comportement#glisse'], projets=['puzzle_formes'])
+  comps=['2d7', '3d7'], guides=['bases#poser', 'comportement#glisse'], projets=['puzzle_formes'])
 I('swipe', 'doigt', '👉', {
     'fr': ("Glisser le doigt dans une direction", "glisser doigt balayer swipe direction geste haut bas gauche droite"),
     'en': ("Swipe in a direction", "swipe finger slide direction gesture up down left right")},
@@ -318,20 +318,20 @@ I('zoom', 'camera', '🔎', {
 I('niveaux', 'camera', '🚪', {
     'fr': ("Passer au niveau suivant, changer de scène", "niveau niveaux scène suivant changer passer aller porte monde pièce salle"),
     'en': ("Go to the next level, change scene", "level levels scene next change go door world room")},
-  noeuds=['Aller à la scène', 'Aller à la scène en fondu', 'Scène suivante', 'Scène précédente'], guides=['bases#changer-scene'], projets=['lutin_pieces', 'cle_tresor'])
+  noeuds=['Aller à la scène', 'Aller à la scène en fondu', 'Scène suivante', 'Scène précédente'], guides=['bases#changer-scene', 'bases#fondu'], projets=['lutin_pieces', 'cle_tresor'])
 I('transition', 'camera', '🎬', {
     'fr': ("Une belle transition entre deux écrans", "transition passage fondu écran noir rideau rond tourbillon cinéma"),
     'en': ("A nice transition between two screens", "transition fade black screen curtain circle wipe swirl cinema")},
-  noeuds=["Transition de l'écran", "Fondu de l'écran", 'Aller à la scène en fondu'], projets=['vitrine_yop2d', 'lutin_pieces'])
+  noeuds=["Transition de l'écran", "Fondu de l'écran", 'Aller à la scène en fondu'], guides=['bases#fondu'], projets=['vitrine_yop2d', 'lutin_pieces'])
 I('bords', 'camera', '🖼️', {
     'fr': ("Rester dans l'écran, sortir de l'écran", "bord bords écran sortir rester dehors limite traverser pacman hors"),
     'en': ("Stay on screen, leave the screen", "edge border screen leave stay outside limit wrap pacman off")},
-  noeuds=["Garder dans l'écran", "Quand sort de l'écran", "Traverser l'écran", "Si hors de l'écran"], projets=['pluie_asteroides', 'chat_souris'])
+  noeuds=["Garder dans l'écran", "Quand sort de l'écran", "Traverser l'écran", "Si hors de l'écran"], guides=['bases#rester-ecran'], projets=['pluie_asteroides', 'chat_souris'])
 
 # ----- Sons et vidéo -----
 I('son', 'sons', '🔊', {
     'fr': ("Jouer un bruitage", "son bruit bruitage jouer audio effet sonore"),
-    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], guides=['bases#jouer-son'])
+    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], guides=['bases#jouer-son', 'bases#couper-son'])
 I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},

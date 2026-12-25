@@ -6,6 +6,7 @@ DESCRIPTION = "Mini fiches pour débuter dans YopD : déplacer un objet, sauter,
 DEPUIS = "Les noms **btn1**, **player**, **piece**… sont des exemples : prends les noms de tes objets."
 PIED = "YopD · Les bases avec les nœuds"
 BLOCS = [
+
  ('h2', "Déplacer un objet avec un bouton", 'deplacer-bouton'),
  ('p', "À chaque appui sur **btn1**, **player** avance d'un mètre vers la droite."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}** : choisis **player**, 2 m.",
  ]),
  ('tip', "Pratique sur un téléphone : pas besoin de bouton."),
+
+ ('h2', "Bouger avec un joystick", 'joystick'),
+ ('p', "Le joueur pousse le joystick, **player** va dans ce sens."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}** : choisis **player**, 4 m/s.",
+ ]),
+ ('tip', "Le joystick apparaît tout seul à l'écran pendant le jeu. Pour aller plus vite, augmente les m/s."),
+
+ ('h2', "Rester dans l'écran", 'rester-ecran'),
+ ('p', "**player** est arrêté par les bords de l'écran."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}** : choisis **player**, **{N:Oui}**.",
+ ]),
+ ('tip', "Pour qu'il ressorte de l'autre côté, prends **{N:Traverser l'écran}** à la place."),
+
+ ('h2', "Poser un objet au bon endroit", 'poser'),
+ ('p', "On glisse **pomme** au doigt. Si on la lâche sur **panier**, c'est gagné."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**Avant** : le comportement de **pomme** est **{N:Glissé au doigt}**, avec **{N:Gravité (0 = flotte)}** = 0 et **{N:Freinage}** = 10 : elle reste où on la lâche.",
+  "**{N:Quand on lâche un objet}** : choisis **pomme**.",
+  "**{N:Si se touchent}** : choisis **pomme**, **panier**.",
+  "**{N:Petit message}** : **{N:Le texte}** = **Gagné !**",
+ ]),
+ ('tip', "Avec la sortie **{N:non}**, tu peux remettre l'objet à sa place : relie **{N:Remettre au départ}**."),
+
+ ('h2', "Changer un texte", 'changer-texte'),
+ ('p', "Un appui sur **btn1** change ce qui est écrit à l'écran."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**Avant** : ajoute un objet **{N:Texte}** et appelle-le **texte**.",
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Modifier le texte}** : choisis **texte**, **{N:Le texte}** = **Bonjour !**",
+ ]),
+ ('tip', "Pour montrer une variable, écris son nom entre accolades, par exemple `{score}`."),
+
+ ('h2', "Clignoter quand on est touché", 'clignoter'),
+ ('p', "Quand **player** touche un ennemi, il clignote pendant 1 seconde."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**Avant** : écris **ennemi** dans la case **{N:Tag}** de chaque ennemi.",
+  "**{N:Quand touche un tag}** : choisis **player**, **{N:Tag}** = **ennemi**.",
+  "**{N:Clignoter}** : choisis **player**, 1 s.",
+ ]),
+ ('tip', "Pour perdre aussi une vie, prends la fiche [Perdre une vie](#perdre-vie) et relie **{N:Clignoter}** à la suite."),
+
+ ('h2', "Un ennemi qui résiste à 3 coups", 'plusieurs-coups'),
+ ('p', "Chaque appui sur l'ennemi lui enlève une vie. Au 3e, il disparaît."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}** : choisis **ennemi**, **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}** : choisis **ennemi**.",
+  "**{N:Enlever de la vie}** : choisis **ennemi**, **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}** : choisis **ennemi**.",
+  "**{N:Détruire}** : choisis **ennemi**.",
+ ]),
+ ('tip', "Avec une balle : commence par **{N:Quand touche un tag}**, comme dans la fiche [Détruire un ennemi avec une balle](#toucher-ennemi), et choisis **{N:L'objet concerné}** dans **{N:Enlever de la vie}**."),
+
+ ('h2', "Une barre de vie", 'barre-vie'),
+ ('p', "Une petite barre au-dessus de **player** montre les vies qui restent."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Avant** : crée une variable **vies**, un nombre entier qui part de 3.",
+  "**{N:Barre au-dessus}** : choisis **player**, **{N:Maximum}** = 3.",
+  "**{N:Variable changée}** : choisis **vies**.",
+  "**{N:Valeur de variable}** : choisis **vies**. Relie son losange vert à la case **{N:Valeur}**.",
+ ]),
+ ('tip', "Les deux événements vont au même nœud : la barre est là dès le début, puis elle change à chaque vie perdue. Pour perdre une vie : [Perdre une vie](#perdre-vie)."),
+
+ ('h2', "Ne pas tirer trop vite", 'tir-delai'),
+ ('p', "Même si on appuie très vite sur **btn1**, une balle part au plus toutes les 0,5 seconde."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**Avant** : prépare la balle comme dans la fiche [Tirer une balle](#tirer).",
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Pas plus souvent que}** : 0.5 s.",
+  "**{N:Tirer}** : choisis **player**, **balle**, 8 m/s.",
+ ]),
+ ('tip', "Relie bien **{N:Tirer}** à la sortie **{N:oui}**. Marche aussi pour un saut ou un coup d'épée."),
+
+ ('h2', "Recommencer quand le temps est fini", 'temps-fini'),
+ ('p', "Après 30 secondes, la scène recommence."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}** : **{N:Nom}** = **chrono**, **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}** : **{N:Nom}** = **chrono**.",
+ ]),
+ ('tip', "Écris le même nom dans les deux nœuds. Pour montrer les secondes à l'écran, prends plutôt la fiche [Un compte à rebours](#temps)."),
+
+ ('h2', "Changer de scène en douceur", 'fondu'),
+ ('p', "Un appui sur **btn1** : l'écran devient noir, puis la nouvelle scène apparaît."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Aller à la scène en fondu}** : choisis **Niveau 2**, 0.5 s.",
+ ]),
+ ('tip', "Pour un passage plus lent, mets 1 s."),
+
+ ('h2', "Couper et remettre le son", 'couper-son'),
+ ('p', "**btn1** coupe tous les sons, **btn2** les remet."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Volume général}** : choisis **{N:Tout}**, 0 %.",
+  "**{N:Au clic sur un objet}** : choisis **btn2**.",
+  "**{N:Volume général}** : choisis **{N:Tout}**, 100 %.",
+ ]),
+ ('tip', "Pour couper seulement la musique, choisis **{N:Musique}** au lieu de **{N:Tout}**."),
+
+ ('h2', "Un bouton pour quitter", 'quitter'),
+ ('p', "Un appui sur **btn1** ferme le jeu."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+ ]),
+ ('tip', "Dans YopD, le jeu s'arrête et tu reviens à ton projet."),
 ]

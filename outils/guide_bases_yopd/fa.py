@@ -6,6 +6,7 @@ DESCRIPTION = "کارت‌های کوچک برای شروع کار با YopD: ح
 DEPUIS = "نام‌های **btn1**، **player**، **coin**… فقط نمونه‌اند: نام شیءهای خودت را بگذار."
 PIED = "YopD · مبانی کار با گره‌ها"
 BLOCS = [
+
  ('h2', "حرکت دادن شیء با دکمه", 'deplacer-bouton'),
  ('p', "با هر لمس **btn1**، شیء **player** یک متر به راست می‌رود."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} ← {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**: انتخاب کن: **player**، `2 m`.",
  ]),
  ('tip', "روی گوشی راحت است: دکمه لازم نیست."),
+
+ ('h2', "حرکت با جوی‌استیک", 'joystick'),
+ ('p', "بازیکن جوی‌استیک را هل می‌دهد و **player** به همان سمت می‌رود."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} ← {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**: انتخاب کن: **player**، `4 m/s`.",
+ ]),
+ ('tip', "جوی‌استیک هنگام بازی خودش روی صفحه ظاهر می‌شود. برای سرعت بیشتر، مقدار `m/s` را بالا ببر."),
+
+ ('h2', "ماندن داخل صفحه", 'rester-ecran'),
+ ('p', "لبه‌های صفحه جلوی **player** را می‌گیرند."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} ← {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**: انتخاب کن: **player**، **{N:Oui}**.",
+ ]),
+ ('tip', "برای اینکه از طرف دیگر برگردد، به‌جای آن از **{N:Traverser l'écran}** استفاده کن."),
+
+ ('h2', "گذاشتن شیء در جای درست", 'poser'),
+ ('p', "**apple** را با انگشت می‌کشیم. اگر روی **basket** رها شود، برده‌ای."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} ← {N:Si se touchent} ← {N:Petit message}"),
+ ('ul', [
+  "**اول**: رفتار **apple** باید **{N:Glissé au doigt}** باشد، با **{N:Gravité (0 = flotte)}** = ۰ و **{N:Freinage}** = ۱۰: همان‌جا که رها شود می‌ماند.",
+  "**{N:Quand on lâche un objet}**: انتخاب کن: **apple**.",
+  "**{N:Si se touchent}**: انتخاب کن: **apple**، **basket**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **بردی!**",
+ ]),
+ ('tip', "با خروجی **{N:non}** می‌توانی شیء را به جایش برگردانی: **{N:Remettre au départ}** را وصل کن."),
+
+ ('h2', "عوض کردن یک متن", 'changer-texte'),
+ ('p', "لمس **btn1** نوشتهٔ روی صفحه را عوض می‌کند."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} ← {N:Modifier le texte}"),
+ ('ul', [
+  "**اول**: یک شیء **{N:Texte}** اضافه کن و نامش را **text** بگذار.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Modifier le texte}**: انتخاب کن: **text**، **{N:Le texte}** = **سلام!**",
+ ]),
+ ('tip', "برای نشان دادن یک متغیر، نامش را بین آکولاد بنویس، مثلاً `{score}`."),
+
+ ('h2', "چشمک زدن هنگام ضربه", 'clignoter'),
+ ('p', "وقتی **player** به دشمنی بخورد، ۱ ثانیه چشمک می‌زند."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} ← {N:Clignoter}"),
+ ('ul', [
+  "**اول**: در خانهٔ **{N:Tag}** هر دشمن بنویس **enemy**.",
+  "**{N:Quand touche un tag}**: انتخاب کن: **player**، **{N:Tag}** = **enemy**.",
+  "**{N:Clignoter}**: انتخاب کن: **player**، `1 s`.",
+ ]),
+ ('tip', "برای از دست دادن یک جان هم، از کارت [از دست دادن جان](#perdre-vie) استفاده کن و پس از آن **{N:Clignoter}** را وصل کن."),
+
+ ('h2', "دشمنی که ۳ ضربه تحمل می‌کند", 'plusieurs-coups'),
+ ('p', "هر لمس دشمن یک جان از او کم می‌کند. با سومی ناپدید می‌شود."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} ← {N:Donner de la vie} · {N:Au clic sur un objet} ← {N:Enlever de la vie} · {N:Quand n'a plus de vie} ← {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**: انتخاب کن: **enemy**، **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **enemy**.",
+  "**{N:Enlever de la vie}**: انتخاب کن: **enemy**، **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}**: انتخاب کن: **enemy**.",
+  "**{N:Détruire}**: انتخاب کن: **enemy**.",
+ ]),
+ ('tip', "با گلوله: مثل کارت [نابود کردن دشمن با گلوله](#toucher-ennemi) با **{N:Quand touche un tag}** شروع کن و در **{N:Enlever de la vie}** گزینهٔ **{N:L'objet concerné}** را انتخاب کن."),
+
+ ('h2', "نوار جان", 'barre-vie'),
+ ('p', "نوار کوچکی بالای **player** جان‌های باقی‌مانده را نشان می‌دهد."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} ← {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**اول**: متغیری به نام **lives** بساز، عددی صحیح که از ۳ شروع شود.",
+  "**{N:Barre au-dessus}**: انتخاب کن: **player**، **{N:Maximum}** = 3.",
+  "**{N:Variable changée}**: انتخاب کن: **lives**.",
+  "**{N:Valeur de variable}**: انتخاب کن: **lives**. لوزی سبز آن را به خانهٔ **{N:Valeur}** وصل کن.",
+ ]),
+ ('tip', "هر دو رویداد به یک گره می‌روند: نوار از اول هست و با هر جان ازدست‌رفته تغییر می‌کند. برای از دست دادن جان: [از دست دادن جان](#perdre-vie)."),
+
+ ('h2', "زیاد تند شلیک نکردن", 'tir-delai'),
+ ('p', "حتی اگر **btn1** را خیلی تند لمس کنی، هر نیم ثانیه حداکثر یک گلوله شلیک می‌شود."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} ← {N:Pas plus souvent que} ← {N:Tirer}"),
+ ('ul', [
+  "**اول**: گلوله را مثل کارت [شلیک گلوله](#tirer) آماده کن.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Pas plus souvent que}**: `0.5 s`.",
+  "**{N:Tirer}**: انتخاب کن: **player**، **bullet**، `8 m/s`.",
+ ]),
+ ('tip', "**{N:Tirer}** را به خروجی **{N:oui}** وصل کن. برای پرش یا ضربهٔ شمشیر هم خوب است."),
+
+ ('h2', "شروع دوباره با تمام شدن زمان", 'temps-fini'),
+ ('p', "پس از ۳۰ ثانیه صحنه از نو شروع می‌شود."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} ← {N:Compte à rebours} · {N:Fin du compte à rebours} ← {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**: **{N:Nom}** = **timer**، **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}**: **{N:Nom}** = **timer**.",
+ ]),
+ ('tip', "در هر دو گره یک نام بنویس. برای نشان دادن ثانیه‌ها روی صفحه، بهتر است از کارت [شمارش معکوس](#temps) استفاده کنی."),
+
+ ('h2', "عوض کردن نرم صحنه", 'fondu'),
+ ('p', "لمس **btn1**: صفحه سیاه می‌شود و بعد صحنهٔ تازه ظاهر می‌شود."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} ← {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Aller à la scène en fondu}**: انتخاب کن: **Level 2**، `0.5 s`.",
+ ]),
+ ('tip', "برای گذر آهسته‌تر، `1 s` بگذار."),
+
+ ('h2', "قطع و وصل صدا", 'couper-son'),
+ ('p', "**btn1** همهٔ صداها را قطع می‌کند و **btn2** دوباره وصل می‌کند."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} ← {N:Volume général} · {N:Au clic sur un objet} ← {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Volume général}**: انتخاب کن: **{N:Tout}**، `0 %`.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn2**.",
+  "**{N:Volume général}**: انتخاب کن: **{N:Tout}**، `100 %`.",
+ ]),
+ ('tip', "برای قطع فقط موسیقی، به‌جای **{N:Tout}** گزینهٔ **{N:Musique}** را انتخاب کن."),
+
+ ('h2', "دکمهٔ خروج", 'quitter'),
+ ('p', "لمس **btn1** بازی را می‌بندد."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} ← {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+ ]),
+ ('tip', "در YopD بازی می‌ایستد و به پروژه‌ات برمی‌گردی."),
 ]

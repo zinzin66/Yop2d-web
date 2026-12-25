@@ -6,6 +6,7 @@ DESCRIPTION = "YopD 初心者向けミニカード：オブジェクトの移動
 DEPUIS = "**btn1**、**player**、**coin** などの名前は例です。自分のオブジェクトの名前を使ってください。"
 PIED = "YopD · ノードの基本"
 BLOCS = [
+
  ('h2', "ボタンでオブジェクトを動かす", 'deplacer-bouton'),
  ('p', "**btn1** をタップするたびに、**player** が右へ1メートル進みます。"),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**：選ぶもの：**player**、2 m。",
  ]),
  ('tip', "スマホで便利です。ボタンはいりません。"),
+
+ ('h2', "ジョイスティックで動かす", 'joystick'),
+ ('p', "プレイヤーがジョイスティックを倒すと、**player** がその向きに進みます。"),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**：選ぶもの：**player**、4 m/s。",
+ ]),
+ ('tip', "ジョイスティックはゲーム中に自動で画面に出ます。速くするには m/s を大きくします。"),
+
+ ('h2', "画面の外に出ないようにする", 'rester-ecran'),
+ ('p', "**player** は画面の端で止まります。"),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**：選ぶもの：**player**、**{N:Oui}**。",
+ ]),
+ ('tip', "反対側から出てくるようにするには、代わりに **{N:Traverser l'écran}** を使います。"),
+
+ ('h2', "正しい場所にオブジェクトを置く", 'poser'),
+ ('p', "**apple** を指でドラッグします。**basket** の上で離すとクリアです。"),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**準備**：**apple** の動き方は **{N:Glissé au doigt}**、**{N:Gravité (0 = flotte)}** = 0、**{N:Freinage}** = 10 にします。離した場所にとどまります。",
+  "**{N:Quand on lâche un objet}**：選ぶもの：**apple**。",
+  "**{N:Si se touchent}**：選ぶもの：**apple**、**basket**。",
+  "**{N:Petit message}**：**{N:Le texte}** = **クリア！**",
+ ]),
+ ('tip', "**{N:non}** の出口に **{N:Remettre au départ}** をつなぐと、元の場所に戻せます。"),
+
+ ('h2', "文字を変える", 'changer-texte'),
+ ('p', "**btn1** をタップすると、画面の文字が変わります。"),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**準備**：**{N:Texte}** のオブジェクトを追加し、**text** と名前をつけます。",
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Modifier le texte}**：選ぶもの：**text**、**{N:Le texte}** = **こんにちは！**",
+ ]),
+ ('tip', "変数を表示するには、名前を波かっこで囲んで書きます。例：`{score}`。"),
+
+ ('h2', "当たったら点滅する", 'clignoter'),
+ ('p', "**player** が敵に触れると、1秒間点滅します。"),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**準備**：それぞれの敵の **{N:Tag}** 欄に **enemy** と書きます。",
+  "**{N:Quand touche un tag}**：選ぶもの：**player**、**{N:Tag}** = **enemy**。",
+  "**{N:Clignoter}**：選ぶもの：**player**、1 s。",
+ ]),
+ ('tip', "ライフも減らすには、カード「[ライフを失う](#perdre-vie)」を使い、その後に **{N:Clignoter}** をつなぎます。"),
+
+ ('h2', "3回当てると倒せる敵", 'plusieurs-coups'),
+ ('p', "敵をタップするたびにライフが1つ減ります。3回目で消えます。"),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**：選ぶもの：**enemy**、**{N:Points de vie}** = 3。",
+  "**{N:Au clic sur un objet}**：選ぶもの：**enemy**。",
+  "**{N:Enlever de la vie}**：選ぶもの：**enemy**、**{N:Combien}** = 1。",
+  "**{N:Quand n'a plus de vie}**：選ぶもの：**enemy**。",
+  "**{N:Détruire}**：選ぶもの：**enemy**。",
+ ]),
+ ('tip', "弾を使うときは、カード「[弾で敵を倒す](#toucher-ennemi)」のように **{N:Quand touche un tag}** から始め、**{N:Enlever de la vie}** で **{N:L'objet concerné}** を選びます。"),
+
+ ('h2', "ライフバー", 'barre-vie'),
+ ('p', "**player** の上の小さなバーが、残りのライフを示します。"),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**準備**：3から始まる整数の変数 **lives** を作ります。",
+  "**{N:Barre au-dessus}**：選ぶもの：**player**、**{N:Maximum}** = 3。",
+  "**{N:Variable changée}**：選ぶもの：**lives**。",
+  "**{N:Valeur de variable}**：選ぶもの：**lives**。緑のひし形を **{N:Valeur}** の欄につなぎます。",
+ ]),
+ ('tip', "2つのイベントを同じノードにつなぎます。バーは最初から表示され、ライフが減るたびに変わります。ライフの減らし方：「[ライフを失う](#perdre-vie)」。"),
+
+ ('h2', "速く撃ちすぎないようにする", 'tir-delai'),
+ ('p', "**btn1** を素早く連打しても、弾は0.5秒に1発までです。"),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**準備**：カード「[弾を撃つ](#tirer)」のように弾を用意します。",
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Pas plus souvent que}**：0.5 s。",
+  "**{N:Tirer}**：選ぶもの：**player**、**bullet**、8 m/s。",
+ ]),
+ ('tip', "**{N:Tirer}** は **{N:oui}** の出口につなぎます。ジャンプや剣の攻撃にも使えます。"),
+
+ ('h2', "時間切れでやり直す", 'temps-fini'),
+ ('p', "30秒たつと、シーンが最初から始まります。"),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**：**{N:Nom}** = **timer**、**{N:Secondes}** = 30。",
+  "**{N:Fin du compte à rebours}**：**{N:Nom}** = **timer**。",
+ ]),
+ ('tip', "2つのノードに同じ名前を書きます。秒数を画面に出すには、カード「[カウントダウン](#temps)」を使いましょう。"),
+
+ ('h2', "なめらかにシーンを変える", 'fondu'),
+ ('p', "**btn1** をタップすると、画面が黒くなり、新しいシーンが現れます。"),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Aller à la scène en fondu}**：選ぶもの：**Level 2**、0.5 s。",
+ ]),
+ ('tip', "もっとゆっくりにするには 1 s にします。"),
+
+ ('h2', "音を消す・戻す", 'couper-son'),
+ ('p', "**btn1** ですべての音が消え、**btn2** で戻ります。"),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Volume général}**：選ぶもの：**{N:Tout}**、0 %。",
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn2**。",
+  "**{N:Volume général}**：選ぶもの：**{N:Tout}**、100 %。",
+ ]),
+ ('tip', "音楽だけを消すには、**{N:Tout}** の代わりに **{N:Musique}** を選びます。"),
+
+ ('h2', "終了ボタン", 'quitter'),
+ ('p', "**btn1** をタップするとゲームが閉じます。"),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+ ]),
+ ('tip', "YopDの中では、ゲームが止まってプロジェクトに戻ります。"),
 ]

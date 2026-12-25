@@ -6,6 +6,7 @@ DESCRIPTION = "Kartu mini untuk pemula di YopD: menggerakkan objek, melompat, sk
 DEPUIS = "Nama **btn1**, **player**, **coin**… hanyalah contoh: pakai nama objekmu sendiri."
 PIED = "YopD · Dasar-dasar dengan node"
 BLOCS = [
+
  ('h2', "Menggerakkan objek dengan tombol", 'deplacer-bouton'),
  ('p', "Setiap ketukan pada **btn1** membuat **player** maju satu meter ke kanan."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**: pilih **player**, 2 m.",
  ]),
  ('tip', "Praktis di ponsel: tidak perlu tombol."),
+
+ ('h2', "Bergerak dengan joystick", 'joystick'),
+ ('p', "Pemain mendorong joystick, **player** bergerak ke arah itu."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**: pilih **player**, 4 m/s.",
+ ]),
+ ('tip', "Joystick muncul sendiri di layar selama permainan. Agar lebih cepat, naikkan m/s."),
+
+ ('h2', "Tetap di dalam layar", 'rester-ecran'),
+ ('p', "**player** ditahan oleh tepi layar."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**: pilih **player**, **{N:Oui}**.",
+ ]),
+ ('tip', "Agar muncul lagi dari sisi lain, pakai **{N:Traverser l'écran}** sebagai gantinya."),
+
+ ('h2', "Menaruh objek di tempat yang tepat", 'poser'),
+ ('p', "Seret **apple** dengan jari. Kalau dilepas di atas **basket**, kamu menang."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**Sebelumnya**: perilaku **apple** adalah **{N:Glissé au doigt}**, dengan **{N:Gravité (0 = flotte)}** = 0 dan **{N:Freinage}** = 10: objek diam di tempat ia dilepas.",
+  "**{N:Quand on lâche un objet}**: pilih **apple**.",
+  "**{N:Si se touchent}**: pilih **apple**, **basket**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Kamu menang!**",
+ ]),
+ ('tip', "Dengan keluaran **{N:non}**, objek bisa dikembalikan ke tempatnya: sambungkan **{N:Remettre au départ}**."),
+
+ ('h2', "Mengganti teks", 'changer-texte'),
+ ('p', "Sentuhan pada **btn1** mengganti tulisan di layar."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**Sebelumnya**: tambahkan objek **{N:Texte}** dan beri nama **text**.",
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Modifier le texte}**: pilih **text**, **{N:Le texte}** = **Halo!**",
+ ]),
+ ('tip', "Untuk menampilkan variabel, tulis namanya di dalam kurung kurawal, misalnya `{score}`."),
+
+ ('h2', "Berkedip saat terkena", 'clignoter'),
+ ('p', "Saat **player** menyentuh musuh, ia berkedip selama 1 detik."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**Sebelumnya**: tulis **enemy** di kotak **{N:Tag}** setiap musuh.",
+  "**{N:Quand touche un tag}**: pilih **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Clignoter}**: pilih **player**, 1 s.",
+ ]),
+ ('tip', "Agar juga kehilangan nyawa, pakai kartu [Kehilangan nyawa](#perdre-vie) lalu sambungkan **{N:Clignoter}** sesudahnya."),
+
+ ('h2', "Musuh yang tahan 3 pukulan", 'plusieurs-coups'),
+ ('p', "Setiap sentuhan pada musuh mengurangi satu nyawanya. Pada yang ketiga, ia hilang."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**: pilih **enemy**, **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}**: pilih **enemy**.",
+  "**{N:Enlever de la vie}**: pilih **enemy**, **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}**: pilih **enemy**.",
+  "**{N:Détruire}**: pilih **enemy**.",
+ ]),
+ ('tip', "Dengan peluru: mulai dengan **{N:Quand touche un tag}**, seperti di kartu [Menghancurkan musuh dengan peluru](#toucher-ennemi), dan pilih **{N:L'objet concerné}** di **{N:Enlever de la vie}**."),
+
+ ('h2', "Bilah nyawa", 'barre-vie'),
+ ('p', "Bilah kecil di atas **player** menunjukkan sisa nyawa."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Sebelumnya**: buat variabel **lives**, bilangan bulat yang mulai dari 3.",
+  "**{N:Barre au-dessus}**: pilih **player**, **{N:Maximum}** = 3.",
+  "**{N:Variable changée}**: pilih **lives**.",
+  "**{N:Valeur de variable}**: pilih **lives**. Sambungkan belah ketupat hijaunya ke kotak **{N:Valeur}**.",
+ ]),
+ ('tip', "Kedua peristiwa menuju node yang sama: bilah ada sejak awal, lalu berubah setiap kali nyawa hilang. Untuk kehilangan nyawa: [Kehilangan nyawa](#perdre-vie)."),
+
+ ('h2', "Jangan menembak terlalu cepat", 'tir-delai'),
+ ('p', "Walaupun **btn1** disentuh sangat cepat, paling banyak satu peluru keluar setiap 0,5 detik."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**Sebelumnya**: siapkan peluru seperti di kartu [Menembakkan peluru](#tirer).",
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Pas plus souvent que}**: 0.5 s.",
+  "**{N:Tirer}**: pilih **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "Pastikan **{N:Tirer}** tersambung ke keluaran **{N:oui}**. Ini juga cocok untuk lompatan atau tebasan pedang."),
+
+ ('h2', "Mengulang saat waktu habis", 'temps-fini'),
+ ('p', "Setelah 30 detik, adegan dimulai lagi."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**: **{N:Nom}** = **timer**, **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}**: **{N:Nom}** = **timer**.",
+ ]),
+ ('tip', "Tulis nama yang sama di kedua node. Untuk menampilkan detik di layar, lebih baik pakai kartu [Hitung mundur](#temps)."),
+
+ ('h2', "Berganti adegan dengan halus", 'fondu'),
+ ('p', "Sentuhan pada **btn1**: layar menjadi hitam, lalu adegan baru muncul."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Aller à la scène en fondu}**: pilih **Level 2**, 0.5 s.",
+ ]),
+ ('tip', "Untuk perpindahan yang lebih lambat, isi 1 s."),
+
+ ('h2', "Mematikan dan menyalakan suara", 'couper-son'),
+ ('p', "**btn1** mematikan semua suara, **btn2** menyalakannya lagi."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Volume général}**: pilih **{N:Tout}**, 0 %.",
+  "**{N:Au clic sur un objet}**: pilih **btn2**.",
+  "**{N:Volume général}**: pilih **{N:Tout}**, 100 %.",
+ ]),
+ ('tip', "Untuk mematikan musik saja, pilih **{N:Musique}**, bukan **{N:Tout}**."),
+
+ ('h2', "Tombol keluar", 'quitter'),
+ ('p', "Sentuhan pada **btn1** menutup permainan."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+ ]),
+ ('tip', "Di YopD, permainan berhenti dan kamu kembali ke proyekmu."),
 ]

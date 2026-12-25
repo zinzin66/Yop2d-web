@@ -6,6 +6,7 @@ DESCRIPTION = "Mini fichas para começar no YopD: mover um objeto, pular, pontua
 DEPUIS = "Os nomes **btn1**, **player**, **coin**… são exemplos: use os nomes dos seus objetos."
 PIED = "YopD · O básico com os nós"
 BLOCS = [
+
  ('h2', "Mover um objeto com um botão", 'deplacer-bouton'),
  ('p', "A cada toque em **btn1**, **player** avança um metro para a direita."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**: escolha **player**, 2 m.",
  ]),
  ('tip', "Prático no celular: não precisa de botão."),
+
+ ('h2', "Mover com um joystick", 'joystick'),
+ ('p', "O jogador empurra o joystick e **player** vai nessa direção."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**: escolha **player**, 4 m/s.",
+ ]),
+ ('tip', "O joystick aparece sozinho na tela durante o jogo. Para ir mais rápido, aumente os m/s."),
+
+ ('h2', "Ficar dentro da tela", 'rester-ecran'),
+ ('p', "**player** é parado pelas bordas da tela."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**: escolha **player**, **{N:Oui}**.",
+ ]),
+ ('tip', "Para que ele volte pelo outro lado, use **{N:Traverser l'écran}** no lugar."),
+
+ ('h2', "Colocar um objeto no lugar certo", 'poser'),
+ ('p', "Arraste **apple** com o dedo. Se soltar em cima de **basket**, você ganhou."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**Antes**: o comportamento de **apple** é **{N:Glissé au doigt}**, com **{N:Gravité (0 = flotte)}** = 0 e **{N:Freinage}** = 10: ele fica onde é solto.",
+  "**{N:Quand on lâche un objet}**: escolha **apple**.",
+  "**{N:Si se touchent}**: escolha **apple**, **basket**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Você venceu!**",
+ ]),
+ ('tip', "Com a saída **{N:non}**, você pode devolver o objeto ao lugar: ligue **{N:Remettre au départ}**."),
+
+ ('h2', "Mudar um texto", 'changer-texte'),
+ ('p', "Um toque em **btn1** muda o que está escrito na tela."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**Antes**: adicione um objeto **{N:Texte}** e dê a ele o nome **text**.",
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Modifier le texte}**: escolha **text**, **{N:Le texte}** = **Olá!**",
+ ]),
+ ('tip', "Para mostrar uma variável, escreva o nome dela entre chaves, por exemplo `{score}`."),
+
+ ('h2', "Piscar ao ser atingido", 'clignoter'),
+ ('p', "Quando **player** toca um inimigo, ele pisca durante 1 segundo."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**Antes**: escreva **enemy** na caixa **{N:Tag}** de cada inimigo.",
+  "**{N:Quand touche un tag}**: escolha **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Clignoter}**: escolha **player**, 1 s.",
+ ]),
+ ('tip', "Para perder também uma vida, use a ficha [Perder uma vida](#perdre-vie) e ligue **{N:Clignoter}** no fim."),
+
+ ('h2', "Um inimigo que aguenta 3 golpes", 'plusieurs-coups'),
+ ('p', "Cada toque no inimigo tira uma vida dele. No terceiro, ele desaparece."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**: escolha **enemy**, **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}**: escolha **enemy**.",
+  "**{N:Enlever de la vie}**: escolha **enemy**, **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}**: escolha **enemy**.",
+  "**{N:Détruire}**: escolha **enemy**.",
+ ]),
+ ('tip', "Com uma bala: comece com **{N:Quand touche un tag}**, como na ficha [Destruir um inimigo com uma bala](#toucher-ennemi), e escolha **{N:L'objet concerné}** em **{N:Enlever de la vie}**."),
+
+ ('h2', "Uma barra de vida", 'barre-vie'),
+ ('p', "Uma pequena barra acima de **player** mostra as vidas que restam."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Antes**: crie uma variável **lives**, um número inteiro que começa em 3.",
+  "**{N:Barre au-dessus}**: escolha **player**, **{N:Maximum}** = 3.",
+  "**{N:Variable changée}**: escolha **lives**.",
+  "**{N:Valeur de variable}**: escolha **lives**. Ligue o losango verde dele à caixa **{N:Valeur}**.",
+ ]),
+ ('tip', "Os dois eventos vão para o mesmo nó: a barra está lá desde o início e muda a cada vida perdida. Para perder uma vida: [Perder uma vida](#perdre-vie)."),
+
+ ('h2', "Não atirar rápido demais", 'tir-delai'),
+ ('p', "Mesmo tocando **btn1** muito rápido, sai no máximo uma bala a cada 0,5 segundo."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**Antes**: prepare a bala como na ficha [Atirar uma bala](#tirer).",
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Pas plus souvent que}**: 0.5 s.",
+  "**{N:Tirer}**: escolha **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "Ligue bem **{N:Tirer}** à saída **{N:oui}**. Também funciona para um pulo ou um golpe de espada."),
+
+ ('h2', "Recomeçar quando o tempo acaba", 'temps-fini'),
+ ('p', "Depois de 30 segundos, a cena recomeça."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**: **{N:Nom}** = **timer**, **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}**: **{N:Nom}** = **timer**.",
+ ]),
+ ('tip', "Escreva o mesmo nome nos dois nós. Para mostrar os segundos na tela, use de preferência a ficha [Uma contagem regressiva](#temps)."),
+
+ ('h2', "Mudar de cena suavemente", 'fondu'),
+ ('p', "Um toque em **btn1**: a tela fica preta, depois a nova cena aparece."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Aller à la scène en fondu}**: escolha **Level 2**, 0.5 s.",
+ ]),
+ ('tip', "Para uma passagem mais lenta, coloque 1 s."),
+
+ ('h2', "Desligar e ligar o som", 'couper-son'),
+ ('p', "**btn1** desliga todos os sons, **btn2** liga de novo."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Volume général}**: escolha **{N:Tout}**, 0 %.",
+  "**{N:Au clic sur un objet}**: escolha **btn2**.",
+  "**{N:Volume général}**: escolha **{N:Tout}**, 100 %.",
+ ]),
+ ('tip', "Para desligar só a música, escolha **{N:Musique}** em vez de **{N:Tout}**."),
+
+ ('h2', "Um botão para sair", 'quitter'),
+ ('p', "Um toque em **btn1** fecha o jogo."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+ ]),
+ ('tip', "No YopD, o jogo para e você volta ao seu projeto."),
 ]
