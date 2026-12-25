@@ -9,7 +9,8 @@ dans cet ordre) et « Yop2D » (accueil du site).
 NOUVEAU GUIDE = un dossier outils/<dossier>/ avec un fichier par langue de LANGUES (fr.py, en.py... : TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
 mêmes blocs dans toutes les langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
 Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
-('img', fichier de yopd/guides/img/, légende ; {langue} dans le nom = une image par langue), et ('ordres',) pour la table des ordres du guide des scripts.
+('img', fichier de yopd/guides/img/, légende ; {langue} dans le nom = une image par langue), ('table', [entêtes], [[cellules], ...]) (première colonne en gras),
+et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
@@ -36,6 +37,7 @@ NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deu
 GUIDES = [
     ('accueil', 'guide_accueil_yopd'),
     ('bases', 'guide_bases_yopd'),
+    ('essentiel', 'guide_essentiel_yopd'),
     ('scripts', 'guide_scripts_yopd'),
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),
@@ -148,6 +150,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -156,8 +159,10 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }'''
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }'''
 
 
 def charger(dossier, nom):
@@ -392,6 +397,11 @@ def faire_guide(guide, dossier, langue, noms, codes):
             s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
                      'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'
                      '</iframe></div><figcaption>%s</figcaption></figure>' % (bloc[1], html.escape(re.sub('<[^>]+>', '', f(bloc[2]))), f(bloc[2])))
+        elif sorte == 'table':   # ('table', [entêtes], [[cellules], ...]) : la fiche « L'essentiel à savoir »
+            s.append('<table class="ordres fiche"><tr>%s</tr>' % ''.join('<th>%s</th>' % f(x) for x in bloc[1]))
+            for ligne in bloc[2]:
+                s.append('<tr>%s</tr>' % ''.join('<td>%s</td>' % f(x) for x in ligne))
+            s.append('</table>')
         elif sorte == 'ordres':
             s.append('<table class="ordres"><tr><th>%s</th><th>%s</th></tr>' % tuple(html.escape(x) for x in t.TABLE))
             for ordre, cle in codes.ORDRES:
@@ -423,7 +433,7 @@ def main():
         formes = None
         for langue in LANGUES:
             t = charger(dossier, langue)
-            f_blocs = [(b[0], len(b[1]) if b[0] in ('ol', 'ul') else (b[1] if b[0] in ('code', 'img') else b[2] if b[0] == 'h2' else 0))
+            f_blocs = [(b[0], len(b[1]) if b[0] in ('ol', 'ul') else [len(b[1])] + [len(x) for x in b[2]] if b[0] == 'table' else (b[1] if b[0] in ('code', 'img') else b[2] if b[0] == 'h2' else 0))
                        for b in t.BLOCS]
             if formes is None:
                 formes = f_blocs
