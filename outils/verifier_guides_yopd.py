@@ -11,7 +11,8 @@ nb = 0
 
 
 def plat(b):
-    return [b[1]] if b[0] in ('h2', 'p', 'tip', 'att') else list(b[1]) if b[0] in ('ol', 'ul') else [b[2]] if b[0] in ('img', 'video') else []
+    return [b[1]] if b[0] in ('h2', 'p', 'tip', 'att') else list(b[1]) if b[0] in ('ol', 'ul') \
+        else [b[2]] if b[0] in ('img', 'video') else list(b[1]) + [c for ligne in b[2] for c in ligne] if b[0] == 'table' else []
 
 
 def comparer(ou, a, b):

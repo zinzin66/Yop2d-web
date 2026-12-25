@@ -19,6 +19,18 @@ BLOCS = [
   "[إخفاء عنصر وإظهاره](#cacher-montrer)",
   "[تشغيل صوت](#jouer-son)",
   "[الانتظار ثم الفعل](#attendre)",
+  "[إطلاق رصاصة](#tirer)",
+  "[تدمير عدو برصاصة](#toucher-ennemi)",
+  "[عدو يطارد اللاعب](#poursuivre)",
+  "[إظهار أعداء باستمرار](#apparaitre)",
+  "[لمس عنصر ليختفي](#toucher-detruire)",
+  "[مفتاح يفتح بابًا](#cle-porte)",
+  "[العودة إلى البداية عند السقوط](#tomber)",
+  "[الكاميرا تتبع اللاعب](#camera-suit)",
+  "[عد تنازلي](#temps)",
+  "[رقم عشوائي](#hasard)",
+  "[إضافة موسيقى](#musique)",
+  "[الاحتفاظ بالنقاط عند إغلاق اللعبة](#garder-partie)",
  ]),
 
  ('h2', "تحريك عنصر بزر", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}**: اختر **player**.",
  ]),
  ('tip', "أثناء الانتظار تستمر بقية اللعبة."),
+
+ ('h2', "إطلاق رصاصة", 'tirer'),
+ ('p', "مع كل لمسة على **btn1** يطلق **player** رصاصة أمامه."),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} ← {N:Tirer}"),
+ ('ul', [
+  "**أولًا**: ضع عنصر **bullet** خارج الشاشة. إنه النموذج: كل طلقة تصنع نسخة منه.",
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Tirer}**: اختر **player**، **bullet**، `8 m/s`.",
+ ]),
+ ('tip', "في **{N:Tirer}** اختر أولًا من يطلق، ثم الرصاصة. تختفي الرصاصة وحدها عندما تخرج من الشاشة."),
+
+ ('h2', "تدمير عدو برصاصة", 'toucher-ennemi'),
+ ('p', "عندما تلمس رصاصة عدوًا، يختفي العدو."),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} ← {N:Détruire}"),
+ ('ul', [
+  "**أولًا**: اكتب **enemy** في خانة **{N:Tag}** لكل عدو.",
+  "**{N:Quand touche un tag}**: اختر **bullet**، **{N:Tous ses pareils}**، **{N:Tag}** = **enemy**.",
+  "**{N:Détruire}**: اختر **{N:L'objet concerné}**. إنه العدو الذي أصيب للتو.",
+ ]),
+ ('tip', "هذه البطاقة مكملة لبطاقة «إطلاق رصاصة». لكسب النقاط، صِل **{N:Ajouter à variable}** في النهاية."),
+
+ ('h2', "عدو يطارد اللاعب", 'poursuivre'),
+ ('p', "منذ بداية اللعبة يتجه العدو نحو **player** ويتبعه في كل مكان."),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} ← {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}**: اختر **enemy**، **player**، `2 m/s`.",
+ ]),
+ ('tip', "اختر أولًا من يطارد، ثم من يُطارَد. لتعطي اللاعب فرصة، اجعل العدو أبطأ منه."),
+
+ ('h2', "إظهار أعداء باستمرار", 'apparaitre'),
+ ('p', "كل ثانيتين يسقط عدو جديد من أعلى الشاشة، وفي مكان مختلف كل مرة."),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} ← {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**أولًا**: ضع عنصر **enemy** خارج الشاشة، مع [السلوك](guide:comportement) **{N:Tombe (gravité)}**. إنه النموذج.",
+  "**{N:Toutes les}**: `2 s`.",
+  "**{N:Créer une copie à}**: اختر **enemy**، **{N:Y}** = 5.",
+  "**{N:Nombre au hasard}**: **{N:De}** = `-6`، **{N:À}** = 6. صِل المعيّن الأخضر الخاص بها بخانة **{N:X}**.",
+ ]),
+ ('tip', "العقدة الخضراء تعطي رقمًا مختلفًا كل مرة. ليأتي الأعداء دائمًا من المكان نفسه، احذفها واكتب رقمًا في **{N:X}**."),
+
+ ('h2', "لمس عنصر ليختفي", 'toucher-detruire'),
+ ('p', "تلمس البالون: يختفي وتكسب نقطة واحدة."),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} ← {N:Détruire} ← {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **balloon**.",
+  "**{N:Détruire}**: اختر **balloon**.",
+  "**{N:Ajouter à variable}**: اختر **score**، **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "يمكن لمس العنصر مثل الزر: لا حاجة إلى وضع زر فوقه."),
+
+ ('h2', "مفتاح يفتح بابًا", 'cle-porte'),
+ ('p', "عندما يلمس **player** المفتاح، يختفي المفتاح والباب. الطريق مفتوح!"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} ← {N:Détruire} ← {N:Détruire}"),
+ ('ul', [
+  "**أولًا**: سلوك الباب هو **{N:Solide (ne bouge pas)}**: إنه يسد الطريق.",
+  "**{N:Quand se touchent}**: اختر **player**، **key**.",
+  "**{N:Détruire}**: اختر **key**.",
+  "**{N:Détruire}**: اختر **door**.",
+ ]),
+ ('tip', "لإضافة صوت باب، صِل **{N:Jouer un son}** في النهاية."),
+
+ ('h2', "العودة إلى البداية عند السقوط", 'tomber'),
+ ('p', "إذا سقط **player** في حفرة، يعود إلى المكان الذي كان فيه في البداية."),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} ← {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}**: اختر **player**.",
+  "**{N:Remettre au départ}**: اختر **player**.",
+ ]),
+ ('tip', "لخسارة روح أيضًا، صِل **{N:Ajouter à variable}** في النهاية، مع **lives** و `-1`."),
+
+ ('h2', "الكاميرا تتبع اللاعب", 'camera-suit'),
+ ('p', "تتحرك الصورة مع **player**: يمكن أن تكون مرحلتك أكبر بكثير من الشاشة."),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} ← {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}**: اختر **player**.",
+ ]),
+ ('tip', "ضع ديكورًا في المشهد. على خلفية فارغة لا نرى أن الكاميرا تتحرك."),
+
+ ('h2', "عد تنازلي", 'temps'),
+ ('p', "ينقص الوقت 1 كل ثانية ويتوقف عند 0."),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} ← {N:Si variable} ← {N:Ajouter à variable}"),
+ ('ul', [
+  "**أولًا**: أنشئ متغيرًا باسم **time** يبدأ من 30، وضع عنصر **{N:Texte}** تكتب فيه `Time: {time}`.",
+  "**{N:Toutes les}**: `1 s`.",
+  "**{N:Si variable}**: اختر **time**، **{N:est plus grande que}**، 0.",
+  "**{N:Ajouter à variable}**: اختر **time**، **{N:Combien en plus}** = `-1`.",
+ ]),
+ ('tip', "لفعل شيء عند انتهاء الوقت، استخدم بطاقة [فعل شيء عندما تصبح النقاط 10](#score-10)، مع **time** و 0. صِل العقدة الأخيرة بالمخرج **{N:oui}**."),
+
+ ('h2', "رقم عشوائي", 'hasard'),
+ ('p', "كل لمسة على **btn1** تسحب رقمًا من 1 إلى 6، مثل حجر النرد."),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} ← {N:Tirer au hasard}"),
+ ('ul', [
+  "**أولًا**: أنشئ متغيرًا باسم **number**، وضع عنصر **{N:Texte}** تكتب فيه `{number}`.",
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Tirer au hasard}**: اختر **number**، **{N:De}** = 1، **{N:À}** = 6.",
+ ]),
+ ('tip', "لاحتمال واحد من اثنين، اسحب رقمًا من 1 إلى 2."),
+
+ ('h2', "إضافة موسيقى", 'musique'),
+ ('p', "تبدأ الموسيقى مع اللعبة وتتكرر باستمرار."),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} ← {N:Jouer une musique}"),
+ ('ul', [
+  "**أولًا**: أضف موسيقى إلى **{N:Assets}** في مشروعك، أو اصنعها باستخدام [أداة الموسيقى](guide:musique).",
+  "**{N:Jouer une musique}**: اختر **game**.",
+ ]),
+ ('tip', "تستمر الموسيقى عند تغيير المشهد. لإيقافها: **{N:Arrêter la musique}**."),
+
+ ('h2', "الاحتفاظ بالنقاط عند إغلاق اللعبة", 'garder-partie'),
+ ('p', "تُحفظ النقاط عند كل تغيير، وتعود عند تشغيل اللعبة من جديد."),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} ← {N:Garder la partie} · {N:Au démarrage} ← {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}**: اختر **score**.",
+ ]),
+ ('tip', "تُحفظ كل متغيرات اللعبة، لا النقاط فقط. للبدء من الصفر: **{N:Effacer la partie gardée}**."),
 ]

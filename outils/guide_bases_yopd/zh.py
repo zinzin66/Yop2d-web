@@ -19,6 +19,18 @@ BLOCS = [
   "[隐藏和显示对象](#cacher-montrer)",
   "[播放声音](#jouer-son)",
   "[等待，然后行动](#attendre)",
+  "[发射子弹](#tirer)",
+  "[用子弹消灭敌人](#toucher-ennemi)",
+  "[追赶玩家的敌人](#poursuivre)",
+  "[让敌人不断出现](#apparaitre)",
+  "[点击物体让它消失](#toucher-detruire)",
+  "[用钥匙开门](#cle-porte)",
+  "[掉下去就回到起点](#tomber)",
+  "[摄像机跟随玩家](#camera-suit)",
+  "[倒计时](#temps)",
+  "[随机数字](#hasard)",
+  "[播放背景音乐](#musique)",
+  "[关闭游戏后保留分数](#garder-partie)",
  ]),
 
  ('h2', "用按钮移动对象", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}**：选择 **player**。",
  ]),
  ('tip', "等待期间，游戏的其他部分继续运行。"),
+
+ ('h2', "发射子弹", 'tirer'),
+ ('p', "每次点击 **btn1**，**player** 就向前方发射一颗子弹。"),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} → {N:Tirer}"),
+ ('ul', [
+  "**先做**：把一个 **bullet** 对象放在屏幕外。它是模板：每次发射都会复制它。",
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Tirer}**：选择 **player**，**bullet**，8 m/s。",
+ ]),
+ ('tip', "在 **{N:Tirer}** 里，先选择谁来发射，再选择子弹。子弹飞出屏幕后会自动消失。"),
+
+ ('h2', "用子弹消灭敌人", 'toucher-ennemi'),
+ ('p', "子弹碰到敌人时，敌人消失。"),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} → {N:Détruire}"),
+ ('ul', [
+  "**先做**：在每个敌人的 **{N:Tag}** 框中写 **enemy**。",
+  "**{N:Quand touche un tag}**：选择 **bullet**，**{N:Tous ses pareils}**，**{N:Tag}** = **enemy**。",
+  "**{N:Détruire}**：选择 **{N:L'objet concerné}**。它就是刚刚被打中的敌人。",
+ ]),
+ ('tip', "这张卡片与“发射子弹”配合使用。想得分，就在最后连接 **{N:Ajouter à variable}**。"),
+
+ ('h2', "追赶玩家的敌人", 'poursuivre'),
+ ('p', "游戏一开始，敌人就朝 **player** 走去，并一直跟着它。"),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} → {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}**：选择 **enemy**，**player**，2 m/s。",
+ ]),
+ ('tip', "先选择谁来追，再选择追谁。为了给玩家机会，让敌人比玩家慢一些。"),
+
+ ('h2', "让敌人不断出现", 'apparaitre'),
+ ('p', "每隔 2 秒，就有一个新敌人从屏幕上方落下，每次位置都不同。"),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} → {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**先做**：把一个 **enemy** 对象放在屏幕外，[行为](guide:comportement)设为 **{N:Tombe (gravité)}**。它是模板。",
+  "**{N:Toutes les}**：2 s。",
+  "**{N:Créer une copie à}**：选择 **enemy**，**{N:Y}** = 5。",
+  "**{N:Nombre au hasard}**：**{N:De}** = -6，**{N:À}** = 6。把它的绿色菱形连接到 **{N:X}** 框。",
+ ]),
+ ('tip', "绿色节点每次给出不同的数字。如果想让敌人总在同一个位置出现，就去掉它，在 **{N:X}** 里写一个数字。"),
+
+ ('h2', "点击物体让它消失", 'toucher-detruire'),
+ ('p', "点击气球：它消失，得 1 分。"),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} → {N:Détruire} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **balloon**。",
+  "**{N:Détruire}**：选择 **balloon**。",
+  "**{N:Ajouter à variable}**：选择 **score**，**{N:Combien en plus}** = 1。",
+ ]),
+ ('tip', "物体可以像按钮一样点击：不用在上面放按钮。"),
+
+ ('h2', "用钥匙开门", 'cle-porte'),
+ ('p', "**player** 碰到钥匙时，钥匙和门都消失。可以通过了！"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} → {N:Détruire} → {N:Détruire}"),
+ ('ul', [
+  "**先做**：门的行为是 **{N:Solide (ne bouge pas)}**：它挡住去路。",
+  "**{N:Quand se touchent}**：选择 **player**，**key**。",
+  "**{N:Détruire}**：选择 **key**。",
+  "**{N:Détruire}**：选择 **door**。",
+ ]),
+ ('tip', "想要开门声，就在最后连接 **{N:Jouer un son}**。"),
+
+ ('h2', "掉下去就回到起点", 'tomber'),
+ ('p', "如果 **player** 掉进洞里，就会回到开始时的位置。"),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}**：选择 **player**。",
+  "**{N:Remettre au départ}**：选择 **player**。",
+ ]),
+ ('tip', "想同时失去一条命，就在最后连接 **{N:Ajouter à variable}**，使用 **lives** 和 -1。"),
+
+ ('h2', "摄像机跟随玩家", 'camera-suit'),
+ ('p', "画面随着 **player** 移动：你的关卡可以比屏幕大得多。"),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} → {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}**：选择 **player**。",
+ ]),
+ ('tip', "在场景里放一些布景。背景是空的，就看不出摄像机在移动。"),
+
+ ('h2', "倒计时", 'temps'),
+ ('p', "时间每秒减 1，到 0 停止。"),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} → {N:Si variable} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**先做**：创建一个从 30 开始的变量 **time**，再放一个 **{N:Texte}** 对象，里面写 `Time: {time}`。",
+  "**{N:Toutes les}**：1 s。",
+  "**{N:Si variable}**：选择 **time**，**{N:est plus grande que}**，0。",
+  "**{N:Ajouter à variable}**：选择 **time**，**{N:Combien en plus}** = -1。",
+ ]),
+ ('tip', "想在时间用完时做点什么，请用卡片[分数到 10 时做某件事](#score-10)，换成 **time** 和 0。最后一个节点要连接到 **{N:oui}** 出口。"),
+
+ ('h2', "随机数字", 'hasard'),
+ ('p', "每次点击 **btn1**，就像掷骰子一样抽出 1 到 6 的数字。"),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} → {N:Tirer au hasard}"),
+ ('ul', [
+  "**先做**：创建变量 **number**，再放一个 **{N:Texte}** 对象，里面写 `{number}`。",
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Tirer au hasard}**：选择 **number**，**{N:De}** = 1，**{N:À}** = 6。",
+ ]),
+ ('tip', "想要二分之一的机会，就抽 1 到 2 的数字。"),
+
+ ('h2', "播放背景音乐", 'musique'),
+ ('p', "音乐随游戏开始，并循环播放。"),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} → {N:Jouer une musique}"),
+ ('ul', [
+  "**先做**：在项目的 **{N:Assets}** 里添加一首音乐，或用[音乐工具](guide:musique)自己创作。",
+  "**{N:Jouer une musique}**：选择 **game**。",
+ ]),
+ ('tip', "切换场景时音乐会继续。要停止：**{N:Arrêter la musique}**。"),
+
+ ('h2', "关闭游戏后保留分数", 'garder-partie'),
+ ('p', "每次分数变化都会保存，重新打开游戏时分数会恢复。"),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} → {N:Garder la partie} · {N:Au démarrage} → {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}**：选择 **score**。",
+ ]),
+ ('tip', "保存的是游戏的所有变量，不只是分数。想从零开始：**{N:Effacer la partie gardée}**。"),
 ]

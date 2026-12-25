@@ -73,6 +73,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +82,10 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
@@ -92,6 +95,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
 <a href="accueil.html">ホーム画面</a>
 <a href="bases.html" class="ici" aria-current="page">ノードの基本</a>
+<a href="essentiel.html">基本知識</a>
 <a href="scripts.html">YopDのスクリプト</a>
 <a href="noeud-script.html">スクリプトでノードを作る</a>
 <a href="novel.html">Novelモード</a>
@@ -123,7 +127,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis"><strong>btn1</strong>、<strong>player</strong>、<strong>coin</strong> などの名前は例です。自分のオブジェクトの名前を使ってください。</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">ボタンでオブジェクトを動かす</a></li><li><a href="#tenir">押している間だけ進む</a></li><li><a href="#sauter">ボタンでジャンプする</a></li><li><a href="#afficher-score">スコアを表示する</a></li><li><a href="#ramasser">コインを拾う</a></li><li><a href="#perdre-vie">ライフを失う</a></li><li><a href="#recommencer">ライフがなくなったら最初から始める</a></li><li><a href="#score-10">スコアが10になったら何かする</a></li><li><a href="#changer-scene">シーンを切り替える</a></li><li><a href="#cacher-montrer">オブジェクトを隠す、表示する</a></li><li><a href="#jouer-son">音を鳴らす</a></li><li><a href="#attendre">待ってから動かす</a></li></ul></div>
+<div class="method"><ul><li><a href="#deplacer-bouton">ボタンでオブジェクトを動かす</a></li><li><a href="#tenir">押している間だけ進む</a></li><li><a href="#sauter">ボタンでジャンプする</a></li><li><a href="#afficher-score">スコアを表示する</a></li><li><a href="#ramasser">コインを拾う</a></li><li><a href="#perdre-vie">ライフを失う</a></li><li><a href="#recommencer">ライフがなくなったら最初から始める</a></li><li><a href="#score-10">スコアが10になったら何かする</a></li><li><a href="#changer-scene">シーンを切り替える</a></li><li><a href="#cacher-montrer">オブジェクトを隠す、表示する</a></li><li><a href="#jouer-son">音を鳴らす</a></li><li><a href="#attendre">待ってから動かす</a></li><li><a href="#tirer">弾を撃つ</a></li><li><a href="#toucher-ennemi">弾で敵を倒す</a></li><li><a href="#poursuivre">プレイヤーを追いかける敵</a></li><li><a href="#apparaitre">敵を出現させる</a></li><li><a href="#toucher-detruire">タップしたものを消す</a></li><li><a href="#cle-porte">ドアを開けるカギ</a></li><li><a href="#tomber">落ちたらスタートに戻る</a></li><li><a href="#camera-suit">カメラがプレイヤーを追う</a></li><li><a href="#temps">カウントダウン</a></li><li><a href="#hasard">ランダムな数</a></li><li><a href="#musique">音楽を流す</a></li><li><a href="#garder-partie">ゲームを閉じてもスコアを残す</a></li></ul></div>
 <h2 id="deplacer-bouton">ボタンでオブジェクトを動かす</h2>
 <p><strong>btn1</strong> をタップするたびに、<strong>player</strong> が右へ1メートル進みます。</p>
 <figure class="capture"><img src="../img/bases/ja/deplacer_bouton.png" alt="オブジェクトをタッチしたとき → 移動量を指定" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 移動量を指定</figcaption></figure>
@@ -184,6 +188,66 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/ja/attendre.png" alt="オブジェクトをタッチしたとき → 待つ → 隠す" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 待つ → 隠す</figcaption></figure>
 <div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>待つ</strong>：2 s。</li><li><strong>隠す</strong>：選ぶもの：<strong>player</strong>。</li></ul></div>
 <p class="tip">💡 待っている間も、ゲームのほかの部分は動き続けます。</p>
+<h2 id="tirer">弾を撃つ</h2>
+<p><strong>btn1</strong> をタップするたびに、<strong>player</strong> が前に弾を撃ちます。</p>
+<figure class="capture"><img src="../img/bases/ja/tirer.png" alt="オブジェクトをタッチしたとき → 撃つ" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 撃つ</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：<strong>bullet</strong> オブジェクトを画面の外に置きます。これが元になり、撃つたびにコピーが作られます。</li><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>撃つ</strong>：選ぶもの：<strong>player</strong>、<strong>bullet</strong>、8 m/s。</li></ul></div>
+<p class="tip">💡 <strong>撃つ</strong> では、先に撃つもの、次に弾を選びます。弾は画面の外に出ると自動で消えます。</p>
+<h2 id="toucher-ennemi">弾で敵を倒す</h2>
+<p>弾が敵に当たると、敵が消えます。</p>
+<figure class="capture"><img src="../img/bases/ja/toucher_ennemi.png" alt="タグに触れたとき → こわす" loading="lazy"><figcaption>タグに触れたとき → こわす</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：それぞれの敵の <strong>タグ</strong> 欄に <strong>enemy</strong> と書きます。</li><li><strong>タグに触れたとき</strong>：選ぶもの：<strong>bullet</strong>、<strong>同じ種類すべて</strong>、<strong>タグ</strong> = <strong>enemy</strong>。</li><li><strong>こわす</strong>：選ぶもの：<strong>対象のオブジェクト</strong>。たった今、弾が当たった敵のことです。</li></ul></div>
+<p class="tip">💡 このカードは「弾を撃つ」と組み合わせて使います。得点を増やすには、最後に <strong>変数に加える</strong> をつなぎます。</p>
+<h2 id="poursuivre">プレイヤーを追いかける敵</h2>
+<p>ゲームが始まると、敵が <strong>player</strong> に向かって進み、どこまでもついてきます。</p>
+<figure class="capture"><img src="../img/bases/ja/poursuivre.png" alt="開始時 → 追いかける" loading="lazy"><figcaption>開始時 → 追いかける</figcaption></figure>
+<div class="method"><ul><li><strong>追いかける</strong>：選ぶもの：<strong>enemy</strong>、<strong>player</strong>、2 m/s。</li></ul></div>
+<p class="tip">💡 先に追いかけるもの、次に追いかけられるものを選びます。プレイヤーが逃げられるように、敵は遅めにしましょう。</p>
+<h2 id="apparaitre">敵を出現させる</h2>
+<p>2秒ごとに、新しい敵が画面の上から落ちてきます。場所は毎回変わります。</p>
+<figure class="capture"><img src="../img/bases/ja/apparaitre.png" alt="一定時間ごと → 指定位置にコピーを作成 · ランダムな数" loading="lazy"><figcaption>一定時間ごと → 指定位置にコピーを作成 · ランダムな数</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：<strong>enemy</strong> オブジェクトを画面の外に置き、<a href="comportement.html">動き方</a>を <strong>落ちる（重力）</strong> にします。これが元になります。</li><li><strong>一定時間ごと</strong>：2 s。</li><li><strong>指定位置にコピーを作成</strong>：選ぶもの：<strong>enemy</strong>、<strong>Y</strong> = 5。</li><li><strong>ランダムな数</strong>：<strong>最小</strong> = -6、<strong>最大</strong> = 6。緑のひし形を <strong>X</strong> の欄につなぎます。</li></ul></div>
+<p class="tip">💡 緑のノードは毎回ちがう数を出します。いつも同じ場所に出したいときは、これを外して <strong>X</strong> に数を書きます。</p>
+<h2 id="toucher-detruire">タップしたものを消す</h2>
+<p>風船をタップすると、風船が消えて1点入ります。</p>
+<figure class="capture"><img src="../img/bases/ja/toucher_detruire.png" alt="オブジェクトをタッチしたとき → こわす → 変数に加える" loading="lazy"><figcaption>オブジェクトをタッチしたとき → こわす → 変数に加える</figcaption></figure>
+<div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>balloon</strong>。</li><li><strong>こわす</strong>：選ぶもの：<strong>balloon</strong>。</li><li><strong>変数に加える</strong>：選ぶもの：<strong>score</strong>、<strong>増やす数</strong> = 1。</li></ul></div>
+<p class="tip">💡 オブジェクトはボタンと同じようにタップできます。上にボタンを置く必要はありません。</p>
+<h2 id="cle-porte">ドアを開けるカギ</h2>
+<p><strong>player</strong> がカギに触れると、カギとドアが消えます。これで通れます！</p>
+<figure class="capture"><img src="../img/bases/ja/cle_porte.png" alt="触れ合ったとき → こわす → こわす" loading="lazy"><figcaption>触れ合ったとき → こわす → こわす</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：ドアの動き方は <strong>固い（動かない）</strong> です。道をふさぎます。</li><li><strong>触れ合ったとき</strong>：選ぶもの：<strong>player</strong>、<strong>key</strong>。</li><li><strong>こわす</strong>：選ぶもの：<strong>key</strong>。</li><li><strong>こわす</strong>：選ぶもの：<strong>door</strong>。</li></ul></div>
+<p class="tip">💡 ドアの音をつけるには、最後に <strong>サウンドを再生</strong> をつなぎます。</p>
+<h2 id="tomber">落ちたらスタートに戻る</h2>
+<p><strong>player</strong> が穴に落ちると、最初にいた場所に戻ります。</p>
+<figure class="capture"><img src="../img/bases/ja/tomber.png" alt="穴に落ちたとき → 最初の位置に戻す" loading="lazy"><figcaption>穴に落ちたとき → 最初の位置に戻す</figcaption></figure>
+<div class="method"><ul><li><strong>穴に落ちたとき</strong>：選ぶもの：<strong>player</strong>。</li><li><strong>最初の位置に戻す</strong>：選ぶもの：<strong>player</strong>。</li></ul></div>
+<p class="tip">💡 ライフも減らすには、最後に <strong>変数に加える</strong> をつなぎ、<strong>lives</strong> と -1 にします。</p>
+<h2 id="camera-suit">カメラがプレイヤーを追う</h2>
+<p>画面が <strong>player</strong> と一緒に動きます。画面よりずっと大きなステージが作れます。</p>
+<figure class="capture"><img src="../img/bases/ja/camera_suit.png" alt="開始時 → カメラが追う" loading="lazy"><figcaption>開始時 → カメラが追う</figcaption></figure>
+<div class="method"><ul><li><strong>カメラが追う</strong>：選ぶもの：<strong>player</strong>。</li></ul></div>
+<p class="tip">💡 シーンに背景を置きましょう。何もない背景では、カメラが動いているのがわかりません。</p>
+<h2 id="temps">カウントダウン</h2>
+<p>時間が1秒ごとに1ずつ減り、0で止まります。</p>
+<figure class="capture"><img src="../img/bases/ja/temps.png" alt="一定時間ごと → もし変数が…なら → 変数に加える" loading="lazy"><figcaption>一定時間ごと → もし変数が…なら → 変数に加える</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：30から始まる変数 <strong>time</strong> を作り、<strong>テキスト</strong> オブジェクトを置いて <code>Time: {time}</code> と書きます。</li><li><strong>一定時間ごと</strong>：1 s。</li><li><strong>もし変数が…なら</strong>：選ぶもの：<strong>time</strong>、<strong>より大きい</strong>、0。</li><li><strong>変数に加える</strong>：選ぶもの：<strong>time</strong>、<strong>増やす数</strong> = -1。</li></ul></div>
+<p class="tip">💡 時間切れのときに何かをするには、カード「<a href="#score-10">スコアが10になったら何かする</a>」を <strong>time</strong> と 0 で使います。最後のノードは <strong>はい</strong> の出口につなぎます。</p>
+<h2 id="hasard">ランダムな数</h2>
+<p><strong>btn1</strong> をタップするたびに、サイコロのように1から6までの数が出ます。</p>
+<figure class="capture"><img src="../img/bases/ja/hasard.png" alt="オブジェクトをタッチしたとき → ランダムに選ぶ" loading="lazy"><figcaption>オブジェクトをタッチしたとき → ランダムに選ぶ</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：変数 <strong>number</strong> を作り、<strong>テキスト</strong> オブジェクトを置いて <code>{number}</code> と書きます。</li><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>ランダムに選ぶ</strong>：選ぶもの：<strong>number</strong>、<strong>最小</strong> = 1、<strong>最大</strong> = 6。</li></ul></div>
+<p class="tip">💡 2分の1の確率にするには、1から2までの数にします。</p>
+<h2 id="musique">音楽を流す</h2>
+<p>ゲームと同時に音楽が始まり、くり返し流れます。</p>
+<figure class="capture"><img src="../img/bases/ja/musique.png" alt="開始時 → 音楽を再生" loading="lazy"><figcaption>開始時 → 音楽を再生</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：プロジェクトの <strong>Assets</strong> に音楽を追加するか、<a href="musique.html">音楽ツール</a>で作ります。</li><li><strong>音楽を再生</strong>：選ぶもの：<strong>game</strong>。</li></ul></div>
+<p class="tip">💡 シーンが変わっても音楽は続きます。止めるには <strong>音楽を停止</strong> を使います。</p>
+<h2 id="garder-partie">ゲームを閉じてもスコアを残す</h2>
+<p>スコアは変わるたびに保存され、ゲームを開き直すと戻ってきます。</p>
+<figure class="capture"><img src="../img/bases/ja/garder_partie.png" alt="変数が変わったとき → プレイデータを保存 · 開始時 → プレイデータをロード" loading="lazy"><figcaption>変数が変わったとき → プレイデータを保存 · 開始時 → プレイデータをロード</figcaption></figure>
+<div class="method"><ul><li><strong>変数が変わったとき</strong>：選ぶもの：<strong>score</strong>。</li></ul></div>
+<p class="tip">💡 スコアだけでなく、ゲームのすべての変数が保存されます。最初からにするには <strong>保存したプレイデータを削除</strong> を使います。</p>
 <p class="tip">🚀 <strong>YopD は定期的に良くなっています！</strong> このヘルプより少し先に進んでいることがあります。ボタンの場所が変わっていたり、新しい機能の説明がまだなかったりするかもしれません。試してみたい、質問がある、アイデアがある、そんなときは <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> に気軽に来てください。喜んでお答えします。</p>
 </main>
 <footer>YopD · ノードの基本</footer>

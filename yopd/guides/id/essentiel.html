@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hal penting tentang YopD: file, satuan, posisi | YopD</title>
+<meta name="description" content="File yang bisa dibaca YopD (gambar, suara, musik, 3D, video, font), satuannya (meter, detik, derajat), titik tengah adegan dan objek, serta batas-batasnya.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/essentiel.html">
+<meta property="og:title" content="Hal penting tentang YopD: file, satuan, posisi | YopD">
+<meta property="og:description" content="File yang bisa dibaca YopD (gambar, suara, musik, 3D, video, font), satuannya (meter, detik, derajat), titik tengah adegan dan objek, serta batas-batasnya.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/essentiel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/essentiel.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/essentiel.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/essentiel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/essentiel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/essentiel.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/essentiel.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/essentiel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/essentiel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/essentiel.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/essentiel.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/essentiel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Bantuan ▾</summary><div class="liste">
+<a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
+<a href="accueil.html">Layar awal</a>
+<a href="bases.html">Dasar-dasar dengan node</a>
+<a href="essentiel.html" class="ici" aria-current="page">Hal-hal penting</a>
+<a href="scripts.html">Skrip di YopD</a>
+<a href="noeud-script.html">Membuat node dengan skrip</a>
+<a href="novel.html">Mode Novel</a>
+<a href="portrait.html">Potret animasi</a>
+<a href="musique.html">Musik</a>
+<a href="langue.html">Memilih bahasa</a>
+<a href="particules.html">Efek partikel</a>
+<a href="animation.html">Animasi</a>
+<a href="texte.html">Teks</a>
+<a href="titres.html">Judul</a>
+<a href="retouche.html">Retus</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">Pengaturan objek</a>
+<a href="comportement.html">Perilaku</a>
+<a href="variables.html">Variabel</a>
+<a href="scene.html">Pengaturan adegan</a>
+<a href="camera-3d.html">Kamera adegan 3D</a>
+<a href="interface.html">Tombol dan antarmuka</a>
+<a href="projet.html">Menu Proyek</a>
+<a href="pc.html">YopD di PC</a>
+</div></details>
+<a class="chercher" href="../../id/recherche.html">🔍 Cari</a>
+<a class="retour" href="../../../id/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Hal penting tentang YopD: file, satuan, posisi</h1>
+<p>Lembar ringkas untuk disimpan di dekatmu</p>
+<p class="langues" dir="ltr"><a href="../essentiel.html" hreflang="fr">Français</a> · <a href="../en/essentiel.html" hreflang="en">English</a> · <a href="../es/essentiel.html" hreflang="es">Español</a> · <a href="../de/essentiel.html" hreflang="de">Deutsch</a> · <a href="../it/essentiel.html" hreflang="it">Italiano</a> · <a href="../pt/essentiel.html" hreflang="pt">Português</a> · <a href="../ru/essentiel.html" hreflang="ru">Русский</a> · <strong>Bahasa Indonesia</strong> · <a href="../tr/essentiel.html" hreflang="tr">Türkçe</a> · <a href="../zh/essentiel.html" hreflang="zh">中文</a> · <a href="../ja/essentiel.html" hreflang="ja">日本語</a> · <a href="../ar/essentiel.html" hreflang="ar">العربية</a> · <a href="../fa/essentiel.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Untuk YopD, mulai versi uji 259.</p>
+<h2 id="resume">Dalam 10 baris</h2>
+<div class="method"><ul><li><strong>Jarak dihitung dalam meter</strong>, bukan piksel. 100 piksel gambar = 1 meter.</li><li><strong>Titik 0 ; 0 ada di tengah layar game</strong>, bukan di sudut.</li><li><strong>X mengarah ke kanan, Y mengarah ke atas.</strong> Dalam 3D, Z mengarah menjauh.</li><li><strong>Posisi objek 2D adalah titik tengahnya.</strong> Dalam 3D, biasanya bagian bawah objek, yang berdiri di tanah.</li><li><strong>Waktu dihitung dalam detik</strong>, kecepatan dalam meter per detik, sudut dalam derajat.</li><li><strong>Gambar</strong>: PNG, JPG, atau WebP.</li><li><strong>Suara dan musik</strong>: OGG, WAV, atau MP3.</li><li><strong>Model 3D</strong>: GLB, satu file yang sudah berisi gambar-gambarnya.</li><li><strong>Video</strong>: MP4 atau WebM. <strong>Font</strong>: TTF atau OTF.</li><li><strong>Perhitungan diawali dengan</strong> <code>=</code>: <code>=score + 1</code>.</li></ul></div>
+<h2 id="fichiers">File yang bisa dibaca YopD</h2>
+<p>Tambahkan file lewat <strong>Alat</strong> → <strong>Assets...</strong>: pilih folder yang tepat di kiri, lalu sentuh <strong>Impor...</strong>. Kamu bisa mengambil beberapa file sekaligus.</p>
+<table class="ordres fiche"><tr><th>Untuk apa</th><th>File yang diterima</th><th>Perlu diketahui</th></tr>
+<tr><td>Gambar</td><td><code>.png</code> <code>.jpg</code> <code>.webp</code> <code>.bmp</code></td><td>Folder <strong>Gambar</strong>. Untuk karakter, pakai PNG: latar transparannya tetap ada.</td></tr>
+<tr><td>Animasi 2D</td><td>Sama seperti gambar</td><td>Folder <strong>Animasi</strong>. Beberapa gambar bernomor, atau satu lembar gambar yang dipotong oleh alat Animasi.</td></tr>
+<tr><td>Suara</td><td><code>.ogg</code> <code>.wav</code> <code>.mp3</code></td><td>Folder <strong>Suara</strong>. Untuk bunyi pendek: lompatan, koin, ledakan.</td></tr>
+<tr><td>Musik</td><td><code>.ogg</code> <code>.wav</code> <code>.mp3</code></td><td>Folder <strong>Musik</strong>. Musik berulang dengan sendirinya.</td></tr>
+<tr><td>Model 3D</td><td><code>.glb</code></td><td>Folder <strong>Model 3D</strong>. Gambar dan animasinya harus ada di dalam file.</td></tr>
+<tr><td>Video</td><td><code>.mp4</code> <code>.webm</code></td><td>Folder <strong>Video</strong>. Video bisa diputar di Android dan di game web, belum di PC.</td></tr>
+<tr><td>Font</td><td><code>.ttf</code> <code>.otf</code></td><td>Folder <strong>Font</strong>. Untuk mengganti bentuk huruf sebuah teks.</td></tr>
+<tr><td>Skrip</td><td><code>.lua</code></td><td>Folder <strong>Skrip</strong>. Tidak wajib: node saja sudah cukup.</td></tr>
+<tr><td>Prefab</td><td><code>.prefab</code></td><td>Folder <strong>Prefab</strong>. Objek siap pakai yang dibuat dengan YopD.</td></tr>
+<tr><td>Medan 3D</td><td><code>.map3d</code></td><td>Folder <strong>Peta 3D</strong>. Pemandangan yang dibuat dengan YopD.</td></tr>
+<tr><td>Seluruh proyek</td><td><code>.zip</code></td><td>Proyek YopD yang dibagikan. Bukalah dari layar awal.</td></tr>
+</table>
+<p class="tip">💡 Ukuran file paling besar <strong>50 MB</strong>. Gambar yang lebih besar dari 2048 piksel otomatis dikecilkan menjadi 2048.</p>
+<h2 id="refuses">File saya tidak ada di daftar</h2>
+<table class="ordres fiche"><tr><th>Yang kamu punya</th><th>Lakukan ini</th></tr>
+<tr><td><code>.gif</code> bergerak</td><td>Hanya gambar pertama yang dibaca. Ubah menjadi beberapa file PNG bernomor.</td></tr>
+<tr><td><code>.svg</code>, <code>.psd</code></td><td>Simpan gambarmu sebagai PNG dari aplikasi menggambarmu.</td></tr>
+<tr><td><code>.fbx</code>, <code>.obj</code>, <code>.blend</code>, <code>.gltf</code></td><td>Buka model di Blender (gratis, di komputer), lalu ekspor sebagai GLB.</td></tr>
+<tr><td><code>.m4a</code>, <code>.flac</code>, <code>.mid</code></td><td>Konversikan ke OGG atau MP3.</td></tr>
+<tr><td><code>.mov</code>, <code>.avi</code></td><td>Konversikan videonya ke MP4.</td></tr>
+<tr><td><code>.zip</code> berisi gambar</td><td>Ekstrak dulu, lalu impor gambar-gambarnya.</td></tr>
+</table>
+<h2 id="unites">Satuan</h2>
+<table class="ordres fiche"><tr><th>Apa</th><th>Satuan</th><th>Contoh</th></tr>
+<tr><td>Posisi, jarak, ukuran</td><td>meter</td><td>2.5 = dua setengah meter, atau 250 piksel gambar</td></tr>
+<tr><td>Waktu</td><td>detik</td><td>0.5 = setengah detik</td></tr>
+<tr><td>Kecepatan</td><td>meter per detik</td><td>4 = kecepatan awal karakter</td></tr>
+<tr><td>Tinggi lompatan</td><td>meter</td><td>2.5 = tinggi awal</td></tr>
+<tr><td>Sudut</td><td>derajat</td><td>90 = seperempat putaran, 360 = satu putaran penuh</td></tr>
+<tr><td>Kecepatan putar</td><td>derajat per detik</td><td>180 = satu putaran dalam 2 detik</td></tr>
+<tr><td>Opasitas, volume</td><td>dari 0 sampai 100 %</td><td>0 = tidak terlihat atau tanpa suara, 100 = normal</td></tr>
+<tr><td>Skala</td><td>berapa kali lipat</td><td>1 = normal, 2 = dua kali lebih besar, 0.5 = setengahnya</td></tr>
+<tr><td>Zoom kamera</td><td>berapa kali lipat</td><td>1 = normal, 2 = dua kali lebih dekat</td></tr>
+<tr><td>Gravitasi</td><td>m/s²</td><td>9.81 = seperti di Bumi, 0 = semuanya melayang</td></tr>
+<tr><td>Warna</td><td>kode <code>#RRGGBB</code></td><td><code>#FF0000</code> = merah, <code>#FFFFFF</code> = putih</td></tr>
+<tr><td>Joystick, perangkat dimiringkan</td><td>dari -1 sampai 1</td><td>-1 = penuh ke kiri atau ke bawah, 0 = diam, 1 = penuh ke kanan atau ke atas</td></tr>
+</table>
+<h2 id="centre">Titik tengah adegan dalam 2D</h2>
+<figure class="capture"><img src="../img/essentiel_scene.png" alt="Bingkai kuning adalah yang dilihat pemain. Di sini: 1600 × 900, jadi 16 meter kali 9" loading="lazy"><figcaption>Bingkai kuning adalah yang dilihat pemain. Di sini: 1600 × 900, jadi 16 meter kali 9</figcaption></figure>
+<div class="method"><ul><li><strong>X = 0 dan Y = 0</strong> adalah tengah bingkai kuning.</li><li><strong>Ke kanan, X bertambah</strong>; ke kiri, nilainya menjadi negatif.</li><li><strong>Ke atas, Y bertambah</strong>; ke bawah, nilainya menjadi negatif.</li><li>Angka-angka ini ada di jendela Pengaturan, di baris <strong>Posisi</strong>.</li></ul></div>
+<table class="ordres fiche"><tr><th>Ukuran layar (semua adegan)</th><th>Dalam meter</th><th>X dari</th><th>Y dari</th></tr>
+<tr><td>1280 × 720</td><td>12.8 × 7.2</td><td>-6.4 sampai 6.4</td><td>-3.6 sampai 3.6</td></tr>
+<tr><td>1600 × 900 (di awal)</td><td>16 × 9</td><td>-8 sampai 8</td><td>-4.5 sampai 4.5</td></tr>
+<tr><td>1920 × 1080</td><td>19.2 × 10.8</td><td>-9.6 sampai 9.6</td><td>-5.4 sampai 5.4</td></tr>
+</table>
+<p>Untuk game tegak (potret), tukar kedua angkanya: 900 × 1600 menjadi 9 meter kali 16. Pilihan ini ada di <strong>Proyek</strong> → <strong>Layar game...</strong>.</p>
+<p class="tip">💡 Untuk menyembunyikan objek di luar layar, isi X dengan 20: itu sudah di luar untuk ketiga ukuran ini.</p>
+<h2 id="objet">Titik tengah objek dan sudut</h2>
+<figure class="capture"><img src="../img/essentiel_objets.png" alt="Di kiri, titik tengah objek 2D. Di kanan, arah sudut" loading="lazy"><figcaption>Di kiri, titik tengah objek 2D. Di kanan, arah sudut</figcaption></figure>
+<div class="method"><ul><li><strong>Dalam 2D, posisi adalah letak titik tengah</strong> objek, bukan pojoknya. Objek berputar dan membesar di sekitar titik ini.</li><li><strong>0° menghadap ke kanan, 90° ke atas.</strong> Sudut positif berputar berlawanan arah jarum jam.</li><li><strong>Untuk menyentuh tepi</strong>, ingat setengah ukuran objek: dengan lebar 2 meter, objek menyentuh tepi kanan (X = 8) saat X-nya 7.</li><li><strong>Untuk menaruhnya di atas lantai</strong>, tambahkan setengah tingginya ke ketinggian sisi atas lantai.</li></ul></div>
+<h2 id="3d">Posisi dalam 3D</h2>
+<figure class="capture"><img src="../img/essentiel_3d.png" alt="X ke kanan, Y ke atas, Z menjauh. Titik merah: posisi kubus, di bagian bawah" loading="lazy"><figcaption>X ke kanan, Y ke atas, Z menjauh. Titik merah: posisi kubus, di bagian bawah</figcaption></figure>
+<div class="method"><ul><li><strong>X</strong>: kiri dan kanan. <strong>Y</strong>: ketinggian. <strong>Z</strong>: menjauh (plus) atau ke arah kita (minus).</li><li><strong>Tanah ada di ketinggian 0.</strong></li><li><strong>Kubus, bola, atau silinder dari YopD</strong> posisinya ada di bawah: di ketinggian 0, objek itu berdiri di tanah.</li><li><strong>Model GLB</strong> tetap memakai titik asal pilihan pembuatnya, sering kali di antara kedua kaki. 1 satuan di file = 1 meter.</li><li><strong>Di jendela Pengaturan</strong>, <strong>Posisi</strong> menampilkan X dan Z. Ketinggian diubah dengan panah hijau.</li><li><strong>Di node</strong> seperti <strong>Taruh di</strong> atau <strong>Geser sejauh</strong>, angka kedua adalah Z dalam 3D. Untuk ketinggian, ada <strong>Tinggi (3D)</strong>.</li><li><strong>Dalam 3D, objek berputar di tempatnya</strong> seperti gasing. Dilihat dari atas, sudut positif berputar searah jarum jam.</li></ul></div>
+<h2 id="taille-images">Berapa ukuran gambar yang cocok?</h2>
+<table class="ordres fiche"><tr><th>Untuk</th><th>Ukuran yang disarankan</th><th>Di dalam game</th></tr>
+<tr><td>Latar satu layar penuh</td><td>1600 × 900, atau 1920 × 1080</td><td>16 × 9 m, atau 19.2 × 10.8 m</td></tr>
+<tr><td>Karakter</td><td>tinggi 200 sampai 400 piksel</td><td>2 sampai 4 m</td></tr>
+<tr><td>Koin, objek kecil</td><td>100 piksel</td><td>1 m</td></tr>
+</table>
+<div class="method"><ul><li><strong>Saat kamu menaruh gambar</strong>, YopD mula-mula memberinya panjang 1.5 meter, supaya muat di layar. Setelah itu, ubah <strong>Lebar, tinggi</strong> di jendela Pengaturan.</li><li><strong>Gambar yang terlalu kecil menjadi buram</strong> saat diperbesar. Lebih baik menggambar sedikit terlalu besar.</li><li><strong>Pakai gambar dengan ukuran wajar</strong>: banyak gambar yang sangat besar memenuhi memori ponsel pemain.</li></ul></div>
+<h2 id="devant">Siapa yang di depan?</h2>
+<p>Dalam 2D, <strong>Z</strong> di jendela Pengaturan bukan jarak, melainkan urutan tampilan. <strong>Z terbesar ada di depan.</strong> Misalnya, beri latar 0 dan pahlawan 10. Dalam 3D, yang menentukan adalah letak objek yang sebenarnya.</p>
+<h2 id="valeurs">Menulis nilai di dalam node</h2>
+<div class="method"><ul><li><strong>Angka</strong>: <code>12</code>, <code>2.5</code>, atau <code>-3</code>. Koma juga bisa: <code>2,5</code>.</li><li><strong>Perhitungan</strong> diawali dengan <code>=</code>: <code>=score * 2</code>.</li><li><strong>Nilai di dalam teks</strong> ditulis di antara kurung kurawal: <code>{score}</code> menampilkan skor.</li><li><strong>Ya atau tidak</strong> dalam perhitungan ditulis <code>yes</code> atau <code>no</code>.</li><li><strong>Hitungan mulai dari 1</strong>: elemen pertama sebuah daftar adalah nomor 1.</li><li><strong>Angka acak</strong>: <code>=random(1, 6)</code> memberi 1, 2, 3, 4, 5, atau 6.</li><li><strong>Kata-kata dalam perhitungan memakai bahasa Inggris</strong> di semua bahasa. Semuanya ada di <strong>Alat</strong> → <strong>Rumus (bantuan)...</strong>.</li></ul></div>
+<p class="tip">💡 Kamu tidak harus menulis perhitungan: sentuh belah ketupat hijau kecil ◆ di sebuah kolom untuk menghubungkan node hijau ke sana.</p>
+<h2 id="limites">Batas-batas</h2>
+<table class="ordres fiche"><tr><th>Apa</th><th>Paling banyak</th></tr>
+<tr><td>Ukuran file yang diimpor</td><td>50 MB</td></tr>
+<tr><td>File yang diimpor sekaligus</td><td>200</td></tr>
+<tr><td>Objek dalam satu adegan</td><td>3000 (jauh lebih sedikit agar game tetap lancar)</td></tr>
+<tr><td>Node dalam satu adegan</td><td>3000</td></tr>
+<tr><td>Segitiga dalam model 3D</td><td>300.000 (untuk karakter, disarankan kurang dari 20.000)</td></tr>
+<tr><td>Animasi dalam model 3D</td><td>200</td></tr>
+<tr><td>Video yang diputar bersamaan</td><td>4</td></tr>
+<tr><td>Musik yang diputar bersamaan</td><td>1 (suara boleh bercampur)</td></tr>
+</table>
+<h2 id="exports">Yang dibuat YopD</h2>
+<table class="ordres fiche"><tr><th>File</th><th>Untuk siapa</th></tr>
+<tr><td><code>.apk</code></td><td>Game untuk dipasang di Android 8 atau lebih baru. Dibuat dengan YopD di Android.</td></tr>
+<tr><td><code>.html</code></td><td>Game dalam satu file, yang dibuka di browser.</td></tr>
+<tr><td><code>.exe</code></td><td>Game untuk Windows 10 atau 11. Dibuat dengan YopD di PC.</td></tr>
+<tr><td><code>.zip</code></td><td>Proyekmu, untuk disimpan dengan aman atau diberikan kepada orang yang punya YopD.</td></tr>
+</table>
+<p>Semuanya ada di menu <strong>Proyek</strong>: lihat <a href="projet.html">Menu Proyek</a>.</p>
+<h2 id="clavier">Tombol keyboard dalam game</h2>
+<p>Di PC, tombol-tombol ini menggantikan tombol di layar:</p>
+<div class="method"><ul><li><strong>Panah</strong>: kiri, kanan, dan joystick.</li><li><strong>Spasi</strong>: tombol Lompat.</li><li><strong>Enter</strong>: tombol Aksi.</li></ul></div>
+<h2 id="souci">Kalau tidak berhasil</h2>
+<div class="method"><ul><li><strong>Objek saya hilang</strong>: mungkin kamu menulis piksel. X = 500 berarti 500 meter ke kanan! Kembalikan <strong>Posisi</strong> ke 0 dan 0.</li><li><strong>Objek saya turun, bukan naik</strong>: di YopD, naik berarti Y bertambah.</li><li><strong>Objek saya terlalu cepat</strong>: kecepatan 200 berarti 200 meter per detik. Coba 4.</li><li><strong>Model 3D saya ditolak</strong>: periksa apakah file itu GLB, gambarnya ada di dalam, dan tidak terlalu besar.</li><li><strong>Model 3D saya putih atau abu-abu semua</strong>: gambarnya mungkin tidak ada di dalam file. Ekspor lagi sebagai GLB.</li><li><strong>Gambar saya berlatar putih</strong>: JPG tidak punya transparansi. Pakai PNG.</li></ul></div>
+<h2 id="plus">Langkah berikutnya</h2>
+<p>Untuk node pertamamu, baca <a href="bases.html">Dasar-dasar dengan node</a>. Untuk setiap kolom di jendela Pengaturan, baca <a href="objet.html">Pengaturan objek</a>. Untuk gambar yang bergerak, baca <a href="animation.html">Membuat animasi</a>.</p>
+<p class="tip">🚀 <strong>YopD rutin menjadi lebih baik!</strong> YopD bisa sedikit lebih maju daripada bantuan ini: mungkin ada tombol yang pindah, atau hal baru yang belum dijelaskan. Ingin mencoba, punya pertanyaan atau ide? Temui kami di <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, kami senang menjawabnya.</p>
+</main>
+<footer>YopD · Hal-hal penting</footer>
+</body>
+</html>

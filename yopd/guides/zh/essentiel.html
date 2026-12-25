@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD 必备知识：文件、单位、坐标 | YopD</title>
+<meta name="description" content="YopD 能读取的文件（图片、声音、音乐、3D、视频、字体），使用的单位（米、秒、度），场景和对象的中心，以及各种上限。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/essentiel.html">
+<meta property="og:title" content="YopD 必备知识：文件、单位、坐标 | YopD">
+<meta property="og:description" content="YopD 能读取的文件（图片、声音、音乐、3D、视频、字体），使用的单位（米、秒、度），场景和对象的中心，以及各种上限。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/essentiel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/essentiel.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/essentiel.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/essentiel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/essentiel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/essentiel.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/essentiel.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/essentiel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/essentiel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/essentiel.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/essentiel.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/essentiel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
+<a href="accueil.html">主页</a>
+<a href="bases.html">用节点做基础功能</a>
+<a href="essentiel.html" class="ici" aria-current="page">必备知识</a>
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html">用脚本创建节点</a>
+<a href="novel.html">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="musique.html">音乐</a>
+<a href="langue.html">选择语言</a>
+<a href="particules.html">粒子特效</a>
+<a href="animation.html">动画</a>
+<a href="texte.html">文本</a>
+<a href="titres.html">标题</a>
+<a href="retouche.html">修图</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">对象设置</a>
+<a href="comportement.html">行为</a>
+<a href="variables.html">变量</a>
+<a href="scene.html">场景设置</a>
+<a href="camera-3d.html">3D 场景的摄像机</a>
+<a href="interface.html">按钮和界面</a>
+<a href="projet.html">项目菜单</a>
+<a href="pc.html">电脑版 YopD</a>
+</div></details>
+<a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD 必备知识：文件、单位、坐标</h1>
+<p>放在手边随时查看的速查卡</p>
+<p class="langues" dir="ltr"><a href="../essentiel.html" hreflang="fr">Français</a> · <a href="../en/essentiel.html" hreflang="en">English</a> · <a href="../es/essentiel.html" hreflang="es">Español</a> · <a href="../de/essentiel.html" hreflang="de">Deutsch</a> · <a href="../it/essentiel.html" hreflang="it">Italiano</a> · <a href="../pt/essentiel.html" hreflang="pt">Português</a> · <a href="../ru/essentiel.html" hreflang="ru">Русский</a> · <a href="../id/essentiel.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/essentiel.html" hreflang="tr">Türkçe</a> · <strong>中文</strong> · <a href="../ja/essentiel.html" hreflang="ja">日本語</a> · <a href="../ar/essentiel.html" hreflang="ar">العربية</a> · <a href="../fa/essentiel.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 YopD，测试版 259 起。</p>
+<h2 id="resume">10 行看懂</h2>
+<div class="method"><ul><li><strong>距离用米</strong>，不用像素。图片的 100 像素 = 1 米。</li><li><strong>0 ; 0 这个点在游戏屏幕的正中间</strong>，不在角上。</li><li><strong>X 向右变大，Y 向上变大。</strong>在 3D 中，Z 指向远处。</li><li><strong>2D 对象的位置就是它的中心。</strong>在 3D 中，通常是对象的底部，也就是贴着地面的地方。</li><li><strong>时间用秒</strong>，速度用米每秒，角度用度。</li><li><strong>图片</strong>：PNG、JPG 或 WebP。</li><li><strong>声音和音乐</strong>：OGG、WAV 或 MP3。</li><li><strong>3D 模型</strong>：GLB，一个文件，图片都在里面。</li><li><strong>视频</strong>：MP4 或 WebM。<strong>字体</strong>：TTF 或 OTF。</li><li><strong>计算以这个符号开头</strong>：<code>=</code>，例如 <code>=score + 1</code>。</li></ul></div>
+<h2 id="fichiers">YopD 能读取的文件</h2>
+<p>用<strong>工具</strong> → <strong>Assets...</strong>添加文件：先在左边选对文件夹，再点<strong>导入...</strong>。可以一次选好几个。</p>
+<table class="ordres fiche"><tr><th>用途</th><th>支持的文件</th><th>小提示</th></tr>
+<tr><td>图片</td><td><code>.png</code> <code>.jpg</code> <code>.webp</code> <code>.bmp</code></td><td>文件夹<strong>图片</strong>。角色请用 PNG：它能保留透明背景。</td></tr>
+<tr><td>2D 动画</td><td>和图片一样</td><td>文件夹<strong>动画</strong>。几张带编号的图片，或者一张由「动画」工具切割的图集。</td></tr>
+<tr><td>声音</td><td><code>.ogg</code> <code>.wav</code> <code>.mp3</code></td><td>文件夹<strong>声音</strong>。用于短促的声音：跳跃、金币、爆炸。</td></tr>
+<tr><td>音乐</td><td><code>.ogg</code> <code>.wav</code> <code>.mp3</code></td><td>文件夹<strong>音乐</strong>。音乐会自动循环播放。</td></tr>
+<tr><td>3D 模型</td><td><code>.glb</code></td><td>文件夹<strong>3D 模型</strong>。图片和动画必须在文件里面。</td></tr>
+<tr><td>视频</td><td><code>.mp4</code> <code>.webm</code></td><td>文件夹<strong>视频</strong>。可以在 Android 和网页游戏里播放，电脑上还不行。</td></tr>
+<tr><td>字体</td><td><code>.ttf</code> <code>.otf</code></td><td>文件夹<strong>字体</strong>。用来改变文字的字形。</td></tr>
+<tr><td>脚本</td><td><code>.lua</code></td><td>文件夹<strong>脚本</strong>。不是必需的：用节点就够了。</td></tr>
+<tr><td>Prefab</td><td><code>.prefab</code></td><td>文件夹<strong>Prefab</strong>。用 YopD 做好的现成对象。</td></tr>
+<tr><td>3D 地形</td><td><code>.map3d</code></td><td>文件夹<strong>3D 地图</strong>。用 YopD 做的风景。</td></tr>
+<tr><td>整个项目</td><td><code>.zip</code></td><td>别人分享的 YopD 项目。从主页打开。</td></tr>
+</table>
+<p class="tip">💡 一个文件最大 <strong>50 MB</strong>。超过 2048 像素的图片会自动缩小到 2048。</p>
+<h2 id="refuses">我的文件不在列表里</h2>
+<table class="ordres fiche"><tr><th>你有</th><th>可以这样做</th></tr>
+<tr><td>会动的 <code>.gif</code></td><td>只会读取第一张图片。请把它转成几张带编号的 PNG。</td></tr>
+<tr><td><code>.svg</code>、<code>.psd</code></td><td>在绘图软件里把图画存成 PNG。</td></tr>
+<tr><td><code>.fbx</code>、<code>.obj</code>、<code>.blend</code>、<code>.gltf</code></td><td>用 Blender（免费的电脑软件）打开模型，再导出成 GLB。</td></tr>
+<tr><td><code>.m4a</code>、<code>.flac</code>、<code>.mid</code></td><td>转换成 OGG 或 MP3。</td></tr>
+<tr><td><code>.mov</code>、<code>.avi</code></td><td>把视频转换成 MP4。</td></tr>
+<tr><td>装满图片的 <code>.zip</code></td><td>先解压，再导入图片。</td></tr>
+</table>
+<h2 id="unites">单位</h2>
+<table class="ordres fiche"><tr><th>内容</th><th>单位</th><th>例子</th></tr>
+<tr><td>位置、距离、大小</td><td>米</td><td>2.5 = 两米半，也就是图片的 250 像素</td></tr>
+<tr><td>时间</td><td>秒</td><td>0.5 = 半秒</td></tr>
+<tr><td>速度</td><td>米每秒</td><td>4 = 角色一开始的速度</td></tr>
+<tr><td>跳跃高度</td><td>米</td><td>2.5 = 一开始的高度</td></tr>
+<tr><td>角度</td><td>度</td><td>90 = 转四分之一圈，360 = 转一整圈</td></tr>
+<tr><td>旋转速度</td><td>度每秒</td><td>180 = 2 秒转一圈</td></tr>
+<tr><td>不透明度、音量</td><td>0 到 100 %</td><td>0 = 看不见或没有声音，100 = 正常</td></tr>
+<tr><td>放大</td><td>倍数</td><td>1 = 正常，2 = 两倍大，0.5 = 一半</td></tr>
+<tr><td>摄像机缩放</td><td>倍数</td><td>1 = 正常，2 = 拉近两倍</td></tr>
+<tr><td>重力</td><td>m/s²</td><td>9.81 = 和地球一样，0 = 所有东西都飘着</td></tr>
+<tr><td>颜色</td><td><code>#RRGGBB</code> 代码</td><td><code>#FF0000</code> = 红色，<code>#FFFFFF</code> = 白色</td></tr>
+<tr><td>摇杆、倾斜设备</td><td>-1 到 1</td><td>-1 = 完全向左或向下，0 = 不动，1 = 完全向右或向上</td></tr>
+</table>
+<h2 id="centre">2D 场景的中心</h2>
+<figure class="capture"><img src="../img/essentiel_scene.png" alt="黄色框就是玩家看到的范围。这里是 1600 × 900，也就是 16 米 × 9 米" loading="lazy"><figcaption>黄色框就是玩家看到的范围。这里是 1600 × 900，也就是 16 米 × 9 米</figcaption></figure>
+<div class="method"><ul><li><strong>X = 0，Y = 0</strong> 就是黄色框的正中间。</li><li><strong>越往右，X 越大</strong>；往左就变成负数。</li><li><strong>越往上，Y 越大</strong>；往下就变成负数。</li><li>这些数字在检查器的<strong>位置</strong>这一行。</li></ul></div>
+<table class="ordres fiche"><tr><th>屏幕大小（所有场景）</th><th>换成米</th><th>X 的范围</th><th>Y 的范围</th></tr>
+<tr><td>1280 × 720</td><td>12.8 × 7.2</td><td>-6.4 到 6.4</td><td>-3.6 到 3.6</td></tr>
+<tr><td>1600 × 900（一开始）</td><td>16 × 9</td><td>-8 到 8</td><td>-4.5 到 4.5</td></tr>
+<tr><td>1920 × 1080</td><td>19.2 × 10.8</td><td>-9.6 到 9.6</td><td>-5.4 到 5.4</td></tr>
+</table>
+<p>竖屏游戏把两个数字对调：900 × 1600 就是 9 米 × 16 米。在<strong>项目</strong> → <strong>游戏屏幕...</strong>里选择。</p>
+<p class="tip">💡 想把对象藏到屏幕外面，把 X 设成 20：这三种大小下都在屏幕外。</p>
+<h2 id="objet">对象的中心和角度</h2>
+<figure class="capture"><img src="../img/essentiel_objets.png" alt="左边是 2D 对象的中心，右边是角度的方向" loading="lazy"><figcaption>左边是 2D 对象的中心，右边是角度的方向</figcaption></figure>
+<div class="method"><ul><li><strong>在 2D 中，位置指的是对象的中心</strong>，不是它的角。对象围绕这个点旋转和变大。</li><li><strong>0° 朝右，90° 朝上。</strong>正的角度是逆时针旋转。</li><li><strong>想碰到边缘</strong>，要算上对象的一半：宽 2 米的对象，X 是 7 时就碰到右边缘（X = 8）。</li><li><strong>想把它放在地板上</strong>，用地板顶面的高度加上对象高度的一半。</li></ul></div>
+<h2 id="3d">3D 中的坐标</h2>
+<figure class="capture"><img src="../img/essentiel_3d.png" alt="X 向右，Y 向上，Z 指向远处。红点是方块的位置，在它的底部" loading="lazy"><figcaption>X 向右，Y 向上，Z 指向远处。红点是方块的位置，在它的底部</figcaption></figure>
+<div class="method"><ul><li><strong>X</strong>：左和右。<strong>Y</strong>：高度。<strong>Z</strong>：向远处（正数）或向我们（负数）。</li><li><strong>地面的高度是 0。</strong></li><li><strong>YopD 的方块、球或圆柱</strong>，位置在底部：高度为 0 时，它正好放在地面上。</li><li><strong>GLB 模型</strong>保留作者选定的原点，常常在两脚之间。文件里的 1 个单位 = 1 米。</li><li><strong>在检查器里</strong>，<strong>位置</strong>显示 X 和 Z。高度用绿色箭头来改。</li><li><strong>在节点里</strong>，例如<strong>放置到</strong>或<strong>移动距离</strong>，第二个数字在 3D 中是 Z。要改高度，请用<strong>高度 (3D)</strong>。</li><li><strong>在 3D 中，对象原地旋转</strong>，像陀螺一样。从上往下看，正的角度是顺时针。</li></ul></div>
+<h2 id="taille-images">图片要多大？</h2>
+<table class="ordres fiche"><tr><th>用于</th><th>建议大小</th><th>在游戏里</th></tr>
+<tr><td>铺满屏幕的背景</td><td>1600 × 900，或 1920 × 1080</td><td>16 × 9 米，或 19.2 × 10.8 米</td></tr>
+<tr><td>角色</td><td>高 200 到 400 像素</td><td>2 到 4 米</td></tr>
+<tr><td>金币、小对象</td><td>100 像素</td><td>1 米</td></tr>
+</table>
+<div class="method"><ul><li><strong>放置图片时</strong>，YopD 会先把它的长边设成 1.5 米，让屏幕放得下。之后在检查器里改<strong>宽度、高度</strong>。</li><li><strong>太小的图片放大后会变模糊。</strong>最好画得稍微大一点。</li><li><strong>图片不要太大</strong>：很多超大图片会占满玩家手机的内存。</li></ul></div>
+<h2 id="devant">谁在前面？</h2>
+<p>在 2D 中，检查器里的 <strong>Z</strong> 不是距离，而是显示顺序。<strong>Z 最大的在最前面。</strong>例如把背景设成 0，主角设成 10。在 3D 中，要看对象真正的位置。</p>
+<h2 id="valeurs">在节点里填写数值</h2>
+<div class="method"><ul><li><strong>数字</strong>：<code>12</code>、<code>2.5</code> 或 <code>-3</code>。用逗号也可以：<code>2,5</code>。</li><li><strong>计算</strong>以 <code>=</code> 开头：<code>=score * 2</code>。</li><li><strong>文字里的数值</strong>要放在大括号里：<code>{score}</code> 会显示分数。</li><li><strong>是或否</strong>在计算里写成 <code>yes</code> 或 <code>no</code>。</li><li><strong>从 1 开始数</strong>：列表的第一个元素是 1 号。</li><li><strong>随机数</strong>：<code>=random(1, 6)</code> 会得到 1、2、3、4、5 或 6。</li><li><strong>计算用的单词都是英文</strong>，所有语言都一样。全部列在<strong>工具</strong> → <strong>公式（帮助）...</strong>里。</li></ul></div>
+<p class="tip">💡 不一定要写计算：点参数框上的绿色小菱形 ◆，就能接上一个绿色节点。</p>
+<h2 id="limites">上限</h2>
+<table class="ordres fiche"><tr><th>内容</th><th>最多</th></tr>
+<tr><td>导入文件的大小</td><td>50 MB</td></tr>
+<tr><td>一次导入的文件数</td><td>200</td></tr>
+<tr><td>一个场景里的对象</td><td>3000（想让游戏流畅，就要少得多）</td></tr>
+<tr><td>一个场景里的节点</td><td>3000</td></tr>
+<tr><td>一个 3D 模型的三角形</td><td>300,000（角色建议少于 20,000）</td></tr>
+<tr><td>一个 3D 模型里的动画</td><td>200</td></tr>
+<tr><td>同时播放的视频</td><td>4</td></tr>
+<tr><td>同时播放的音乐</td><td>1（声音可以同时播放好几个）</td></tr>
+</table>
+<h2 id="exports">YopD 能制作什么</h2>
+<table class="ordres fiche"><tr><th>文件</th><th>给谁用</th></tr>
+<tr><td><code>.apk</code></td><td>安装在 Android 8 或更新系统上的游戏。用 Android 版 YopD 制作。</td></tr>
+<tr><td><code>.html</code></td><td>只有一个文件的游戏，用浏览器打开。</td></tr>
+<tr><td><code>.exe</code></td><td>Windows 10 或 11 的游戏。用电脑版 YopD 制作。</td></tr>
+<tr><td><code>.zip</code></td><td>你的项目，可以妥善保存，或者交给有 YopD 的人。</td></tr>
+</table>
+<p>这些都在<strong>项目</strong>菜单里：请看<a href="projet.html">项目菜单</a>。</p>
+<h2 id="clavier">游戏中的键盘按键</h2>
+<p>在电脑上，这些按键代替屏幕上的按钮：</p>
+<div class="method"><ul><li><strong>方向键</strong>：左、右和摇杆。</li><li><strong>空格键</strong>：跳跃按钮。</li><li><strong>回车键</strong>：动作按钮。</li></ul></div>
+<h2 id="souci">如果不起作用</h2>
+<div class="method"><ul><li><strong>我的对象不见了</strong>：你可能写成了像素。X = 500 就是往右 500 米！把<strong>位置</strong>改回 0 和 0。</li><li><strong>我的对象往下走，不往上走</strong>：在 YopD 中，往上就是 Y 变大。</li><li><strong>我的对象快得离谱</strong>：速度 200 就是每秒 200 米。试试 4。</li><li><strong>我的 3D 模型被拒绝</strong>：检查它是不是 GLB，图片是否在里面，文件是否太大。</li><li><strong>我的 3D 模型全白或全灰</strong>：图片很可能不在文件里。请重新导出成 GLB。</li><li><strong>我的图片有白色背景</strong>：JPG 没有透明效果。请用 PNG。</li></ul></div>
+<h2 id="plus">更进一步</h2>
+<p>想做第一批节点，请看<a href="bases.html">用节点做基础功能</a>。想了解检查器的每个输入框，请看<a href="objet.html">对象设置</a>。想让图片动起来，请看<a href="animation.html">制作动画</a>。</p>
+<p class="tip">🚀 <strong>YopD 一直在不断改进！</strong> 它可能比这份帮助稍微新一点：也许某个按钮换了位置，或者某个新功能还没有写进来。想试试看，有问题或想法？欢迎来 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 找我们，我们很乐意回答。</p>
+</main>
+<footer>YopD · 必备知识</footer>
+</body>
+</html>

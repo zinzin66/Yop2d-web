@@ -73,6 +73,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +82,10 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
@@ -92,6 +95,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
 <a href="accueil.html">صفحه آغاز</a>
 <a href="bases.html" class="ici" aria-current="page">مبانی کار با گره‌ها</a>
+<a href="essentiel.html">نکته‌های اصلی</a>
 <a href="scripts.html">اسکریپت‌ها در YopD</a>
 <a href="noeud-script.html">ساختن گره با اسکریپت</a>
 <a href="novel.html">حالت Novel</a>
@@ -123,7 +127,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis">نام‌های <strong>btn1</strong>، <strong>player</strong>، <strong>coin</strong>… فقط نمونه‌اند: نام شیءهای خودت را بگذار.</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">حرکت دادن شیء با دکمه</a></li><li><a href="#tenir">حرکت تا وقتی دکمه فشرده است</a></li><li><a href="#sauter">پرش با دکمه</a></li><li><a href="#afficher-score">نمایش امتیاز</a></li><li><a href="#ramasser">برداشتن سکه</a></li><li><a href="#perdre-vie">از دست دادن جان</a></li><li><a href="#recommencer">شروع دوباره وقتی جانی نمانده</a></li><li><a href="#score-10">انجام کاری وقتی امتیاز ۱۰ شد</a></li><li><a href="#changer-scene">تغییر صحنه</a></li><li><a href="#cacher-montrer">پنهان کردن و نشان دادن شیء</a></li><li><a href="#jouer-son">پخش صدا</a></li><li><a href="#attendre">صبر کردن و سپس انجام کار</a></li></ul></div>
+<div class="method"><ul><li><a href="#deplacer-bouton">حرکت دادن شیء با دکمه</a></li><li><a href="#tenir">حرکت تا وقتی دکمه فشرده است</a></li><li><a href="#sauter">پرش با دکمه</a></li><li><a href="#afficher-score">نمایش امتیاز</a></li><li><a href="#ramasser">برداشتن سکه</a></li><li><a href="#perdre-vie">از دست دادن جان</a></li><li><a href="#recommencer">شروع دوباره وقتی جانی نمانده</a></li><li><a href="#score-10">انجام کاری وقتی امتیاز ۱۰ شد</a></li><li><a href="#changer-scene">تغییر صحنه</a></li><li><a href="#cacher-montrer">پنهان کردن و نشان دادن شیء</a></li><li><a href="#jouer-son">پخش صدا</a></li><li><a href="#attendre">صبر کردن و سپس انجام کار</a></li><li><a href="#tirer">شلیک گلوله</a></li><li><a href="#toucher-ennemi">نابود کردن دشمن با گلوله</a></li><li><a href="#poursuivre">دشمنی که بازیکن را تعقیب می‌کند</a></li><li><a href="#apparaitre">ظاهر کردن دشمن‌ها</a></li><li><a href="#toucher-detruire">لمس شیء برای ناپدید کردن آن</a></li><li><a href="#cle-porte">کلیدی که در را باز می‌کند</a></li><li><a href="#tomber">برگشت به شروع هنگام افتادن</a></li><li><a href="#camera-suit">دوربین دنبال بازیکن</a></li><li><a href="#temps">شمارش معکوس</a></li><li><a href="#hasard">عدد تصادفی</a></li><li><a href="#musique">گذاشتن موسیقی</a></li><li><a href="#garder-partie">نگه داشتن امتیاز پس از بستن بازی</a></li></ul></div>
 <h2 id="deplacer-bouton">حرکت دادن شیء با دکمه</h2>
 <p>با هر لمس <strong>btn1</strong>، شیء <strong>player</strong> یک متر به راست می‌رود.</p>
 <figure class="capture"><img src="../img/bases/fa/deplacer_bouton.png" alt="هنگام لمس یک شیء ← جابه‌جایی به اندازه" loading="lazy"><figcaption>هنگام لمس یک شیء ← جابه‌جایی به اندازه</figcaption></figure>
@@ -184,6 +188,66 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/fa/attendre.png" alt="هنگام لمس یک شیء ← صبر ← پنهان کردن" loading="lazy"><figcaption>هنگام لمس یک شیء ← صبر ← پنهان کردن</figcaption></figure>
 <div class="method"><ul><li><strong>هنگام لمس یک شیء</strong>: انتخاب کن: <strong>btn1</strong>.</li><li><strong>صبر</strong>: <code>2 s</code>.</li><li><strong>پنهان کردن</strong>: انتخاب کن: <strong>player</strong>.</li></ul></div>
 <p class="tip">💡 در مدت انتظار، بقیهٔ بازی ادامه دارد.</p>
+<h2 id="tirer">شلیک گلوله</h2>
+<p>با هر لمس <strong>btn1</strong>، شیء <strong>player</strong> گلوله‌ای به جلو شلیک می‌کند.</p>
+<figure class="capture"><img src="../img/bases/fa/tirer.png" alt="هنگام لمس یک شیء ← شلیک" loading="lazy"><figcaption>هنگام لمس یک شیء ← شلیک</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: یک شیء <strong>bullet</strong> بیرون از صفحه بگذار. این الگو است: هر شلیک یک کپی از آن می‌سازد.</li><li><strong>هنگام لمس یک شیء</strong>: انتخاب کن: <strong>btn1</strong>.</li><li><strong>شلیک</strong>: انتخاب کن: <strong>player</strong>، <strong>bullet</strong>، <code>8 m/s</code>.</li></ul></div>
+<p class="tip">💡 در <strong>شلیک</strong> اول شلیک‌کننده و بعد گلوله را انتخاب کن. گلوله وقتی از صفحه بیرون برود خودش ناپدید می‌شود.</p>
+<h2 id="toucher-ennemi">نابود کردن دشمن با گلوله</h2>
+<p>وقتی گلوله‌ای به دشمن بخورد، دشمن ناپدید می‌شود.</p>
+<figure class="capture"><img src="../img/bases/fa/toucher_ennemi.png" alt="وقتی به برچسبی می‌خورد ← نابود کردن" loading="lazy"><figcaption>وقتی به برچسبی می‌خورد ← نابود کردن</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: در خانهٔ <strong>برچسب</strong> هر دشمن بنویس <strong>enemy</strong>.</li><li><strong>وقتی به برچسبی می‌خورد</strong>: انتخاب کن: <strong>bullet</strong>، <strong>همه همانندهایش</strong>، <strong>برچسب</strong> = <strong>enemy</strong>.</li><li><strong>نابود کردن</strong>: انتخاب کن: <strong>شیء مربوط</strong>. همان دشمنی است که تازه گلوله خورده.</li></ul></div>
+<p class="tip">💡 این کارت مکمل «شلیک گلوله» است. برای گرفتن امتیاز، در پایان <strong>افزودن به متغیر</strong> را وصل کن.</p>
+<h2 id="poursuivre">دشمنی که بازیکن را تعقیب می‌کند</h2>
+<p>از شروع بازی، دشمن به سمت <strong>player</strong> می‌رود و همه‌جا دنبالش می‌کند.</p>
+<figure class="capture"><img src="../img/bases/fa/poursuivre.png" alt="هنگام شروع ← تعقیب" loading="lazy"><figcaption>هنگام شروع ← تعقیب</figcaption></figure>
+<div class="method"><ul><li><strong>تعقیب</strong>: انتخاب کن: <strong>enemy</strong>، <strong>player</strong>، <code>2 m/s</code>.</li></ul></div>
+<p class="tip">💡 اول تعقیب‌کننده و بعد کسی را که تعقیب می‌شود انتخاب کن. برای اینکه بازیکن شانس داشته باشد، دشمن را کندتر از او بگذار.</p>
+<h2 id="apparaitre">ظاهر کردن دشمن‌ها</h2>
+<p>هر ۲ ثانیه دشمن تازه‌ای از بالای صفحه می‌افتد، هر بار در جایی دیگر.</p>
+<figure class="capture"><img src="../img/bases/fa/apparaitre.png" alt="هر ← ساختن کپی در · عدد تصادفی" loading="lazy"><figcaption>هر ← ساختن کپی در · عدد تصادفی</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: یک شیء <strong>enemy</strong> با <a href="comportement.html">رفتار</a> <strong>می‌افتد (گرانش)</strong> بیرون از صفحه بگذار. این الگو است.</li><li><strong>هر</strong>: <code>2 s</code>.</li><li><strong>ساختن کپی در</strong>: انتخاب کن: <strong>enemy</strong>، <strong>Y</strong> = 5.</li><li><strong>عدد تصادفی</strong>: <strong>از</strong> = <code>-6</code>، <strong>به</strong> = 6. لوزی سبز آن را به خانهٔ <strong>X</strong> وصل کن.</li></ul></div>
+<p class="tip">💡 گرهٔ سبز هر بار عدد متفاوتی می‌دهد. اگر می‌خواهی دشمن‌ها همیشه از یک جا بیایند، آن را بردار و در <strong>X</strong> عددی بنویس.</p>
+<h2 id="toucher-detruire">لمس شیء برای ناپدید کردن آن</h2>
+<p>بادکنک را لمس می‌کنی: ناپدید می‌شود و ۱ امتیاز می‌گیری.</p>
+<figure class="capture"><img src="../img/bases/fa/toucher_detruire.png" alt="هنگام لمس یک شیء ← نابود کردن ← افزودن به متغیر" loading="lazy"><figcaption>هنگام لمس یک شیء ← نابود کردن ← افزودن به متغیر</figcaption></figure>
+<div class="method"><ul><li><strong>هنگام لمس یک شیء</strong>: انتخاب کن: <strong>balloon</strong>.</li><li><strong>نابود کردن</strong>: انتخاب کن: <strong>balloon</strong>.</li><li><strong>افزودن به متغیر</strong>: انتخاب کن: <strong>score</strong>، <strong>چقدر بیشتر</strong> = 1.</li></ul></div>
+<p class="tip">💡 شیء را می‌شود مثل دکمه لمس کرد: لازم نیست رویش دکمه بگذاری.</p>
+<h2 id="cle-porte">کلیدی که در را باز می‌کند</h2>
+<p>وقتی <strong>player</strong> به کلید بخورد، کلید و در ناپدید می‌شوند. راه باز است!</p>
+<figure class="capture"><img src="../img/bases/fa/cle_porte.png" alt="وقتی به هم برخورد کنند ← نابود کردن ← نابود کردن" loading="lazy"><figcaption>وقتی به هم برخورد کنند ← نابود کردن ← نابود کردن</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: رفتار در باید <strong>جامد (حرکت نمی‌کند)</strong> باشد: راه را می‌بندد.</li><li><strong>وقتی به هم برخورد کنند</strong>: انتخاب کن: <strong>player</strong>، <strong>key</strong>.</li><li><strong>نابود کردن</strong>: انتخاب کن: <strong>key</strong>.</li><li><strong>نابود کردن</strong>: انتخاب کن: <strong>door</strong>.</li></ul></div>
+<p class="tip">💡 برای صدای در، در پایان <strong>پخش صدا</strong> را وصل کن.</p>
+<h2 id="tomber">برگشت به شروع هنگام افتادن</h2>
+<p>اگر <strong>player</strong> در چاله‌ای بیفتد، به جایی که در آغاز بود برمی‌گردد.</p>
+<figure class="capture"><img src="../img/bases/fa/tomber.png" alt="در فضای خالی می‌افتد ← برگرداندن به شروع" loading="lazy"><figcaption>در فضای خالی می‌افتد ← برگرداندن به شروع</figcaption></figure>
+<div class="method"><ul><li><strong>در فضای خالی می‌افتد</strong>: انتخاب کن: <strong>player</strong>.</li><li><strong>برگرداندن به شروع</strong>: انتخاب کن: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 برای اینکه یک جان هم کم شود، در پایان <strong>افزودن به متغیر</strong> را با <strong>lives</strong> و <code>-1</code> وصل کن.</p>
+<h2 id="camera-suit">دوربین دنبال بازیکن</h2>
+<p>نما همراه <strong>player</strong> حرکت می‌کند: مرحله‌ات می‌تواند خیلی بزرگ‌تر از صفحه باشد.</p>
+<figure class="capture"><img src="../img/bases/fa/camera_suit.png" alt="هنگام شروع ← دوربین دنبال می‌کند" loading="lazy"><figcaption>هنگام شروع ← دوربین دنبال می‌کند</figcaption></figure>
+<div class="method"><ul><li><strong>دوربین دنبال می‌کند</strong>: انتخاب کن: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 در صحنه دکور بگذار. روی پس‌زمینهٔ خالی، حرکت دوربین دیده نمی‌شود.</p>
+<h2 id="temps">شمارش معکوس</h2>
+<p>زمان هر ثانیه ۱ واحد کم می‌شود و روی ۰ می‌ایستد.</p>
+<figure class="capture"><img src="../img/bases/fa/temps.png" alt="هر ← اگر متغیر ← افزودن به متغیر" loading="lazy"><figcaption>هر ← اگر متغیر ← افزودن به متغیر</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: متغیری به نام <strong>time</strong> بساز که از ۳۰ شروع شود و یک شیء <strong>متن</strong> بگذار که در آن <code>Time: {time}</code> نوشته‌ای.</li><li><strong>هر</strong>: <code>1 s</code>.</li><li><strong>اگر متغیر</strong>: انتخاب کن: <strong>time</strong>، <strong>بزرگ‌تر است از</strong>، 0.</li><li><strong>افزودن به متغیر</strong>: انتخاب کن: <strong>time</strong>، <strong>چقدر بیشتر</strong> = <code>-1</code>.</li></ul></div>
+<p class="tip">💡 برای انجام کاری هنگام تمام شدن زمان، از کارت <a href="#score-10">انجام کاری وقتی امتیاز ۱۰ شد</a> با <strong>time</strong> و ۰ استفاده کن. گرهٔ آخر را به خروجی <strong>بله</strong> وصل کن.</p>
+<h2 id="hasard">عدد تصادفی</h2>
+<p>هر لمس <strong>btn1</strong> مثل تاس عددی از ۱ تا ۶ می‌دهد.</p>
+<figure class="capture"><img src="../img/bases/fa/hasard.png" alt="هنگام لمس یک شیء ← انتخاب تصادفی" loading="lazy"><figcaption>هنگام لمس یک شیء ← انتخاب تصادفی</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: متغیری به نام <strong>number</strong> بساز و یک شیء <strong>متن</strong> بگذار که در آن <code>{number}</code> نوشته‌ای.</li><li><strong>هنگام لمس یک شیء</strong>: انتخاب کن: <strong>btn1</strong>.</li><li><strong>انتخاب تصادفی</strong>: انتخاب کن: <strong>number</strong>، <strong>از</strong> = 1، <strong>به</strong> = 6.</li></ul></div>
+<p class="tip">💡 برای شانس یک از دو، عددی از ۱ تا ۲ بگیر.</p>
+<h2 id="musique">گذاشتن موسیقی</h2>
+<p>موسیقی با بازی شروع می‌شود و پیوسته تکرار می‌شود.</p>
+<figure class="capture"><img src="../img/bases/fa/musique.png" alt="هنگام شروع ← پخش موسیقی" loading="lazy"><figcaption>هنگام شروع ← پخش موسیقی</figcaption></figure>
+<div class="method"><ul><li><strong>اول</strong>: یک موسیقی به <strong>Assets</strong> پروژه‌ات اضافه کن یا آن را با <a href="musique.html">ابزار موسیقی</a> بساز.</li><li><strong>پخش موسیقی</strong>: انتخاب کن: <strong>game</strong>.</li></ul></div>
+<p class="tip">💡 با تغییر صحنه، موسیقی ادامه دارد. برای قطع آن: <strong>توقف موسیقی</strong>.</p>
+<h2 id="garder-partie">نگه داشتن امتیاز پس از بستن بازی</h2>
+<p>امتیاز با هر تغییر ذخیره می‌شود و وقتی بازی دوباره اجرا شود برمی‌گردد.</p>
+<figure class="capture"><img src="../img/bases/fa/garder_partie.png" alt="متغیر تغییر کرد ← ذخیره بازی · هنگام شروع ← بارگذاری بازی" loading="lazy"><figcaption>متغیر تغییر کرد ← ذخیره بازی · هنگام شروع ← بارگذاری بازی</figcaption></figure>
+<div class="method"><ul><li><strong>متغیر تغییر کرد</strong>: انتخاب کن: <strong>score</strong>.</li></ul></div>
+<p class="tip">💡 همهٔ متغیرهای بازی ذخیره می‌شوند، نه فقط امتیاز. برای شروع از صفر: <strong>حذف بازی ذخیره‌شده</strong>.</p>
 <p class="tip">🚀 <strong>YopD مرتب بهتر می‌شود!</strong> شاید کمی از این راهنما جلوتر باشد: ممکن است جای دکمه‌ای عوض شده باشد یا چیز تازه‌ای هنوز توضیح داده نشده باشد. می‌خواهید امتحان کنید، سؤال یا ایده‌ای دارید؟ در <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> به ما سر بزنید، با کمال میل پاسخ می‌دهیم.</p>
 </main>
 <footer>YopD · مبانی کار با گره‌ها</footer>
