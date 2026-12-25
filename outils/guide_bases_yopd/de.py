@@ -1,0 +1,144 @@
+"""Page « Les bases avec les nœuds » (YopD), langue : de. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+TITRE = "Die Grundlagen mit Knoten"
+MENU = "Die Grundlagen mit Knoten"
+SOUS_TITRE = "Mini-Karten: ein Bild, ein paar Knoten, die Einstellungen. Das ist alles."
+DESCRIPTION = "Mini-Karten für den Einstieg in YopD: ein Objekt bewegen, springen, Punkte, Leben, Szene wechseln, Ton abspielen… Ein Bild der verbundenen Knoten und ihre Einstellungen."
+DEPUIS = "Die Namen **btn1**, **player**, **coin**… sind Beispiele: Nimm die Namen deiner Objekte."
+PIED = "YopD · Die Grundlagen mit Knoten"
+BLOCS = [
+ ('ul', [
+  "[Ein Objekt mit einem Knopf bewegen](#deplacer-bouton)",
+  "[Sich bewegen, solange man drückt](#tenir)",
+  "[Mit einem Knopf springen](#sauter)",
+  "[Die Punkte anzeigen](#afficher-score)",
+  "[Eine Münze einsammeln](#ramasser)",
+  "[Ein Leben verlieren](#perdre-vie)",
+  "[Neu starten, wenn keine Leben mehr da sind](#recommencer)",
+  "[Etwas tun, wenn die Punkte 10 erreichen](#score-10)",
+  "[Die Szene wechseln](#changer-scene)",
+  "[Ein Objekt verstecken und zeigen](#cacher-montrer)",
+  "[Einen Ton abspielen](#jouer-son)",
+  "[Warten, dann handeln](#attendre)",
+ ]),
+
+ ('h2', "Ein Objekt mit einem Knopf bewegen", 'deplacer-bouton'),
+ ('p', "Bei jedem Tippen auf **btn1** geht **player** einen Meter nach rechts."),
+ ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Déplacer de}**: wähle **player**, **{N:X en plus}** = 1, **{N:Y en plus}** = 0.",
+ ]),
+ ('tip', "Nach links: X = -1. Nach oben: X = 0 und Y = 1. Die Entfernungen sind in Metern: Mit 10 wäre das Objekt schnell aus dem Bild."),
+
+ ('h2', "Sich bewegen, solange man drückt", 'tenir'),
+ ('p', "**player** bewegt sich, solange der Finger auf **btn1** bleibt, und hält an, wenn man ihn hebt."),
+ ('img', 'bases/{langue}/tenir.png', "{N:Au clic sur un objet} → {N:Avancer} · {N:Fin de clic sur un objet} → {N:Arrêter}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Avancer}**: wähle **player**, 3 m/s.",
+  "**{N:Fin de clic sur un objet}**: wähle **btn1**.",
+  "**{N:Arrêter}**: wähle **player**.",
+ ]),
+ ('tip', "Das sind zwei kleine getrennte Ketten. Nach links geht es mit -3."),
+
+ ('h2', "Mit einem Knopf springen", 'sauter'),
+ ('p', "Bei jedem Tippen auf **btn1** springt **player**."),
+ ('img', 'bases/{langue}/sauter.png', "{N:Au clic sur un objet} → {N:Sauter}"),
+ ('ul', [
+  "**Vorher**: Das Verhalten von **player** ist **{N:Tombe (gravité)}**, das des Bodens ist **{N:Solide (ne bouge pas)}**.",
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Sauter}**: wähle **player**, 2 m.",
+ ]),
+ ('tip', "Mit dem [Verhalten](guide:comportement) **{N:Personnage de plateforme}** ist der Sprungknopf schon da: Du brauchst keinen Knoten."),
+
+ ('h2', "Die Punkte anzeigen", 'afficher-score'),
+ ('p', "Jedes Tippen auf **btn1** gibt 1 Punkt, und der Text auf dem Bildschirm ändert sich von selbst."),
+ ('img', 'bases/{langue}/afficher_score.png', "{N:Au clic sur un objet} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Vorher**: Erstelle eine Variable **score**, eine ganze Zahl, die bei 0 beginnt ([so geht es](guide:variables)).",
+  "**{N:Texte}**: Setze ein Objekt **{N:Texte}** und schreibe `Score: {score}` hinein. Im Spiel wird `{score}` zur Zahl. Ganz ohne Knoten!",
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Ajouter à variable}**: wähle **score**, **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "Das klappt mit allen deinen Variablen, zum Beispiel `Lives: {lives}`."),
+
+ ('h2', "Eine Münze einsammeln", 'ramasser'),
+ ('p', "Wenn **player** eine Münze berührt, verschwindet sie und die Punkte steigen um 1. Diese 3 Knoten reichen für alle Münzen."),
+ ('img', 'bases/{langue}/ramasser.png', "{N:Quand touche un tag} → {N:Détruire} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Vorher**: Schreibe in den Einstellungen jeder Münze **coin** in das Feld **{N:Tag}**. Das ist ein Etikett, das mehrere Objekte teilen.",
+  "**{N:Quand touche un tag}**: wähle **player**, **{N:Tag}** = **coin**.",
+  "**{N:Détruire}**: wähle **{N:L'objet concerné}**. Das ist die Münze, die gerade berührt wurde.",
+  "**{N:Ajouter à variable}**: wähle **score**, **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "Für einen Ton verbinde am Ende **{N:Jouer un son}**."),
+
+ ('h2', "Ein Leben verlieren", 'perdre-vie'),
+ ('p', "Wenn **player** einen Gegner berührt, verliert er ein Leben."),
+ ('img', 'bases/{langue}/perdre_vie.png', "{N:Quand touche un tag} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Vorher**: Erstelle eine Variable **lives**, die bei 3 beginnt, und schreibe **enemy** in das Feld **{N:Tag}** jedes Gegners.",
+  "**{N:Quand touche un tag}**: wähle **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Ajouter à variable}**: wähle **lives**, **{N:Combien en plus}** = -1.",
+ ]),
+ ('tip', "Um ein Leben zu gewinnen, nimm 1 statt -1."),
+
+ ('h2', "Neu starten, wenn keine Leben mehr da sind", 'recommencer'),
+ ('p', "Sobald **lives** bei 0 ist, beginnt das Spiel von vorn, mit allen Leben."),
+ ('img', 'bases/{langue}/recommencer.png', "{N:Variable changée} → {N:Si variable} → {N:Recommencer le jeu}"),
+ ('ul', [
+  "**{N:Variable changée}**: wähle **lives**.",
+  "**{N:Si variable}**: wähle **lives**, **{N:est au plus}**, 0.",
+ ]),
+ ('tip', "Verbinde den letzten Knoten mit dem Ausgang **{N:oui}**. Diese Karte gehört zu „Ein Leben verlieren“."),
+
+ ('h2', "Etwas tun, wenn die Punkte 10 erreichen", 'score-10'),
+ ('p', "Sobald **score** bei 10 ist, erscheint eine Nachricht."),
+ ('img', 'bases/{langue}/score_10.png', "{N:Variable changée} → {N:Si variable} → {N:Petit message}"),
+ ('ul', [
+  "**{N:Variable changée}**: wähle **score**.",
+  "**{N:Si variable}**: wähle **score**, **{N:est égale à}**, 10.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Gewonnen!**",
+ ]),
+ ('tip', "Wenn die Punkte von 9 auf 12 springen können, wähle **{N:est au moins}** statt **{N:est égale à}**. Verbinde den letzten Knoten mit dem Ausgang **{N:oui}**."),
+
+ ('h2', "Die Szene wechseln", 'changer-scene'),
+ ('p', "Ein Tippen auf **btn1** öffnet eine andere Szene."),
+ ('img', 'bases/{langue}/changer_scene.png', "{N:Au clic sur un objet} → {N:Aller à la scène}"),
+ ('ul', [
+  "**Vorher**: Erstelle die zweite Szene.",
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Aller à la scène}**: wähle **Level 2**.",
+ ]),
+ ('tip', "Für einen sanfteren Wechsel nimm den Knoten **{N:Aller à la scène en fondu}**."),
+
+ ('h2', "Ein Objekt verstecken und zeigen", 'cacher-montrer'),
+ ('p', "**btn1** versteckt **player**, **btn2** holt ihn zurück."),
+ ('img', 'bases/{langue}/cacher_montrer.png', "{N:Au clic sur un objet} → {N:Cacher} · {N:Au clic sur un objet} → {N:Montrer}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Cacher}**: wähle **player**.",
+  "**{N:Au clic sur un objet}**: wähle **btn2**.",
+  "**{N:Montrer}**: wähle **player**.",
+ ]),
+ ('tip', "Mit **{N:Détruire}** ist das Objekt endgültig weg. Mit **{N:Cacher}** kann es zurückkommen."),
+
+ ('h2', "Einen Ton abspielen", 'jouer-son'),
+ ('p', "Bei jedem Tippen auf **btn1** hört man einen Ton."),
+ ('img', 'bases/{langue}/jouer_son.png', "{N:Au clic sur un objet} → {N:Jouer un son}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Jouer un son}**: wähle **{N:Pièce}**.",
+ ]),
+ ('tip', "Die Töne, die du deinem Projekt hinzugefügt hast, stehen in derselben Liste."),
+
+ ('h2', "Warten, dann handeln", 'attendre'),
+ ('p', "2 Sekunden nach dem Tippen auf **btn1** verschwindet **player**."),
+ ('img', 'bases/{langue}/attendre.png', "{N:Au clic sur un objet} → {N:Attendre} → {N:Cacher}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Attendre}**: 2 s.",
+  "**{N:Cacher}**: wähle **player**.",
+ ]),
+ ('tip', "Während des Wartens läuft der Rest des Spiels weiter."),
+]

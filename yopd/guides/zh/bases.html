@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用节点做基础功能 | YopD</title>
+<meta name="description" content="YopD 新手迷你卡片：移动对象、跳跃、分数、生命、切换场景、播放声音……每张卡片都有已连接节点的图片和设置。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bases.html">
+<meta property="og:title" content="用节点做基础功能 | YopD">
+<meta property="og:description" content="YopD 新手迷你卡片：移动对象、跳跃、分数、生命、切换场景、播放声音……每张卡片都有已连接节点的图片和设置。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/bases.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bases.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/bases.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/bases.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bases.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bases.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/bases.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bases.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bases.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bases.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/bases.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/bases.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<a href="accueil.html">主页</a>
+<a href="bases.html" class="ici" aria-current="page">用节点做基础功能</a>
+<a href="scripts.html">YopD 中的脚本</a>
+<a href="noeud-script.html">用脚本创建节点</a>
+<a href="novel.html">Novel 模式</a>
+<a href="portrait.html">动态头像</a>
+<a href="musique.html">音乐</a>
+<a href="langue.html">选择语言</a>
+<a href="particules.html">粒子特效</a>
+<a href="animation.html">动画</a>
+<a href="texte.html">文本</a>
+<a href="titres.html">标题</a>
+<a href="retouche.html">修图</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">对象设置</a>
+<a href="comportement.html">行为</a>
+<a href="variables.html">变量</a>
+<a href="scene.html">场景设置</a>
+<a href="camera-3d.html">3D 场景的摄像机</a>
+<a href="interface.html">按钮和界面</a>
+<a href="projet.html">项目菜单</a>
+<a href="pc.html">电脑版 YopD</a>
+</div></details>
+<a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>用节点做基础功能</h1>
+<p>迷你卡片：一张图、几个节点、它们的设置。就这么简单。</p>
+<p class="langues" dir="ltr"><a href="../bases.html" hreflang="fr">Français</a> · <a href="../en/bases.html" hreflang="en">English</a> · <a href="../es/bases.html" hreflang="es">Español</a> · <a href="../de/bases.html" hreflang="de">Deutsch</a> · <a href="../it/bases.html" hreflang="it">Italiano</a> · <a href="../pt/bases.html" hreflang="pt">Português</a> · <a href="../ru/bases.html" hreflang="ru">Русский</a> · <a href="../id/bases.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/bases.html" hreflang="tr">Türkçe</a> · <strong>中文</strong> · <a href="../ja/bases.html" hreflang="ja">日本語</a> · <a href="../ar/bases.html" hreflang="ar">العربية</a> · <a href="../fa/bases.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis"><strong>btn1</strong>、<strong>player</strong>、<strong>coin</strong> 等名称只是示例：请使用你自己对象的名称。</p>
+<div class="method"><ul><li><a href="#deplacer-bouton">用按钮移动对象</a></li><li><a href="#tenir">按住时一直移动</a></li><li><a href="#sauter">用按钮跳跃</a></li><li><a href="#afficher-score">显示分数</a></li><li><a href="#ramasser">捡金币</a></li><li><a href="#perdre-vie">失去一条命</a></li><li><a href="#recommencer">没有生命时重新开始</a></li><li><a href="#score-10">分数到 10 时做某件事</a></li><li><a href="#changer-scene">切换场景</a></li><li><a href="#cacher-montrer">隐藏和显示对象</a></li><li><a href="#jouer-son">播放声音</a></li><li><a href="#attendre">等待，然后行动</a></li></ul></div>
+<h2 id="deplacer-bouton">用按钮移动对象</h2>
+<p>每次点按 <strong>btn1</strong>，<strong>player</strong> 就向右移动一米。</p>
+<figure class="capture"><img src="../img/bases/zh/deplacer_bouton.png" alt="点按对象时 → 移动距离" loading="lazy"><figcaption>点按对象时 → 移动距离</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>移动距离</strong>：选择 <strong>player</strong>，<strong>X 增量</strong> = 1，<strong>Y 增量</strong> = 0。</li></ul></div>
+<p class="tip">💡 向左：X = -1。向上：X = 0，Y = 1。距离以米为单位：如果填 10，对象很快就会离开屏幕。</p>
+<h2 id="tenir">按住时一直移动</h2>
+<p>手指按住 <strong>btn1</strong> 时，<strong>player</strong> 一直移动；松开手指就停下。</p>
+<figure class="capture"><img src="../img/bases/zh/tenir.png" alt="点按对象时 → 移动 · 松开对象时 → 停止" loading="lazy"><figcaption>点按对象时 → 移动 · 松开对象时 → 停止</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>移动</strong>：选择 <strong>player</strong>，3 m/s。</li><li><strong>松开对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>停止</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 这是两条分开的小链。要向左移动，请填 -3。</p>
+<h2 id="sauter">用按钮跳跃</h2>
+<p>每次点按 <strong>btn1</strong>，<strong>player</strong> 就跳一下。</p>
+<figure class="capture"><img src="../img/bases/zh/sauter.png" alt="点按对象时 → 跳跃" loading="lazy"><figcaption>点按对象时 → 跳跃</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：<strong>player</strong> 的行为是 <strong>下落（重力）</strong>，地面的行为是 <strong>固体（不会移动）</strong>。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>跳跃</strong>：选择 <strong>player</strong>，2 m。</li></ul></div>
+<p class="tip">💡 使用 <strong>平台跳跃角色</strong> <a href="comportement.html">行为</a> 时，跳跃按钮已经有了：不需要任何节点。</p>
+<h2 id="afficher-score">显示分数</h2>
+<p>每次点按 <strong>btn1</strong> 加 1 分，屏幕上的文字会自动更新。</p>
+<figure class="capture"><img src="../img/bases/zh/afficher_score.png" alt="点按对象时 → 增加变量" loading="lazy"><figcaption>点按对象时 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建变量 <strong>score</strong>，它是从 0 开始的整数（<a href="variables.html">怎么做</a>）。</li><li><strong>文本</strong>：放一个 <strong>文本</strong> 对象，在里面写 <code>Score: {score}</code>。游戏中 <code>{score}</code> 会变成数字。这一步不需要节点！</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
+<p class="tip">💡 所有变量都可以这样显示，例如 <code>Lives: {lives}</code>。</p>
+<h2 id="ramasser">捡金币</h2>
+<p><strong>player</strong> 碰到金币时，金币消失，分数加 1。这 3 个节点对所有金币都有效。</p>
+<figure class="capture"><img src="../img/bases/zh/ramasser.png" alt="当碰到标签时 → 销毁 → 增加变量" loading="lazy"><figcaption>当碰到标签时 → 销毁 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在每枚金币的设置里，在 <strong>标签</strong> 框中写 <strong>coin</strong>。这是多个对象共用的标签。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>coin</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被碰到的金币。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
+<p class="tip">💡 想加声音，就在最后连接 <strong>播放声音</strong>。</p>
+<h2 id="perdre-vie">失去一条命</h2>
+<p><strong>player</strong> 碰到敌人时，失去一条命。</p>
+<figure class="capture"><img src="../img/bases/zh/perdre_vie.png" alt="当碰到标签时 → 增加变量" loading="lazy"><figcaption>当碰到标签时 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建从 3 开始的变量 <strong>lives</strong>，并在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>增加变量</strong>：选择 <strong>lives</strong>，<strong>增加多少</strong> = -1。</li></ul></div>
+<p class="tip">💡 想增加一条命，把 -1 换成 1 就行。</p>
+<h2 id="recommencer">没有生命时重新开始</h2>
+<p><strong>lives</strong> 一到 0，游戏就从头开始，生命全部恢复。</p>
+<figure class="capture"><img src="../img/bases/zh/recommencer.png" alt="变量已改变 → 如果变量 → 重新开始游戏" loading="lazy"><figcaption>变量已改变 → 如果变量 → 重新开始游戏</figcaption></figure>
+<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>lives</strong>。</li><li><strong>如果变量</strong>：选择 <strong>lives</strong>，<strong>至多为</strong>，0。</li></ul></div>
+<p class="tip">💡 最后一个节点要连接到 <strong>是</strong> 出口。这张卡片与“失去一条命”配合使用。</p>
+<h2 id="score-10">分数到 10 时做某件事</h2>
+<p><strong>score</strong> 一到 10，就显示一条消息。</p>
+<figure class="capture"><img src="../img/bases/zh/score_10.png" alt="变量已改变 → 如果变量 → 小提示" loading="lazy"><figcaption>变量已改变 → 如果变量 → 小提示</figcaption></figure>
+<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li><li><strong>如果变量</strong>：选择 <strong>score</strong>，<strong>等于</strong>，10。</li><li><strong>小提示</strong>：<strong>文本内容</strong> = <strong>你赢了！</strong></li></ul></div>
+<p class="tip">💡 如果分数可能从 9 直接变成 12，请选择 <strong>至少为</strong>，不要选 <strong>等于</strong>。最后一个节点要连接到 <strong>是</strong> 出口。</p>
+<h2 id="changer-scene">切换场景</h2>
+<p>点按 <strong>btn1</strong> 打开另一个场景。</p>
+<figure class="capture"><img src="../img/bases/zh/changer_scene.png" alt="点按对象时 → 前往场景" loading="lazy"><figcaption>点按对象时 → 前往场景</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建第二个场景。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>前往场景</strong>：选择 <strong>Level 2</strong>。</li></ul></div>
+<p class="tip">💡 想要更柔和的切换，请使用 <strong>淡入淡出切换场景</strong> 节点。</p>
+<h2 id="cacher-montrer">隐藏和显示对象</h2>
+<p><strong>btn1</strong> 隐藏 <strong>player</strong>，<strong>btn2</strong> 让它再次出现。</p>
+<figure class="capture"><img src="../img/bases/zh/cacher_montrer.png" alt="点按对象时 → 隐藏 · 点按对象时 → 显示" loading="lazy"><figcaption>点按对象时 → 隐藏 · 点按对象时 → 显示</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li><li><strong>点按对象时</strong>：选择 <strong>btn2</strong>。</li><li><strong>显示</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 用 <strong>销毁</strong>，对象会永远消失。用 <strong>隐藏</strong>，它还可以回来。</p>
+<h2 id="jouer-son">播放声音</h2>
+<p>每次点按 <strong>btn1</strong> 都会听到一个声音。</p>
+<figure class="capture"><img src="../img/bases/zh/jouer_son.png" alt="点按对象时 → 播放声音" loading="lazy"><figcaption>点按对象时 → 播放声音</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>播放声音</strong>：选择 <strong>金币</strong>。</li></ul></div>
+<p class="tip">💡 你添加到项目里的声音也在同一个列表中。</p>
+<h2 id="attendre">等待，然后行动</h2>
+<p>点按 <strong>btn1</strong> 2 秒后，<strong>player</strong> 消失。</p>
+<figure class="capture"><img src="../img/bases/zh/attendre.png" alt="点按对象时 → 等待 → 隐藏" loading="lazy"><figcaption>点按对象时 → 等待 → 隐藏</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>等待</strong>：2 s。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 等待期间，游戏的其他部分继续运行。</p>
+<p class="tip">🚀 <strong>YopD 一直在不断改进！</strong> 它可能比这份帮助稍微新一点：也许某个按钮换了位置，或者某个新功能还没有写进来。想试试看，有问题或想法？欢迎来 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 找我们，我们很乐意回答。</p>
+</main>
+<footer>YopD · 用节点做基础功能</footer>
+</body>
+</html>

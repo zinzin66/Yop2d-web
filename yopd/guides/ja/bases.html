@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ノードの基本 | YopD</title>
+<meta name="description" content="YopD 初心者向けミニカード：オブジェクトの移動、ジャンプ、スコア、ライフ、シーンの切り替え、音の再生など。つないだノードの画像と設定を紹介します。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bases.html">
+<meta property="og:title" content="ノードの基本 | YopD">
+<meta property="og:description" content="YopD 初心者向けミニカード：オブジェクトの移動、ジャンプ、スコア、ライフ、シーンの切り替え、音の再生など。つないだノードの画像と設定を紹介します。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/bases.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bases.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/bases.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/bases.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bases.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bases.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/bases.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bases.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bases.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bases.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/bases.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/bases.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ja/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>ヘルプ ▾</summary><div class="liste">
+<a href="accueil.html">ホーム画面</a>
+<a href="bases.html" class="ici" aria-current="page">ノードの基本</a>
+<a href="scripts.html">YopDのスクリプト</a>
+<a href="noeud-script.html">スクリプトでノードを作る</a>
+<a href="novel.html">Novelモード</a>
+<a href="portrait.html">動く顔絵</a>
+<a href="musique.html">音楽</a>
+<a href="langue.html">言語を選ぶ</a>
+<a href="particules.html">パーティクル効果</a>
+<a href="animation.html">アニメーション</a>
+<a href="texte.html">テキスト</a>
+<a href="titres.html">タイトル</a>
+<a href="retouche.html">レタッチ</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">オブジェクトの設定</a>
+<a href="comportement.html">動き方</a>
+<a href="variables.html">変数</a>
+<a href="scene.html">シーンの設定</a>
+<a href="camera-3d.html">3D シーンのカメラ</a>
+<a href="interface.html">ボタンと画面の部品</a>
+<a href="projet.html">プロジェクトメニュー</a>
+<a href="pc.html">パソコン版 YopD</a>
+</div></details>
+<a class="chercher" href="../../ja/recherche.html">🔍 さがす</a>
+<a class="retour" href="../../../ja/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>ノードの基本</h1>
+<p>ミニカード：画像1枚、ノード数個、その設定。それだけです。</p>
+<p class="langues" dir="ltr"><a href="../bases.html" hreflang="fr">Français</a> · <a href="../en/bases.html" hreflang="en">English</a> · <a href="../es/bases.html" hreflang="es">Español</a> · <a href="../de/bases.html" hreflang="de">Deutsch</a> · <a href="../it/bases.html" hreflang="it">Italiano</a> · <a href="../pt/bases.html" hreflang="pt">Português</a> · <a href="../ru/bases.html" hreflang="ru">Русский</a> · <a href="../id/bases.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/bases.html" hreflang="tr">Türkçe</a> · <a href="../zh/bases.html" hreflang="zh">中文</a> · <strong>日本語</strong> · <a href="../ar/bases.html" hreflang="ar">العربية</a> · <a href="../fa/bases.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis"><strong>btn1</strong>、<strong>player</strong>、<strong>coin</strong> などの名前は例です。自分のオブジェクトの名前を使ってください。</p>
+<div class="method"><ul><li><a href="#deplacer-bouton">ボタンでオブジェクトを動かす</a></li><li><a href="#tenir">押している間だけ進む</a></li><li><a href="#sauter">ボタンでジャンプする</a></li><li><a href="#afficher-score">スコアを表示する</a></li><li><a href="#ramasser">コインを拾う</a></li><li><a href="#perdre-vie">ライフを失う</a></li><li><a href="#recommencer">ライフがなくなったら最初から始める</a></li><li><a href="#score-10">スコアが10になったら何かする</a></li><li><a href="#changer-scene">シーンを切り替える</a></li><li><a href="#cacher-montrer">オブジェクトを隠す、表示する</a></li><li><a href="#jouer-son">音を鳴らす</a></li><li><a href="#attendre">待ってから動かす</a></li></ul></div>
+<h2 id="deplacer-bouton">ボタンでオブジェクトを動かす</h2>
+<p><strong>btn1</strong> をタップするたびに、<strong>player</strong> が右へ1メートル進みます。</p>
+<figure class="capture"><img src="../img/bases/ja/deplacer_bouton.png" alt="オブジェクトをタッチしたとき → 移動量を指定" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 移動量を指定</figcaption></figure>
+<div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>移動量を指定</strong>：選ぶもの：<strong>player</strong>、<strong>Xに足す</strong> = 1、<strong>Yに足す</strong> = 0。</li></ul></div>
+<p class="tip">💡 左へは X = -1。上へは X = 0、Y = 1。距離の単位はメートルです。10 にすると、すぐに画面の外へ出てしまいます。</p>
+<h2 id="tenir">押している間だけ進む</h2>
+<p>指が <strong>btn1</strong> の上にある間 <strong>player</strong> が進み、指を離すと止まります。</p>
+<figure class="capture"><img src="../img/bases/ja/tenir.png" alt="オブジェクトをタッチしたとき → 進む · オブジェクトのクリックが終わったとき → 停止" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 進む · オブジェクトのクリックが終わったとき → 停止</figcaption></figure>
+<div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>進む</strong>：選ぶもの：<strong>player</strong>、3 m/s。</li><li><strong>オブジェクトのクリックが終わったとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>停止</strong>：選ぶもの：<strong>player</strong>。</li></ul></div>
+<p class="tip">💡 2つの短い流れに分かれています。左へ進むには -3 にします。</p>
+<h2 id="sauter">ボタンでジャンプする</h2>
+<p><strong>btn1</strong> をタップするたびに、<strong>player</strong> がジャンプします。</p>
+<figure class="capture"><img src="../img/bases/ja/sauter.png" alt="オブジェクトをタッチしたとき → ジャンプ" loading="lazy"><figcaption>オブジェクトをタッチしたとき → ジャンプ</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：<strong>player</strong> の動き方は <strong>落ちる（重力）</strong>、地面は <strong>固い（動かない）</strong> にします。</li><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>ジャンプ</strong>：選ぶもの：<strong>player</strong>、2 m。</li></ul></div>
+<p class="tip">💡 <a href="comportement.html">動き方</a>が <strong>横から見たキャラクター</strong> なら、ジャンプボタンは最初からあります。ノードは不要です。</p>
+<h2 id="afficher-score">スコアを表示する</h2>
+<p><strong>btn1</strong> をタップするたびに1点増え、画面の文字は自動で変わります。</p>
+<figure class="capture"><img src="../img/bases/ja/afficher_score.png" alt="オブジェクトをタッチしたとき → 変数に加える" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 変数に加える</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：変数 <strong>score</strong> を作ります。0 から始まる整数です（<a href="variables.html">作り方</a>）。</li><li><strong>テキスト</strong>：<strong>テキスト</strong> オブジェクトを置き、<code>Score: {score}</code> と書きます。ゲーム中は <code>{score}</code> が数字に変わります。ノードは不要です！</li><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>変数に加える</strong>：選ぶもの：<strong>score</strong>、<strong>増やす数</strong> = 1。</li></ul></div>
+<p class="tip">💡 どの変数でも使えます。例：<code>Lives: {lives}</code>。</p>
+<h2 id="ramasser">コインを拾う</h2>
+<p><strong>player</strong> がコインに触れると、コインが消えてスコアが1増えます。この3つのノードで、すべてのコインに使えます。</p>
+<figure class="capture"><img src="../img/bases/ja/ramasser.png" alt="タグに触れたとき → こわす → 変数に加える" loading="lazy"><figcaption>タグに触れたとき → こわす → 変数に加える</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：それぞれのコインの設定で、<strong>タグ</strong> の欄に <strong>coin</strong> と書きます。複数のオブジェクトに共通の目印です。</li><li><strong>タグに触れたとき</strong>：選ぶもの：<strong>player</strong>、<strong>タグ</strong> = <strong>coin</strong>。</li><li><strong>こわす</strong>：選ぶもの：<strong>対象のオブジェクト</strong>。今触れたコインのことです。</li><li><strong>変数に加える</strong>：選ぶもの：<strong>score</strong>、<strong>増やす数</strong> = 1。</li></ul></div>
+<p class="tip">💡 音を付けるには、最後に <strong>サウンドを再生</strong> をつなぎます。</p>
+<h2 id="perdre-vie">ライフを失う</h2>
+<p><strong>player</strong> が敵に触れると、ライフが1つ減ります。</p>
+<figure class="capture"><img src="../img/bases/ja/perdre_vie.png" alt="タグに触れたとき → 変数に加える" loading="lazy"><figcaption>タグに触れたとき → 変数に加える</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：3 から始まる変数 <strong>lives</strong> を作り、それぞれの敵の <strong>タグ</strong> の欄に <strong>enemy</strong> と書きます。</li><li><strong>タグに触れたとき</strong>：選ぶもの：<strong>player</strong>、<strong>タグ</strong> = <strong>enemy</strong>。</li><li><strong>変数に加える</strong>：選ぶもの：<strong>lives</strong>、<strong>増やす数</strong> = -1。</li></ul></div>
+<p class="tip">💡 ライフを増やすには、-1 の代わりに 1 にします。</p>
+<h2 id="recommencer">ライフがなくなったら最初から始める</h2>
+<p><strong>lives</strong> が 0 になると、ライフが元に戻り、ゲームが最初から始まります。</p>
+<figure class="capture"><img src="../img/bases/ja/recommencer.png" alt="変数が変わったとき → もし変数が…なら → ゲームを最初から" loading="lazy"><figcaption>変数が変わったとき → もし変数が…なら → ゲームを最初から</figcaption></figure>
+<div class="method"><ul><li><strong>変数が変わったとき</strong>：選ぶもの：<strong>lives</strong>。</li><li><strong>もし変数が…なら</strong>：選ぶもの：<strong>lives</strong>、<strong>以下</strong>、0。</li></ul></div>
+<p class="tip">💡 最後のノードは <strong>はい</strong> の出口につなぎます。「ライフを失う」と組み合わせて使います。</p>
+<h2 id="score-10">スコアが10になったら何かする</h2>
+<p><strong>score</strong> が 10 になると、メッセージが出ます。</p>
+<figure class="capture"><img src="../img/bases/ja/score_10.png" alt="変数が変わったとき → もし変数が…なら → 短いメッセージ" loading="lazy"><figcaption>変数が変わったとき → もし変数が…なら → 短いメッセージ</figcaption></figure>
+<div class="method"><ul><li><strong>変数が変わったとき</strong>：選ぶもの：<strong>score</strong>。</li><li><strong>もし変数が…なら</strong>：選ぶもの：<strong>score</strong>、<strong>と等しい</strong>、10。</li><li><strong>短いメッセージ</strong>：<strong>テキスト</strong> = <strong>クリア！</strong></li></ul></div>
+<p class="tip">💡 スコアが 9 から 12 に飛ぶことがあるなら、<strong>と等しい</strong> の代わりに <strong>以上</strong> を選びます。最後のノードは <strong>はい</strong> の出口につなぎます。</p>
+<h2 id="changer-scene">シーンを切り替える</h2>
+<p><strong>btn1</strong> をタップすると、別のシーンが開きます。</p>
+<figure class="capture"><img src="../img/bases/ja/changer_scene.png" alt="オブジェクトをタッチしたとき → シーンへ移動" loading="lazy"><figcaption>オブジェクトをタッチしたとき → シーンへ移動</figcaption></figure>
+<div class="method"><ul><li><strong>準備</strong>：2つ目のシーンを作ります。</li><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>シーンへ移動</strong>：選ぶもの：<strong>Level 2</strong>。</li></ul></div>
+<p class="tip">💡 なめらかに切り替えるには、<strong>フェードでシーンへ移動</strong> ノードを使います。</p>
+<h2 id="cacher-montrer">オブジェクトを隠す、表示する</h2>
+<p><strong>btn1</strong> で <strong>player</strong> を隠し、<strong>btn2</strong> で元に戻します。</p>
+<figure class="capture"><img src="../img/bases/ja/cacher_montrer.png" alt="オブジェクトをタッチしたとき → 隠す · オブジェクトをタッチしたとき → 表示する" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 隠す · オブジェクトをタッチしたとき → 表示する</figcaption></figure>
+<div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>隠す</strong>：選ぶもの：<strong>player</strong>。</li><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn2</strong>。</li><li><strong>表示する</strong>：選ぶもの：<strong>player</strong>。</li></ul></div>
+<p class="tip">💡 <strong>こわす</strong> だとオブジェクトは完全に消えます。<strong>隠す</strong> なら、また表示できます。</p>
+<h2 id="jouer-son">音を鳴らす</h2>
+<p><strong>btn1</strong> をタップするたびに音が鳴ります。</p>
+<figure class="capture"><img src="../img/bases/ja/jouer_son.png" alt="オブジェクトをタッチしたとき → サウンドを再生" loading="lazy"><figcaption>オブジェクトをタッチしたとき → サウンドを再生</figcaption></figure>
+<div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>サウンドを再生</strong>：選ぶもの：<strong>コイン</strong>。</li></ul></div>
+<p class="tip">💡 プロジェクトに追加した音も、同じリストにあります。</p>
+<h2 id="attendre">待ってから動かす</h2>
+<p><strong>btn1</strong> をタップした2秒後に、<strong>player</strong> が消えます。</p>
+<figure class="capture"><img src="../img/bases/ja/attendre.png" alt="オブジェクトをタッチしたとき → 待つ → 隠す" loading="lazy"><figcaption>オブジェクトをタッチしたとき → 待つ → 隠す</figcaption></figure>
+<div class="method"><ul><li><strong>オブジェクトをタッチしたとき</strong>：選ぶもの：<strong>btn1</strong>。</li><li><strong>待つ</strong>：2 s。</li><li><strong>隠す</strong>：選ぶもの：<strong>player</strong>。</li></ul></div>
+<p class="tip">💡 待っている間も、ゲームのほかの部分は動き続けます。</p>
+<p class="tip">🚀 <strong>YopD は定期的に良くなっています！</strong> このヘルプより少し先に進んでいることがあります。ボタンの場所が変わっていたり、新しい機能の説明がまだなかったりするかもしれません。試してみたい、質問がある、アイデアがある、そんなときは <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> に気軽に来てください。喜んでお答えします。</p>
+</main>
+<footer>YopD · ノードの基本</footer>
+</body>
+</html>
