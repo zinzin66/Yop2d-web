@@ -82,8 +82,10 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
@@ -124,7 +126,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis">Die Namen <strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… sind Beispiele: Nimm die Namen deiner Objekte.</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">Ein Objekt mit einem Knopf bewegen</a></li><li><a href="#tenir">Sich bewegen, solange man drückt</a></li><li><a href="#sauter">Mit einem Knopf springen</a></li><li><a href="#afficher-score">Die Punkte anzeigen</a></li><li><a href="#ramasser">Eine Münze einsammeln</a></li><li><a href="#perdre-vie">Ein Leben verlieren</a></li><li><a href="#recommencer">Neu starten, wenn keine Leben mehr da sind</a></li><li><a href="#score-10">Etwas tun, wenn die Punkte 10 erreichen</a></li><li><a href="#changer-scene">Die Szene wechseln</a></li><li><a href="#cacher-montrer">Ein Objekt verstecken und zeigen</a></li><li><a href="#jouer-son">Einen Ton abspielen</a></li><li><a href="#attendre">Warten, dann handeln</a></li></ul></div>
+<div class="method"><ul><li><a href="#deplacer-bouton">Ein Objekt mit einem Knopf bewegen</a></li><li><a href="#tenir">Sich bewegen, solange man drückt</a></li><li><a href="#sauter">Mit einem Knopf springen</a></li><li><a href="#afficher-score">Die Punkte anzeigen</a></li><li><a href="#ramasser">Eine Münze einsammeln</a></li><li><a href="#perdre-vie">Ein Leben verlieren</a></li><li><a href="#recommencer">Neu starten, wenn keine Leben mehr da sind</a></li><li><a href="#score-10">Etwas tun, wenn die Punkte 10 erreichen</a></li><li><a href="#changer-scene">Die Szene wechseln</a></li><li><a href="#cacher-montrer">Ein Objekt verstecken und zeigen</a></li><li><a href="#jouer-son">Einen Ton abspielen</a></li><li><a href="#attendre">Warten, dann handeln</a></li><li><a href="#tirer">Eine Kugel schießen</a></li><li><a href="#toucher-ennemi">Einen Gegner mit einer Kugel zerstören</a></li><li><a href="#poursuivre">Ein Gegner, der den Spieler verfolgt</a></li><li><a href="#apparaitre">Gegner erscheinen lassen</a></li><li><a href="#toucher-detruire">Ein Objekt antippen, damit es verschwindet</a></li><li><a href="#cle-porte">Ein Schlüssel, der eine Tür öffnet</a></li><li><a href="#tomber">Nach einem Sturz zurück zum Start</a></li><li><a href="#camera-suit">Die Kamera folgt dem Spieler</a></li><li><a href="#temps">Ein Countdown</a></li><li><a href="#hasard">Eine Zufallszahl</a></li><li><a href="#musique">Musik einbauen</a></li><li><a href="#garder-partie">Die Punkte behalten, wenn das Spiel geschlossen wird</a></li></ul></div>
 <h2 id="deplacer-bouton">Ein Objekt mit einem Knopf bewegen</h2>
 <p>Bei jedem Tippen auf <strong>btn1</strong> geht <strong>player</strong> einen Meter nach rechts.</p>
 <figure class="capture"><img src="../img/bases/de/deplacer_bouton.png" alt="Bei Tipp auf Objekt → Verschieben um" loading="lazy"><figcaption>Bei Tipp auf Objekt → Verschieben um</figcaption></figure>
@@ -185,6 +187,66 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/de/attendre.png" alt="Bei Tipp auf Objekt → Warten → Verstecken" loading="lazy"><figcaption>Bei Tipp auf Objekt → Warten → Verstecken</figcaption></figure>
 <div class="method"><ul><li><strong>Bei Tipp auf Objekt</strong>: wähle <strong>btn1</strong>.</li><li><strong>Warten</strong>: 2 s.</li><li><strong>Verstecken</strong>: wähle <strong>player</strong>.</li></ul></div>
 <p class="tip">💡 Während des Wartens läuft der Rest des Spiels weiter.</p>
+<h2 id="tirer">Eine Kugel schießen</h2>
+<p>Bei jedem Tipp auf <strong>btn1</strong> schießt <strong>player</strong> eine Kugel nach vorn.</p>
+<figure class="capture"><img src="../img/bases/de/tirer.png" alt="Bei Tipp auf Objekt → Schießen" loading="lazy"><figcaption>Bei Tipp auf Objekt → Schießen</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Setze ein Objekt <strong>bullet</strong> außerhalb des Bildschirms. Es ist die Vorlage: Jeder Schuss macht eine Kopie davon.</li><li><strong>Bei Tipp auf Objekt</strong>: wähle <strong>btn1</strong>.</li><li><strong>Schießen</strong>: wähle <strong>player</strong>, <strong>bullet</strong>, 8 m/s.</li></ul></div>
+<p class="tip">💡 In <strong>Schießen</strong> wählst du zuerst, wer schießt, dann die Kugel. Die Kugel verschwindet von selbst, wenn sie den Bildschirm verlässt.</p>
+<h2 id="toucher-ennemi">Einen Gegner mit einer Kugel zerstören</h2>
+<p>Wenn eine Kugel einen Gegner berührt, verschwindet der Gegner.</p>
+<figure class="capture"><img src="../img/bases/de/toucher_ennemi.png" alt="Bei Berührung mit Tag → Zerstören" loading="lazy"><figcaption>Bei Berührung mit Tag → Zerstören</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Schreibe <strong>enemy</strong> in das Feld <strong>Tag</strong> jedes Gegners.</li><li><strong>Bei Berührung mit Tag</strong>: wähle <strong>bullet</strong>, <strong>Alle gleichen</strong>, <strong>Tag</strong> = <strong>enemy</strong>.</li><li><strong>Zerstören</strong>: wähle <strong>Das betroffene Objekt</strong>. Das ist der Gegner, der gerade getroffen wurde.</li></ul></div>
+<p class="tip">💡 Diese Karte gehört zu „Eine Kugel schießen“. Für Punkte verbinde am Ende <strong>Zu Variable addieren</strong>.</p>
+<h2 id="poursuivre">Ein Gegner, der den Spieler verfolgt</h2>
+<p>Sobald das Spiel beginnt, läuft der Gegner auf <strong>player</strong> zu und folgt ihm überallhin.</p>
+<figure class="capture"><img src="../img/bases/de/poursuivre.png" alt="Beim Start → Verfolgen" loading="lazy"><figcaption>Beim Start → Verfolgen</figcaption></figure>
+<div class="method"><ul><li><strong>Verfolgen</strong>: wähle <strong>enemy</strong>, <strong>player</strong>, 2 m/s.</li></ul></div>
+<p class="tip">💡 Wähle zuerst, wer verfolgt, dann, wer verfolgt wird. Lass den Gegner langsamer als den Spieler, damit dieser eine Chance hat.</p>
+<h2 id="apparaitre">Gegner erscheinen lassen</h2>
+<p>Alle 2 Sekunden fällt ein neuer Gegner vom oberen Bildschirmrand, nie an derselben Stelle.</p>
+<figure class="capture"><img src="../img/bases/de/apparaitre.png" alt="Alle → Kopie erstellen bei · Zufallszahl" loading="lazy"><figcaption>Alle → Kopie erstellen bei · Zufallszahl</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Setze ein Objekt <strong>enemy</strong> außerhalb des Bildschirms, mit dem <a href="comportement.html">Verhalten</a> <strong>Fällt (Schwerkraft)</strong>. Es ist die Vorlage.</li><li><strong>Alle</strong>: 2 s.</li><li><strong>Kopie erstellen bei</strong>: wähle <strong>enemy</strong>, <strong>Y</strong> = 5.</li><li><strong>Zufallszahl</strong>: <strong>Von</strong> = -6, <strong>Bis</strong> = 6. Verbinde seine grüne Raute mit dem Feld <strong>X</strong>.</li></ul></div>
+<p class="tip">💡 Der grüne Knoten liefert jedes Mal eine andere Zahl. Sollen die Gegner immer an derselben Stelle kommen, entferne ihn und schreibe eine Zahl in <strong>X</strong>.</p>
+<h2 id="toucher-detruire">Ein Objekt antippen, damit es verschwindet</h2>
+<p>Du tippst auf den Ballon: Er verschwindet und du bekommst 1 Punkt.</p>
+<figure class="capture"><img src="../img/bases/de/toucher_detruire.png" alt="Bei Tipp auf Objekt → Zerstören → Zu Variable addieren" loading="lazy"><figcaption>Bei Tipp auf Objekt → Zerstören → Zu Variable addieren</figcaption></figure>
+<div class="method"><ul><li><strong>Bei Tipp auf Objekt</strong>: wähle <strong>balloon</strong>.</li><li><strong>Zerstören</strong>: wähle <strong>balloon</strong>.</li><li><strong>Zu Variable addieren</strong>: wähle <strong>score</strong>, <strong>Wie viel mehr</strong> = 1.</li></ul></div>
+<p class="tip">💡 Ein Objekt lässt sich wie ein Button antippen: Du musst keinen Button darüberlegen.</p>
+<h2 id="cle-porte">Ein Schlüssel, der eine Tür öffnet</h2>
+<p>Wenn <strong>player</strong> den Schlüssel berührt, verschwinden Schlüssel und Tür. Der Weg ist frei!</p>
+<figure class="capture"><img src="../img/bases/de/cle_porte.png" alt="Bei Berührung → Zerstören → Zerstören" loading="lazy"><figcaption>Bei Berührung → Zerstören → Zerstören</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Das Verhalten der Tür ist <strong>Fest (bewegt sich nicht)</strong>: Sie versperrt den Weg.</li><li><strong>Bei Berührung</strong>: wähle <strong>player</strong>, <strong>key</strong>.</li><li><strong>Zerstören</strong>: wähle <strong>key</strong>.</li><li><strong>Zerstören</strong>: wähle <strong>door</strong>.</li></ul></div>
+<p class="tip">💡 Für ein Türgeräusch verbinde am Ende <strong>Ton abspielen</strong>.</p>
+<h2 id="tomber">Nach einem Sturz zurück zum Start</h2>
+<p>Wenn <strong>player</strong> in ein Loch fällt, kehrt er dorthin zurück, wo er am Anfang war.</p>
+<figure class="capture"><img src="../img/bases/de/tomber.png" alt="Fällt ins Leere → Zurück zum Start" loading="lazy"><figcaption>Fällt ins Leere → Zurück zum Start</figcaption></figure>
+<div class="method"><ul><li><strong>Fällt ins Leere</strong>: wähle <strong>player</strong>.</li><li><strong>Zurück zum Start</strong>: wähle <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Soll er auch ein Leben verlieren, verbinde am Ende <strong>Zu Variable addieren</strong> mit <strong>lives</strong> und -1.</p>
+<h2 id="camera-suit">Die Kamera folgt dem Spieler</h2>
+<p>Die Ansicht bewegt sich mit <strong>player</strong>: Dein Level kann viel größer als der Bildschirm sein.</p>
+<figure class="capture"><img src="../img/bases/de/camera_suit.png" alt="Beim Start → Kamera folgt" loading="lazy"><figcaption>Beim Start → Kamera folgt</figcaption></figure>
+<div class="method"><ul><li><strong>Kamera folgt</strong>: wähle <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Setze eine Kulisse in die Szene. Vor leerem Hintergrund sieht man nicht, dass sich die Kamera bewegt.</p>
+<h2 id="temps">Ein Countdown</h2>
+<p>Die Zeit sinkt jede Sekunde um 1 und bleibt bei 0 stehen.</p>
+<figure class="capture"><img src="../img/bases/de/temps.png" alt="Alle → Wenn Variable → Zu Variable addieren" loading="lazy"><figcaption>Alle → Wenn Variable → Zu Variable addieren</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Erstelle eine Variable <strong>time</strong>, die bei 30 beginnt, und setze ein Objekt <strong>Text</strong>, in das du <code>Time: {time}</code> schreibst.</li><li><strong>Alle</strong>: 1 s.</li><li><strong>Wenn Variable</strong>: wähle <strong>time</strong>, <strong>ist größer als</strong>, 0.</li><li><strong>Zu Variable addieren</strong>: wähle <strong>time</strong>, <strong>Wie viel mehr</strong> = -1.</li></ul></div>
+<p class="tip">💡 Soll etwas passieren, wenn die Zeit um ist, nimm die Karte <a href="#score-10">Etwas tun, wenn die Punkte 10 erreichen</a>, mit <strong>time</strong> und 0. Verbinde den letzten Knoten mit dem Ausgang <strong>ja</strong>.</p>
+<h2 id="hasard">Eine Zufallszahl</h2>
+<p>Jeder Tipp auf <strong>btn1</strong> zieht eine Zahl von 1 bis 6, wie ein Würfel.</p>
+<figure class="capture"><img src="../img/bases/de/hasard.png" alt="Bei Tipp auf Objekt → Zufällig ziehen" loading="lazy"><figcaption>Bei Tipp auf Objekt → Zufällig ziehen</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Erstelle eine Variable <strong>number</strong> und setze ein Objekt <strong>Text</strong>, in das du <code>{number}</code> schreibst.</li><li><strong>Bei Tipp auf Objekt</strong>: wähle <strong>btn1</strong>.</li><li><strong>Zufällig ziehen</strong>: wähle <strong>number</strong>, <strong>Von</strong> = 1, <strong>Bis</strong> = 6.</li></ul></div>
+<p class="tip">💡 Für eine Chance von eins zu zwei ziehe eine Zahl von 1 bis 2.</p>
+<h2 id="musique">Musik einbauen</h2>
+<p>Die Musik beginnt mit dem Spiel und läuft in Schleife.</p>
+<figure class="capture"><img src="../img/bases/de/musique.png" alt="Beim Start → Musik abspielen" loading="lazy"><figcaption>Beim Start → Musik abspielen</figcaption></figure>
+<div class="method"><ul><li><strong>Vorher</strong>: Füge den <strong>Assets</strong> deines Projekts eine Musik hinzu oder erstelle sie mit dem <a href="musique.html">Musik-Werkzeug</a>.</li><li><strong>Musik abspielen</strong>: wähle <strong>game</strong>.</li></ul></div>
+<p class="tip">💡 Die Musik läuft beim Szenenwechsel weiter. Zum Ausschalten: <strong>Musik stoppen</strong>.</p>
+<h2 id="garder-partie">Die Punkte behalten, wenn das Spiel geschlossen wird</h2>
+<p>Die Punkte werden bei jeder Änderung gespeichert und sind beim nächsten Start wieder da.</p>
+<figure class="capture"><img src="../img/bases/de/garder_partie.png" alt="Variable geändert → Spielstand speichern · Beim Start → Spielstand laden" loading="lazy"><figcaption>Variable geändert → Spielstand speichern · Beim Start → Spielstand laden</figcaption></figure>
+<div class="method"><ul><li><strong>Variable geändert</strong>: wähle <strong>score</strong>.</li></ul></div>
+<p class="tip">💡 Alle Variablen des Spiels werden gespeichert, nicht nur die Punkte. Um bei null zu beginnen: <strong>Spielstand löschen</strong>.</p>
 <p class="tip">🚀 <strong>YopD wird regelmäßig besser!</strong> Es kann dieser Hilfe ein wenig voraus sein: Vielleicht ist ein Knopf umgezogen oder etwas Neues noch nicht erklärt. Lust zum Testen, eine Frage oder eine Idee? Besuch uns auf <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, wir antworten dir gern.</p>
 </main>
 <footer>YopD · Die Grundlagen mit Knoten</footer>

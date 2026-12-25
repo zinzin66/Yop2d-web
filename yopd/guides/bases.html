@@ -82,8 +82,10 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
@@ -124,7 +126,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis">Les noms <strong>btn1</strong>, <strong>player</strong>, <strong>piece</strong>… sont des exemples : prends les noms de tes objets.</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">Déplacer un objet avec un bouton</a></li><li><a href="#tenir">Avancer tant qu'on appuie</a></li><li><a href="#sauter">Sauter avec un bouton</a></li><li><a href="#afficher-score">Afficher le score</a></li><li><a href="#ramasser">Ramasser une pièce</a></li><li><a href="#perdre-vie">Perdre une vie</a></li><li><a href="#recommencer">Recommencer quand il n'y a plus de vies</a></li><li><a href="#score-10">Faire quelque chose quand le score vaut 10</a></li><li><a href="#changer-scene">Changer de scène</a></li><li><a href="#cacher-montrer">Cacher et montrer un objet</a></li><li><a href="#jouer-son">Jouer un son</a></li><li><a href="#attendre">Attendre, puis agir</a></li></ul></div>
+<div class="method"><ul><li><a href="#deplacer-bouton">Déplacer un objet avec un bouton</a></li><li><a href="#tenir">Avancer tant qu'on appuie</a></li><li><a href="#sauter">Sauter avec un bouton</a></li><li><a href="#afficher-score">Afficher le score</a></li><li><a href="#ramasser">Ramasser une pièce</a></li><li><a href="#perdre-vie">Perdre une vie</a></li><li><a href="#recommencer">Recommencer quand il n'y a plus de vies</a></li><li><a href="#score-10">Faire quelque chose quand le score vaut 10</a></li><li><a href="#changer-scene">Changer de scène</a></li><li><a href="#cacher-montrer">Cacher et montrer un objet</a></li><li><a href="#jouer-son">Jouer un son</a></li><li><a href="#attendre">Attendre, puis agir</a></li><li><a href="#tirer">Tirer une balle</a></li><li><a href="#toucher-ennemi">Détruire un ennemi avec une balle</a></li><li><a href="#poursuivre">Un ennemi qui poursuit le joueur</a></li><li><a href="#apparaitre">Faire apparaître des ennemis</a></li><li><a href="#toucher-detruire">Toucher un objet pour le faire disparaître</a></li><li><a href="#cle-porte">Une clé qui ouvre une porte</a></li><li><a href="#tomber">Revenir au départ quand on tombe</a></li><li><a href="#camera-suit">La caméra suit le joueur</a></li><li><a href="#temps">Un compte à rebours</a></li><li><a href="#hasard">Un nombre au hasard</a></li><li><a href="#musique">Mettre une musique</a></li><li><a href="#garder-partie">Garder le score quand on ferme le jeu</a></li></ul></div>
 <h2 id="deplacer-bouton">Déplacer un objet avec un bouton</h2>
 <p>À chaque appui sur <strong>btn1</strong>, <strong>player</strong> avance d'un mètre vers la droite.</p>
 <figure class="capture"><img src="img/bases/fr/deplacer_bouton.png" alt="Au clic sur un objet → Déplacer de" loading="lazy"><figcaption>Au clic sur un objet → Déplacer de</figcaption></figure>
@@ -185,6 +187,66 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="img/bases/fr/attendre.png" alt="Au clic sur un objet → Attendre → Cacher" loading="lazy"><figcaption>Au clic sur un objet → Attendre → Cacher</figcaption></figure>
 <div class="method"><ul><li><strong>Au clic sur un objet</strong> : choisis <strong>btn1</strong>.</li><li><strong>Attendre</strong> : 2 s.</li><li><strong>Cacher</strong> : choisis <strong>player</strong>.</li></ul></div>
 <p class="tip">💡 Pendant l'attente, le reste du jeu continue.</p>
+<h2 id="tirer">Tirer une balle</h2>
+<p>À chaque appui sur <strong>btn1</strong>, <strong>player</strong> tire une balle devant lui.</p>
+<figure class="capture"><img src="img/bases/fr/tirer.png" alt="Au clic sur un objet → Tirer" loading="lazy"><figcaption>Au clic sur un objet → Tirer</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : pose un objet <strong>balle</strong> hors de l'écran. C'est le modèle : chaque tir en fait une copie.</li><li><strong>Au clic sur un objet</strong> : choisis <strong>btn1</strong>.</li><li><strong>Tirer</strong> : choisis <strong>player</strong>, <strong>balle</strong>, 8 m/s.</li></ul></div>
+<p class="tip">💡 Dans <strong>Tirer</strong>, on choisit d'abord celui qui tire, puis la balle. La balle disparaît toute seule quand elle sort de l'écran.</p>
+<h2 id="toucher-ennemi">Détruire un ennemi avec une balle</h2>
+<p>Quand une balle touche un ennemi, l'ennemi disparaît.</p>
+<figure class="capture"><img src="img/bases/fr/toucher_ennemi.png" alt="Quand touche un tag → Détruire" loading="lazy"><figcaption>Quand touche un tag → Détruire</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : écris <strong>ennemi</strong> dans la case <strong>Tag</strong> de chaque ennemi.</li><li><strong>Quand touche un tag</strong> : choisis <strong>balle</strong>, <strong>Tous ses pareils</strong>, <strong>Tag</strong> = <strong>ennemi</strong>.</li><li><strong>Détruire</strong> : choisis <strong>L'objet concerné</strong>. C'est l'ennemi qui vient d'être touché.</li></ul></div>
+<p class="tip">💡 Cette fiche va avec « Tirer une balle ». Pour gagner des points, relie <strong>Ajouter à variable</strong> à la suite.</p>
+<h2 id="poursuivre">Un ennemi qui poursuit le joueur</h2>
+<p>Dès le début du jeu, l'ennemi va vers <strong>player</strong> et le suit partout.</p>
+<figure class="capture"><img src="img/bases/fr/poursuivre.png" alt="Au démarrage → Poursuivre" loading="lazy"><figcaption>Au démarrage → Poursuivre</figcaption></figure>
+<div class="method"><ul><li><strong>Poursuivre</strong> : choisis <strong>ennemi</strong>, <strong>player</strong>, 2 m/s.</li></ul></div>
+<p class="tip">💡 On choisit d'abord celui qui poursuit, puis celui qu'il poursuit. Pour laisser une chance au joueur, garde l'ennemi plus lent que lui.</p>
+<h2 id="apparaitre">Faire apparaître des ennemis</h2>
+<p>Toutes les 2 secondes, un nouvel ennemi tombe du haut de l'écran, jamais au même endroit.</p>
+<figure class="capture"><img src="img/bases/fr/apparaitre.png" alt="Toutes les → Créer une copie à · Nombre au hasard" loading="lazy"><figcaption>Toutes les → Créer une copie à · Nombre au hasard</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : pose un objet <strong>ennemi</strong> hors de l'écran, avec le <a href="comportement.html">comportement</a> <strong>Tombe (gravité)</strong>. C'est le modèle.</li><li><strong>Toutes les</strong> : 2 s.</li><li><strong>Créer une copie à</strong> : choisis <strong>ennemi</strong>, <strong>Y</strong> = 5.</li><li><strong>Nombre au hasard</strong> : <strong>De</strong> = -6, <strong>À</strong> = 6. Relie son losange vert à la case <strong>X</strong>.</li></ul></div>
+<p class="tip">💡 Le nœud vert donne un nombre différent à chaque fois. Pour que les ennemis arrivent toujours au même endroit, enlève-le et écris un nombre dans <strong>X</strong>.</p>
+<h2 id="toucher-detruire">Toucher un objet pour le faire disparaître</h2>
+<p>On touche le ballon : il disparaît et on gagne 1 point.</p>
+<figure class="capture"><img src="img/bases/fr/toucher_detruire.png" alt="Au clic sur un objet → Détruire → Ajouter à variable" loading="lazy"><figcaption>Au clic sur un objet → Détruire → Ajouter à variable</figcaption></figure>
+<div class="method"><ul><li><strong>Au clic sur un objet</strong> : choisis <strong>ballon</strong>.</li><li><strong>Détruire</strong> : choisis <strong>ballon</strong>.</li><li><strong>Ajouter à variable</strong> : choisis <strong>score</strong>, <strong>Combien en plus</strong> = 1.</li></ul></div>
+<p class="tip">💡 Un objet se touche comme un bouton : pas besoin de poser un bouton dessus.</p>
+<h2 id="cle-porte">Une clé qui ouvre une porte</h2>
+<p>Quand <strong>player</strong> touche la clé, la clé et la porte disparaissent. Le passage est libre !</p>
+<figure class="capture"><img src="img/bases/fr/cle_porte.png" alt="Quand se touchent → Détruire → Détruire" loading="lazy"><figcaption>Quand se touchent → Détruire → Détruire</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : le comportement de la porte est <strong>Solide (ne bouge pas)</strong> : elle bloque le passage.</li><li><strong>Quand se touchent</strong> : choisis <strong>player</strong>, <strong>cle</strong>.</li><li><strong>Détruire</strong> : choisis <strong>cle</strong>.</li><li><strong>Détruire</strong> : choisis <strong>porte</strong>.</li></ul></div>
+<p class="tip">💡 Pour un bruit de porte, relie <strong>Jouer un son</strong> à la suite.</p>
+<h2 id="tomber">Revenir au départ quand on tombe</h2>
+<p>Si <strong>player</strong> tombe dans un trou, il revient à l'endroit où il était au début.</p>
+<figure class="capture"><img src="img/bases/fr/tomber.png" alt="Tombe dans le vide → Remettre au départ" loading="lazy"><figcaption>Tombe dans le vide → Remettre au départ</figcaption></figure>
+<div class="method"><ul><li><strong>Tombe dans le vide</strong> : choisis <strong>player</strong>.</li><li><strong>Remettre au départ</strong> : choisis <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Pour perdre aussi une vie, relie <strong>Ajouter à variable</strong> à la suite, avec <strong>vies</strong> et -1.</p>
+<h2 id="camera-suit">La caméra suit le joueur</h2>
+<p>La vue se déplace avec <strong>player</strong> : ton niveau peut être bien plus grand que l'écran.</p>
+<figure class="capture"><img src="img/bases/fr/camera_suit.png" alt="Au démarrage → La caméra suit" loading="lazy"><figcaption>Au démarrage → La caméra suit</figcaption></figure>
+<div class="method"><ul><li><strong>La caméra suit</strong> : choisis <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Pose un décor dans la scène. Sur un fond vide, on ne voit pas que la caméra bouge.</p>
+<h2 id="temps">Un compte à rebours</h2>
+<p>Le temps descend de 1 chaque seconde et s'arrête à 0.</p>
+<figure class="capture"><img src="img/bases/fr/temps.png" alt="Toutes les → Si variable → Ajouter à variable" loading="lazy"><figcaption>Toutes les → Si variable → Ajouter à variable</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : crée une variable <strong>temps</strong> qui part de 30, et pose un objet <strong>Texte</strong> où tu écris <code>Temps : {temps}</code>.</li><li><strong>Toutes les</strong> : 1 s.</li><li><strong>Si variable</strong> : choisis <strong>temps</strong>, <strong>est plus grande que</strong>, 0.</li><li><strong>Ajouter à variable</strong> : choisis <strong>temps</strong>, <strong>Combien en plus</strong> = -1.</li></ul></div>
+<p class="tip">💡 Pour agir quand le temps est fini, prends la fiche <a href="#score-10">Faire quelque chose quand le score vaut 10</a>, avec <strong>temps</strong> et 0. Relie bien le dernier nœud à la sortie <strong>oui</strong>.</p>
+<h2 id="hasard">Un nombre au hasard</h2>
+<p>Chaque appui sur <strong>btn1</strong> tire un nombre de 1 à 6, comme un dé.</p>
+<figure class="capture"><img src="img/bases/fr/hasard.png" alt="Au clic sur un objet → Tirer au hasard" loading="lazy"><figcaption>Au clic sur un objet → Tirer au hasard</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : crée une variable <strong>nombre</strong>, et pose un objet <strong>Texte</strong> où tu écris <code>{nombre}</code>.</li><li><strong>Au clic sur un objet</strong> : choisis <strong>btn1</strong>.</li><li><strong>Tirer au hasard</strong> : choisis <strong>nombre</strong>, <strong>De</strong> = 1, <strong>À</strong> = 6.</li></ul></div>
+<p class="tip">💡 Pour une chance sur deux, tire un nombre de 1 à 2.</p>
+<h2 id="musique">Mettre une musique</h2>
+<p>La musique commence avec le jeu et tourne en boucle.</p>
+<figure class="capture"><img src="img/bases/fr/musique.png" alt="Au démarrage → Jouer une musique" loading="lazy"><figcaption>Au démarrage → Jouer une musique</figcaption></figure>
+<div class="method"><ul><li><strong>Avant</strong> : ajoute une musique dans les <strong>Assets</strong> de ton projet, ou crée-la avec l'<a href="musique.html">outil Musique</a>.</li><li><strong>Jouer une musique</strong> : choisis <strong>jeu</strong>.</li></ul></div>
+<p class="tip">💡 La musique continue quand on change de scène. Pour la couper : <strong>Arrêter la musique</strong>.</p>
+<h2 id="garder-partie">Garder le score quand on ferme le jeu</h2>
+<p>Le score est gardé à chaque changement, et il revient quand on relance le jeu.</p>
+<figure class="capture"><img src="img/bases/fr/garder_partie.png" alt="Variable changée → Garder la partie · Au démarrage → Reprendre la partie" loading="lazy"><figcaption>Variable changée → Garder la partie · Au démarrage → Reprendre la partie</figcaption></figure>
+<div class="method"><ul><li><strong>Variable changée</strong> : choisis <strong>score</strong>.</li></ul></div>
+<p class="tip">💡 Toutes les variables du jeu sont gardées, pas seulement le score. Pour repartir de zéro : <strong>Effacer la partie gardée</strong>.</p>
 <p class="tip">🚀 <strong>YopD s'améliore régulièrement !</strong> Il peut avoir un peu d'avance sur cette aide : un bouton a peut-être changé de place, ou une nouveauté n'est pas encore expliquée. Envie d'essayer, une question, une idée ? Viens nous voir sur <a href="https://discord.gg/nHqCcqHZNQ">le Discord</a>, on te répondra avec plaisir.</p>
 </main>
 <footer>YopD · Les bases avec les nœuds</footer>

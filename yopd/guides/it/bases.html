@@ -82,8 +82,10 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
@@ -124,7 +126,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis">I nomi <strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… sono esempi: usa i nomi dei tuoi oggetti.</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">Muovere un oggetto con un pulsante</a></li><li><a href="#tenir">Avanzare finché si preme</a></li><li><a href="#sauter">Saltare con un pulsante</a></li><li><a href="#afficher-score">Mostrare il punteggio</a></li><li><a href="#ramasser">Raccogliere una moneta</a></li><li><a href="#perdre-vie">Perdere una vita</a></li><li><a href="#recommencer">Ricominciare quando le vite sono finite</a></li><li><a href="#score-10">Fare qualcosa quando il punteggio è 10</a></li><li><a href="#changer-scene">Cambiare scena</a></li><li><a href="#cacher-montrer">Nascondere e mostrare un oggetto</a></li><li><a href="#jouer-son">Riprodurre un suono</a></li><li><a href="#attendre">Aspettare, poi agire</a></li></ul></div>
+<div class="method"><ul><li><a href="#deplacer-bouton">Muovere un oggetto con un pulsante</a></li><li><a href="#tenir">Avanzare finché si preme</a></li><li><a href="#sauter">Saltare con un pulsante</a></li><li><a href="#afficher-score">Mostrare il punteggio</a></li><li><a href="#ramasser">Raccogliere una moneta</a></li><li><a href="#perdre-vie">Perdere una vita</a></li><li><a href="#recommencer">Ricominciare quando le vite sono finite</a></li><li><a href="#score-10">Fare qualcosa quando il punteggio è 10</a></li><li><a href="#changer-scene">Cambiare scena</a></li><li><a href="#cacher-montrer">Nascondere e mostrare un oggetto</a></li><li><a href="#jouer-son">Riprodurre un suono</a></li><li><a href="#attendre">Aspettare, poi agire</a></li><li><a href="#tirer">Sparare un proiettile</a></li><li><a href="#toucher-ennemi">Distruggere un nemico con un proiettile</a></li><li><a href="#poursuivre">Un nemico che insegue il giocatore</a></li><li><a href="#apparaitre">Far apparire dei nemici</a></li><li><a href="#toucher-detruire">Toccare un oggetto per farlo sparire</a></li><li><a href="#cle-porte">Una chiave che apre una porta</a></li><li><a href="#tomber">Tornare all'inizio quando si cade</a></li><li><a href="#camera-suit">La telecamera segue il giocatore</a></li><li><a href="#temps">Un conto alla rovescia</a></li><li><a href="#hasard">Un numero a caso</a></li><li><a href="#musique">Mettere una musica</a></li><li><a href="#garder-partie">Conservare il punteggio quando si chiude il gioco</a></li></ul></div>
 <h2 id="deplacer-bouton">Muovere un oggetto con un pulsante</h2>
 <p>A ogni tocco su <strong>btn1</strong>, <strong>player</strong> avanza di un metro verso destra.</p>
 <figure class="capture"><img src="../img/bases/it/deplacer_bouton.png" alt="Al tocco su un oggetto → Sposta di" loading="lazy"><figcaption>Al tocco su un oggetto → Sposta di</figcaption></figure>
@@ -185,6 +187,66 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/it/attendre.png" alt="Al tocco su un oggetto → Aspetta → Nascondi" loading="lazy"><figcaption>Al tocco su un oggetto → Aspetta → Nascondi</figcaption></figure>
 <div class="method"><ul><li><strong>Al tocco su un oggetto</strong>: scegli <strong>btn1</strong>.</li><li><strong>Aspetta</strong>: 2 s.</li><li><strong>Nascondi</strong>: scegli <strong>player</strong>.</li></ul></div>
 <p class="tip">💡 Durante l'attesa, il resto del gioco continua.</p>
+<h2 id="tirer">Sparare un proiettile</h2>
+<p>A ogni tocco su <strong>btn1</strong>, <strong>player</strong> spara un proiettile davanti a sé.</p>
+<figure class="capture"><img src="../img/bases/it/tirer.png" alt="Al tocco su un oggetto → Spara" loading="lazy"><figcaption>Al tocco su un oggetto → Spara</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: metti un oggetto <strong>bullet</strong> fuori dallo schermo. È il modello: ogni sparo ne fa una copia.</li><li><strong>Al tocco su un oggetto</strong>: scegli <strong>btn1</strong>.</li><li><strong>Spara</strong>: scegli <strong>player</strong>, <strong>bullet</strong>, 8 m/s.</li></ul></div>
+<p class="tip">💡 In <strong>Spara</strong> si sceglie prima chi spara, poi il proiettile. Il proiettile sparisce da solo quando esce dallo schermo.</p>
+<h2 id="toucher-ennemi">Distruggere un nemico con un proiettile</h2>
+<p>Quando un proiettile tocca un nemico, il nemico sparisce.</p>
+<figure class="capture"><img src="../img/bases/it/toucher_ennemi.png" alt="Quando tocca un tag → Distruggi" loading="lazy"><figcaption>Quando tocca un tag → Distruggi</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: scrivi <strong>enemy</strong> nella casella <strong>Tag</strong> di ogni nemico.</li><li><strong>Quando tocca un tag</strong>: scegli <strong>bullet</strong>, <strong>Tutti quelli uguali</strong>, <strong>Tag</strong> = <strong>enemy</strong>.</li><li><strong>Distruggi</strong>: scegli <strong>L'oggetto coinvolto</strong>. È il nemico appena colpito.</li></ul></div>
+<p class="tip">💡 Questa scheda va con «Sparare un proiettile». Per guadagnare punti, collega <strong>Aggiungi a variabile</strong> alla fine.</p>
+<h2 id="poursuivre">Un nemico che insegue il giocatore</h2>
+<p>Dall'inizio del gioco, il nemico va verso <strong>player</strong> e lo segue ovunque.</p>
+<figure class="capture"><img src="../img/bases/it/poursuivre.png" alt="All&#x27;avvio → Insegui" loading="lazy"><figcaption>All'avvio → Insegui</figcaption></figure>
+<div class="method"><ul><li><strong>Insegui</strong>: scegli <strong>enemy</strong>, <strong>player</strong>, 2 m/s.</li></ul></div>
+<p class="tip">💡 Si sceglie prima chi insegue, poi chi viene inseguito. Per dare una possibilità al giocatore, tieni il nemico più lento di lui.</p>
+<h2 id="apparaitre">Far apparire dei nemici</h2>
+<p>Ogni 2 secondi un nuovo nemico cade dall'alto dello schermo, mai nello stesso punto.</p>
+<figure class="capture"><img src="../img/bases/it/apparaitre.png" alt="Ogni → Crea una copia a · Numero a caso" loading="lazy"><figcaption>Ogni → Crea una copia a · Numero a caso</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: metti un oggetto <strong>enemy</strong> fuori dallo schermo, con il <a href="comportement.html">comportamento</a> <strong>Cade (gravità)</strong>. È il modello.</li><li><strong>Ogni</strong>: 2 s.</li><li><strong>Crea una copia a</strong>: scegli <strong>enemy</strong>, <strong>Y</strong> = 5.</li><li><strong>Numero a caso</strong>: <strong>Da</strong> = -6, <strong>A</strong> = 6. Collega il suo rombo verde alla casella <strong>X</strong>.</li></ul></div>
+<p class="tip">💡 Il nodo verde dà ogni volta un numero diverso. Per far arrivare i nemici sempre nello stesso punto, toglilo e scrivi un numero in <strong>X</strong>.</p>
+<h2 id="toucher-detruire">Toccare un oggetto per farlo sparire</h2>
+<p>Tocchi il palloncino: sparisce e guadagni 1 punto.</p>
+<figure class="capture"><img src="../img/bases/it/toucher_detruire.png" alt="Al tocco su un oggetto → Distruggi → Aggiungi a variabile" loading="lazy"><figcaption>Al tocco su un oggetto → Distruggi → Aggiungi a variabile</figcaption></figure>
+<div class="method"><ul><li><strong>Al tocco su un oggetto</strong>: scegli <strong>balloon</strong>.</li><li><strong>Distruggi</strong>: scegli <strong>balloon</strong>.</li><li><strong>Aggiungi a variabile</strong>: scegli <strong>score</strong>, <strong>Quanto in più</strong> = 1.</li></ul></div>
+<p class="tip">💡 Un oggetto si tocca come un pulsante: non serve metterci sopra un pulsante.</p>
+<h2 id="cle-porte">Una chiave che apre una porta</h2>
+<p>Quando <strong>player</strong> tocca la chiave, la chiave e la porta spariscono. Il passaggio è libero!</p>
+<figure class="capture"><img src="../img/bases/it/cle_porte.png" alt="Quando si toccano → Distruggi → Distruggi" loading="lazy"><figcaption>Quando si toccano → Distruggi → Distruggi</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: il comportamento della porta è <strong>Solido (non si muove)</strong>: blocca il passaggio.</li><li><strong>Quando si toccano</strong>: scegli <strong>player</strong>, <strong>key</strong>.</li><li><strong>Distruggi</strong>: scegli <strong>key</strong>.</li><li><strong>Distruggi</strong>: scegli <strong>door</strong>.</li></ul></div>
+<p class="tip">💡 Per un rumore di porta, collega <strong>Riproduci un suono</strong> alla fine.</p>
+<h2 id="tomber">Tornare all'inizio quando si cade</h2>
+<p>Se <strong>player</strong> cade in un buco, torna dove si trovava all'inizio.</p>
+<figure class="capture"><img src="../img/bases/it/tomber.png" alt="Cade nel vuoto → Riporta alla partenza" loading="lazy"><figcaption>Cade nel vuoto → Riporta alla partenza</figcaption></figure>
+<div class="method"><ul><li><strong>Cade nel vuoto</strong>: scegli <strong>player</strong>.</li><li><strong>Riporta alla partenza</strong>: scegli <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Per perdere anche una vita, collega <strong>Aggiungi a variabile</strong> alla fine, con <strong>lives</strong> e -1.</p>
+<h2 id="camera-suit">La telecamera segue il giocatore</h2>
+<p>La vista si sposta con <strong>player</strong>: il tuo livello può essere molto più grande dello schermo.</p>
+<figure class="capture"><img src="../img/bases/it/camera_suit.png" alt="All&#x27;avvio → La telecamera segue" loading="lazy"><figcaption>All'avvio → La telecamera segue</figcaption></figure>
+<div class="method"><ul><li><strong>La telecamera segue</strong>: scegli <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Metti uno sfondo nella scena. Su uno sfondo vuoto non si vede che la telecamera si muove.</p>
+<h2 id="temps">Un conto alla rovescia</h2>
+<p>Il tempo scende di 1 ogni secondo e si ferma a 0.</p>
+<figure class="capture"><img src="../img/bases/it/temps.png" alt="Ogni → Se variabile → Aggiungi a variabile" loading="lazy"><figcaption>Ogni → Se variabile → Aggiungi a variabile</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: crea una variabile <strong>time</strong> che parte da 30 e metti un oggetto <strong>Testo</strong> in cui scrivi <code>Time: {time}</code>.</li><li><strong>Ogni</strong>: 1 s.</li><li><strong>Se variabile</strong>: scegli <strong>time</strong>, <strong>è maggiore di</strong>, 0.</li><li><strong>Aggiungi a variabile</strong>: scegli <strong>time</strong>, <strong>Quanto in più</strong> = -1.</li></ul></div>
+<p class="tip">💡 Per fare qualcosa quando il tempo è finito, usa la scheda <a href="#score-10">Fare qualcosa quando il punteggio è 10</a>, con <strong>time</strong> e 0. Collega bene l'ultimo nodo all'uscita <strong>sì</strong>.</p>
+<h2 id="hasard">Un numero a caso</h2>
+<p>Ogni tocco su <strong>btn1</strong> estrae un numero da 1 a 6, come un dado.</p>
+<figure class="capture"><img src="../img/bases/it/hasard.png" alt="Al tocco su un oggetto → Estrai a caso" loading="lazy"><figcaption>Al tocco su un oggetto → Estrai a caso</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: crea una variabile <strong>number</strong> e metti un oggetto <strong>Testo</strong> in cui scrivi <code>{number}</code>.</li><li><strong>Al tocco su un oggetto</strong>: scegli <strong>btn1</strong>.</li><li><strong>Estrai a caso</strong>: scegli <strong>number</strong>, <strong>Da</strong> = 1, <strong>A</strong> = 6.</li></ul></div>
+<p class="tip">💡 Per una possibilità su due, estrai un numero da 1 a 2.</p>
+<h2 id="musique">Mettere una musica</h2>
+<p>La musica inizia con il gioco e si ripete senza fine.</p>
+<figure class="capture"><img src="../img/bases/it/musique.png" alt="All&#x27;avvio → Riproduci una musica" loading="lazy"><figcaption>All'avvio → Riproduci una musica</figcaption></figure>
+<div class="method"><ul><li><strong>Prima</strong>: aggiungi una musica negli <strong>Assets</strong> del tuo progetto, o creala con lo <a href="musique.html">strumento Musica</a>.</li><li><strong>Riproduci una musica</strong>: scegli <strong>game</strong>.</li></ul></div>
+<p class="tip">💡 La musica continua quando si cambia scena. Per fermarla: <strong>Ferma la musica</strong>.</p>
+<h2 id="garder-partie">Conservare il punteggio quando si chiude il gioco</h2>
+<p>Il punteggio viene salvato a ogni cambiamento e torna quando si riapre il gioco.</p>
+<figure class="capture"><img src="../img/bases/it/garder_partie.png" alt="Variabile cambiata → Salva la partita · All&#x27;avvio → Riprendi la partita" loading="lazy"><figcaption>Variabile cambiata → Salva la partita · All'avvio → Riprendi la partita</figcaption></figure>
+<div class="method"><ul><li><strong>Variabile cambiata</strong>: scegli <strong>score</strong>.</li></ul></div>
+<p class="tip">💡 Vengono salvate tutte le variabili del gioco, non solo il punteggio. Per ripartire da zero: <strong>Cancella la partita salvata</strong>.</p>
 <p class="tip">🚀 <strong>YopD migliora regolarmente!</strong> Può essere un po' più avanti di questa guida: forse un pulsante ha cambiato posto o una novità non è ancora spiegata. Vuoi provarlo, hai una domanda o un'idea? Vieni a trovarci su <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, ti risponderemo con piacere.</p>
 </main>
 <footer>YopD · Le basi con i nodi</footer>

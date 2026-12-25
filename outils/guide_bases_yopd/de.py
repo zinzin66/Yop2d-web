@@ -19,6 +19,18 @@ BLOCS = [
   "[Ein Objekt verstecken und zeigen](#cacher-montrer)",
   "[Einen Ton abspielen](#jouer-son)",
   "[Warten, dann handeln](#attendre)",
+  "[Eine Kugel schießen](#tirer)",
+  "[Einen Gegner mit einer Kugel zerstören](#toucher-ennemi)",
+  "[Ein Gegner, der den Spieler verfolgt](#poursuivre)",
+  "[Gegner erscheinen lassen](#apparaitre)",
+  "[Ein Objekt antippen, damit es verschwindet](#toucher-detruire)",
+  "[Ein Schlüssel, der eine Tür öffnet](#cle-porte)",
+  "[Nach einem Sturz zurück zum Start](#tomber)",
+  "[Die Kamera folgt dem Spieler](#camera-suit)",
+  "[Ein Countdown](#temps)",
+  "[Eine Zufallszahl](#hasard)",
+  "[Musik einbauen](#musique)",
+  "[Die Punkte behalten, wenn das Spiel geschlossen wird](#garder-partie)",
  ]),
 
  ('h2', "Ein Objekt mit einem Knopf bewegen", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}**: wähle **player**.",
  ]),
  ('tip', "Während des Wartens läuft der Rest des Spiels weiter."),
+
+ ('h2', "Eine Kugel schießen", 'tirer'),
+ ('p', "Bei jedem Tipp auf **btn1** schießt **player** eine Kugel nach vorn."),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} → {N:Tirer}"),
+ ('ul', [
+  "**Vorher**: Setze ein Objekt **bullet** außerhalb des Bildschirms. Es ist die Vorlage: Jeder Schuss macht eine Kopie davon.",
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Tirer}**: wähle **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "In **{N:Tirer}** wählst du zuerst, wer schießt, dann die Kugel. Die Kugel verschwindet von selbst, wenn sie den Bildschirm verlässt."),
+
+ ('h2', "Einen Gegner mit einer Kugel zerstören", 'toucher-ennemi'),
+ ('p', "Wenn eine Kugel einen Gegner berührt, verschwindet der Gegner."),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} → {N:Détruire}"),
+ ('ul', [
+  "**Vorher**: Schreibe **enemy** in das Feld **{N:Tag}** jedes Gegners.",
+  "**{N:Quand touche un tag}**: wähle **bullet**, **{N:Tous ses pareils}**, **{N:Tag}** = **enemy**.",
+  "**{N:Détruire}**: wähle **{N:L'objet concerné}**. Das ist der Gegner, der gerade getroffen wurde.",
+ ]),
+ ('tip', "Diese Karte gehört zu „Eine Kugel schießen“. Für Punkte verbinde am Ende **{N:Ajouter à variable}**."),
+
+ ('h2', "Ein Gegner, der den Spieler verfolgt", 'poursuivre'),
+ ('p', "Sobald das Spiel beginnt, läuft der Gegner auf **player** zu und folgt ihm überallhin."),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} → {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}**: wähle **enemy**, **player**, 2 m/s.",
+ ]),
+ ('tip', "Wähle zuerst, wer verfolgt, dann, wer verfolgt wird. Lass den Gegner langsamer als den Spieler, damit dieser eine Chance hat."),
+
+ ('h2', "Gegner erscheinen lassen", 'apparaitre'),
+ ('p', "Alle 2 Sekunden fällt ein neuer Gegner vom oberen Bildschirmrand, nie an derselben Stelle."),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} → {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**Vorher**: Setze ein Objekt **enemy** außerhalb des Bildschirms, mit dem [Verhalten](guide:comportement) **{N:Tombe (gravité)}**. Es ist die Vorlage.",
+  "**{N:Toutes les}**: 2 s.",
+  "**{N:Créer une copie à}**: wähle **enemy**, **{N:Y}** = 5.",
+  "**{N:Nombre au hasard}**: **{N:De}** = -6, **{N:À}** = 6. Verbinde seine grüne Raute mit dem Feld **{N:X}**.",
+ ]),
+ ('tip', "Der grüne Knoten liefert jedes Mal eine andere Zahl. Sollen die Gegner immer an derselben Stelle kommen, entferne ihn und schreibe eine Zahl in **{N:X}**."),
+
+ ('h2', "Ein Objekt antippen, damit es verschwindet", 'toucher-detruire'),
+ ('p', "Du tippst auf den Ballon: Er verschwindet und du bekommst 1 Punkt."),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} → {N:Détruire} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: wähle **balloon**.",
+  "**{N:Détruire}**: wähle **balloon**.",
+  "**{N:Ajouter à variable}**: wähle **score**, **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "Ein Objekt lässt sich wie ein Button antippen: Du musst keinen Button darüberlegen."),
+
+ ('h2', "Ein Schlüssel, der eine Tür öffnet", 'cle-porte'),
+ ('p', "Wenn **player** den Schlüssel berührt, verschwinden Schlüssel und Tür. Der Weg ist frei!"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} → {N:Détruire} → {N:Détruire}"),
+ ('ul', [
+  "**Vorher**: Das Verhalten der Tür ist **{N:Solide (ne bouge pas)}**: Sie versperrt den Weg.",
+  "**{N:Quand se touchent}**: wähle **player**, **key**.",
+  "**{N:Détruire}**: wähle **key**.",
+  "**{N:Détruire}**: wähle **door**.",
+ ]),
+ ('tip', "Für ein Türgeräusch verbinde am Ende **{N:Jouer un son}**."),
+
+ ('h2', "Nach einem Sturz zurück zum Start", 'tomber'),
+ ('p', "Wenn **player** in ein Loch fällt, kehrt er dorthin zurück, wo er am Anfang war."),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}**: wähle **player**.",
+  "**{N:Remettre au départ}**: wähle **player**.",
+ ]),
+ ('tip', "Soll er auch ein Leben verlieren, verbinde am Ende **{N:Ajouter à variable}** mit **lives** und -1."),
+
+ ('h2', "Die Kamera folgt dem Spieler", 'camera-suit'),
+ ('p', "Die Ansicht bewegt sich mit **player**: Dein Level kann viel größer als der Bildschirm sein."),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} → {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}**: wähle **player**.",
+ ]),
+ ('tip', "Setze eine Kulisse in die Szene. Vor leerem Hintergrund sieht man nicht, dass sich die Kamera bewegt."),
+
+ ('h2', "Ein Countdown", 'temps'),
+ ('p', "Die Zeit sinkt jede Sekunde um 1 und bleibt bei 0 stehen."),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} → {N:Si variable} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Vorher**: Erstelle eine Variable **time**, die bei 30 beginnt, und setze ein Objekt **{N:Texte}**, in das du `Time: {time}` schreibst.",
+  "**{N:Toutes les}**: 1 s.",
+  "**{N:Si variable}**: wähle **time**, **{N:est plus grande que}**, 0.",
+  "**{N:Ajouter à variable}**: wähle **time**, **{N:Combien en plus}** = -1.",
+ ]),
+ ('tip', "Soll etwas passieren, wenn die Zeit um ist, nimm die Karte [Etwas tun, wenn die Punkte 10 erreichen](#score-10), mit **time** und 0. Verbinde den letzten Knoten mit dem Ausgang **{N:oui}**."),
+
+ ('h2', "Eine Zufallszahl", 'hasard'),
+ ('p', "Jeder Tipp auf **btn1** zieht eine Zahl von 1 bis 6, wie ein Würfel."),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} → {N:Tirer au hasard}"),
+ ('ul', [
+  "**Vorher**: Erstelle eine Variable **number** und setze ein Objekt **{N:Texte}**, in das du `{number}` schreibst.",
+  "**{N:Au clic sur un objet}**: wähle **btn1**.",
+  "**{N:Tirer au hasard}**: wähle **number**, **{N:De}** = 1, **{N:À}** = 6.",
+ ]),
+ ('tip', "Für eine Chance von eins zu zwei ziehe eine Zahl von 1 bis 2."),
+
+ ('h2', "Musik einbauen", 'musique'),
+ ('p', "Die Musik beginnt mit dem Spiel und läuft in Schleife."),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} → {N:Jouer une musique}"),
+ ('ul', [
+  "**Vorher**: Füge den **{N:Assets}** deines Projekts eine Musik hinzu oder erstelle sie mit dem [Musik-Werkzeug](guide:musique).",
+  "**{N:Jouer une musique}**: wähle **game**.",
+ ]),
+ ('tip', "Die Musik läuft beim Szenenwechsel weiter. Zum Ausschalten: **{N:Arrêter la musique}**."),
+
+ ('h2', "Die Punkte behalten, wenn das Spiel geschlossen wird", 'garder-partie'),
+ ('p', "Die Punkte werden bei jeder Änderung gespeichert und sind beim nächsten Start wieder da."),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} → {N:Garder la partie} · {N:Au démarrage} → {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}**: wähle **score**.",
+ ]),
+ ('tip', "Alle Variablen des Spiels werden gespeichert, nicht nur die Punkte. Um bei null zu beginnen: **{N:Effacer la partie gardée}**."),
 ]
