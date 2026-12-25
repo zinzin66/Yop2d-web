@@ -32,7 +32,7 @@ STATUT = [
     "device. The .exe export exists only in the PC version. No Linux or Mac version. Yop2D itself (not YopD) is Android only.",
     "- YopD replaces \"Yop2D Next\", an earlier test version that will not be released. If someone asks about Yop2D Next, say that "
     "its successor is YopD.",
-    "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play.",
+    "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play. They are two separate apps: a project made with one does not open in the other.",
     "- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are "
     "YopD only; the node list of this file is Yop2D only.",
 ]

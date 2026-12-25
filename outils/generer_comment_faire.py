@@ -10,6 +10,10 @@ Utilisation : python3 outils/generer_comment_faire.py   (après generer_guides.p
 import html
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from generer_guides import FICHE_NEXT   # bandeau « écrit pour Yop2D Next, remplacée par YopD » (25/12/2026)
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
@@ -388,6 +392,7 @@ q.addEventListener('input',maj);maj();chips.forEach(b=>b.addEventListener('click
 <a href="{accueil}">{"→" if langue == "ar" else "←"} Yop2D</a> · <a href="index.html">{ui["guides"]}</a> · <a href="glossaire.html">📖 {html.escape(AIDES[langue][0])}</a> · <a href="depannage.html">🛠 {html.escape(AIDES[langue][1])}</a>{plus_aides(langue)}
 <h1>{html.escape(ui["titre"])}</h1>
 <p class="sous">{html.escape(ui["sous"])}</p>
+<p class="note">ℹ️ {html.escape(FICHE_NEXT[langue])}</p>
 <input id="q" class="cherche" type="search" placeholder="{html.escape(ui["cherche"])}" autocomplete="off" aria-label="{html.escape(ui["cherche"])}">
 </div></header>
 <div class="w"><nav class="chips">{chips}</nav>

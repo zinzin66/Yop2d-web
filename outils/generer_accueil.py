@@ -16,6 +16,10 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from accueil_yopd import REMPLACE   # « YopD est le futur remplaçant de Yop2D » (25/12/2026), même texte que sur l'accueil de YopD
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
@@ -118,7 +122,8 @@ header p { font-size: 1.25rem; max-width: 680px; margin: 0 auto; opacity: 0.95; 
 .btn-telegram { background: var(--telegram-color); }
 .btn-mastodon { background: var(--mastodon-color); }
 .install-note { max-width: 520px; margin: 1.5rem auto 0; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: left; border-left: 4px solid var(--accent-color); }
-.install-note a { color: white; }
+.install-note a, .yopd-suite a { color: white; }
+.yopd-suite { max-width: 640px; margin: 1.5rem auto 0; font-size: 0.95rem; background: rgba(255,255,255,0.08); padding: 0.9rem 1.1rem; border-radius: 8px; }
 .lang-badge { display: block; width: fit-content; max-width: 90%; background: rgba(255,255,255,0.2); padding: 0.5rem 1.5rem; border-radius: 30px; font-weight: bold; margin: 2rem auto 0 auto; font-size: 0.9rem; text-align: center; line-height: 1.4; }
 main { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
 section { margin-bottom: 4rem; }
@@ -616,6 +621,7 @@ fetch("https://api.github.com/repos/zinzin66/yop2d/releases?per_page=100").then(
 
 {note_installation}
 <div class="lang-badge">🌍 {e(t["langues_interface"])}</div>
+<p class="yopd-suite">🔄 <strong>{e(REMPLACE[langue][0])}</strong> {e(REMPLACE[langue][1])} <a href="{adresse_yopd(langue, base)}">{e(YOPD_MENU[langue])}</a></p>
 </header>
 <main>
 {bloc_types(langue, t, base)}

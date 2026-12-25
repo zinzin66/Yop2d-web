@@ -19,10 +19,12 @@ remplace Next, l'appli à installer aujourd'hui reste Yop2D ; pour YopD seulemen
 ON NE PARLE PAS D'IMPORT (24/12/2026, demande de l'utilisateur) : Yop2D et YopD sont DEUX PROJETS DISTINCTS, les projets de l'un ne s'ouvrent
 pas dans l'autre (compatibilité « pratiquement impossible »). La puce « Vos projets du Yop2D actuel s'importent » est retirée de l'accueil YopD
 (13 langues, 'toujours' de accueil_yopd.py : 4 puces), de llms.txt, llms-full.txt et du README du dépôt public. Ne plus écrire qu'on peut importer.
-EN DISCUSSION, RIEN DE DÉCIDÉ (24/12) : annoncer franchement sur le site de Yop2D que YopD est son successeur (avis donné : dire « remplacé par »
+FAIT le 25/12/2026 (accord de l'utilisateur) : « YopD est le futur remplaçant de Yop2D » est écrit sur l'accueil de Yop2D (12 langues) et de YopD (13), même texte
+(REMPLACE de outils/accueil_yopd.py ; hors fr / en PAS RELU) : encore en test, Yop2D reste disponible, deux applis séparées, projets non compatibles. À RÉÉCRIRE quand YopD sera sur Google Play.
+Discussion d'origine (24/12) : annoncer franchement sur le site de Yop2D que YopD est son successeur (avis donné : dire « remplacé par »
 plutôt que « abandonné », et seulement quand YopD sera en test ouvert Discord / itch.io, puis test fermé Google Play = fiche séparée).
-PAS ENCORE FAIT (à décider avec l'utilisateur) : sur les PAGES du site, les bandeaux « Seulement dans Yop2D Next (bientôt disponible) »
-(29 nœuds, NOTICE_NEXT) et « Pour Yop2D Next » (fiches « Comment faire », pages de questions) disent encore que Next va sortir.
+FAIT le 25/12/2026 : sur les pages du site, plus aucun texte n'annonce la sortie de Next : NOTICE_NEXT (nœuds, 10 langues) et FICHE_NEXT (fiches « Comment faire », pages de questions,
+page de recherche) disent « ancienne version de test remplacée par YopD » (hors fr / en PAS RELU). Les fiches restent : l'idée est la même dans Yop2D.
 
 STATISTIQUES DE YOPD (24/12/2026, avant la mise au téléchargement de YopD sur GitHub) : `confidentialite.html` a une section « YopD » (fr `#yopd`, en `#yopd-en`)
 qui liste ses signaux. AVIS DONNÉ à l'utilisateur (pas de refus) : YopD reste dans le MÊME projet PostHog que Yop2D (on le trie avec le filtre `app = YopD`). Ajouts faits dans YopD
