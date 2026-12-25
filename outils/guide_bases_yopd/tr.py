@@ -19,6 +19,18 @@ BLOCS = [
   "[Bir nesneyi gizlemek ve göstermek](#cacher-montrer)",
   "[Ses çalmak](#jouer-son)",
   "[Bekleyip sonra bir şey yapmak](#attendre)",
+  "[Mermi atmak](#tirer)",
+  "[Mermiyle düşmanı yok etmek](#toucher-ennemi)",
+  "[Oyuncuyu kovalayan düşman](#poursuivre)",
+  "[Düşman çıkarmak](#apparaitre)",
+  "[Dokununca kaybolan nesne](#toucher-detruire)",
+  "[Kapı açan anahtar](#cle-porte)",
+  "[Düşünce başlangıca dönmek](#tomber)",
+  "[Kamera oyuncuyu takip eder](#camera-suit)",
+  "[Geri sayım](#temps)",
+  "[Rastgele sayı](#hasard)",
+  "[Müzik koymak](#musique)",
+  "[Oyun kapanınca skoru saklamak](#garder-partie)",
  ]),
 
  ('h2', "Bir nesneyi düğmeyle hareket ettirmek", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}**: seç: **player**.",
  ]),
  ('tip', "Beklerken oyunun geri kalanı devam eder."),
+
+ ('h2', "Mermi atmak", 'tirer'),
+ ('p', "**btn1** düğmesine her dokunuşta **player** önüne bir mermi atar."),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} → {N:Tirer}"),
+ ('ul', [
+  "**Önce**: ekranın dışına bir **bullet** nesnesi koy. Bu modeldir: her atış onun bir kopyasını yapar.",
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Tirer}**: seç: **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "**{N:Tirer}** düğümünde önce ateş edeni, sonra mermiyi seç. Mermi ekrandan çıkınca kendiliğinden kaybolur."),
+
+ ('h2', "Mermiyle düşmanı yok etmek", 'toucher-ennemi'),
+ ('p', "Mermi bir düşmana değince düşman kaybolur."),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} → {N:Détruire}"),
+ ('ul', [
+  "**Önce**: her düşmanın **{N:Tag}** kutusuna **enemy** yaz.",
+  "**{N:Quand touche un tag}**: seç: **bullet**, **{N:Tous ses pareils}**, **{N:Tag}** = **enemy**.",
+  "**{N:Détruire}**: seç: **{N:L'objet concerné}**. Bu, az önce vurulan düşmandır.",
+ ]),
+ ('tip', "Bu kart “Mermi atmak” ile birlikte kullanılır. Puan kazanmak için sona **{N:Ajouter à variable}** düğümünü bağla."),
+
+ ('h2', "Oyuncuyu kovalayan düşman", 'poursuivre'),
+ ('p', "Oyun başlar başlamaz düşman **player** nesnesine doğru gider ve onu her yerde takip eder."),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} → {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}**: seç: **enemy**, **player**, 2 m/s.",
+ ]),
+ ('tip', "Önce kovalayanı, sonra kovalananı seç. Oyuncunun şansı olsun diye düşmanı ondan yavaş yap."),
+
+ ('h2', "Düşman çıkarmak", 'apparaitre'),
+ ('p', "Her 2 saniyede bir, ekranın üstünden yeni bir düşman düşer, her seferinde başka bir yerden."),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} → {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**Önce**: ekranın dışına, [davranışı](guide:comportement) **{N:Tombe (gravité)}** olan bir **enemy** nesnesi koy. Bu modeldir.",
+  "**{N:Toutes les}**: 2 s.",
+  "**{N:Créer une copie à}**: seç: **enemy**, **{N:Y}** = 5.",
+  "**{N:Nombre au hasard}**: **{N:De}** = -6, **{N:À}** = 6. Yeşil baklavasını **{N:X}** kutusuna bağla.",
+ ]),
+ ('tip', "Yeşil düğüm her seferinde farklı bir sayı verir. Düşmanlar hep aynı yerden gelsin istersen onu kaldır ve **{N:X}** kutusuna bir sayı yaz."),
+
+ ('h2', "Dokununca kaybolan nesne", 'toucher-detruire'),
+ ('p', "Balona dokunursun: balon kaybolur ve 1 puan kazanırsın."),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} → {N:Détruire} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **balloon**.",
+  "**{N:Détruire}**: seç: **balloon**.",
+  "**{N:Ajouter à variable}**: seç: **score**, **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "Bir nesneye düğme gibi dokunulabilir: üstüne düğme koymak gerekmez."),
+
+ ('h2', "Kapı açan anahtar", 'cle-porte'),
+ ('p', "**player** anahtara dokununca anahtar ve kapı kaybolur. Yol açık!"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} → {N:Détruire} → {N:Détruire}"),
+ ('ul', [
+  "**Önce**: kapının davranışı **{N:Solide (ne bouge pas)}** olmalı: yolu kapatır.",
+  "**{N:Quand se touchent}**: seç: **player**, **key**.",
+  "**{N:Détruire}**: seç: **key**.",
+  "**{N:Détruire}**: seç: **door**.",
+ ]),
+ ('tip', "Kapı sesi için sona **{N:Jouer un son}** düğümünü bağla."),
+
+ ('h2', "Düşünce başlangıca dönmek", 'tomber'),
+ ('p', "**player** bir çukura düşerse başta bulunduğu yere döner."),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}**: seç: **player**.",
+  "**{N:Remettre au départ}**: seç: **player**.",
+ ]),
+ ('tip', "Bir can da kaybetsin istersen sona **{N:Ajouter à variable}** düğümünü bağla, **lives** ve -1 ile."),
+
+ ('h2', "Kamera oyuncuyu takip eder", 'camera-suit'),
+ ('p', "Görüntü **player** ile birlikte hareket eder: bölümün ekrandan çok daha büyük olabilir."),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} → {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}**: seç: **player**.",
+ ]),
+ ('tip', "Sahneye dekor koy. Boş bir arka planda kameranın hareket ettiği görülmez."),
+
+ ('h2', "Geri sayım", 'temps'),
+ ('p', "Süre her saniye 1 azalır ve 0'da durur."),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} → {N:Si variable} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Önce**: 30'dan başlayan bir **time** değişkeni oluştur ve içine `Time: {time}` yazdığın bir **{N:Texte}** nesnesi koy.",
+  "**{N:Toutes les}**: 1 s.",
+  "**{N:Si variable}**: seç: **time**, **{N:est plus grande que}**, 0.",
+  "**{N:Ajouter à variable}**: seç: **time**, **{N:Combien en plus}** = -1.",
+ ]),
+ ('tip', "Süre bitince bir şey yapmak için [Skor 10 olunca bir şey yapmak](#score-10) kartını **time** ve 0 ile kullan. Son düğümü **{N:oui}** çıkışına bağladığından emin ol."),
+
+ ('h2', "Rastgele sayı", 'hasard'),
+ ('p', "**btn1** düğmesine her dokunuş, zar gibi 1 ile 6 arasında bir sayı çeker."),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} → {N:Tirer au hasard}"),
+ ('ul', [
+  "**Önce**: bir **number** değişkeni oluştur ve içine `{number}` yazdığın bir **{N:Texte}** nesnesi koy.",
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Tirer au hasard}**: seç: **number**, **{N:De}** = 1, **{N:À}** = 6.",
+ ]),
+ ('tip', "İkide bir şans için 1 ile 2 arasında bir sayı çek."),
+
+ ('h2', "Müzik koymak", 'musique'),
+ ('p', "Müzik oyunla birlikte başlar ve sürekli tekrar eder."),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} → {N:Jouer une musique}"),
+ ('ul', [
+  "**Önce**: projenin **{N:Assets}** bölümüne bir müzik ekle ya da [Müzik aracıyla](guide:musique) kendin yap.",
+  "**{N:Jouer une musique}**: seç: **game**.",
+ ]),
+ ('tip', "Sahne değişince müzik devam eder. Durdurmak için: **{N:Arrêter la musique}**."),
+
+ ('h2', "Oyun kapanınca skoru saklamak", 'garder-partie'),
+ ('p', "Skor her değiştiğinde saklanır ve oyun yeniden açılınca geri gelir."),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} → {N:Garder la partie} · {N:Au démarrage} → {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}**: seç: **score**.",
+ ]),
+ ('tip', "Yalnızca skor değil, oyunun bütün değişkenleri saklanır. Sıfırdan başlamak için: **{N:Effacer la partie gardée}**."),
 ]

@@ -19,6 +19,18 @@ BLOCS = [
   "[Cacher et montrer un objet](#cacher-montrer)",
   "[Jouer un son](#jouer-son)",
   "[Attendre, puis agir](#attendre)",
+  "[Tirer une balle](#tirer)",
+  "[Détruire un ennemi avec une balle](#toucher-ennemi)",
+  "[Un ennemi qui poursuit le joueur](#poursuivre)",
+  "[Faire apparaître des ennemis](#apparaitre)",
+  "[Toucher un objet pour le faire disparaître](#toucher-detruire)",
+  "[Une clé qui ouvre une porte](#cle-porte)",
+  "[Revenir au départ quand on tombe](#tomber)",
+  "[La caméra suit le joueur](#camera-suit)",
+  "[Un compte à rebours](#temps)",
+  "[Un nombre au hasard](#hasard)",
+  "[Mettre une musique](#musique)",
+  "[Garder le score quand on ferme le jeu](#garder-partie)",
  ]),
 
  ('h2', "Déplacer un objet avec un bouton", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}** : choisis **player**.",
  ]),
  ('tip', "Pendant l'attente, le reste du jeu continue."),
+
+ ('h2', "Tirer une balle", 'tirer'),
+ ('p', "À chaque appui sur **btn1**, **player** tire une balle devant lui."),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} → {N:Tirer}"),
+ ('ul', [
+  "**Avant** : pose un objet **balle** hors de l'écran. C'est le modèle : chaque tir en fait une copie.",
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Tirer}** : choisis **player**, **balle**, 8 m/s.",
+ ]),
+ ('tip', "Dans **{N:Tirer}**, on choisit d'abord celui qui tire, puis la balle. La balle disparaît toute seule quand elle sort de l'écran."),
+
+ ('h2', "Détruire un ennemi avec une balle", 'toucher-ennemi'),
+ ('p', "Quand une balle touche un ennemi, l'ennemi disparaît."),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} → {N:Détruire}"),
+ ('ul', [
+  "**Avant** : écris **ennemi** dans la case **{N:Tag}** de chaque ennemi.",
+  "**{N:Quand touche un tag}** : choisis **balle**, **{N:Tous ses pareils}**, **{N:Tag}** = **ennemi**.",
+  "**{N:Détruire}** : choisis **{N:L'objet concerné}**. C'est l'ennemi qui vient d'être touché.",
+ ]),
+ ('tip', "Cette fiche va avec « Tirer une balle ». Pour gagner des points, relie **{N:Ajouter à variable}** à la suite."),
+
+ ('h2', "Un ennemi qui poursuit le joueur", 'poursuivre'),
+ ('p', "Dès le début du jeu, l'ennemi va vers **player** et le suit partout."),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} → {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}** : choisis **ennemi**, **player**, 2 m/s.",
+ ]),
+ ('tip', "On choisit d'abord celui qui poursuit, puis celui qu'il poursuit. Pour laisser une chance au joueur, garde l'ennemi plus lent que lui."),
+
+ ('h2', "Faire apparaître des ennemis", 'apparaitre'),
+ ('p', "Toutes les 2 secondes, un nouvel ennemi tombe du haut de l'écran, jamais au même endroit."),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} → {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**Avant** : pose un objet **ennemi** hors de l'écran, avec le [comportement](guide:comportement) **{N:Tombe (gravité)}**. C'est le modèle.",
+  "**{N:Toutes les}** : 2 s.",
+  "**{N:Créer une copie à}** : choisis **ennemi**, **{N:Y}** = 5.",
+  "**{N:Nombre au hasard}** : **{N:De}** = -6, **{N:À}** = 6. Relie son losange vert à la case **{N:X}**.",
+ ]),
+ ('tip', "Le nœud vert donne un nombre différent à chaque fois. Pour que les ennemis arrivent toujours au même endroit, enlève-le et écris un nombre dans **{N:X}**."),
+
+ ('h2', "Toucher un objet pour le faire disparaître", 'toucher-detruire'),
+ ('p', "On touche le ballon : il disparaît et on gagne 1 point."),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} → {N:Détruire} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **ballon**.",
+  "**{N:Détruire}** : choisis **ballon**.",
+  "**{N:Ajouter à variable}** : choisis **score**, **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "Un objet se touche comme un bouton : pas besoin de poser un bouton dessus."),
+
+ ('h2', "Une clé qui ouvre une porte", 'cle-porte'),
+ ('p', "Quand **player** touche la clé, la clé et la porte disparaissent. Le passage est libre !"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} → {N:Détruire} → {N:Détruire}"),
+ ('ul', [
+  "**Avant** : le comportement de la porte est **{N:Solide (ne bouge pas)}** : elle bloque le passage.",
+  "**{N:Quand se touchent}** : choisis **player**, **cle**.",
+  "**{N:Détruire}** : choisis **cle**.",
+  "**{N:Détruire}** : choisis **porte**.",
+ ]),
+ ('tip', "Pour un bruit de porte, relie **{N:Jouer un son}** à la suite."),
+
+ ('h2', "Revenir au départ quand on tombe", 'tomber'),
+ ('p', "Si **player** tombe dans un trou, il revient à l'endroit où il était au début."),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}** : choisis **player**.",
+  "**{N:Remettre au départ}** : choisis **player**.",
+ ]),
+ ('tip', "Pour perdre aussi une vie, relie **{N:Ajouter à variable}** à la suite, avec **vies** et -1."),
+
+ ('h2', "La caméra suit le joueur", 'camera-suit'),
+ ('p', "La vue se déplace avec **player** : ton niveau peut être bien plus grand que l'écran."),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} → {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}** : choisis **player**.",
+ ]),
+ ('tip', "Pose un décor dans la scène. Sur un fond vide, on ne voit pas que la caméra bouge."),
+
+ ('h2', "Un compte à rebours", 'temps'),
+ ('p', "Le temps descend de 1 chaque seconde et s'arrête à 0."),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} → {N:Si variable} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Avant** : crée une variable **temps** qui part de 30, et pose un objet **{N:Texte}** où tu écris `Temps : {temps}`.",
+  "**{N:Toutes les}** : 1 s.",
+  "**{N:Si variable}** : choisis **temps**, **{N:est plus grande que}**, 0.",
+  "**{N:Ajouter à variable}** : choisis **temps**, **{N:Combien en plus}** = -1.",
+ ]),
+ ('tip', "Pour agir quand le temps est fini, prends la fiche [Faire quelque chose quand le score vaut 10](#score-10), avec **temps** et 0. Relie bien le dernier nœud à la sortie **{N:oui}**."),
+
+ ('h2', "Un nombre au hasard", 'hasard'),
+ ('p', "Chaque appui sur **btn1** tire un nombre de 1 à 6, comme un dé."),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} → {N:Tirer au hasard}"),
+ ('ul', [
+  "**Avant** : crée une variable **nombre**, et pose un objet **{N:Texte}** où tu écris `{nombre}`.",
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Tirer au hasard}** : choisis **nombre**, **{N:De}** = 1, **{N:À}** = 6.",
+ ]),
+ ('tip', "Pour une chance sur deux, tire un nombre de 1 à 2."),
+
+ ('h2', "Mettre une musique", 'musique'),
+ ('p', "La musique commence avec le jeu et tourne en boucle."),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} → {N:Jouer une musique}"),
+ ('ul', [
+  "**Avant** : ajoute une musique dans les **{N:Assets}** de ton projet, ou crée-la avec l'[outil Musique](guide:musique).",
+  "**{N:Jouer une musique}** : choisis **jeu**.",
+ ]),
+ ('tip', "La musique continue quand on change de scène. Pour la couper : **{N:Arrêter la musique}**."),
+
+ ('h2', "Garder le score quand on ferme le jeu", 'garder-partie'),
+ ('p', "Le score est gardé à chaque changement, et il revient quand on relance le jeu."),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} → {N:Garder la partie} · {N:Au démarrage} → {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}** : choisis **score**.",
+ ]),
+ ('tip', "Toutes les variables du jeu sont gardées, pas seulement le score. Pour repartir de zéro : **{N:Effacer la partie gardée}**."),
 ]

@@ -19,6 +19,18 @@ BLOCS = [
   "[Menyembunyikan dan menampilkan objek](#cacher-montrer)",
   "[Memutar suara](#jouer-son)",
   "[Menunggu, lalu bertindak](#attendre)",
+  "[Menembakkan peluru](#tirer)",
+  "[Menghancurkan musuh dengan peluru](#toucher-ennemi)",
+  "[Musuh yang mengejar pemain](#poursuivre)",
+  "[Memunculkan musuh](#apparaitre)",
+  "[Menyentuh objek agar hilang](#toucher-detruire)",
+  "[Kunci yang membuka pintu](#cle-porte)",
+  "[Kembali ke awal saat jatuh](#tomber)",
+  "[Kamera mengikuti pemain](#camera-suit)",
+  "[Hitung mundur](#temps)",
+  "[Angka acak](#hasard)",
+  "[Memasang musik](#musique)",
+  "[Menyimpan skor saat permainan ditutup](#garder-partie)",
  ]),
 
  ('h2', "Menggerakkan objek dengan tombol", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}**: pilih **player**.",
  ]),
  ('tip', "Selama menunggu, bagian lain permainan tetap berjalan."),
+
+ ('h2', "Menembakkan peluru", 'tirer'),
+ ('p', "Setiap **btn1** disentuh, **player** menembakkan peluru ke depan."),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} → {N:Tirer}"),
+ ('ul', [
+  "**Sebelumnya**: letakkan objek **bullet** di luar layar. Ini modelnya: setiap tembakan membuat salinannya.",
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Tirer}**: pilih **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "Di **{N:Tirer}**, pilih dulu siapa yang menembak, lalu pelurunya. Peluru hilang sendiri saat keluar dari layar."),
+
+ ('h2', "Menghancurkan musuh dengan peluru", 'toucher-ennemi'),
+ ('p', "Saat peluru menyentuh musuh, musuh itu hilang."),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} → {N:Détruire}"),
+ ('ul', [
+  "**Sebelumnya**: tulis **enemy** di kotak **{N:Tag}** setiap musuh.",
+  "**{N:Quand touche un tag}**: pilih **bullet**, **{N:Tous ses pareils}**, **{N:Tag}** = **enemy**.",
+  "**{N:Détruire}**: pilih **{N:L'objet concerné}**. Itu musuh yang baru saja terkena.",
+ ]),
+ ('tip', "Kartu ini melengkapi “Menembakkan peluru”. Untuk mendapat poin, sambungkan **{N:Ajouter à variable}** di akhir."),
+
+ ('h2', "Musuh yang mengejar pemain", 'poursuivre'),
+ ('p', "Sejak permainan dimulai, musuh bergerak ke arah **player** dan mengikutinya ke mana pun."),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} → {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}**: pilih **enemy**, **player**, 2 m/s.",
+ ]),
+ ('tip', "Pilih dulu siapa yang mengejar, lalu siapa yang dikejar. Agar pemain punya peluang, buat musuh lebih lambat darinya."),
+
+ ('h2', "Memunculkan musuh", 'apparaitre'),
+ ('p', "Setiap 2 detik, musuh baru jatuh dari atas layar, di tempat yang selalu berbeda."),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} → {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**Sebelumnya**: letakkan objek **enemy** di luar layar, dengan [perilaku](guide:comportement) **{N:Tombe (gravité)}**. Ini modelnya.",
+  "**{N:Toutes les}**: 2 s.",
+  "**{N:Créer une copie à}**: pilih **enemy**, **{N:Y}** = 5.",
+  "**{N:Nombre au hasard}**: **{N:De}** = -6, **{N:À}** = 6. Sambungkan belah ketupat hijaunya ke kotak **{N:X}**.",
+ ]),
+ ('tip', "Node hijau memberi angka yang berbeda setiap kali. Agar musuh selalu datang di tempat yang sama, lepaskan node itu dan tulis angka di **{N:X}**."),
+
+ ('h2', "Menyentuh objek agar hilang", 'toucher-detruire'),
+ ('p', "Sentuh balonnya: balon hilang dan kamu mendapat 1 poin."),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} → {N:Détruire} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **balloon**.",
+  "**{N:Détruire}**: pilih **balloon**.",
+  "**{N:Ajouter à variable}**: pilih **score**, **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "Objek bisa disentuh seperti tombol: tidak perlu menaruh tombol di atasnya."),
+
+ ('h2', "Kunci yang membuka pintu", 'cle-porte'),
+ ('p', "Saat **player** menyentuh kunci, kunci dan pintu hilang. Jalannya terbuka!"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} → {N:Détruire} → {N:Détruire}"),
+ ('ul', [
+  "**Sebelumnya**: perilaku pintu adalah **{N:Solide (ne bouge pas)}**: pintu menghalangi jalan.",
+  "**{N:Quand se touchent}**: pilih **player**, **key**.",
+  "**{N:Détruire}**: pilih **key**.",
+  "**{N:Détruire}**: pilih **door**.",
+ ]),
+ ('tip', "Untuk suara pintu, sambungkan **{N:Jouer un son}** di akhir."),
+
+ ('h2', "Kembali ke awal saat jatuh", 'tomber'),
+ ('p', "Jika **player** jatuh ke lubang, ia kembali ke tempatnya semula."),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}**: pilih **player**.",
+  "**{N:Remettre au départ}**: pilih **player**.",
+ ]),
+ ('tip', "Agar juga kehilangan nyawa, sambungkan **{N:Ajouter à variable}** di akhir, dengan **lives** dan -1."),
+
+ ('h2', "Kamera mengikuti pemain", 'camera-suit'),
+ ('p', "Tampilan bergerak bersama **player**: levelmu bisa jauh lebih besar dari layar."),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} → {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}**: pilih **player**.",
+ ]),
+ ('tip', "Pasang dekorasi di dalam adegan. Pada latar kosong, gerakan kamera tidak terlihat."),
+
+ ('h2', "Hitung mundur", 'temps'),
+ ('p', "Waktu berkurang 1 setiap detik dan berhenti di 0."),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} → {N:Si variable} → {N:Ajouter à variable}"),
+ ('ul', [
+  "**Sebelumnya**: buat variabel **time** yang mulai dari 30, dan pasang objek **{N:Texte}** yang berisi `Time: {time}`.",
+  "**{N:Toutes les}**: 1 s.",
+  "**{N:Si variable}**: pilih **time**, **{N:est plus grande que}**, 0.",
+  "**{N:Ajouter à variable}**: pilih **time**, **{N:Combien en plus}** = -1.",
+ ]),
+ ('tip', "Untuk melakukan sesuatu saat waktu habis, pakai kartu [Melakukan sesuatu saat skor 10](#score-10), dengan **time** dan 0. Pastikan node terakhir tersambung ke keluaran **{N:oui}**."),
+
+ ('h2', "Angka acak", 'hasard'),
+ ('p', "Setiap sentuhan pada **btn1** mengundi angka dari 1 sampai 6, seperti dadu."),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} → {N:Tirer au hasard}"),
+ ('ul', [
+  "**Sebelumnya**: buat variabel **number**, dan pasang objek **{N:Texte}** yang berisi `{number}`.",
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Tirer au hasard}**: pilih **number**, **{N:De}** = 1, **{N:À}** = 6.",
+ ]),
+ ('tip', "Untuk peluang satu banding dua, undi angka dari 1 sampai 2."),
+
+ ('h2', "Memasang musik", 'musique'),
+ ('p', "Musik mulai bersama permainan dan berulang terus."),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} → {N:Jouer une musique}"),
+ ('ul', [
+  "**Sebelumnya**: tambahkan musik ke **{N:Assets}** proyekmu, atau buat sendiri dengan [alat Musik](guide:musique).",
+  "**{N:Jouer une musique}**: pilih **game**.",
+ ]),
+ ('tip', "Musik tetap berjalan saat berganti adegan. Untuk menghentikannya: **{N:Arrêter la musique}**."),
+
+ ('h2', "Menyimpan skor saat permainan ditutup", 'garder-partie'),
+ ('p', "Skor disimpan setiap kali berubah, dan kembali saat permainan dibuka lagi."),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} → {N:Garder la partie} · {N:Au démarrage} → {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}**: pilih **score**.",
+ ]),
+ ('tip', "Semua variabel permainan disimpan, bukan hanya skor. Untuk mulai dari nol: **{N:Effacer la partie gardée}**."),
 ]

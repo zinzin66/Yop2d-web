@@ -62,7 +62,7 @@ I('aller-doigt', 'perso', '👣', {
 I('tomber', 'perso', '🕳️', {
     'fr': ("Quand le héros tombe dans le vide", "tomber vide trou chute recommencer départ mourir checkpoint réapparaître respawn"),
     'en': ("When the hero falls into the void", "fall falling void hole pit restart start die checkpoint respawn")},
-  noeuds=['Tombe dans le vide'], aussi=['Remettre au départ', 'Recommencer la scène', 'Enlever de la vie'])
+  noeuds=['Tombe dans le vide'], guides=['bases#tomber'], aussi=['Remettre au départ', 'Recommencer la scène', 'Enlever de la vie'])
 I('retourner', 'perso', '↔️', {
     'fr': ("Retourner un personnage à gauche ou à droite", "retourner miroir gauche droite regarder sens inverser flip"),
     'en': ("Flip a character left or right", "flip mirror left right face direction reverse")}, noeuds=['Miroir'])
@@ -71,7 +71,7 @@ I('retourner', 'perso', '↔️', {
 I('tirer', 'ennemis', '🔫', {
     'fr': ("Tirer des balles", "tirer tir balle projectile pistolet arme laser canon missile obus viser shooter shoot vaisseau"),
     'en': ("Shoot bullets", "shoot shooting bullet projectile gun weapon laser cannon missile aim shooter fire spaceship")},
-  noeuds=['Tirer', 'Lancer devant soi'], aussi=['Détruire après', 'Pas plus souvent que', 'Quand touche un tag'], projets=['pluie_asteroides', 'tourelle'])
+  noeuds=['Tirer', 'Lancer devant soi'], guides=['bases#tirer', 'bases#toucher-ennemi'], aussi=['Détruire après', 'Pas plus souvent que', 'Quand touche un tag'], projets=['pluie_asteroides', 'tourelle'])
 I('viser', 'ennemis', '🎯', {
     'fr': ("Viser ou tourner vers quelque chose", "viser orienter tourner vers regarder direction angle pointer cible tourelle suivre"),
     'en': ("Aim or turn towards something", "aim turn rotate towards look at direction angle point target turret")},
@@ -79,7 +79,7 @@ I('viser', 'ennemis', '🎯', {
 I('poursuivre', 'ennemis', '🐕', {
     'fr': ("Un ennemi qui poursuit le héros (ou qui fuit)", "poursuivre suivre chasser attraper ennemi monstre fuir s'enfuir intelligence ia"),
     'en': ("An enemy that chases the hero (or runs away)", "chase follow hunt catch enemy monster flee escape run away ai")},
-  noeuds=['Poursuivre', 'Fuir', "S'approcher par les cases"], aussi=['Si plus près que', 'Distance entre'], guides=['comportement#patrouille'], projets=['chat_souris'])
+  noeuds=['Poursuivre', 'Fuir', "S'approcher par les cases"], aussi=['Si plus près que', 'Distance entre'], guides=['bases#poursuivre', 'comportement#patrouille'], projets=['chat_souris'])
 I('ronde', 'ennemis', '💂', {
     'fr': ("Un garde ou un ennemi qui fait sa ronde", "patrouille ronde garde aller-retour va-et-vient parcours chemin route suivre ennemi trajet"),
     'en': ("A guard or enemy on patrol", "patrol guard back and forth route path follow enemy waypoint")},
@@ -96,7 +96,7 @@ I('vie', 'ennemis', '❤️', {
 I('vagues', 'ennemis', '🌊', {
     'fr': ("Faire apparaître des ennemis ou des objets", "apparaître apparition vague spawn générer créer copie cloner dupliquer ennemis pluie infini"),
     'en': ("Spawn enemies or objects", "spawn spawner appear wave generate create copy clone duplicate enemies rain endless")},
-  noeuds=['Créer une copie à', 'Faire apparaître'], aussi=['Toutes les', 'Nombre au hasard', 'Détruire après'], projets=['cueille_fleurs', 'tour_garde'])
+  noeuds=['Créer une copie à', 'Faire apparaître'], guides=['bases#apparaitre'], aussi=['Toutes les', 'Nombre au hasard', 'Détruire après'], projets=['cueille_fleurs', 'tour_garde'])
 I('defense', 'ennemis', '🏰', {
     'fr': ("Défendre une tour (tower defense)", "tower defense tour défense défendre village vagues"),
     'en': ("Tower defense", "tower defense defend turret village waves")},
@@ -115,7 +115,7 @@ I('toucher', 'objets', '💥', {
 I('detruire', 'objets', '🗑️', {
     'fr': ("Faire disparaître un objet", "détruire supprimer disparaître enlever effacer cacher montrer invisible apparaître"),
     'en': ("Make an object disappear", "destroy delete remove disappear erase hide show invisible appear")},
-  noeuds=['Détruire', 'Détruire après', 'Détruire par tag', 'Cacher'], guides=['bases#cacher-montrer', 'bases#attendre'], aussi=['Montrer', 'Fondu'])
+  noeuds=['Détruire', 'Détruire après', 'Détruire par tag', 'Cacher'], guides=['bases#toucher-detruire', 'bases#cacher-montrer', 'bases#attendre'], aussi=['Montrer', 'Fondu'])
 I('mouvement', 'objets', '🎈', {
     'fr': ("Faire bouger, tourner ou flotter un objet", "bouger tourner rotation flotter glisser avancer déplacer balancer mouvement aller-retour va-et-vient"),
     'en': ("Make an object move, spin or float", "move spin rotate rotation float glide slide swing motion back and forth")},
@@ -158,7 +158,7 @@ I('reglages_scene', 'effets', '🎛️', {
 I('cle-porte', 'objets', '🔑', {
     'fr': ("Une clé qui ouvre une porte", "clé porte ouvrir fermée verrou coffre serrure passer cadenas code"),
     'en': ("A key that opens a door", "key door open locked lock chest unlock pass padlock code")},
-  aussi=['Quand touche un tag', 'Modifier variable', 'Si variable', 'Aller à la scène en fondu'], projets=['cle_tresor', 'novel_pompon'])
+  aussi=['Quand touche un tag', 'Modifier variable', 'Si variable', 'Aller à la scène en fondu'], guides=['bases#cle-porte'], projets=['cle_tresor', 'novel_pompon'])
 I('pousser', 'objets', '📦', {
     'fr': ("Pousser des caisses", "pousser caisse caisses sokoban bloc déplacer tonneau"),
     'en': ("Push crates", "push crate crates box boxes sokoban block barrel")},
@@ -177,7 +177,7 @@ I('score', 'partie', '🔢', {
 I('chrono', 'partie', '⏱️', {
     'fr': ("Un chronomètre ou un compte à rebours", "chrono chronomètre temps compte à rebours minuteur minuterie secondes limité timer durée"),
     'en': ("A timer or a countdown", "timer time countdown stopwatch clock seconds limited duration")},
-  noeuds=['Compte à rebours', 'Temps restant', 'Fin du compte à rebours', 'Temps de jeu'], aussi=['Arrêter le compte à rebours'], projets=['cueille_fleurs'])
+  noeuds=['Compte à rebours', 'Temps restant', 'Fin du compte à rebours', 'Temps de jeu'], guides=['bases#temps'], aussi=['Arrêter le compte à rebours'], projets=['cueille_fleurs'])
 I('gagner', 'partie', '🏁', {
     'fr': ("Gagner, perdre et recommencer", "gagner perdre victoire défaite fin game over gameover recommencer rejouer partie niveau réussi"),
     'en': ("Win, lose and restart", "win lose victory defeat end game over gameover restart replay retry level complete")},
@@ -185,7 +185,7 @@ I('gagner', 'partie', '🏁', {
 I('sauvegarde', 'partie', '💾', {
     'fr': ("Garder la partie ou le record", "sauvegarder sauvegarde garder enregistrer partie progression record meilleur score reprendre continuer"),
     'en': ("Save the game or the best score", "save saving saved load progress record best high score highscore resume continue")},
-  noeuds=['Garder la partie', 'Reprendre la partie', 'Partie dans un emplacement'], aussi=['Si partie gardée', 'Effacer la partie gardée'],
+  noeuds=['Garder la partie', 'Reprendre la partie', 'Partie dans un emplacement'], guides=['bases#garder-partie'], aussi=['Si partie gardée', 'Effacer la partie gardée'],
   projets=['color', 'sac_aventurier'])
 I('succes', 'partie', '🏅', {
     'fr': ("Débloquer des succès", "succès trophée médaille badge récompense débloquer achievement"),
@@ -310,7 +310,7 @@ I('flou', 'effets', '👕', {
 I('camera-suit', 'camera', '🎥', {
     'fr': ("Une caméra qui suit le héros", "caméra suivre suit héros niveau grand limites bords douceur"),
     'en': ("A camera that follows the hero", "camera follow follows hero big level limits edges smooth")},
-  noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['scene#camera', 'camera-3d', 'scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
+  noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['bases#camera-suit', 'scene#camera', 'camera-3d', 'scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
 I('zoom', 'camera', '🔎', {
     'fr': ("Zoomer, déplacer la caméra", "zoom zoomer dézoomer agrandir rapprocher éloigner caméra placer regarder"),
     'en': ("Zoom, move the camera", "zoom in out closer further camera place pan look")},
@@ -335,7 +335,7 @@ I('son', 'sons', '🔊', {
 I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},
-  noeuds=['Jouer une musique', 'Volume général'], guides=['scene#physique'], projets=['color'])
+  noeuds=['Jouer une musique', 'Volume général'], guides=['bases#musique', 'scene#physique'], projets=['color'])
 I('creer_musique', 'sons', '🎹', {
     'fr': ("Créer ma propre musique", "créer composer inventer musique mélodie instrument piano guitare violon batterie notes accords rythme outil"),
     'en': ("Make my own music", "create compose invent music melody instrument piano guitar violin drums notes chords rhythm tool")},
@@ -432,7 +432,7 @@ I('fluide-3d', '3d', '🐢', {
 I('hasard', 'logique', '🎲', {
     'fr': ("Mettre du hasard", "hasard aléatoire random dé tirer au sort chance probabilité surprise"),
     'en': ("Add randomness", "random randomness dice chance luck probability surprise")},
-  noeuds=['Nombre au hasard', 'Tirer au hasard', 'Une chance sur 100', 'Choisir au hasard par tag'], projets=['pluie_asteroides'])
+  noeuds=['Nombre au hasard', 'Tirer au hasard', 'Une chance sur 100', 'Choisir au hasard par tag'], guides=['bases#hasard'], projets=['pluie_asteroides'])
 I('variable', 'logique', '📦', {
     'fr': ("Retenir une valeur (variable)", "variable valeur retenir mémoire nombre stocker chaque objet"),
     'en': ("Remember a value (variable)", "variable value remember memory number store each object")},

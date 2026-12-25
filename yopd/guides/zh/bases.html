@@ -122,7 +122,7 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis"><strong>btn1</strong>、<strong>player</strong>、<strong>coin</strong> 等名称只是示例：请使用你自己对象的名称。</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">用按钮移动对象</a></li><li><a href="#tenir">按住时一直移动</a></li><li><a href="#sauter">用按钮跳跃</a></li><li><a href="#afficher-score">显示分数</a></li><li><a href="#ramasser">捡金币</a></li><li><a href="#perdre-vie">失去一条命</a></li><li><a href="#recommencer">没有生命时重新开始</a></li><li><a href="#score-10">分数到 10 时做某件事</a></li><li><a href="#changer-scene">切换场景</a></li><li><a href="#cacher-montrer">隐藏和显示对象</a></li><li><a href="#jouer-son">播放声音</a></li><li><a href="#attendre">等待，然后行动</a></li></ul></div>
+<div class="method"><ul><li><a href="#deplacer-bouton">用按钮移动对象</a></li><li><a href="#tenir">按住时一直移动</a></li><li><a href="#sauter">用按钮跳跃</a></li><li><a href="#afficher-score">显示分数</a></li><li><a href="#ramasser">捡金币</a></li><li><a href="#perdre-vie">失去一条命</a></li><li><a href="#recommencer">没有生命时重新开始</a></li><li><a href="#score-10">分数到 10 时做某件事</a></li><li><a href="#changer-scene">切换场景</a></li><li><a href="#cacher-montrer">隐藏和显示对象</a></li><li><a href="#jouer-son">播放声音</a></li><li><a href="#attendre">等待，然后行动</a></li><li><a href="#tirer">发射子弹</a></li><li><a href="#toucher-ennemi">用子弹消灭敌人</a></li><li><a href="#poursuivre">追赶玩家的敌人</a></li><li><a href="#apparaitre">让敌人不断出现</a></li><li><a href="#toucher-detruire">点击物体让它消失</a></li><li><a href="#cle-porte">用钥匙开门</a></li><li><a href="#tomber">掉下去就回到起点</a></li><li><a href="#camera-suit">摄像机跟随玩家</a></li><li><a href="#temps">倒计时</a></li><li><a href="#hasard">随机数字</a></li><li><a href="#musique">播放背景音乐</a></li><li><a href="#garder-partie">关闭游戏后保留分数</a></li></ul></div>
 <h2 id="deplacer-bouton">用按钮移动对象</h2>
 <p>每次点按 <strong>btn1</strong>，<strong>player</strong> 就向右移动一米。</p>
 <figure class="capture"><img src="../img/bases/zh/deplacer_bouton.png" alt="点按对象时 → 移动距离" loading="lazy"><figcaption>点按对象时 → 移动距离</figcaption></figure>
@@ -183,6 +183,66 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/zh/attendre.png" alt="点按对象时 → 等待 → 隐藏" loading="lazy"><figcaption>点按对象时 → 等待 → 隐藏</figcaption></figure>
 <div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>等待</strong>：2 s。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li></ul></div>
 <p class="tip">💡 等待期间，游戏的其他部分继续运行。</p>
+<h2 id="tirer">发射子弹</h2>
+<p>每次点击 <strong>btn1</strong>，<strong>player</strong> 就向前方发射一颗子弹。</p>
+<figure class="capture"><img src="../img/bases/zh/tirer.png" alt="点按对象时 → 射击" loading="lazy"><figcaption>点按对象时 → 射击</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：把一个 <strong>bullet</strong> 对象放在屏幕外。它是模板：每次发射都会复制它。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>射击</strong>：选择 <strong>player</strong>，<strong>bullet</strong>，8 m/s。</li></ul></div>
+<p class="tip">💡 在 <strong>射击</strong> 里，先选择谁来发射，再选择子弹。子弹飞出屏幕后会自动消失。</p>
+<h2 id="toucher-ennemi">用子弹消灭敌人</h2>
+<p>子弹碰到敌人时，敌人消失。</p>
+<figure class="capture"><img src="../img/bases/zh/toucher_ennemi.png" alt="当碰到标签时 → 销毁" loading="lazy"><figcaption>当碰到标签时 → 销毁</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>bullet</strong>，<strong>所有同类对象</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被打中的敌人。</li></ul></div>
+<p class="tip">💡 这张卡片与“发射子弹”配合使用。想得分，就在最后连接 <strong>增加变量</strong>。</p>
+<h2 id="poursuivre">追赶玩家的敌人</h2>
+<p>游戏一开始，敌人就朝 <strong>player</strong> 走去，并一直跟着它。</p>
+<figure class="capture"><img src="../img/bases/zh/poursuivre.png" alt="启动时 → 追赶" loading="lazy"><figcaption>启动时 → 追赶</figcaption></figure>
+<div class="method"><ul><li><strong>追赶</strong>：选择 <strong>enemy</strong>，<strong>player</strong>，2 m/s。</li></ul></div>
+<p class="tip">💡 先选择谁来追，再选择追谁。为了给玩家机会，让敌人比玩家慢一些。</p>
+<h2 id="apparaitre">让敌人不断出现</h2>
+<p>每隔 2 秒，就有一个新敌人从屏幕上方落下，每次位置都不同。</p>
+<figure class="capture"><img src="../img/bases/zh/apparaitre.png" alt="每隔 → 创建副本到 · 随机数" loading="lazy"><figcaption>每隔 → 创建副本到 · 随机数</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：把一个 <strong>enemy</strong> 对象放在屏幕外，<a href="comportement.html">行为</a>设为 <strong>下落（重力）</strong>。它是模板。</li><li><strong>每隔</strong>：2 s。</li><li><strong>创建副本到</strong>：选择 <strong>enemy</strong>，<strong>Y</strong> = 5。</li><li><strong>随机数</strong>：<strong>从</strong> = -6，<strong>到</strong> = 6。把它的绿色菱形连接到 <strong>X</strong> 框。</li></ul></div>
+<p class="tip">💡 绿色节点每次给出不同的数字。如果想让敌人总在同一个位置出现，就去掉它，在 <strong>X</strong> 里写一个数字。</p>
+<h2 id="toucher-detruire">点击物体让它消失</h2>
+<p>点击气球：它消失，得 1 分。</p>
+<figure class="capture"><img src="../img/bases/zh/toucher_detruire.png" alt="点按对象时 → 销毁 → 增加变量" loading="lazy"><figcaption>点按对象时 → 销毁 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>balloon</strong>。</li><li><strong>销毁</strong>：选择 <strong>balloon</strong>。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
+<p class="tip">💡 物体可以像按钮一样点击：不用在上面放按钮。</p>
+<h2 id="cle-porte">用钥匙开门</h2>
+<p><strong>player</strong> 碰到钥匙时，钥匙和门都消失。可以通过了！</p>
+<figure class="capture"><img src="../img/bases/zh/cle_porte.png" alt="互相碰到时 → 销毁 → 销毁" loading="lazy"><figcaption>互相碰到时 → 销毁 → 销毁</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：门的行为是 <strong>固体（不会移动）</strong>：它挡住去路。</li><li><strong>互相碰到时</strong>：选择 <strong>player</strong>，<strong>key</strong>。</li><li><strong>销毁</strong>：选择 <strong>key</strong>。</li><li><strong>销毁</strong>：选择 <strong>door</strong>。</li></ul></div>
+<p class="tip">💡 想要开门声，就在最后连接 <strong>播放声音</strong>。</p>
+<h2 id="tomber">掉下去就回到起点</h2>
+<p>如果 <strong>player</strong> 掉进洞里，就会回到开始时的位置。</p>
+<figure class="capture"><img src="../img/bases/zh/tomber.png" alt="掉入虚空 → 回到起点" loading="lazy"><figcaption>掉入虚空 → 回到起点</figcaption></figure>
+<div class="method"><ul><li><strong>掉入虚空</strong>：选择 <strong>player</strong>。</li><li><strong>回到起点</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 想同时失去一条命，就在最后连接 <strong>增加变量</strong>，使用 <strong>lives</strong> 和 -1。</p>
+<h2 id="camera-suit">摄像机跟随玩家</h2>
+<p>画面随着 <strong>player</strong> 移动：你的关卡可以比屏幕大得多。</p>
+<figure class="capture"><img src="../img/bases/zh/camera_suit.png" alt="启动时 → 摄像机跟随" loading="lazy"><figcaption>启动时 → 摄像机跟随</figcaption></figure>
+<div class="method"><ul><li><strong>摄像机跟随</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 在场景里放一些布景。背景是空的，就看不出摄像机在移动。</p>
+<h2 id="temps">倒计时</h2>
+<p>时间每秒减 1，到 0 停止。</p>
+<figure class="capture"><img src="../img/bases/zh/temps.png" alt="每隔 → 如果变量 → 增加变量" loading="lazy"><figcaption>每隔 → 如果变量 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建一个从 30 开始的变量 <strong>time</strong>，再放一个 <strong>文本</strong> 对象，里面写 <code>Time: {time}</code>。</li><li><strong>每隔</strong>：1 s。</li><li><strong>如果变量</strong>：选择 <strong>time</strong>，<strong>大于</strong>，0。</li><li><strong>增加变量</strong>：选择 <strong>time</strong>，<strong>增加多少</strong> = -1。</li></ul></div>
+<p class="tip">💡 想在时间用完时做点什么，请用卡片<a href="#score-10">分数到 10 时做某件事</a>，换成 <strong>time</strong> 和 0。最后一个节点要连接到 <strong>是</strong> 出口。</p>
+<h2 id="hasard">随机数字</h2>
+<p>每次点击 <strong>btn1</strong>，就像掷骰子一样抽出 1 到 6 的数字。</p>
+<figure class="capture"><img src="../img/bases/zh/hasard.png" alt="点按对象时 → 随机抽取" loading="lazy"><figcaption>点按对象时 → 随机抽取</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建变量 <strong>number</strong>，再放一个 <strong>文本</strong> 对象，里面写 <code>{number}</code>。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>随机抽取</strong>：选择 <strong>number</strong>，<strong>从</strong> = 1，<strong>到</strong> = 6。</li></ul></div>
+<p class="tip">💡 想要二分之一的机会，就抽 1 到 2 的数字。</p>
+<h2 id="musique">播放背景音乐</h2>
+<p>音乐随游戏开始，并循环播放。</p>
+<figure class="capture"><img src="../img/bases/zh/musique.png" alt="启动时 → 播放音乐" loading="lazy"><figcaption>启动时 → 播放音乐</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在项目的 <strong>Assets</strong> 里添加一首音乐，或用<a href="musique.html">音乐工具</a>自己创作。</li><li><strong>播放音乐</strong>：选择 <strong>game</strong>。</li></ul></div>
+<p class="tip">💡 切换场景时音乐会继续。要停止：<strong>停止音乐</strong>。</p>
+<h2 id="garder-partie">关闭游戏后保留分数</h2>
+<p>每次分数变化都会保存，重新打开游戏时分数会恢复。</p>
+<figure class="capture"><img src="../img/bases/zh/garder_partie.png" alt="变量已改变 → 保存进度 · 启动时 → 读取进度" loading="lazy"><figcaption>变量已改变 → 保存进度 · 启动时 → 读取进度</figcaption></figure>
+<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li></ul></div>
+<p class="tip">💡 保存的是游戏的所有变量，不只是分数。想从零开始：<strong>删除已存进度</strong>。</p>
 <p class="tip">🚀 <strong>YopD 一直在不断改进！</strong> 它可能比这份帮助稍微新一点：也许某个按钮换了位置，或者某个新功能还没有写进来。想试试看，有问题或想法？欢迎来 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 找我们，我们很乐意回答。</p>
 </main>
 <footer>YopD · 用节点做基础功能</footer>

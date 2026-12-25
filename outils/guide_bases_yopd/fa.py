@@ -19,6 +19,18 @@ BLOCS = [
   "[پنهان کردن و نشان دادن شیء](#cacher-montrer)",
   "[پخش صدا](#jouer-son)",
   "[صبر کردن و سپس انجام کار](#attendre)",
+  "[شلیک گلوله](#tirer)",
+  "[نابود کردن دشمن با گلوله](#toucher-ennemi)",
+  "[دشمنی که بازیکن را تعقیب می‌کند](#poursuivre)",
+  "[ظاهر کردن دشمن‌ها](#apparaitre)",
+  "[لمس شیء برای ناپدید کردن آن](#toucher-detruire)",
+  "[کلیدی که در را باز می‌کند](#cle-porte)",
+  "[برگشت به شروع هنگام افتادن](#tomber)",
+  "[دوربین دنبال بازیکن](#camera-suit)",
+  "[شمارش معکوس](#temps)",
+  "[عدد تصادفی](#hasard)",
+  "[گذاشتن موسیقی](#musique)",
+  "[نگه داشتن امتیاز پس از بستن بازی](#garder-partie)",
  ]),
 
  ('h2', "حرکت دادن شیء با دکمه", 'deplacer-bouton'),
@@ -141,4 +153,119 @@ BLOCS = [
   "**{N:Cacher}**: انتخاب کن: **player**.",
  ]),
  ('tip', "در مدت انتظار، بقیهٔ بازی ادامه دارد."),
+
+ ('h2', "شلیک گلوله", 'tirer'),
+ ('p', "با هر لمس **btn1**، شیء **player** گلوله‌ای به جلو شلیک می‌کند."),
+ ('img', 'bases/{langue}/tirer.png', "{N:Au clic sur un objet} ← {N:Tirer}"),
+ ('ul', [
+  "**اول**: یک شیء **bullet** بیرون از صفحه بگذار. این الگو است: هر شلیک یک کپی از آن می‌سازد.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Tirer}**: انتخاب کن: **player**، **bullet**، `8 m/s`.",
+ ]),
+ ('tip', "در **{N:Tirer}** اول شلیک‌کننده و بعد گلوله را انتخاب کن. گلوله وقتی از صفحه بیرون برود خودش ناپدید می‌شود."),
+
+ ('h2', "نابود کردن دشمن با گلوله", 'toucher-ennemi'),
+ ('p', "وقتی گلوله‌ای به دشمن بخورد، دشمن ناپدید می‌شود."),
+ ('img', 'bases/{langue}/toucher_ennemi.png', "{N:Quand touche un tag} ← {N:Détruire}"),
+ ('ul', [
+  "**اول**: در خانهٔ **{N:Tag}** هر دشمن بنویس **enemy**.",
+  "**{N:Quand touche un tag}**: انتخاب کن: **bullet**، **{N:Tous ses pareils}**، **{N:Tag}** = **enemy**.",
+  "**{N:Détruire}**: انتخاب کن: **{N:L'objet concerné}**. همان دشمنی است که تازه گلوله خورده.",
+ ]),
+ ('tip', "این کارت مکمل «شلیک گلوله» است. برای گرفتن امتیاز، در پایان **{N:Ajouter à variable}** را وصل کن."),
+
+ ('h2', "دشمنی که بازیکن را تعقیب می‌کند", 'poursuivre'),
+ ('p', "از شروع بازی، دشمن به سمت **player** می‌رود و همه‌جا دنبالش می‌کند."),
+ ('img', 'bases/{langue}/poursuivre.png', "{N:Au démarrage} ← {N:Poursuivre}"),
+ ('ul', [
+  "**{N:Poursuivre}**: انتخاب کن: **enemy**، **player**، `2 m/s`.",
+ ]),
+ ('tip', "اول تعقیب‌کننده و بعد کسی را که تعقیب می‌شود انتخاب کن. برای اینکه بازیکن شانس داشته باشد، دشمن را کندتر از او بگذار."),
+
+ ('h2', "ظاهر کردن دشمن‌ها", 'apparaitre'),
+ ('p', "هر ۲ ثانیه دشمن تازه‌ای از بالای صفحه می‌افتد، هر بار در جایی دیگر."),
+ ('img', 'bases/{langue}/apparaitre.png', "{N:Toutes les} ← {N:Créer une copie à} · {N:Nombre au hasard}"),
+ ('ul', [
+  "**اول**: یک شیء **enemy** با [رفتار](guide:comportement) **{N:Tombe (gravité)}** بیرون از صفحه بگذار. این الگو است.",
+  "**{N:Toutes les}**: `2 s`.",
+  "**{N:Créer une copie à}**: انتخاب کن: **enemy**، **{N:Y}** = 5.",
+  "**{N:Nombre au hasard}**: **{N:De}** = `-6`، **{N:À}** = 6. لوزی سبز آن را به خانهٔ **{N:X}** وصل کن.",
+ ]),
+ ('tip', "گرهٔ سبز هر بار عدد متفاوتی می‌دهد. اگر می‌خواهی دشمن‌ها همیشه از یک جا بیایند، آن را بردار و در **{N:X}** عددی بنویس."),
+
+ ('h2', "لمس شیء برای ناپدید کردن آن", 'toucher-detruire'),
+ ('p', "بادکنک را لمس می‌کنی: ناپدید می‌شود و ۱ امتیاز می‌گیری."),
+ ('img', 'bases/{langue}/toucher_detruire.png', "{N:Au clic sur un objet} ← {N:Détruire} ← {N:Ajouter à variable}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **balloon**.",
+  "**{N:Détruire}**: انتخاب کن: **balloon**.",
+  "**{N:Ajouter à variable}**: انتخاب کن: **score**، **{N:Combien en plus}** = 1.",
+ ]),
+ ('tip', "شیء را می‌شود مثل دکمه لمس کرد: لازم نیست رویش دکمه بگذاری."),
+
+ ('h2', "کلیدی که در را باز می‌کند", 'cle-porte'),
+ ('p', "وقتی **player** به کلید بخورد، کلید و در ناپدید می‌شوند. راه باز است!"),
+ ('img', 'bases/{langue}/cle_porte.png', "{N:Quand se touchent} ← {N:Détruire} ← {N:Détruire}"),
+ ('ul', [
+  "**اول**: رفتار در باید **{N:Solide (ne bouge pas)}** باشد: راه را می‌بندد.",
+  "**{N:Quand se touchent}**: انتخاب کن: **player**، **key**.",
+  "**{N:Détruire}**: انتخاب کن: **key**.",
+  "**{N:Détruire}**: انتخاب کن: **door**.",
+ ]),
+ ('tip', "برای صدای در، در پایان **{N:Jouer un son}** را وصل کن."),
+
+ ('h2', "برگشت به شروع هنگام افتادن", 'tomber'),
+ ('p', "اگر **player** در چاله‌ای بیفتد، به جایی که در آغاز بود برمی‌گردد."),
+ ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} ← {N:Remettre au départ}"),
+ ('ul', [
+  "**{N:Tombe dans le vide}**: انتخاب کن: **player**.",
+  "**{N:Remettre au départ}**: انتخاب کن: **player**.",
+ ]),
+ ('tip', "برای اینکه یک جان هم کم شود، در پایان **{N:Ajouter à variable}** را با **lives** و `-1` وصل کن."),
+
+ ('h2', "دوربین دنبال بازیکن", 'camera-suit'),
+ ('p', "نما همراه **player** حرکت می‌کند: مرحله‌ات می‌تواند خیلی بزرگ‌تر از صفحه باشد."),
+ ('img', 'bases/{langue}/camera_suit.png', "{N:Au démarrage} ← {N:La caméra suit}"),
+ ('ul', [
+  "**{N:La caméra suit}**: انتخاب کن: **player**.",
+ ]),
+ ('tip', "در صحنه دکور بگذار. روی پس‌زمینهٔ خالی، حرکت دوربین دیده نمی‌شود."),
+
+ ('h2', "شمارش معکوس", 'temps'),
+ ('p', "زمان هر ثانیه ۱ واحد کم می‌شود و روی ۰ می‌ایستد."),
+ ('img', 'bases/{langue}/temps.png', "{N:Toutes les} ← {N:Si variable} ← {N:Ajouter à variable}"),
+ ('ul', [
+  "**اول**: متغیری به نام **time** بساز که از ۳۰ شروع شود و یک شیء **{N:Texte}** بگذار که در آن `Time: {time}` نوشته‌ای.",
+  "**{N:Toutes les}**: `1 s`.",
+  "**{N:Si variable}**: انتخاب کن: **time**، **{N:est plus grande que}**، 0.",
+  "**{N:Ajouter à variable}**: انتخاب کن: **time**، **{N:Combien en plus}** = `-1`.",
+ ]),
+ ('tip', "برای انجام کاری هنگام تمام شدن زمان، از کارت [انجام کاری وقتی امتیاز ۱۰ شد](#score-10) با **time** و ۰ استفاده کن. گرهٔ آخر را به خروجی **{N:oui}** وصل کن."),
+
+ ('h2', "عدد تصادفی", 'hasard'),
+ ('p', "هر لمس **btn1** مثل تاس عددی از ۱ تا ۶ می‌دهد."),
+ ('img', 'bases/{langue}/hasard.png', "{N:Au clic sur un objet} ← {N:Tirer au hasard}"),
+ ('ul', [
+  "**اول**: متغیری به نام **number** بساز و یک شیء **{N:Texte}** بگذار که در آن `{number}` نوشته‌ای.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Tirer au hasard}**: انتخاب کن: **number**، **{N:De}** = 1، **{N:À}** = 6.",
+ ]),
+ ('tip', "برای شانس یک از دو، عددی از ۱ تا ۲ بگیر."),
+
+ ('h2', "گذاشتن موسیقی", 'musique'),
+ ('p', "موسیقی با بازی شروع می‌شود و پیوسته تکرار می‌شود."),
+ ('img', 'bases/{langue}/musique.png', "{N:Au démarrage} ← {N:Jouer une musique}"),
+ ('ul', [
+  "**اول**: یک موسیقی به **{N:Assets}** پروژه‌ات اضافه کن یا آن را با [ابزار موسیقی](guide:musique) بساز.",
+  "**{N:Jouer une musique}**: انتخاب کن: **game**.",
+ ]),
+ ('tip', "با تغییر صحنه، موسیقی ادامه دارد. برای قطع آن: **{N:Arrêter la musique}**."),
+
+ ('h2', "نگه داشتن امتیاز پس از بستن بازی", 'garder-partie'),
+ ('p', "امتیاز با هر تغییر ذخیره می‌شود و وقتی بازی دوباره اجرا شود برمی‌گردد."),
+ ('img', 'bases/{langue}/garder_partie.png', "{N:Variable changée} ← {N:Garder la partie} · {N:Au démarrage} ← {N:Reprendre la partie}"),
+ ('ul', [
+  "**{N:Variable changée}**: انتخاب کن: **score**.",
+ ]),
+ ('tip', "همهٔ متغیرهای بازی ذخیره می‌شوند، نه فقط امتیاز. برای شروع از صفر: **{N:Effacer la partie gardée}**."),
 ]
