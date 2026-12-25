@@ -120,6 +120,9 @@ def section_longue():
                 s += ["```lua", codes.CODES[bloc[1]], "```"]
             elif sorte == 'video':
                 s.append("Video: https://www.youtube.com/watch?v=%s (%s)" % (bloc[1], f(bloc[2])))
+            elif sorte == 'table':
+                s += ["", "| " + " | ".join(f(x) for x in bloc[1]) + " |", "|" + " --- |" * len(bloc[1])]
+                s += ["| " + " | ".join(f(x).replace('|', '/') for x in ligne) + " |" for ligne in bloc[2]] + [""]
             elif sorte == 'ordres':
                 s += ["", "All the script orders (%s: %s):" % t.TABLE]
                 for ordre, cle in codes.ORDRES:

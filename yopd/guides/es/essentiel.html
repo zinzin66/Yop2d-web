@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo esencial de YopD: archivos, unidades y posiciones | YopD</title>
+<meta name="description" content="Los archivos que YopD sabe leer (imágenes, sonidos, músicas, 3D, vídeos, fuentes), las unidades (metros, segundos, grados), el centro de la escena y de los objetos, los límites.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/essentiel.html">
+<meta property="og:title" content="Lo esencial de YopD: archivos, unidades y posiciones | YopD">
+<meta property="og:description" content="Los archivos que YopD sabe leer (imágenes, sonidos, músicas, 3D, vídeos, fuentes), las unidades (metros, segundos, grados), el centro de la escena y de los objetos, los límites.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/essentiel.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/essentiel.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/essentiel.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/essentiel.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/essentiel.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/essentiel.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/essentiel.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/essentiel.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/essentiel.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/essentiel.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/essentiel.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/essentiel.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ayuda ▾</summary><div class="liste">
+<a href="accueil.html">La pantalla de inicio</a>
+<a href="bases.html">Lo básico con los nodos</a>
+<a href="essentiel.html" class="ici" aria-current="page">Lo esencial</a>
+<a href="scripts.html">Los scripts en YopD</a>
+<a href="noeud-script.html">Crear un nodo con un script</a>
+<a href="novel.html">El modo Novel</a>
+<a href="portrait.html">Retrato animado</a>
+<a href="musique.html">Música</a>
+<a href="langue.html">Elegir el idioma</a>
+<a href="particules.html">Efectos de partículas</a>
+<a href="animation.html">Animación</a>
+<a href="texte.html">Texto</a>
+<a href="titres.html">Títulos</a>
+<a href="retouche.html">Retoque</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">Ajustes de un objeto</a>
+<a href="comportement.html">Comportamiento</a>
+<a href="variables.html">Variables</a>
+<a href="scene.html">Ajustes de la escena</a>
+<a href="camera-3d.html">Cámara de una escena 3D</a>
+<a href="interface.html">Botones e interfaz</a>
+<a href="projet.html">Menú Proyecto</a>
+<a href="pc.html">YopD en PC</a>
+</div></details>
+<a class="chercher" href="../../es/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../es/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Lo esencial de YopD: archivos, unidades y posiciones</h1>
+<p>Ficha para tener siempre a mano</p>
+<p class="langues" dir="ltr"><a href="../essentiel.html" hreflang="fr">Français</a> · <a href="../en/essentiel.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/essentiel.html" hreflang="de">Deutsch</a> · <a href="../it/essentiel.html" hreflang="it">Italiano</a> · <a href="../pt/essentiel.html" hreflang="pt">Português</a> · <a href="../ru/essentiel.html" hreflang="ru">Русский</a> · <a href="../id/essentiel.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/essentiel.html" hreflang="tr">Türkçe</a> · <a href="../zh/essentiel.html" hreflang="zh">中文</a> · <a href="../ja/essentiel.html" hreflang="ja">日本語</a> · <a href="../ar/essentiel.html" hreflang="ar">العربية</a> · <a href="../fa/essentiel.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para YopD, a partir de la versión de prueba 259.</p>
+<h2 id="resume">En 10 líneas</h2>
+<div class="method"><ul><li><strong>Las distancias se miden en metros</strong>, no en píxeles. 100 píxeles de una imagen = 1 metro.</li><li><strong>El punto 0 ; 0 está en el centro de la pantalla del juego</strong>, no en una esquina.</li><li><strong>X va hacia la derecha, Y va hacia arriba.</strong> En 3D, Z va hacia el fondo.</li><li><strong>La posición de un objeto 2D es su centro.</strong> En 3D suele ser la parte de abajo del objeto, apoyada en el suelo.</li><li><strong>El tiempo se mide en segundos</strong>, las velocidades en metros por segundo, los ángulos en grados.</li><li><strong>Imágenes</strong>: PNG, JPG o WebP.</li><li><strong>Sonidos y músicas</strong>: OGG, WAV o MP3.</li><li><strong>Modelos 3D</strong>: GLB, un solo archivo con sus imágenes dentro.</li><li><strong>Vídeos</strong>: MP4 o WebM. <strong>Fuentes</strong>: TTF u OTF.</li><li><strong>Un cálculo empieza por</strong> <code>=</code>: <code>=score + 1</code>.</li></ul></div>
+<h2 id="fichiers">Los archivos que YopD sabe leer</h2>
+<p>Se añaden con <strong>Herramientas</strong> → <strong>Assets...</strong>: elige la carpeta correcta a la izquierda y toca <strong>Importar...</strong>. Puedes elegir varios a la vez.</p>
+<table class="ordres fiche"><tr><th>Para qué</th><th>Archivos aceptados</th><th>Conviene saber</th></tr>
+<tr><td>Imágenes</td><td><code>.png</code> <code>.jpg</code> <code>.webp</code> <code>.bmp</code></td><td>Carpeta <strong>Imágenes</strong>. Para un personaje, usa un PNG: conserva el fondo transparente.</td></tr>
+<tr><td>Animaciones 2D</td><td>Los mismos que las imágenes</td><td>Carpeta <strong>Animaciones</strong>. Varias imágenes numeradas, o una hoja de sprites que recorta la herramienta Animación.</td></tr>
+<tr><td>Sonidos</td><td><code>.ogg</code> <code>.wav</code> <code>.mp3</code></td><td>Carpeta <strong>Sonidos</strong>. Para los ruidos cortos: salto, moneda, explosión.</td></tr>
+<tr><td>Músicas</td><td><code>.ogg</code> <code>.wav</code> <code>.mp3</code></td><td>Carpeta <strong>Músicas</strong>. Una música se repite sola.</td></tr>
+<tr><td>Modelos 3D</td><td><code>.glb</code></td><td>Carpeta <strong>Modelos 3D</strong>. Las imágenes y las animaciones deben estar dentro del archivo.</td></tr>
+<tr><td>Vídeos</td><td><code>.mp4</code> <code>.webm</code></td><td>Carpeta <strong>Vídeos</strong>. Se reproducen en Android y en un juego web, todavía no en PC.</td></tr>
+<tr><td>Fuentes</td><td><code>.ttf</code> <code>.otf</code></td><td>Carpeta <strong>Fuentes</strong>. Para cambiar las letras de un texto.</td></tr>
+<tr><td>Scripts</td><td><code>.lua</code></td><td>Carpeta <strong>Scripts</strong>. Opcional: los nodos bastan.</td></tr>
+<tr><td>Prefabs</td><td><code>.prefab</code></td><td>Carpeta <strong>Prefabs</strong>. Objetos listos para usar, hechos con YopD.</td></tr>
+<tr><td>Terrenos 3D</td><td><code>.map3d</code></td><td>Carpeta <strong>Mapas 3D</strong>. Paisajes hechos con YopD.</td></tr>
+<tr><td>Un proyecto entero</td><td><code>.zip</code></td><td>Un proyecto de YopD compartido. Se abre desde la pantalla de inicio.</td></tr>
+</table>
+<p class="tip">💡 Un archivo puede pesar <strong>50 MB</strong> como máximo. Una imagen de más de 2048 píxeles se reduce sola a 2048.</p>
+<h2 id="refuses">Mi archivo no está en la lista</h2>
+<table class="ordres fiche"><tr><th>Tienes</th><th>Haz esto</th></tr>
+<tr><td>Un <code>.gif</code> animado</td><td>Solo se lee la primera imagen. Conviértelo en varios PNG numerados.</td></tr>
+<tr><td><code>.svg</code>, <code>.psd</code></td><td>Guarda tu dibujo como PNG desde tu programa de dibujo.</td></tr>
+<tr><td><code>.fbx</code>, <code>.obj</code>, <code>.blend</code>, <code>.gltf</code></td><td>Abre el modelo en Blender (gratis, en ordenador) y expórtalo como GLB.</td></tr>
+<tr><td><code>.m4a</code>, <code>.flac</code>, <code>.mid</code></td><td>Conviértelo a OGG o a MP3.</td></tr>
+<tr><td><code>.mov</code>, <code>.avi</code></td><td>Convierte el vídeo a MP4.</td></tr>
+<tr><td>Un <code>.zip</code> lleno de imágenes</td><td>Primero descomprímelo y luego importa las imágenes.</td></tr>
+</table>
+<h2 id="unites">Las unidades</h2>
+<table class="ordres fiche"><tr><th>Qué</th><th>Unidad</th><th>Ejemplo</th></tr>
+<tr><td>Posición, distancia, tamaño</td><td>metros</td><td>2.5 = dos metros y medio, o 250 píxeles de imagen</td></tr>
+<tr><td>Tiempo</td><td>segundos</td><td>0.5 = medio segundo</td></tr>
+<tr><td>Velocidad</td><td>metros por segundo</td><td>4 = la velocidad inicial de un personaje</td></tr>
+<tr><td>Altura de salto</td><td>metros</td><td>2.5 = la altura inicial</td></tr>
+<tr><td>Ángulo</td><td>grados</td><td>90 = un cuarto de vuelta, 360 = una vuelta completa</td></tr>
+<tr><td>Velocidad de giro</td><td>grados por segundo</td><td>180 = una vuelta en 2 segundos</td></tr>
+<tr><td>Opacidad, volumen</td><td>de 0 a 100 %</td><td>0 = invisible o en silencio, 100 = normal</td></tr>
+<tr><td>Escala</td><td>número de veces</td><td>1 = normal, 2 = el doble de grande, 0.5 = la mitad</td></tr>
+<tr><td>Zoom de la cámara</td><td>número de veces</td><td>1 = normal, 2 = el doble de cerca</td></tr>
+<tr><td>Gravedad</td><td>m/s²</td><td>9.81 = como en la Tierra, 0 = todo flota</td></tr>
+<tr><td>Color</td><td>código <code>#RRGGBB</code></td><td><code>#FF0000</code> = rojo, <code>#FFFFFF</code> = blanco</td></tr>
+<tr><td>Joystick, aparato inclinado</td><td>de -1 a 1</td><td>-1 = todo a la izquierda o abajo, 0 = en reposo, 1 = todo a la derecha o arriba</td></tr>
+</table>
+<h2 id="centre">El centro de la escena en 2D</h2>
+<figure class="capture"><img src="../img/essentiel_scene.png" alt="El marco amarillo es lo que ve el jugador. Aquí: 1600 × 900, es decir, 16 metros por 9" loading="lazy"><figcaption>El marco amarillo es lo que ve el jugador. Aquí: 1600 × 900, es decir, 16 metros por 9</figcaption></figure>
+<div class="method"><ul><li><strong>X = 0 e Y = 0</strong> es el centro del marco amarillo.</li><li><strong>Hacia la derecha, X aumenta</strong>; hacia la izquierda, se vuelve negativo.</li><li><strong>Hacia arriba, Y aumenta</strong>; hacia abajo, se vuelve negativo.</li><li>Estos números están en el Inspector, en la línea <strong>Posición</strong>.</li></ul></div>
+<table class="ordres fiche"><tr><th>Tamaño de la pantalla (todas las escenas)</th><th>En metros</th><th>X va de</th><th>Y va de</th></tr>
+<tr><td>1280 × 720</td><td>12.8 × 7.2</td><td>-6.4 a 6.4</td><td>-3.6 a 3.6</td></tr>
+<tr><td>1600 × 900 (al empezar)</td><td>16 × 9</td><td>-8 a 8</td><td>-4.5 a 4.5</td></tr>
+<tr><td>1920 × 1080</td><td>19.2 × 10.8</td><td>-9.6 a 9.6</td><td>-5.4 a 5.4</td></tr>
+</table>
+<p>Para un juego en vertical (retrato), intercambia los dos números: 900 × 1600 da 9 metros por 16. Esto se elige en <strong>Proyecto</strong> → <strong>Pantalla del juego...</strong>.</p>
+<p class="tip">💡 Para esconder un objeto fuera de la pantalla, pon X en 20: queda fuera con los tres tamaños.</p>
+<h2 id="objet">El centro de un objeto y los ángulos</h2>
+<figure class="capture"><img src="../img/essentiel_objets.png" alt="A la izquierda, el centro de un objeto 2D. A la derecha, el sentido de los ángulos" loading="lazy"><figcaption>A la izquierda, el centro de un objeto 2D. A la derecha, el sentido de los ángulos</figcaption></figure>
+<div class="method"><ul><li><strong>En 2D, la posición es la del centro</strong> del objeto, no la de su esquina. Gira y crece alrededor de ese punto.</li><li><strong>0° mira a la derecha, 90° mira hacia arriba.</strong> Un ángulo positivo gira en sentido contrario a las agujas del reloj.</li><li><strong>Para tocar el borde</strong>, piensa en la mitad del objeto: si mide 2 metros de ancho, toca el borde derecho (X = 8) cuando su X vale 7.</li><li><strong>Para apoyarlo en un suelo</strong>, suma la mitad de su altura a la altura de la parte de arriba del suelo.</li></ul></div>
+<h2 id="3d">Las posiciones en 3D</h2>
+<figure class="capture"><img src="../img/essentiel_3d.png" alt="X hacia la derecha, Y hacia arriba, Z hacia el fondo. El punto rojo: la posición del cubo, abajo" loading="lazy"><figcaption>X hacia la derecha, Y hacia arriba, Z hacia el fondo. El punto rojo: la posición del cubo, abajo</figcaption></figure>
+<div class="method"><ul><li><strong>X</strong>: izquierda y derecha. <strong>Y</strong>: la altura. <strong>Z</strong>: hacia el fondo (más) o hacia nosotros (menos).</li><li><strong>El suelo está a la altura 0.</strong></li><li><strong>Un cubo, una bola o un cilindro de YopD</strong> tiene su posición abajo: a la altura 0, está apoyado en el suelo.</li><li><strong>Un modelo GLB</strong> conserva el punto de origen que eligió su autor, a menudo entre los pies. 1 unidad del archivo = 1 metro.</li><li><strong>En el Inspector</strong>, <strong>Posición</strong> muestra X y Z. La altura se cambia con la flecha verde.</li><li><strong>En los nodos</strong> como <strong>Colocar en</strong> o <strong>Mover por</strong>, el segundo número es Z en 3D. Para la altura está <strong>Altura (3D)</strong>.</li><li><strong>En 3D, un objeto gira sobre sí mismo</strong> como una peonza. Visto desde arriba, un ángulo positivo sigue las agujas del reloj.</li></ul></div>
+<h2 id="taille-images">¿Qué tamaño para mis imágenes?</h2>
+<table class="ordres fiche"><tr><th>Para</th><th>Tamaño aconsejado</th><th>En el juego</th></tr>
+<tr><td>Un fondo a pantalla completa</td><td>1600 × 900, o 1920 × 1080</td><td>16 × 9 m, o 19.2 × 10.8 m</td></tr>
+<tr><td>Un personaje</td><td>de 200 a 400 píxeles de alto</td><td>de 2 a 4 m</td></tr>
+<tr><td>Una moneda, un objeto pequeño</td><td>100 píxeles</td><td>1 m</td></tr>
+</table>
+<div class="method"><ul><li><strong>Cuando colocas una imagen</strong>, YopD le da primero 1.5 metros de largo, para que quepa en la pantalla. Después cambia <strong>Ancho, alto</strong> en el Inspector.</li><li><strong>Una imagen demasiado pequeña se ve borrosa</strong> al agrandarla. Es mejor dibujar un poco más grande.</li><li><strong>Usa imágenes de tamaño razonable</strong>: muchas imágenes muy grandes llenan la memoria del teléfono del jugador.</li></ul></div>
+<h2 id="devant">¿Quién pasa por delante?</h2>
+<p>En 2D, la <strong>Z</strong> del Inspector no es una distancia: es el orden de dibujo. <strong>La Z más grande pasa por delante.</strong> Por ejemplo, pon el fondo en 0 y el héroe en 10. En 3D, lo que cuenta es el lugar real de los objetos.</p>
+<h2 id="valeurs">Escribir un valor en un nodo</h2>
+<div class="method"><ul><li><strong>Un número</strong>: <code>12</code>, <code>2.5</code> o <code>-3</code>. La coma también funciona: <code>2,5</code>.</li><li><strong>Un cálculo</strong> empieza por <code>=</code>: <code>=score * 2</code>.</li><li><strong>Un valor dentro de un texto</strong> se pone entre llaves: <code>{score}</code> muestra la puntuación.</li><li><strong>Sí o no</strong> en un cálculo se escribe <code>yes</code> o <code>no</code>.</li><li><strong>Se cuenta a partir de 1</strong>: el primer elemento de una lista es el número 1.</li><li><strong>Un número al azar</strong>: <code>=random(1, 6)</code> da 1, 2, 3, 4, 5 o 6.</li><li><strong>Las palabras de los cálculos están en inglés</strong> en todos los idiomas. Están todas en <strong>Herramientas</strong> → <strong>Fórmulas (ayuda)...</strong>.</li></ul></div>
+<p class="tip">💡 No estás obligado a escribir cálculos: toca el pequeño rombo verde ◆ de una casilla para conectarle un nodo verde.</p>
+<h2 id="limites">Los límites</h2>
+<table class="ordres fiche"><tr><th>Qué</th><th>Como máximo</th></tr>
+<tr><td>Peso de un archivo importado</td><td>50 MB</td></tr>
+<tr><td>Archivos importados de una vez</td><td>200</td></tr>
+<tr><td>Objetos en una escena</td><td>3000 (muchos menos para que el juego siga fluido)</td></tr>
+<tr><td>Nodos en una escena</td><td>3000</td></tr>
+<tr><td>Triángulos de un modelo 3D</td><td>300 000 (se aconsejan menos de 20 000 para un personaje)</td></tr>
+<tr><td>Animaciones en un modelo 3D</td><td>200</td></tr>
+<tr><td>Vídeos reproducidos a la vez</td><td>4</td></tr>
+<tr><td>Músicas reproducidas a la vez</td><td>1 (los sonidos sí se pueden mezclar)</td></tr>
+</table>
+<h2 id="exports">Lo que crea YopD</h2>
+<table class="ordres fiche"><tr><th>Archivo</th><th>Para quién</th></tr>
+<tr><td><code>.apk</code></td><td>Un juego para instalar en Android 8 o posterior. Se crea con YopD en Android.</td></tr>
+<tr><td><code>.html</code></td><td>Un juego en un solo archivo, que se abre en un navegador.</td></tr>
+<tr><td><code>.exe</code></td><td>Un juego para Windows 10 u 11. Se crea con YopD en PC.</td></tr>
+<tr><td><code>.zip</code></td><td>Tu proyecto, para guardarlo a salvo o dárselo a alguien que tenga YopD.</td></tr>
+</table>
+<p>Todo está en el menú <strong>Proyecto</strong>: lee <a href="projet.html">Menú Proyecto</a>.</p>
+<h2 id="clavier">Las teclas del teclado en un juego</h2>
+<p>En un PC, estas teclas sustituyen a los botones de la pantalla:</p>
+<div class="method"><ul><li><strong>Flechas</strong>: izquierda, derecha y joystick.</li><li><strong>Espacio</strong>: el botón Salto.</li><li><strong>Intro</strong>: el botón Acción.</li></ul></div>
+<h2 id="souci">Si no funciona</h2>
+<div class="method"><ul><li><strong>Mi objeto ha desaparecido</strong>: quizá escribiste píxeles. ¡X = 500 son 500 metros a la derecha! Vuelve a poner <strong>Posición</strong> en 0 y 0.</li><li><strong>Mi objeto baja en vez de subir</strong>: en YopD, subir es aumentar Y.</li><li><strong>Mi objeto va demasiado rápido</strong>: una velocidad de 200 son 200 metros por segundo. Prueba con 4.</li><li><strong>Mi modelo 3D es rechazado</strong>: comprueba que es un GLB, con sus imágenes dentro, y que no pesa demasiado.</li><li><strong>Mi modelo 3D sale todo blanco o gris</strong>: seguramente sus imágenes no estaban en el archivo. Expórtalo de nuevo como GLB.</li><li><strong>Mi imagen tiene un fondo blanco</strong>: un JPG no tiene transparencia. Usa un PNG.</li></ul></div>
+<h2 id="plus">Para ir más lejos</h2>
+<p>Para tus primeros nodos, lee <a href="bases.html">Lo básico con los nodos</a>. Para cada casilla del Inspector, lee <a href="objet.html">Los ajustes de un objeto</a>. Para las imágenes que se mueven, lee <a href="animation.html">Crear una animación</a>.</p>
+<p class="tip">🚀 <strong>¡YopD mejora con regularidad!</strong> Puede ir un poco por delante de esta ayuda: quizá un botón haya cambiado de sitio o una novedad aún no esté explicada. ¿Quieres probarlo, tienes una pregunta o una idea? Ven a vernos en <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, te responderemos con mucho gusto.</p>
+</main>
+<footer>YopD · Lo esencial</footer>
+</body>
+</html>

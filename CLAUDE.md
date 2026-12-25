@@ -315,6 +315,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   YopD (`essai`) puis photographie les nœuds dans les 13 langues (`photos` -> `yopd/guides/img/bases/<langue>/`) ; il faut YopD compilé pour ordinateur (`outils_essai/controle/compiler.sh` du dépôt yopd, libgl1-mesa-dev
   installé AVANT). `{langue}` dans le nom d'une image = une image par langue. NOUVELLE FICHE (question qui revient sur Discord) = une ligne dans recettes(), un bloc dans les 13 langues, relier l'idée dans idees.py.
   RÈGLES : la façon la plus simple, 3 nœuds au plus à la suite ; distances de YopD en MÈTRES (x + 10 = hors de l'écran).
+25/12/2026 : FICHE « L'ESSENTIEL À SAVOIR » (`essentiel`, `outils/guide_essentiel_yopd/`, 3e du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; demande de l'utilisateur) : fichiers lus par YopD
+  (`#fichiers`, `#refuses`), unités (`#unites`), centre de la scène et des objets (`#centre`, `#objet`), repère 3D (`#3d`), taille des images, Z, valeurs, limites, exports, touches ; contrôlée dans le code de l'essai 259. Nouveau bloc
+  ('table', [entêtes], [[cellules]]) dans generer_yopd.py, verifier_guides_yopd.py et llms_yopd.py. 3 dessins SANS MOTS (les mêmes partout) : `outils/guide_essentiel_yopd/dessins.py`. Idées `fichiers` et `unites` dans « Je veux faire… ». Sitemap : 13 pages.
+  À RELIRE à chaque essai de YopD qui accepte un nouveau format, change une limite ou une unité (ex. vidéos sur PC, APK depuis le PC).
 24/12/2026 : 2 AIDES DE PLUS (13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; contrôlées dans le code de l'essai 255) : « Les réglages d'un objet » (`objet`,
   `outils/guide_objet_yopd/`, captures `objet_1..7.jpg` : Inspecteur 2D et 3D, matières, son du moteur, poussière) et « Les variables » (`variables`, `outils/guide_variables_yopd/`, captures
   `variables_1..3.jpg`). Captures de l'utilisateur EN ANGLAIS. Idée `objet` dans « Je veux faire… », idées variable / score / taille / vehicule reliées. Sitemap : 26 pages. Défauts vus : A31 d'URGENCES.md du
