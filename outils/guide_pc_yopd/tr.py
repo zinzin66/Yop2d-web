@@ -39,11 +39,11 @@ BLOCS = [
  ('tip', "Bilgisayardan tablete de aynı şekilde olur. İçe aktarılan proje bir kopyadır: aynı anda tek cihazda çalış."),
 
  ('h2', "Oyunu bilgisayardan yayımlamak", 'publier'),
- ('p', "**{N:Projet}** → **{N:Publier le jeu (APK, page web)...}** yolunu aç."),
+ ('p', "**{N:Projet}** → **{N:Publier le jeu (APK, page web)...}** yolunu aç. Bilgisayarda bir Windows oyunu (.exe) ya da bir web oyunu yapabilirsin:"),
  ('ul', [
-  "**{N:Exporter le jeu pour Windows (.exe)}**: Windows bilgisayarlar için bir oyun. Bu düğme yalnızca bilgisayar sürümünde var.",
-  "**{N:Exporter le jeu web (un fichier HTML)}**: tarayıcıda açılan bir sayfa.",
-  "**{N:Exporter le jeu en APK (Android)}**: bilgisayarda henüz mümkün değil. Projeni bir Android cihaza taşı ve APK'yı orada aktar.",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: Windows bilgisayarlar için bir oyun. Android'deki YopD'de bu düğme yok.",
+  "✅ **{N:Exporter le jeu web (un fichier HTML)}**: tarayıcıda açılan bir sayfa.",
+  "❌ **{N:Exporter le jeu en APK (Android)}**: bilgisayarda henüz mümkün değil. Projeni bir Android cihaza taşı ve APK'yı orada aktar.",
  ]),
 
  ('h2', ".exe hâlindeki oyun", 'exe'),

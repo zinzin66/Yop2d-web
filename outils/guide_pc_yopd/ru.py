@@ -39,11 +39,11 @@ BLOCS = [
  ('tip', "С ПК на планшет — точно так же. Импортированный проект — это копия: работайте только на одном устройстве одновременно."),
 
  ('h2', "Опубликовать игру с ПК", 'publier'),
- ('p', "Откройте **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
+ ('p', "Откройте **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**. На ПК можно сделать игру для Windows (.exe) или веб-игру:"),
  ('ul', [
-  "**{N:Exporter le jeu pour Windows (.exe)}**: игра для компьютеров с Windows. Эта кнопка есть только в версии для ПК.",
-  "**{N:Exporter le jeu web (un fichier HTML)}**: страница, которая открывается в браузере.",
-  "**{N:Exporter le jeu en APK (Android)}**: на ПК пока невозможно. Перенесите проект на устройство Android и экспортируйте APK там.",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: игра для компьютеров с Windows. В YopD на Android этой кнопки нет.",
+  "✅ **{N:Exporter le jeu web (un fichier HTML)}**: страница, которая открывается в браузере.",
+  "❌ **{N:Exporter le jeu en APK (Android)}**: на ПК пока невозможно. Перенесите проект на устройство Android и экспортируйте APK там.",
  ]),
 
  ('h2', "Игра в .exe", 'exe'),

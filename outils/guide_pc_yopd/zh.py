@@ -39,11 +39,11 @@ BLOCS = [
  ('tip', "从电脑到平板也一样。导入的项目是一个副本：同一时间只在一台设备上修改。"),
 
  ('h2', "在电脑上发布游戏", 'publier'),
- ('p', "打开 **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**。"),
+ ('p', "打开 **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**。在电脑上，你可以制作 Windows 游戏（.exe）或网页游戏："),
  ('ul', [
-  "**{N:Exporter le jeu pour Windows (.exe)}**：适用于 Windows 电脑的游戏。这个按钮只有电脑版才有。",
-  "**{N:Exporter le jeu web (un fichier HTML)}**：可以在浏览器中打开的网页。",
-  "**{N:Exporter le jeu en APK (Android)}**：电脑版暂时还不行。请把项目转到 Android 设备，在那里导出 APK。",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**：适用于 Windows 电脑的游戏。Android 版 YopD 没有这个按钮。",
+  "✅ **{N:Exporter le jeu web (un fichier HTML)}**：可以在浏览器中打开的网页。",
+  "❌ **{N:Exporter le jeu en APK (Android)}**：电脑版暂时还不行。请把项目转到 Android 设备，在那里导出 APK。",
  ]),
 
  ('h2', ".exe 游戏", 'exe'),
