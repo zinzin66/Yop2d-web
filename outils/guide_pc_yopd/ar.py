@@ -39,11 +39,11 @@ BLOCS = [
  ('tip', "من الحاسوب إلى الجهاز اللوحي، الطريقة نفسها. المشروع المستورد نسخة: اعمل على جهاز واحد فقط في كل مرة."),
 
  ('h2', "نشر اللعبة من الحاسوب", 'publier'),
- ('p', "افتح **{N:Projet}** ← **{N:Publier le jeu (APK, page web)...}**."),
+ ('p', "افتح **{N:Projet}** ← **{N:Publier le jeu (APK, page web)...}**. على الحاسوب يمكنك إنشاء لعبة لنظام Windows ‏(‎.exe) أو لعبة ويب:"),
  ('ul', [
-  "**{N:Exporter le jeu pour Windows (.exe)}**: لعبة لحواسيب Windows. هذا الزر موجود في نسخة الحاسوب فقط.",
-  "**{N:Exporter le jeu web (un fichier HTML)}**: صفحة تُفتح في المتصفح.",
-  "**{N:Exporter le jeu en APK (Android)}**: غير ممكن على الحاسوب بعد. انقل مشروعك إلى جهاز Android وصدّر ملف APK من هناك.",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: لعبة لحواسيب Windows. لا يوجد هذا الزر في YopD على Android.",
+  "✅ **{N:Exporter le jeu web (un fichier HTML)}**: صفحة تُفتح في المتصفح.",
+  "❌ **{N:Exporter le jeu en APK (Android)}**: غير ممكن على الحاسوب بعد. انقل مشروعك إلى جهاز Android وصدّر ملف APK من هناك.",
  ]),
 
  ('h2', "اللعبة بصيغة ‎.exe", 'exe'),

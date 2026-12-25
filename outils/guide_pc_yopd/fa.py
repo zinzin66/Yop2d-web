@@ -39,11 +39,11 @@ BLOCS = [
  ('tip', "از رایانه به تبلت هم همین‌طور است. پروژهٔ واردشده یک کپی است: هر بار فقط روی یک دستگاه کار کنید."),
 
  ('h2', "انتشار بازی از رایانه", 'publier'),
- ('p', "**{N:Projet}** ← **{N:Publier le jeu (APK, page web)...}** را باز کنید."),
+ ('p', "**{N:Projet}** ← **{N:Publier le jeu (APK, page web)...}** را باز کنید. روی رایانه می‌توانید بازی Windows ‏(‎.exe) یا بازی وب بسازید:"),
  ('ul', [
-  "**{N:Exporter le jeu pour Windows (.exe)}**: بازی برای رایانه‌های Windows. این دکمه فقط در نسخهٔ رایانه هست.",
-  "**{N:Exporter le jeu web (un fichier HTML)}**: صفحه‌ای که در مرورگر باز می‌شود.",
-  "**{N:Exporter le jeu en APK (Android)}**: هنوز روی رایانه ممکن نیست. پروژه را به یک دستگاه Android ببرید و APK را آنجا بسازید.",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: بازی برای رایانه‌های Windows. ‏YopD روی Android این دکمه را ندارد.",
+  "✅ **{N:Exporter le jeu web (un fichier HTML)}**: صفحه‌ای که در مرورگر باز می‌شود.",
+  "❌ **{N:Exporter le jeu en APK (Android)}**: هنوز روی رایانه ممکن نیست. پروژه را به یک دستگاه Android ببرید و APK را آنجا بسازید.",
  ]),
 
  ('h2', "بازی با پسوند ‎.exe", 'exe'),
