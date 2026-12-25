@@ -303,6 +303,12 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
 25/12/2026 : aide « Caméra d'une scène 3D » (`camera-3d`, `outils/guide_camera3d_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES), contrôlée dans le code de l'essai 257 :
   les 4 vues de Réglages de la scène → Caméra, champ de vision, distance de vue, vue de départ gardée, nœud « Vue de la caméra (3D) ». 3 captures de l'utilisateur EN FRANÇAIS `camera3d_1..3.jpg` ; PAS d'images des vues
   elles-mêmes (décision de l'utilisateur : chacun essaie). Lien depuis l'aide « scene », idées `vue-3d` et `camera-suit` de « Je veux faire… ». Sitemap : 13 pages.
+25/12/2026 : aide « Les bases avec les nœuds » (`bases`, `outils/guide_bases_yopd/`, 2e du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; idée de l'utilisateur : ne plus
+  répéter les mêmes réponses aux débutants) : 12 MINI FICHES (une image de 2 à 4 nœuds reliés + les réglages), chacune avec son lien direct (`bases.html#deplacer-bouton`, `#tenir`, `#sauter`, `#afficher-score`, `#ramasser`,
+  `#perdre-vie`, `#recommencer`, `#score-10`, `#changer-scene`, `#cacher-montrer`, `#jouer-son`, `#attendre`). PAS DE CAPTURE À DEMANDER : `recettes.py` (mode d'emploi en tête) fait jouer chaque recette par le robot de
+  YopD (`essai`) puis photographie les nœuds dans les 13 langues (`photos` -> `yopd/guides/img/bases/<langue>/`) ; il faut YopD compilé pour ordinateur (`outils_essai/controle/compiler.sh` du dépôt yopd, libgl1-mesa-dev
+  installé AVANT). `{langue}` dans le nom d'une image = une image par langue. NOUVELLE FICHE (question qui revient sur Discord) = une ligne dans recettes(), un bloc dans les 13 langues, relier l'idée dans idees.py.
+  RÈGLES : la façon la plus simple, 3 nœuds au plus à la suite ; distances de YopD en MÈTRES (x + 10 = hors de l'écran).
 24/12/2026 : 2 AIDES DE PLUS (13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; contrôlées dans le code de l'essai 255) : « Les réglages d'un objet » (`objet`,
   `outils/guide_objet_yopd/`, captures `objet_1..7.jpg` : Inspecteur 2D et 3D, matières, son du moteur, poussière) et « Les variables » (`variables`, `outils/guide_variables_yopd/`, captures
   `variables_1..3.jpg`). Captures de l'utilisateur EN ANGLAIS. Idée `objet` dans « Je veux faire… », idées variable / score / taille / vehicule reliées. Sitemap : 26 pages. Défauts vus : A31 d'URGENCES.md du

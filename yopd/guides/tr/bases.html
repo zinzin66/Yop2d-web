@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Düğümlerle temel bilgiler | YopD</title>
+<meta name="description" content="YopD&#x27;ye yeni başlayanlar için mini kartlar: nesne hareket ettirme, zıplama, skor, can, sahne değiştirme, ses çalma… Bağlı düğümlerin resmi ve ayarları.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bases.html">
+<meta property="og:title" content="Düğümlerle temel bilgiler | YopD">
+<meta property="og:description" content="YopD&#x27;ye yeni başlayanlar için mini kartlar: nesne hareket ettirme, zıplama, skor, can, sahne değiştirme, ses çalma… Bağlı düğümlerin resmi ve ayarları.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/bases.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bases.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/bases.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/bases.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bases.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bases.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/bases.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bases.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bases.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bases.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/bases.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/bases.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="accueil.html">Açılış ekranı</a>
+<a href="bases.html" class="ici" aria-current="page">Düğümlerle temel bilgiler</a>
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html">Animasyon</a>
+<a href="texte.html">Metin</a>
+<a href="titres.html">Başlıklar</a>
+<a href="retouche.html">Rötuş</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">Nesne ayarları</a>
+<a href="comportement.html">Davranış</a>
+<a href="variables.html">Değişkenler</a>
+<a href="scene.html">Sahne ayarları</a>
+<a href="camera-3d.html">3D sahnenin kamerası</a>
+<a href="interface.html">Düğmeler ve arayüz</a>
+<a href="projet.html">Proje menüsü</a>
+<a href="pc.html">Bilgisayarda YopD</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Düğümlerle temel bilgiler</h1>
+<p>Mini kartlar: bir resim, birkaç düğüm, ayarlar. Hepsi bu.</p>
+<p class="langues" dir="ltr"><a href="../bases.html" hreflang="fr">Français</a> · <a href="../en/bases.html" hreflang="en">English</a> · <a href="../es/bases.html" hreflang="es">Español</a> · <a href="../de/bases.html" hreflang="de">Deutsch</a> · <a href="../it/bases.html" hreflang="it">Italiano</a> · <a href="../pt/bases.html" hreflang="pt">Português</a> · <a href="../ru/bases.html" hreflang="ru">Русский</a> · <a href="../id/bases.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/bases.html" hreflang="zh">中文</a> · <a href="../ja/bases.html" hreflang="ja">日本語</a> · <a href="../ar/bases.html" hreflang="ar">العربية</a> · <a href="../fa/bases.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis"><strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… adları örnektir: kendi nesnelerinin adlarını kullan.</p>
+<div class="method"><ul><li><a href="#deplacer-bouton">Bir nesneyi düğmeyle hareket ettirmek</a></li><li><a href="#tenir">Basılı tutarken ilerlemek</a></li><li><a href="#sauter">Düğmeyle zıplamak</a></li><li><a href="#afficher-score">Skoru göstermek</a></li><li><a href="#ramasser">Altın toplamak</a></li><li><a href="#perdre-vie">Can kaybetmek</a></li><li><a href="#recommencer">Can kalmayınca yeniden başlamak</a></li><li><a href="#score-10">Skor 10 olunca bir şey yapmak</a></li><li><a href="#changer-scene">Sahne değiştirmek</a></li><li><a href="#cacher-montrer">Bir nesneyi gizlemek ve göstermek</a></li><li><a href="#jouer-son">Ses çalmak</a></li><li><a href="#attendre">Bekleyip sonra bir şey yapmak</a></li></ul></div>
+<h2 id="deplacer-bouton">Bir nesneyi düğmeyle hareket ettirmek</h2>
+<p><strong>btn1</strong> düğmesine her dokunuşta <strong>player</strong> bir metre sağa gider.</p>
+<figure class="capture"><img src="../img/bases/tr/deplacer_bouton.png" alt="Nesneye dokununca → Şu kadar taşı" loading="lazy"><figcaption>Nesneye dokununca → Şu kadar taşı</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Şu kadar taşı</strong>: seç: <strong>player</strong>, <strong>Eklenen X</strong> = 1, <strong>Eklenen Y</strong> = 0.</li></ul></div>
+<p class="tip">💡 Sola: X = -1. Yukarı: X = 0 ve Y = 1. Mesafeler metre cinsindendir: 10 yazarsan nesne hemen ekrandan çıkar.</p>
+<h2 id="tenir">Basılı tutarken ilerlemek</h2>
+<p>Parmak <strong>btn1</strong> üzerinde kaldıkça <strong>player</strong> ilerler, parmak kalkınca durur.</p>
+<figure class="capture"><img src="../img/bases/tr/tenir.png" alt="Nesneye dokununca → İlerle · Nesneye dokunma bitince → Durdur" loading="lazy"><figcaption>Nesneye dokununca → İlerle · Nesneye dokunma bitince → Durdur</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>İlerle</strong>: seç: <strong>player</strong>, 3 m/s.</li><li><strong>Nesneye dokunma bitince</strong>: seç: <strong>btn1</strong>.</li><li><strong>Durdur</strong>: seç: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Bunlar iki ayrı küçük zincirdir. Sola gitmek için -3 yaz.</p>
+<h2 id="sauter">Düğmeyle zıplamak</h2>
+<p><strong>btn1</strong> düğmesine her dokunuşta <strong>player</strong> zıplar.</p>
+<figure class="capture"><img src="../img/bases/tr/sauter.png" alt="Nesneye dokununca → Zıpla" loading="lazy"><figcaption>Nesneye dokununca → Zıpla</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: <strong>player</strong> davranışı <strong>Düşer (yer çekimi)</strong>, zeminin davranışı <strong>Katı (hareket etmez)</strong> olmalı.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Zıpla</strong>: seç: <strong>player</strong>, 2 m.</li></ul></div>
+<p class="tip">💡 <strong>Platform karakteri</strong> <a href="comportement.html">davranışında</a> zıplama düğmesi zaten vardır: düğüm gerekmez.</p>
+<h2 id="afficher-score">Skoru göstermek</h2>
+<p><strong>btn1</strong> düğmesine her dokunuş 1 puan ekler, ekrandaki yazı kendiliğinden güncellenir.</p>
+<figure class="capture"><img src="../img/bases/tr/afficher_score.png" alt="Nesneye dokununca → Değişkene ekle" loading="lazy"><figcaption>Nesneye dokununca → Değişkene ekle</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: 0'dan başlayan tam sayı türünde bir <strong>score</strong> değişkeni oluştur (<a href="variables.html">nasıl yapılır</a>).</li><li><strong>Metin</strong>: bir <strong>Metin</strong> nesnesi koy ve içine <code>Score: {score}</code> yaz. Oyun sırasında <code>{score}</code> sayıya dönüşür. Bunun için düğüm gerekmez!</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Değişkene ekle</strong>: seç: <strong>score</strong>, <strong>Ne kadar fazla</strong> = 1.</li></ul></div>
+<p class="tip">💡 Bu, bütün değişkenlerinle çalışır, örneğin <code>Lives: {lives}</code>.</p>
+<h2 id="ramasser">Altın toplamak</h2>
+<p><strong>player</strong> bir altına dokununca altın kaybolur ve skor 1 artar. Bu 3 düğüm bütün altınlar için yeterlidir.</p>
+<figure class="capture"><img src="../img/bases/tr/ramasser.png" alt="Bir etikete değince → Yok et → Değişkene ekle" loading="lazy"><figcaption>Bir etikete değince → Yok et → Değişkene ekle</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: her altının ayarlarında <strong>Etiket</strong> kutusuna <strong>coin</strong> yaz. Bu, birkaç nesnenin ortak etiketidir.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>coin</strong>.</li><li><strong>Yok et</strong>: seç: <strong>İlgili nesne</strong>. Bu, az önce dokunulan altındır.</li><li><strong>Değişkene ekle</strong>: seç: <strong>score</strong>, <strong>Ne kadar fazla</strong> = 1.</li></ul></div>
+<p class="tip">💡 Ses eklemek için sona <strong>Ses çal</strong> düğümünü bağla.</p>
+<h2 id="perdre-vie">Can kaybetmek</h2>
+<p><strong>player</strong> bir düşmana dokununca bir can kaybeder.</p>
+<figure class="capture"><img src="../img/bases/tr/perdre_vie.png" alt="Bir etikete değince → Değişkene ekle" loading="lazy"><figcaption>Bir etikete değince → Değişkene ekle</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: 3'ten başlayan bir <strong>lives</strong> değişkeni oluştur ve her düşmanın <strong>Etiket</strong> kutusuna <strong>enemy</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>enemy</strong>.</li><li><strong>Değişkene ekle</strong>: seç: <strong>lives</strong>, <strong>Ne kadar fazla</strong> = -1.</li></ul></div>
+<p class="tip">💡 Can kazanmak için -1 yerine 1 yaz.</p>
+<h2 id="recommencer">Can kalmayınca yeniden başlamak</h2>
+<p><strong>lives</strong> 0 olur olmaz oyun, bütün canlarla en baştan başlar.</p>
+<figure class="capture"><img src="../img/bases/tr/recommencer.png" alt="Değişken değişti → Değişken ise → Oyunu yeniden başlat" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Oyunu yeniden başlat</figcaption></figure>
+<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>lives</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>lives</strong>, <strong>en çok</strong>, 0.</li></ul></div>
+<p class="tip">💡 Son düğümü <strong>evet</strong> çıkışına bağla. Bu kart “Can kaybetmek” kartıyla birlikte kullanılır.</p>
+<h2 id="score-10">Skor 10 olunca bir şey yapmak</h2>
+<p><strong>score</strong> 10 olur olmaz bir mesaj görünür.</p>
+<figure class="capture"><img src="../img/bases/tr/score_10.png" alt="Değişken değişti → Değişken ise → Kısa mesaj" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Kısa mesaj</figcaption></figure>
+<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>score</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>score</strong>, <strong>eşittir</strong>, 10.</li><li><strong>Kısa mesaj</strong>: <strong>Metin</strong> = <strong>Kazandın!</strong></li></ul></div>
+<p class="tip">💡 Skor 9'dan 12'ye atlayabiliyorsa <strong>eşittir</strong> yerine <strong>en az</strong> seç. Son düğümü <strong>evet</strong> çıkışına bağla.</p>
+<h2 id="changer-scene">Sahne değiştirmek</h2>
+<p><strong>btn1</strong> düğmesine dokununca başka bir sahne açılır.</p>
+<figure class="capture"><img src="../img/bases/tr/changer_scene.png" alt="Nesneye dokununca → Sahneye git" loading="lazy"><figcaption>Nesneye dokununca → Sahneye git</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: ikinci sahneyi oluştur.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Sahneye git</strong>: seç: <strong>Level 2</strong>.</li></ul></div>
+<p class="tip">💡 Daha yumuşak bir geçiş için <strong>Solarak sahneye git</strong> düğümünü kullan.</p>
+<h2 id="cacher-montrer">Bir nesneyi gizlemek ve göstermek</h2>
+<p><strong>btn1</strong> <strong>player</strong> nesnesini gizler, <strong>btn2</strong> geri getirir.</p>
+<figure class="capture"><img src="../img/bases/tr/cacher_montrer.png" alt="Nesneye dokununca → Gizle · Nesneye dokununca → Göster" loading="lazy"><figcaption>Nesneye dokununca → Gizle · Nesneye dokununca → Göster</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Gizle</strong>: seç: <strong>player</strong>.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn2</strong>.</li><li><strong>Göster</strong>: seç: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 <strong>Yok et</strong> ile nesne tamamen yok olur. <strong>Gizle</strong> ile geri gelebilir.</p>
+<h2 id="jouer-son">Ses çalmak</h2>
+<p><strong>btn1</strong> düğmesine her dokunuşta bir ses duyulur.</p>
+<figure class="capture"><img src="../img/bases/tr/jouer_son.png" alt="Nesneye dokununca → Ses çal" loading="lazy"><figcaption>Nesneye dokununca → Ses çal</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Ses çal</strong>: seç: <strong>Para</strong>.</li></ul></div>
+<p class="tip">💡 Projene eklediğin sesler de aynı listededir.</p>
+<h2 id="attendre">Bekleyip sonra bir şey yapmak</h2>
+<p><strong>btn1</strong> düğmesine dokunduktan 2 saniye sonra <strong>player</strong> kaybolur.</p>
+<figure class="capture"><img src="../img/bases/tr/attendre.png" alt="Nesneye dokununca → Bekle → Gizle" loading="lazy"><figcaption>Nesneye dokununca → Bekle → Gizle</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Bekle</strong>: 2 s.</li><li><strong>Gizle</strong>: seç: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Beklerken oyunun geri kalanı devam eder.</p>
+<p class="tip">🚀 <strong>YopD düzenli olarak gelişiyor!</strong> Bu yardımın biraz önünde olabilir: belki bir düğmenin yeri değişmiştir ya da bir yenilik henüz anlatılmamıştır. Denemek mi istiyorsun, bir sorun ya da fikrin mi var? Bize <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> üzerinden uğra, seve seve yanıtlarız.</p>
+</main>
+<footer>YopD · Düğümlerle temel bilgiler</footer>
+</body>
+</html>
