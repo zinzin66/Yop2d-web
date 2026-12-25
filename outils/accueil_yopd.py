@@ -564,6 +564,24 @@ PC = {
  'fa': "💻 YopD برای **رایانه (Windows 10 و 11)** هم هست، به‌صورت نسخهٔ آزمایشی. [نصب YopD روی رایانه و گرفتن خروجی ‎.exe](guide:pc)",
 }
 
+# « YopD est le futur remplaçant de Yop2D » (25/12/2026, accord de l'utilisateur) : (phrase en gras, suite). MÊME texte sur l'accueil de YopD
+# (generer_yopd.py) et sur celui de Yop2D (generer_accueil.py). Rassurer : Yop2D reste disponible. Hors fr / en : traduits par Claude, PAS RELUS.
+REMPLACE = {
+ 'fr': ("YopD est le futur remplaçant de Yop2D.", "Il est encore en test. En attendant, Yop2D reste disponible sur Google Play et continue de fonctionner. Ce sont deux applications séparées : un projet fait avec l'une ne s'ouvre pas dans l'autre."),
+ 'en': ("YopD is the future replacement for Yop2D.", "It is still in testing. In the meantime, Yop2D stays available on Google Play and keeps working. They are two separate apps: a project made with one does not open in the other."),
+ 'es': ("YopD es el futuro sustituto de Yop2D.", "Todavía está en pruebas. Mientras tanto, Yop2D sigue disponible en Google Play y sigue funcionando. Son dos aplicaciones separadas: un proyecto hecho con una no se abre en la otra."),
+ 'de': ("YopD ist der künftige Nachfolger von Yop2D.", "Es wird noch getestet. Bis dahin bleibt Yop2D bei Google Play verfügbar und funktioniert weiter. Es sind zwei getrennte Apps: Ein Projekt aus der einen lässt sich nicht in der anderen öffnen."),
+ 'it': ("YopD è il futuro sostituto di Yop2D.", "È ancora in fase di test. Nel frattempo Yop2D resta disponibile su Google Play e continua a funzionare. Sono due app separate: un progetto fatto con una non si apre nell'altra."),
+ 'pt': ("O YopD é o futuro substituto do Yop2D.", "Ele ainda está em teste. Enquanto isso, o Yop2D continua disponível no Google Play e continua funcionando. São dois aplicativos separados: um projeto feito em um não abre no outro."),
+ 'ru': ("YopD — будущая замена Yop2D.", "Он ещё тестируется. А пока Yop2D остаётся в Google Play и продолжает работать. Это два отдельных приложения: проект, созданный в одном, не открывается в другом."),
+ 'id': ("YopD adalah calon pengganti Yop2D.", "YopD masih diuji. Sementara itu, Yop2D tetap tersedia di Google Play dan tetap berfungsi. Keduanya aplikasi terpisah: proyek yang dibuat di satu aplikasi tidak bisa dibuka di aplikasi lainnya."),
+ 'tr': ("YopD, Yop2D'nin yerini alacak yeni uygulamadır.", "Hâlâ test aşamasında. Bu sırada Yop2D, Google Play'de kalmaya ve çalışmaya devam ediyor. Bunlar iki ayrı uygulamadır: birinde yapılan proje diğerinde açılmaz."),
+ 'zh': ("YopD 将来会取代 Yop2D。", "它仍在测试中。在此期间，Yop2D 仍可在 Google Play 下载，并能继续正常使用。它们是两个独立的应用：用其中一个制作的项目不能在另一个中打开。"),
+ 'ja': ("YopD は将来 Yop2D に代わるアプリです。", "まだテスト中です。それまでの間、Yop2D は引き続き Google Play で入手でき、これまでどおり使えます。2 つは別々のアプリなので、片方で作ったプロジェクトをもう片方で開くことはできません。"),
+ 'ar': ("سيحلّ YopD محلّ Yop2D في المستقبل.", "لا يزال قيد الاختبار. وحتى ذلك الحين يبقى Yop2D متاحًا على Google Play ويستمر في العمل. إنهما تطبيقان منفصلان: المشروع المصنوع بأحدهما لا يُفتح في الآخر."),
+ 'fa': ("YopD در آینده جای Yop2D را می‌گیرد.", "هنوز در حال آزمایش است. تا آن زمان، Yop2D در Google Play در دسترس می‌ماند و به کار خود ادامه می‌دهد. این‌ها دو برنامهٔ جدا هستند: پروژه‌ای که با یکی ساخته شده در دیگری باز نمی‌شود."),
+}
+
 # Mot d'accueil en bas de CHAQUE aide YopD (24/12/2026) : YopD avance vite, l'aide suit, Discord. Rassurer, ne pas faire peur. Hors fr / en : PAS RELUS.
 EVOLUE = {
  'fr': "**YopD s'améliore régulièrement !** Il peut avoir un peu d'avance sur cette aide : un bouton a peut-être changé de place, ou une nouveauté n'est pas encore expliquée. Envie d'essayer, une question, une idée ? Viens nous voir sur [le Discord](https://discord.gg/nHqCcqHZNQ), on te répondra avec plaisir.",

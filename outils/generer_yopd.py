@@ -58,7 +58,7 @@ GUIDES = [
     ('pc', 'guide_pc_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, EVOLUE   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, EVOLUE, REMPLACE   # textes de la page d'accueil de YopD
 
 # Boutons « Télécharger l'essai » (24/12/2026 ; Windows et compteurs le 25/12). Les fichiers sont dans les « Releases » de CE dépôt (Yop2d-web), jamais
 # dans celles de zinzin66/yop2d (Yop2D y cherche ses mises à jour). Android : FICHIER_APK dans la version « latest » ; Windows : FICHIER_PC dans une
@@ -319,7 +319,8 @@ def faire_accueil(langue, nb_projets):
     s += ['<div class="essai" id="essai">', '<p class="titre">⬇ %s</p>' % html.escape(bouton), '<div class="boutons">',
           bouton_essai('🤖 Android', TELECHARGEMENT, FICHIER_APK, compteur),
           bouton_essai('💻 Windows', TELECHARGEMENT_PC, FICHIER_PC, compteur), '</div>',
-          '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK, '<p class="tip">%s</p>' % f(PC[langue])]
+          '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK, '<p class="tip">%s</p>' % f(PC[langue]),
+          '<p class="tip">🔄 <strong>%s</strong> %s</p>' % tuple(html.escape(x) for x in REMPLACE[langue])]
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
               '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']
