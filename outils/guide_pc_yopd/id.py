@@ -3,7 +3,7 @@ TITRE = "YopD di PC (Windows): memasang dan mengekspor ke .exe"
 MENU = "YopD di PC"
 SOUS_TITRE = "Panduan · versi Windows"
 DESCRIPTION = "YopD juga ada untuk PC dengan Windows 10 dan 11: pasang versi PC, pindahkan proyek dari tablet ke PC, dan ekspor game-mu ke .exe."
-DEPUIS = "ℹ️ Untuk YopD di Windows, mulai dari versi uji coba Windows 6."
+DEPUIS = "ℹ️ Untuk YopD di Windows, mulai dari versi uji coba Windows 11."
 PIED = "YopD · YopD di PC"
 BLOCS = [
  ('h2', "Kegunaannya", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "Memasang YopD", 'installer'),
  ('ol', [
   "Periksa PC-mu: perlu Windows 10 atau 11, 64-bit.",
-  "Unduh file zip versi Windows di [Discord](https://discord.gg/nHqCcqHZNQ).",
+  "Unduh versi Windows (file zip) di [halaman YopD](accueil:essai).",
   "Klik kanan zip itu, lalu “Extract All”. Jangan menjalankan YopD dari dalam zip.",
   "Buka folder `YopD`, lalu klik dua kali `YopD.exe`.",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**Roda mouse**: zoom, di scene maupun di halaman node.",
   "**Tombol kanan atau tengah, ditahan**: menggeser tampilan scene.",
   "**Tombol F11**: masuk ke layar penuh atau keluar darinya.",
-  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
+  "**Tombol Esc**: menghentikan game yang sedang kamu coba. Di editor, tombol ini menutup yang terbuka, satu per satu: menu, lalu jendela.",
   "**Ctrl + Z dan Ctrl + Y**: membatalkan dan mengulangi.",
   "**Mengimpor gambar atau suara**: jendela biasa Windows terbuka untuk memilih file.",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "Di PC: di layar awal, pilih **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dari PC ke tablet caranya sama. Proyek yang diimpor adalah salinan: kerjakan di satu perangkat saja pada satu waktu."),
- ('tip', "Proyek yang disimpan dengan versi uji coba Windows 7 bisa kehilangan, di Android (versi 254 dan 255), 5 gambar bawaan YopD: peri, peti, bola, koin, dan bintang. Gambar milikmu sendiri tidak terpengaruh."),
 
  ('h2', "Menerbitkan game dari PC", 'publier'),
  ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "Jika tidak berhasil", 'souci'),
  ('ul', [
-  "**“Windows protected your PC”**: versi uji coba tidak ditandatangani. Jika file itu benar-benar dari Discord kami, pilih “More info”, lalu “Run anyway”.",
+  "**“Windows protected your PC”**: versi uji coba tidak ditandatangani. Jika file itu benar-benar dari situs atau Discord kami, pilih “More info”, lalu “Run anyway”.",
   "**YopD tidak mau mulai**: pastikan zip sudah diekstrak dan `YopD.pak` ada di sebelah `YopD.exe`.",
   "**Lambat, atau ada masalah**: kirimkan file `DIAGNOSTIC.txt`, di sebelah `YopD.exe`, di [Discord](https://discord.gg/nHqCcqHZNQ). Tidak ada data pribadi di dalamnya.",
  ]),

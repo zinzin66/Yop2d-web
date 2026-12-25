@@ -3,7 +3,7 @@ TITRE = "Bilgisayarda YopD (Windows): kurma ve .exe olarak aktarma"
 MENU = "Bilgisayarda YopD"
 SOUS_TITRE = "Kılavuz · Windows sürümü"
 DESCRIPTION = "YopD, Windows 10 ve 11 yüklü bilgisayarlar için de var: bilgisayar sürümünü kur, projeni tabletten bilgisayara taşı ve oyununu .exe olarak aktar."
-DEPUIS = "ℹ️ Windows'ta YopD için, Windows deneme sürümü 6'dan itibaren."
+DEPUIS = "ℹ️ Windows'ta YopD için, Windows deneme sürümü 11'dan itibaren."
 PIED = "YopD · Bilgisayarda YopD"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "YopD'yi kurmak", 'installer'),
  ('ol', [
   "Bilgisayarını kontrol et: 64 bit Windows 10 veya 11 gerekir.",
-  "Windows sürümünün zip dosyasını [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden indir.",
+  "Windows sürümünü (zip dosyası) [YopD sayfasından](accueil:essai) indir.",
   "Zip dosyasına sağ tıkla, sonra “Tümünü ayıkla”yı seç. YopD'yi zip'in içinden başlatma.",
   "`YopD` klasörünü aç, sonra `YopD.exe` dosyasına çift tıkla.",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**Tekerlek**: hem sahnede hem düğümler sayfasında yakınlaştırma.",
   "**Sağ veya orta düğmeyi basılı tutmak**: sahnenin görünümünü kaydırır.",
   "**F11 tuşu**: tam ekrana geçer veya çıkar.",
-  "**Esc tuşu**: denediğin oyunu durdurur. Çalışan oyun yoksa YopD'yi kapatır. Önce projeni kaydet.",
+  "**Esc tuşu**: denediğin oyunu durdurur. Düzenleyicide açık olanları teker teker kapatır: önce bir menü, sonra bir pencere.",
   "**Ctrl + Z ve Ctrl + Y**: geri al ve yinele.",
   "**Resim veya ses içe aktarmak**: dosyayı seçmek için Windows'un bildik penceresi açılır.",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "Bilgisayarda: açılış ekranında **{N:Importer (zip)...}** seçeneğini seç.",
  ]),
  ('tip', "Bilgisayardan tablete de aynı şekilde olur. İçe aktarılan proje bir kopyadır: aynı anda tek cihazda çalış."),
- ('tip', "Windows deneme sürümü 7 ile kaydedilen bir proje, Android'de (254 ve 255 sürümleri) YopD ile gelen 5 resmi kaybedebilir: cin, sandık, top, madeni para ve yıldız. Kendi resimlerin etkilenmez."),
 
  ('h2', "Oyunu bilgisayardan yayımlamak", 'publier'),
  ('p', "**{N:Projet}** → **{N:Publier le jeu (APK, page web)...}** yolunu aç."),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "Çalışmazsa", 'souci'),
  ('ul', [
-  "**“Windows bilgisayarınızı korudu”**: deneme sürümü imzalı değil. Dosyan gerçekten bizim Discord'umuzdan geldiyse “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç.",
+  "**“Windows bilgisayarınızı korudu”**: deneme sürümü imzalı değil. Dosyan gerçekten bizim sitemizden veya Discord'umuzdan geldiyse “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç.",
   "**YopD başlamıyor**: zip'in ayıklandığını ve `YopD.pak` dosyasının `YopD.exe` ile aynı yerde olduğunu kontrol et.",
   "**Yavaş veya bir hata var**: `YopD.exe` ile aynı yerdeki `DIAGNOSTIC.txt` dosyasını bize [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden gönder. İçinde kişisel hiçbir şey yok.",
  ]),

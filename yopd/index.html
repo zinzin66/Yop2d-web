@@ -26,7 +26,9 @@
 <link rel="icon" href="logo_yopd.png">
 <link rel="stylesheet" href="../guides/guide.css">
 <style>
-.essai { text-align: center; margin: 1.4rem 0; }
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
 .essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
  font-size: 1.1rem; text-decoration: none; }
 .essai .bouton:hover { filter: brightness(1.1); }
@@ -124,27 +126,37 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <p class="presente"><strong>YopD est le nouveau moteur de Yop2D, le créateur de jeux sans programmation pour Android : un cœur technique neuf, pour aller plus loin que le moteur d&#x27;origine.</strong></p>
 <p>On a gardé ce que vous aimez : créer des jeux sur sa tablette ou son téléphone en reliant des <strong>nœuds</strong>. Et on a tout changé en dessous. YopD repart d'un cœur neuf, écrit en <strong>C++</strong>, le langage des moteurs de jeux professionnels. Le résultat se voit dès la première scène.</p>
 <div class="essai" id="essai">
-<a class="bouton" href="https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk">⬇ Télécharger l&#x27;essai</a>
-<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>Téléchargements : <bdi id="essai-total"></bdi></p>
-<p class="note">Fichier APK pour Android. C'est une version de test : il peut rester des défauts, dites-les-nous sur <a href="https://discord.gg/nHqCcqHZNQ">le Discord</a>.</p>
+<p class="titre">⬇ Télécharger l&#x27;essai</p>
+<div class="boutons">
+<div class="choix" data-fichier="YopD.apk" data-nom="YopD"><a class="bouton" href="https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk">🤖 Android</a><p class="infos" hidden><bdi class="numero"></bdi><span class="point"> · </span>Téléchargements : <bdi class="total"></bdi></p></div>
+<div class="choix" data-fichier="YopD-Windows.zip" data-nom="YopD PC"><a class="bouton" href="https://github.com/zinzin66/Yop2d-web/releases/download/yopd-windows/YopD-Windows.zip">💻 Windows</a><p class="infos" hidden><bdi class="numero"></bdi><span class="point"> · </span>Téléchargements : <bdi class="total"></bdi></p></div>
+</div>
+<p class="note">C'est une version de test : il peut rester des défauts, dites-les-nous sur <a href="https://discord.gg/nHqCcqHZNQ">le Discord</a>.</p>
 </div>
 <script>
 fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
-  var total = 0, derniere = null;
-  liste.forEach(function (v) {
-    if (v.draft) return;
-    v.assets.forEach(function (a) { if (a.name === 'YopD.apk') { total += a.download_count; if (!derniere && !v.prerelease) derniere = v; } });
+  function numero(texte) { var m = (texte || '').match(/(?:yopd|essai)[ -]*(\d+)/i); return m ? +m[1] : 0; }
+  document.querySelectorAll('#essai [data-fichier]').forEach(function (bloc) {
+    var total = 0, dernier = null;
+    liste.forEach(function (v) {
+      if (v.draft) return;
+      v.assets.forEach(function (a) {
+        if (a.name !== bloc.dataset.fichier) return;
+        total += a.download_count;
+        var n = Math.max(numero(v.name), numero(v.tag_name));
+        if (!dernier || n > dernier.n) dernier = { n: n, lien: a.browser_download_url };
+      });
+    });
+    if (!dernier) { bloc.hidden = true; return; }
+    bloc.querySelector('.bouton').href = dernier.lien;
+    bloc.querySelector('.numero').textContent = dernier.n ? bloc.dataset.nom + ' ' + dernier.n : '';
+    bloc.querySelector('.point').hidden = !dernier.n;
+    bloc.querySelector('.total').textContent = total.toLocaleString(document.documentElement.lang);
+    bloc.querySelector('.infos').hidden = false;
   });
-  var bloc = document.getElementById('essai');
-  if (!derniere) { bloc.hidden = true; return; }
-  var numero = (derniere.tag_name.match(/\d+/) || [''])[0];
-  document.getElementById('essai-numero').textContent = numero ? 'YopD ' + numero : '';
-  document.getElementById('essai-point').hidden = !numero;
-  document.getElementById('essai-total').textContent = total.toLocaleString(document.documentElement.lang);
-  document.getElementById('essai-infos').hidden = false;
 }).catch(function () {});
 </script>
-<p class="tip">💻 YopD existe aussi pour <strong>PC (Windows 10 et 11)</strong>, en version de test : le fichier est sur <a href="https://discord.gg/nHqCcqHZNQ">le Discord</a>. <a href="guides/pc.html">Installer YopD sur PC et exporter un jeu en .exe</a></p>
+<p class="tip">💻 YopD existe aussi pour <strong>PC (Windows 10 et 11)</strong>, en version de test. <a href="guides/pc.html">Installer YopD sur PC et exporter un jeu en .exe</a></p>
 <section class="bloc-yopd">
 <h2><span class="icone" aria-hidden="true">⚡</span>Un cœur en C++, taillé pour la vitesse</h2>
 <p>Le moteur, l'éditeur et vos nœuds tournent en code compilé pour l'appareil, au plus près de sa carte graphique, sans machine virtuelle au milieu. En 3D, cela veut dire <strong>beaucoup plus d'images par seconde</strong> : des jeux plus fluides, même sur les tablettes et téléphones modestes.</p>

@@ -3,7 +3,7 @@ TITRE = "YopD no PC (Windows): instalar e exportar em .exe"
 MENU = "YopD no PC"
 SOUS_TITRE = "Guia · versão Windows"
 DESCRIPTION = "O YopD também existe para PCs com Windows 10 e 11: instale a versão PC, passe um projeto do tablet para o PC e exporte seu jogo em .exe."
-DEPUIS = "ℹ️ Para o YopD no Windows, a partir da versão de teste 6 para Windows."
+DEPUIS = "ℹ️ Para o YopD no Windows, a partir da versão de teste 11 para Windows."
 PIED = "YopD · YopD no PC"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "Instalar o YopD", 'installer'),
  ('ol', [
   "Confira seu PC: é preciso ter Windows 10 ou 11, de 64 bits.",
-  "Baixe o arquivo zip da versão Windows no [Discord](https://discord.gg/nHqCcqHZNQ).",
+  "Baixe a versão Windows (um arquivo zip) na [página do YopD](accueil:essai).",
   "Clique com o botão direito no zip e escolha “Extrair tudo”. Não abra o YopD de dentro do zip.",
   "Abra a pasta `YopD` e dê dois cliques em `YopD.exe`.",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**A roda**: zoom, na cena e na página dos nós.",
   "**O botão direito ou o do meio, segurado**: mover a vista da cena.",
   "**A tecla F11**: entrar na tela cheia ou sair dela.",
-  "**A tecla Esc**: para o jogo que você está testando. Se nenhum jogo estiver rodando, ela fecha o YopD. Salve seu projeto antes.",
+  "**A tecla Esc**: para o jogo que você está testando. No editor, ela fecha o que está aberto, uma coisa de cada vez: um menu, depois uma janela.",
   "**Ctrl + Z e Ctrl + Y**: desfazer e refazer.",
   "**Importar uma imagem ou um som**: a janela normal do Windows se abre para escolher o arquivo.",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "No PC: na tela inicial, escolha **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Do PC para o tablet é igual. O projeto importado é uma cópia: trabalhe em um só aparelho de cada vez."),
- ('tip', "Um projeto salvo com a versão de teste 7 para Windows pode perder no Android (versões 254 e 255) 5 imagens que vêm com o YopD: o duende, a caixa, a bola, a moeda e a estrela. Suas próprias imagens não são afetadas."),
 
  ('h2', "Publicar o jogo pelo PC", 'publier'),
  ('p', "Abra **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "Se não funcionar", 'souci'),
  ('ul', [
-  "**“O Windows protegeu o computador”**: a versão de teste não é assinada. Se o arquivo vem mesmo do nosso Discord, escolha “Mais informações” e depois “Executar assim mesmo”.",
+  "**“O Windows protegeu o computador”**: a versão de teste não é assinada. Se o arquivo vem mesmo do nosso site ou do nosso Discord, escolha “Mais informações” e depois “Executar assim mesmo”.",
   "**O YopD não abre**: confira se o zip foi extraído e se `YopD.pak` está ao lado de `YopD.exe`.",
   "**Está lento ou há um defeito**: envie o arquivo `DIAGNOSTIC.txt`, que fica ao lado de `YopD.exe`, no [Discord](https://discord.gg/nHqCcqHZNQ). Ele não contém nada pessoal.",
  ]),

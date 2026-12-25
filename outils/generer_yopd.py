@@ -60,31 +60,50 @@ GUIDES = [
 
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, EVOLUE   # textes de la page d'accueil de YopD
 
-# Bouton « Télécharger l'essai » (24/12/2026). L'APK de YopD est dans les « Releases » de CE dépôt (Yop2d-web), jamais dans celles de
-# zinzin66/yop2d (Yop2D y cherche ses mises à jour). Nouvel essai = nouvelle Release, tag « yopd-<numéro> », fichier nommé exactement
-# FICHIER_APK : le lien ci-dessous donne toujours la dernière. Le petit programme de la page demande à GitHub le numéro de l'essai et
-# le nombre de téléchargements (toutes les Releases additionnées) ; s'il n'y a pas encore de fichier, le bouton est caché.
+# Boutons « Télécharger l'essai » (24/12/2026 ; Windows et compteurs le 25/12). Les fichiers sont dans les « Releases » de CE dépôt (Yop2d-web), jamais
+# dans celles de zinzin66/yop2d (Yop2D y cherche ses mises à jour). Android : FICHIER_APK dans la version « latest » ; Windows : FICHIER_PC dans une
+# version « pre-release » (sinon le lien « latest » d'Android casse). Le petit programme de la page demande à GitHub, pour chaque fichier, le numéro
+# de l'essai (le plus grand des numéros lus dans le NOM et dans l'étiquette de la version : « yopd-259 », « essai 11 »), la bonne adresse et le nombre de
+# téléchargements (toutes les versions additionnées). Fichier absent = bouton caché. ATTENTION : remplacer le fichier d'une version remet SON
+# compteur à zéro chez GitHub ; faire une NOUVELLE version à chaque essai garde le total.
 DEPOT_APK = 'zinzin66/Yop2d-web'
 FICHIER_APK = 'YopD.apk'
+FICHIER_PC = 'YopD-Windows.zip'
 TELECHARGEMENT = 'https://github.com/%s/releases/latest/download/%s' % (DEPOT_APK, FICHIER_APK)
+TELECHARGEMENT_PC = 'https://github.com/%s/releases/download/yopd-windows/%s' % (DEPOT_APK, FICHIER_PC)
 SCRIPT_APK = '''<script>
 fetch('https://api.github.com/repos/%s/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
-  var total = 0, derniere = null;
-  liste.forEach(function (v) {
-    if (v.draft) return;
-    v.assets.forEach(function (a) { if (a.name === '%s') { total += a.download_count; if (!derniere && !v.prerelease) derniere = v; } });
+  function numero(texte) { var m = (texte || '').match(/(?:yopd|essai)[ -]*(\\d+)/i); return m ? +m[1] : 0; }
+  document.querySelectorAll('#essai [data-fichier]').forEach(function (bloc) {
+    var total = 0, dernier = null;
+    liste.forEach(function (v) {
+      if (v.draft) return;
+      v.assets.forEach(function (a) {
+        if (a.name !== bloc.dataset.fichier) return;
+        total += a.download_count;
+        var n = Math.max(numero(v.name), numero(v.tag_name));
+        if (!dernier || n > dernier.n) dernier = { n: n, lien: a.browser_download_url };
+      });
+    });
+    if (!dernier) { bloc.hidden = true; return; }
+    bloc.querySelector('.bouton').href = dernier.lien;
+    bloc.querySelector('.numero').textContent = dernier.n ? bloc.dataset.nom + ' ' + dernier.n : '';
+    bloc.querySelector('.point').hidden = !dernier.n;
+    bloc.querySelector('.total').textContent = total.toLocaleString(document.documentElement.lang);
+    bloc.querySelector('.infos').hidden = false;
   });
-  var bloc = document.getElementById('essai');
-  if (!derniere) { bloc.hidden = true; return; }
-  var numero = (derniere.tag_name.match(/\\d+/) || [''])[0];
-  document.getElementById('essai-numero').textContent = numero ? 'YopD ' + numero : '';
-  document.getElementById('essai-point').hidden = !numero;
-  document.getElementById('essai-total').textContent = total.toLocaleString(document.documentElement.lang);
-  document.getElementById('essai-infos').hidden = false;
 }).catch(function () {});
-</script>''' % (DEPOT_APK, FICHIER_APK)
+</script>''' % DEPOT_APK
 
-STYLE = '''.essai { text-align: center; margin: 1.4rem 0; }
+
+def bouton_essai(nom, adresse, fichier, compteur):
+    return ('<div class="choix" data-fichier="%s" data-nom="%s"><a class="bouton" href="%s">%s</a><p class="infos" hidden><bdi class="numero"></bdi>'
+            '<span class="point"> · </span>%s : <bdi class="total"></bdi></p></div>' % (fichier, 'YopD PC' if fichier == FICHIER_PC else 'YopD', adresse, nom, html.escape(compteur)))
+
+
+STYLE = '''.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
 .essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
  font-size: 1.1rem; text-decoration: none; }
 .essai .bouton:hover { filter: brightness(1.1); }
@@ -199,6 +218,8 @@ def forme(texte, langue, ici, noms=None):
             if guide not in dict(GUIDES):
                 sys.exit('Lien vers un guide inconnu : %s' % guide)
             cible = relatif(ici, page_guide(guide, langue_guides(langue)))   # pas de guide dans la langue : l'anglais
+        elif cible.startswith('accueil:'):   # l'accueil de YopD dans la même langue, ex. (accueil:essai) = les boutons de téléchargement
+            cible = '%s#%s' % (relatif(ici, page_accueil(langue)), cible[8:])
         return '<a href="%s">%s</a>' % (cible, m.group(1))
     texte = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lien, texte)
     texte = re.sub(r'`([^`]+)`', r'<code>\1</code>', texte)
@@ -295,8 +316,9 @@ def faire_accueil(langue, nb_projets):
           '<p class="accroche">%s</p>' % html.escape(a['accroche']), ligne_langues(langue, ici, adresses), '</header>', '<main>',
           '<p class="presente"><strong>%s</strong></p>' % html.escape(phrase), '<p>%s</p>' % f(a['intro'])]
     bouton, compteur, note = TELECHARGER[langue]
-    s += ['<div class="essai" id="essai">', '<a class="bouton" href="%s">⬇ %s</a>' % (TELECHARGEMENT, html.escape(bouton)),
-          '<p class="infos" id="essai-infos" hidden><bdi id="essai-numero"></bdi><span id="essai-point"> · </span>%s : <bdi id="essai-total"></bdi></p>' % html.escape(compteur),
+    s += ['<div class="essai" id="essai">', '<p class="titre">⬇ %s</p>' % html.escape(bouton), '<div class="boutons">',
+          bouton_essai('🤖 Android', TELECHARGEMENT, FICHIER_APK, compteur),
+          bouton_essai('💻 Windows', TELECHARGEMENT_PC, FICHIER_PC, compteur), '</div>',
           '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK, '<p class="tip">%s</p>' % f(PC[langue])]
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),

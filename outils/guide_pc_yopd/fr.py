@@ -3,7 +3,7 @@ TITRE = "YopD sur PC (Windows) : installer, exporter en .exe"
 MENU = "YopD sur PC"
 SOUS_TITRE = "Guide · version Windows"
 DESCRIPTION = "YopD existe aussi pour les PC sous Windows 10 et 11 : installer la version PC, passer un projet de la tablette au PC, et exporter son jeu en .exe."
-DEPUIS = "ℹ️ Pour YopD sur Windows, à partir de l'essai Windows 6."
+DEPUIS = "ℹ️ Pour YopD sur Windows, à partir de l'essai Windows 11."
 PIED = "YopD · YopD sur PC"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "Installer YopD", 'installer'),
  ('ol', [
   "Vérifie ton PC : il faut Windows 10 ou 11, en 64 bits.",
-  "Télécharge le fichier zip de la version Windows sur [le Discord](https://discord.gg/nHqCcqHZNQ).",
+  "Télécharge la version Windows (un fichier zip) sur [la page de YopD](accueil:essai).",
   "Clic droit sur le zip, puis « Extraire tout ». Ne lance pas YopD depuis le zip.",
   "Ouvre le dossier `YopD`, puis double-clique sur `YopD.exe`.",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**La molette** : zoomer, dans la scène comme sur la page des nœuds.",
   "**Le bouton droit ou celui du milieu, tenu** : déplacer la vue de la scène.",
   "**La touche F11** : passer en plein écran, ou en sortir.",
-  "**La touche Échap** : arrête le jeu que tu essaies. Si aucun jeu ne tourne, elle ferme YopD. Enregistre ton projet avant.",
+  "**La touche Échap** : arrête le jeu que tu essaies. Dans l'éditeur, elle ferme ce qui est ouvert, une chose à la fois : un menu, puis une fenêtre.",
   "**Ctrl + Z et Ctrl + Y** : annuler et refaire.",
   "**Importer une image ou un son** : la fenêtre habituelle de Windows s'ouvre pour choisir le fichier.",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "Sur le PC : dans l'écran d'accueil, choisis **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Du PC vers la tablette, c'est pareil. Le projet importé est une copie : continue sur un seul appareil à la fois."),
- ('tip', "Un projet enregistré avec l'essai Windows 7 peut perdre, sur Android (essais 254 et 255), 5 images fournies avec YopD : le lutin, la caisse, la balle, la pièce et l'étoile. Tes propres images ne sont pas touchées."),
 
  ('h2', "Publier le jeu depuis le PC", 'publier'),
  ('p', "Ouvre **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "Si ça ne marche pas", 'souci'),
  ('ul', [
-  "**« Windows a protégé votre ordinateur »** : la version de test n'est pas signée. Si ton fichier vient bien de notre Discord, choisis « Informations complémentaires », puis « Exécuter quand même ».",
+  "**« Windows a protégé votre ordinateur »** : la version de test n'est pas signée. Si ton fichier vient bien de notre site ou de notre Discord, choisis « Informations complémentaires », puis « Exécuter quand même ».",
   "**YopD ne démarre pas** : vérifie que le zip est extrait et que `YopD.pak` est à côté de `YopD.exe`.",
   "**C'est lent, ou il y a un défaut** : envoie-nous le fichier `DIAGNOSTIC.txt`, à côté de `YopD.exe`, sur [le Discord](https://discord.gg/nHqCcqHZNQ). Il ne contient rien de personnel.",
  ]),
