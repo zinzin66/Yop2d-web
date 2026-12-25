@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "Le choix de la poussière"),
  ('p', "Les autres réglages de cette partie sont dans l'aide [Comportement](guide:comportement)."),
 
+ ('h2', "Annuler une erreur", 'annuler'),
+ ('p', "En haut de l'écran, à côté des onglets, il y a deux flèches : **↶** annule ce qui vient d'être fait, **↷** le refait (à partir de l'essai 259). Elles marchent dans les pages **{N:Scène}** et **{N:Nœuds}**, pour les variables et pour les histoires, jusqu'à 60 fois de suite."),
+ ('p', "Chaque outil (musique, animation, particules…) a ses propres flèches. Un fichier supprimé (image, son…) ne revient pas."),
+
  ('h2', "Si ça ne marche pas", 'souci'),
  ('ul', [
   "**L'objet est invisible** : regarde si **{N:Visible}** est coché, puis si **{N:Opacité}** n'est pas à 0 %.",

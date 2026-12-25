@@ -109,6 +109,7 @@ BLOCS = [
   "**A good fire**: {N:Lumineux} on, yellow at the start, red at the end, big at the start, small at the end.",
   "**Good smoke**: {N:Lumineux} off, gray, small at the start, big at the end, low opacity.",
   "**Rain and snow**: a large {N:Zone de départ}, a downward direction, and place the effect above the screen.",
+  "**↶** and **↷** undo or redo, as many times as you need (from test build 259).",
  ]),
 
  ('h2', "Going further", 'plus'),

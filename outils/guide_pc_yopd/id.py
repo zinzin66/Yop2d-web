@@ -25,6 +25,7 @@ BLOCS = [
   "**Tombol kanan atau tengah, ditahan**: menggeser tampilan scene.",
   "**Tombol F11**: masuk ke layar penuh atau keluar darinya.",
   "**Tombol Esc**: menghentikan game yang sedang kamu coba. Jika tidak ada game yang berjalan, tombol ini menutup YopD. Simpan proyekmu dulu.",
+  "**Ctrl + Z dan Ctrl + Y**: membatalkan dan mengulangi.",
   "**Mengimpor gambar atau suara**: jendela biasa Windows terbuka untuk memilih file.",
  ]),
 

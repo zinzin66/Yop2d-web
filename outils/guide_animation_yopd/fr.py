@@ -79,7 +79,7 @@ BLOCS = [
   "**{N:Enlever la clé}** : la clé disparaît. La première, elle, reste toujours.",
  ]),
  ('tip', "Si l'écran est petit, **fais glisser le menu de droite vers le haut** : le bouton **{N:Changer l'objet...}** est tout en bas. Et **{N:Voir la scène} : {N:non}** cache le décor quand il te gêne."),
- ('p', "À gauche, **{N:En boucle}** fait recommencer le mouvement sans fin, **{N:Durée}** règle sa longueur, et **{N:Annuler (outil)}** revient en arrière si tu t'es trompé."),
+ ('p', "À gauche, **{N:En boucle}** fait recommencer le mouvement sans fin, **{N:Durée}** règle sa longueur, et **↶** revient en arrière si tu t'es trompé. **↷** refait ce qui a été annulé (à partir de l'essai 259)."),
 
  ('h2', "5. Marcher en avançant : les blocs d'images", 'blocs'),
  ('p', "Un personnage qui glisse sans bouger les pattes, c'est bizarre. On ajoute donc son animation **dans** le mouvement :"),

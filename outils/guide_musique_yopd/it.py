@@ -22,7 +22,7 @@ BLOCS = [
   "**A sinistra**, gli **{N:Instruments}**: una riga per ogni strumento musicale. **{N:Muet}** lo fa tacere, **{N:Seul}** fa tacere tutti gli altri, il **cursore verde** regola il suo volume.",
   "**A destra**, la griglia: le colonne numerate sono le **battute** (il tempo che passa). Un rettangolo colorato è un **blocco**.",
   "**In alto**: il **nome** della musica, **{N:▶ Écouter}**, la **{N:Vitesse}**, il numero di battute (pulsanti **–** e **+**) e **{N:Boucle}** (la musica ricomincia dall'inizio, senza interruzioni).",
-  "**{N:Annuler (outil)|Annuler}** torna indietro, tutte le volte che serve.",
+  "**↶** e **↷** tornano indietro o rifanno, tutte le volte che serve (dalla versione di prova 259).",
  ]),
  ('tip', "Con **due dita** sulla griglia, ti sposti e ingrandisci. Un dito che scorre sulla colonna degli strumenti musicali la fa scorrere."),
 
@@ -34,7 +34,7 @@ BLOCS = [
   "Quando ti piace, tocca **{N:Garder celle-ci}**.",
  ]),
  ('img', 'musique_3.jpg', "{N:Inventer une musique}: un'atmosfera, e YopD sceglie i blocchi e gli strumenti musicali"),
- ('p', "Niente va perso: **{N:Annuler (outil)|Annuler}** ti riporta la musica di prima."),
+ ('p', "Niente va perso: **↶** ti riporta la musica di prima."),
 
  ('h2', "4. Mettere un blocco", 'bloc'),
  ('ol', [
@@ -82,7 +82,7 @@ BLOCS = [
  ('h2', "8. Una musica nuova, o riaprirne una", 'nouvelle'),
  ('img', 'musique_8.jpg', "Una musica nuova di zecca, dopo {N:Nouvelle (musique)|Nouvelle}"),
  ('ul', [
-  "**{N:Nouvelle (musique)|Nouvelle}** riparte da una musica vuota. Quella di prima torna con {N:Annuler (outil)|Annuler}.",
+  "**{N:Nouvelle (musique)|Nouvelle}** riparte da una musica vuota. Quella di prima torna con ↶.",
   "**{N:Ouvrir...}** mostra le musiche del tuo progetto e dieci musiche **già pronte**, da ascoltare e poi trasformare.",
  ]),
  ('p', "Le musiche fatte con Yop2D o Yop2D Next (file `.musique.json`) si aprono anche con **{N:Ouvrir...}**."),

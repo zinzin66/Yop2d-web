@@ -22,7 +22,7 @@ BLOCS = [
   "**On the left**, the **{N:Instruments}**: one row per instrument. **{N:Muet}** silences it, **{N:Seul}** silences all the others, the **green slider** sets its volume.",
   "**On the right**, the grid: the numbered columns are the **bars** (time passing). A coloured rectangle is a **block**.",
   "**At the top**: the **name** of the tune, **{N:▶ Écouter}**, the **{N:Vitesse}**, the number of bars (**–** and **+** buttons) and **{N:Boucle}** (the music starts again with no gap).",
-  "**{N:Annuler (outil)|Annuler}** goes back, as many times as you need.",
+  "**↶** and **↷** undo or redo, as many times as you need (from test build 259).",
  ]),
  ('tip', "With **two fingers** on the grid, you move around and zoom. One finger sliding on the instrument column scrolls it."),
 
@@ -34,7 +34,7 @@ BLOCS = [
   "When you like it, tap **{N:Garder celle-ci}**.",
  ]),
  ('img', 'musique_3.jpg', "{N:Inventer une musique}: one mood, and YopD picks the blocks and the instruments"),
- ('p', "Nothing is lost: **{N:Annuler (outil)|Annuler}** brings your previous tune back."),
+ ('p', "Nothing is lost: **↶** brings your previous tune back."),
 
  ('h2', "4. Place a block", 'bloc'),
  ('ol', [
@@ -82,7 +82,7 @@ BLOCS = [
  ('h2', "8. A new tune, or reopen one", 'nouvelle'),
  ('img', 'musique_8.jpg', "A brand-new tune, after {N:Nouvelle (musique)|Nouvelle}"),
  ('ul', [
-  "**{N:Nouvelle (musique)|Nouvelle}** starts again from an empty tune. The previous one comes back with {N:Annuler (outil)|Annuler}.",
+  "**{N:Nouvelle (musique)|Nouvelle}** starts again from an empty tune. The previous one comes back with ↶.",
   "**{N:Ouvrir...}** shows the tunes of your project and ten **ready-made** tunes, to listen to and then transform.",
  ]),
  ('p', "Tunes made with Yop2D or Yop2D Next (`.musique.json` files) also open with **{N:Ouvrir...}**."),

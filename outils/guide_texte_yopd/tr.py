@@ -63,7 +63,7 @@ BLOCS = [
 
  ('h2', "6. Sakla ya da vazgeç", 'garder'),
  ('ul', [
-  "**↩** ve **↪** geri alır ya da yineler, istediğin kadar.",
+  "**↶** ve **↷** geri alır ya da yineler, istediğin kadar.",
   "**{N:Valider}** her şeyi saklar ve pencereyi kapatır.",
   "**{N:Annuler}** pencereyi kapatır ve metni önceki hâline getirir.",
  ]),

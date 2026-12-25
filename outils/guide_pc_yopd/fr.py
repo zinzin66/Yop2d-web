@@ -25,6 +25,7 @@ BLOCS = [
   "**Le bouton droit ou celui du milieu, tenu** : déplacer la vue de la scène.",
   "**La touche F11** : passer en plein écran, ou en sortir.",
   "**La touche Échap** : arrête le jeu que tu essaies. Si aucun jeu ne tourne, elle ferme YopD. Enregistre ton projet avant.",
+  "**Ctrl + Z et Ctrl + Y** : annuler et refaire.",
   "**Importer une image ou un son** : la fenêtre habituelle de Windows s'ouvre pour choisir le fichier.",
  ]),
 

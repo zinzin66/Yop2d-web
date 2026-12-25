@@ -43,7 +43,7 @@ BLOCS = [
   "**{N:Main}**: menggeser gambar tanpa menggambar apa pun.",
   "**{N:Bouger}**: memindahkan satu bagian utuh sekaligus (misalnya mata yang letaknya kurang pas).",
   "**{N:Enlever}**: sentuh sebuah titik tanpa menggeser, titik itu menjadi putih; {N:Enlever} menghapusnya.",
-  "**{N:Annuler (outil)|Annuler}**: mundur satu langkah. **{N:Tout voir}**: menampilkan seluruh gambar.",
+  "**↶** dan **↷** membatalkan atau mengulangi, sebanyak yang kamu perlukan (mulai versi uji 259). **{N:Tout voir}**: menampilkan seluruh gambar.",
  ]),
  ('tip', "Untuk **zoom**, renggangkan dua jari di gambar, alat apa pun yang sedang dipilih. Tidak ada yang tergambar selama zoom."),
  ('img', 'portrait_4.jpg', "Garis tepi mata kiri, dalam bentuk titik: titik putih sedang dipilih, {N:Enlever} siap dipakai"),

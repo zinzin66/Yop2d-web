@@ -25,6 +25,7 @@ BLOCS = [
   "**The right or middle button, held down**: move the view of the scene.",
   "**The F11 key**: enter or leave full screen.",
   "**The Esc key**: stops the game you are testing. If no game is running, it closes YopD. Save your project first.",
+  "**Ctrl + Z and Ctrl + Y**: undo and redo.",
   "**Importing an image or a sound**: the usual Windows dialog opens so you can choose the file.",
  ]),
 

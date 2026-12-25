@@ -43,7 +43,7 @@ BLOCS = [
   "**{N:Main}**: sposta l'immagine senza disegnare nulla.",
   "**{N:Bouger}**: fa scorrere un'intera parte in una volta (un occhio fuori posto, per esempio).",
   "**{N:Enlever}**: tocca un punto senza muovere il dito, diventa bianco; {N:Enlever} lo elimina.",
-  "**{N:Annuler (outil)|Annuler}**: torna indietro di un passo. **{N:Tout voir}**: mostra l'immagine intera.",
+  "**↶** e **↷** tornano indietro o rifanno, tutte le volte che serve (dalla versione di prova 259). **{N:Tout voir}**: mostra l'immagine intera.",
  ]),
  ('tip', "Per lo **zoom**, allarga due dita sull'immagine, con qualsiasi strumento. Durante lo zoom non si disegna nulla."),
  ('img', 'portrait_4.jpg', "Il contorno dell'occhio sinistro, a punti: il punto bianco è selezionato, {N:Enlever} è pronto"),

@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "Toz seçimi"),
  ('p', "Bu bölümün diğer ayarları [Davranış](guide:comportement) rehberindedir."),
 
+ ('h2', "Bir hatayı geri almak", 'annuler'),
+ ('p', "Ekranın üstünde, sekmelerin yanında iki ok vardır: **↶** son yapılanı geri alır, **↷** onu yeniden yapar (259 numaralı deneme sürümünden itibaren). **{N:Scène}** ve **{N:Nœuds}** sayfalarında, değişkenlerde ve hikâyelerde çalışırlar; art arda 60 kereye kadar."),
+ ('p', "Her aracın (müzik, animasyon, parçacıklar…) kendi okları vardır. Silinen bir dosya (resim, ses…) geri gelmez."),
+
  ('h2', "Çalışmıyorsa", 'souci'),
  ('ul', [
   "**Nesne görünmüyor**: **{N:Visible}** işaretli mi, sonra **{N:Opacité}** 0 % olmasın diye bak.",

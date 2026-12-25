@@ -143,6 +143,10 @@ I('prefab', 'objets', '📚', {
 I('objet', 'objets', '🎛️', {
     'fr': ("Régler un objet (place, taille, couleur, image)", "objet réglage réglages inspecteur propriétés place position angle tourner tag nom matière opacité transparent miroir chaîne déformé moteur poussière pneus"),
     'en': ("Set up an object (position, size, colour, image)", "object setting settings inspector properties place position angle turn tag name material opacity transparent mirror chain distorted engine dust tyres")}, guides=['objet'])
+I('annuler', 'objets', '↩️', {
+    'fr': ("Annuler une erreur, revenir en arrière", "annuler refaire revenir arrière retour erreur trompé défaire rétablir flèche flèches undo redo ctrl z supprimé effacé par erreur récupérer"),
+    'en': ("Undo a mistake, go back", "undo redo back mistake error wrong revert restore arrow arrows ctrl z deleted erased by accident recover")},
+  guides=['objet#annuler', 'pc#souris'])
 I('comportement', 'objets', '⚙️', {
     'fr': ("Choisir comment un objet bouge (comportement)", "comportement façon bouger réglage réglages fenêtre solide décor traverser traversable bloquer mur sol collision capteur échelle gravité tomber patrouille plateforme sans nœud"),
     'en': ("Choose how an object moves (behaviour)", "behaviour behavior way moving setting settings window solid scenery pass through block wall floor ground collision sensor ladder gravity fall patrol platform without node")},

@@ -78,7 +78,7 @@ BLOCS = [
   "**{N:Enlever la clé}**: la chiave sparisce. La prima, invece, resta sempre.",
  ]),
  ('tip', "Se lo schermo è piccolo, **fai scorrere il menu di destra verso l'alto**: il pulsante **{N:Changer l'objet...}** è in fondo. E **{N:Voir la scène} : {N:non}** nasconde lo scenario quando ti dà fastidio."),
- ('p', "A sinistra, **{N:En boucle}** ripete il movimento senza fine, **{N:Durée}** ne regola la lunghezza e **{N:Annuler (outil)}** torna indietro se hai sbagliato."),
+ ('p', "A sinistra, **{N:En boucle}** ripete il movimento senza fine, **{N:Durée}** ne regola la lunghezza e **↶** torna indietro se hai sbagliato. **↷** rifà ciò che è stato annullato (dalla versione di prova 259)."),
 
  ('h2', "5. Camminare avanzando: i blocchi di immagini", 'blocs'),
  ('p', "Un personaggio che scivola senza muovere le zampe è strano. Perciò aggiungi la sua animazione **dentro** il movimento:"),

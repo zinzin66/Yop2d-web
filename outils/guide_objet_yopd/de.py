@@ -73,6 +73,10 @@ BLOCS = [
  ('img', 'objet_7.jpg', "Die Auswahl des Staubs"),
  ('p', "Die anderen Einstellungen dieses Teils stehen in der Anleitung [Verhalten](guide:comportement)."),
 
+ ('h2', "Einen Fehler rückgängig machen", 'annuler'),
+ ('p', "Oben am Bildschirm, neben den Reitern, gibt es zwei Pfeile: **↶** macht den letzten Schritt rückgängig, **↷** stellt ihn wieder her (ab Testversion 259). Sie funktionieren auf den Seiten **{N:Scène}** und **{N:Nœuds}**, bei Variablen und bei Geschichten, bis zu 60 Mal hintereinander."),
+ ('p', "Jedes Werkzeug (Musik, Animation, Partikel…) hat seine eigenen Pfeile. Eine gelöschte Datei (Bild, Ton…) kommt nicht zurück."),
+
  ('h2', "Wenn es nicht klappt", 'souci'),
  ('ul', [
   "**Das Objekt ist unsichtbar**: Prüfe, ob **{N:Visible}** angehakt ist und ob **{N:Opacité}** nicht auf 0 % steht.",

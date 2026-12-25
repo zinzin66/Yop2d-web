@@ -43,7 +43,7 @@ BLOCS = [
   "**{N:Main}**: mueve la imagen sin dibujar nada.",
   "**{N:Bouger}**: desplaza una parte entera de una vez (un ojo mal colocado, por ejemplo).",
   "**{N:Enlever}**: toca un punto sin mover el dedo y se pone blanco; {N:Enlever} lo borra.",
-  "**{N:Annuler (outil)|Annuler}**: deshace el último paso. **{N:Tout voir}**: muestra la imagen entera.",
+  "**↶** y **↷** deshacen o rehacen, tantas veces como haga falta (a partir de la versión de prueba 259). **{N:Tout voir}**: muestra la imagen entera.",
  ]),
  ('tip', "Para **hacer zoom**, separa dos dedos sobre la imagen, sea cual sea la herramienta elegida. Mientras haces zoom no se dibuja nada."),
  ('img', 'portrait_4.jpg', "El contorno del ojo izquierdo, con puntos: el punto blanco está elegido y {N:Enlever} está listo"),

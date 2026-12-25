@@ -78,7 +78,7 @@ BLOCS = [
   "**{N:Enlever la clé}**: a chave some. Já a primeira fica sempre.",
  ]),
  ('tip', "Se a tela for pequena, **deslize o menu da direita para cima**: o botão **{N:Changer l'objet...}** fica lá no fim. E **{N:Voir la scène} : {N:non}** esconde o cenário quando ele atrapalha."),
- ('p', "À esquerda, **{N:En boucle}** repete o movimento sem parar, **{N:Durée}** ajusta quanto tempo ele dura e **{N:Annuler (outil)}** volta atrás se você errou."),
+ ('p', "À esquerda, **{N:En boucle}** repete o movimento sem parar, **{N:Durée}** ajusta quanto tempo ele dura e **↶** volta atrás se você errou. **↷** refaz o que foi desfeito (a partir do teste 259)."),
 
  ('h2', "5. Andar enquanto avança: os blocos de imagens", 'blocs'),
  ('p', "Um personagem que desliza sem mexer as patas fica estranho. Por isso, você coloca a animação dele **dentro** do movimento:"),

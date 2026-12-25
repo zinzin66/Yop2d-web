@@ -22,7 +22,7 @@ BLOCS = [
   "**Solda** **{N:Instruments}** var: her çalgı için bir satır. **{N:Muet}** onu susturur, **{N:Seul}** diğerlerinin hepsini susturur, **yeşil kaydırıcı** sesinin yüksekliğini ayarlar.",
   "**Sağda** ızgara var: numaralı sütunlar **ölçülerdir** (geçen zaman). Renkli bir dikdörtgen bir **bloktur**.",
   "**Üstte**: müziğin **adı**, **{N:▶ Écouter}**, **{N:Vitesse}**, ölçü sayısı (**–** ve **+** düğmeleri) ve **{N:Boucle}** (müzik hiç ara vermeden baştan başlar).",
-  "**{N:Annuler (outil)|Annuler}** bir adım geri gider, istediğin kadar.",
+  "**↶** ve **↷** geri alır ya da yineler, istediğin kadar (259 numaralı deneme sürümünden itibaren).",
  ]),
  ('tip', "Izgarada **iki parmakla** gezinir ve yakınlaştırırsın. Tek parmağını çalgı sütununda kaydırırsan sütun kayar."),
 
@@ -34,7 +34,7 @@ BLOCS = [
   "Beğendiğinde **{N:Garder celle-ci}** düğmesine dokun.",
  ]),
  ('img', 'musique_3.jpg', "{N:Inventer une musique}: tek bir hava, YopD blokları ve çalgıları kendi seçer"),
- ('p', "Hiçbir şey kaybolmaz: **{N:Annuler (outil)|Annuler}** önceki müziğini geri getirir."),
+ ('p', "Hiçbir şey kaybolmaz: **↶** önceki müziğini geri getirir."),
 
  ('h2', "4. Bir blok yerleştir", 'bloc'),
  ('ol', [
@@ -82,7 +82,7 @@ BLOCS = [
  ('h2', "8. Yeni bir müzik ya da birini yeniden aç", 'nouvelle'),
  ('img', 'musique_8.jpg', "{N:Nouvelle (musique)|Nouvelle} sonrasında yepyeni bir müzik"),
  ('ul', [
-  "**{N:Nouvelle (musique)|Nouvelle}** boş bir müzikle yeniden başlar. Önceki müzik {N:Annuler (outil)|Annuler} ile geri gelir.",
+  "**{N:Nouvelle (musique)|Nouvelle}** boş bir müzikle yeniden başlar. Önceki müzik ↶ ile geri gelir.",
   "**{N:Ouvrir...}** projendeki müzikleri ve on **hazır** müziği gösterir: önce dinlersin, sonra değiştirirsin.",
  ]),
  ('p', "Yop2D ya da Yop2D Next ile yapılmış müzikler (`.musique.json` dosyaları) de **{N:Ouvrir...}** ile açılır."),

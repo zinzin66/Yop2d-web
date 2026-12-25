@@ -109,6 +109,7 @@ BLOCS = [
   "**İyi bir ateş**: {N:Lumineux} açık, başta sarı, sonda kırmızı, başta büyük, sonda küçük.",
   "**İyi bir duman**: {N:Lumineux} kapalı, gri, başta küçük, sonda büyük, düşük opaklık.",
   "**Yağmur ve kar**: geniş bir {N:Zone de départ}, aşağı doğru yön; efekti de ekranın üstüne yerleştir.",
+  "**↶** ve **↷** geri alır ya da yineler, istediğin kadar (259 numaralı deneme sürümünden itibaren).",
  ]),
 
  ('h2', "Daha ileri gitmek için", 'plus'),
