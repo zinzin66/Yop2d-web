@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +102,13 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/ru/index.html", "description": "YopD — это новый движок Yop2D, конструктора игр без программирования для Android: совершенно новое техническое ядро, чтобы пойти дальше исходного движка.", "inLanguage": "ru", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
 </head>
@@ -90,28 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Помощь ▾</summary><div class="liste">
-<a href="../guides/ru/accueil.html">Начальный экран</a>
-<a href="../guides/ru/bases.html">Основы работы с узлами</a>
-<a href="../guides/ru/scripts.html">Скрипты в YopD</a>
-<a href="../guides/ru/noeud-script.html">Создать узел из скрипта</a>
-<a href="../guides/ru/novel.html">Режим Novel</a>
-<a href="../guides/ru/portrait.html">Живой портрет</a>
-<a href="../guides/ru/musique.html">Музыка</a>
-<a href="../guides/ru/langue.html">Выбор языка</a>
-<a href="../guides/ru/particules.html">Эффекты из частиц</a>
-<a href="../guides/ru/animation.html">Анимация</a>
-<a href="../guides/ru/texte.html">Текст</a>
-<a href="../guides/ru/titres.html">Заголовки</a>
-<a href="../guides/ru/retouche.html">Ретушь</a>
-<a href="../guides/ru/prefab.html">Префаб</a>
-<a href="../guides/ru/objet.html">Настройки объекта</a>
-<a href="../guides/ru/comportement.html">Поведение</a>
-<a href="../guides/ru/variables.html">Переменные</a>
-<a href="../guides/ru/scene.html">Настройки сцены</a>
-<a href="../guides/ru/camera-3d.html">Камера 3D-сцены</a>
-<a href="../guides/ru/interface.html">Кнопки и интерфейс</a>
-<a href="../guides/ru/projet.html">Меню «Проект»</a>
-<a href="../guides/ru/pc.html">YopD на ПК</a>
+<details><summary>🚀 Первые шаги</summary><a href="../guides/ru/accueil.html">Начальный экран</a><a href="../guides/ru/bases.html">Основы работы с узлами</a><a href="../guides/ru/essentiel.html">Главное о YopD</a><a href="../guides/ru/langue.html">Выбор языка</a></details>
+<details><summary>🧩 Узлы, переменные и скрипты</summary><a href="../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="../guides/ru/variables.html">Переменные</a><a href="../guides/ru/scripts.html">Скрипты в YopD</a><a href="../guides/ru/noeud-script.html">Создать узел из скрипта</a></details>
+<details><summary>🎮 Объекты и сцены</summary><a href="../guides/ru/objet.html">Настройки объекта</a><a href="../guides/ru/comportement.html">Поведение</a><a href="../guides/ru/prefab.html">Префаб</a><a href="../guides/ru/interface.html">Кнопки и интерфейс</a><a href="../guides/ru/scene.html">Настройки сцены</a><a href="../guides/ru/camera-3d.html">Камера 3D-сцены</a></details>
+<details><summary>🎨 Картинки, тексты и музыка</summary><a href="../guides/ru/texte.html">Текст</a><a href="../guides/ru/titres.html">Заголовки</a><a href="../guides/ru/retouche.html">Ретушь</a><a href="../guides/ru/animation.html">Анимация</a><a href="../guides/ru/particules.html">Эффекты из частиц</a><a href="../guides/ru/musique.html">Музыка</a></details>
+<details><summary>📖 Истории и портреты</summary><a href="../guides/ru/novel.html">Режим Novel</a><a href="../guides/ru/portrait.html">Живой портрет</a></details>
+<details><summary>📦 Поделиться игрой, YopD на ПК</summary><a href="../guides/ru/projet.html">Меню «Проект»</a><a href="../guides/ru/pc.html">YopD на ПК</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 Поиск</a>
 <a class="retour" href="../../ru/index.html">← Yop2D</a>
@@ -182,29 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD сейчас в руках группы тестировщиков и улучшается почти каждый день. Хотите следить за приключением или задать вопрос? Заходите в <a href="https://discord.gg/nHqCcqHZNQ">Discord Yop2D</a>.</p>
 <h2 id="aides">Справка YopD</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 Я хочу сделать…</b>Напишите, что вы хотите сделать в своей игре: YopD покажет руководства, примеры и узлы.</a></div>
-<div class="cartes">
-<a href="../guides/ru/accueil.html"><b>Начальный экран YopD</b>Первый экран YopD: найти свои проекты, создать игру, открыть пример, установить модуль и выбрать язык или размер кнопок.</a>
-<a href="../guides/ru/bases.html"><b>Основы работы с узлами</b>Мини-карточки для начинающих в YopD: движение объекта, прыжок, счёт, жизни, смена сцены, звук… Картинка соединённых узлов и их настройки.</a>
-<a href="../guides/ru/scripts.html"><b>Скрипты в YopD</b>Небольшие скрипты в YopD: создать скрипт, запустить его узлом, переменные, объекты, джойстик, камера и превращение скрипта в узел.</a>
-<a href="../guides/ru/noeud-script.html"><b>Создать узел из скрипта</b>В YopD превратить маленький скрипт Lua в узел: написать его, проверить, найти в меню «+» и соединить с другими узлами.</a>
-<a href="../guides/ru/novel.html"><b>Режим Novel: история из карточек</b>В YopD визуальная новелла собирается как комикс: каждая карточка — настоящая сцена, карточки соединяются, вы выбираете, когда переходить к следующей, а узлы добавляете, только если хотите.</a>
-<a href="../guides/ru/portrait.html"><b>Живой портрет: картинка, которая моргает и говорит</b>В YopD одна картинка персонажа анфас превращается в живой портрет: он моргает, дышит, наклоняет голову и говорит. Голову, глаза и рот обводят пальцем.</a>
-<a href="../guides/ru/musique.html"><b>Сочини музыку для своей игры</b>В YopD инструмент Музыка помогает сочинить музыку для игры без всякого знания нот: ты ставишь готовые блоки, выбираешь из 34 инструментов или просишь YopD придумать мелодию.</a>
-<a href="../guides/ru/langue.html"><b>Выбор языка YopD</b>YopD говорит на 13 языках: французском, английском, испанском, немецком, итальянском, португальском, русском, индонезийском, турецком, арабском, персидском, китайском и японском. Как выбрать язык при первом запуске и как сменить его потом.</a>
-<a href="../guides/ru/particules.html"><b>Создай свои эффекты из частиц</b>С инструментом «Частицы» в YopD ты делаешь свои эффекты, ничего не печатая: возьми готовый образец (огонь, дым, снег, взрыв…), настрой его ползунками и сразу смотри, что получается, а потом поставь эффект в сцену или запусти его узлом. В 2D и в 3D.</a>
-<a href="../guides/ru/animation.html"><b>Создай анимацию</b>С инструментом «Анимация» в YopD персонаж пойдёт: хватит нескольких картинок или одного листа с рисунками. А ещё можно двигать любой объект сцены, просто перетаскивая его пальцем. Ничего не нужно печатать, и всё видно прямо в настоящей сцене.</a>
-<a href="../guides/ru/texte.html"><b>Напиши и размести текст в своей игре</b>В YopD окно Текст помогает написать счёт, подсказку или сообщение, поставить его пальцем прямо на настоящей сцене и выбрать шрифт, цвет и контур.</a>
-<a href="../guides/ru/titres.html"><b>Сделай красивый заголовок для своей игры</b>В YopD инструмент Заголовки превращает текст в логотип игры: 12 шаблонов, наборы цветов, объём, картинки внутри букв и анимация, и всё это без единого узла.</a>
-<a href="../guides/ru/retouche.html"><b>Ретушь картинки в YopD</b>В YopD инструмент Ретушь исправляет мелкие недостатки картинки прямо в движке: стереть лишнюю линию, сделать фон прозрачным, подкрасить деталь, обрезать, перевернуть, осветлить.</a>
-<a href="../guides/ru/prefab.html"><b>Как создать префаб в YopD</b>В YopD префаб — это сцена, превращённая в один объект: персонаж с именем, враг, кнопка... Делаешь один раз и ставишь где угодно, вместе с узлами.</a>
-<a href="../guides/ru/objet.html"><b>Настройки объекта в YopD</b>Окно «Настройки» в YopD, в 2D и 3D: изменить место, размер, картинку, цвет и прозрачность объекта, его материал и добавить ему звук мотора.</a>
-<a href="../guides/ru/comportement.html"><b>Поведение объекта в YopD</b>В YopD поведение заставляет объект ходить, прыгать, падать или патрулировать без единого узла. Все 8 способов движения и их настройки, со снимками экрана.</a>
-<a href="../guides/ru/variables.html"><b>Переменные в YopD</b>Создать переменную в YopD, чтобы считать очки, жизни или запомнить имя: переменная игры, сцены или объекта, со снимками экрана.</a>
-<a href="../guides/ru/scene.html"><b>Настройки сцены в YopD</b>Окно настроек сцены в YopD: кадры в секунду, камера, которая следует за героем, фон, небо, гравитация, музыка и стиль картинки, без единого узла.</a>
-<a href="../guides/ru/camera-3d.html"><b>Настроить камеру 3D-сцены в YopD</b>Как выбрать вид 3D-игры в YopD: позади героя, его глазами, сверху или как в редакторе, без единого узла.</a>
-<a href="../guides/ru/interface.html"><b>Кнопки, ползунки и полосы: интерфейс в YopD</b>Как поставить и настроить элементы интерфейса в YopD: кнопка с текстом, ползунок, переключатель, индикатор прогресса, их цвет и стиль, со снимками экрана.</a>
-<a href="../guides/ru/projet.html"><b>Меню «Проект» в YopD: экран, обмен и публикация</b>В YopD меню «Проект» настраивает экран игры, сохраняет проект в файл zip и собирает игру в APK для Android или в веб-страницу.</a>
-<a href="../guides/ru/pc.html"><b>YopD на ПК (Windows): установка и экспорт в .exe</b>YopD есть и для компьютеров с Windows 10 и 11: установите версию для ПК, перенесите проект с планшета на компьютер и экспортируйте игру в .exe.</a>
+<div class="themes">
+<details open><summary>🚀 Первые шаги</summary><a href="../guides/ru/accueil.html"><b>Начальный экран YopD</b><span>Первый экран YopD: найти свои проекты, создать игру, открыть пример, установить модуль и выбрать язык или размер кнопок.</span></a><a href="../guides/ru/bases.html"><b>Основы работы с узлами</b><span>Мини-карточки для начинающих в YopD: движение объекта, прыжок, счёт, жизни, смена сцены, звук… Картинка соединённых узлов и их настройки.</span></a><a href="../guides/ru/essentiel.html"><b>Главное о YopD: файлы, единицы, координаты</b><span>Какие файлы читает YopD (картинки, звуки, музыка, 3D, видео, шрифты), единицы (метры, секунды, градусы), центр сцены и объектов, ограничения.</span></a><a href="../guides/ru/langue.html"><b>Выбор языка YopD</b><span>YopD говорит на 13 языках: французском, английском, испанском, немецком, итальянском, португальском, русском, индонезийском, турецком, арабском, персидском, китайском и японском. Как выбрать язык при первом запуске и как сменить его потом.</span></a></details>
+<details><summary>🧩 Узлы, переменные и скрипты</summary><a href="../en/noeuds.html" lang="en" dir="ltr"><b>All the nodes of YopD</b><span>The complete list of the 331 nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.</span></a><a href="../guides/ru/variables.html"><b>Переменные в YopD</b><span>Создать переменную в YopD, чтобы считать очки, жизни или запомнить имя: переменная игры, сцены или объекта, со снимками экрана.</span></a><a href="../guides/ru/scripts.html"><b>Скрипты в YopD</b><span>Небольшие скрипты в YopD: создать скрипт, запустить его узлом, переменные, объекты, джойстик, камера и превращение скрипта в узел.</span></a><a href="../guides/ru/noeud-script.html"><b>Создать узел из скрипта</b><span>В YopD превратить маленький скрипт Lua в узел: написать его, проверить, найти в меню «+» и соединить с другими узлами.</span></a></details>
+<details><summary>🎮 Объекты и сцены</summary><a href="../guides/ru/objet.html"><b>Настройки объекта в YopD</b><span>Окно «Настройки» в YopD, в 2D и 3D: изменить место, размер, картинку, цвет и прозрачность объекта, его материал и добавить ему звук мотора.</span></a><a href="../guides/ru/comportement.html"><b>Поведение объекта в YopD</b><span>В YopD поведение заставляет объект ходить, прыгать, падать или патрулировать без единого узла. Все 8 способов движения и их настройки, со снимками экрана.</span></a><a href="../guides/ru/prefab.html"><b>Как создать префаб в YopD</b><span>В YopD префаб — это сцена, превращённая в один объект: персонаж с именем, враг, кнопка... Делаешь один раз и ставишь где угодно, вместе с узлами.</span></a><a href="../guides/ru/interface.html"><b>Кнопки, ползунки и полосы: интерфейс в YopD</b><span>Как поставить и настроить элементы интерфейса в YopD: кнопка с текстом, ползунок, переключатель, индикатор прогресса, их цвет и стиль, со снимками экрана.</span></a><a href="../guides/ru/scene.html"><b>Настройки сцены в YopD</b><span>Окно настроек сцены в YopD: кадры в секунду, камера, которая следует за героем, фон, небо, гравитация, музыка и стиль картинки, без единого узла.</span></a><a href="../guides/ru/camera-3d.html"><b>Настроить камеру 3D-сцены в YopD</b><span>Как выбрать вид 3D-игры в YopD: позади героя, его глазами, сверху или как в редакторе, без единого узла.</span></a></details>
+<details><summary>🎨 Картинки, тексты и музыка</summary><a href="../guides/ru/texte.html"><b>Напиши и размести текст в своей игре</b><span>В YopD окно Текст помогает написать счёт, подсказку или сообщение, поставить его пальцем прямо на настоящей сцене и выбрать шрифт, цвет и контур.</span></a><a href="../guides/ru/titres.html"><b>Сделай красивый заголовок для своей игры</b><span>В YopD инструмент Заголовки превращает текст в логотип игры: 12 шаблонов, наборы цветов, объём, картинки внутри букв и анимация, и всё это без единого узла.</span></a><a href="../guides/ru/retouche.html"><b>Ретушь картинки в YopD</b><span>В YopD инструмент Ретушь исправляет мелкие недостатки картинки прямо в движке: стереть лишнюю линию, сделать фон прозрачным, подкрасить деталь, обрезать, перевернуть, осветлить.</span></a><a href="../guides/ru/animation.html"><b>Создай анимацию</b><span>С инструментом «Анимация» в YopD персонаж пойдёт: хватит нескольких картинок или одного листа с рисунками. А ещё можно двигать любой объект сцены, просто перетаскивая его пальцем. Ничего не нужно печатать, и всё видно прямо в настоящей сцене.</span></a><a href="../guides/ru/particules.html"><b>Создай свои эффекты из частиц</b><span>С инструментом «Частицы» в YopD ты делаешь свои эффекты, ничего не печатая: возьми готовый образец (огонь, дым, снег, взрыв…), настрой его ползунками и сразу смотри, что получается, а потом поставь эффект в сцену или запусти его узлом. В 2D и в 3D.</span></a><a href="../guides/ru/musique.html"><b>Сочини музыку для своей игры</b><span>В YopD инструмент Музыка помогает сочинить музыку для игры без всякого знания нот: ты ставишь готовые блоки, выбираешь из 34 инструментов или просишь YopD придумать мелодию.</span></a></details>
+<details><summary>📖 Истории и портреты</summary><a href="../guides/ru/novel.html"><b>Режим Novel: история из карточек</b><span>В YopD визуальная новелла собирается как комикс: каждая карточка — настоящая сцена, карточки соединяются, вы выбираете, когда переходить к следующей, а узлы добавляете, только если хотите.</span></a><a href="../guides/ru/portrait.html"><b>Живой портрет: картинка, которая моргает и говорит</b><span>В YopD одна картинка персонажа анфас превращается в живой портрет: он моргает, дышит, наклоняет голову и говорит. Голову, глаза и рот обводят пальцем.</span></a></details>
+<details><summary>📦 Поделиться игрой, YopD на ПК</summary><a href="../guides/ru/projet.html"><b>Меню «Проект» в YopD: экран, обмен и публикация</b><span>В YopD меню «Проект» настраивает экран игры, сохраняет проект в файл zip и собирает игру в APK для Android или в веб-страницу.</span></a><a href="../guides/ru/pc.html"><b>YopD на ПК (Windows): установка и экспорт в .exe</b><span>YopD есть и для компьютеров с Windows 10 и 11: установите версию для ПК, перенесите проект с планшета на компьютер и экспортируйте игру в .exe.</span></a></details>
 </div>
 <p>Новые страницы справки будут появляться понемногу.</p>
 </main>

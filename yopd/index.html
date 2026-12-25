@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +102,13 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/index.html", "description": "YopD est le nouveau moteur de Yop2D, le créateur de jeux sans programmation pour Android : un cœur technique neuf, pour aller plus loin que le moteur d'origine.", "inLanguage": "fr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
 </head>
@@ -90,28 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Aides ▾</summary><div class="liste">
-<a href="guides/accueil.html">L&#x27;écran d&#x27;accueil</a>
-<a href="guides/bases.html">Les bases avec les nœuds</a>
-<a href="guides/scripts.html">Les scripts dans YopD</a>
-<a href="guides/noeud-script.html">Créer un nœud avec un script</a>
-<a href="guides/novel.html">Le mode Novel</a>
-<a href="guides/portrait.html">Portrait animé</a>
-<a href="guides/musique.html">Musique</a>
-<a href="guides/langue.html">Choisir la langue</a>
-<a href="guides/particules.html">Effets de particules</a>
-<a href="guides/animation.html">Animation</a>
-<a href="guides/texte.html">Texte</a>
-<a href="guides/titres.html">Titres</a>
-<a href="guides/retouche.html">Retouche</a>
-<a href="guides/prefab.html">Prefab</a>
-<a href="guides/objet.html">Réglages d&#x27;un objet</a>
-<a href="guides/comportement.html">Comportement</a>
-<a href="guides/variables.html">Variables</a>
-<a href="guides/scene.html">Réglages de la scène</a>
-<a href="guides/camera-3d.html">Caméra d&#x27;une scène 3D</a>
-<a href="guides/interface.html">Boutons et interface</a>
-<a href="guides/projet.html">Menu Projet</a>
-<a href="guides/pc.html">YopD sur PC</a>
+<details><summary>🚀 Débuter</summary><a href="guides/accueil.html">L&#x27;écran d&#x27;accueil</a><a href="guides/bases.html">Les bases avec les nœuds</a><a href="guides/essentiel.html">L&#x27;essentiel à savoir</a><a href="guides/langue.html">Choisir la langue</a></details>
+<details><summary>🧩 Nœuds, variables et scripts</summary><a href="noeuds.html">🧩 Tous les nœuds</a><a href="guides/variables.html">Variables</a><a href="guides/scripts.html">Les scripts dans YopD</a><a href="guides/noeud-script.html">Créer un nœud avec un script</a></details>
+<details><summary>🎮 Objets et scènes</summary><a href="guides/objet.html">Réglages d&#x27;un objet</a><a href="guides/comportement.html">Comportement</a><a href="guides/prefab.html">Prefab</a><a href="guides/interface.html">Boutons et interface</a><a href="guides/scene.html">Réglages de la scène</a><a href="guides/camera-3d.html">Caméra d&#x27;une scène 3D</a></details>
+<details><summary>🎨 Images, textes et musique</summary><a href="guides/texte.html">Texte</a><a href="guides/titres.html">Titres</a><a href="guides/retouche.html">Retouche</a><a href="guides/animation.html">Animation</a><a href="guides/particules.html">Effets de particules</a><a href="guides/musique.html">Musique</a></details>
+<details><summary>📖 Histoires et portraits</summary><a href="guides/novel.html">Le mode Novel</a><a href="guides/portrait.html">Portrait animé</a></details>
+<details><summary>📦 Partager son jeu, YopD sur PC</summary><a href="guides/projet.html">Menu Projet</a><a href="guides/pc.html">YopD sur PC</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 Chercher</a>
 <a class="retour" href="../fr/index.html">← Yop2D</a>
@@ -182,29 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD est entre les mains d'un groupe de testeurs, et il progresse presque chaque jour. Envie de suivre l'aventure ou de poser une question ? Rendez-vous sur <a href="https://discord.gg/nHqCcqHZNQ">le Discord de Yop2D</a>.</p>
 <h2 id="aides">Les aides de YopD</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 Je veux faire…</b>Dis ce que tu veux faire dans ton jeu : YopD te montre les tutoriels, les exemples et les nœuds.</a></div>
-<div class="cartes">
-<a href="guides/accueil.html"><b>L&#x27;écran d&#x27;accueil de YopD</b>Le premier écran de YopD : retrouver ses projets, créer un jeu, ouvrir un exemple, installer un module et régler la langue ou la taille des boutons.</a>
-<a href="guides/bases.html"><b>Les bases avec les nœuds</b>Mini fiches pour débuter dans YopD : déplacer un objet, sauter, score, vies, changer de scène, jouer un son… Une image des nœuds reliés et leurs réglages.</a>
-<a href="guides/scripts.html"><b>Les scripts dans YopD</b>Écrire de petits scripts dans YopD : créer un script, le lancer avec un nœud, variables, objets, joystick, caméra, et transformer un script en nœud.</a>
-<a href="guides/noeud-script.html"><b>Créer un nœud avec un script</b>Dans YopD, transformer un petit script Lua en nœud : l&#x27;écrire, le vérifier, le trouver dans le menu « + » et le relier aux autres nœuds.</a>
-<a href="guides/novel.html"><b>Le mode Novel : une histoire en cartes</b>Dans YopD, créer un visual novel comme une bande dessinée : chaque carte est une vraie scène, on relie les cartes, on choisit quand passer à la suivante, et on ajoute des nœuds seulement si on le veut.</a>
-<a href="guides/portrait.html"><b>Le portrait animé : une image qui cligne des yeux et parle</b>Dans YopD, une seule image d&#x27;un personnage vu de face devient un portrait vivant : il cligne des yeux, respire, penche la tête et parle. On entoure la tête, les yeux et la bouche au doigt.</a>
-<a href="guides/musique.html"><b>Créer une musique pour son jeu</b>Dans YopD, l&#x27;outil Musique fabrique la musique de votre jeu sans rien connaître au solfège : on pose des blocs tout prêts, on choisit parmi 34 instruments, ou on laisse YopD inventer une musique.</a>
-<a href="guides/langue.html"><b>Choisir la langue de YopD</b>YopD parle 13 langues : français, anglais, espagnol, allemand, italien, portugais, russe, indonésien, turc, arabe, persan, chinois et japonais. Voici comment choisir sa langue au premier démarrage et comment en changer ensuite.</a>
-<a href="guides/particules.html"><b>Créer ses effets de particules</b>Avec l&#x27;outil Particules de YopD, on fabrique ses propres effets sans rien écrire : on part d&#x27;un modèle (feu, fumée, neige, explosion…), on le règle avec des curseurs en regardant le résultat en direct, puis on le pose dans la scène ou on le lance avec un nœud. En 2D comme en 3D.</a>
-<a href="guides/animation.html"><b>Créer une animation</b>Avec l&#x27;outil Animation de YopD, on fait marcher un personnage à partir de plusieurs images ou d&#x27;une planche, et on fait bouger n&#x27;importe quel objet de la scène en le glissant au doigt. Sans rien écrire, avec un aperçu dans la vraie scène.</a>
-<a href="guides/texte.html"><b>Écrire et placer un texte dans son jeu</b>Dans YopD, la fenêtre Texte sert à écrire un score, une consigne ou un message, à le placer au doigt sur la vraie scène et à choisir sa police, sa couleur et son contour.</a>
-<a href="guides/titres.html"><b>Faire un beau titre pour son jeu</b>Dans YopD, l&#x27;outil Titres transforme un texte en logo de jeu : 12 modèles, des palettes de couleurs, du relief, des images dans les lettres et des animations, sans aucun nœud.</a>
-<a href="guides/retouche.html"><b>Retoucher une image dans YopD</b>Dans YopD, l&#x27;outil Retouche corrige les petits défauts d&#x27;une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir.</a>
-<a href="guides/prefab.html"><b>Créer un prefab dans YopD</b>Dans YopD, un prefab est une scène transformée en un seul objet : un personnage avec son nom, un ennemi, un bouton... On le fabrique une fois, puis on le pose partout, avec ses nœuds.</a>
-<a href="guides/objet.html"><b>Les réglages d&#x27;un objet dans YopD</b>La fenêtre « Réglages » de YopD, en 2D et en 3D : changer la place, la taille, l&#x27;image, la couleur et l&#x27;opacité d&#x27;un objet, sa matière, et lui donner un bruit de moteur.</a>
-<a href="guides/comportement.html"><b>Le comportement d&#x27;un objet dans YopD</b>Dans YopD, le comportement d&#x27;un objet le fait marcher, sauter, tomber ou patrouiller sans aucun nœud. Les 8 façons de bouger et tous leurs réglages, avec des captures.</a>
-<a href="guides/variables.html"><b>Les variables dans YopD</b>Créer une variable dans YopD pour compter un score, des vies ou retenir un prénom : variable du jeu, de la scène ou d&#x27;un objet, avec des captures.</a>
-<a href="guides/scene.html"><b>Les réglages de la scène dans YopD</b>La fenêtre « Réglages de la scène » de YopD : images par seconde, caméra qui suit le héros, fond, ciel, gravité, musique et style de l&#x27;image, sans aucun nœud.</a>
-<a href="guides/camera-3d.html"><b>Régler la caméra d&#x27;une scène 3D dans YopD</b>Choisir la vue d&#x27;un jeu 3D dans YopD : derrière le héros, dans ses yeux, de dessus ou comme dans l&#x27;éditeur, sans aucun nœud.</a>
-<a href="guides/interface.html"><b>Boutons, curseurs et barres : l&#x27;interface dans YopD</b>Poser et régler les éléments d&#x27;interface de YopD : bouton avec texte, curseur, interrupteur, barre de progression, leur couleur et leur style, avec des captures.</a>
-<a href="guides/projet.html"><b>Le menu Projet de YopD : écran, partage et publication</b>Dans YopD, le menu Projet règle l&#x27;écran du jeu, enregistre le projet dans un fichier zip, et fabrique ton jeu en APK Android ou en page web.</a>
-<a href="guides/pc.html"><b>YopD sur PC (Windows) : installer, exporter en .exe</b>YopD existe aussi pour les PC sous Windows 10 et 11 : installer la version PC, passer un projet de la tablette au PC, et exporter son jeu en .exe.</a>
+<div class="themes">
+<details open><summary>🚀 Débuter</summary><a href="guides/accueil.html"><b>L&#x27;écran d&#x27;accueil de YopD</b><span>Le premier écran de YopD : retrouver ses projets, créer un jeu, ouvrir un exemple, installer un module et régler la langue ou la taille des boutons.</span></a><a href="guides/bases.html"><b>Les bases avec les nœuds</b><span>Mini fiches pour débuter dans YopD : déplacer un objet, sauter, score, vies, changer de scène, jouer un son… Une image des nœuds reliés et leurs réglages.</span></a><a href="guides/essentiel.html"><b>L&#x27;essentiel à savoir sur YopD : fichiers, unités, repères</b><span>Les fichiers que YopD sait lire (images, sons, musiques, 3D, vidéos, polices), les unités (mètres, secondes, degrés), le centre de la scène et des objets, les limites.</span></a><a href="guides/langue.html"><b>Choisir la langue de YopD</b><span>YopD parle 13 langues : français, anglais, espagnol, allemand, italien, portugais, russe, indonésien, turc, arabe, persan, chinois et japonais. Voici comment choisir sa langue au premier démarrage et comment en changer ensuite.</span></a></details>
+<details><summary>🧩 Nœuds, variables et scripts</summary><a href="noeuds.html"><b>Tous les nœuds de YopD</b><span>La liste complète des 331 nœuds de YopD : à quoi sert chaque nœud, ses réglages, ses choix, ses sorties, 2D ou 3D.</span></a><a href="guides/variables.html"><b>Les variables dans YopD</b><span>Créer une variable dans YopD pour compter un score, des vies ou retenir un prénom : variable du jeu, de la scène ou d&#x27;un objet, avec des captures.</span></a><a href="guides/scripts.html"><b>Les scripts dans YopD</b><span>Écrire de petits scripts dans YopD : créer un script, le lancer avec un nœud, variables, objets, joystick, caméra, et transformer un script en nœud.</span></a><a href="guides/noeud-script.html"><b>Créer un nœud avec un script</b><span>Dans YopD, transformer un petit script Lua en nœud : l&#x27;écrire, le vérifier, le trouver dans le menu « + » et le relier aux autres nœuds.</span></a></details>
+<details><summary>🎮 Objets et scènes</summary><a href="guides/objet.html"><b>Les réglages d&#x27;un objet dans YopD</b><span>La fenêtre « Réglages » de YopD, en 2D et en 3D : changer la place, la taille, l&#x27;image, la couleur et l&#x27;opacité d&#x27;un objet, sa matière, et lui donner un bruit de moteur.</span></a><a href="guides/comportement.html"><b>Le comportement d&#x27;un objet dans YopD</b><span>Dans YopD, le comportement d&#x27;un objet le fait marcher, sauter, tomber ou patrouiller sans aucun nœud. Les 8 façons de bouger et tous leurs réglages, avec des captures.</span></a><a href="guides/prefab.html"><b>Créer un prefab dans YopD</b><span>Dans YopD, un prefab est une scène transformée en un seul objet : un personnage avec son nom, un ennemi, un bouton... On le fabrique une fois, puis on le pose partout, avec ses nœuds.</span></a><a href="guides/interface.html"><b>Boutons, curseurs et barres : l&#x27;interface dans YopD</b><span>Poser et régler les éléments d&#x27;interface de YopD : bouton avec texte, curseur, interrupteur, barre de progression, leur couleur et leur style, avec des captures.</span></a><a href="guides/scene.html"><b>Les réglages de la scène dans YopD</b><span>La fenêtre « Réglages de la scène » de YopD : images par seconde, caméra qui suit le héros, fond, ciel, gravité, musique et style de l&#x27;image, sans aucun nœud.</span></a><a href="guides/camera-3d.html"><b>Régler la caméra d&#x27;une scène 3D dans YopD</b><span>Choisir la vue d&#x27;un jeu 3D dans YopD : derrière le héros, dans ses yeux, de dessus ou comme dans l&#x27;éditeur, sans aucun nœud.</span></a></details>
+<details><summary>🎨 Images, textes et musique</summary><a href="guides/texte.html"><b>Écrire et placer un texte dans son jeu</b><span>Dans YopD, la fenêtre Texte sert à écrire un score, une consigne ou un message, à le placer au doigt sur la vraie scène et à choisir sa police, sa couleur et son contour.</span></a><a href="guides/titres.html"><b>Faire un beau titre pour son jeu</b><span>Dans YopD, l&#x27;outil Titres transforme un texte en logo de jeu : 12 modèles, des palettes de couleurs, du relief, des images dans les lettres et des animations, sans aucun nœud.</span></a><a href="guides/retouche.html"><b>Retoucher une image dans YopD</b><span>Dans YopD, l&#x27;outil Retouche corrige les petits défauts d&#x27;une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir.</span></a><a href="guides/animation.html"><b>Créer une animation</b><span>Avec l&#x27;outil Animation de YopD, on fait marcher un personnage à partir de plusieurs images ou d&#x27;une planche, et on fait bouger n&#x27;importe quel objet de la scène en le glissant au doigt. Sans rien écrire, avec un aperçu dans la vraie scène.</span></a><a href="guides/particules.html"><b>Créer ses effets de particules</b><span>Avec l&#x27;outil Particules de YopD, on fabrique ses propres effets sans rien écrire : on part d&#x27;un modèle (feu, fumée, neige, explosion…), on le règle avec des curseurs en regardant le résultat en direct, puis on le pose dans la scène ou on le lance avec un nœud. En 2D comme en 3D.</span></a><a href="guides/musique.html"><b>Créer une musique pour son jeu</b><span>Dans YopD, l&#x27;outil Musique fabrique la musique de votre jeu sans rien connaître au solfège : on pose des blocs tout prêts, on choisit parmi 34 instruments, ou on laisse YopD inventer une musique.</span></a></details>
+<details><summary>📖 Histoires et portraits</summary><a href="guides/novel.html"><b>Le mode Novel : une histoire en cartes</b><span>Dans YopD, créer un visual novel comme une bande dessinée : chaque carte est une vraie scène, on relie les cartes, on choisit quand passer à la suivante, et on ajoute des nœuds seulement si on le veut.</span></a><a href="guides/portrait.html"><b>Le portrait animé : une image qui cligne des yeux et parle</b><span>Dans YopD, une seule image d&#x27;un personnage vu de face devient un portrait vivant : il cligne des yeux, respire, penche la tête et parle. On entoure la tête, les yeux et la bouche au doigt.</span></a></details>
+<details><summary>📦 Partager son jeu, YopD sur PC</summary><a href="guides/projet.html"><b>Le menu Projet de YopD : écran, partage et publication</b><span>Dans YopD, le menu Projet règle l&#x27;écran du jeu, enregistre le projet dans un fichier zip, et fabrique ton jeu en APK Android ou en page web.</span></a><a href="guides/pc.html"><b>YopD sur PC (Windows) : installer, exporter en .exe</b><span>YopD existe aussi pour les PC sous Windows 10 et 11 : installer la version PC, passer un projet de la tablette au PC, et exporter son jeu en .exe.</span></a></details>
 </div>
 <p>D&#x27;autres aides arrivent petit à petit.</p>
 </main>

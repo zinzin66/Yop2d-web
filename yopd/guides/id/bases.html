@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,36 +102,25 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="../../id/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Bantuan ▾</summary><div class="liste">
-<a href="accueil.html">Layar awal</a>
-<a href="bases.html" class="ici" aria-current="page">Dasar-dasar dengan node</a>
-<a href="scripts.html">Skrip di YopD</a>
-<a href="noeud-script.html">Membuat node dengan skrip</a>
-<a href="novel.html">Mode Novel</a>
-<a href="portrait.html">Potret animasi</a>
-<a href="musique.html">Musik</a>
-<a href="langue.html">Memilih bahasa</a>
-<a href="particules.html">Efek partikel</a>
-<a href="animation.html">Animasi</a>
-<a href="texte.html">Teks</a>
-<a href="titres.html">Judul</a>
-<a href="retouche.html">Retus</a>
-<a href="prefab.html">Prefab</a>
-<a href="objet.html">Pengaturan objek</a>
-<a href="comportement.html">Perilaku</a>
-<a href="variables.html">Variabel</a>
-<a href="scene.html">Pengaturan adegan</a>
-<a href="camera-3d.html">Kamera adegan 3D</a>
-<a href="interface.html">Tombol dan antarmuka</a>
-<a href="projet.html">Menu Proyek</a>
-<a href="pc.html">YopD di PC</a>
+<details open><summary>🚀 Mulai</summary><a href="accueil.html">Layar awal</a><a href="bases.html" class="ici" aria-current="page">Dasar-dasar dengan node</a><a href="essentiel.html">Hal-hal penting</a><a href="langue.html">Memilih bahasa</a></details>
+<details><summary>🧩 Node, variabel, dan skrip</summary><a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="variables.html">Variabel</a><a href="scripts.html">Skrip di YopD</a><a href="noeud-script.html">Membuat node dengan skrip</a></details>
+<details><summary>🎮 Objek dan adegan</summary><a href="objet.html">Pengaturan objek</a><a href="comportement.html">Perilaku</a><a href="prefab.html">Prefab</a><a href="interface.html">Tombol dan antarmuka</a><a href="scene.html">Pengaturan adegan</a><a href="camera-3d.html">Kamera adegan 3D</a></details>
+<details><summary>🎨 Gambar, teks, dan musik</summary><a href="texte.html">Teks</a><a href="titres.html">Judul</a><a href="retouche.html">Retus</a><a href="animation.html">Animasi</a><a href="particules.html">Efek partikel</a><a href="musique.html">Musik</a></details>
+<details><summary>📖 Cerita dan potret</summary><a href="novel.html">Mode Novel</a><a href="portrait.html">Potret animasi</a></details>
+<details><summary>📦 Membagikan game, YopD di PC</summary><a href="projet.html">Menu Proyek</a><a href="pc.html">YopD di PC</a></details>
 </div></details>
 <a class="chercher" href="../../id/recherche.html">🔍 Cari</a>
 <a class="retour" href="../../../id/index.html">← Yop2D</a>
@@ -122,7 +132,16 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis">Nama <strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… hanyalah contoh: pakai nama objekmu sendiri.</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">Menggerakkan objek dengan tombol</a></li><li><a href="#tenir">Bergerak selama tombol ditekan</a></li><li><a href="#sauter">Melompat dengan tombol</a></li><li><a href="#afficher-score">Menampilkan skor</a></li><li><a href="#ramasser">Mengambil koin</a></li><li><a href="#perdre-vie">Kehilangan nyawa</a></li><li><a href="#recommencer">Mulai lagi saat nyawa habis</a></li><li><a href="#score-10">Melakukan sesuatu saat skor 10</a></li><li><a href="#changer-scene">Ganti adegan</a></li><li><a href="#cacher-montrer">Menyembunyikan dan menampilkan objek</a></li><li><a href="#jouer-son">Memutar suara</a></li><li><a href="#attendre">Menunggu, lalu bertindak</a></li><li><a href="#tirer">Menembakkan peluru</a></li><li><a href="#toucher-ennemi">Menghancurkan musuh dengan peluru</a></li><li><a href="#poursuivre">Musuh yang mengejar pemain</a></li><li><a href="#apparaitre">Memunculkan musuh</a></li><li><a href="#toucher-detruire">Menyentuh objek agar hilang</a></li><li><a href="#cle-porte">Kunci yang membuka pintu</a></li><li><a href="#tomber">Kembali ke awal saat jatuh</a></li><li><a href="#camera-suit">Kamera mengikuti pemain</a></li><li><a href="#temps">Hitung mundur</a></li><li><a href="#hasard">Angka acak</a></li><li><a href="#musique">Memasang musik</a></li><li><a href="#garder-partie">Menyimpan skor saat permainan ditutup</a></li><li><a href="#pause">Menjeda permainan</a></li><li><a href="#dialogue">Membuat karakter berbicara</a></li><li><a href="#changer-image">Mengganti gambar objek</a></li><li><a href="#grandir">Memperbesar objek</a></li><li><a href="#suivre-doigt">Objek yang mengikuti jari</a></li><li><a href="#aller-retour">Platform yang bolak-balik</a></li><li><a href="#record">Menyimpan skor terbaik</a></li><li><a href="#tourner">Memutar objek</a></li><li><a href="#trembler">Menggetarkan layar</a></li><li><a href="#etoiles">Bintang saat mengambil benda</a></li><li><a href="#glisser">Pergi ke tempat tertentu</a></li><li><a href="#toucher-ecran">Melompat dengan menyentuh layar</a></li></ul></div>
+<div class="themes" id="themes">
+<details open><summary>🏃 Bergerak</summary><a href="#deplacer-bouton">Menggerakkan objek dengan tombol</a><a href="#tenir">Bergerak selama tombol ditekan</a><a href="#sauter">Melompat dengan tombol</a><a href="#toucher-ecran">Melompat dengan menyentuh layar</a><a href="#suivre-doigt">Objek yang mengikuti jari</a><a href="#glisser">Pergi ke tempat tertentu</a><a href="#aller-retour">Platform yang bolak-balik</a><a href="#tourner">Memutar objek</a><a href="#tomber">Kembali ke awal saat jatuh</a></details>
+<details><summary>👾 Musuh dan tembakan</summary><a href="#poursuivre">Musuh yang mengejar pemain</a><a href="#apparaitre">Memunculkan musuh</a><a href="#tirer">Menembakkan peluru</a><a href="#toucher-ennemi">Menghancurkan musuh dengan peluru</a></details>
+<details><summary>⭐ Skor dan nyawa</summary><a href="#afficher-score">Menampilkan skor</a><a href="#ramasser">Mengambil koin</a><a href="#score-10">Melakukan sesuatu saat skor 10</a><a href="#record">Menyimpan skor terbaik</a><a href="#garder-partie">Menyimpan skor saat permainan ditutup</a><a href="#perdre-vie">Kehilangan nyawa</a><a href="#recommencer">Mulai lagi saat nyawa habis</a></details>
+<details><summary>📦 Mengubah objek</summary><a href="#cacher-montrer">Menyembunyikan dan menampilkan objek</a><a href="#toucher-detruire">Menyentuh objek agar hilang</a><a href="#cle-porte">Kunci yang membuka pintu</a><a href="#changer-image">Mengganti gambar objek</a><a href="#grandir">Memperbesar objek</a></details>
+<details><summary>🎬 Adegan dan jalannya permainan</summary><a href="#changer-scene">Ganti adegan</a><a href="#camera-suit">Kamera mengikuti pemain</a><a href="#dialogue">Membuat karakter berbicara</a><a href="#pause">Menjeda permainan</a><a href="#attendre">Menunggu, lalu bertindak</a><a href="#temps">Hitung mundur</a><a href="#hasard">Angka acak</a></details>
+<details><summary>🔊 Suara dan efek</summary><a href="#jouer-son">Memutar suara</a><a href="#musique">Memasang musik</a><a href="#trembler">Menggetarkan layar</a><a href="#etoiles">Bintang saat mengambil benda</a></details>
+</div>
+<a class="remonter" href="#themes" aria-label="Dasar-dasar dengan node">↑</a>
+<p class="theme-titre">🏃 Bergerak</p>
 <h2 id="deplacer-bouton">Menggerakkan objek dengan tombol</h2>
 <p>Setiap ketukan pada <strong>btn1</strong> membuat <strong>player</strong> maju satu meter ke kanan.</p>
 <figure class="capture"><img src="../img/bases/id/deplacer_bouton.png" alt="Saat objek disentuh → Geser sejauh" loading="lazy"><figcaption>Saat objek disentuh → Geser sejauh</figcaption></figure>
@@ -138,61 +157,37 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/id/sauter.png" alt="Saat objek disentuh → Lompat" loading="lazy"><figcaption>Saat objek disentuh → Lompat</figcaption></figure>
 <div class="method"><ul><li><strong>Sebelumnya</strong>: perilaku <strong>player</strong> adalah <strong>Jatuh (gravitasi)</strong>, dan perilaku tanah adalah <strong>Padat (tidak bergerak)</strong>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Lompat</strong>: pilih <strong>player</strong>, 2 m.</li></ul></div>
 <p class="tip">💡 Dengan <a href="comportement.html">perilaku</a> <strong>Karakter platform</strong>, tombol lompat sudah tersedia: tidak perlu node.</p>
-<h2 id="afficher-score">Menampilkan skor</h2>
-<p>Setiap ketukan pada <strong>btn1</strong> menambah 1 poin, dan teks di layar berubah sendiri.</p>
-<figure class="capture"><img src="../img/bases/id/afficher_score.png" alt="Saat objek disentuh → Tambah ke variabel" loading="lazy"><figcaption>Saat objek disentuh → Tambah ke variabel</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>score</strong>, bilangan bulat yang mulai dari 0 (<a href="variables.html">caranya</a>).</li><li><strong>Teks</strong>: pasang objek <strong>Teks</strong> dan tulis <code>Score: {score}</code> di dalamnya. Selama permainan, <code>{score}</code> menjadi angkanya. Tanpa node!</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>score</strong>, <strong>Tambah berapa</strong> = 1.</li></ul></div>
-<p class="tip">💡 Ini berlaku untuk semua variabelmu, misalnya <code>Lives: {lives}</code>.</p>
-<h2 id="ramasser">Mengambil koin</h2>
-<p>Saat <strong>player</strong> menyentuh koin, koin itu hilang dan skor naik 1. Ketiga node ini berlaku untuk semua koin.</p>
-<figure class="capture"><img src="../img/bases/id/ramasser.png" alt="Saat menyentuh tag → Hancurkan → Tambah ke variabel" loading="lazy"><figcaption>Saat menyentuh tag → Hancurkan → Tambah ke variabel</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: di pengaturan setiap koin, tulis <strong>coin</strong> di kotak <strong>Tag</strong>. Ini label yang dipakai bersama oleh beberapa objek.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>player</strong>, <strong>Tag</strong> = <strong>coin</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>Objek yang terlibat</strong>. Itu koin yang baru saja disentuh.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>score</strong>, <strong>Tambah berapa</strong> = 1.</li></ul></div>
-<p class="tip">💡 Untuk menambah suara, sambungkan <strong>Putar suara</strong> di akhir.</p>
-<h2 id="perdre-vie">Kehilangan nyawa</h2>
-<p>Saat <strong>player</strong> menyentuh musuh, ia kehilangan satu nyawa.</p>
-<figure class="capture"><img src="../img/bases/id/perdre_vie.png" alt="Saat menyentuh tag → Tambah ke variabel" loading="lazy"><figcaption>Saat menyentuh tag → Tambah ke variabel</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>lives</strong> yang mulai dari 3, dan tulis <strong>enemy</strong> di kotak <strong>Tag</strong> setiap musuh.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>player</strong>, <strong>Tag</strong> = <strong>enemy</strong>.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>lives</strong>, <strong>Tambah berapa</strong> = -1.</li></ul></div>
-<p class="tip">💡 Untuk mendapat nyawa, caranya sama dengan 1, bukan -1.</p>
-<h2 id="recommencer">Mulai lagi saat nyawa habis</h2>
-<p>Begitu <strong>lives</strong> mencapai 0, permainan mulai lagi dari awal dengan semua nyawa.</p>
-<figure class="capture"><img src="../img/bases/id/recommencer.png" alt="Variabel berubah → Jika variabel → Ulangi game" loading="lazy"><figcaption>Variabel berubah → Jika variabel → Ulangi game</figcaption></figure>
-<div class="method"><ul><li><strong>Variabel berubah</strong>: pilih <strong>lives</strong>.</li><li><strong>Jika variabel</strong>: pilih <strong>lives</strong>, <strong>maksimal</strong>, 0.</li></ul></div>
-<p class="tip">💡 Pastikan node terakhir tersambung ke keluaran <strong>ya</strong>. Kartu ini cocok dengan “Kehilangan nyawa”.</p>
-<h2 id="score-10">Melakukan sesuatu saat skor 10</h2>
-<p>Begitu <strong>score</strong> mencapai 10, sebuah pesan muncul.</p>
-<figure class="capture"><img src="../img/bases/id/score_10.png" alt="Variabel berubah → Jika variabel → Pesan singkat" loading="lazy"><figcaption>Variabel berubah → Jika variabel → Pesan singkat</figcaption></figure>
-<div class="method"><ul><li><strong>Variabel berubah</strong>: pilih <strong>score</strong>.</li><li><strong>Jika variabel</strong>: pilih <strong>score</strong>, <strong>sama dengan</strong>, 10.</li><li><strong>Pesan singkat</strong>: <strong>Teksnya</strong> = <strong>Kamu menang!</strong></li></ul></div>
-<p class="tip">💡 Jika skor bisa melompat dari 9 ke 12, pilih <strong>minimal</strong>, bukan <strong>sama dengan</strong>. Pastikan node terakhir tersambung ke keluaran <strong>ya</strong>.</p>
-<h2 id="changer-scene">Ganti adegan</h2>
-<p>Ketukan pada <strong>btn1</strong> membuka adegan lain.</p>
-<figure class="capture"><img src="../img/bases/id/changer_scene.png" alt="Saat objek disentuh → Pergi ke adegan" loading="lazy"><figcaption>Saat objek disentuh → Pergi ke adegan</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: buat adegan kedua.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Pergi ke adegan</strong>: pilih <strong>Level 2</strong>.</li></ul></div>
-<p class="tip">💡 Agar pergantian lebih halus, pakai node <strong>Ke adegan dengan pudar</strong>.</p>
-<h2 id="cacher-montrer">Menyembunyikan dan menampilkan objek</h2>
-<p><strong>btn1</strong> menyembunyikan <strong>player</strong>, <strong>btn2</strong> memunculkannya lagi.</p>
-<figure class="capture"><img src="../img/bases/id/cacher_montrer.png" alt="Saat objek disentuh → Sembunyikan · Saat objek disentuh → Tampilkan" loading="lazy"><figcaption>Saat objek disentuh → Sembunyikan · Saat objek disentuh → Tampilkan</figcaption></figure>
-<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Sembunyikan</strong>: pilih <strong>player</strong>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn2</strong>.</li><li><strong>Tampilkan</strong>: pilih <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 Dengan <strong>Hancurkan</strong>, objek hilang selamanya. Dengan <strong>Sembunyikan</strong>, objek bisa kembali.</p>
-<h2 id="jouer-son">Memutar suara</h2>
-<p>Setiap ketukan pada <strong>btn1</strong> memutar suara.</p>
-<figure class="capture"><img src="../img/bases/id/jouer_son.png" alt="Saat objek disentuh → Putar suara" loading="lazy"><figcaption>Saat objek disentuh → Putar suara</figcaption></figure>
-<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Putar suara</strong>: pilih <strong>Koin</strong>.</li></ul></div>
-<p class="tip">💡 Suara yang kamu tambahkan ke proyek ada di daftar yang sama.</p>
-<h2 id="attendre">Menunggu, lalu bertindak</h2>
-<p>2 detik setelah <strong>btn1</strong> diketuk, <strong>player</strong> menghilang.</p>
-<figure class="capture"><img src="../img/bases/id/attendre.png" alt="Saat objek disentuh → Tunggu → Sembunyikan" loading="lazy"><figcaption>Saat objek disentuh → Tunggu → Sembunyikan</figcaption></figure>
-<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Tunggu</strong>: 2 s.</li><li><strong>Sembunyikan</strong>: pilih <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 Selama menunggu, bagian lain permainan tetap berjalan.</p>
-<h2 id="tirer">Menembakkan peluru</h2>
-<p>Setiap <strong>btn1</strong> disentuh, <strong>player</strong> menembakkan peluru ke depan.</p>
-<figure class="capture"><img src="../img/bases/id/tirer.png" alt="Saat objek disentuh → Tembak" loading="lazy"><figcaption>Saat objek disentuh → Tembak</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: letakkan objek <strong>bullet</strong> di luar layar. Ini modelnya: setiap tembakan membuat salinannya.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Tembak</strong>: pilih <strong>player</strong>, <strong>bullet</strong>, 8 m/s.</li></ul></div>
-<p class="tip">💡 Di <strong>Tembak</strong>, pilih dulu siapa yang menembak, lalu pelurunya. Peluru hilang sendiri saat keluar dari layar.</p>
-<h2 id="toucher-ennemi">Menghancurkan musuh dengan peluru</h2>
-<p>Saat peluru menyentuh musuh, musuh itu hilang.</p>
-<figure class="capture"><img src="../img/bases/id/toucher_ennemi.png" alt="Saat menyentuh tag → Hancurkan" loading="lazy"><figcaption>Saat menyentuh tag → Hancurkan</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: tulis <strong>enemy</strong> di kotak <strong>Tag</strong> setiap musuh.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>bullet</strong>, <strong>Semua yang sejenis</strong>, <strong>Tag</strong> = <strong>enemy</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>Objek yang terlibat</strong>. Itu musuh yang baru saja terkena.</li></ul></div>
-<p class="tip">💡 Kartu ini melengkapi “Menembakkan peluru”. Untuk mendapat poin, sambungkan <strong>Tambah ke variabel</strong> di akhir.</p>
+<h2 id="toucher-ecran">Melompat dengan menyentuh layar</h2>
+<p>Sentuh layar di mana saja: <strong>player</strong> melompat.</p>
+<figure class="capture"><img src="../img/bases/id/toucher_ecran.png" alt="Saat layar disentuh → Lompat" loading="lazy"><figcaption>Saat layar disentuh → Lompat</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: perilaku <strong>player</strong> adalah <strong>Jatuh (gravitasi)</strong>, perilaku lantai adalah <strong>Padat (tidak bergerak)</strong>.</li><li><strong>Lompat</strong>: pilih <strong>player</strong>, 2 m.</li></ul></div>
+<p class="tip">💡 Praktis di ponsel: tidak perlu tombol.</p>
+<h2 id="suivre-doigt">Objek yang mengikuti jari</h2>
+<p>Selama jari ada di layar, <strong>player</strong> bergerak ke arahnya.</p>
+<figure class="capture"><img src="../img/bases/id/suivre_doigt.png" alt="Saat mulai → Ikuti jari" loading="lazy"><figcaption>Saat mulai → Ikuti jari</figcaption></figure>
+<div class="method"><ul><li><strong>Ikuti jari</strong>: pilih <strong>player</strong>, 10 m/s.</li></ul></div>
+<p class="tip">💡 Saat jari diangkat, ia berhenti. Agar tidak mengikuti lagi sama sekali, isi 0 m/s.</p>
+<h2 id="glisser">Pergi ke tempat tertentu</h2>
+<p>Sentuhan pada <strong>btn1</strong> membuat <strong>player</strong> meluncur ke sebuah titik dalam 1 detik.</p>
+<figure class="capture"><img src="../img/bases/id/glisser.png" alt="Saat objek disentuh → Meluncur ke titik" loading="lazy"><figcaption>Saat objek disentuh → Meluncur ke titik</figcaption></figure>
+<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Meluncur ke titik</strong>: pilih <strong>player</strong>, 1 s, <strong>X</strong> = 4, <strong>Y</strong> = 1.</li></ul></div>
+<p class="tip">💡 Titik X = 0, Y = 0 adalah tengah adegan. Untuk langsung ke sana, pakai <strong>Taruh di</strong>.</p>
+<h2 id="aller-retour">Platform yang bolak-balik</h2>
+<p>Sejak permainan dimulai, platform maju 3 m, kembali, lalu mengulang.</p>
+<figure class="capture"><img src="../img/bases/id/aller_retour.png" alt="Saat mulai → Bolak-balik" loading="lazy"><figcaption>Saat mulai → Bolak-balik</figcaption></figure>
+<div class="method"><ul><li><strong>Bolak-balik</strong>: pilih <strong>platform</strong>, 3 m.</li></ul></div>
+<p class="tip">💡 Ini juga cocok untuk musuh yang berpatroli. Untuk membawa pemain, lebih baik pakai <a href="comportement.html">perilaku</a> <strong>Platform bergerak</strong>: tanpa node.</p>
+<h2 id="tourner">Memutar objek</h2>
+<p>Sejak permainan dimulai, roda berputar tanpa henti.</p>
+<figure class="capture"><img src="../img/bases/id/tourner.png" alt="Saat mulai → Putar" loading="lazy"><figcaption>Saat mulai → Putar</figcaption></figure>
+<div class="method"><ul><li><strong>Putar</strong>: pilih <strong>wheel</strong>, 90 °/s.</li></ul></div>
+<p class="tip">💡 90 °/s berarti satu putaran dalam 4 detik. Dengan -90, roda berputar ke arah sebaliknya.</p>
+<h2 id="tomber">Kembali ke awal saat jatuh</h2>
+<p>Jika <strong>player</strong> jatuh ke lubang, ia kembali ke tempatnya semula.</p>
+<figure class="capture"><img src="../img/bases/id/tomber.png" alt="Jatuh ke jurang → Kembalikan ke awal" loading="lazy"><figcaption>Jatuh ke jurang → Kembalikan ke awal</figcaption></figure>
+<div class="method"><ul><li><strong>Jatuh ke jurang</strong>: pilih <strong>player</strong>.</li><li><strong>Kembalikan ke awal</strong>: pilih <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Agar juga kehilangan nyawa, sambungkan <strong>Tambah ke variabel</strong> di akhir, dengan <strong>lives</strong> dan -1.</p>
+<p class="theme-titre">👾 Musuh dan tembakan</p>
 <h2 id="poursuivre">Musuh yang mengejar pemain</h2>
 <p>Sejak permainan dimulai, musuh bergerak ke arah <strong>player</strong> dan mengikutinya ke mana pun.</p>
 <figure class="capture"><img src="../img/bases/id/poursuivre.png" alt="Saat mulai → Kejar" loading="lazy"><figcaption>Saat mulai → Kejar</figcaption></figure>
@@ -203,6 +198,58 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/id/apparaitre.png" alt="Setiap → Buat salinan di · Angka acak" loading="lazy"><figcaption>Setiap → Buat salinan di · Angka acak</figcaption></figure>
 <div class="method"><ul><li><strong>Sebelumnya</strong>: letakkan objek <strong>enemy</strong> di luar layar, dengan <a href="comportement.html">perilaku</a> <strong>Jatuh (gravitasi)</strong>. Ini modelnya.</li><li><strong>Setiap</strong>: 2 s.</li><li><strong>Buat salinan di</strong>: pilih <strong>enemy</strong>, <strong>Y</strong> = 5.</li><li><strong>Angka acak</strong>: <strong>Dari</strong> = -6, <strong>Sampai</strong> = 6. Sambungkan belah ketupat hijaunya ke kotak <strong>X</strong>.</li></ul></div>
 <p class="tip">💡 Node hijau memberi angka yang berbeda setiap kali. Agar musuh selalu datang di tempat yang sama, lepaskan node itu dan tulis angka di <strong>X</strong>.</p>
+<h2 id="tirer">Menembakkan peluru</h2>
+<p>Setiap <strong>btn1</strong> disentuh, <strong>player</strong> menembakkan peluru ke depan.</p>
+<figure class="capture"><img src="../img/bases/id/tirer.png" alt="Saat objek disentuh → Tembak" loading="lazy"><figcaption>Saat objek disentuh → Tembak</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: letakkan objek <strong>bullet</strong> di luar layar. Ini modelnya: setiap tembakan membuat salinannya.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Tembak</strong>: pilih <strong>player</strong>, <strong>bullet</strong>, 8 m/s.</li></ul></div>
+<p class="tip">💡 Di <strong>Tembak</strong>, pilih dulu siapa yang menembak, lalu pelurunya. Peluru hilang sendiri saat keluar dari layar.</p>
+<h2 id="toucher-ennemi">Menghancurkan musuh dengan peluru</h2>
+<p>Saat peluru menyentuh musuh, musuh itu hilang.</p>
+<figure class="capture"><img src="../img/bases/id/toucher_ennemi.png" alt="Saat menyentuh tag → Hancurkan" loading="lazy"><figcaption>Saat menyentuh tag → Hancurkan</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: tulis <strong>enemy</strong> di kotak <strong>Tag</strong> setiap musuh.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>bullet</strong>, <strong>Semua yang sejenis</strong>, <strong>Tag</strong> = <strong>enemy</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>Objek yang terlibat</strong>. Itu musuh yang baru saja terkena.</li></ul></div>
+<p class="tip">💡 Kartu ini melengkapi “Menembakkan peluru”. Untuk mendapat poin, sambungkan <strong>Tambah ke variabel</strong> di akhir.</p>
+<p class="theme-titre">⭐ Skor dan nyawa</p>
+<h2 id="afficher-score">Menampilkan skor</h2>
+<p>Setiap ketukan pada <strong>btn1</strong> menambah 1 poin, dan teks di layar berubah sendiri.</p>
+<figure class="capture"><img src="../img/bases/id/afficher_score.png" alt="Saat objek disentuh → Tambah ke variabel" loading="lazy"><figcaption>Saat objek disentuh → Tambah ke variabel</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>score</strong>, bilangan bulat yang mulai dari 0 (<a href="variables.html">caranya</a>).</li><li><strong>Teks</strong>: pasang objek <strong>Teks</strong> dan tulis <code>Score: {score}</code> di dalamnya. Selama permainan, <code>{score}</code> menjadi angkanya. Tanpa node!</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>score</strong>, <strong>Tambah berapa</strong> = 1.</li></ul></div>
+<p class="tip">💡 Ini berlaku untuk semua variabelmu, misalnya <code>Lives: {lives}</code>.</p>
+<h2 id="ramasser">Mengambil koin</h2>
+<p>Saat <strong>player</strong> menyentuh koin, koin itu hilang dan skor naik 1. Ketiga node ini berlaku untuk semua koin.</p>
+<figure class="capture"><img src="../img/bases/id/ramasser.png" alt="Saat menyentuh tag → Hancurkan → Tambah ke variabel" loading="lazy"><figcaption>Saat menyentuh tag → Hancurkan → Tambah ke variabel</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: di pengaturan setiap koin, tulis <strong>coin</strong> di kotak <strong>Tag</strong>. Ini label yang dipakai bersama oleh beberapa objek.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>player</strong>, <strong>Tag</strong> = <strong>coin</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>Objek yang terlibat</strong>. Itu koin yang baru saja disentuh.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>score</strong>, <strong>Tambah berapa</strong> = 1.</li></ul></div>
+<p class="tip">💡 Untuk menambah suara, sambungkan <strong>Putar suara</strong> di akhir.</p>
+<h2 id="score-10">Melakukan sesuatu saat skor 10</h2>
+<p>Begitu <strong>score</strong> mencapai 10, sebuah pesan muncul.</p>
+<figure class="capture"><img src="../img/bases/id/score_10.png" alt="Variabel berubah → Jika variabel → Pesan singkat" loading="lazy"><figcaption>Variabel berubah → Jika variabel → Pesan singkat</figcaption></figure>
+<div class="method"><ul><li><strong>Variabel berubah</strong>: pilih <strong>score</strong>.</li><li><strong>Jika variabel</strong>: pilih <strong>score</strong>, <strong>sama dengan</strong>, 10.</li><li><strong>Pesan singkat</strong>: <strong>Teksnya</strong> = <strong>Kamu menang!</strong></li></ul></div>
+<p class="tip">💡 Jika skor bisa melompat dari 9 ke 12, pilih <strong>minimal</strong>, bukan <strong>sama dengan</strong>. Pastikan node terakhir tersambung ke keluaran <strong>ya</strong>.</p>
+<h2 id="record">Menyimpan skor terbaik</h2>
+<p>Saat skor melewati rekor, rekor mengambil nilainya.</p>
+<figure class="capture"><img src="../img/bases/id/record.png" alt="Variabel berubah → Jika variabel → Atur variabel · Nilai variabel" loading="lazy"><figcaption>Variabel berubah → Jika variabel → Atur variabel · Nilai variabel</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: buat dua variabel, <strong>score</strong> dan <strong>record</strong>, yang mulai dari 0.</li><li><strong>Variabel berubah</strong>: pilih <strong>score</strong>.</li><li><strong>Jika variabel</strong>: pilih <strong>record</strong>, <strong>lebih kecil dari</strong>.</li><li><strong>Atur variabel</strong>: pilih <strong>record</strong>.</li><li><strong>Nilai variabel</strong>: pilih <strong>score</strong>. Sambungkan belah ketupat hijaunya ke kedua kotak, seperti pada gambar.</li></ul></div>
+<p class="tip">💡 Agar rekor kembali lain kali, pakai juga kartu <a href="#garder-partie">Menyimpan skor saat permainan ditutup</a> dengan dua perubahan: pilih <strong>record</strong>, bukan <strong>score</strong>, dan sambungkan <strong>Atur variabel</strong> (<strong>score</strong>, 0) setelah <strong>Lanjutkan permainan</strong>, agar skor mulai lagi dari 0.</p>
+<h2 id="garder-partie">Menyimpan skor saat permainan ditutup</h2>
+<p>Skor disimpan setiap kali berubah, dan kembali saat permainan dibuka lagi.</p>
+<figure class="capture"><img src="../img/bases/id/garder_partie.png" alt="Variabel berubah → Simpan permainan · Saat mulai → Lanjutkan permainan" loading="lazy"><figcaption>Variabel berubah → Simpan permainan · Saat mulai → Lanjutkan permainan</figcaption></figure>
+<div class="method"><ul><li><strong>Variabel berubah</strong>: pilih <strong>score</strong>.</li></ul></div>
+<p class="tip">💡 Semua variabel permainan disimpan, bukan hanya skor. Untuk mulai dari nol: <strong>Hapus simpanan</strong>.</p>
+<h2 id="perdre-vie">Kehilangan nyawa</h2>
+<p>Saat <strong>player</strong> menyentuh musuh, ia kehilangan satu nyawa.</p>
+<figure class="capture"><img src="../img/bases/id/perdre_vie.png" alt="Saat menyentuh tag → Tambah ke variabel" loading="lazy"><figcaption>Saat menyentuh tag → Tambah ke variabel</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>lives</strong> yang mulai dari 3, dan tulis <strong>enemy</strong> di kotak <strong>Tag</strong> setiap musuh.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>player</strong>, <strong>Tag</strong> = <strong>enemy</strong>.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>lives</strong>, <strong>Tambah berapa</strong> = -1.</li></ul></div>
+<p class="tip">💡 Untuk mendapat nyawa, caranya sama dengan 1, bukan -1.</p>
+<h2 id="recommencer">Mulai lagi saat nyawa habis</h2>
+<p>Begitu <strong>lives</strong> mencapai 0, permainan mulai lagi dari awal dengan semua nyawa.</p>
+<figure class="capture"><img src="../img/bases/id/recommencer.png" alt="Variabel berubah → Jika variabel → Ulangi game" loading="lazy"><figcaption>Variabel berubah → Jika variabel → Ulangi game</figcaption></figure>
+<div class="method"><ul><li><strong>Variabel berubah</strong>: pilih <strong>lives</strong>.</li><li><strong>Jika variabel</strong>: pilih <strong>lives</strong>, <strong>maksimal</strong>, 0.</li></ul></div>
+<p class="tip">💡 Pastikan node terakhir tersambung ke keluaran <strong>ya</strong>. Kartu ini cocok dengan “Kehilangan nyawa”.</p>
+<p class="theme-titre">📦 Mengubah objek</p>
+<h2 id="cacher-montrer">Menyembunyikan dan menampilkan objek</h2>
+<p><strong>btn1</strong> menyembunyikan <strong>player</strong>, <strong>btn2</strong> memunculkannya lagi.</p>
+<figure class="capture"><img src="../img/bases/id/cacher_montrer.png" alt="Saat objek disentuh → Sembunyikan · Saat objek disentuh → Tampilkan" loading="lazy"><figcaption>Saat objek disentuh → Sembunyikan · Saat objek disentuh → Tampilkan</figcaption></figure>
+<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Sembunyikan</strong>: pilih <strong>player</strong>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn2</strong>.</li><li><strong>Tampilkan</strong>: pilih <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Dengan <strong>Hancurkan</strong>, objek hilang selamanya. Dengan <strong>Sembunyikan</strong>, objek bisa kembali.</p>
 <h2 id="toucher-detruire">Menyentuh objek agar hilang</h2>
 <p>Sentuh balonnya: balon hilang dan kamu mendapat 1 poin.</p>
 <figure class="capture"><img src="../img/bases/id/toucher_detruire.png" alt="Saat objek disentuh → Hancurkan → Tambah ke variabel" loading="lazy"><figcaption>Saat objek disentuh → Hancurkan → Tambah ke variabel</figcaption></figure>
@@ -213,46 +260,6 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/id/cle_porte.png" alt="Saat bersentuhan → Hancurkan → Hancurkan" loading="lazy"><figcaption>Saat bersentuhan → Hancurkan → Hancurkan</figcaption></figure>
 <div class="method"><ul><li><strong>Sebelumnya</strong>: perilaku pintu adalah <strong>Padat (tidak bergerak)</strong>: pintu menghalangi jalan.</li><li><strong>Saat bersentuhan</strong>: pilih <strong>player</strong>, <strong>key</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>key</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>door</strong>.</li></ul></div>
 <p class="tip">💡 Untuk suara pintu, sambungkan <strong>Putar suara</strong> di akhir.</p>
-<h2 id="tomber">Kembali ke awal saat jatuh</h2>
-<p>Jika <strong>player</strong> jatuh ke lubang, ia kembali ke tempatnya semula.</p>
-<figure class="capture"><img src="../img/bases/id/tomber.png" alt="Jatuh ke jurang → Kembalikan ke awal" loading="lazy"><figcaption>Jatuh ke jurang → Kembalikan ke awal</figcaption></figure>
-<div class="method"><ul><li><strong>Jatuh ke jurang</strong>: pilih <strong>player</strong>.</li><li><strong>Kembalikan ke awal</strong>: pilih <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 Agar juga kehilangan nyawa, sambungkan <strong>Tambah ke variabel</strong> di akhir, dengan <strong>lives</strong> dan -1.</p>
-<h2 id="camera-suit">Kamera mengikuti pemain</h2>
-<p>Tampilan bergerak bersama <strong>player</strong>: levelmu bisa jauh lebih besar dari layar.</p>
-<figure class="capture"><img src="../img/bases/id/camera_suit.png" alt="Saat mulai → Kamera mengikuti" loading="lazy"><figcaption>Saat mulai → Kamera mengikuti</figcaption></figure>
-<div class="method"><ul><li><strong>Kamera mengikuti</strong>: pilih <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 Pasang dekorasi di dalam adegan. Pada latar kosong, gerakan kamera tidak terlihat.</p>
-<h2 id="temps">Hitung mundur</h2>
-<p>Waktu berkurang 1 setiap detik dan berhenti di 0.</p>
-<figure class="capture"><img src="../img/bases/id/temps.png" alt="Setiap → Jika variabel → Tambah ke variabel" loading="lazy"><figcaption>Setiap → Jika variabel → Tambah ke variabel</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>time</strong> yang mulai dari 30, dan pasang objek <strong>Teks</strong> yang berisi <code>Time: {time}</code>.</li><li><strong>Setiap</strong>: 1 s.</li><li><strong>Jika variabel</strong>: pilih <strong>time</strong>, <strong>lebih besar dari</strong>, 0.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>time</strong>, <strong>Tambah berapa</strong> = -1.</li></ul></div>
-<p class="tip">💡 Untuk melakukan sesuatu saat waktu habis, pakai kartu <a href="#score-10">Melakukan sesuatu saat skor 10</a>, dengan <strong>time</strong> dan 0. Pastikan node terakhir tersambung ke keluaran <strong>ya</strong>.</p>
-<h2 id="hasard">Angka acak</h2>
-<p>Setiap sentuhan pada <strong>btn1</strong> mengundi angka dari 1 sampai 6, seperti dadu.</p>
-<figure class="capture"><img src="../img/bases/id/hasard.png" alt="Saat objek disentuh → Ambil acak" loading="lazy"><figcaption>Saat objek disentuh → Ambil acak</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>number</strong>, dan pasang objek <strong>Teks</strong> yang berisi <code>{number}</code>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Ambil acak</strong>: pilih <strong>number</strong>, <strong>Dari</strong> = 1, <strong>Sampai</strong> = 6.</li></ul></div>
-<p class="tip">💡 Untuk peluang satu banding dua, undi angka dari 1 sampai 2.</p>
-<h2 id="musique">Memasang musik</h2>
-<p>Musik mulai bersama permainan dan berulang terus.</p>
-<figure class="capture"><img src="../img/bases/id/musique.png" alt="Saat mulai → Putar musik" loading="lazy"><figcaption>Saat mulai → Putar musik</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: tambahkan musik ke <strong>Assets</strong> proyekmu, atau buat sendiri dengan <a href="musique.html">alat Musik</a>.</li><li><strong>Putar musik</strong>: pilih <strong>game</strong>.</li></ul></div>
-<p class="tip">💡 Musik tetap berjalan saat berganti adegan. Untuk menghentikannya: <strong>Hentikan musik</strong>.</p>
-<h2 id="garder-partie">Menyimpan skor saat permainan ditutup</h2>
-<p>Skor disimpan setiap kali berubah, dan kembali saat permainan dibuka lagi.</p>
-<figure class="capture"><img src="../img/bases/id/garder_partie.png" alt="Variabel berubah → Simpan permainan · Saat mulai → Lanjutkan permainan" loading="lazy"><figcaption>Variabel berubah → Simpan permainan · Saat mulai → Lanjutkan permainan</figcaption></figure>
-<div class="method"><ul><li><strong>Variabel berubah</strong>: pilih <strong>score</strong>.</li></ul></div>
-<p class="tip">💡 Semua variabel permainan disimpan, bukan hanya skor. Untuk mulai dari nol: <strong>Hapus simpanan</strong>.</p>
-<h2 id="pause">Menjeda permainan</h2>
-<p><strong>btn1</strong> menghentikan semuanya, <strong>btn2</strong> melanjutkan permainan.</p>
-<figure class="capture"><img src="../img/bases/id/pause.png" alt="Saat objek disentuh → Jeda game · Saat objek disentuh → Jeda game" loading="lazy"><figcaption>Saat objek disentuh → Jeda game · Saat objek disentuh → Jeda game</figcaption></figure>
-<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Jeda game</strong>: pilih <strong>Jeda</strong>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn2</strong>.</li><li><strong>Jeda game</strong>: pilih <strong>Lanjutkan</strong>.</li></ul></div>
-<p class="tip">💡 Tombol tetap berfungsi selama jeda: begitulah cara melanjutkannya.</p>
-<h2 id="dialogue">Membuat karakter berbicara</h2>
-<p>Saat <strong>player</strong> menyentuh <strong>friend</strong>, sebuah kalimat muncul di bawah layar.</p>
-<figure class="capture"><img src="../img/bases/id/dialogue.png" alt="Saat bersentuhan → Katakan" loading="lazy"><figcaption>Saat bersentuhan → Katakan</figcaption></figure>
-<div class="method"><ul><li><strong>Saat bersentuhan</strong>: pilih <strong>player</strong>, <strong>friend</strong>.</li><li><strong>Katakan</strong>: <strong>Siapa bicara</strong> = <strong>friend</strong>, <strong>Teksnya</strong> = <strong>Halo!</strong></li></ul></div>
-<p class="tip">💡 Sentuh kalimatnya untuk menutupnya. Permainan tetap berjalan di belakangnya: untuk menghentikannya, pakai juga kartu <a href="#pause">Menjeda permainan</a>.</p>
 <h2 id="changer-image">Mengganti gambar objek</h2>
 <p>Sentuhan pada <strong>btn1</strong> memberi <strong>player</strong> gambar lain.</p>
 <figure class="capture"><img src="../img/bases/id/changer_image.png" alt="Saat objek disentuh → Ganti Gambar" loading="lazy"><figcaption>Saat objek disentuh → Ganti Gambar</figcaption></figure>
@@ -263,26 +270,53 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/id/grandir.png" alt="Saat objek disentuh → Membesar perlahan" loading="lazy"><figcaption>Saat objek disentuh → Membesar perlahan</figcaption></figure>
 <div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Membesar perlahan</strong>: pilih <strong>player</strong>, <strong>Ukuran</strong> = 2, <strong>Detik</strong> = 0.5.</li></ul></div>
 <p class="tip">💡 Untuk kembali ke ukuran normal: 1. Untuk mengecilkan: 0.5.</p>
-<h2 id="suivre-doigt">Objek yang mengikuti jari</h2>
-<p>Selama jari ada di layar, <strong>player</strong> bergerak ke arahnya.</p>
-<figure class="capture"><img src="../img/bases/id/suivre_doigt.png" alt="Saat mulai → Ikuti jari" loading="lazy"><figcaption>Saat mulai → Ikuti jari</figcaption></figure>
-<div class="method"><ul><li><strong>Ikuti jari</strong>: pilih <strong>player</strong>, 10 m/s.</li></ul></div>
-<p class="tip">💡 Saat jari diangkat, ia berhenti. Agar tidak mengikuti lagi sama sekali, isi 0 m/s.</p>
-<h2 id="aller-retour">Platform yang bolak-balik</h2>
-<p>Sejak permainan dimulai, platform maju 3 m, kembali, lalu mengulang.</p>
-<figure class="capture"><img src="../img/bases/id/aller_retour.png" alt="Saat mulai → Bolak-balik" loading="lazy"><figcaption>Saat mulai → Bolak-balik</figcaption></figure>
-<div class="method"><ul><li><strong>Bolak-balik</strong>: pilih <strong>platform</strong>, 3 m.</li></ul></div>
-<p class="tip">💡 Ini juga cocok untuk musuh yang berpatroli. Untuk membawa pemain, lebih baik pakai <a href="comportement.html">perilaku</a> <strong>Platform bergerak</strong>: tanpa node.</p>
-<h2 id="record">Menyimpan skor terbaik</h2>
-<p>Saat skor melewati rekor, rekor mengambil nilainya.</p>
-<figure class="capture"><img src="../img/bases/id/record.png" alt="Variabel berubah → Jika variabel → Atur variabel · Nilai variabel" loading="lazy"><figcaption>Variabel berubah → Jika variabel → Atur variabel · Nilai variabel</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: buat dua variabel, <strong>score</strong> dan <strong>record</strong>, yang mulai dari 0.</li><li><strong>Variabel berubah</strong>: pilih <strong>score</strong>.</li><li><strong>Jika variabel</strong>: pilih <strong>record</strong>, <strong>lebih kecil dari</strong>.</li><li><strong>Atur variabel</strong>: pilih <strong>record</strong>.</li><li><strong>Nilai variabel</strong>: pilih <strong>score</strong>. Sambungkan belah ketupat hijaunya ke kedua kotak, seperti pada gambar.</li></ul></div>
-<p class="tip">💡 Agar rekor kembali lain kali, pakai juga kartu <a href="#garder-partie">Menyimpan skor saat permainan ditutup</a> dengan dua perubahan: pilih <strong>record</strong>, bukan <strong>score</strong>, dan sambungkan <strong>Atur variabel</strong> (<strong>score</strong>, 0) setelah <strong>Lanjutkan permainan</strong>, agar skor mulai lagi dari 0.</p>
-<h2 id="tourner">Memutar objek</h2>
-<p>Sejak permainan dimulai, roda berputar tanpa henti.</p>
-<figure class="capture"><img src="../img/bases/id/tourner.png" alt="Saat mulai → Putar" loading="lazy"><figcaption>Saat mulai → Putar</figcaption></figure>
-<div class="method"><ul><li><strong>Putar</strong>: pilih <strong>wheel</strong>, 90 °/s.</li></ul></div>
-<p class="tip">💡 90 °/s berarti satu putaran dalam 4 detik. Dengan -90, roda berputar ke arah sebaliknya.</p>
+<p class="theme-titre">🎬 Adegan dan jalannya permainan</p>
+<h2 id="changer-scene">Ganti adegan</h2>
+<p>Ketukan pada <strong>btn1</strong> membuka adegan lain.</p>
+<figure class="capture"><img src="../img/bases/id/changer_scene.png" alt="Saat objek disentuh → Pergi ke adegan" loading="lazy"><figcaption>Saat objek disentuh → Pergi ke adegan</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: buat adegan kedua.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Pergi ke adegan</strong>: pilih <strong>Level 2</strong>.</li></ul></div>
+<p class="tip">💡 Agar pergantian lebih halus, pakai node <strong>Ke adegan dengan pudar</strong>.</p>
+<h2 id="camera-suit">Kamera mengikuti pemain</h2>
+<p>Tampilan bergerak bersama <strong>player</strong>: levelmu bisa jauh lebih besar dari layar.</p>
+<figure class="capture"><img src="../img/bases/id/camera_suit.png" alt="Saat mulai → Kamera mengikuti" loading="lazy"><figcaption>Saat mulai → Kamera mengikuti</figcaption></figure>
+<div class="method"><ul><li><strong>Kamera mengikuti</strong>: pilih <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Pasang dekorasi di dalam adegan. Pada latar kosong, gerakan kamera tidak terlihat.</p>
+<h2 id="dialogue">Membuat karakter berbicara</h2>
+<p>Saat <strong>player</strong> menyentuh <strong>friend</strong>, sebuah kalimat muncul di bawah layar.</p>
+<figure class="capture"><img src="../img/bases/id/dialogue.png" alt="Saat bersentuhan → Katakan" loading="lazy"><figcaption>Saat bersentuhan → Katakan</figcaption></figure>
+<div class="method"><ul><li><strong>Saat bersentuhan</strong>: pilih <strong>player</strong>, <strong>friend</strong>.</li><li><strong>Katakan</strong>: <strong>Siapa bicara</strong> = <strong>friend</strong>, <strong>Teksnya</strong> = <strong>Halo!</strong></li></ul></div>
+<p class="tip">💡 Sentuh kalimatnya untuk menutupnya. Permainan tetap berjalan di belakangnya: untuk menghentikannya, pakai juga kartu <a href="#pause">Menjeda permainan</a>.</p>
+<h2 id="pause">Menjeda permainan</h2>
+<p><strong>btn1</strong> menghentikan semuanya, <strong>btn2</strong> melanjutkan permainan.</p>
+<figure class="capture"><img src="../img/bases/id/pause.png" alt="Saat objek disentuh → Jeda game · Saat objek disentuh → Jeda game" loading="lazy"><figcaption>Saat objek disentuh → Jeda game · Saat objek disentuh → Jeda game</figcaption></figure>
+<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Jeda game</strong>: pilih <strong>Jeda</strong>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn2</strong>.</li><li><strong>Jeda game</strong>: pilih <strong>Lanjutkan</strong>.</li></ul></div>
+<p class="tip">💡 Tombol tetap berfungsi selama jeda: begitulah cara melanjutkannya.</p>
+<h2 id="attendre">Menunggu, lalu bertindak</h2>
+<p>2 detik setelah <strong>btn1</strong> diketuk, <strong>player</strong> menghilang.</p>
+<figure class="capture"><img src="../img/bases/id/attendre.png" alt="Saat objek disentuh → Tunggu → Sembunyikan" loading="lazy"><figcaption>Saat objek disentuh → Tunggu → Sembunyikan</figcaption></figure>
+<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Tunggu</strong>: 2 s.</li><li><strong>Sembunyikan</strong>: pilih <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Selama menunggu, bagian lain permainan tetap berjalan.</p>
+<h2 id="temps">Hitung mundur</h2>
+<p>Waktu berkurang 1 setiap detik dan berhenti di 0.</p>
+<figure class="capture"><img src="../img/bases/id/temps.png" alt="Setiap → Jika variabel → Tambah ke variabel" loading="lazy"><figcaption>Setiap → Jika variabel → Tambah ke variabel</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>time</strong> yang mulai dari 30, dan pasang objek <strong>Teks</strong> yang berisi <code>Time: {time}</code>.</li><li><strong>Setiap</strong>: 1 s.</li><li><strong>Jika variabel</strong>: pilih <strong>time</strong>, <strong>lebih besar dari</strong>, 0.</li><li><strong>Tambah ke variabel</strong>: pilih <strong>time</strong>, <strong>Tambah berapa</strong> = -1.</li></ul></div>
+<p class="tip">💡 Untuk melakukan sesuatu saat waktu habis, pakai kartu <a href="#score-10">Melakukan sesuatu saat skor 10</a>, dengan <strong>time</strong> dan 0. Pastikan node terakhir tersambung ke keluaran <strong>ya</strong>.</p>
+<h2 id="hasard">Angka acak</h2>
+<p>Setiap sentuhan pada <strong>btn1</strong> mengundi angka dari 1 sampai 6, seperti dadu.</p>
+<figure class="capture"><img src="../img/bases/id/hasard.png" alt="Saat objek disentuh → Ambil acak" loading="lazy"><figcaption>Saat objek disentuh → Ambil acak</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: buat variabel <strong>number</strong>, dan pasang objek <strong>Teks</strong> yang berisi <code>{number}</code>.</li><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Ambil acak</strong>: pilih <strong>number</strong>, <strong>Dari</strong> = 1, <strong>Sampai</strong> = 6.</li></ul></div>
+<p class="tip">💡 Untuk peluang satu banding dua, undi angka dari 1 sampai 2.</p>
+<p class="theme-titre">🔊 Suara dan efek</p>
+<h2 id="jouer-son">Memutar suara</h2>
+<p>Setiap ketukan pada <strong>btn1</strong> memutar suara.</p>
+<figure class="capture"><img src="../img/bases/id/jouer_son.png" alt="Saat objek disentuh → Putar suara" loading="lazy"><figcaption>Saat objek disentuh → Putar suara</figcaption></figure>
+<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Putar suara</strong>: pilih <strong>Koin</strong>.</li></ul></div>
+<p class="tip">💡 Suara yang kamu tambahkan ke proyek ada di daftar yang sama.</p>
+<h2 id="musique">Memasang musik</h2>
+<p>Musik mulai bersama permainan dan berulang terus.</p>
+<figure class="capture"><img src="../img/bases/id/musique.png" alt="Saat mulai → Putar musik" loading="lazy"><figcaption>Saat mulai → Putar musik</figcaption></figure>
+<div class="method"><ul><li><strong>Sebelumnya</strong>: tambahkan musik ke <strong>Assets</strong> proyekmu, atau buat sendiri dengan <a href="musique.html">alat Musik</a>.</li><li><strong>Putar musik</strong>: pilih <strong>game</strong>.</li></ul></div>
+<p class="tip">💡 Musik tetap berjalan saat berganti adegan. Untuk menghentikannya: <strong>Hentikan musik</strong>.</p>
 <h2 id="trembler">Menggetarkan layar</h2>
 <p>Saat <strong>player</strong> menyentuh musuh, layar bergetar dan terdengar suara pukulan.</p>
 <figure class="capture"><img src="../img/bases/id/trembler.png" alt="Saat menyentuh tag → Getaran → Putar suara" loading="lazy"><figcaption>Saat menyentuh tag → Getaran → Putar suara</figcaption></figure>
@@ -293,16 +327,6 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/id/etoiles.png" alt="Saat menyentuh tag → Semburan partikel → Hancurkan" loading="lazy"><figcaption>Saat menyentuh tag → Semburan partikel → Hancurkan</figcaption></figure>
 <div class="method"><ul><li><strong>Sebelumnya</strong>: tulis <strong>coin</strong> di kotak <strong>Tag</strong> setiap koin.</li><li><strong>Saat menyentuh tag</strong>: pilih <strong>player</strong>, <strong>Tag</strong> = <strong>coin</strong>.</li><li><strong>Semburan partikel</strong>: pilih <strong>Objek yang terlibat</strong>, <strong>Bintang</strong>.</li><li><strong>Hancurkan</strong>: pilih <strong>Objek yang terlibat</strong>. Itu koin yang baru saja disentuh.</li></ul></div>
 <p class="tip">💡 Taruh <strong>Hancurkan</strong> paling akhir. Untuk poin, sambungkan <strong>Tambah ke variabel</strong> sesudahnya.</p>
-<h2 id="glisser">Pergi ke tempat tertentu</h2>
-<p>Sentuhan pada <strong>btn1</strong> membuat <strong>player</strong> meluncur ke sebuah titik dalam 1 detik.</p>
-<figure class="capture"><img src="../img/bases/id/glisser.png" alt="Saat objek disentuh → Meluncur ke titik" loading="lazy"><figcaption>Saat objek disentuh → Meluncur ke titik</figcaption></figure>
-<div class="method"><ul><li><strong>Saat objek disentuh</strong>: pilih <strong>btn1</strong>.</li><li><strong>Meluncur ke titik</strong>: pilih <strong>player</strong>, 1 s, <strong>X</strong> = 4, <strong>Y</strong> = 1.</li></ul></div>
-<p class="tip">💡 Titik X = 0, Y = 0 adalah tengah adegan. Untuk langsung ke sana, pakai <strong>Taruh di</strong>.</p>
-<h2 id="toucher-ecran">Melompat dengan menyentuh layar</h2>
-<p>Sentuh layar di mana saja: <strong>player</strong> melompat.</p>
-<figure class="capture"><img src="../img/bases/id/toucher_ecran.png" alt="Saat layar disentuh → Lompat" loading="lazy"><figcaption>Saat layar disentuh → Lompat</figcaption></figure>
-<div class="method"><ul><li><strong>Sebelumnya</strong>: perilaku <strong>player</strong> adalah <strong>Jatuh (gravitasi)</strong>, perilaku lantai adalah <strong>Padat (tidak bergerak)</strong>.</li><li><strong>Lompat</strong>: pilih <strong>player</strong>, 2 m.</li></ul></div>
-<p class="tip">💡 Praktis di ponsel: tidak perlu tombol.</p>
 <p class="tip">🚀 <strong>YopD rutin menjadi lebih baik!</strong> YopD bisa sedikit lebih maju daripada bantuan ini: mungkin ada tombol yang pindah, atau hal baru yang belum dijelaskan. Ingin mencoba, punya pertanyaan atau ide? Temui kami di <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, kami senang menjawabnya.</p>
 </main>
 <footer>YopD · Dasar-dasar dengan node</footer>

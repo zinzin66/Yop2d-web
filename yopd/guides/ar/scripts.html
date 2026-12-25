@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,36 +102,25 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
 <body>
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>المساعدة ▾</summary><div class="liste">
-<a href="accueil.html">الشاشة الرئيسية</a>
-<a href="bases.html">الأساسيات باستخدام العقد</a>
-<a href="scripts.html" class="ici" aria-current="page">السكربتات في YopD</a>
-<a href="noeud-script.html">إنشاء عقدة بسكربت</a>
-<a href="novel.html">وضع Novel</a>
-<a href="portrait.html">الصورة الشخصية المتحركة</a>
-<a href="musique.html">الموسيقى</a>
-<a href="langue.html">اختيار اللغة</a>
-<a href="particules.html">مؤثرات الجسيمات</a>
-<a href="animation.html">الرسوم المتحركة</a>
-<a href="texte.html">نص</a>
-<a href="titres.html">عناوين</a>
-<a href="retouche.html">تنقيح</a>
-<a href="prefab.html">بريفاب</a>
-<a href="objet.html">إعدادات الكائن</a>
-<a href="comportement.html">السلوك</a>
-<a href="variables.html">المتغيرات</a>
-<a href="scene.html">إعدادات المشهد</a>
-<a href="camera-3d.html">كاميرا مشهد 3D</a>
-<a href="interface.html">الأزرار والواجهة</a>
-<a href="projet.html">قائمة المشروع</a>
-<a href="pc.html">‏YopD على الحاسوب</a>
+<details><summary>🚀 البداية</summary><a href="accueil.html">الشاشة الرئيسية</a><a href="bases.html">الأساسيات باستخدام العقد</a><a href="essentiel.html">أهم ما يجب معرفته</a><a href="langue.html">اختيار اللغة</a></details>
+<details open><summary>🧩 العُقد والمتغيرات والسكربتات</summary><a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="variables.html">المتغيرات</a><a href="scripts.html" class="ici" aria-current="page">السكربتات في YopD</a><a href="noeud-script.html">إنشاء عقدة بسكربت</a></details>
+<details><summary>🎮 العناصر والمشاهد</summary><a href="objet.html">إعدادات الكائن</a><a href="comportement.html">السلوك</a><a href="prefab.html">بريفاب</a><a href="interface.html">الأزرار والواجهة</a><a href="scene.html">إعدادات المشهد</a><a href="camera-3d.html">كاميرا مشهد 3D</a></details>
+<details><summary>🎨 الصور والنصوص والموسيقى</summary><a href="texte.html">نص</a><a href="titres.html">عناوين</a><a href="retouche.html">تنقيح</a><a href="animation.html">الرسوم المتحركة</a><a href="particules.html">مؤثرات الجسيمات</a><a href="musique.html">الموسيقى</a></details>
+<details><summary>📖 القصص والصور الناطقة</summary><a href="novel.html">وضع Novel</a><a href="portrait.html">الصورة الشخصية المتحركة</a></details>
+<details><summary>📦 مشاركة اللعبة وYopD على الحاسوب</summary><a href="projet.html">قائمة المشروع</a><a href="pc.html">‏YopD على الحاسوب</a></details>
 </div></details>
 <a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
 <a class="retour" href="../../../ar/index.html">← Yop2D</a>

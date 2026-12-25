@@ -318,6 +318,13 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   YopD (`essai`) puis photographie les nœuds dans les 13 langues (`photos` -> `yopd/guides/img/bases/<langue>/`) ; il faut YopD compilé pour ordinateur (`outils_essai/controle/compiler.sh` du dépôt yopd, libgl1-mesa-dev
   installé AVANT). `{langue}` dans le nom d'une image = une image par langue. NOUVELLE FICHE (question qui revient sur Discord) = une ligne dans recettes(), un bloc dans les 13 langues, relier l'idée dans idees.py.
   RÈGLES : la façon la plus simple, 3 nœuds au plus à la suite ; distances de YopD en MÈTRES (x + 10 = hors de l'écran).
+25/12/2026 : FICHE « L'ESSENTIEL À SAVOIR » (`essentiel`, `outils/guide_essentiel_yopd/`, 3e du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; demande de l'utilisateur) : fichiers lus par YopD
+  (`#fichiers`, `#refuses`), unités (`#unites`), centre de la scène et des objets (`#centre`, `#objet`), repère 3D (`#3d`), taille des images, Z, valeurs, limites, exports, touches ; contrôlée dans le code de l'essai 259. Nouveau bloc
+  ('table', [entêtes], [[cellules]]) dans generer_yopd.py, verifier_guides_yopd.py et llms_yopd.py. 3 dessins SANS MOTS (les mêmes partout) : `outils/guide_essentiel_yopd/dessins.py`. Idées `fichiers` et `unites` dans « Je veux faire… ». Sitemap : 13 pages.
+  À RELIRE à chaque essai de YopD qui accepte un nouveau format, change une limite ou une unité (ex. vidéos sur PC, APK depuis le PC).
+25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
+  page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
+  fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).
 24/12/2026 : 2 AIDES DE PLUS (13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; contrôlées dans le code de l'essai 255) : « Les réglages d'un objet » (`objet`,
   `outils/guide_objet_yopd/`, captures `objet_1..7.jpg` : Inspecteur 2D et 3D, matières, son du moteur, poussière) et « Les variables » (`variables`, `outils/guide_variables_yopd/`, captures
   `variables_1..3.jpg`). Captures de l'utilisateur EN ANGLAIS. Idée `objet` dans « Je veux faire… », idées variable / score / taille / vehicule reliées. Sitemap : 26 pages. Défauts vus : A31 d'URGENCES.md du
@@ -342,6 +349,13 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   « Annuler une erreur » (ancre `#annuler`) dans l'aide « objet » (2 flèches en haut de l'écran : Scène, Nœuds, variables, histoires, 60 fois ; un fichier supprimé ne revient pas),
   ligne Ctrl + Z / Ctrl + Y dans l'aide « pc ». Idée `annuler` (thème Objets) dans « Je veux faire… » (13 langues). Les CAPTURES montrent encore l'ancien bouton « Annuler »
   (musique_2, animation, portrait…) : à refaire quand l'utilisateur en enverra. Le repère `{N:Annuler (outil)}` n'est plus utilisé par aucune aide.
+  25/12/2026 : PAGE « TOUS LES NŒUDS DE YOPD » (demande de l'utilisateur : une liste de tous les nœuds avec leurs réglages, pour les utilisateurs ET les IA) : `yopd/noeuds.html` (fr) et
+  `yopd/en/noeuds.html`, 331 nœuds, 1re ligne du menu « Aides », carte sur l'accueil YopD, lien depuis « Je veux faire… » (`?n=`) ; la même liste en anglais dans `llms-full.txt` (llms_yopd.py).
+  `python3 outils/generer_noeuds_yopd.py [clone de YopD]` (lancé aussi par generer_yopd.py). Noms, réglages, choix, départs et sorties = lus dans le CODE (`outils/noeuds_yopd/lire_code.py` ->
+  `noeuds.json`) ; explications = `outils/noeuds_yopd/fr.txt` et `en.txt`, une ligne par nœud (écrites d'après le code de l'essai 259) ; 2D / 3D seulement = `modes.txt`. NOUVEL ESSAI DE YOPD AVEC UN
+  NOUVEAU NŒUD = lancer avec le clone : le script S'ARRÊTE et dit quels nœuds n'ont pas d'explication ; puis generer_accueil.py et generer_llms_full.py. PAS FAIT : les 11 autres langues (elles
+  ouvrent la page anglaise ; il faut un `<langue>.txt` et ses textes dans PAGE). Liens directs : `noeuds.html#glisser_point`, `noeuds.html?q=mots`. Défauts vus dans YopD (pas corrigés) : la case
+  de « Lecture auto » s'appelle « Oui » (AideChamp coupe au 1er « = ») ; quelques mots restent en français dans les autres langues (« temps » de « Poser un choix », « tours/s »).
 - `packs_itch/` : **PACKS DE LA BIBLIOTHÈQUE DE YOP2D NEXT** (catalogue.json ; mode d'emploi packs_itch/LISEZMOI.md). 04/12/2026 : 3 PACKS 3D
   Quaternius CC0 (village_medieval 176, nature_stylisee 68, objets_medievaux 94), zips SUR LE SITE (« zip » dans la carte = bouton « Télécharger »
   dans Next) : `python3 outils/creer_packs_quaternius.py <kits dézippés> <sortie> --site` (+ outils/vers_glb.py : .gltf -> .glb léger). 4e PACK 3D « course » (04/12/2026) : 13 modèles du Starter Kit

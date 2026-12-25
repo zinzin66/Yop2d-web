@@ -9,10 +9,12 @@ dans cet ordre) et « Yop2D » (accueil du site).
 NOUVEAU GUIDE = un dossier outils/<dossier>/ avec un fichier par langue de LANGUES (fr.py, en.py... : TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
 mêmes blocs dans toutes les langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
 Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('ol' | 'ul', [textes]), ('tip', texte), ('att', texte), ('code', clé de CODES),
-('img', fichier de yopd/guides/img/, légende ; {langue} dans le nom = une image par langue), et ('ordres',) pour la table des ordres du guide des scripts.
+('img', fichier de yopd/guides/img/, légende ; {langue} dans le nom = une image par langue), ('table', [entêtes], [[cellules], ...]) (première colonne en gras),
+et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
 bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
 (un nom inconnu arrête le script).
+Page « Tous les nœuds » : outils/generer_noeuds_yopd.py (lancé à la fin aussi).
 Page de recherche « Je veux faire… » : outils/generer_recherche_yopd.py (lancé à la fin).
 Textes de l'accueil de YopD : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
 """
@@ -36,6 +38,7 @@ NOMS_LANGUES = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'de': 'Deu
 GUIDES = [
     ('accueil', 'guide_accueil_yopd'),
     ('bases', 'guide_bases_yopd'),
+    ('essentiel', 'guide_essentiel_yopd'),
     ('scripts', 'guide_scripts_yopd'),
     ('noeud-script', 'guide_noeud_script_yopd'),
     ('novel', 'guide_novel_yopd'),
@@ -59,6 +62,7 @@ GUIDES = [
 ]
 
 from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, EVOLUE, REMPLACE   # textes de la page d'accueil de YopD
+from themes_yopd import AIDES, FICHES, THEMES, verifier   # menus déroulants par thème
 
 # Boutons « Télécharger l'essai » (24/12/2026 ; Windows et compteurs le 25/12). Les fichiers sont dans les « Releases » de CE dépôt (Yop2d-web), jamais
 # dans celles de zinzin66/yop2d (Yop2D y cherche ses mises à jour). Android : FICHIER_APK dans la version « latest » ; Windows : FICHIER_PC dans une
@@ -117,11 +121,31 @@ STYLE = '''.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7re
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -148,6 +172,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -156,8 +181,13 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }'''
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }'''
 
 
 def charger(dossier, nom):
@@ -249,19 +279,25 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
     s += ['<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + adresses['en'])]
     s += ['<link rel="icon" href="%s">' % relatif(ici, 'yopd/logo_yopd.png'),
           '<link rel="stylesheet" href="%sguides/guide.css">' % haut, '<style>', STYLE, '</style>', '</head>', '<body>']
-    liens = []
+    liens = {'noeuds': ''.join(lien_noeuds(langue, ici, actuel))}
     for guide, t in textes_guides(langue):
         cible = relatif(ici, page_guide(guide, langue_guides(langue)))
         classe = ' class="ici" aria-current="page"' if guide == actuel else ''
-        liens.append('<a href="%s"%s>%s</a>' % (cible, classe, html.escape(getattr(t, 'MENU', t.TITRE))))
+        liens[guide] = ('<a href="%s"%s>%s</a>' % (cible, classe, html.escape(getattr(t, 'MENU', t.TITRE))))
     accueil_yop2d = haut + ('index.html' if langue == 'en' or langue in SANS_YOP2D else langue + '/index.html')
     s += ['<nav class="yopd-barre" aria-label="YopD">',
           '<a class="marque" href="%s"><img src="%s" alt="YopD" width="90" height="30"></a>'
           % (relatif(ici, page_accueil(langue)), relatif(ici, 'yopd/logo_yopd.png')),
-          '<details><summary>%s ▾</summary><div class="liste">' % html.escape(a['aides']), *liens, '</div></details>',
+          '<details><summary>%s ▾</summary><div class="liste">' % html.escape(a['aides']), *menus(langue, AIDES, liens, lambda noms: actuel in noms), '</div></details>',
           *lien_recherche(langue, ici, actuel),
           '<a class="retour" href="%s">← %s</a>' % (accueil_yop2d, html.escape(a['retour'])), '</nav>']
     return s
+
+
+def menus(langue, liste, liens, ouvert):
+    """Un menu déroulant par thème ; liens = {aide ou fiche: '<a…>'} ; ouvert(noms) dit si le thème est déjà déplié."""
+    return ['<details%s><summary>%s %s</summary>%s</details>' % (' open' if ouvert(noms) else '', icone, html.escape(THEMES[langue][cle]),
+                                                                ''.join(liens[n] for n in noms)) for icone, cle, noms in liste]
 
 
 def lien_recherche(langue, ici, actuel):
@@ -270,6 +306,21 @@ def lien_recherche(langue, ici, actuel):
     from generer_recherche_yopd import TEXTES
     return ['<a class="chercher"%s href="%s">🔍 %s</a>' % (' aria-current="page"' if actuel == 'recherche' else '', relatif(ici, page_recherche(langue)),
                                                           html.escape(TEXTES[langue]['menu']))]
+
+
+def lien_noeuds(langue, ici, actuel):
+    """« Tous les nœuds », 1re ligne du menu « Aides » (generer_noeuds_yopd.py ; page en anglais pour les langues qui ne l'ont pas encore)."""
+    from generer_noeuds_yopd import PAGE, langue_noeuds, page
+    l = langue_noeuds(langue)
+    return ['<a%s href="%s"%s>🧩 %s</a>' % (' class="ici" aria-current="page"' if actuel == 'noeuds' else '', relatif(ici, page(l)),
+                                            '' if l == langue else ' lang="en" dir="ltr"', html.escape(PAGE[l]['menu']))]
+
+
+def carte_noeuds(langue, ici):
+    from generer_noeuds_yopd import PAGE, langue_noeuds, page, charger as charger_noeuds
+    l = langue_noeuds(langue)
+    return ['<a href="%s"%s><b>%s</b><span>%s</span></a>' % (relatif(ici, page(l)), '' if l == langue else ' lang="en" dir="ltr"', html.escape(PAGE[l]['titre']),
+                                                  html.escape(PAGE[l]['description'].format(n=len(charger_noeuds()['noeuds']))))]
 
 
 def carte_recherche(langue, ici):
@@ -341,10 +392,11 @@ def faire_accueil(langue, nb_projets):
     s += ['<h2>%s</h2>' % html.escape(a['toujours_titre']),
           '<div class="method"><ul>' + ''.join('<li>%s</li>' % f(x.replace('{n}', str(nb_projets))) for x in a['toujours']) + '</ul></div>',
           '<p class="tip">🧪 %s</p>' % f(a['test']),
-          '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), *carte_recherche(langue, ici), '<div class="cartes">']
+          '<h2 id="aides">%s</h2>' % html.escape(a['aides_titre']), *carte_recherche(langue, ici)]
+    liens = {'noeuds': ''.join(carte_noeuds(langue, ici))}
     for guide, t in textes_guides(langue):
-        s.append('<a href="%s"><b>%s</b>%s</a>' % (relatif(ici, page_guide(guide, langue_guides(langue))), html.escape(t.TITRE), html.escape(t.DESCRIPTION)))
-    s += ['</div>', '<p>%s</p>' % html.escape(a['aides_plus']), '</main>', '<footer>%s</footer>' % html.escape(a['pied']), '</body>', '</html>', '']
+        liens[guide] = ('<a href="%s"><b>%s</b><span>%s</span></a>' % (relatif(ici, page_guide(guide, langue_guides(langue))), html.escape(t.TITRE), html.escape(t.DESCRIPTION)))
+    s += ['<div class="themes">', *menus(langue, AIDES, liens, lambda noms: 'accueil' in noms), '</div>', '<p>%s</p>' % html.escape(a['aides_plus']), '</main>', '<footer>%s</footer>' % html.escape(a['pied']), '</body>', '</html>', '']
     return '\n'.join(s)
 
 
@@ -357,8 +409,22 @@ def faire_guide(guide, dossier, langue, noms, codes):
     s = debut(langue, ici, '%s | YopD' % t.TITRE, t.DESCRIPTION, adresses, haut, guide)
     s += ['<header>', '<h1>%s</h1>' % html.escape(t.TITRE), '<p>%s</p>' % html.escape(t.SOUS_TITRE),
           ligne_langues(langue, ici, adresses), '</header>', '<main>', '<p class="depuis">%s</p>' % f(t.DEPUIS)]
-    for bloc in t.BLOCS:
+    blocs = t.BLOCS
+    if guide == 'bases':   # les mini fiches sont rangées par thème (themes_yopd.py), le sommaire est fabriqué ici
+        debuts = [i for i, b in enumerate(blocs) if b[0] == 'h2'] + [len(blocs)]
+        fiches = {blocs[i][2]: blocs[i:j] for i, j in zip(debuts, debuts[1:])}
+        verifier(FICHES, fiches, 'FICHES')
+        s += ['<div class="themes" id="themes">',
+              *menus(langue, FICHES, {n: '<a href="#%s">%s</a>' % (n, f(b[0][1])) for n, b in fiches.items()}, lambda noms: 'deplacer-bouton' in noms), '</div>',
+              '<a class="remonter" href="#themes" aria-label="%s">↑</a>' % html.escape(t.TITRE)]
+        blocs = blocs[:debuts[0]]
+        for icone, cle, noms_fiches in FICHES:
+            blocs = blocs + [('theme', icone, cle)] + [b for n in noms_fiches for b in fiches[n]]
+    for bloc in blocs:
         sorte = bloc[0]
+        if sorte == 'theme':
+            s.append('<p class="theme-titre">%s %s</p>' % (bloc[1], html.escape(THEMES[langue][bloc[2]])))
+            continue
         if sorte == 'h2':
             s.append('<h2 id="%s">%s</h2>' % (bloc[2], f(bloc[1])))
         elif sorte == 'p':
@@ -392,6 +458,11 @@ def faire_guide(guide, dossier, langue, noms, codes):
             s.append('<figure class="video"><div class="video-cadre"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" '
                      'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen>'
                      '</iframe></div><figcaption>%s</figcaption></figure>' % (bloc[1], html.escape(re.sub('<[^>]+>', '', f(bloc[2]))), f(bloc[2])))
+        elif sorte == 'table':   # ('table', [entêtes], [[cellules], ...]) : la fiche « L'essentiel à savoir »
+            s.append('<table class="ordres fiche"><tr>%s</tr>' % ''.join('<th>%s</th>' % f(x) for x in bloc[1]))
+            for ligne in bloc[2]:
+                s.append('<tr>%s</tr>' % ''.join('<td>%s</td>' % f(x) for x in ligne))
+            s.append('</table>')
         elif sorte == 'ordres':
             s.append('<table class="ordres"><tr><th>%s</th><th>%s</th></tr>' % tuple(html.escape(x) for x in t.TABLE))
             for ordre, cle in codes.ORDRES:
@@ -415,6 +486,7 @@ def ecrire(chemin, texte):
 
 
 def main():
+    verifier(AIDES, ['noeuds'] + [g for g, _ in GUIDES], 'AIDES')
     clone = sys.argv[1] if len(sys.argv) > 1 else None
     nb_projets = len(json.load(open(os.path.join(RACINE, 'yopd/projets.json'), encoding='utf-8'))['projets'])
     for guide, dossier in GUIDES:
@@ -423,7 +495,7 @@ def main():
         formes = None
         for langue in LANGUES:
             t = charger(dossier, langue)
-            f_blocs = [(b[0], len(b[1]) if b[0] in ('ol', 'ul') else (b[1] if b[0] in ('code', 'img') else b[2] if b[0] == 'h2' else 0))
+            f_blocs = [(b[0], len(b[1]) if b[0] in ('ol', 'ul') else [len(b[1])] + [len(x) for x in b[2]] if b[0] == 'table' else (b[1] if b[0] in ('code', 'img') else b[2] if b[0] == 'h2' else 0))
                        for b in t.BLOCS]
             if formes is None:
                 formes = f_blocs
@@ -436,6 +508,8 @@ def main():
             ecrire(page_guide(guide, langue), faire_guide(guide, dossier, langue, noms, codes))
     for langue in LANGUES_ACCUEIL:
         ecrire(page_accueil(langue), faire_accueil(langue, nb_projets))
+    from generer_noeuds_yopd import faire_noeuds   # la page « Tous les nœuds »
+    faire_noeuds(clone)
     from generer_recherche_yopd import faire_recherche   # la page « Je veux faire… »
     faire_recherche(clone)
 

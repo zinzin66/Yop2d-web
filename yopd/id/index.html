@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +102,13 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/id/index.html", "description": "YopD adalah mesin baru Yop2D, pembuat game tanpa pemrograman untuk Android: inti teknis yang sepenuhnya baru untuk melangkah lebih jauh dari mesin aslinya.", "inLanguage": "id", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
 </head>
@@ -90,28 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Bantuan ▾</summary><div class="liste">
-<a href="../guides/id/accueil.html">Layar awal</a>
-<a href="../guides/id/bases.html">Dasar-dasar dengan node</a>
-<a href="../guides/id/scripts.html">Skrip di YopD</a>
-<a href="../guides/id/noeud-script.html">Membuat node dengan skrip</a>
-<a href="../guides/id/novel.html">Mode Novel</a>
-<a href="../guides/id/portrait.html">Potret animasi</a>
-<a href="../guides/id/musique.html">Musik</a>
-<a href="../guides/id/langue.html">Memilih bahasa</a>
-<a href="../guides/id/particules.html">Efek partikel</a>
-<a href="../guides/id/animation.html">Animasi</a>
-<a href="../guides/id/texte.html">Teks</a>
-<a href="../guides/id/titres.html">Judul</a>
-<a href="../guides/id/retouche.html">Retus</a>
-<a href="../guides/id/prefab.html">Prefab</a>
-<a href="../guides/id/objet.html">Pengaturan objek</a>
-<a href="../guides/id/comportement.html">Perilaku</a>
-<a href="../guides/id/variables.html">Variabel</a>
-<a href="../guides/id/scene.html">Pengaturan adegan</a>
-<a href="../guides/id/camera-3d.html">Kamera adegan 3D</a>
-<a href="../guides/id/interface.html">Tombol dan antarmuka</a>
-<a href="../guides/id/projet.html">Menu Proyek</a>
-<a href="../guides/id/pc.html">YopD di PC</a>
+<details><summary>🚀 Mulai</summary><a href="../guides/id/accueil.html">Layar awal</a><a href="../guides/id/bases.html">Dasar-dasar dengan node</a><a href="../guides/id/essentiel.html">Hal-hal penting</a><a href="../guides/id/langue.html">Memilih bahasa</a></details>
+<details><summary>🧩 Node, variabel, dan skrip</summary><a href="../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="../guides/id/variables.html">Variabel</a><a href="../guides/id/scripts.html">Skrip di YopD</a><a href="../guides/id/noeud-script.html">Membuat node dengan skrip</a></details>
+<details><summary>🎮 Objek dan adegan</summary><a href="../guides/id/objet.html">Pengaturan objek</a><a href="../guides/id/comportement.html">Perilaku</a><a href="../guides/id/prefab.html">Prefab</a><a href="../guides/id/interface.html">Tombol dan antarmuka</a><a href="../guides/id/scene.html">Pengaturan adegan</a><a href="../guides/id/camera-3d.html">Kamera adegan 3D</a></details>
+<details><summary>🎨 Gambar, teks, dan musik</summary><a href="../guides/id/texte.html">Teks</a><a href="../guides/id/titres.html">Judul</a><a href="../guides/id/retouche.html">Retus</a><a href="../guides/id/animation.html">Animasi</a><a href="../guides/id/particules.html">Efek partikel</a><a href="../guides/id/musique.html">Musik</a></details>
+<details><summary>📖 Cerita dan potret</summary><a href="../guides/id/novel.html">Mode Novel</a><a href="../guides/id/portrait.html">Potret animasi</a></details>
+<details><summary>📦 Membagikan game, YopD di PC</summary><a href="../guides/id/projet.html">Menu Proyek</a><a href="../guides/id/pc.html">YopD di PC</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 Cari</a>
 <a class="retour" href="../../id/index.html">← Yop2D</a>
@@ -182,29 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD sedang dicoba oleh sekelompok penguji dan makin baik hampir setiap hari. Ingin mengikuti petualangannya atau bertanya? Bergabunglah di <a href="https://discord.gg/nHqCcqHZNQ">Discord Yop2D</a>.</p>
 <h2 id="aides">Bantuan YopD</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 Aku ingin membuat…</b>Tulis apa yang ingin kamu buat di game-mu: YopD menunjukkan tutorial, contoh, dan node-nya.</a></div>
-<div class="cartes">
-<a href="../guides/id/accueil.html"><b>Layar awal YopD</b>Layar pertama YopD: menemukan proyekmu, membuat game, membuka contoh, memasang modul, serta mengatur bahasa atau ukuran tombol.</a>
-<a href="../guides/id/bases.html"><b>Dasar-dasar dengan node</b>Kartu mini untuk pemula di YopD: menggerakkan objek, melompat, skor, nyawa, ganti adegan, memutar suara… Gambar node yang terhubung dan pengaturannya.</a>
-<a href="../guides/id/scripts.html"><b>Skrip di YopD</b>Menulis skrip kecil di YopD: membuat skrip, menjalankannya dengan node, variabel, objek, joystick, kamera, dan mengubah skrip menjadi node.</a>
-<a href="../guides/id/noeud-script.html"><b>Membuat node dengan skrip</b>Di YopD, ubah skrip Lua kecil menjadi node: menulisnya, memeriksanya, menemukannya di menu “+”, dan menghubungkannya ke node lain.</a>
-<a href="../guides/id/novel.html"><b>Mode Novel: cerita dalam bentuk kartu</b>Di YopD, buat visual novel seperti membuat komik: setiap kartu adalah adegan sungguhan, kamu menghubungkan kartu-kartunya, menentukan kapan pindah ke kartu berikutnya, dan menambahkan node hanya kalau kamu mau.</a>
-<a href="../guides/id/portrait.html"><b>Potret animasi: gambar yang berkedip dan berbicara</b>Di YopD, satu gambar karakter yang menghadap ke depan bisa menjadi potret hidup: berkedip, bernapas, memiringkan kepala, dan berbicara. Cukup lingkari kepala, mata, dan mulutnya dengan jari.</a>
-<a href="../guides/id/musique.html"><b>Membuat musik untuk game-mu</b>Di YopD, alat Musik membuat musik untuk game-mu tanpa perlu belajar teori musik sama sekali: kamu menaruh blok siap pakai, memilih dari 34 instrumen, atau membiarkan YopD mengarang musiknya.</a>
-<a href="../guides/id/langue.html"><b>Memilih bahasa YopD</b>YopD tersedia dalam 13 bahasa: Prancis, Inggris, Spanyol, Jerman, Italia, Portugis, Rusia, Indonesia, Turki, Arab, Persia, Tionghoa, dan Jepang. Begini cara memilih bahasamu saat pertama kali membuka YopD, dan cara menggantinya nanti.</a>
-<a href="../guides/id/particules.html"><b>Membuat efek partikelmu sendiri</b>Dengan alat Partikel di YopD, kamu membuat efekmu sendiri tanpa menulis apa pun: mulai dari sebuah contoh (api, asap, salju, ledakan…), atur dengan penggeser sambil melihat hasilnya langsung, lalu taruh di adegan atau jalankan dengan sebuah node. Dalam 2D dan 3D.</a>
-<a href="../guides/id/animation.html"><b>Membuat animasi</b>Dengan alat Animasi di YopD, kamu membuat karakter berjalan dari beberapa gambar atau dari sebuah lembar gambar, dan kamu menggerakkan objek apa pun di adegan dengan menyeretnya memakai jari. Tanpa menulis apa pun, dengan pratinjau di adegan yang sebenarnya.</a>
-<a href="../guides/id/texte.html"><b>Menulis dan menaruh teks di game-mu</b>Di YopD, jendela Teks dipakai untuk menulis skor, petunjuk, atau pesan, menaruhnya dengan jari di adegan yang sebenarnya, serta memilih font, warna, dan garis tepinya.</a>
-<a href="../guides/id/titres.html"><b>Membuat judul yang indah untuk game-mu</b>Di YopD, alat Judul mengubah teks menjadi logo game: 12 contoh siap pakai, palet warna, efek timbul, gambar di dalam huruf, dan animasi, tanpa satu node pun.</a>
-<a href="../guides/id/retouche.html"><b>Meretus gambar di YopD</b>Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan.</a>
-<a href="../guides/id/prefab.html"><b>Membuat prefab di YopD</b>Di YopD, prefab adalah adegan yang dijadikan satu objek: karakter dengan namanya, musuh, tombol... Buat sekali, lalu pasang di mana saja, lengkap dengan node-nya.</a>
-<a href="../guides/id/objet.html"><b>Pengaturan objek di YopD</b>Jendela “Pengaturan” di YopD, dalam 2D dan 3D: mengubah posisi, ukuran, gambar, warna, dan opasitas objek, bahannya, serta memberinya suara mesin.</a>
-<a href="../guides/id/comportement.html"><b>Perilaku objek di YopD</b>Di YopD, perilaku membuat objek berjalan, melompat, jatuh, atau berpatroli tanpa satu node pun. 8 cara bergerak dan semua pengaturannya, dengan tangkapan layar.</a>
-<a href="../guides/id/variables.html"><b>Variabel di YopD</b>Membuat variabel di YopD untuk menghitung skor, nyawa, atau mengingat nama: variabel game, adegan, atau objek, dengan tangkapan layar.</a>
-<a href="../guides/id/scene.html"><b>Pengaturan adegan di YopD</b>Jendela pengaturan adegan di YopD: gambar per detik, kamera yang mengikuti pahlawan, latar, langit, gravitasi, musik, dan gaya gambar, tanpa satu node pun.</a>
-<a href="../guides/id/camera-3d.html"><b>Mengatur kamera adegan 3D di YopD</b>Memilih pandangan game 3D di YopD: di belakang pahlawan, dari matanya, dari atas, atau seperti di editor, tanpa satu node pun.</a>
-<a href="../guides/id/interface.html"><b>Tombol, penggeser, dan bar: antarmuka di YopD</b>Menempatkan dan mengatur elemen antarmuka YopD: tombol dengan teks, penggeser, sakelar, bar progres, warna dan gayanya, dengan tangkapan layar.</a>
-<a href="../guides/id/projet.html"><b>Menu Proyek di YopD: layar, berbagi, dan menerbitkan</b>Di YopD, menu Proyek mengatur layar game, menyimpan proyek dalam file zip, dan membuat game kamu menjadi APK Android atau halaman web.</a>
-<a href="../guides/id/pc.html"><b>YopD di PC (Windows): memasang dan mengekspor ke .exe</b>YopD juga ada untuk PC dengan Windows 10 dan 11: pasang versi PC, pindahkan proyek dari tablet ke PC, dan ekspor game-mu ke .exe.</a>
+<div class="themes">
+<details open><summary>🚀 Mulai</summary><a href="../guides/id/accueil.html"><b>Layar awal YopD</b><span>Layar pertama YopD: menemukan proyekmu, membuat game, membuka contoh, memasang modul, serta mengatur bahasa atau ukuran tombol.</span></a><a href="../guides/id/bases.html"><b>Dasar-dasar dengan node</b><span>Kartu mini untuk pemula di YopD: menggerakkan objek, melompat, skor, nyawa, ganti adegan, memutar suara… Gambar node yang terhubung dan pengaturannya.</span></a><a href="../guides/id/essentiel.html"><b>Hal penting tentang YopD: file, satuan, posisi</b><span>File yang bisa dibaca YopD (gambar, suara, musik, 3D, video, font), satuannya (meter, detik, derajat), titik tengah adegan dan objek, serta batas-batasnya.</span></a><a href="../guides/id/langue.html"><b>Memilih bahasa YopD</b><span>YopD tersedia dalam 13 bahasa: Prancis, Inggris, Spanyol, Jerman, Italia, Portugis, Rusia, Indonesia, Turki, Arab, Persia, Tionghoa, dan Jepang. Begini cara memilih bahasamu saat pertama kali membuka YopD, dan cara menggantinya nanti.</span></a></details>
+<details><summary>🧩 Node, variabel, dan skrip</summary><a href="../en/noeuds.html" lang="en" dir="ltr"><b>All the nodes of YopD</b><span>The complete list of the 331 nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.</span></a><a href="../guides/id/variables.html"><b>Variabel di YopD</b><span>Membuat variabel di YopD untuk menghitung skor, nyawa, atau mengingat nama: variabel game, adegan, atau objek, dengan tangkapan layar.</span></a><a href="../guides/id/scripts.html"><b>Skrip di YopD</b><span>Menulis skrip kecil di YopD: membuat skrip, menjalankannya dengan node, variabel, objek, joystick, kamera, dan mengubah skrip menjadi node.</span></a><a href="../guides/id/noeud-script.html"><b>Membuat node dengan skrip</b><span>Di YopD, ubah skrip Lua kecil menjadi node: menulisnya, memeriksanya, menemukannya di menu “+”, dan menghubungkannya ke node lain.</span></a></details>
+<details><summary>🎮 Objek dan adegan</summary><a href="../guides/id/objet.html"><b>Pengaturan objek di YopD</b><span>Jendela “Pengaturan” di YopD, dalam 2D dan 3D: mengubah posisi, ukuran, gambar, warna, dan opasitas objek, bahannya, serta memberinya suara mesin.</span></a><a href="../guides/id/comportement.html"><b>Perilaku objek di YopD</b><span>Di YopD, perilaku membuat objek berjalan, melompat, jatuh, atau berpatroli tanpa satu node pun. 8 cara bergerak dan semua pengaturannya, dengan tangkapan layar.</span></a><a href="../guides/id/prefab.html"><b>Membuat prefab di YopD</b><span>Di YopD, prefab adalah adegan yang dijadikan satu objek: karakter dengan namanya, musuh, tombol... Buat sekali, lalu pasang di mana saja, lengkap dengan node-nya.</span></a><a href="../guides/id/interface.html"><b>Tombol, penggeser, dan bar: antarmuka di YopD</b><span>Menempatkan dan mengatur elemen antarmuka YopD: tombol dengan teks, penggeser, sakelar, bar progres, warna dan gayanya, dengan tangkapan layar.</span></a><a href="../guides/id/scene.html"><b>Pengaturan adegan di YopD</b><span>Jendela pengaturan adegan di YopD: gambar per detik, kamera yang mengikuti pahlawan, latar, langit, gravitasi, musik, dan gaya gambar, tanpa satu node pun.</span></a><a href="../guides/id/camera-3d.html"><b>Mengatur kamera adegan 3D di YopD</b><span>Memilih pandangan game 3D di YopD: di belakang pahlawan, dari matanya, dari atas, atau seperti di editor, tanpa satu node pun.</span></a></details>
+<details><summary>🎨 Gambar, teks, dan musik</summary><a href="../guides/id/texte.html"><b>Menulis dan menaruh teks di game-mu</b><span>Di YopD, jendela Teks dipakai untuk menulis skor, petunjuk, atau pesan, menaruhnya dengan jari di adegan yang sebenarnya, serta memilih font, warna, dan garis tepinya.</span></a><a href="../guides/id/titres.html"><b>Membuat judul yang indah untuk game-mu</b><span>Di YopD, alat Judul mengubah teks menjadi logo game: 12 contoh siap pakai, palet warna, efek timbul, gambar di dalam huruf, dan animasi, tanpa satu node pun.</span></a><a href="../guides/id/retouche.html"><b>Meretus gambar di YopD</b><span>Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan.</span></a><a href="../guides/id/animation.html"><b>Membuat animasi</b><span>Dengan alat Animasi di YopD, kamu membuat karakter berjalan dari beberapa gambar atau dari sebuah lembar gambar, dan kamu menggerakkan objek apa pun di adegan dengan menyeretnya memakai jari. Tanpa menulis apa pun, dengan pratinjau di adegan yang sebenarnya.</span></a><a href="../guides/id/particules.html"><b>Membuat efek partikelmu sendiri</b><span>Dengan alat Partikel di YopD, kamu membuat efekmu sendiri tanpa menulis apa pun: mulai dari sebuah contoh (api, asap, salju, ledakan…), atur dengan penggeser sambil melihat hasilnya langsung, lalu taruh di adegan atau jalankan dengan sebuah node. Dalam 2D dan 3D.</span></a><a href="../guides/id/musique.html"><b>Membuat musik untuk game-mu</b><span>Di YopD, alat Musik membuat musik untuk game-mu tanpa perlu belajar teori musik sama sekali: kamu menaruh blok siap pakai, memilih dari 34 instrumen, atau membiarkan YopD mengarang musiknya.</span></a></details>
+<details><summary>📖 Cerita dan potret</summary><a href="../guides/id/novel.html"><b>Mode Novel: cerita dalam bentuk kartu</b><span>Di YopD, buat visual novel seperti membuat komik: setiap kartu adalah adegan sungguhan, kamu menghubungkan kartu-kartunya, menentukan kapan pindah ke kartu berikutnya, dan menambahkan node hanya kalau kamu mau.</span></a><a href="../guides/id/portrait.html"><b>Potret animasi: gambar yang berkedip dan berbicara</b><span>Di YopD, satu gambar karakter yang menghadap ke depan bisa menjadi potret hidup: berkedip, bernapas, memiringkan kepala, dan berbicara. Cukup lingkari kepala, mata, dan mulutnya dengan jari.</span></a></details>
+<details><summary>📦 Membagikan game, YopD di PC</summary><a href="../guides/id/projet.html"><b>Menu Proyek di YopD: layar, berbagi, dan menerbitkan</b><span>Di YopD, menu Proyek mengatur layar game, menyimpan proyek dalam file zip, dan membuat game kamu menjadi APK Android atau halaman web.</span></a><a href="../guides/id/pc.html"><b>YopD di PC (Windows): memasang dan mengekspor ke .exe</b><span>YopD juga ada untuk PC dengan Windows 10 dan 11: pasang versi PC, pindahkan proyek dari tablet ke PC, dan ekspor game-mu ke .exe.</span></a></details>
 </div>
 <p>Halaman bantuan lain akan hadir sedikit demi sedikit.</p>
 </main>

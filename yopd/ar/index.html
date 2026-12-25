@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +102,13 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/ar/index.html", "description": "YopD هو المحرّك الجديد لـ Yop2D، أداة صنع الألعاب بلا برمجة على أندرويد: نواة تقنية جديدة كليًا للذهاب أبعد من المحرّك الأصلي.", "inLanguage": "ar", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
 </head>
@@ -90,28 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>المساعدة ▾</summary><div class="liste">
-<a href="../guides/ar/accueil.html">الشاشة الرئيسية</a>
-<a href="../guides/ar/bases.html">الأساسيات باستخدام العقد</a>
-<a href="../guides/ar/scripts.html">السكربتات في YopD</a>
-<a href="../guides/ar/noeud-script.html">إنشاء عقدة بسكربت</a>
-<a href="../guides/ar/novel.html">وضع Novel</a>
-<a href="../guides/ar/portrait.html">الصورة الشخصية المتحركة</a>
-<a href="../guides/ar/musique.html">الموسيقى</a>
-<a href="../guides/ar/langue.html">اختيار اللغة</a>
-<a href="../guides/ar/particules.html">مؤثرات الجسيمات</a>
-<a href="../guides/ar/animation.html">الرسوم المتحركة</a>
-<a href="../guides/ar/texte.html">نص</a>
-<a href="../guides/ar/titres.html">عناوين</a>
-<a href="../guides/ar/retouche.html">تنقيح</a>
-<a href="../guides/ar/prefab.html">بريفاب</a>
-<a href="../guides/ar/objet.html">إعدادات الكائن</a>
-<a href="../guides/ar/comportement.html">السلوك</a>
-<a href="../guides/ar/variables.html">المتغيرات</a>
-<a href="../guides/ar/scene.html">إعدادات المشهد</a>
-<a href="../guides/ar/camera-3d.html">كاميرا مشهد 3D</a>
-<a href="../guides/ar/interface.html">الأزرار والواجهة</a>
-<a href="../guides/ar/projet.html">قائمة المشروع</a>
-<a href="../guides/ar/pc.html">‏YopD على الحاسوب</a>
+<details><summary>🚀 البداية</summary><a href="../guides/ar/accueil.html">الشاشة الرئيسية</a><a href="../guides/ar/bases.html">الأساسيات باستخدام العقد</a><a href="../guides/ar/essentiel.html">أهم ما يجب معرفته</a><a href="../guides/ar/langue.html">اختيار اللغة</a></details>
+<details><summary>🧩 العُقد والمتغيرات والسكربتات</summary><a href="../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="../guides/ar/variables.html">المتغيرات</a><a href="../guides/ar/scripts.html">السكربتات في YopD</a><a href="../guides/ar/noeud-script.html">إنشاء عقدة بسكربت</a></details>
+<details><summary>🎮 العناصر والمشاهد</summary><a href="../guides/ar/objet.html">إعدادات الكائن</a><a href="../guides/ar/comportement.html">السلوك</a><a href="../guides/ar/prefab.html">بريفاب</a><a href="../guides/ar/interface.html">الأزرار والواجهة</a><a href="../guides/ar/scene.html">إعدادات المشهد</a><a href="../guides/ar/camera-3d.html">كاميرا مشهد 3D</a></details>
+<details><summary>🎨 الصور والنصوص والموسيقى</summary><a href="../guides/ar/texte.html">نص</a><a href="../guides/ar/titres.html">عناوين</a><a href="../guides/ar/retouche.html">تنقيح</a><a href="../guides/ar/animation.html">الرسوم المتحركة</a><a href="../guides/ar/particules.html">مؤثرات الجسيمات</a><a href="../guides/ar/musique.html">الموسيقى</a></details>
+<details><summary>📖 القصص والصور الناطقة</summary><a href="../guides/ar/novel.html">وضع Novel</a><a href="../guides/ar/portrait.html">الصورة الشخصية المتحركة</a></details>
+<details><summary>📦 مشاركة اللعبة وYopD على الحاسوب</summary><a href="../guides/ar/projet.html">قائمة المشروع</a><a href="../guides/ar/pc.html">‏YopD على الحاسوب</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 بحث</a>
 <a class="retour" href="../../ar/index.html">← Yop2D</a>
@@ -182,29 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD بين أيدي مجموعة من المختبِرين، ويتحسّن كل يوم تقريبًا. هل تريد متابعة المغامرة أو طرح سؤال؟ انضم إلى <a href="https://discord.gg/nHqCcqHZNQ">Discord الخاص بـ Yop2D</a>.</p>
 <h2 id="aides">مساعدة YopD</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 أريد أن أصنع…</b>قل ما تريد أن تفعله في لعبتك: يعرض لك YopD الدروس والأمثلة والعُقد.</a></div>
-<div class="cartes">
-<a href="../guides/ar/accueil.html"><b>الشاشة الرئيسية في YopD</b>الشاشة الأولى في YopD: العثور على مشاريعك، إنشاء لعبة، فتح مثال، تثبيت وحدة، وضبط اللغة أو حجم الأزرار.</a>
-<a href="../guides/ar/bases.html"><b>الأساسيات باستخدام العقد</b>بطاقات صغيرة للمبتدئين في YopD: تحريك عنصر، القفز، النقاط، الأرواح، تغيير المشهد، تشغيل صوت… صورة للعقد الموصولة وإعداداتها.</a>
-<a href="../guides/ar/scripts.html"><b>السكربتات في YopD</b>كتابة سكربتات صغيرة في YopD: إنشاء سكربت، وتشغيله من عقدة، والمتغيرات والعناصر وعصا التحكم والكاميرا، وتحويل السكربت إلى عقدة.</a>
-<a href="../guides/ar/noeud-script.html"><b>إنشاء عقدة بسكربت</b>في YopD، حوّل سكربت Lua صغيرًا إلى عقدة: اكتبه، وتحقق منه، ثم اعثر عليه في قائمة «+» وصِله بعقد أخرى.</a>
-<a href="../guides/ar/novel.html"><b>وضع Novel: قصة من بطاقات</b>في YopD، اصنع رواية مرئية مثل قصة مصوّرة: كل بطاقة مشهد حقيقي، تصل البطاقات بعضها ببعض، وتختار متى تنتقل إلى التالية، وتضيف العقد فقط إذا أردت.</a>
-<a href="../guides/ar/portrait.html"><b>الصورة الشخصية المتحركة: صورة ترمش وتتكلم</b>في YopD، تصبح صورة واحدة لشخصية تُرى من الأمام صورةً حية: ترمش وتتنفس وتميل رأسها وتتكلم. أنت ترسم بإصبعك حدود الرأس والعينين والفم.</a>
-<a href="../guides/ar/musique.html"><b>اصنع موسيقى للعبتك</b>في YopD، تصنع أداة الموسيقى موسيقى لعبتك دون أي معرفة بقواعد الموسيقى: تضع مقاطع جاهزة، وتختار من بين 34 آلة، أو تترك YopD يؤلّف لك لحنًا.</a>
-<a href="../guides/ar/langue.html"><b>اختيار لغة YopD</b>يتكلم YopD بـ13 لغة: الفرنسية والإنجليزية والإسبانية والألمانية والإيطالية والبرتغالية والروسية والإندونيسية والتركية والعربية والفارسية والصينية واليابانية. إليك كيف تختار لغتك عند التشغيل الأول وكيف تغيّرها لاحقًا.</a>
-<a href="../guides/ar/particules.html"><b>اصنع مؤثرات الجسيمات الخاصة بك</b>بأداة الجسيمات في YopD تصنع مؤثراتك بنفسك دون كتابة أي شيء: ابدأ من نموذج (نار، دخان، ثلج، انفجار…)، واضبطه بالمنزلقات وأنت ترى النتيجة مباشرة، ثم ضعه في المشهد أو شغّله بعقدة. في 2D وفي 3D.</a>
-<a href="../guides/ar/animation.html"><b>اصنع رسومًا متحركة</b>بأداة الرسوم المتحركة في YopD تجعل شخصية تمشي انطلاقًا من عدة صور أو من لوحة صور، وتحرّك أي كائن في المشهد بسحبه بإصبعك. دون كتابة أي شيء، مع معاينة داخل المشهد الحقيقي.</a>
-<a href="../guides/ar/texte.html"><b>اكتب نصًا في لعبتك وضعه في مكانه</b>في YopD، تتيح لك نافذة النص كتابة نقاط أو تعليمات أو رسالة، ووضعها بإصبعك على المشهد الحقيقي، واختيار خطها ولونها وحدودها.</a>
-<a href="../guides/ar/titres.html"><b>اصنع عنوانًا جميلًا للعبتك</b>في YopD، تحوّل أداة العناوين نصًا إلى شعار لعبة: 12 نموذجًا، ومجموعات ألوان، وبروز، وصور داخل الحروف، وحركات، دون أي عقدة.</a>
-<a href="../guides/ar/retouche.html"><b>تنقيح صورة في YopD</b>في YopD، تصلح أداة التنقيح العيوب الصغيرة في الصورة دون الخروج من المحرّك: مسح خط زائد، جعل الخلفية شفافة، إعادة تلوين جزء صغير، القص، القلب، التفتيح.</a>
-<a href="../guides/ar/prefab.html"><b>إنشاء بريفاب في YopD</b>في YopD، البريفاب مشهد يتحوّل إلى كائن واحد: شخصية مع اسمها، أو عدو، أو زر... تصنعه مرة واحدة ثم تضعه أينما تريد مع عُقده.</a>
-<a href="../guides/ar/objet.html"><b>إعدادات الكائن في YopD</b>نافذة «الإعدادات» في YopD، في 2D و3D: تغيير مكان الكائن وحجمه وصورته ولونه وشفافيته ومادته، وإضافة صوت محرك إليه.</a>
-<a href="../guides/ar/comportement.html"><b>سلوك الكائن في YopD</b>في YopD، يجعل السلوك الكائن يمشي أو يقفز أو يسقط أو يقوم بدورية من دون أي عقدة. الطرق الثماني للحركة وكل إعداداتها، مع لقطات شاشة.</a>
-<a href="../guides/ar/variables.html"><b>المتغيرات في YopD</b>إنشاء متغير في YopD لعدّ النقاط أو الأرواح أو لتذكر اسم: متغير للعبة أو للمشهد أو لكائن، مع لقطات شاشة.</a>
-<a href="../guides/ar/scene.html"><b>إعدادات المشهد في YopD</b>نافذة إعدادات المشهد في YopD: عدد الصور في الثانية، كاميرا تتبع البطل، الخلفية، السماء، الجاذبية، الموسيقى وأسلوب الصورة، من دون أي عقدة.</a>
-<a href="../guides/ar/camera-3d.html"><b>ضبط كاميرا مشهد 3D في YopD</b>اختيار طريقة العرض للعبة 3D في YopD: خلف البطل، أو من عينيه، أو من فوق، أو كما في المحرر، من دون أي عقدة.</a>
-<a href="../guides/ar/interface.html"><b>الأزرار وأشرطة التمرير والتقدم: الواجهة في YopD</b>وضع عناصر الواجهة في YopD وضبطها: زر مع نص، شريط تمرير، مفتاح، شريط تقدم، ولونها ونمطها، مع لقطات شاشة.</a>
-<a href="../guides/ar/projet.html"><b>قائمة «مشروع» في YopD: الشاشة والمشاركة والنشر</b>في YopD، تضبط قائمة «مشروع» شاشة اللعبة، وتحفظ المشروع في ملف ZIP، وتصنع لعبتك كملف APK لأندرويد أو كصفحة ويب.</a>
-<a href="../guides/ar/pc.html"><b>‏YopD على الحاسوب (Windows): التثبيت والتصدير بصيغة ‎.exe</b>يتوفر YopD أيضًا للحواسيب العاملة بنظام Windows 10 و11: ثبّت نسخة الحاسوب، وانقل مشروعك من الجهاز اللوحي إلى الحاسوب، وصدّر لعبتك بصيغة ‎.exe.</a>
+<div class="themes">
+<details open><summary>🚀 البداية</summary><a href="../guides/ar/accueil.html"><b>الشاشة الرئيسية في YopD</b><span>الشاشة الأولى في YopD: العثور على مشاريعك، إنشاء لعبة، فتح مثال، تثبيت وحدة، وضبط اللغة أو حجم الأزرار.</span></a><a href="../guides/ar/bases.html"><b>الأساسيات باستخدام العقد</b><span>بطاقات صغيرة للمبتدئين في YopD: تحريك عنصر، القفز، النقاط، الأرواح، تغيير المشهد، تشغيل صوت… صورة للعقد الموصولة وإعداداتها.</span></a><a href="../guides/ar/essentiel.html"><b>أهم ما يجب معرفته عن YopD: الملفات والوحدات والمواضع</b><span>الملفات التي يقرؤها YopD (صور، أصوات، موسيقى، 3D، فيديو، خطوط)، والوحدات (أمتار، ثوانٍ، درجات)، ووسط المشهد والكائنات، والحدود القصوى.</span></a><a href="../guides/ar/langue.html"><b>اختيار لغة YopD</b><span>يتكلم YopD بـ13 لغة: الفرنسية والإنجليزية والإسبانية والألمانية والإيطالية والبرتغالية والروسية والإندونيسية والتركية والعربية والفارسية والصينية واليابانية. إليك كيف تختار لغتك عند التشغيل الأول وكيف تغيّرها لاحقًا.</span></a></details>
+<details><summary>🧩 العُقد والمتغيرات والسكربتات</summary><a href="../en/noeuds.html" lang="en" dir="ltr"><b>All the nodes of YopD</b><span>The complete list of the 331 nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.</span></a><a href="../guides/ar/variables.html"><b>المتغيرات في YopD</b><span>إنشاء متغير في YopD لعدّ النقاط أو الأرواح أو لتذكر اسم: متغير للعبة أو للمشهد أو لكائن، مع لقطات شاشة.</span></a><a href="../guides/ar/scripts.html"><b>السكربتات في YopD</b><span>كتابة سكربتات صغيرة في YopD: إنشاء سكربت، وتشغيله من عقدة، والمتغيرات والعناصر وعصا التحكم والكاميرا، وتحويل السكربت إلى عقدة.</span></a><a href="../guides/ar/noeud-script.html"><b>إنشاء عقدة بسكربت</b><span>في YopD، حوّل سكربت Lua صغيرًا إلى عقدة: اكتبه، وتحقق منه، ثم اعثر عليه في قائمة «+» وصِله بعقد أخرى.</span></a></details>
+<details><summary>🎮 العناصر والمشاهد</summary><a href="../guides/ar/objet.html"><b>إعدادات الكائن في YopD</b><span>نافذة «الإعدادات» في YopD، في 2D و3D: تغيير مكان الكائن وحجمه وصورته ولونه وشفافيته ومادته، وإضافة صوت محرك إليه.</span></a><a href="../guides/ar/comportement.html"><b>سلوك الكائن في YopD</b><span>في YopD، يجعل السلوك الكائن يمشي أو يقفز أو يسقط أو يقوم بدورية من دون أي عقدة. الطرق الثماني للحركة وكل إعداداتها، مع لقطات شاشة.</span></a><a href="../guides/ar/prefab.html"><b>إنشاء بريفاب في YopD</b><span>في YopD، البريفاب مشهد يتحوّل إلى كائن واحد: شخصية مع اسمها، أو عدو، أو زر... تصنعه مرة واحدة ثم تضعه أينما تريد مع عُقده.</span></a><a href="../guides/ar/interface.html"><b>الأزرار وأشرطة التمرير والتقدم: الواجهة في YopD</b><span>وضع عناصر الواجهة في YopD وضبطها: زر مع نص، شريط تمرير، مفتاح، شريط تقدم، ولونها ونمطها، مع لقطات شاشة.</span></a><a href="../guides/ar/scene.html"><b>إعدادات المشهد في YopD</b><span>نافذة إعدادات المشهد في YopD: عدد الصور في الثانية، كاميرا تتبع البطل، الخلفية، السماء، الجاذبية، الموسيقى وأسلوب الصورة، من دون أي عقدة.</span></a><a href="../guides/ar/camera-3d.html"><b>ضبط كاميرا مشهد 3D في YopD</b><span>اختيار طريقة العرض للعبة 3D في YopD: خلف البطل، أو من عينيه، أو من فوق، أو كما في المحرر، من دون أي عقدة.</span></a></details>
+<details><summary>🎨 الصور والنصوص والموسيقى</summary><a href="../guides/ar/texte.html"><b>اكتب نصًا في لعبتك وضعه في مكانه</b><span>في YopD، تتيح لك نافذة النص كتابة نقاط أو تعليمات أو رسالة، ووضعها بإصبعك على المشهد الحقيقي، واختيار خطها ولونها وحدودها.</span></a><a href="../guides/ar/titres.html"><b>اصنع عنوانًا جميلًا للعبتك</b><span>في YopD، تحوّل أداة العناوين نصًا إلى شعار لعبة: 12 نموذجًا، ومجموعات ألوان، وبروز، وصور داخل الحروف، وحركات، دون أي عقدة.</span></a><a href="../guides/ar/retouche.html"><b>تنقيح صورة في YopD</b><span>في YopD، تصلح أداة التنقيح العيوب الصغيرة في الصورة دون الخروج من المحرّك: مسح خط زائد، جعل الخلفية شفافة، إعادة تلوين جزء صغير، القص، القلب، التفتيح.</span></a><a href="../guides/ar/animation.html"><b>اصنع رسومًا متحركة</b><span>بأداة الرسوم المتحركة في YopD تجعل شخصية تمشي انطلاقًا من عدة صور أو من لوحة صور، وتحرّك أي كائن في المشهد بسحبه بإصبعك. دون كتابة أي شيء، مع معاينة داخل المشهد الحقيقي.</span></a><a href="../guides/ar/particules.html"><b>اصنع مؤثرات الجسيمات الخاصة بك</b><span>بأداة الجسيمات في YopD تصنع مؤثراتك بنفسك دون كتابة أي شيء: ابدأ من نموذج (نار، دخان، ثلج، انفجار…)، واضبطه بالمنزلقات وأنت ترى النتيجة مباشرة، ثم ضعه في المشهد أو شغّله بعقدة. في 2D وفي 3D.</span></a><a href="../guides/ar/musique.html"><b>اصنع موسيقى للعبتك</b><span>في YopD، تصنع أداة الموسيقى موسيقى لعبتك دون أي معرفة بقواعد الموسيقى: تضع مقاطع جاهزة، وتختار من بين 34 آلة، أو تترك YopD يؤلّف لك لحنًا.</span></a></details>
+<details><summary>📖 القصص والصور الناطقة</summary><a href="../guides/ar/novel.html"><b>وضع Novel: قصة من بطاقات</b><span>في YopD، اصنع رواية مرئية مثل قصة مصوّرة: كل بطاقة مشهد حقيقي، تصل البطاقات بعضها ببعض، وتختار متى تنتقل إلى التالية، وتضيف العقد فقط إذا أردت.</span></a><a href="../guides/ar/portrait.html"><b>الصورة الشخصية المتحركة: صورة ترمش وتتكلم</b><span>في YopD، تصبح صورة واحدة لشخصية تُرى من الأمام صورةً حية: ترمش وتتنفس وتميل رأسها وتتكلم. أنت ترسم بإصبعك حدود الرأس والعينين والفم.</span></a></details>
+<details><summary>📦 مشاركة اللعبة وYopD على الحاسوب</summary><a href="../guides/ar/projet.html"><b>قائمة «مشروع» في YopD: الشاشة والمشاركة والنشر</b><span>في YopD، تضبط قائمة «مشروع» شاشة اللعبة، وتحفظ المشروع في ملف ZIP، وتصنع لعبتك كملف APK لأندرويد أو كصفحة ويب.</span></a><a href="../guides/ar/pc.html"><b>‏YopD على الحاسوب (Windows): التثبيت والتصدير بصيغة ‎.exe</b><span>يتوفر YopD أيضًا للحواسيب العاملة بنظام Windows 10 و11: ثبّت نسخة الحاسوب، وانقل مشروعك من الجهاز اللوحي إلى الحاسوب، وصدّر لعبتك بصيغة ‎.exe.</span></a></details>
 </div>
 <p>ستصل صفحات مساعدة أخرى شيئًا فشيئًا.</p>
 </main>

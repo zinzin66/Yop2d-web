@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -73,6 +93,7 @@ table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
 table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
 table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
 table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
 table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
 html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
 html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
@@ -81,8 +102,13 @@ html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/tr/index.html", "description": "YopD, Android için programlamasız oyun yapma aracı Yop2D'nin yeni motorudur: ilk motordan daha ileri gitmek için yapılmış yepyeni bir teknik çekirdek.", "inLanguage": "tr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
 </head>
@@ -90,28 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Yardım ▾</summary><div class="liste">
-<a href="../guides/tr/accueil.html">Açılış ekranı</a>
-<a href="../guides/tr/bases.html">Düğümlerle temel bilgiler</a>
-<a href="../guides/tr/scripts.html">YopD&#x27;de betikler</a>
-<a href="../guides/tr/noeud-script.html">Betikle düğüm oluşturmak</a>
-<a href="../guides/tr/novel.html">Novel modu</a>
-<a href="../guides/tr/portrait.html">Canlı portre</a>
-<a href="../guides/tr/musique.html">Müzik</a>
-<a href="../guides/tr/langue.html">Dili seçmek</a>
-<a href="../guides/tr/particules.html">Parçacık efektleri</a>
-<a href="../guides/tr/animation.html">Animasyon</a>
-<a href="../guides/tr/texte.html">Metin</a>
-<a href="../guides/tr/titres.html">Başlıklar</a>
-<a href="../guides/tr/retouche.html">Rötuş</a>
-<a href="../guides/tr/prefab.html">Prefab</a>
-<a href="../guides/tr/objet.html">Nesne ayarları</a>
-<a href="../guides/tr/comportement.html">Davranış</a>
-<a href="../guides/tr/variables.html">Değişkenler</a>
-<a href="../guides/tr/scene.html">Sahne ayarları</a>
-<a href="../guides/tr/camera-3d.html">3D sahnenin kamerası</a>
-<a href="../guides/tr/interface.html">Düğmeler ve arayüz</a>
-<a href="../guides/tr/projet.html">Proje menüsü</a>
-<a href="../guides/tr/pc.html">Bilgisayarda YopD</a>
+<details><summary>🚀 Başlangıç</summary><a href="../guides/tr/accueil.html">Açılış ekranı</a><a href="../guides/tr/bases.html">Düğümlerle temel bilgiler</a><a href="../guides/tr/essentiel.html">Bilmen gerekenler</a><a href="../guides/tr/langue.html">Dili seçmek</a></details>
+<details><summary>🧩 Düğümler, değişkenler ve betikler</summary><a href="../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="../guides/tr/variables.html">Değişkenler</a><a href="../guides/tr/scripts.html">YopD&#x27;de betikler</a><a href="../guides/tr/noeud-script.html">Betikle düğüm oluşturmak</a></details>
+<details><summary>🎮 Nesneler ve sahneler</summary><a href="../guides/tr/objet.html">Nesne ayarları</a><a href="../guides/tr/comportement.html">Davranış</a><a href="../guides/tr/prefab.html">Prefab</a><a href="../guides/tr/interface.html">Düğmeler ve arayüz</a><a href="../guides/tr/scene.html">Sahne ayarları</a><a href="../guides/tr/camera-3d.html">3D sahnenin kamerası</a></details>
+<details><summary>🎨 Resimler, yazılar ve müzik</summary><a href="../guides/tr/texte.html">Metin</a><a href="../guides/tr/titres.html">Başlıklar</a><a href="../guides/tr/retouche.html">Rötuş</a><a href="../guides/tr/animation.html">Animasyon</a><a href="../guides/tr/particules.html">Parçacık efektleri</a><a href="../guides/tr/musique.html">Müzik</a></details>
+<details><summary>📖 Hikâyeler ve portreler</summary><a href="../guides/tr/novel.html">Novel modu</a><a href="../guides/tr/portrait.html">Canlı portre</a></details>
+<details><summary>📦 Oyununu paylaş, PC&#x27;de YopD</summary><a href="../guides/tr/projet.html">Proje menüsü</a><a href="../guides/tr/pc.html">Bilgisayarda YopD</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 Ara</a>
 <a class="retour" href="../../index.html">← Yop2D</a>
@@ -182,29 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD bir deneme grubunun elinde ve neredeyse her gün gelişiyor. Bu macerayı takip etmek ya da soru sormak ister misiniz? <a href="https://discord.gg/nHqCcqHZNQ">Yop2D Discord'una</a> katılın.</p>
 <h2 id="aides">YopD yardım sayfaları</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 Şunu yapmak istiyorum…</b>Oyununuzda ne yapmak istediğinizi yazın: YopD size kılavuzları, örnekleri ve düğümleri göstersin.</a></div>
-<div class="cartes">
-<a href="../guides/tr/accueil.html"><b>YopD&#x27;nin açılış ekranı</b>YopD&#x27;nin ilk ekranı: projelerini bulmak, oyun oluşturmak, örnek açmak, modül kurmak, dili ya da düğmelerin boyutunu ayarlamak.</a>
-<a href="../guides/tr/bases.html"><b>Düğümlerle temel bilgiler</b>YopD&#x27;ye yeni başlayanlar için mini kartlar: nesne hareket ettirme, zıplama, skor, can, sahne değiştirme, ses çalma… Bağlı düğümlerin resmi ve ayarları.</a>
-<a href="../guides/tr/scripts.html"><b>YopD&#x27;de betikler</b>YopD&#x27;de küçük betikler yazmak: betik oluşturmak, onu bir düğümden çalıştırmak, değişkenler, nesneler, joystick, kamera ve bir betiği düğüme dönüştürmek.</a>
-<a href="../guides/tr/noeud-script.html"><b>Betikle düğüm oluşturmak</b>YopD&#x27;de küçük bir Lua betiğini düğüme dönüştürün: betiği yazın, denetleyin, “+” menüsünde bulun ve öteki düğümlere bağlayın.</a>
-<a href="../guides/tr/novel.html"><b>Novel modu: kartlardan oluşan bir hikâye</b>YopD&#x27;de çizgi roman kurar gibi görsel roman yapın: her kart gerçek bir sahnedir, kartları birbirine bağlar, sonrakine ne zaman geçileceğini seçer, düğümleri ise yalnızca isterseniz eklersiniz.</a>
-<a href="../guides/tr/portrait.html"><b>Canlı portre: göz kırpan ve konuşan bir resim</b>YopD&#x27;de, önden görünen bir karakterin tek bir resmi canlı bir portreye dönüşür: göz kırpar, nefes alır, başını eğer ve konuşur. Başı, gözleri ve ağzı parmağınızla çevrelersiniz.</a>
-<a href="../guides/tr/musique.html"><b>Oyunun için müzik yap</b>YopD&#x27;de Müzik aracı, hiç nota bilgisi gerekmeden oyununun müziğini yapar: hazır blokları yerleştirirsin, 34 çalgı arasından seçersin ya da YopD&#x27;nin bir müzik uydurmasına izin verirsin.</a>
-<a href="../guides/tr/langue.html"><b>YopD&#x27;nin dilini seçmek</b>YopD 13 dil konuşuyor: Fransızca, İngilizce, İspanyolca, Almanca, İtalyanca, Portekizce, Rusça, Endonezce, Türkçe, Arapça, Farsça, Çince ve Japonca. İlk açılışta dilinizi nasıl seçeceğinizi ve sonradan nasıl değiştireceğinizi burada bulabilirsiniz.</a>
-<a href="../guides/tr/particules.html"><b>Kendi parçacık efektlerini yap</b>YopD&#x27;nin Parçacıklar aracıyla hiçbir şey yazmadan kendi efektlerini yaparsın: bir hazır örnekle başla (ateş, duman, kar, patlama…), sonucu canlı izlerken kaydırıcılarla ayarla, sonra efekti sahneye koy ya da bir düğümle başlat. 2D ve 3D olarak.</a>
-<a href="../guides/tr/animation.html"><b>Bir animasyon yap</b>YopD&#x27;nin Animasyon aracıyla birkaç resimden ya da bir resim sayfasından bir karakteri yürütürsün, sahnedeki her nesneyi de parmağınla sürükleyerek hareket ettirirsin. Hiçbir şey yazmadan, gerçek sahnenin içinde önizlemeyle.</a>
-<a href="../guides/tr/texte.html"><b>Oyununa metin yaz ve yerleştir</b>YopD&#x27;de Metin penceresiyle bir skor, bir yönerge ya da bir mesaj yazarsın, onu parmağınla gerçek sahnenin üzerine yerleştirirsin ve yazı tipini, rengini, kenar çizgisini seçersin.</a>
-<a href="../guides/tr/titres.html"><b>Oyunun için güzel bir başlık yap</b>YopD&#x27;de Başlıklar aracı bir metni oyun logosuna dönüştürür: 12 şablon, renk paletleri, kabartma, harflerin içinde resimler ve animasyonlar, tek bir düğüm bile gerekmeden.</a>
-<a href="../guides/tr/retouche.html"><b>YopD&#x27;de bir resme rötuş yapmak</b>YopD&#x27;de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak.</a>
-<a href="../guides/tr/prefab.html"><b>YopD&#x27;de prefab oluşturmak</b>YopD&#x27;de prefab, tek bir nesneye dönüştürülmüş bir sahnedir: adıyla birlikte bir karakter, bir düşman, bir düğme... Bir kez yapılır, düğümleriyle birlikte her yere konur.</a>
-<a href="../guides/tr/objet.html"><b>YopD&#x27;de bir nesnenin ayarları</b>YopD&#x27;nin “Ayarlar” penceresi, 2D ve 3D&#x27;de: bir nesnenin yerini, boyutunu, resmini, rengini, opaklığını ve malzemesini değiştir, ona motor sesi ver.</a>
-<a href="../guides/tr/comportement.html"><b>YopD&#x27;de bir nesnenin davranışı</b>YopD&#x27;de davranış, bir nesneyi tek bir düğüm olmadan yürütür, zıplatır, düşürür ya da devriye gezdirir. 8 hareket biçimi ve tüm ayarları, ekran görüntüleriyle.</a>
-<a href="../guides/tr/variables.html"><b>YopD&#x27;de değişkenler</b>YopD&#x27;de skor ya da can saymak veya bir adı hatırlamak için değişken oluştur: oyunun, sahnenin ya da bir nesnenin değişkeni, ekran görüntüleriyle.</a>
-<a href="../guides/tr/scene.html"><b>YopD&#x27;de sahne ayarları</b>YopD&#x27;nin sahne ayarları penceresi: saniyedeki kare sayısı, kahramanı izleyen kamera, arka plan, gökyüzü, yerçekimi, müzik ve görüntü stili; tek bir düğüm olmadan.</a>
-<a href="../guides/tr/camera-3d.html"><b>YopD&#x27;de bir 3D sahnenin kamerasını ayarlamak</b>YopD&#x27;de 3D oyunun görünümünü seçmek: kahramanın arkasından, gözünden, üstten ya da düzenleyicideki gibi; tek bir düğüm olmadan.</a>
-<a href="../guides/tr/interface.html"><b>Düğmeler, kaydırıcılar ve çubuklar: YopD&#x27;de arayüz</b>YopD&#x27;de arayüz öğelerini yerleştirmek ve ayarlamak: metinli düğme, kaydırıcı, anahtar, ilerleme çubuğu, renkleri ve stilleri, ekran görüntüleriyle.</a>
-<a href="../guides/tr/projet.html"><b>YopD&#x27;nin Proje menüsü: ekran, paylaşma ve yayımlama</b>YopD&#x27;de Proje menüsü oyun ekranını ayarlar, projeyi zip dosyasına kaydeder ve oyununu Android APK&#x27;sı ya da web sayfası olarak hazırlar.</a>
-<a href="../guides/tr/pc.html"><b>Bilgisayarda YopD (Windows): kurma ve .exe olarak aktarma</b>YopD, Windows 10 ve 11 yüklü bilgisayarlar için de var: bilgisayar sürümünü kur, projeni tabletten bilgisayara taşı ve oyununu .exe olarak aktar.</a>
+<div class="themes">
+<details open><summary>🚀 Başlangıç</summary><a href="../guides/tr/accueil.html"><b>YopD&#x27;nin açılış ekranı</b><span>YopD&#x27;nin ilk ekranı: projelerini bulmak, oyun oluşturmak, örnek açmak, modül kurmak, dili ya da düğmelerin boyutunu ayarlamak.</span></a><a href="../guides/tr/bases.html"><b>Düğümlerle temel bilgiler</b><span>YopD&#x27;ye yeni başlayanlar için mini kartlar: nesne hareket ettirme, zıplama, skor, can, sahne değiştirme, ses çalma… Bağlı düğümlerin resmi ve ayarları.</span></a><a href="../guides/tr/essentiel.html"><b>YopD hakkında bilmen gerekenler: dosyalar, birimler, konumlar</b><span>YopD&#x27;nin okuyabildiği dosyalar (resim, ses, müzik, 3D, video, yazı tipi), birimler (metre, saniye, derece), sahnenin ve nesnelerin merkezi, sınırlar.</span></a><a href="../guides/tr/langue.html"><b>YopD&#x27;nin dilini seçmek</b><span>YopD 13 dil konuşuyor: Fransızca, İngilizce, İspanyolca, Almanca, İtalyanca, Portekizce, Rusça, Endonezce, Türkçe, Arapça, Farsça, Çince ve Japonca. İlk açılışta dilinizi nasıl seçeceğinizi ve sonradan nasıl değiştireceğinizi burada bulabilirsiniz.</span></a></details>
+<details><summary>🧩 Düğümler, değişkenler ve betikler</summary><a href="../en/noeuds.html" lang="en" dir="ltr"><b>All the nodes of YopD</b><span>The complete list of the 331 nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.</span></a><a href="../guides/tr/variables.html"><b>YopD&#x27;de değişkenler</b><span>YopD&#x27;de skor ya da can saymak veya bir adı hatırlamak için değişken oluştur: oyunun, sahnenin ya da bir nesnenin değişkeni, ekran görüntüleriyle.</span></a><a href="../guides/tr/scripts.html"><b>YopD&#x27;de betikler</b><span>YopD&#x27;de küçük betikler yazmak: betik oluşturmak, onu bir düğümden çalıştırmak, değişkenler, nesneler, joystick, kamera ve bir betiği düğüme dönüştürmek.</span></a><a href="../guides/tr/noeud-script.html"><b>Betikle düğüm oluşturmak</b><span>YopD&#x27;de küçük bir Lua betiğini düğüme dönüştürün: betiği yazın, denetleyin, “+” menüsünde bulun ve öteki düğümlere bağlayın.</span></a></details>
+<details><summary>🎮 Nesneler ve sahneler</summary><a href="../guides/tr/objet.html"><b>YopD&#x27;de bir nesnenin ayarları</b><span>YopD&#x27;nin “Ayarlar” penceresi, 2D ve 3D&#x27;de: bir nesnenin yerini, boyutunu, resmini, rengini, opaklığını ve malzemesini değiştir, ona motor sesi ver.</span></a><a href="../guides/tr/comportement.html"><b>YopD&#x27;de bir nesnenin davranışı</b><span>YopD&#x27;de davranış, bir nesneyi tek bir düğüm olmadan yürütür, zıplatır, düşürür ya da devriye gezdirir. 8 hareket biçimi ve tüm ayarları, ekran görüntüleriyle.</span></a><a href="../guides/tr/prefab.html"><b>YopD&#x27;de prefab oluşturmak</b><span>YopD&#x27;de prefab, tek bir nesneye dönüştürülmüş bir sahnedir: adıyla birlikte bir karakter, bir düşman, bir düğme... Bir kez yapılır, düğümleriyle birlikte her yere konur.</span></a><a href="../guides/tr/interface.html"><b>Düğmeler, kaydırıcılar ve çubuklar: YopD&#x27;de arayüz</b><span>YopD&#x27;de arayüz öğelerini yerleştirmek ve ayarlamak: metinli düğme, kaydırıcı, anahtar, ilerleme çubuğu, renkleri ve stilleri, ekran görüntüleriyle.</span></a><a href="../guides/tr/scene.html"><b>YopD&#x27;de sahne ayarları</b><span>YopD&#x27;nin sahne ayarları penceresi: saniyedeki kare sayısı, kahramanı izleyen kamera, arka plan, gökyüzü, yerçekimi, müzik ve görüntü stili; tek bir düğüm olmadan.</span></a><a href="../guides/tr/camera-3d.html"><b>YopD&#x27;de bir 3D sahnenin kamerasını ayarlamak</b><span>YopD&#x27;de 3D oyunun görünümünü seçmek: kahramanın arkasından, gözünden, üstten ya da düzenleyicideki gibi; tek bir düğüm olmadan.</span></a></details>
+<details><summary>🎨 Resimler, yazılar ve müzik</summary><a href="../guides/tr/texte.html"><b>Oyununa metin yaz ve yerleştir</b><span>YopD&#x27;de Metin penceresiyle bir skor, bir yönerge ya da bir mesaj yazarsın, onu parmağınla gerçek sahnenin üzerine yerleştirirsin ve yazı tipini, rengini, kenar çizgisini seçersin.</span></a><a href="../guides/tr/titres.html"><b>Oyunun için güzel bir başlık yap</b><span>YopD&#x27;de Başlıklar aracı bir metni oyun logosuna dönüştürür: 12 şablon, renk paletleri, kabartma, harflerin içinde resimler ve animasyonlar, tek bir düğüm bile gerekmeden.</span></a><a href="../guides/tr/retouche.html"><b>YopD&#x27;de bir resme rötuş yapmak</b><span>YopD&#x27;de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak.</span></a><a href="../guides/tr/animation.html"><b>Bir animasyon yap</b><span>YopD&#x27;nin Animasyon aracıyla birkaç resimden ya da bir resim sayfasından bir karakteri yürütürsün, sahnedeki her nesneyi de parmağınla sürükleyerek hareket ettirirsin. Hiçbir şey yazmadan, gerçek sahnenin içinde önizlemeyle.</span></a><a href="../guides/tr/particules.html"><b>Kendi parçacık efektlerini yap</b><span>YopD&#x27;nin Parçacıklar aracıyla hiçbir şey yazmadan kendi efektlerini yaparsın: bir hazır örnekle başla (ateş, duman, kar, patlama…), sonucu canlı izlerken kaydırıcılarla ayarla, sonra efekti sahneye koy ya da bir düğümle başlat. 2D ve 3D olarak.</span></a><a href="../guides/tr/musique.html"><b>Oyunun için müzik yap</b><span>YopD&#x27;de Müzik aracı, hiç nota bilgisi gerekmeden oyununun müziğini yapar: hazır blokları yerleştirirsin, 34 çalgı arasından seçersin ya da YopD&#x27;nin bir müzik uydurmasına izin verirsin.</span></a></details>
+<details><summary>📖 Hikâyeler ve portreler</summary><a href="../guides/tr/novel.html"><b>Novel modu: kartlardan oluşan bir hikâye</b><span>YopD&#x27;de çizgi roman kurar gibi görsel roman yapın: her kart gerçek bir sahnedir, kartları birbirine bağlar, sonrakine ne zaman geçileceğini seçer, düğümleri ise yalnızca isterseniz eklersiniz.</span></a><a href="../guides/tr/portrait.html"><b>Canlı portre: göz kırpan ve konuşan bir resim</b><span>YopD&#x27;de, önden görünen bir karakterin tek bir resmi canlı bir portreye dönüşür: göz kırpar, nefes alır, başını eğer ve konuşur. Başı, gözleri ve ağzı parmağınızla çevrelersiniz.</span></a></details>
+<details><summary>📦 Oyununu paylaş, PC&#x27;de YopD</summary><a href="../guides/tr/projet.html"><b>YopD&#x27;nin Proje menüsü: ekran, paylaşma ve yayımlama</b><span>YopD&#x27;de Proje menüsü oyun ekranını ayarlar, projeyi zip dosyasına kaydeder ve oyununu Android APK&#x27;sı ya da web sayfası olarak hazırlar.</span></a><a href="../guides/tr/pc.html"><b>Bilgisayarda YopD (Windows): kurma ve .exe olarak aktarma</b><span>YopD, Windows 10 ve 11 yüklü bilgisayarlar için de var: bilgisayar sürümünü kur, projeni tabletten bilgisayara taşı ve oyununu .exe olarak aktar.</span></a></details>
 </div>
 <p>Yeni yardım sayfaları yavaş yavaş geliyor.</p>
 </main>
