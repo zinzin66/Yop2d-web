@@ -38,6 +38,7 @@ BLOCS = [
   "**{N:Distance de vue}** (dalam 3D): lebih jauh dari itu, pemandangan tidak digambar lagi.",
   "**{N:Garder la vue actuelle}** (dalam 3D): permainan selalu dimulai dari tampilan yang sekarang ada di editor.",
  ]),
+ ('p', "Untuk tahu semua tentang 4 pandangan, baca [Kamera adegan 3D](guide:camera-3d)."),
 
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**Dalam 2D**, hanya ada satu pengaturan: **{N:Fond pendant le jeu}**. Sentuh **{N:Changer}** untuk memilih warna selain hitam. Kamu akan melihatnya saat menjalankan permainan."),

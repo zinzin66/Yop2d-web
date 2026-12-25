@@ -38,6 +38,7 @@ BLOCS = [
   "**{N:Distance de vue}**（3D）：超过这个距离的景物不再绘制。",
   "**{N:Garder la vue actuelle}**（3D）：游戏总是从你现在在编辑器里看到的视角开始。",
  ]),
+ ('p', "想详细了解 4 种视角，请看[3D 场景的摄像机](guide:camera-3d)。"),
 
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**2D 中**只有一个设置：**{N:Fond pendant le jeu}**。点**{N:Changer}**可以选黑色以外的颜色。启动游戏时就能看到。"),

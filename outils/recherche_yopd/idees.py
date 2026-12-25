@@ -306,7 +306,7 @@ I('flou', 'effets', '👕', {
 I('camera-suit', 'camera', '🎥', {
     'fr': ("Une caméra qui suit le héros", "caméra suivre suit héros niveau grand limites bords douceur"),
     'en': ("A camera that follows the hero", "camera follow follows hero big level limits edges smooth")},
-  noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['scene#camera', 'scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
+  noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['scene#camera', 'camera-3d', 'scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
 I('zoom', 'camera', '🔎', {
     'fr': ("Zoomer, déplacer la caméra", "zoom zoomer dézoomer agrandir rapprocher éloigner caméra placer regarder"),
     'en': ("Zoom, move the camera", "zoom in out closer further camera place pan look")},
@@ -415,7 +415,7 @@ I('jeu-3d', '3d', '🧊', {
 I('vue-3d', '3d', '🎦', {
     'fr': ("Changer de vue en 3D", "vue caméra 3d première personne yeux derrière dessus troisième tourner cinéma fps"),
     'en': ("Change the view in 3D", "view camera 3d first person eyes behind above third rotate cinema fps")},
-  noeuds=['Vue de la caméra (3D)', 'Caméra qui tourne (3D)', 'Plan de cinéma (3D)', 'Champ de vision (3D)'], projets=['balade_camion', 'bivouac'])
+  noeuds=['Vue de la caméra (3D)', 'Caméra qui tourne (3D)', 'Plan de cinéma (3D)', 'Champ de vision (3D)'], guides=['camera-3d', 'camera-3d#jeu'], projets=['balade_camion', 'bivouac'])
 I('ciel-3d', '3d', '☀️', {
     'fr': ("Le ciel, le soleil et la lumière en 3D", "3d ciel soleil lumière ombre éclairage projecteur lampe matin soir"),
     'en': ("Sky, sun and light in 3D", "3d sky sun light shadow lighting spotlight lamp morning evening")},

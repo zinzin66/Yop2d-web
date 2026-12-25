@@ -1,0 +1,59 @@
+"""Guide « Caméra d'une scène 3D » (YopD), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Régler la caméra d'une scène 3D dans YopD"
+MENU = "Caméra d'une scène 3D"
+SOUS_TITRE = "Guide · avec des captures"
+DESCRIPTION = "Choisir la vue d'un jeu 3D dans YopD : derrière le héros, dans ses yeux, de dessus ou comme dans l'éditeur, sans aucun nœud."
+RETOUR = "← Yop2D"
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 254. Les captures sont en français."
+PIED = "YopD · Caméra d'une scène 3D"
+BLOCS = [
+ ('h2', "À quoi ça sert", 'but'),
+ ('p', "Tu choisis comment le joueur voit ton jeu 3D : derrière le héros, par ses yeux, de dessus... **Aucun nœud** n'est nécessaire."),
+
+ ('h2', "Ouvrir la fenêtre", 'ouvrir'),
+ ('img', 'camera3d_1.jpg', "Le bouton {N:Réglages de la scène...} est à droite, sous le tag de l'objet"),
+ ('ol', [
+  "Dans la fenêtre **{N:Réglages}**, à droite, touche **{N:Réglages de la scène...}**, puis l'onglet **{N:Caméra}**.",
+  "Dans **{N:Suivre l'objet}**, choisis ton héros ou ta voiture.",
+  "Dans **{N:Vue}**, choisis une des 4 vues, puis lance le jeu pour la voir.",
+ ]),
+
+ ('h2', "Les 4 vues", 'vues'),
+ ('ul', [
+  "**{N:Comme dans l'éditeur}** : la caméra garde l'angle que tu as dans l'éditeur et suit l'objet.",
+  "**{N:Derrière lui}** : la caméra reste dans son dos et tourne avec lui. Pratique pour une course ou une aventure.",
+  "**{N:Dans ses yeux}** : on voit ce qu'il voit. Pratique pour explorer ou pour un jeu de tir.",
+  "**{N:De dessus}** : la caméra regarde le sol, juste au-dessus de lui. Pratique pour un labyrinthe.",
+ ]),
+ ('img', 'camera3d_3.jpg', "Le menu {N:Vue} et ses 4 choix"),
+ ('tip', "Essaie-les une par une et garde celle qui te plaît. La distance s'adapte toute seule à la taille de l'objet."),
+
+ ('h2', "Voir plus large ou plus loin", 'champ'),
+ ('img', 'camera3d_2.jpg', "L'onglet {N:Caméra} d'une scène 3D"),
+ ('ul', [
+  "**{N:Champ de vision}** : un grand nombre montre plus de décor, un petit fait un zoom. Au départ : 50°.",
+  "**{N:Distance de vue}** : au-delà, le décor n'est plus dessiné. Un petit nombre peut rendre le jeu plus fluide. Au départ : 300 m.",
+ ]),
+
+ ('h2', "Choisir la vue de départ", 'depart'),
+ ('p', "Ces boutons servent quand **{N:Suivre l'objet}** est sur **{N:Aucun}**, ou avec la vue **{N:Comme dans l'éditeur}**. Sans eux, le jeu part de la vue que tu as dans l'éditeur en touchant Jouer."),
+ ('ul', [
+  "**{N:Garder la vue actuelle}** : place d'abord la vue comme tu veux dans la scène. Le jeu partira toujours de là.",
+  "**{N:Revoir la vue gardée}** : l'éditeur revient à cette vue.",
+  "**{N:Oublier la vue gardée}** : le jeu repart de la vue de l'éditeur.",
+ ]),
+
+ ('h2', "Changer de vue pendant le jeu", 'jeu'),
+ ('p', "Le nœud **{N:Vue de la caméra (3D)}** change la vue quand tu veux, par exemple quand on touche un bouton. Il a les mêmes choix ; **{N:Vue normale}** remet la caméra comme dans l'éditeur."),
+
+ ('h2', "Si ça ne marche pas", 'souci'),
+ ('ul', [
+  "**La vue choisie ne change rien** : **{N:Suivre l'objet}** est resté sur **{N:Aucun}**.",
+  "**Rien ne bouge dans l'éditeur** : c'est normal, la vue choisie se voit seulement en lançant le jeu.",
+  "**La vue change toute seule en jeu** : un nœud de caméra passe après ce réglage, c'est lui qui gagne.",
+  "**Le décor disparaît au loin** : augmente **{N:Distance de vue}**, et regarde aussi le brouillard dans l'onglet **{N:Ambiance}**.",
+ ]),
+
+ ('h2', "Pour aller plus loin", 'plus'),
+ ('p', "Pour le ciel, le soleil et le brouillard, lis [Les réglages de la scène](guide:scene). Pour faire bouger ton héros, lis [Le comportement d'un objet](guide:comportement)."),
+]

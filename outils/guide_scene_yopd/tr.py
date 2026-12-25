@@ -38,6 +38,7 @@ BLOCS = [
   "**{N:Distance de vue}** (3D'de): bunun ötesinde dekor çizilmez.",
   "**{N:Garder la vue actuelle}** (3D'de): oyun her zaman şu anda düzenleyicide gördüğün görünümle başlar.",
  ]),
+ ('p', "4 görünüm hakkında her şey için [3D sahnenin kamerası](guide:camera-3d) sayfasını oku."),
 
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**2D'de** tek bir ayar vardır: **{N:Fond pendant le jeu}**. Siyahtan başka bir renk almak için **{N:Changer}** düğmesine dokun. Rengi oyunu başlatınca görürsün."),
