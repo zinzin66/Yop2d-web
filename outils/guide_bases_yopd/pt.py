@@ -31,6 +31,18 @@ BLOCS = [
   "[Um número ao acaso](#hasard)",
   "[Colocar uma música](#musique)",
   "[Guardar a pontuação ao fechar o jogo](#garder-partie)",
+  "[Pausar o jogo](#pause)",
+  "[Fazer um personagem falar](#dialogue)",
+  "[Trocar a imagem de um objeto](#changer-image)",
+  "[Aumentar um objeto](#grandir)",
+  "[Um objeto que segue o dedo](#suivre-doigt)",
+  "[Uma plataforma que vai e volta](#aller-retour)",
+  "[Guardar a melhor pontuação](#record)",
+  "[Fazer um objeto girar](#tourner)",
+  "[Fazer a tela tremer](#trembler)",
+  "[Estrelas ao pegar algo](#etoiles)",
+  "[Ir a um lugar preciso](#glisser)",
+  "[Pular tocando a tela](#toucher-ecran)",
  ]),
 
  ('h2', "Mover um objeto com um botão", 'deplacer-bouton'),
@@ -268,4 +280,119 @@ BLOCS = [
   "**{N:Variable changée}**: escolha **score**.",
  ]),
  ('tip', "Todas as variáveis do jogo são guardadas, não só a pontuação. Para recomeçar do zero: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "Pausar o jogo", 'pause'),
+ ('p', "**btn1** para tudo, **btn2** faz o jogo continuar."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Pause du jeu}**: escolha **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: escolha **btn2**.",
+  "**{N:Pause du jeu}**: escolha **{N:Reprendre}**.",
+ ]),
+ ('tip', "Os botões ainda funcionam durante a pausa: é assim que se continua."),
+
+ ('h2', "Fazer um personagem falar", 'dialogue'),
+ ('p', "Quando **player** toca **friend**, uma frase aparece embaixo na tela."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: escolha **player**, **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**, **{N:Le texte}** = **Olá!**",
+ ]),
+ ('tip', "Toque a frase para fechá-la. O jogo continua por trás: para pará-lo, use também a ficha [Pausar o jogo](#pause)."),
+
+ ('h2', "Trocar a imagem de um objeto", 'changer-image'),
+ ('p', "Um toque em **btn1** dá outra imagem a **player**."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**Antes**: **player** é uma imagem, e uma segunda imagem, **happy**, está nos **{N:Assets}** do seu projeto.",
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Changer l'image}**: escolha **player**, **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "Escreva o nome da imagem exatamente como nos **{N:Assets}**."),
+
+ ('h2', "Aumentar um objeto", 'grandir'),
+ ('p', "Um toque em **btn1** deixa **player** duas vezes maior, em meio segundo."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Grandir en douceur}**: escolha **player**, **{N:Taille}** = 2, **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "Para voltar ao tamanho normal: 1. Para diminuir: 0.5."),
+
+ ('h2', "Um objeto que segue o dedo", 'suivre-doigt'),
+ ('p', "Enquanto o dedo está na tela, **player** vai até ele."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: escolha **player**, 10 m/s.",
+ ]),
+ ('tip', "Ao levantar o dedo, ele para. Para que não siga mais nada, coloque 0 m/s."),
+
+ ('h2', "Uma plataforma que vai e volta", 'aller-retour'),
+ ('p', "Desde o início do jogo, a plataforma avança 3 m, volta e recomeça."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: escolha **platform**, 3 m.",
+ ]),
+ ('tip', "Também funciona para um inimigo que faz a ronda. Para carregar o jogador, use de preferência o [comportamento](guide:comportement) **{N:Plateforme mobile}**: nenhum nó necessário."),
+
+ ('h2', "Guardar a melhor pontuação", 'record'),
+ ('p', "Quando a pontuação passa o recorde, o recorde recebe o valor dela."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Antes**: crie duas variáveis, **score** e **record**, que começam em 0.",
+  "**{N:Variable changée}**: escolha **score**.",
+  "**{N:Si variable}**: escolha **record**, **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: escolha **record**.",
+  "**{N:Valeur de variable}**: escolha **score**. Ligue o losango verde dele às duas caixas, como na imagem.",
+ ]),
+ ('tip', "Para reencontrar o recorde da próxima vez, use também a ficha [Guardar a pontuação ao fechar o jogo](#garder-partie) com duas mudanças: escolha **record** em vez de **score**, e ligue **{N:Modifier variable}** (**score**, 0) depois de **{N:Reprendre la partie}**, para a pontuação recomeçar em 0."),
+
+ ('h2', "Fazer um objeto girar", 'tourner'),
+ ('p', "Desde o início do jogo, a roda gira sem parar."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: escolha **wheel**, 90 °/s.",
+ ]),
+ ('tip', "90 °/s é uma volta em 4 segundos. Com -90, ela gira no outro sentido."),
+
+ ('h2', "Fazer a tela tremer", 'trembler'),
+ ('p', "Quando **player** toca um inimigo, a tela treme e ouve-se uma pancada."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**Antes**: escreva **enemy** na caixa **{N:Tag}** de cada inimigo.",
+  "**{N:Quand touche un tag}**: escolha **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: 0.4 s.",
+  "**{N:Jouer un son}**: escolha **{N:Coup}**.",
+ ]),
+ ('tip', "Use um tremor curto: menos de meio segundo basta."),
+
+ ('h2', "Estrelas ao pegar algo", 'etoiles'),
+ ('p', "A moeda desaparece em uma pequena chuva de estrelas."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**Antes**: escreva **coin** na caixa **{N:Tag}** de cada moeda.",
+  "**{N:Quand touche un tag}**: escolha **player**, **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: escolha **{N:L'objet concerné}**, **{N:Étoiles}**.",
+  "**{N:Détruire}**: escolha **{N:L'objet concerné}**. É a moeda que acabou de ser tocada.",
+ ]),
+ ('tip', "Coloque **{N:Détruire}** por último. Para os pontos, ligue **{N:Ajouter à variable}** no fim."),
+
+ ('h2', "Ir a um lugar preciso", 'glisser'),
+ ('p', "Um toque em **btn1** faz **player** deslizar até um ponto, em 1 segundo."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: escolha **btn1**.",
+  "**{N:Glisser vers un point}**: escolha **player**, 1 s, **{N:X}** = 4, **{N:Y}** = 1.",
+ ]),
+ ('tip', "O ponto X = 0, Y = 0 é o meio da cena. Para chegar de uma vez, use **{N:Placer à}**."),
+
+ ('h2', "Pular tocando a tela", 'toucher-ecran'),
+ ('p', "Toque em qualquer lugar da tela: **player** pula."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**Antes**: o comportamento de **player** é **{N:Tombe (gravité)}**, o do chão é **{N:Solide (ne bouge pas)}**.",
+  "**{N:Sauter}**: escolha **player**, 2 m.",
+ ]),
+ ('tip', "Prático no celular: não precisa de botão."),
 ]

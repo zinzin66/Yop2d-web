@@ -3884,6 +3884,18 @@ The names **btn1**, **player**, **coin**… are examples: use the names of your 
 - A random number (#hasard)
 - Add music (#musique)
 - Keep the score when the game is closed (#garder-partie)
+- Pause the game (#pause)
+- Make a character talk (#dialogue)
+- Change an object's image (#changer-image)
+- Make an object bigger (#grandir)
+- An object that follows the finger (#suivre-doigt)
+- A platform that goes back and forth (#aller-retour)
+- Keep the best score (#record)
+- Make an object spin (#tourner)
+- Shake the screen (#trembler)
+- Stars when you collect something (#etoiles)
+- Go to a precise spot (#glisser)
+- Jump by tapping the screen (#toucher-ecran)
 
 #### Move an object with a button
 
@@ -4072,6 +4084,97 @@ Tip: The music keeps playing when you change scenes. To stop it: **Stop music**.
 The score is saved every time it changes, and it comes back when you restart the game.
 - **Variable changed**: choose **score**.
 Tip: All the game's variables are saved, not only the score. To start from zero: **Delete the saved game**.
+
+#### Pause the game
+
+**btn1** stops everything, **btn2** starts the game again.
+- **When an object is tapped**: choose **btn1**.
+- **Pause the game**: choose **Pause**.
+- **When an object is tapped**: choose **btn2**.
+- **Pause the game**: choose **Resume**.
+Tip: Buttons still work during the pause: that's how you can resume.
+
+#### Make a character talk
+
+When **player** touches **friend**, a sentence appears at the bottom of the screen.
+- **When they touch**: choose **player**, **friend**.
+- **Say**: **Who is speaking** = **friend**, **The text** = **Hello!**
+Tip: Tap the sentence to close it. The game goes on behind it: to stop it, also use the card Pause the game (#pause).
+
+#### Change an object's image
+
+A tap on **btn1** gives **player** another image.
+- **First**: **player** is an image, and a second image, **happy**, is in your project's **Assets**.
+- **When an object is tapped**: choose **btn1**.
+- **Change image**: choose **player**, **Image name** = **happy**.
+Tip: Write the image name exactly as it appears in the **Assets**.
+
+#### Make an object bigger
+
+A tap on **btn1** makes **player** twice as big, in half a second.
+- **When an object is tapped**: choose **btn1**.
+- **Grow smoothly**: choose **player**, **Size** = 2, **Seconds** = 0.5.
+Tip: To go back to normal size: 1. To shrink it: 0.5.
+
+#### An object that follows the finger
+
+As long as a finger is on the screen, **player** moves toward it.
+- **Follow the finger**: choose **player**, 10 m/s.
+Tip: It stops when you lift your finger. To make it stop following for good, set 0 m/s.
+
+#### A platform that goes back and forth
+
+As soon as the game starts, the platform moves 3 m, comes back, and starts again.
+- **Back and forth**: choose **platform**, 3 m.
+Tip: This also works for an enemy on patrol. To carry the player, use the **Moving platform** behavior (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html) instead: no node needed.
+
+#### Keep the best score
+
+When the score beats the record, the record takes its value.
+- **First**: create two variables, **score** and **record**, that start at 0.
+- **Variable changed**: choose **score**.
+- **If variable**: choose **record**, **is less than**.
+- **Set variable**: choose **record**.
+- **Variable value**: choose **score**. Connect its green diamond to both boxes, as in the picture.
+Tip: To find the record again next time, also use the card Keep the score when the game is closed (#garder-partie) with two changes: choose **record** instead of **score**, and connect **Set variable** (**score**, 0) after **Load the game**, so that the score starts again from 0.
+
+#### Make an object spin
+
+As soon as the game starts, the wheel spins without stopping.
+- **Rotate**: choose **wheel**, 90 °/s.
+Tip: 90 °/s is one turn in 4 seconds. With -90, it spins the other way.
+
+#### Shake the screen
+
+When **player** touches an enemy, the screen shakes and you hear a hit.
+- **First**: write **enemy** in the **Tag** box of each enemy.
+- **When touching a tag**: choose **player**, **Tag** = **enemy**.
+- **Screen shake**: 0.4 s.
+- **Play a sound**: choose **Hit**.
+Tip: Keep the shake short: less than half a second is enough.
+
+#### Stars when you collect something
+
+The coin disappears in a little burst of stars.
+- **First**: write **coin** in the **Tag** box of each coin.
+- **When touching a tag**: choose **player**, **Tag** = **coin**.
+- **Particle burst**: choose **The object involved**, **Stars**.
+- **Destroy**: choose **The object involved**. It's the coin that was just touched.
+Tip: Put **Destroy** last. For points, connect **Add to variable** at the end.
+
+#### Go to a precise spot
+
+A tap on **btn1** makes **player** glide to a point in 1 second.
+- **When an object is tapped**: choose **btn1**.
+- **Glide to a point**: choose **player**, 1 s, **X** = 4, **Y** = 1.
+Tip: The point X = 0, Y = 0 is the middle of the scene. To get there instantly, use **Place at**.
+
+#### Jump by tapping the screen
+
+Tap anywhere on the screen: **player** jumps.
+- **First**: **player**'s behavior is **Falls (gravity)**, the ground's is **Solid (does not move)**.
+- **Jump**: choose **player**, 2 m.
+Tip: Handy on a phone: no button needed.
 
 ### YopD help: Scripts in YopD
 (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scripts.html)

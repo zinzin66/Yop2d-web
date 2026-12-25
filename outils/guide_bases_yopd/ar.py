@@ -31,6 +31,18 @@ BLOCS = [
   "[رقم عشوائي](#hasard)",
   "[إضافة موسيقى](#musique)",
   "[الاحتفاظ بالنقاط عند إغلاق اللعبة](#garder-partie)",
+  "[إيقاف اللعبة مؤقتًا](#pause)",
+  "[جعل شخصية تتكلم](#dialogue)",
+  "[تغيير صورة عنصر](#changer-image)",
+  "[تكبير عنصر](#grandir)",
+  "[عنصر يتبع الإصبع](#suivre-doigt)",
+  "[منصة تذهب وتعود](#aller-retour)",
+  "[الاحتفاظ بأفضل نتيجة](#record)",
+  "[تدوير عنصر](#tourner)",
+  "[هز الشاشة](#trembler)",
+  "[نجوم عند الجمع](#etoiles)",
+  "[الذهاب إلى مكان محدد](#glisser)",
+  "[القفز بلمس الشاشة](#toucher-ecran)",
  ]),
 
  ('h2', "تحريك عنصر بزر", 'deplacer-bouton'),
@@ -268,4 +280,119 @@ BLOCS = [
   "**{N:Variable changée}**: اختر **score**.",
  ]),
  ('tip', "تُحفظ كل متغيرات اللعبة، لا النقاط فقط. للبدء من الصفر: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "إيقاف اللعبة مؤقتًا", 'pause'),
+ ('p', "**btn1** يوقف كل شيء، و**btn2** يعيد تشغيل اللعبة."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} ← {N:Pause du jeu} · {N:Au clic sur un objet} ← {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Pause du jeu}**: اختر **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: اختر **btn2**.",
+  "**{N:Pause du jeu}**: اختر **{N:Reprendre}**.",
+ ]),
+ ('tip', "تبقى الأزرار تعمل أثناء التوقف: هكذا يمكن المتابعة."),
+
+ ('h2', "جعل شخصية تتكلم", 'dialogue'),
+ ('p', "عندما يلمس **player** العنصر **friend**، تظهر جملة في أسفل الشاشة."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} ← {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: اختر **player**، **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**، **{N:Le texte}** = **مرحبًا!**",
+ ]),
+ ('tip', "نلمس الجملة لإغلاقها. تستمر اللعبة خلفها: لإيقافها، استخدم أيضًا بطاقة [إيقاف اللعبة مؤقتًا](#pause)."),
+
+ ('h2', "تغيير صورة عنصر", 'changer-image'),
+ ('p', "لمسة على **btn1** تعطي **player** صورة أخرى."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} ← {N:Changer l'image}"),
+ ('ul', [
+  "**أولًا**: **player** صورة، وهناك صورة ثانية اسمها **happy** في **{N:Assets}** في مشروعك.",
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Changer l'image}**: اختر **player**، **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "اكتب اسم الصورة كما هو تمامًا في **{N:Assets}**."),
+
+ ('h2', "تكبير عنصر", 'grandir'),
+ ('p', "لمسة على **btn1** تجعل **player** أكبر مرتين خلال نصف ثانية."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} ← {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Grandir en douceur}**: اختر **player**، **{N:Taille}** = 2، **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "للعودة إلى الحجم العادي: 1. للتصغير: `0.5`."),
+
+ ('h2', "عنصر يتبع الإصبع", 'suivre-doigt'),
+ ('p', "ما دام الإصبع على الشاشة، يتجه **player** نحوه."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} ← {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: اختر **player**، `10 m/s`.",
+ ]),
+ ('tip', "عند رفع الإصبع يتوقف. وحتى لا يتبعه أبدًا، ضع `0 m/s`."),
+
+ ('h2', "منصة تذهب وتعود", 'aller-retour'),
+ ('p', "منذ بداية اللعبة تتقدم المنصة 3 أمتار، ثم تعود، ثم تبدأ من جديد."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} ← {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: اختر **platform**، `3 m`.",
+ ]),
+ ('tip', "ينجح هذا أيضًا مع عدو يقوم بدورية. لحمل اللاعب، استخدم بالأحرى [السلوك](guide:comportement) **{N:Plateforme mobile}**: بدون أي عقدة."),
+
+ ('h2', "الاحتفاظ بأفضل نتيجة", 'record'),
+ ('p', "عندما تتجاوز النقاط الرقم القياسي، يأخذ الرقم القياسي قيمتها."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} ← {N:Si variable} ← {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**أولًا**: أنشئ متغيرين، **score** و**record**، يبدآن من 0.",
+  "**{N:Variable changée}**: اختر **score**.",
+  "**{N:Si variable}**: اختر **record**، **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: اختر **record**.",
+  "**{N:Valeur de variable}**: اختر **score**. صِل المعيّن الأخضر الخاص بها بالخانتين، كما في الصورة.",
+ ]),
+ ('tip', "لاستعادة الرقم القياسي في المرة القادمة، استخدم أيضًا بطاقة [الاحتفاظ بالنقاط عند إغلاق اللعبة](#garder-partie) مع تغييرين: اختر **record** بدلًا من **score**، وصِل **{N:Modifier variable}** (**score**، 0) بعد **{N:Reprendre la partie}**، لتبدأ النقاط من 0 من جديد."),
+
+ ('h2', "تدوير عنصر", 'tourner'),
+ ('p', "منذ بداية اللعبة تدور العجلة دون توقف."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} ← {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: اختر **wheel**، `90 °/s`.",
+ ]),
+ ('tip', "السرعة `90 °/s` تعني دورة كل 4 ثوانٍ. مع `-90` تدور في الاتجاه الآخر."),
+
+ ('h2', "هز الشاشة", 'trembler'),
+ ('p', "عندما يلمس **player** عدوًا، تهتز الشاشة ونسمع ضربة."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} ← {N:Tremblement} ← {N:Jouer un son}"),
+ ('ul', [
+  "**أولًا**: اكتب **enemy** في خانة **{N:Tag}** لكل عدو.",
+  "**{N:Quand touche un tag}**: اختر **player**، **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: `0.4 s`.",
+  "**{N:Jouer un son}**: اختر **{N:Coup}**.",
+ ]),
+ ('tip', "اجعل الاهتزاز قصيرًا: أقل من نصف ثانية يكفي."),
+
+ ('h2', "نجوم عند الجمع", 'etoiles'),
+ ('p', "تختفي القطعة وسط رشّة صغيرة من النجوم."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} ← {N:Salve de particules} ← {N:Détruire}"),
+ ('ul', [
+  "**أولًا**: اكتب **coin** في خانة **{N:Tag}** لكل قطعة نقود.",
+  "**{N:Quand touche un tag}**: اختر **player**، **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: اختر **{N:L'objet concerné}**، **{N:Étoiles}**.",
+  "**{N:Détruire}**: اختر **{N:L'objet concerné}**. إنها القطعة التي لُمست للتو.",
+ ]),
+ ('tip', "ضع **{N:Détruire}** في الآخر. ولإضافة النقاط، صِل بعدها **{N:Ajouter à variable}**."),
+
+ ('h2', "الذهاب إلى مكان محدد", 'glisser'),
+ ('p', "لمسة على **btn1** تجعل **player** ينزلق إلى نقطة خلال ثانية واحدة."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} ← {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Glisser vers un point}**: اختر **player**، `1 s`، **{N:X}** = 4، **{N:Y}** = 1.",
+ ]),
+ ('tip', "النقطة `X = 0` و `Y = 0` هي وسط المشهد. للوصول إليها دفعة واحدة، استخدم **{N:Placer à}**."),
+
+ ('h2', "القفز بلمس الشاشة", 'toucher-ecran'),
+ ('p', "نلمس الشاشة في أي مكان: يقفز **player**."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} ← {N:Sauter}"),
+ ('ul', [
+  "**أولًا**: سلوك **player** هو **{N:Tombe (gravité)}**، وسلوك الأرض هو **{N:Solide (ne bouge pas)}**.",
+  "**{N:Sauter}**: اختر **player**، `2 m`.",
+ ]),
+ ('tip', "عملي على الهاتف: لا حاجة إلى زر."),
 ]

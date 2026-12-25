@@ -31,6 +31,18 @@ BLOCS = [
   "[ランダムな数](#hasard)",
   "[音楽を流す](#musique)",
   "[ゲームを閉じてもスコアを残す](#garder-partie)",
+  "[ゲームを一時停止する](#pause)",
+  "[キャラクターに話させる](#dialogue)",
+  "[オブジェクトの画像を変える](#changer-image)",
+  "[オブジェクトを大きくする](#grandir)",
+  "[指についてくるオブジェクト](#suivre-doigt)",
+  "[行ったり来たりする足場](#aller-retour)",
+  "[ハイスコアを残す](#record)",
+  "[オブジェクトを回転させる](#tourner)",
+  "[画面を揺らす](#trembler)",
+  "[取ったときに星を出す](#etoiles)",
+  "[決まった場所へ動かす](#glisser)",
+  "[画面をタップしてジャンプ](#toucher-ecran)",
  ]),
 
  ('h2', "ボタンでオブジェクトを動かす", 'deplacer-bouton'),
@@ -268,4 +280,119 @@ BLOCS = [
   "**{N:Variable changée}**：選ぶもの：**score**。",
  ]),
  ('tip', "スコアだけでなく、ゲームのすべての変数が保存されます。最初からにするには **{N:Effacer la partie gardée}** を使います。"),
+
+ ('h2', "ゲームを一時停止する", 'pause'),
+ ('p', "**btn1** ですべてが止まり、**btn2** でゲームが再開します。"),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Pause du jeu}**：選ぶもの：**{N:Mettre en pause}**。",
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn2**。",
+  "**{N:Pause du jeu}**：選ぶもの：**{N:Reprendre}**。",
+ ]),
+ ('tip', "一時停止中もボタンは使えます。だから再開できます。"),
+
+ ('h2', "キャラクターに話させる", 'dialogue'),
+ ('p', "**player** が **friend** に触れると、画面の下にセリフが出ます。"),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**：選ぶもの：**player**、**friend**。",
+  "**{N:Dire}**：**{N:Qui parle}** = **friend**、**{N:Le texte}** = **こんにちは！**",
+ ]),
+ ('tip', "セリフをタップすると閉じます。その間もゲームは動いています。止めたいときは、カード「[ゲームを一時停止する](#pause)」も使います。"),
+
+ ('h2', "オブジェクトの画像を変える", 'changer-image'),
+ ('p', "**btn1** をタップすると、**player** が別の画像に変わります。"),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**準備**：**player** は画像にします。2枚目の画像 **happy** もプロジェクトの **{N:Assets}** に入れておきます。",
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Changer l'image}**：選ぶもの：**player**、**{N:Nom de l'image}** = **happy**。",
+ ]),
+ ('tip', "画像の名前は **{N:Assets}** とまったく同じに書きます。"),
+
+ ('h2', "オブジェクトを大きくする", 'grandir'),
+ ('p', "**btn1** をタップすると、**player** が0.5秒で2倍の大きさになります。"),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Grandir en douceur}**：選ぶもの：**player**、**{N:Taille}** = 2、**{N:Secondes}** = 0.5。",
+ ]),
+ ('tip', "元の大きさに戻すには 1、小さくするには 0.5 にします。"),
+
+ ('h2', "指についてくるオブジェクト", 'suivre-doigt'),
+ ('p', "指が画面に触れている間、**player** が指に向かって動きます。"),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**：選ぶもの：**player**、10 m/s。",
+ ]),
+ ('tip', "指を離すと止まります。もうついてこないようにするには 0 m/s にします。"),
+
+ ('h2', "行ったり来たりする足場", 'aller-retour'),
+ ('p', "ゲームが始まると、足場が3m進み、戻り、それをくり返します。"),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**：選ぶもの：**platform**、3 m。",
+ ]),
+ ('tip', "見回りをする敵にも使えます。プレイヤーを乗せて運ぶには、[動き方](guide:comportement)の **{N:Plateforme mobile}** を使いましょう。ノードはいりません。"),
+
+ ('h2', "ハイスコアを残す", 'record'),
+ ('p', "スコアが記録を超えると、記録がその値になります。"),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**準備**：0から始まる変数を2つ、**score** と **record** を作ります。",
+  "**{N:Variable changée}**：選ぶもの：**score**。",
+  "**{N:Si variable}**：選ぶもの：**record**、**{N:est plus petite que}**。",
+  "**{N:Modifier variable}**：選ぶもの：**record**。",
+  "**{N:Valeur de variable}**：選ぶもの：**score**。緑のひし形を、画像のように2つの欄につなぎます。",
+ ]),
+ ('tip', "次に遊ぶときも記録を残すには、カード「[ゲームを閉じてもスコアを残す](#garder-partie)」も使い、2か所を変えます。**score** の代わりに **record** を選び、**{N:Reprendre la partie}** の後に **{N:Modifier variable}**（**score**、0）をつなぎます。これでスコアは0から始まります。"),
+
+ ('h2', "オブジェクトを回転させる", 'tourner'),
+ ('p', "ゲームが始まると、車輪が止まらずに回ります。"),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**：選ぶもの：**wheel**、90 °/s。",
+ ]),
+ ('tip', "90 °/s は4秒で1回転です。-90 にすると逆に回ります。"),
+
+ ('h2', "画面を揺らす", 'trembler'),
+ ('p', "**player** が敵に触れると、画面が揺れて、ぶつかる音が鳴ります。"),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**準備**：それぞれの敵の **{N:Tag}** 欄に **enemy** と書きます。",
+  "**{N:Quand touche un tag}**：選ぶもの：**player**、**{N:Tag}** = **enemy**。",
+  "**{N:Tremblement}**：0.4 s。",
+  "**{N:Jouer un son}**：選ぶもの：**{N:Coup}**。",
+ ]),
+ ('tip', "揺れは短めに。0.5秒より短くて十分です。"),
+
+ ('h2', "取ったときに星を出す", 'etoiles'),
+ ('p', "コインが小さな星をまき散らして消えます。"),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**準備**：それぞれのコインの **{N:Tag}** 欄に **coin** と書きます。",
+  "**{N:Quand touche un tag}**：選ぶもの：**player**、**{N:Tag}** = **coin**。",
+  "**{N:Salve de particules}**：選ぶもの：**{N:L'objet concerné}**、**{N:Étoiles}**。",
+  "**{N:Détruire}**：選ぶもの：**{N:L'objet concerné}**。たった今触れたコインのことです。",
+ ]),
+ ('tip', "**{N:Détruire}** は最後に置きます。得点を増やすには、その後に **{N:Ajouter à variable}** をつなぎます。"),
+
+ ('h2', "決まった場所へ動かす", 'glisser'),
+ ('p', "**btn1** をタップすると、**player** が1秒かけて決めた場所へ動きます。"),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
+  "**{N:Glisser vers un point}**：選ぶもの：**player**、1 s、**{N:X}** = 4、**{N:Y}** = 1。",
+ ]),
+ ('tip', "X = 0、Y = 0 はシーンの真ん中です。一瞬で移動するには **{N:Placer à}** を使います。"),
+
+ ('h2', "画面をタップしてジャンプ", 'toucher-ecran'),
+ ('p', "画面のどこをタップしても、**player** がジャンプします。"),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**準備**：**player** の動き方は **{N:Tombe (gravité)}**、地面は **{N:Solide (ne bouge pas)}** にします。",
+  "**{N:Sauter}**：選ぶもの：**player**、2 m。",
+ ]),
+ ('tip', "スマホで便利です。ボタンはいりません。"),
 ]

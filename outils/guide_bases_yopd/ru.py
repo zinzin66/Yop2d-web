@@ -31,6 +31,18 @@ BLOCS = [
   "[Случайное число](#hasard)",
   "[Включить музыку](#musique)",
   "[Сохранить счёт при закрытии игры](#garder-partie)",
+  "[Поставить игру на паузу](#pause)",
+  "[Персонаж говорит](#dialogue)",
+  "[Сменить картинку объекта](#changer-image)",
+  "[Увеличить объект](#grandir)",
+  "[Объект следует за пальцем](#suivre-doigt)",
+  "[Платформа ездит туда и обратно](#aller-retour)",
+  "[Сохранить лучший счёт](#record)",
+  "[Вращать объект](#tourner)",
+  "[Тряска экрана](#trembler)",
+  "[Звёзды, когда подбираешь предмет](#etoiles)",
+  "[Переместиться в точное место](#glisser)",
+  "[Прыгать касанием экрана](#toucher-ecran)",
  ]),
 
  ('h2', "Двигать объект кнопкой", 'deplacer-bouton'),
@@ -268,4 +280,119 @@ BLOCS = [
   "**{N:Variable changée}**: выбери **score**.",
  ]),
  ('tip', "Сохраняются все переменные игры, а не только счёт. Чтобы начать с нуля: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "Поставить игру на паузу", 'pause'),
+ ('p', "**btn1** останавливает всё, **btn2** продолжает игру."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Pause du jeu}**: выбери **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: выбери **btn2**.",
+  "**{N:Pause du jeu}**: выбери **{N:Reprendre}**.",
+ ]),
+ ('tip', "Кнопки работают и во время паузы: так можно продолжить игру."),
+
+ ('h2', "Персонаж говорит", 'dialogue'),
+ ('p', "Когда **player** касается **friend**, внизу экрана появляется фраза."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: выбери **player**, **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**, **{N:Le texte}** = **Привет!**",
+ ]),
+ ('tip', "Нажми на фразу, чтобы закрыть её. Игра за ней продолжается: чтобы остановить её, возьми ещё карточку [Поставить игру на паузу](#pause)."),
+
+ ('h2', "Сменить картинку объекта", 'changer-image'),
+ ('p', "Нажатие на **btn1** даёт **player** другую картинку."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**Сначала**: **player** — это картинка, а вторая картинка, **happy**, лежит в **{N:Assets}** твоего проекта.",
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Changer l'image}**: выбери **player**, **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "Напиши имя картинки точно так же, как в **{N:Assets}**."),
+
+ ('h2', "Увеличить объект", 'grandir'),
+ ('p', "Нажатие на **btn1** делает **player** вдвое больше за полсекунды."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Grandir en douceur}**: выбери **player**, **{N:Taille}** = 2, **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "Вернуть обычный размер: 1. Уменьшить: 0.5."),
+
+ ('h2', "Объект следует за пальцем", 'suivre-doigt'),
+ ('p', "Пока палец на экране, **player** движется к нему."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: выбери **player**, 10 m/s.",
+ ]),
+ ('tip', "Если убрать палец, он остановится. Чтобы он совсем перестал следовать, поставь 0 м/с."),
+
+ ('h2', "Платформа ездит туда и обратно", 'aller-retour'),
+ ('p', "С начала игры платформа проезжает 3 м, возвращается и начинает снова."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: выбери **platform**, 3 m.",
+ ]),
+ ('tip', "Так можно сделать и врага, который патрулирует. Чтобы платформа везла игрока, лучше возьми [поведение](guide:comportement) **{N:Plateforme mobile}**: узлы не нужны."),
+
+ ('h2', "Сохранить лучший счёт", 'record'),
+ ('p', "Когда счёт больше рекорда, рекорд получает его значение."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Сначала**: создай две переменные, **score** и **record**, которые начинаются с 0.",
+  "**{N:Variable changée}**: выбери **score**.",
+  "**{N:Si variable}**: выбери **record**, **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: выбери **record**.",
+  "**{N:Valeur de variable}**: выбери **score**. Соедини его зелёный ромб с двумя полями, как на картинке.",
+ ]),
+ ('tip', "Чтобы рекорд вернулся в следующий раз, возьми ещё карточку [Сохранить счёт при закрытии игры](#garder-partie) с двумя изменениями: выбери **record** вместо **score** и присоедини **{N:Modifier variable}** (**score**, 0) после **{N:Reprendre la partie}**, чтобы счёт снова начинался с 0."),
+
+ ('h2', "Вращать объект", 'tourner'),
+ ('p', "С начала игры колесо вращается без остановки."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: выбери **wheel**, 90 °/s.",
+ ]),
+ ('tip', "90 °/с — это один оборот за 4 секунды. С -90 оно вращается в другую сторону."),
+
+ ('h2', "Тряска экрана", 'trembler'),
+ ('p', "Когда **player** касается врага, экран трясётся и слышен удар."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**Сначала**: напиши **enemy** в поле **{N:Tag}** каждого врага.",
+  "**{N:Quand touche un tag}**: выбери **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: 0.4 s.",
+  "**{N:Jouer un son}**: выбери **{N:Coup}**.",
+ ]),
+ ('tip', "Пусть тряска будет короткой: хватит меньше полсекунды."),
+
+ ('h2', "Звёзды, когда подбираешь предмет", 'etoiles'),
+ ('p', "Монета исчезает в небольшом дожде из звёзд."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**Сначала**: напиши **coin** в поле **{N:Tag}** каждой монеты.",
+  "**{N:Quand touche un tag}**: выбери **player**, **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: выбери **{N:L'objet concerné}**, **{N:Étoiles}**.",
+  "**{N:Détruire}**: выбери **{N:L'objet concerné}**. Это монета, которой только что коснулись.",
+ ]),
+ ('tip', "**{N:Détruire}** ставь последним. Для очков присоедини в конце **{N:Ajouter à variable}**."),
+
+ ('h2', "Переместиться в точное место", 'glisser'),
+ ('p', "Нажатие на **btn1** плавно перемещает **player** в нужную точку за 1 секунду."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Glisser vers un point}**: выбери **player**, 1 s, **{N:X}** = 4, **{N:Y}** = 1.",
+ ]),
+ ('tip', "Точка X = 0, Y = 0 — это середина сцены. Чтобы оказаться там сразу, возьми **{N:Placer à}**."),
+
+ ('h2', "Прыгать касанием экрана", 'toucher-ecran'),
+ ('p', "Коснись экрана в любом месте: **player** прыгает."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**Сначала**: поведение **player** — **{N:Tombe (gravité)}**, поведение пола — **{N:Solide (ne bouge pas)}**.",
+  "**{N:Sauter}**: выбери **player**, 2 m.",
+ ]),
+ ('tip', "Удобно на телефоне: кнопка не нужна."),
 ]

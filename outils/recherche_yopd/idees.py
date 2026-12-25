@@ -44,7 +44,7 @@ def I(ident, theme, icone, textes, noeuds=(), aussi=(), comps=(), objets=(), out
 I('plateforme', 'perso', '🦘', {
     'fr': ("Un héros qui court et qui saute", "sauter saut courir marcher plateforme plateformer mario niveau personnage joueur bouger déplacer gravité échelle grimper"),
     'en': ("A hero who runs and jumps", "jump jumping run walk platform platformer mario level character player move gravity ladder climb")},
-  noeuds=['Sauter'], aussi=['Tombe dans le vide', 'Remettre au départ', 'Si au sol'], comps=['2d3', '3d3'], guides=['bases#sauter', 'comportement#plateforme', 'scripts#camera'],
+  noeuds=['Sauter'], aussi=['Tombe dans le vide', 'Remettre au départ', 'Si au sol'], comps=['2d3', '3d3'], guides=['bases#sauter', 'comportement#plateforme', 'scripts#camera', 'bases#toucher-ecran'],
   projets=['lutin_pieces', 'tour_plateformes', 'balade_soleil'])
 I('joystick', 'perso', '🕹️', {
     'fr': ("Déplacer un personnage au joystick", "joystick manette stick bouger déplacer marcher contrôler diriger commander vu de dessus personnage joueur héros"),
@@ -57,7 +57,7 @@ I('animation', 'perso', '🎞️', {
 I('aller-doigt', 'perso', '👣', {
     'fr': ("Aller là où on touche", "aller toucher point cliquer destination chemin déplacer trouver contourner murs labyrinthe pathfinding clic"),
     'en': ("Go where the player taps", "go tap touch point click destination path move find around walls maze pathfinding")},
-  noeuds=['Aller à la case', 'Glisser vers un point', 'Sauter vers'], aussi=['Case touchée', 'Position du doigt', 'Quand arrive au bout du chemin'],
+  noeuds=['Aller à la case', 'Glisser vers un point', 'Sauter vers'], guides=['bases#glisser', 'bases#suivre-doigt'], aussi=['Case touchée', 'Position du doigt', 'Quand arrive au bout du chemin'],
   projets=['tresor_labyrinthe'])
 I('tomber', 'perso', '🕳️', {
     'fr': ("Quand le héros tombe dans le vide", "tomber vide trou chute recommencer départ mourir checkpoint réapparaître respawn"),
@@ -83,7 +83,7 @@ I('poursuivre', 'ennemis', '🐕', {
 I('ronde', 'ennemis', '💂', {
     'fr': ("Un garde ou un ennemi qui fait sa ronde", "patrouille ronde garde aller-retour va-et-vient parcours chemin route suivre ennemi trajet"),
     'en': ("A guard or enemy on patrol", "patrol guard back and forth route path follow enemy waypoint")},
-  noeuds=['Suivre le parcours', 'Aller-retour'], comps=['2d5', '3d5'], guides=['comportement#patrouille'], projets=['garde_voleur', 'tour_garde'])
+  noeuds=['Suivre le parcours', 'Aller-retour'], comps=['2d5', '3d5'], guides=['bases#aller-retour', 'comportement#patrouille'], projets=['garde_voleur', 'tour_garde'])
 I('voir', 'ennemis', '👁️', {
     'fr': ("Un ennemi qui voit le héros ou réagit de près", "voir vision regard repérer détecter proche distance près alarme infiltration discret"),
     'en': ("An enemy that sees the hero or reacts up close", "see sight vision spot detect near close distance alarm stealth")},
@@ -119,19 +119,19 @@ I('detruire', 'objets', '🗑️', {
 I('mouvement', 'objets', '🎈', {
     'fr': ("Faire bouger, tourner ou flotter un objet", "bouger tourner rotation flotter glisser avancer déplacer balancer mouvement aller-retour va-et-vient"),
     'en': ("Make an object move, spin or float", "move spin rotate rotation float glide slide swing motion back and forth")},
-  noeuds=['Flotter', 'Tourner', 'Aller-retour', 'Glisser vers un objet', 'Avancer', 'Jouer le mouvement'], aussi=['Régler la vitesse'], outils=['Animation...'], guides=['bases#deplacer-bouton', 'bases#tenir', 'animation#bouger'], projets=['essai_animation'])
+  noeuds=['Flotter', 'Tourner', 'Aller-retour', 'Glisser vers un objet', 'Avancer', 'Jouer le mouvement'], aussi=['Régler la vitesse'], outils=['Animation...'], guides=['bases#tourner', 'bases#aller-retour', 'bases#glisser', 'bases#deplacer-bouton', 'bases#tenir', 'animation#bouger'], projets=['essai_animation'])
 I('plateforme-mobile', 'objets', '🛗', {
     'fr': ("Une plateforme qui bouge, un ascenseur", "plateforme mobile ascenseur monter descendre bouge porter lift"),
     'en': ("A moving platform or a lift", "moving platform lift elevator up down carry")},
-  comps=['2d6', '3d6'], aussi=['Aller-retour'], guides=['comportement#mobile'], projets=['tour_plateformes'])
+  comps=['2d6', '3d6'], aussi=['Aller-retour'], guides=['bases#aller-retour', 'comportement#mobile'], projets=['tour_plateformes'])
 I('taille', 'objets', '🔍', {
     'fr': ("Changer la taille, la couleur ou l'image", "taille grandir agrandir rétrécir grossir couleur teinte colorer image changer apparence peinture remplir"),
     'en': ("Change size, colour or image", "size grow bigger shrink scale color colour tint image change look appearance paint fill")},
-  noeuds=['Changer la couleur', 'Changer la taille', 'Grandir en douceur', "Changer l'image", "Prendre l'image de"], guides=['objet#apparence', 'objet#place'], projets=['color', 'bestiaire'])
+  noeuds=['Changer la couleur', 'Changer la taille', 'Grandir en douceur', "Changer l'image", "Prendre l'image de"], guides=['bases#grandir', 'objet#apparence', 'objet#place'], projets=['color', 'bestiaire'])
 I('image', 'objets', '🖼️', {
     'fr': ("Mettre ses propres images", "image images photo dessin importer ajouter png fond personnage"),
     'en': ("Use your own images", "image images picture photo drawing import add png background")},
-  noeuds=["Changer l'image", "Prendre l'image de"], outils=['Assets...', 'Bibliothèque...'], guides=['portrait#image'])
+  noeuds=["Changer l'image", "Prendre l'image de"], outils=['Assets...', 'Bibliothèque...'], guides=['bases#changer-image', 'portrait#image'])
 I('retoucher_image', 'objets', '🖌️', {
     'fr': ("Retoucher une image, enlever un fond blanc", "retoucher retouche corriger image dessin défaut gommer gomme effacer fond blanc transparent transparence pinceau peindre rogner couper recadrer découper détourer miroir tourner clarté couleur outil"),
     'en': ("Retouch an image, remove a white background", "retouch fix edit image picture drawing flaw erase eraser white background transparent transparency brush paint crop cut trim cutout flip rotate brightness colour color tool")},
@@ -172,7 +172,7 @@ I('decor-defile', 'objets', '🏞️', {
 I('score', 'partie', '🔢', {
     'fr': ("Compter et afficher un score", "score points compter compteur afficher nombre pièces total marquer texte"),
     'en': ("Count and show a score", "score points count counter show display number coins total text")},
-  noeuds=['Ajouter à variable'], aussi=['Modifier le texte', 'Afficher', 'Variable changée'], objets=['ui_compteur'], guides=['bases#afficher-score', 'bases#score-10', 'variables'],
+  noeuds=['Ajouter à variable'], aussi=['Modifier le texte', 'Afficher', 'Variable changée'], objets=['ui_compteur'], guides=['bases#afficher-score', 'bases#score-10', 'variables', 'bases#record'],
   projets=['trois_gemmes', 'cueille_fleurs', 'lutin_pieces'])
 I('chrono', 'partie', '⏱️', {
     'fr': ("Un chronomètre ou un compte à rebours", "chrono chronomètre temps compte à rebours minuteur minuterie secondes limité timer durée"),
@@ -194,7 +194,7 @@ I('succes', 'partie', '🏅', {
 I('pause', 'partie', '⏸️', {
     'fr': ("Mettre le jeu en pause, au ralenti", "pause arrêter stopper ralenti ralentir vitesse accélérer figer bullet time"),
     'en': ("Pause the game or slow it down", "pause stop slow motion slowmo speed up freeze bullet time")},
-  noeuds=['Pause du jeu', 'Vitesse du jeu', 'Arrêt sur image'])
+  noeuds=['Pause du jeu', 'Vitesse du jeu', 'Arrêt sur image'], guides=['bases#pause'])
 I('deux-joueurs', 'partie', '👥', {
     'fr': ("Un jeu à deux, chacun son tour", "deux joueurs multijoueur ensemble tour par tour chacun duel adversaire ordinateur stratégie tactique"),
     'en': ("A two-player, turn-based game", "two players multiplayer together turn based turns duel opponent computer strategy tactics")},
@@ -240,7 +240,7 @@ I('retour', 'interface', '◀️', {
 I('ecran-touche', 'doigt', '👆', {
     'fr': ("Réagir quand on touche l'écran", "toucher touche écran doigt taper appuyer clic position où"),
     'en': ("React when the screen is touched", "touch tap screen finger press click position where")},
-  noeuds=["Au toucher de l'écran", "Tant qu'on touche l'écran", 'Fin du toucher', 'Position du doigt'], guides=['scripts#manette'], projets=['feu_artifice'])
+  noeuds=["Au toucher de l'écran", "Tant qu'on touche l'écran", 'Fin du toucher', 'Position du doigt'], guides=['bases#toucher-ecran', 'bases#suivre-doigt', 'scripts#manette'], projets=['feu_artifice'])
 I('glisser', 'doigt', '✋', {
     'fr': ("Glisser-déposer un objet au doigt", "glisser déposer prendre lâcher déplacer attraper doigt drag drop puzzle"),
     'en': ("Drag and drop an object", "drag drop pick release move grab finger puzzle")},
@@ -270,11 +270,11 @@ I('vibrer', 'doigt', '📳', {
 I('trembler', 'effets', '📳', {
     'fr': ("Secouer l'écran", "secouer trembler tremblement écran caméra choc impact shake vibrer"),
     'en': ("Shake the screen", "shake shaking screen camera impact shock tremble")},
-  noeuds=['Tremblement'], aussi=['Flash', 'Arrêt sur image'], guides=['scripts#camera'])
+  noeuds=['Tremblement'], aussi=['Flash', 'Arrêt sur image'], guides=['bases#trembler', 'scripts#camera'])
 I('explosion', 'effets', '💣', {
     'fr': ("Une explosion, des étincelles", "explosion exploser bombe étincelles particules confettis boum feu artifice poussière éclats fête"),
     'en': ("An explosion, sparks", "explosion explode bomb sparks particles confetti boom fireworks dust burst party")},
-  noeuds=['Salve de particules', 'Explosion', 'Dégâts autour'], aussi=['Tremblement', 'Jouer un son'], outils=['Particules...'],
+  noeuds=['Salve de particules', 'Explosion', 'Dégâts autour'], guides=['bases#etoiles'], aussi=['Tremblement', 'Jouer un son'], outils=['Particules...'],
   projets=['feu_artifice', 'bombes_blobs', 'labo_billes'])
 I('pluie', 'effets', '🌧️', {
     'fr': ("Pluie, neige, brouillard, ambiance", "pluie pleuvoir neige neiger brouillard météo ambiance soir orage temps coucher soleil"),
@@ -394,7 +394,7 @@ I('relier-points', 'cases', '🔗', {
 I('dialogue', 'histoire', '💬', {
     'fr': ("Faire parler un personnage", "dialogue parler dire phrase discussion pnj bulle personnage conversation"),
     'en': ("Make a character talk", "dialogue dialog talk say speak sentence npc bubble character conversation")},
-  noeuds=['Dire', 'Montrer un personnage'], guides=['novel'], projets=['gardien_pont', 'porte_jardin'])
+  noeuds=['Dire', 'Montrer un personnage'], guides=['bases#dialogue', 'novel'], projets=['gardien_pont', 'porte_jardin'])
 I('choix', 'histoire', '🔀', {
     'fr': ("Une réponse qui change la suite", "choix choisir réponse question quiz décision branche fin fins oui non"),
     'en': ("An answer that changes what happens", "choice choose answer question quiz decision branch ending endings yes no")},

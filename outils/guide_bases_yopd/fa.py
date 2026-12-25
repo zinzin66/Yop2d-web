@@ -31,6 +31,18 @@ BLOCS = [
   "[عدد تصادفی](#hasard)",
   "[گذاشتن موسیقی](#musique)",
   "[نگه داشتن امتیاز پس از بستن بازی](#garder-partie)",
+  "[توقف موقت بازی](#pause)",
+  "[حرف زدن شخصیت](#dialogue)",
+  "[عوض کردن تصویر شیء](#changer-image)",
+  "[بزرگ کردن شیء](#grandir)",
+  "[شیئی که دنبال انگشت می‌رود](#suivre-doigt)",
+  "[سکویی که می‌رود و برمی‌گردد](#aller-retour)",
+  "[نگه داشتن بهترین امتیاز](#record)",
+  "[چرخاندن شیء](#tourner)",
+  "[لرزاندن صفحه](#trembler)",
+  "[ستاره هنگام برداشتن](#etoiles)",
+  "[رفتن به جای مشخص](#glisser)",
+  "[پرش با لمس صفحه](#toucher-ecran)",
  ]),
 
  ('h2', "حرکت دادن شیء با دکمه", 'deplacer-bouton'),
@@ -268,4 +280,119 @@ BLOCS = [
   "**{N:Variable changée}**: انتخاب کن: **score**.",
  ]),
  ('tip', "همهٔ متغیرهای بازی ذخیره می‌شوند، نه فقط امتیاز. برای شروع از صفر: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "توقف موقت بازی", 'pause'),
+ ('p', "**btn1** همه‌چیز را نگه می‌دارد و **btn2** بازی را ادامه می‌دهد."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} ← {N:Pause du jeu} · {N:Au clic sur un objet} ← {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Pause du jeu}**: انتخاب کن: **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn2**.",
+  "**{N:Pause du jeu}**: انتخاب کن: **{N:Reprendre}**.",
+ ]),
+ ('tip', "دکمه‌ها هنگام توقف هم کار می‌کنند: برای همین می‌شود ادامه داد."),
+
+ ('h2', "حرف زدن شخصیت", 'dialogue'),
+ ('p', "وقتی **player** به **friend** بخورد، جمله‌ای پایین صفحه نشان داده می‌شود."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} ← {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: انتخاب کن: **player**، **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**، **{N:Le texte}** = **سلام!**",
+ ]),
+ ('tip', "برای بستن جمله، آن را لمس می‌کنیم. بازی پشت آن ادامه دارد: برای نگه داشتن بازی، از کارت [توقف موقت بازی](#pause) هم استفاده کن."),
+
+ ('h2', "عوض کردن تصویر شیء", 'changer-image'),
+ ('p', "لمس **btn1** تصویر دیگری به **player** می‌دهد."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} ← {N:Changer l'image}"),
+ ('ul', [
+  "**اول**: **player** یک تصویر است و تصویر دوم، **happy**، در **{N:Assets}** پروژه‌ات قرار دارد.",
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Changer l'image}**: انتخاب کن: **player**، **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "نام تصویر را دقیقاً مثل **{N:Assets}** بنویس."),
+
+ ('h2', "بزرگ کردن شیء", 'grandir'),
+ ('p', "لمس **btn1** شیء **player** را در نیم ثانیه دو برابر بزرگ می‌کند."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} ← {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Grandir en douceur}**: انتخاب کن: **player**، **{N:Taille}** = 2، **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "برای برگشت به اندازهٔ عادی: ۱. برای کوچک کردن: `0.5`."),
+
+ ('h2', "شیئی که دنبال انگشت می‌رود", 'suivre-doigt'),
+ ('p', "تا وقتی انگشت روی صفحه است، **player** به سمت آن می‌رود."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} ← {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: انتخاب کن: **player**، `10 m/s`.",
+ ]),
+ ('tip', "با برداشتن انگشت می‌ایستد. برای اینکه دیگر اصلاً دنبال نکند، `0 m/s` بگذار."),
+
+ ('h2', "سکویی که می‌رود و برمی‌گردد", 'aller-retour'),
+ ('p', "از شروع بازی، سکو ۳ متر جلو می‌رود، برمی‌گردد و دوباره شروع می‌کند."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} ← {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: انتخاب کن: **platform**، `3 m`.",
+ ]),
+ ('tip', "برای دشمنی که گشت می‌زند هم خوب است. برای حمل بازیکن، بهتر است از [رفتار](guide:comportement) **{N:Plateforme mobile}** استفاده کنی: بدون هیچ گره‌ای."),
+
+ ('h2', "نگه داشتن بهترین امتیاز", 'record'),
+ ('p', "وقتی امتیاز از رکورد بیشتر شود، رکورد همان مقدار را می‌گیرد."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} ← {N:Si variable} ← {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**اول**: دو متغیر به نام **score** و **record** بساز که از ۰ شروع شوند.",
+  "**{N:Variable changée}**: انتخاب کن: **score**.",
+  "**{N:Si variable}**: انتخاب کن: **record**، **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: انتخاب کن: **record**.",
+  "**{N:Valeur de variable}**: انتخاب کن: **score**. لوزی سبز آن را مثل تصویر به هر دو خانه وصل کن.",
+ ]),
+ ('tip', "برای اینکه رکورد دفعهٔ بعد هم باشد، از کارت [نگه داشتن امتیاز پس از بستن بازی](#garder-partie) هم با دو تغییر استفاده کن: به‌جای **score**، **record** را انتخاب کن و **{N:Modifier variable}** (**score**، ۰) را پس از **{N:Reprendre la partie}** وصل کن تا امتیاز دوباره از ۰ شروع شود."),
+
+ ('h2', "چرخاندن شیء", 'tourner'),
+ ('p', "از شروع بازی، چرخ بی‌وقفه می‌چرخد."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} ← {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: انتخاب کن: **wheel**، `90 °/s`.",
+ ]),
+ ('tip', "سرعت `90 °/s` یعنی یک دور در ۴ ثانیه. با `-90` برعکس می‌چرخد."),
+
+ ('h2', "لرزاندن صفحه", 'trembler'),
+ ('p', "وقتی **player** به دشمنی بخورد، صفحه می‌لرزد و صدای ضربه شنیده می‌شود."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} ← {N:Tremblement} ← {N:Jouer un son}"),
+ ('ul', [
+  "**اول**: در خانهٔ **{N:Tag}** هر دشمن بنویس **enemy**.",
+  "**{N:Quand touche un tag}**: انتخاب کن: **player**، **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: `0.4 s`.",
+  "**{N:Jouer un son}**: انتخاب کن: **{N:Coup}**.",
+ ]),
+ ('tip', "لرزش را کوتاه نگه دار: کمتر از نیم ثانیه کافی است."),
+
+ ('h2', "ستاره هنگام برداشتن", 'etoiles'),
+ ('p', "سکه با پاشیدن چند ستارهٔ کوچک ناپدید می‌شود."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} ← {N:Salve de particules} ← {N:Détruire}"),
+ ('ul', [
+  "**اول**: در خانهٔ **{N:Tag}** هر سکه بنویس **coin**.",
+  "**{N:Quand touche un tag}**: انتخاب کن: **player**، **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: انتخاب کن: **{N:L'objet concerné}**، **{N:Étoiles}**.",
+  "**{N:Détruire}**: انتخاب کن: **{N:L'objet concerné}**. همان سکه‌ای است که تازه لمس شده.",
+ ]),
+ ('tip', "**{N:Détruire}** را آخر بگذار. برای امتیاز، پس از آن **{N:Ajouter à variable}** را وصل کن."),
+
+ ('h2', "رفتن به جای مشخص", 'glisser'),
+ ('p', "لمس **btn1** شیء **player** را در ۱ ثانیه به یک نقطه می‌لغزاند."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} ← {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
+  "**{N:Glisser vers un point}**: انتخاب کن: **player**، `1 s`، **{N:X}** = 4، **{N:Y}** = 1.",
+ ]),
+ ('tip', "نقطهٔ `X = 0` و `Y = 0` وسط صحنه است. برای رسیدن در یک لحظه، از **{N:Placer à}** استفاده کن."),
+
+ ('h2', "پرش با لمس صفحه", 'toucher-ecran'),
+ ('p', "هر جای صفحه را لمس کنی، **player** می‌پرد."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} ← {N:Sauter}"),
+ ('ul', [
+  "**اول**: رفتار **player** باید **{N:Tombe (gravité)}** و رفتار زمین **{N:Solide (ne bouge pas)}** باشد.",
+  "**{N:Sauter}**: انتخاب کن: **player**، `2 m`.",
+ ]),
+ ('tip', "روی گوشی راحت است: دکمه لازم نیست."),
 ]
