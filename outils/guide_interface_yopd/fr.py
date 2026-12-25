@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}** : une image dans le bouton, à côté du texte, au-dessus ou toute seule.",
  ]),
  ('p', "**{N:Style de départ}** remet tout comme au début."),
- ('att', "Certains éléments n'ont pas encore cette fenêtre : barre de progression, interrupteur, case à cocher, curseur, étoiles, joystick et bouton d'action."),
+ ('p', "À partir de l'essai 260, les autres éléments ont aussi leur bouton **{N:Style...}**, avec leurs propres réglages :"),
+ ('ul', [
+  "**{N:Barre de progression}** : cadre, arrondi et **{N:Image}** : la barre devient ton image, qui se découvre peu à peu.",
+  "**{N:Interrupteur}** et **{N:Curseur}** : cadre, arrondi, **{N:Couleur de la piste}** et **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}** : cadre, arrondi et **{N:Couleur du signe}**.",
+  "**{N:Étoiles}** : **{N:Étoiles vides}** et **{N:Image}**, pour mettre ton dessin à la place de l'étoile.",
+  "**{N:Joystick}** : **{N:Couleur de la boule}**, **{N:Image du socle}** et **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}** : couleur du texte, police, cadre, **{N:Texte (vide = auto)}** et image.",
+ ]),
 
  ('h2', "Un curseur ou une barre", 'curseur'),
  ('p', "**{N:Départ, min, max}** : la valeur au début du jeu, la plus petite et la plus grande."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**Le bouton ne fait rien** : il lui faut un nœud **{N:Au clic sur un objet}**.",
   "**Le bouton est caché** : donne-lui un **Z** plus grand.",
-  "**Pas de bouton pour le style** : cet élément ne l'a pas encore, ou la scène est en 3D.",
+  "**Pas de bouton pour le style** : mets YopD à jour (essai 260 ou plus). Il n'existe pas dans une scène 3D.",
  ]),
 
  ('h2', "Pour aller plus loin", 'plus'),

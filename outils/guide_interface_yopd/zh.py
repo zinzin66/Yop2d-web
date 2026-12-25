@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**：按钮里的图片，可以在文字旁边、上面，或者只有图片。",
  ]),
  ('p', "**{N:Style de départ}**会让一切恢复成最初的样子。"),
- ('att', "有些元素还没有这个窗口：进度条、开关、复选框、滑块、星星、摇杆和动作按钮。"),
+ ('p', "从测试版 260 起，其他元素也有自己的**{N:Style...}**按钮和各自的设置："),
+ ('ul', [
+  "**{N:Barre de progression}**：边框、圆角和**{N:Image}**：进度条变成你的图片，一点一点显示出来。",
+  "**{N:Interrupteur}**和**{N:Curseur}**：边框、圆角、**{N:Couleur de la piste}**和**{N:Couleur du rond}**。",
+  "**{N:Case à cocher}**：边框、圆角和**{N:Couleur du signe}**。",
+  "**{N:Étoiles}**：**{N:Étoiles vides}**和**{N:Image}**，可以用你的图画代替星星。",
+  "**{N:Joystick}**：**{N:Couleur de la boule}**、**{N:Image du socle}**和**{N:Image de la boule}**。",
+  "**{N:Bouton d'action}**：文字颜色、字体、边框、**{N:Texte (vide = auto)}**和图片。",
+ ]),
 
  ('h2', "滑块或进度条", 'curseur'),
  ('p', "**{N:Départ, min, max}**：游戏开始时的值、最小值和最大值。"),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**按钮没有反应**：它需要一个**{N:Au clic sur un objet}**节点。",
   "**按钮被挡住了**：给它更大的 **Z**。",
-  "**没有样式按钮**：这个元素还没有，或者场景是 3D 的。",
+  "**没有样式按钮**：请更新 YopD（测试版 260 或更新）。3D 场景里没有这个按钮。",
  ]),
 
  ('h2', "更进一步", 'plus'),

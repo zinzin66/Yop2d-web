@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**: an image in the button, next to the text, above it or alone.",
  ]),
  ('p', "**{N:Style de départ}** puts everything back as it was at first."),
- ('att', "Some elements do not have this window yet: progress bar, switch, checkbox, slider, stars, joystick and action button."),
+ ('p', "From test build 260, the other elements also have their **{N:Style...}** button, with their own settings:"),
+ ('ul', [
+  "**{N:Barre de progression}**: frame, rounded corners and **{N:Image}**: the bar becomes your image, revealed little by little.",
+  "**{N:Interrupteur}** and **{N:Curseur}**: frame, rounded corners, **{N:Couleur de la piste}** and **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}**: frame, rounded corners and **{N:Couleur du signe}**.",
+  "**{N:Étoiles}**: **{N:Étoiles vides}** and **{N:Image}**, to put your own drawing in place of the star.",
+  "**{N:Joystick}**: **{N:Couleur de la boule}**, **{N:Image du socle}** and **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}**: text colour, font, frame, **{N:Texte (vide = auto)}** and image.",
+ ]),
 
  ('h2', "A slider or a bar", 'curseur'),
  ('p', "**{N:Départ, min, max}**: the value when the game starts, the smallest and the largest."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**The button does nothing**: it needs a **{N:Au clic sur un objet}** node.",
   "**The button is hidden**: give it a larger **Z**.",
-  "**No button for the style**: this element does not have it yet, or the scene is in 3D.",
+  "**No button for the style**: update YopD (test build 260 or later). It does not exist in a 3D scene.",
  ]),
 
  ('h2', "To go further", 'plus'),

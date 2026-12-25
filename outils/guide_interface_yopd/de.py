@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**: ein Bild im Button, neben dem Text, darüber oder allein.",
  ]),
  ('p', "**{N:Style de départ}** stellt alles wie am Anfang ein."),
- ('att', "Einige Elemente haben dieses Fenster noch nicht: Fortschrittsbalken, Schalter, Kontrollkästchen, Schieberegler, Sterne, Joystick und Aktionsknopf."),
+ ('p', "Ab Testversion 260 haben auch die anderen Elemente ihren Button **{N:Style...}**, mit eigenen Einstellungen:"),
+ ('ul', [
+  "**{N:Barre de progression}**: Rahmen, runde Ecken und **{N:Image}**: Der Balken wird zu deinem Bild, das nach und nach sichtbar wird.",
+  "**{N:Interrupteur}** und **{N:Curseur}**: Rahmen, runde Ecken, **{N:Couleur de la piste}** und **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}**: Rahmen, runde Ecken und **{N:Couleur du signe}**.",
+  "**{N:Étoiles}**: **{N:Étoiles vides}** und **{N:Image}**, um den Stern durch deine Zeichnung zu ersetzen.",
+  "**{N:Joystick}**: **{N:Couleur de la boule}**, **{N:Image du socle}** und **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}**: Textfarbe, Schrift, Rahmen, **{N:Texte (vide = auto)}** und Bild.",
+ ]),
 
  ('h2', "Ein Schieberegler oder ein Balken", 'curseur'),
  ('p', "**{N:Départ, min, max}**: der Wert am Spielanfang, der kleinste und der größte."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**Der Button macht nichts**: Er braucht einen Knoten **{N:Au clic sur un objet}**.",
   "**Der Button ist verdeckt**: Gib ihm ein größeres **Z**.",
-  "**Kein Button für den Stil**: Dieses Element hat ihn noch nicht, oder die Szene ist in 3D.",
+  "**Kein Button für den Stil**: Aktualisiere YopD (Testversion 260 oder neuer). In einer 3D-Szene gibt es ihn nicht.",
  ]),
 
  ('h2', "Weiter geht's", 'plus'),

@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**: düğmenin içinde bir resim, metnin yanında, üstünde ya da tek başına.",
  ]),
  ('p', "**{N:Style de départ}** her şeyi baştaki hâline getirir."),
- ('att', "Bazı öğelerde bu pencere henüz yok: ilerleme çubuğu, anahtar, onay kutusu, kaydırıcı, yıldızlar, joystick ve eylem düğmesi."),
+ ('p', "260 numaralı deneme sürümünden itibaren diğer öğelerin de kendi ayarlarıyla bir **{N:Style...}** düğmesi var:"),
+ ('ul', [
+  "**{N:Barre de progression}**: çerçeve, yuvarlak köşeler ve **{N:Image}**: çubuk, yavaş yavaş açılan kendi resmin olur.",
+  "**{N:Interrupteur}** ve **{N:Curseur}**: çerçeve, yuvarlak köşeler, **{N:Couleur de la piste}** ve **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}**: çerçeve, yuvarlak köşeler ve **{N:Couleur du signe}**.",
+  "**{N:Étoiles}**: **{N:Étoiles vides}** ve **{N:Image}**; yıldızın yerine kendi çizimini koymak için.",
+  "**{N:Joystick}**: **{N:Couleur de la boule}**, **{N:Image du socle}** ve **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}**: yazı rengi, yazı tipi, çerçeve, **{N:Texte (vide = auto)}** ve resim.",
+ ]),
 
  ('h2', "Kaydırıcı ya da çubuk", 'curseur'),
  ('p', "**{N:Départ, min, max}**: oyunun başındaki değer, en küçüğü ve en büyüğü."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**Düğme hiçbir şey yapmıyor**: bir **{N:Au clic sur un objet}** düğümü gerekir.",
   "**Düğme arkada kalıyor**: ona daha büyük bir **Z** ver.",
-  "**Stil için düğme yok**: bu öğede henüz yok ya da sahne 3D.",
+  "**Stil için düğme yok**: YopD'yi güncelle (deneme sürümü 260 veya üstü). 3D sahnede bu düğme yoktur.",
  ]),
 
  ('h2', "Daha ileri gitmek için", 'plus'),

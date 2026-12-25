@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**: un'immagine nel pulsante, accanto al testo, sopra o da sola.",
  ]),
  ('p', "**{N:Style de départ}** rimette tutto come all'inizio."),
- ('att', "Alcuni elementi non hanno ancora questa finestra: barra di avanzamento, interruttore, casella, cursore, stelle, joystick e pulsante d'azione."),
+ ('p', "Dalla versione di prova 260, anche gli altri elementi hanno il loro pulsante **{N:Style...}**, con le proprie impostazioni:"),
+ ('ul', [
+  "**{N:Barre de progression}**: bordo, angoli arrotondati e **{N:Image}**: la barra diventa la tua immagine, che si scopre a poco a poco.",
+  "**{N:Interrupteur}** e **{N:Curseur}**: bordo, angoli arrotondati, **{N:Couleur de la piste}** e **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}**: bordo, angoli arrotondati e **{N:Couleur du signe}**.",
+  "**{N:Étoiles}**: **{N:Étoiles vides}** e **{N:Image}**, per mettere il tuo disegno al posto della stella.",
+  "**{N:Joystick}**: **{N:Couleur de la boule}**, **{N:Image du socle}** e **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}**: colore del testo, carattere, bordo, **{N:Texte (vide = auto)}** e immagine.",
+ ]),
 
  ('h2', "Un cursore o una barra", 'curseur'),
  ('p', "**{N:Départ, min, max}**: il valore all'inizio del gioco, il più piccolo e il più grande."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**Il pulsante non fa niente**: gli serve un nodo **{N:Au clic sur un objet}**.",
   "**Il pulsante è nascosto**: dagli un **Z** più grande.",
-  "**Nessun pulsante per lo stile**: questo elemento non ce l'ha ancora, o la scena è in 3D.",
+  "**Nessun pulsante per lo stile**: aggiorna YopD (versione di prova 260 o successiva). Non esiste in una scena 3D.",
  ]),
 
  ('h2', "Per andare oltre", 'plus'),

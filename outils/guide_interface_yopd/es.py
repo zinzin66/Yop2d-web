@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**: una imagen en el botón, al lado del texto, encima o sola.",
  ]),
  ('p', "**{N:Style de départ}** lo deja todo como al principio."),
- ('att', "Algunos elementos todavía no tienen esta ventana: barra de progreso, interruptor, casilla, control deslizante, estrellas, joystick y botón de acción."),
+ ('p', "A partir de la versión de prueba 260, los demás elementos también tienen su botón **{N:Style...}**, con sus propios ajustes:"),
+ ('ul', [
+  "**{N:Barre de progression}**: marco, esquinas redondeadas e **{N:Image}**: la barra se convierte en tu imagen, que se descubre poco a poco.",
+  "**{N:Interrupteur}** y **{N:Curseur}**: marco, esquinas redondeadas, **{N:Couleur de la piste}** y **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}**: marco, esquinas redondeadas y **{N:Couleur du signe}**.",
+  "**{N:Étoiles}**: **{N:Étoiles vides}** e **{N:Image}**, para poner tu dibujo en lugar de la estrella.",
+  "**{N:Joystick}**: **{N:Couleur de la boule}**, **{N:Image du socle}** e **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}**: color del texto, fuente, marco, **{N:Texte (vide = auto)}** e imagen.",
+ ]),
 
  ('h2', "Un control deslizante o una barra", 'curseur'),
  ('p', "**{N:Départ, min, max}**: el valor al empezar el juego, el más pequeño y el más grande."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**El botón no hace nada**: necesita un nodo **{N:Au clic sur un objet}**.",
   "**El botón está tapado**: dale un **Z** más grande.",
-  "**No hay botón para el estilo**: ese elemento aún no lo tiene, o la escena es 3D.",
+  "**No hay botón para el estilo**: actualiza YopD (versión de prueba 260 o posterior). No existe en una escena 3D.",
  ]),
 
  ('h2', "Para ir más lejos", 'plus'),

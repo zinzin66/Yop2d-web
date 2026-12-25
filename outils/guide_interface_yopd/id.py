@@ -37,7 +37,15 @@ BLOCS = [
   "**{N:Image}**: gambar di dalam tombol, di samping teks, di atasnya, atau sendirian.",
  ]),
  ('p', "**{N:Style de départ}** mengembalikan semuanya seperti semula."),
- ('att', "Beberapa elemen belum punya jendela ini: bar progres, sakelar, kotak centang, penggeser, bintang, joystick, dan tombol aksi."),
+ ('p', "Mulai versi uji 260, elemen lain juga punya tombol **{N:Style...}**, dengan pengaturannya sendiri:"),
+ ('ul', [
+  "**{N:Barre de progression}**: bingkai, sudut membulat, dan **{N:Image}**: bar menjadi gambarmu, yang terbuka sedikit demi sedikit.",
+  "**{N:Interrupteur}** dan **{N:Curseur}**: bingkai, sudut membulat, **{N:Couleur de la piste}**, dan **{N:Couleur du rond}**.",
+  "**{N:Case à cocher}**: bingkai, sudut membulat, dan **{N:Couleur du signe}**.",
+  "**{N:Étoiles}**: **{N:Étoiles vides}** dan **{N:Image}**, untuk mengganti bintang dengan gambarmu.",
+  "**{N:Joystick}**: **{N:Couleur de la boule}**, **{N:Image du socle}**, dan **{N:Image de la boule}**.",
+  "**{N:Bouton d'action}**: warna teks, font, bingkai, **{N:Texte (vide = auto)}**, dan gambar.",
+ ]),
 
  ('h2', "Penggeser atau bar", 'curseur'),
  ('p', "**{N:Départ, min, max}**: nilai saat game dimulai, yang terkecil, dan yang terbesar."),
@@ -59,7 +67,7 @@ BLOCS = [
  ('ul', [
   "**Tombol tidak melakukan apa-apa**: perlu node **{N:Au clic sur un objet}**.",
   "**Tombol tertutup**: beri **Z** yang lebih besar.",
-  "**Tidak ada tombol untuk gaya**: elemen ini belum punya, atau adegannya 3D.",
+  "**Tidak ada tombol untuk gaya**: perbarui YopD (versi uji 260 atau lebih baru). Tombol ini tidak ada di adegan 3D.",
  ]),
 
  ('h2', "Langkah berikutnya", 'plus'),
