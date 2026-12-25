@@ -300,6 +300,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   24/12/2026 : aide « L'écran d'accueil » (`accueil`, `outils/guide_accueil_yopd/`, 1re du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) :
   Mes projets, Nouveau projet, Exemples, Modules, roue ⚙, contrôlés dans le code de l'essai 255. 5 captures de l'utilisateur EN ANGLAIS `yopd/guides/img/accueil_1..5.jpg`. Idée `accueil`
   dans « Je veux faire… ». Sitemap : 13 pages. Aide « langue » : `langue_2.jpg` montre maintenant les 13 langues. Défauts vus : A30 d'URGENCES.md du dépôt yopd.
+25/12/2026 : aide « Caméra d'une scène 3D » (`camera-3d`, `outils/guide_camera3d_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES), contrôlée dans le code de l'essai 257 :
+  les 4 vues de Réglages de la scène → Caméra, champ de vision, distance de vue, vue de départ gardée, nœud « Vue de la caméra (3D) ». 3 captures de l'utilisateur EN FRANÇAIS `camera3d_1..3.jpg` ; PAS d'images des vues
+  elles-mêmes (décision de l'utilisateur : chacun essaie). Lien depuis l'aide « scene », idées `vue-3d` et `camera-suit` de « Je veux faire… ». Sitemap : 13 pages.
 24/12/2026 : 2 AIDES DE PLUS (13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; contrôlées dans le code de l'essai 255) : « Les réglages d'un objet » (`objet`,
   `outils/guide_objet_yopd/`, captures `objet_1..7.jpg` : Inspecteur 2D et 3D, matières, son du moteur, poussière) et « Les variables » (`variables`, `outils/guide_variables_yopd/`, captures
   `variables_1..3.jpg`). Captures de l'utilisateur EN ANGLAIS. Idée `objet` dans « Je veux faire… », idées variable / score / taille / vehicule reliées. Sitemap : 26 pages. Défauts vus : A31 d'URGENCES.md du

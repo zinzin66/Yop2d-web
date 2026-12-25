@@ -51,6 +51,7 @@ GUIDES = [
     ('comportement', 'guide_comportement_yopd'),
     ('variables', 'guide_variables_yopd'),
     ('scene', 'guide_scene_yopd'),
+    ('camera-3d', 'guide_camera3d_yopd'),
     ('interface', 'guide_interface_yopd'),
     ('projet', 'guide_projet_yopd'),
     ('pc', 'guide_pc_yopd'),

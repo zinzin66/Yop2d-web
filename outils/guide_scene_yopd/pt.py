@@ -38,6 +38,7 @@ BLOCS = [
   "**{N:Distance de vue}** (em 3D): além dela, o cenário não é mais desenhado.",
   "**{N:Garder la vue actuelle}** (em 3D): o jogo sempre começará pela vista que você tem agora no editor.",
  ]),
+ ('p', "Para saber tudo sobre as 4 vistas, leia [Câmera de uma cena 3D](guide:camera-3d)."),
 
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**Em 2D**, há um só ajuste: **{N:Fond pendant le jeu}**. Toque em **{N:Changer}** para pegar uma cor diferente do preto. Você vai vê-la ao iniciar o jogo."),

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD&#x27;de bir 3D sahnenin kamerasını ayarlamak | YopD</title>
+<meta name="description" content="YopD&#x27;de 3D oyunun görünümünü seçmek: kahramanın arkasından, gözünden, üstten ya da düzenleyicideki gibi; tek bir düğüm olmadan.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/camera-3d.html">
+<meta property="og:title" content="YopD&#x27;de bir 3D sahnenin kamerasını ayarlamak | YopD">
+<meta property="og:description" content="YopD&#x27;de 3D oyunun görünümünü seçmek: kahramanın arkasından, gözünden, üstten ya da düzenleyicideki gibi; tek bir düğüm olmadan.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/camera-3d.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/camera-3d.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/camera-3d.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/camera-3d.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/camera-3d.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/camera-3d.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/camera-3d.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/camera-3d.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/camera-3d.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/camera-3d.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/camera-3d.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/camera-3d.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/camera-3d.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/camera-3d.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<a href="accueil.html">Açılış ekranı</a>
+<a href="scripts.html">YopD&#x27;de betikler</a>
+<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
+<a href="novel.html">Novel modu</a>
+<a href="portrait.html">Canlı portre</a>
+<a href="musique.html">Müzik</a>
+<a href="langue.html">Dili seçmek</a>
+<a href="particules.html">Parçacık efektleri</a>
+<a href="animation.html">Animasyon</a>
+<a href="texte.html">Metin</a>
+<a href="titres.html">Başlıklar</a>
+<a href="retouche.html">Rötuş</a>
+<a href="prefab.html">Prefab</a>
+<a href="objet.html">Nesne ayarları</a>
+<a href="comportement.html">Davranış</a>
+<a href="variables.html">Değişkenler</a>
+<a href="scene.html">Sahne ayarları</a>
+<a href="camera-3d.html" class="ici" aria-current="page">3D sahnenin kamerası</a>
+<a href="interface.html">Düğmeler ve arayüz</a>
+<a href="projet.html">Proje menüsü</a>
+<a href="pc.html">Bilgisayarda YopD</a>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD&#x27;de bir 3D sahnenin kamerasını ayarlamak</h1>
+<p>Rehber · ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../camera-3d.html" hreflang="fr">Français</a> · <a href="../en/camera-3d.html" hreflang="en">English</a> · <a href="../es/camera-3d.html" hreflang="es">Español</a> · <a href="../de/camera-3d.html" hreflang="de">Deutsch</a> · <a href="../it/camera-3d.html" hreflang="it">Italiano</a> · <a href="../pt/camera-3d.html" hreflang="pt">Português</a> · <a href="../ru/camera-3d.html" hreflang="ru">Русский</a> · <a href="../id/camera-3d.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/camera-3d.html" hreflang="zh">中文</a> · <a href="../ja/camera-3d.html" hreflang="ja">日本語</a> · <a href="../ar/camera-3d.html" hreflang="ar">العربية</a> · <a href="../fa/camera-3d.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır.</p>
+<h2 id="but">Ne işe yarar</h2>
+<p>Oyuncunun 3D oyununu nasıl göreceğini sen seçersin: kahramanın arkasından, gözünden, üstten... <strong>Hiç düğüm gerekmez</strong>.</p>
+<h2 id="ouvrir">Pencereyi aç</h2>
+<figure class="capture"><img src="../img/camera3d_1.jpg" alt="Sahne ayarları... düğmesi sağda, nesnenin etiketinin altında" loading="lazy"><figcaption>Sahne ayarları... düğmesi sağda, nesnenin etiketinin altında</figcaption></figure>
+<div class="method"><ol><li>Sağdaki <strong>Ayarlar</strong> penceresinde <strong>Sahne ayarları...</strong> düğmesine, sonra <strong>Kamera</strong> sekmesine dokun.</li><li><strong>Nesneyi izle</strong> satırında kahramanını ya da arabanı seç.</li><li><strong>Görünüm</strong> satırında 4 görünümden birini seç, sonra görmek için oyunu başlat.</li></ol></div>
+<h2 id="vues">4 görünüm</h2>
+<div class="method"><ul><li><strong>Düzenleyicideki gibi</strong>: kamera düzenleyicideki açını korur ve nesneyi izler.</li><li><strong>Arkasından</strong>: kamera onun arkasında kalır ve onunla birlikte döner. Yarış ya da macera için kullanışlı.</li><li><strong>Gözünden</strong>: onun gördüğünü görürüz. Keşif ya da nişancı oyunu için kullanışlı.</li><li><strong>Üstten</strong>: kamera tam üstünden yere bakar. Labirent için kullanışlı.</li></ul></div>
+<figure class="capture"><img src="../img/camera3d_3.jpg" alt="Görünüm menüsü ve 4 seçeneği" loading="lazy"><figcaption>Görünüm menüsü ve 4 seçeneği</figcaption></figure>
+<p class="tip">💡 Hepsini tek tek dene, beğendiğini kullan. Uzaklık, nesnenin boyutuna kendiliğinden uyar.</p>
+<h2 id="champ">Daha geniş ya da daha uzağı görmek</h2>
+<figure class="capture"><img src="../img/camera3d_2.jpg" alt="Bir 3D sahnenin Kamera sekmesi" loading="lazy"><figcaption>Bir 3D sahnenin Kamera sekmesi</figcaption></figure>
+<div class="method"><ul><li><strong>Görüş alanı</strong>: büyük bir sayı daha çok dekor gösterir, küçük bir sayı yakınlaştırır. Başta: 50°.</li><li><strong>Görüş uzaklığı</strong>: bunun ötesinde dekor çizilmez. Küçük bir sayı oyunu daha akıcı yapabilir. Başta: 300 m.</li></ul></div>
+<h2 id="depart">Başlangıç görünümünü seçmek</h2>
+<p>Bu düğmeler <strong>Nesneyi izle</strong> satırı <strong>Yok</strong> iken ya da <strong>Düzenleyicideki gibi</strong> görünümüyle işe yarar. Onlar olmadan oyun, Oyna'ya dokunduğunda düzenleyicide olan görünümden başlar.</p>
+<div class="method"><ul><li><strong>Şimdiki görünümü tut</strong>: önce sahnede görünümü istediğin gibi ayarla. Oyun hep oradan başlar.</li><li><strong>Tutulan görünümü gör</strong>: düzenleyici o görünüme döner.</li><li><strong>Tutulan görünümü unut</strong>: oyun yeniden düzenleyicinin görünümünden başlar.</li></ul></div>
+<h2 id="jeu">Oyun sırasında görünümü değiştirmek</h2>
+<p><strong>Kamera görünümü (3D)</strong> düğümü görünümü istediğin zaman değiştirir, örneğin bir düğmeye dokunulunca. Aynı seçenekler vardır; <strong>Normal görünüm</strong> kamerayı yeniden düzenleyicideki gibi yapar.</p>
+<h2 id="souci">Çalışmıyorsa</h2>
+<div class="method"><ul><li><strong>Seçilen görünüm hiçbir şeyi değiştirmiyor</strong>: <strong>Nesneyi izle</strong> satırı <strong>Yok</strong> olarak kalmış.</li><li><strong>Düzenleyicide hiçbir şey kımıldamıyor</strong>: bu normal, seçilen görünüm yalnızca oyun çalışırken görünür.</li><li><strong>Görünüm oyunda kendiliğinden değişiyor</strong>: bu ayardan sonra bir kamera düğümü çalışıyor ve düğüm kazanıyor.</li><li><strong>Dekor uzakta kayboluyor</strong>: <strong>Görüş uzaklığı</strong> değerini artır, <strong>Ortam</strong> sekmesindeki sise de bak.</li></ul></div>
+<h2 id="plus">Daha ileri gitmek için</h2>
+<p>Gökyüzü, güneş ve sis için <a href="scene.html">Sahne ayarları</a> sayfasını, kahramanını hareket ettirmek için <a href="comportement.html">Bir nesnenin davranışı</a> sayfasını oku.</p>
+<p class="tip">🚀 <strong>YopD düzenli olarak gelişiyor!</strong> Bu yardımın biraz önünde olabilir: belki bir düğmenin yeri değişmiştir ya da bir yenilik henüz anlatılmamıştır. Denemek mi istiyorsun, bir sorun ya da fikrin mi var? Bize <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> üzerinden uğra, seve seve yanıtlarız.</p>
+</main>
+<footer>YopD · 3D sahnenin kamerası</footer>
+</body>
+</html>

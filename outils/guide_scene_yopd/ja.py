@@ -38,6 +38,7 @@ BLOCS = [
   "**{N:Distance de vue}**（3D）：これより遠い景色は描かれません。",
   "**{N:Garder la vue actuelle}**（3D）：ゲームはいつも、今エディターで見ている視点から始まります。",
  ]),
+ ('p', "4 つの視点について詳しくは[3D シーンのカメラ](guide:camera-3d)を読んでください。"),
 
  ('h2', "{N:Ambiance}", 'ambiance'),
  ('p', "**2D** の設定は 1 つだけ、**{N:Fond pendant le jeu}** です。**{N:Changer}** をタッチすると、黒以外の色を選べます。色はゲームを始めると見えます。"),
