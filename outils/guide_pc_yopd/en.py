@@ -3,7 +3,7 @@ TITRE = "YopD on PC (Windows): install it, export an .exe"
 MENU = "YopD on PC"
 SOUS_TITRE = "Guide · Windows version"
 DESCRIPTION = "YopD also exists for PCs running Windows 10 and 11: install the PC version, move a project from tablet to PC, and export your game as an .exe."
-DEPUIS = "ℹ️ For YopD on Windows, from Windows test build 6."
+DEPUIS = "ℹ️ For YopD on Windows, from Windows test build 11."
 PIED = "YopD · YopD on PC"
 BLOCS = [
  ('h2', "What it is for", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "Install YopD", 'installer'),
  ('ol', [
   "Check your PC: it needs Windows 10 or 11, 64-bit.",
-  "Download the zip file of the Windows version from [Discord](https://discord.gg/nHqCcqHZNQ).",
+  "Download the Windows version (a zip file) from [the YopD page](accueil:essai).",
   "Right-click the zip, then “Extract All”. Do not start YopD from inside the zip.",
   "Open the `YopD` folder, then double-click `YopD.exe`.",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**The wheel**: zoom, in the scene and on the nodes page.",
   "**The right or middle button, held down**: move the view of the scene.",
   "**The F11 key**: enter or leave full screen.",
-  "**The Esc key**: stops the game you are testing. If no game is running, it closes YopD. Save your project first.",
+  "**The Esc key**: stops the game you are testing. In the editor, it closes what is open, one thing at a time: a menu, then a window.",
   "**Ctrl + Z and Ctrl + Y**: undo and redo.",
   "**Importing an image or a sound**: the usual Windows dialog opens so you can choose the file.",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "On the PC: on the home screen, choose **{N:Importer (zip)...}**.",
  ]),
  ('tip', "From PC to tablet, it works the same way. The imported project is a copy: work on one device at a time."),
- ('tip', "A project saved with Windows test build 7 may lose, on Android (builds 254 and 255), 5 images supplied with YopD: the elf, the crate, the ball, the coin and the star. Your own images are not affected."),
 
  ('h2', "Publish the game from the PC", 'publier'),
  ('p', "Open **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "If it does not work", 'souci'),
  ('ul', [
-  "**“Windows protected your PC”**: the test version is not signed. If your file really comes from our Discord, choose “More info”, then “Run anyway”.",
+  "**“Windows protected your PC”**: the test version is not signed. If your file really comes from our site or our Discord, choose “More info”, then “Run anyway”.",
   "**YopD does not start**: check that the zip has been extracted and that `YopD.pak` is next to `YopD.exe`.",
   "**It is slow, or something is wrong**: send us the `DIAGNOSTIC.txt` file, next to `YopD.exe`, on [Discord](https://discord.gg/nHqCcqHZNQ). There is nothing personal in it.",
  ]),

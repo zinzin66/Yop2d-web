@@ -3,7 +3,7 @@ TITRE = "电脑版 YopD（Windows）：安装与导出 .exe"
 MENU = "电脑版 YopD"
 SOUS_TITRE = "教程 · Windows 版"
 DESCRIPTION = "YopD 也有适用于 Windows 10 和 11 的电脑版：安装电脑版，把项目从平板转到电脑，并把游戏导出为 .exe。"
-DEPUIS = "ℹ️ 适用于 Windows 上的 YopD，从 Windows 测试版 6 开始。"
+DEPUIS = "ℹ️ 适用于 Windows 上的 YopD，从 Windows 测试版 11 开始。"
 PIED = "YopD · 电脑版 YopD"
 BLOCS = [
  ('h2', "有什么用", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "安装 YopD", 'installer'),
  ('ol', [
   "检查你的电脑：需要 64 位的 Windows 10 或 11。",
-  "在 [Discord](https://discord.gg/nHqCcqHZNQ) 下载 Windows 版的 zip 文件。",
+  "在 [YopD 页面](accueil:essai)下载 Windows 版（zip 文件）。",
   "右键点击 zip，然后选择“全部解压缩”。不要直接在 zip 里启动 YopD。",
   "打开 `YopD` 文件夹，双击 `YopD.exe`。",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**滚轮**：缩放，在场景和节点页面都可以用。",
   "**按住右键或中键**：移动场景的视图。",
   "**F11 键**：进入或退出全屏。",
-  "**Esc 键**：停止你正在试玩的游戏。如果没有游戏在运行，它会关闭 YopD。请先保存项目。",
+  "**Esc 键**：停止你正在试玩的游戏。在编辑器里，它会逐个关闭打开的内容：先是菜单，然后是窗口。",
   "**Ctrl + Z 和 Ctrl + Y**：撤销和重做。",
   "**导入图片或声音**：会打开 Windows 常用的窗口来选择文件。",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "在电脑上：在主页选择 **{N:Importer (zip)...}**。",
  ]),
  ('tip', "从电脑到平板也一样。导入的项目是一个副本：同一时间只在一台设备上修改。"),
- ('tip', "用 Windows 测试版 7 保存的项目，在 Android（254 和 255 版）上可能会丢失 YopD 自带的 5 张图片：小精灵、箱子、球、金币和星星。你自己的图片不受影响。"),
 
  ('h2', "在电脑上发布游戏", 'publier'),
  ('p', "打开 **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**。"),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "如果不能用", 'souci'),
  ('ul', [
-  "**“Windows 已保护你的电脑”**：测试版没有签名。如果文件确实来自我们的 Discord，请选择“更多信息”，然后选择“仍要运行”。",
+  "**“Windows 已保护你的电脑”**：测试版没有签名。如果文件确实来自我们的网站或 Discord，请选择“更多信息”，然后选择“仍要运行”。",
   "**YopD 无法启动**：检查 zip 是否已解压，以及 `YopD.pak` 是否在 `YopD.exe` 旁边。",
   "**运行很慢，或者有问题**：把 `YopD.exe` 旁边的 `DIAGNOSTIC.txt` 文件通过 [Discord](https://discord.gg/nHqCcqHZNQ) 发给我们。里面没有任何个人信息。",
  ]),

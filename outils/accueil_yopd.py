@@ -528,40 +528,40 @@ PORTRAIT = {
         "“Canlı portre” aracı: baş, gözler, ağız ve boyun tamam", "Videolu, adım adım yardıma bakın"),
 }
 
-# Bouton « Télécharger l'essai » (24/12/2026) : (texte du bouton, mot du compteur, note sous le bouton).
+# Bouton « Télécharger l'essai » (24/12/2026) : (titre au-dessus des 2 boutons, mot des compteurs, note en dessous).
 # Le fichier est dans les « Releases » de CE dépôt (voir TELECHARGEMENT de generer_yopd.py). Hors fr / en : traduits par Claude, PAS RELUS.
 TELECHARGER = {
- 'fr': ("Télécharger l'essai", "Téléchargements", "Fichier APK pour Android. C'est une version de test : il peut rester des défauts, dites-les-nous sur [le Discord](%s)."),
- 'en': ("Download the test build", "Downloads", "APK file for Android. This is a test version: some defects may remain, tell us about them on [Discord](%s)."),
- 'es': ("Descargar la versión de prueba", "Descargas", "Archivo APK para Android. Es una versión de prueba: pueden quedar defectos, cuéntanoslos en [Discord](%s)."),
- 'de': ("Testversion herunterladen", "Downloads", "APK-Datei für Android. Das ist eine Testversion: Es können noch Fehler vorkommen, melde sie uns auf [Discord](%s)."),
- 'it': ("Scarica la versione di prova", "Download", "File APK per Android. È una versione di prova: possono restare dei difetti, segnalaceli su [Discord](%s)."),
- 'pt': ("Baixar a versão de teste", "Downloads", "Arquivo APK para Android. É uma versão de teste: ainda pode haver defeitos, conte-nos no [Discord](%s)."),
- 'ru': ("Скачать тестовую версию", "Скачиваний", "Файл APK для Android. Это тестовая версия: в ней могут остаться недочёты, расскажите о них в [Discord](%s)."),
- 'id': ("Unduh versi uji coba", "Unduhan", "File APK untuk Android. Ini versi uji coba: mungkin masih ada kekurangan, beri tahu kami di [Discord](%s)."),
- 'tr': ("Deneme sürümünü indir", "İndirme", "Android için APK dosyası. Bu bir deneme sürümüdür: hatalar kalmış olabilir, bize [Discord](%s) üzerinden bildirin."),
- 'zh': ("下载测试版", "下载次数", "Android 的 APK 文件。这是测试版，可能还有问题，欢迎在 [Discord](%s) 告诉我们。"),
- 'ja': ("テスト版をダウンロード", "ダウンロード数", "Android 用の APK ファイルです。テスト版なので不具合が残っているかもしれません。[Discord](%s) で教えてください。"),
- 'ar': ("تنزيل النسخة التجريبية", "مرات التنزيل", "ملف APK لنظام Android. هذه نسخة تجريبية: قد تبقى فيها بعض العيوب، أخبرنا بها على [Discord](%s)."),
- 'fa': ("دانلود نسخهٔ آزمایشی", "تعداد دانلود", "فایل APK برای Android. این یک نسخهٔ آزمایشی است: ممکن است هنوز ایرادهایی داشته باشد، در [Discord](%s) به ما بگویید."),
+ 'fr': ("Télécharger l'essai", "Téléchargements", "C'est une version de test : il peut rester des défauts, dites-les-nous sur [le Discord](%s)."),
+ 'en': ("Download the test build", "Downloads", "This is a test version: some defects may remain, tell us about them on [Discord](%s)."),
+ 'es': ("Descargar la versión de prueba", "Descargas", "Es una versión de prueba: pueden quedar defectos, cuéntanoslos en [Discord](%s)."),
+ 'de': ("Testversion herunterladen", "Downloads", "Das ist eine Testversion: Es können noch Fehler vorkommen, melde sie uns auf [Discord](%s)."),
+ 'it': ("Scarica la versione di prova", "Download", "È una versione di prova: possono restare dei difetti, segnalaceli su [Discord](%s)."),
+ 'pt': ("Baixar a versão de teste", "Downloads", "É uma versão de teste: ainda pode haver defeitos, conte-nos no [Discord](%s)."),
+ 'ru': ("Скачать тестовую версию", "Скачиваний", "Это тестовая версия: в ней могут остаться недочёты, расскажите о них в [Discord](%s)."),
+ 'id': ("Unduh versi uji coba", "Unduhan", "Ini versi uji coba: mungkin masih ada kekurangan, beri tahu kami di [Discord](%s)."),
+ 'tr': ("Deneme sürümünü indir", "İndirme", "Bu bir deneme sürümüdür: hatalar kalmış olabilir, bize [Discord](%s) üzerinden bildirin."),
+ 'zh': ("下载测试版", "下载次数", "这是测试版，可能还有问题，欢迎在 [Discord](%s) 告诉我们。"),
+ 'ja': ("テスト版をダウンロード", "ダウンロード数", "テスト版なので不具合が残っているかもしれません。[Discord](%s) で教えてください。"),
+ 'ar': ("تنزيل النسخة التجريبية", "مرات التنزيل", "هذه نسخة تجريبية: قد تبقى فيها بعض العيوب، أخبرنا بها على [Discord](%s)."),
+ 'fa': ("دانلود نسخهٔ آزمایشی", "تعداد دانلود", "این یک نسخهٔ آزمایشی است: ممکن است هنوز ایرادهایی داشته باشد، در [Discord](%s) به ما بگویید."),
 }
 TELECHARGER = {l: (b, c, n % DISCORD) for l, (b, c, n) in TELECHARGER.items()}
 
-# La version PC (24/12/2026) : ligne sous le bouton de téléchargement ; le fichier Windows est sur Discord. Hors fr / en : PAS RELUS.
+# La version PC (24/12/2026) : ligne sous les boutons de téléchargement, vers l'aide « YopD sur PC ». Hors fr / en : PAS RELUS.
 PC = {
- 'fr': "💻 YopD existe aussi pour **PC (Windows 10 et 11)**, en version de test : le fichier est sur [le Discord](https://discord.gg/nHqCcqHZNQ). [Installer YopD sur PC et exporter un jeu en .exe](guide:pc)",
- 'en': "💻 YopD also exists for **PC (Windows 10 and 11)**, as a test version: the file is on [Discord](https://discord.gg/nHqCcqHZNQ). [Install YopD on PC and export a game as an .exe](guide:pc)",
- 'es': "💻 YopD también existe para **PC (Windows 10 y 11)**, en versión de prueba: el archivo está en [Discord](https://discord.gg/nHqCcqHZNQ). [Instalar YopD en PC y exportar un juego en .exe](guide:pc)",
- 'de': "💻 YopD gibt es auch für **PC (Windows 10 und 11)**, als Testversion: Die Datei liegt auf [Discord](https://discord.gg/nHqCcqHZNQ). [YopD auf dem PC installieren und ein Spiel als .exe exportieren](guide:pc)",
- 'it': "💻 YopD esiste anche per **PC (Windows 10 e 11)**, in versione di prova: il file è su [Discord](https://discord.gg/nHqCcqHZNQ). [Installare YopD su PC ed esportare un gioco in .exe](guide:pc)",
- 'pt': "💻 O YopD também existe para **PC (Windows 10 e 11)**, em versão de teste: o arquivo está no [Discord](https://discord.gg/nHqCcqHZNQ). [Instalar o YopD no PC e exportar um jogo em .exe](guide:pc)",
- 'ru': "💻 YopD есть и для **ПК (Windows 10 и 11)**, в тестовой версии: файл лежит в [Discord](https://discord.gg/nHqCcqHZNQ). [Установить YopD на ПК и экспортировать игру в .exe](guide:pc)",
- 'id': "💻 YopD juga ada untuk **PC (Windows 10 dan 11)**, dalam versi uji coba: filenya ada di [Discord](https://discord.gg/nHqCcqHZNQ). [Memasang YopD di PC dan mengekspor game ke .exe](guide:pc)",
- 'tr': "💻 YopD **bilgisayar (Windows 10 ve 11)** için de var, deneme sürümü olarak: dosya [Discord](https://discord.gg/nHqCcqHZNQ) üzerinde. [YopD'yi bilgisayara kurmak ve oyunu .exe olarak aktarmak](guide:pc)",
- 'zh': "💻 YopD 也有**电脑版（Windows 10 和 11）**，目前是测试版：文件在 [Discord](https://discord.gg/nHqCcqHZNQ)。[在电脑上安装 YopD 并把游戏导出为 .exe](guide:pc)",
- 'ja': "💻 YopD には**パソコン版（Windows 10 / 11）**のテスト版もあります。ファイルは [Discord](https://discord.gg/nHqCcqHZNQ) にあります。[YopD をパソコンに入れて、ゲームを .exe で書き出す](guide:pc)",
- 'ar': "💻 يتوفر YopD أيضًا **للحاسوب (Windows 10 و11)** كنسخة تجريبية: الملف موجود على [Discord](https://discord.gg/nHqCcqHZNQ). [تثبيت YopD على الحاسوب وتصدير لعبة بصيغة ‎.exe](guide:pc)",
- 'fa': "💻 YopD برای **رایانه (Windows 10 و 11)** هم هست، به‌صورت نسخهٔ آزمایشی: فایل در [Discord](https://discord.gg/nHqCcqHZNQ) است. [نصب YopD روی رایانه و گرفتن خروجی ‎.exe](guide:pc)",
+ 'fr': "💻 YopD existe aussi pour **PC (Windows 10 et 11)**, en version de test. [Installer YopD sur PC et exporter un jeu en .exe](guide:pc)",
+ 'en': "💻 YopD also exists for **PC (Windows 10 and 11)**, as a test version. [Install YopD on PC and export a game as an .exe](guide:pc)",
+ 'es': "💻 YopD también existe para **PC (Windows 10 y 11)**, en versión de prueba. [Instalar YopD en PC y exportar un juego en .exe](guide:pc)",
+ 'de': "💻 YopD gibt es auch für **PC (Windows 10 und 11)**, als Testversion. [YopD auf dem PC installieren und ein Spiel als .exe exportieren](guide:pc)",
+ 'it': "💻 YopD esiste anche per **PC (Windows 10 e 11)**, in versione di prova. [Installare YopD su PC ed esportare un gioco in .exe](guide:pc)",
+ 'pt': "💻 O YopD também existe para **PC (Windows 10 e 11)**, em versão de teste. [Instalar o YopD no PC e exportar um jogo em .exe](guide:pc)",
+ 'ru': "💻 YopD есть и для **ПК (Windows 10 и 11)**, в тестовой версии. [Установить YopD на ПК и экспортировать игру в .exe](guide:pc)",
+ 'id': "💻 YopD juga ada untuk **PC (Windows 10 dan 11)**, dalam versi uji coba. [Memasang YopD di PC dan mengekspor game ke .exe](guide:pc)",
+ 'tr': "💻 YopD **bilgisayar (Windows 10 ve 11)** için de var, deneme sürümü olarak. [YopD'yi bilgisayara kurmak ve oyunu .exe olarak aktarmak](guide:pc)",
+ 'zh': "💻 YopD 也有**电脑版（Windows 10 和 11）**，目前是测试版。[在电脑上安装 YopD 并把游戏导出为 .exe](guide:pc)",
+ 'ja': "💻 YopD には**パソコン版（Windows 10 / 11）**のテスト版もあります。[YopD をパソコンに入れて、ゲームを .exe で書き出す](guide:pc)",
+ 'ar': "💻 يتوفر YopD أيضًا **للحاسوب (Windows 10 و11)** كنسخة تجريبية. [تثبيت YopD على الحاسوب وتصدير لعبة بصيغة ‎.exe](guide:pc)",
+ 'fa': "💻 YopD برای **رایانه (Windows 10 و 11)** هم هست، به‌صورت نسخهٔ آزمایشی. [نصب YopD روی رایانه و گرفتن خروجی ‎.exe](guide:pc)",
 }
 
 # Mot d'accueil en bas de CHAQUE aide YopD (24/12/2026) : YopD avance vite, l'aide suit, Discord. Rassurer, ne pas faire peur. Hors fr / en : PAS RELUS.

@@ -3,7 +3,7 @@ TITRE = "YopD auf dem PC (Windows): installieren und als .exe exportieren"
 MENU = "YopD auf dem PC"
 SOUS_TITRE = "Anleitung · Windows-Version"
 DESCRIPTION = "YopD gibt es auch für PCs mit Windows 10 und 11: die PC-Version installieren, ein Projekt vom Tablet auf den PC bringen und das Spiel als .exe exportieren."
-DEPUIS = "ℹ️ Für YopD unter Windows, ab Windows-Testversion 6."
+DEPUIS = "ℹ️ Für YopD unter Windows, ab Windows-Testversion 11."
 PIED = "YopD · YopD auf dem PC"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
@@ -13,7 +13,7 @@ BLOCS = [
  ('h2', "YopD installieren", 'installer'),
  ('ol', [
   "Prüfe deinen PC: Nötig ist Windows 10 oder 11 mit 64 Bit.",
-  "Lade die Zip-Datei der Windows-Version auf [Discord](https://discord.gg/nHqCcqHZNQ) herunter.",
+  "Lade die Windows-Version (eine Zip-Datei) auf [der YopD-Seite](accueil:essai) herunter.",
   "Klicke mit der rechten Maustaste auf die Zip-Datei, dann auf „Alle extrahieren“. Starte YopD nicht aus der Zip-Datei heraus.",
   "Öffne den Ordner `YopD` und doppelklicke auf `YopD.exe`.",
  ]),
@@ -24,7 +24,7 @@ BLOCS = [
   "**Das Mausrad**: zoomen, in der Szene und auf der Seite der Knoten.",
   "**Rechte oder mittlere Taste gedrückt halten**: die Ansicht der Szene verschieben.",
   "**Die Taste F11**: Vollbild ein- oder ausschalten.",
-  "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Läuft kein Spiel, schließt sie YopD. Speichere dein Projekt vorher.",
+  "**Die Taste Esc**: hält das Spiel an, das du gerade testest. Im Editor schließt sie, was offen ist, eins nach dem anderen: ein Menü, dann ein Fenster.",
   "**Strg + Z und Strg + Y**: rückgängig machen und wiederherstellen.",
   "**Ein Bild oder einen Ton importieren**: Das gewohnte Windows-Fenster öffnet sich zur Auswahl der Datei.",
  ]),
@@ -37,7 +37,6 @@ BLOCS = [
   "Auf dem PC: Wähle auf dem Startbildschirm **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Vom PC auf das Tablet geht es genauso. Das importierte Projekt ist eine Kopie: Arbeite immer nur auf einem Gerät."),
- ('tip', "Einem Projekt, das mit der Windows-Testversion 7 gespeichert wurde, können auf Android (Versionen 254 und 255) 5 mitgelieferte Bilder von YopD fehlen: Kobold, Kiste, Ball, Münze und Stern. Deine eigenen Bilder sind nicht betroffen."),
 
  ('h2', "Das Spiel am PC veröffentlichen", 'publier'),
  ('p', "Öffne **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**."),
@@ -65,7 +64,7 @@ BLOCS = [
 
  ('h2', "Wenn es nicht klappt", 'souci'),
  ('ul', [
-  "**„Der Computer wurde durch Windows geschützt“**: Die Testversion ist nicht signiert. Wenn deine Datei wirklich von unserem Discord stammt, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.",
+  "**„Der Computer wurde durch Windows geschützt“**: Die Testversion ist nicht signiert. Wenn deine Datei wirklich von unserer Website oder unserem Discord stammt, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.",
   "**YopD startet nicht**: Prüfe, ob die Zip-Datei entpackt ist und `YopD.pak` neben `YopD.exe` liegt.",
   "**Es ist langsam oder etwas stimmt nicht**: Schick uns die Datei `DIAGNOSTIC.txt`, die neben `YopD.exe` liegt, auf [Discord](https://discord.gg/nHqCcqHZNQ). Sie enthält nichts Persönliches.",
  ]),

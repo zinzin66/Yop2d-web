@@ -25,8 +25,9 @@ STATUT = [
     "- YopD is the new engine of Yop2D, by the same independent developer: the same idea (making games on an Android tablet or phone "
     "by connecting nodes, without programming) on a brand-new core written in C++, with 2D and 3D in the same tool.",
     "- Status: YopD is in testing with a group of testers and improves almost every day. It is NOT on Google Play yet and no release "
-    "date is announced: do not invent one, and do not invent a download link. To try it or follow it: the Yop2D Discord (" + DISCORD + ").",
-    "- YopD also exists for PC (Windows 10 and 11, 64-bit), as a test version shared on the Yop2D Discord. The PC version can export a "
+    "date is announced: do not invent one. The test builds (Android APK and Windows zip) are on the YopD page: " + SITE + "yopd/en/#essai "
+    "(do not invent another download link). Questions and news: the Yop2D Discord (" + DISCORD + ").",
+    "- YopD also exists for PC (Windows 10 and 11, 64-bit), as a test version (same page). The PC version can export a "
     "game as a Windows .exe (a single file) or as a web page (HTML), but NOT as an APK yet: for an APK, move the project (zip) to an Android "
     "device. The .exe export exists only in the PC version. No Linux or Mac version. Yop2D itself (not YopD) is Android only.",
     "- YopD replaces \"Yop2D Next\", an earlier test version that will not be released. If someone asks about Yop2D Next, say that "
@@ -52,6 +53,8 @@ def _simple(texte, noms=None):
 
     def lien(m):
         cible = m.group(2)
+        if cible.startswith('accueil:'):
+            cible = SITE + 'yopd/en/#' + cible[8:]
         if cible.startswith('guide:'):
             cible = SITE + gy.page_guide(cible[6:], 'en')
         return '%s (%s)' % (m.group(1), cible)

@@ -288,6 +288,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   « latest » coché. Lien fixe à donner sur Discord : https://github.com/zinzin66/Yop2d-web/releases/latest/download/YopD.apk. JAMAIS dans les Releases de
   zinzin66/yop2d (Yop2D y cherche ses mises à jour). La page demande à GitHub le numéro de l'essai et le total des téléchargements (toutes les
   Releases) ; sans fichier `YopD.apk` publié, le bouton est caché (DEPOT_APK / FICHIER_APK / SCRIPT_APK de generer_yopd.py).
+  25/12/2026 : 2 BOUTONS (🤖 Android et 💻 Windows) ET UN COMPTEUR SOUS CHACUN (demande de l'utilisateur). Windows : fichier nommé exactement `YopD-Windows.zip`, version « pre-release »
+  (JAMAIS « latest », sinon le bouton Android casse), tag `yopd-windows` ou autre. Le numéro affiché = le plus grand des numéros lus dans le NOM et le tag (« yopd-259 », « essai 11 ») :
+  toujours l'écrire dans le nom. PIÈGE : remplacer le fichier d'une Release remet son compteur à zéro chez GitHub ; UNE NOUVELLE Release PAR ESSAI garde le total. Lien `(accueil:essai)` dans une
+  aide = ces boutons, dans la langue de la page.
   24/12/2026 : aide « Le comportement d'un objet » (`comportement`, `outils/guide_comportement_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES) :
   la fenêtre Comportement, les 8 façons de bouger et leurs réglages, contrôlés dans le code (essai 254). 7 captures de l'utilisateur EN ANGLAIS
   `yopd/guides/img/comportement_1..7.jpg`. Idée `comportement` (thème Objets) dans « Je veux faire… » ; 8 idées reliées à ses sections. Sitemap : 13 pages.
@@ -320,9 +324,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   RESTE À FAIRE : joystick, bouton d'action, listes / onglets / inventaire (captures à demander), si l'utilisateur veut continuer.
   24/12/2026 : aide « YopD sur PC » (`pc`, `outils/guide_pc_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES), écrite d'après le code de
   l'essai Windows 6 (branche `zinzin/intelligent-euler-29hy3x` du dépôt yopd, `WINDOWS.md`) : installer, souris / clavier, tablette <-> PC par zip, export .exe (seulement sur PC), page web.
-  PAS possible sur PC : APK, vidéos, écrire un script dans YopD. LE FICHIER WINDOWS EST SUR DISCORD (dit par l'utilisateur), pas dans les Releases. Ligne « 💻 » sous le bouton de l'accueil
+  PAS possible sur PC : APK, vidéos, écrire un script dans YopD. LE FICHIER WINDOWS EST DANS LES RELEASES de ce dépôt depuis le 25/12 (essai Windows 11 ; aide mise à jour : lien, touche Échap de l'essai 8, astuce « passer » enlevée). Ligne « 💻 » sous le bouton de l'accueil
   YopD (PC de accueil_yopd.py), une ligne de plus dans l'aide « projet », idée `pc` dans « Je veux faire… », STATUT de llms_yopd.py, sitemap. PAS DE CAPTURE : à demander à l'utilisateur.
-  Relue avec la réponse de la conversation PC (essai Windows 7) : Échap ferme YopD si aucun jeu ne tourne ; astuce 💡 de la section « passer » (5 images fournies perdues entre l'essai Windows 7 et
+  Relue avec la réponse de la conversation PC (essai Windows 7) : Échap ferme YopD si aucun jeu ne tourne ; FAIT le 25/12 : astuce 💡 de la section « passer » (5 images fournies perdues entre l'essai Windows 7 et
   Android 254 / 255) À ENLEVER quand la version Android suivante sera sortie. Pas vérifié sur un vrai PC : le .exe (son, reprise d'une partie, icône).
   24/12/2026 (demande de l'utilisateur) : petit mot 🚀 en bas de TOUTES les aides YopD (EVOLUE de accueil_yopd.py, 13 langues) : YopD s'améliore régulièrement, l'aide peut avoir un peu de retard,
   venez essayer ou poser vos questions sur Discord. RÈGLE : ne pas faire peur au lecteur (pas de ⚠️ inutile). À NOUS DE TENIR LES AIDES À JOUR régulièrement : à chaque essai de YopD, relire les aides touchées.
