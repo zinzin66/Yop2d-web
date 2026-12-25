@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -84,7 +104,10 @@ html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-bl
 html[dir="rtl"] table.ordres th { text-align: right; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
   table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/ja/index.html", "description": "YopD は Yop2D の新しいエンジンです。Yop2D はプログラミング不要の Android 向けゲーム制作ツール。まったく新しい技術の中核で、元のエンジンよりさらに先へ進みます。", "inLanguage": "ja", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
@@ -93,30 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>ヘルプ ▾</summary><div class="liste">
-<a href="noeuds.html">🧩 すべてのノード</a>
-<a href="../guides/ja/accueil.html">ホーム画面</a>
-<a href="../guides/ja/bases.html">ノードの基本</a>
-<a href="../guides/ja/essentiel.html">基本知識</a>
-<a href="../guides/ja/scripts.html">YopDのスクリプト</a>
-<a href="../guides/ja/noeud-script.html">スクリプトでノードを作る</a>
-<a href="../guides/ja/novel.html">Novelモード</a>
-<a href="../guides/ja/portrait.html">動く顔絵</a>
-<a href="../guides/ja/musique.html">音楽</a>
-<a href="../guides/ja/langue.html">言語を選ぶ</a>
-<a href="../guides/ja/particules.html">パーティクル効果</a>
-<a href="../guides/ja/animation.html">アニメーション</a>
-<a href="../guides/ja/texte.html">テキスト</a>
-<a href="../guides/ja/titres.html">タイトル</a>
-<a href="../guides/ja/retouche.html">レタッチ</a>
-<a href="../guides/ja/prefab.html">Prefab</a>
-<a href="../guides/ja/objet.html">オブジェクトの設定</a>
-<a href="../guides/ja/comportement.html">動き方</a>
-<a href="../guides/ja/variables.html">変数</a>
-<a href="../guides/ja/scene.html">シーンの設定</a>
-<a href="../guides/ja/camera-3d.html">3D シーンのカメラ</a>
-<a href="../guides/ja/interface.html">ボタンと画面の部品</a>
-<a href="../guides/ja/projet.html">プロジェクトメニュー</a>
-<a href="../guides/ja/pc.html">パソコン版 YopD</a>
+<details><summary>🚀 はじめに</summary><a href="../guides/ja/accueil.html">ホーム画面</a><a href="../guides/ja/bases.html">ノードの基本</a><a href="../guides/ja/essentiel.html">基本知識</a><a href="../guides/ja/langue.html">言語を選ぶ</a></details>
+<details><summary>🧩 ノード・変数・スクリプト</summary><a href="noeuds.html">🧩 すべてのノード</a><a href="../guides/ja/variables.html">変数</a><a href="../guides/ja/scripts.html">YopDのスクリプト</a><a href="../guides/ja/noeud-script.html">スクリプトでノードを作る</a></details>
+<details><summary>🎮 オブジェクトとシーン</summary><a href="../guides/ja/objet.html">オブジェクトの設定</a><a href="../guides/ja/comportement.html">動き方</a><a href="../guides/ja/prefab.html">Prefab</a><a href="../guides/ja/interface.html">ボタンと画面の部品</a><a href="../guides/ja/scene.html">シーンの設定</a><a href="../guides/ja/camera-3d.html">3D シーンのカメラ</a></details>
+<details><summary>🎨 画像・文字・音楽</summary><a href="../guides/ja/texte.html">テキスト</a><a href="../guides/ja/titres.html">タイトル</a><a href="../guides/ja/retouche.html">レタッチ</a><a href="../guides/ja/animation.html">アニメーション</a><a href="../guides/ja/particules.html">パーティクル効果</a><a href="../guides/ja/musique.html">音楽</a></details>
+<details><summary>📖 物語とポートレート</summary><a href="../guides/ja/novel.html">Novelモード</a><a href="../guides/ja/portrait.html">動く顔絵</a></details>
+<details><summary>📦 ゲームの共有、PC版YopD</summary><a href="../guides/ja/projet.html">プロジェクトメニュー</a><a href="../guides/ja/pc.html">パソコン版 YopD</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 さがす</a>
 <a class="retour" href="../../ja/index.html">← Yop2D</a>
@@ -187,31 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD はテスターのグループが試していて、ほぼ毎日よくなっています。冒険を見守りたい方、質問したい方は <a href="https://discord.gg/nHqCcqHZNQ">Yop2D の Discord</a> へどうぞ。</p>
 <h2 id="aides">YopD のヘルプ</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 こんなことがしたい…</b>ゲームでやりたいことを書いてみよう。YopD が、見るとよいチュートリアル、サンプル、ノードを教えます。</a></div>
-<div class="cartes">
-<a href="noeuds.html"><b>🧩 YopD のすべてのノード</b>YopD の 331 個のノードの完全なリスト。それぞれのノードの役割、設定、選択肢、出口、2D 用か 3D 用かがわかります。</a>
-<a href="../guides/ja/accueil.html"><b>YopD のホーム画面</b>YopD の最初の画面：プロジェクトを探す、ゲームを作る、サンプルを開く、モジュールを入れる、言語やボタンの大きさを決める。</a>
-<a href="../guides/ja/bases.html"><b>ノードの基本</b>YopD 初心者向けミニカード：オブジェクトの移動、ジャンプ、スコア、ライフ、シーンの切り替え、音の再生など。つないだノードの画像と設定を紹介します。</a>
-<a href="../guides/ja/essentiel.html"><b>YopD の基本知識：ファイル、単位、座標</b>YopD で読み込めるファイル（画像、音、音楽、3D、動画、フォント）、単位（メートル、秒、度）、シーンとオブジェクトの中心、上限をまとめました。</a>
-<a href="../guides/ja/scripts.html"><b>YopDのスクリプト</b>YopDで小さなスクリプトを書く：スクリプトの作成、ノードからの実行、変数、オブジェクト、ジョイスティック、カメラ、そしてスクリプトをノードにする方法。</a>
-<a href="../guides/ja/noeud-script.html"><b>スクリプトでノードを作る</b>YopDで、短いLuaスクリプトをノードにします：書いて、確かめて、「+」メニューで見つけて、ほかのノードとつなぎます。</a>
-<a href="../guides/ja/novel.html"><b>Novelモード：カードで作るストーリー</b>YopDでは、ビジュアルノベルを漫画のように作れます。カードの1枚1枚が本物のシーンです。カードをつなぎ、いつ次へ進むかを選び、ノードは使いたいときだけ足します。</a>
-<a href="../guides/ja/portrait.html"><b>動く顔絵：まばたきして話す1枚の画像</b>YopDでは、正面を向いたキャラクターの画像が1枚あれば、生きているような顔絵になります。まばたきをし、息をし、首をかしげ、話します。頭と目と口を指で囲むだけです。</a>
-<a href="../guides/ja/musique.html"><b>ゲームの音楽を作ろう</b>YopDの「音楽」ツールなら、音楽の知識がまったくなくてもゲームの音楽が作れます。できあがったブロックを並べ、34種類の楽器から選ぶか、YopDに曲を考えてもらいましょう。</a>
-<a href="../guides/ja/langue.html"><b>YopDの言語を選ぶ</b>YopDは13の言語で使えます：フランス語、英語、スペイン語、ドイツ語、イタリア語、ポルトガル語、ロシア語、インドネシア語、トルコ語、アラビア語、ペルシア語、中国語、日本語。最初に起動したときの言語の選び方と、あとから変える方法を説明します。</a>
-<a href="../guides/ja/particules.html"><b>自分だけのパーティクル効果を作る</b>YopDの「パーティクル」ツールを使えば、何も書かずに自分だけの効果を作れます。見本（火、けむり、雪、爆発…）から始めて、結果をその場で見ながらスライダーで調整し、シーンに置くか、ノードで出します。2Dでも3Dでも使えます。</a>
-<a href="../guides/ja/animation.html"><b>アニメーションを作る</b>YopDの「アニメーション」ツールを使えば、何枚かの画像や1枚の画像シートからキャラクターを歩かせたり、シーンのどんなオブジェクトでも指でドラッグして動かしたりできます。何も書く必要はなく、本物のシーンの中でプレビューできます。</a>
-<a href="../guides/ja/texte.html"><b>ゲームに文字を書いて置こう</b>YopDの「テキスト」ウィンドウでは、スコアや説明、メッセージを書いて、本物のシーンの上に指で置き、フォントや色、輪郭を選べます。</a>
-<a href="../guides/ja/titres.html"><b>ゲームのきれいなタイトルを作ろう</b>YopDの「タイトル」ツールなら、文字がゲームのロゴに変わります。12種類のテンプレート、色の組み合わせ、立体感、文字の中の画像、アニメーションが、ノードなしで使えます。</a>
-<a href="../guides/ja/retouche.html"><b>YopDで画像をレタッチする</b>YopDの「レタッチ」ツールなら、エンジンを閉じずに画像の小さな欠点を直せます。よけいな線を消す、背景を透明にする、細かいところを塗り直す、切り取る、反転する、明るくする、などができます。</a>
-<a href="../guides/ja/prefab.html"><b>YopD で Prefab を作る</b>YopD の Prefab は、1 つのオブジェクトになったシーンです。名前付きのキャラクター、敵、ボタンなど。一度作れば、ノードごとどこにでも置けます。</a>
-<a href="../guides/ja/objet.html"><b>YopD のオブジェクトの設定</b>YopD の「設定」ウィンドウ（2D と 3D）：オブジェクトの場所、大きさ、画像、色、不透明度、マテリアルを変えたり、エンジン音を付けたりできます。</a>
-<a href="../guides/ja/comportement.html"><b>YopD のオブジェクトの動き方</b>YopD では、オブジェクトの動き方を選ぶだけで、ノードなしで歩く、跳ぶ、落ちる、見回るができます。8 種類の動き方とすべての設定を、画像付きで説明します。</a>
-<a href="../guides/ja/variables.html"><b>YopD の変数</b>YopD で変数を作り、スコアや残り回数を数えたり、名前を覚えたりします。ゲーム、シーン、オブジェクトの変数を画像付きで説明します。</a>
-<a href="../guides/ja/scene.html"><b>YopD のシーンの設定</b>YopD のシーン設定ウィンドウ：1 秒あたりのコマ数、主人公を追うカメラ、背景、空、重力、音楽、画面のスタイルを、ノードなしで決められます。</a>
-<a href="../guides/ja/camera-3d.html"><b>YopD で 3D シーンのカメラを設定する</b>YopD で 3D ゲームの見え方を選ぶ：主人公の後ろから、本人の目線、上から、エディターと同じ。ノードは不要です。</a>
-<a href="../guides/ja/interface.html"><b>ボタン、スライダー、バー：YopD のインターフェース</b>YopD の画面の部品の置き方と設定：テキスト付きボタン、スライダー、スイッチ、進行バー、その色とスタイルを画像付きで説明します。</a>
-<a href="../guides/ja/projet.html"><b>YopD の「プロジェクト」メニュー：画面、共有、公開</b>YopD の「プロジェクト」メニューでは、ゲーム画面の設定、zip ファイルへの保存、Android の APK やウェブページとしての書き出しができます。</a>
-<a href="../guides/ja/pc.html"><b>パソコン版 YopD（Windows）：インストールと .exe の書き出し</b>YopD には Windows 10 / 11 のパソコン版もあります。インストール、タブレットからパソコンへのプロジェクトの移動、ゲームの .exe 書き出しを説明します。</a>
+<div class="themes">
+<details open><summary>🚀 はじめに</summary><a href="../guides/ja/accueil.html"><b>YopD のホーム画面</b><span>YopD の最初の画面：プロジェクトを探す、ゲームを作る、サンプルを開く、モジュールを入れる、言語やボタンの大きさを決める。</span></a><a href="../guides/ja/bases.html"><b>ノードの基本</b><span>YopD 初心者向けミニカード：オブジェクトの移動、ジャンプ、スコア、ライフ、シーンの切り替え、音の再生など。つないだノードの画像と設定を紹介します。</span></a><a href="../guides/ja/essentiel.html"><b>YopD の基本知識：ファイル、単位、座標</b><span>YopD で読み込めるファイル（画像、音、音楽、3D、動画、フォント）、単位（メートル、秒、度）、シーンとオブジェクトの中心、上限をまとめました。</span></a><a href="../guides/ja/langue.html"><b>YopDの言語を選ぶ</b><span>YopDは13の言語で使えます：フランス語、英語、スペイン語、ドイツ語、イタリア語、ポルトガル語、ロシア語、インドネシア語、トルコ語、アラビア語、ペルシア語、中国語、日本語。最初に起動したときの言語の選び方と、あとから変える方法を説明します。</span></a></details>
+<details><summary>🧩 ノード・変数・スクリプト</summary><a href="noeuds.html"><b>YopD のすべてのノード</b><span>YopD の 331 個のノードの完全なリスト。それぞれのノードの役割、設定、選択肢、出口、2D 用か 3D 用かがわかります。</span></a><a href="../guides/ja/variables.html"><b>YopD の変数</b><span>YopD で変数を作り、スコアや残り回数を数えたり、名前を覚えたりします。ゲーム、シーン、オブジェクトの変数を画像付きで説明します。</span></a><a href="../guides/ja/scripts.html"><b>YopDのスクリプト</b><span>YopDで小さなスクリプトを書く：スクリプトの作成、ノードからの実行、変数、オブジェクト、ジョイスティック、カメラ、そしてスクリプトをノードにする方法。</span></a><a href="../guides/ja/noeud-script.html"><b>スクリプトでノードを作る</b><span>YopDで、短いLuaスクリプトをノードにします：書いて、確かめて、「+」メニューで見つけて、ほかのノードとつなぎます。</span></a></details>
+<details><summary>🎮 オブジェクトとシーン</summary><a href="../guides/ja/objet.html"><b>YopD のオブジェクトの設定</b><span>YopD の「設定」ウィンドウ（2D と 3D）：オブジェクトの場所、大きさ、画像、色、不透明度、マテリアルを変えたり、エンジン音を付けたりできます。</span></a><a href="../guides/ja/comportement.html"><b>YopD のオブジェクトの動き方</b><span>YopD では、オブジェクトの動き方を選ぶだけで、ノードなしで歩く、跳ぶ、落ちる、見回るができます。8 種類の動き方とすべての設定を、画像付きで説明します。</span></a><a href="../guides/ja/prefab.html"><b>YopD で Prefab を作る</b><span>YopD の Prefab は、1 つのオブジェクトになったシーンです。名前付きのキャラクター、敵、ボタンなど。一度作れば、ノードごとどこにでも置けます。</span></a><a href="../guides/ja/interface.html"><b>ボタン、スライダー、バー：YopD のインターフェース</b><span>YopD の画面の部品の置き方と設定：テキスト付きボタン、スライダー、スイッチ、進行バー、その色とスタイルを画像付きで説明します。</span></a><a href="../guides/ja/scene.html"><b>YopD のシーンの設定</b><span>YopD のシーン設定ウィンドウ：1 秒あたりのコマ数、主人公を追うカメラ、背景、空、重力、音楽、画面のスタイルを、ノードなしで決められます。</span></a><a href="../guides/ja/camera-3d.html"><b>YopD で 3D シーンのカメラを設定する</b><span>YopD で 3D ゲームの見え方を選ぶ：主人公の後ろから、本人の目線、上から、エディターと同じ。ノードは不要です。</span></a></details>
+<details><summary>🎨 画像・文字・音楽</summary><a href="../guides/ja/texte.html"><b>ゲームに文字を書いて置こう</b><span>YopDの「テキスト」ウィンドウでは、スコアや説明、メッセージを書いて、本物のシーンの上に指で置き、フォントや色、輪郭を選べます。</span></a><a href="../guides/ja/titres.html"><b>ゲームのきれいなタイトルを作ろう</b><span>YopDの「タイトル」ツールなら、文字がゲームのロゴに変わります。12種類のテンプレート、色の組み合わせ、立体感、文字の中の画像、アニメーションが、ノードなしで使えます。</span></a><a href="../guides/ja/retouche.html"><b>YopDで画像をレタッチする</b><span>YopDの「レタッチ」ツールなら、エンジンを閉じずに画像の小さな欠点を直せます。よけいな線を消す、背景を透明にする、細かいところを塗り直す、切り取る、反転する、明るくする、などができます。</span></a><a href="../guides/ja/animation.html"><b>アニメーションを作る</b><span>YopDの「アニメーション」ツールを使えば、何枚かの画像や1枚の画像シートからキャラクターを歩かせたり、シーンのどんなオブジェクトでも指でドラッグして動かしたりできます。何も書く必要はなく、本物のシーンの中でプレビューできます。</span></a><a href="../guides/ja/particules.html"><b>自分だけのパーティクル効果を作る</b><span>YopDの「パーティクル」ツールを使えば、何も書かずに自分だけの効果を作れます。見本（火、けむり、雪、爆発…）から始めて、結果をその場で見ながらスライダーで調整し、シーンに置くか、ノードで出します。2Dでも3Dでも使えます。</span></a><a href="../guides/ja/musique.html"><b>ゲームの音楽を作ろう</b><span>YopDの「音楽」ツールなら、音楽の知識がまったくなくてもゲームの音楽が作れます。できあがったブロックを並べ、34種類の楽器から選ぶか、YopDに曲を考えてもらいましょう。</span></a></details>
+<details><summary>📖 物語とポートレート</summary><a href="../guides/ja/novel.html"><b>Novelモード：カードで作るストーリー</b><span>YopDでは、ビジュアルノベルを漫画のように作れます。カードの1枚1枚が本物のシーンです。カードをつなぎ、いつ次へ進むかを選び、ノードは使いたいときだけ足します。</span></a><a href="../guides/ja/portrait.html"><b>動く顔絵：まばたきして話す1枚の画像</b><span>YopDでは、正面を向いたキャラクターの画像が1枚あれば、生きているような顔絵になります。まばたきをし、息をし、首をかしげ、話します。頭と目と口を指で囲むだけです。</span></a></details>
+<details><summary>📦 ゲームの共有、PC版YopD</summary><a href="../guides/ja/projet.html"><b>YopD の「プロジェクト」メニュー：画面、共有、公開</b><span>YopD の「プロジェクト」メニューでは、ゲーム画面の設定、zip ファイルへの保存、Android の APK やウェブページとしての書き出しができます。</span></a><a href="../guides/ja/pc.html"><b>パソコン版 YopD（Windows）：インストールと .exe の書き出し</b><span>YopD には Windows 10 / 11 のパソコン版もあります。インストール、タブレットからパソコンへのプロジェクトの移動、ゲームの .exe 書き出しを説明します。</span></a></details>
 </div>
 <p>ヘルプページは少しずつ増えていきます。</p>
 </main>

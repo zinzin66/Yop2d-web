@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -84,7 +104,10 @@ html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-bl
 html[dir="rtl"] table.ordres th { text-align: right; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
   table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
@@ -92,30 +115,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Yardım ▾</summary><div class="liste">
-<a href="../../tr/noeuds.html">🧩 Bütün düğümler</a>
-<a href="accueil.html">Açılış ekranı</a>
-<a href="bases.html" class="ici" aria-current="page">Düğümlerle temel bilgiler</a>
-<a href="essentiel.html">Bilmen gerekenler</a>
-<a href="scripts.html">YopD&#x27;de betikler</a>
-<a href="noeud-script.html">Betikle düğüm oluşturmak</a>
-<a href="novel.html">Novel modu</a>
-<a href="portrait.html">Canlı portre</a>
-<a href="musique.html">Müzik</a>
-<a href="langue.html">Dili seçmek</a>
-<a href="particules.html">Parçacık efektleri</a>
-<a href="animation.html">Animasyon</a>
-<a href="texte.html">Metin</a>
-<a href="titres.html">Başlıklar</a>
-<a href="retouche.html">Rötuş</a>
-<a href="prefab.html">Prefab</a>
-<a href="objet.html">Nesne ayarları</a>
-<a href="comportement.html">Davranış</a>
-<a href="variables.html">Değişkenler</a>
-<a href="scene.html">Sahne ayarları</a>
-<a href="camera-3d.html">3D sahnenin kamerası</a>
-<a href="interface.html">Düğmeler ve arayüz</a>
-<a href="projet.html">Proje menüsü</a>
-<a href="pc.html">Bilgisayarda YopD</a>
+<details open><summary>🚀 Başlangıç</summary><a href="accueil.html">Açılış ekranı</a><a href="bases.html" class="ici" aria-current="page">Düğümlerle temel bilgiler</a><a href="essentiel.html">Bilmen gerekenler</a><a href="langue.html">Dili seçmek</a></details>
+<details><summary>🧩 Düğümler, değişkenler ve betikler</summary><a href="../../tr/noeuds.html">🧩 Bütün düğümler</a><a href="variables.html">Değişkenler</a><a href="scripts.html">YopD&#x27;de betikler</a><a href="noeud-script.html">Betikle düğüm oluşturmak</a></details>
+<details><summary>🎮 Nesneler ve sahneler</summary><a href="objet.html">Nesne ayarları</a><a href="comportement.html">Davranış</a><a href="prefab.html">Prefab</a><a href="interface.html">Düğmeler ve arayüz</a><a href="scene.html">Sahne ayarları</a><a href="camera-3d.html">3D sahnenin kamerası</a></details>
+<details><summary>🎨 Resimler, yazılar ve müzik</summary><a href="texte.html">Metin</a><a href="titres.html">Başlıklar</a><a href="retouche.html">Rötuş</a><a href="animation.html">Animasyon</a><a href="particules.html">Parçacık efektleri</a><a href="musique.html">Müzik</a></details>
+<details><summary>📖 Hikâyeler ve portreler</summary><a href="novel.html">Novel modu</a><a href="portrait.html">Canlı portre</a></details>
+<details><summary>📦 Oyununu paylaş, PC&#x27;de YopD</summary><a href="projet.html">Proje menüsü</a><a href="pc.html">Bilgisayarda YopD</a></details>
 </div></details>
 <a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
 <a class="retour" href="../../../index.html">← Yop2D</a>
@@ -127,7 +132,16 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis"><strong>btn1</strong>, <strong>player</strong>, <strong>coin</strong>… adları örnektir: kendi nesnelerinin adlarını kullan.</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">Bir nesneyi düğmeyle hareket ettirmek</a></li><li><a href="#tenir">Basılı tutarken ilerlemek</a></li><li><a href="#sauter">Düğmeyle zıplamak</a></li><li><a href="#afficher-score">Skoru göstermek</a></li><li><a href="#ramasser">Altın toplamak</a></li><li><a href="#perdre-vie">Can kaybetmek</a></li><li><a href="#recommencer">Can kalmayınca yeniden başlamak</a></li><li><a href="#score-10">Skor 10 olunca bir şey yapmak</a></li><li><a href="#changer-scene">Sahne değiştirmek</a></li><li><a href="#cacher-montrer">Bir nesneyi gizlemek ve göstermek</a></li><li><a href="#jouer-son">Ses çalmak</a></li><li><a href="#attendre">Bekleyip sonra bir şey yapmak</a></li><li><a href="#tirer">Mermi atmak</a></li><li><a href="#toucher-ennemi">Mermiyle düşmanı yok etmek</a></li><li><a href="#poursuivre">Oyuncuyu kovalayan düşman</a></li><li><a href="#apparaitre">Düşman çıkarmak</a></li><li><a href="#toucher-detruire">Dokununca kaybolan nesne</a></li><li><a href="#cle-porte">Kapı açan anahtar</a></li><li><a href="#tomber">Düşünce başlangıca dönmek</a></li><li><a href="#camera-suit">Kamera oyuncuyu takip eder</a></li><li><a href="#temps">Geri sayım</a></li><li><a href="#hasard">Rastgele sayı</a></li><li><a href="#musique">Müzik koymak</a></li><li><a href="#garder-partie">Oyun kapanınca skoru saklamak</a></li></ul></div>
+<div class="themes" id="themes">
+<details open><summary>🏃 Hareket</summary><a href="#deplacer-bouton">Bir nesneyi düğmeyle hareket ettirmek</a><a href="#tenir">Basılı tutarken ilerlemek</a><a href="#sauter">Düğmeyle zıplamak</a><a href="#toucher-ecran">Ekrana dokunarak zıplamak</a><a href="#suivre-doigt">Parmağı takip eden nesne</a><a href="#glisser">Belirli bir yere gitmek</a><a href="#aller-retour">Gidip gelen platform</a><a href="#tourner">Bir nesneyi döndürmek</a><a href="#tomber">Düşünce başlangıca dönmek</a></details>
+<details><summary>👾 Düşmanlar ve ateş etme</summary><a href="#poursuivre">Oyuncuyu kovalayan düşman</a><a href="#apparaitre">Düşman çıkarmak</a><a href="#tirer">Mermi atmak</a><a href="#toucher-ennemi">Mermiyle düşmanı yok etmek</a></details>
+<details><summary>⭐ Skor ve canlar</summary><a href="#afficher-score">Skoru göstermek</a><a href="#ramasser">Altın toplamak</a><a href="#score-10">Skor 10 olunca bir şey yapmak</a><a href="#record">En iyi skoru saklamak</a><a href="#garder-partie">Oyun kapanınca skoru saklamak</a><a href="#perdre-vie">Can kaybetmek</a><a href="#recommencer">Can kalmayınca yeniden başlamak</a></details>
+<details><summary>📦 Nesneleri değiştirme</summary><a href="#cacher-montrer">Bir nesneyi gizlemek ve göstermek</a><a href="#toucher-detruire">Dokununca kaybolan nesne</a><a href="#cle-porte">Kapı açan anahtar</a><a href="#changer-image">Bir nesnenin resmini değiştirmek</a><a href="#grandir">Bir nesneyi büyütmek</a></details>
+<details><summary>🎬 Sahneler ve oyunun akışı</summary><a href="#changer-scene">Sahne değiştirmek</a><a href="#camera-suit">Kamera oyuncuyu takip eder</a><a href="#dialogue">Bir karakteri konuşturmak</a><a href="#pause">Oyunu duraklatmak</a><a href="#attendre">Bekleyip sonra bir şey yapmak</a><a href="#temps">Geri sayım</a><a href="#hasard">Rastgele sayı</a></details>
+<details><summary>🔊 Sesler ve efektler</summary><a href="#jouer-son">Ses çalmak</a><a href="#musique">Müzik koymak</a><a href="#trembler">Ekranı titretmek</a><a href="#etoiles">Toplayınca çıkan yıldızlar</a></details>
+</div>
+<a class="remonter" href="#themes" aria-label="Düğümlerle temel bilgiler">↑</a>
+<p class="theme-titre">🏃 Hareket</p>
 <h2 id="deplacer-bouton">Bir nesneyi düğmeyle hareket ettirmek</h2>
 <p><strong>btn1</strong> düğmesine her dokunuşta <strong>player</strong> bir metre sağa gider.</p>
 <figure class="capture"><img src="../img/bases/tr/deplacer_bouton.png" alt="Nesneye dokununca → Şu kadar taşı" loading="lazy"><figcaption>Nesneye dokununca → Şu kadar taşı</figcaption></figure>
@@ -143,61 +157,37 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/tr/sauter.png" alt="Nesneye dokununca → Zıpla" loading="lazy"><figcaption>Nesneye dokununca → Zıpla</figcaption></figure>
 <div class="method"><ul><li><strong>Önce</strong>: <strong>player</strong> davranışı <strong>Düşer (yer çekimi)</strong>, zeminin davranışı <strong>Katı (hareket etmez)</strong> olmalı.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Zıpla</strong>: seç: <strong>player</strong>, 2 m.</li></ul></div>
 <p class="tip">💡 <strong>Platform karakteri</strong> <a href="comportement.html">davranışında</a> zıplama düğmesi zaten vardır: düğüm gerekmez.</p>
-<h2 id="afficher-score">Skoru göstermek</h2>
-<p><strong>btn1</strong> düğmesine her dokunuş 1 puan ekler, ekrandaki yazı kendiliğinden güncellenir.</p>
-<figure class="capture"><img src="../img/bases/tr/afficher_score.png" alt="Nesneye dokununca → Değişkene ekle" loading="lazy"><figcaption>Nesneye dokununca → Değişkene ekle</figcaption></figure>
-<div class="method"><ul><li><strong>Önce</strong>: 0'dan başlayan tam sayı türünde bir <strong>score</strong> değişkeni oluştur (<a href="variables.html">nasıl yapılır</a>).</li><li><strong>Metin</strong>: bir <strong>Metin</strong> nesnesi koy ve içine <code>Score: {score}</code> yaz. Oyun sırasında <code>{score}</code> sayıya dönüşür. Bunun için düğüm gerekmez!</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Değişkene ekle</strong>: seç: <strong>score</strong>, <strong>Ne kadar fazla</strong> = 1.</li></ul></div>
-<p class="tip">💡 Bu, bütün değişkenlerinle çalışır, örneğin <code>Lives: {lives}</code>.</p>
-<h2 id="ramasser">Altın toplamak</h2>
-<p><strong>player</strong> bir altına dokununca altın kaybolur ve skor 1 artar. Bu 3 düğüm bütün altınlar için yeterlidir.</p>
-<figure class="capture"><img src="../img/bases/tr/ramasser.png" alt="Bir etikete değince → Yok et → Değişkene ekle" loading="lazy"><figcaption>Bir etikete değince → Yok et → Değişkene ekle</figcaption></figure>
-<div class="method"><ul><li><strong>Önce</strong>: her altının ayarlarında <strong>Etiket</strong> kutusuna <strong>coin</strong> yaz. Bu, birkaç nesnenin ortak etiketidir.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>coin</strong>.</li><li><strong>Yok et</strong>: seç: <strong>İlgili nesne</strong>. Bu, az önce dokunulan altındır.</li><li><strong>Değişkene ekle</strong>: seç: <strong>score</strong>, <strong>Ne kadar fazla</strong> = 1.</li></ul></div>
-<p class="tip">💡 Ses eklemek için sona <strong>Ses çal</strong> düğümünü bağla.</p>
-<h2 id="perdre-vie">Can kaybetmek</h2>
-<p><strong>player</strong> bir düşmana dokununca bir can kaybeder.</p>
-<figure class="capture"><img src="../img/bases/tr/perdre_vie.png" alt="Bir etikete değince → Değişkene ekle" loading="lazy"><figcaption>Bir etikete değince → Değişkene ekle</figcaption></figure>
-<div class="method"><ul><li><strong>Önce</strong>: 3'ten başlayan bir <strong>lives</strong> değişkeni oluştur ve her düşmanın <strong>Etiket</strong> kutusuna <strong>enemy</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>enemy</strong>.</li><li><strong>Değişkene ekle</strong>: seç: <strong>lives</strong>, <strong>Ne kadar fazla</strong> = -1.</li></ul></div>
-<p class="tip">💡 Can kazanmak için -1 yerine 1 yaz.</p>
-<h2 id="recommencer">Can kalmayınca yeniden başlamak</h2>
-<p><strong>lives</strong> 0 olur olmaz oyun, bütün canlarla en baştan başlar.</p>
-<figure class="capture"><img src="../img/bases/tr/recommencer.png" alt="Değişken değişti → Değişken ise → Oyunu yeniden başlat" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Oyunu yeniden başlat</figcaption></figure>
-<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>lives</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>lives</strong>, <strong>en çok</strong>, 0.</li></ul></div>
-<p class="tip">💡 Son düğümü <strong>evet</strong> çıkışına bağla. Bu kart “Can kaybetmek” kartıyla birlikte kullanılır.</p>
-<h2 id="score-10">Skor 10 olunca bir şey yapmak</h2>
-<p><strong>score</strong> 10 olur olmaz bir mesaj görünür.</p>
-<figure class="capture"><img src="../img/bases/tr/score_10.png" alt="Değişken değişti → Değişken ise → Kısa mesaj" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Kısa mesaj</figcaption></figure>
-<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>score</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>score</strong>, <strong>eşittir</strong>, 10.</li><li><strong>Kısa mesaj</strong>: <strong>Metin</strong> = <strong>Kazandın!</strong></li></ul></div>
-<p class="tip">💡 Skor 9'dan 12'ye atlayabiliyorsa <strong>eşittir</strong> yerine <strong>en az</strong> seç. Son düğümü <strong>evet</strong> çıkışına bağla.</p>
-<h2 id="changer-scene">Sahne değiştirmek</h2>
-<p><strong>btn1</strong> düğmesine dokununca başka bir sahne açılır.</p>
-<figure class="capture"><img src="../img/bases/tr/changer_scene.png" alt="Nesneye dokununca → Sahneye git" loading="lazy"><figcaption>Nesneye dokununca → Sahneye git</figcaption></figure>
-<div class="method"><ul><li><strong>Önce</strong>: ikinci sahneyi oluştur.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Sahneye git</strong>: seç: <strong>Level 2</strong>.</li></ul></div>
-<p class="tip">💡 Daha yumuşak bir geçiş için <strong>Solarak sahneye git</strong> düğümünü kullan.</p>
-<h2 id="cacher-montrer">Bir nesneyi gizlemek ve göstermek</h2>
-<p><strong>btn1</strong> <strong>player</strong> nesnesini gizler, <strong>btn2</strong> geri getirir.</p>
-<figure class="capture"><img src="../img/bases/tr/cacher_montrer.png" alt="Nesneye dokununca → Gizle · Nesneye dokununca → Göster" loading="lazy"><figcaption>Nesneye dokununca → Gizle · Nesneye dokununca → Göster</figcaption></figure>
-<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Gizle</strong>: seç: <strong>player</strong>.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn2</strong>.</li><li><strong>Göster</strong>: seç: <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 <strong>Yok et</strong> ile nesne tamamen yok olur. <strong>Gizle</strong> ile geri gelebilir.</p>
-<h2 id="jouer-son">Ses çalmak</h2>
-<p><strong>btn1</strong> düğmesine her dokunuşta bir ses duyulur.</p>
-<figure class="capture"><img src="../img/bases/tr/jouer_son.png" alt="Nesneye dokununca → Ses çal" loading="lazy"><figcaption>Nesneye dokununca → Ses çal</figcaption></figure>
-<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Ses çal</strong>: seç: <strong>Para</strong>.</li></ul></div>
-<p class="tip">💡 Projene eklediğin sesler de aynı listededir.</p>
-<h2 id="attendre">Bekleyip sonra bir şey yapmak</h2>
-<p><strong>btn1</strong> düğmesine dokunduktan 2 saniye sonra <strong>player</strong> kaybolur.</p>
-<figure class="capture"><img src="../img/bases/tr/attendre.png" alt="Nesneye dokununca → Bekle → Gizle" loading="lazy"><figcaption>Nesneye dokununca → Bekle → Gizle</figcaption></figure>
-<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Bekle</strong>: 2 s.</li><li><strong>Gizle</strong>: seç: <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 Beklerken oyunun geri kalanı devam eder.</p>
-<h2 id="tirer">Mermi atmak</h2>
-<p><strong>btn1</strong> düğmesine her dokunuşta <strong>player</strong> önüne bir mermi atar.</p>
-<figure class="capture"><img src="../img/bases/tr/tirer.png" alt="Nesneye dokununca → Ateş et" loading="lazy"><figcaption>Nesneye dokununca → Ateş et</figcaption></figure>
-<div class="method"><ul><li><strong>Önce</strong>: ekranın dışına bir <strong>bullet</strong> nesnesi koy. Bu modeldir: her atış onun bir kopyasını yapar.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Ateş et</strong>: seç: <strong>player</strong>, <strong>bullet</strong>, 8 m/s.</li></ul></div>
-<p class="tip">💡 <strong>Ateş et</strong> düğümünde önce ateş edeni, sonra mermiyi seç. Mermi ekrandan çıkınca kendiliğinden kaybolur.</p>
-<h2 id="toucher-ennemi">Mermiyle düşmanı yok etmek</h2>
-<p>Mermi bir düşmana değince düşman kaybolur.</p>
-<figure class="capture"><img src="../img/bases/tr/toucher_ennemi.png" alt="Bir etikete değince → Yok et" loading="lazy"><figcaption>Bir etikete değince → Yok et</figcaption></figure>
-<div class="method"><ul><li><strong>Önce</strong>: her düşmanın <strong>Etiket</strong> kutusuna <strong>enemy</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>bullet</strong>, <strong>Tüm benzerleri</strong>, <strong>Etiket</strong> = <strong>enemy</strong>.</li><li><strong>Yok et</strong>: seç: <strong>İlgili nesne</strong>. Bu, az önce vurulan düşmandır.</li></ul></div>
-<p class="tip">💡 Bu kart “Mermi atmak” ile birlikte kullanılır. Puan kazanmak için sona <strong>Değişkene ekle</strong> düğümünü bağla.</p>
+<h2 id="toucher-ecran">Ekrana dokunarak zıplamak</h2>
+<p>Ekranda herhangi bir yere dokunulur: <strong>player</strong> zıplar.</p>
+<figure class="capture"><img src="../img/bases/tr/toucher_ecran.png" alt="Ekrana dokununca → Zıpla" loading="lazy"><figcaption>Ekrana dokununca → Zıpla</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: <strong>player</strong> nesnesinin davranışı <strong>Düşer (yer çekimi)</strong>, zeminin davranışı <strong>Katı (hareket etmez)</strong> olmalı.</li><li><strong>Zıpla</strong>: seç: <strong>player</strong>, 2 m.</li></ul></div>
+<p class="tip">💡 Telefonda kullanışlıdır: düğme gerekmez.</p>
+<h2 id="suivre-doigt">Parmağı takip eden nesne</h2>
+<p>Parmak ekranda olduğu sürece <strong>player</strong> ona doğru gider.</p>
+<figure class="capture"><img src="../img/bases/tr/suivre_doigt.png" alt="Başlangıçta → Parmağı izle" loading="lazy"><figcaption>Başlangıçta → Parmağı izle</figcaption></figure>
+<div class="method"><ul><li><strong>Parmağı izle</strong>: seç: <strong>player</strong>, 10 m/s.</li></ul></div>
+<p class="tip">💡 Parmak kalkınca durur. Artık hiç takip etmesin istersen 0 m/s yap.</p>
+<h2 id="glisser">Belirli bir yere gitmek</h2>
+<p><strong>btn1</strong> düğmesine dokununca <strong>player</strong> 1 saniyede bir noktaya kayar.</p>
+<figure class="capture"><img src="../img/bases/tr/glisser.png" alt="Nesneye dokununca → Bir noktaya kay" loading="lazy"><figcaption>Nesneye dokununca → Bir noktaya kay</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Bir noktaya kay</strong>: seç: <strong>player</strong>, 1 s, <strong>X</strong> = 4, <strong>Y</strong> = 1.</li></ul></div>
+<p class="tip">💡 X = 0, Y = 0 noktası sahnenin ortasıdır. Oraya bir anda gitmek için <strong>Şuraya koy</strong> düğümünü kullan.</p>
+<h2 id="aller-retour">Gidip gelen platform</h2>
+<p>Oyun başlar başlamaz platform 3 m ilerler, geri döner ve yeniden başlar.</p>
+<figure class="capture"><img src="../img/bases/tr/aller_retour.png" alt="Başlangıçta → Gidip gelme" loading="lazy"><figcaption>Başlangıçta → Gidip gelme</figcaption></figure>
+<div class="method"><ul><li><strong>Gidip gelme</strong>: seç: <strong>platform</strong>, 3 m.</li></ul></div>
+<p class="tip">💡 Devriye gezen bir düşman için de işe yarar. Oyuncuyu taşımak için <strong>Hareketli platform</strong> <a href="comportement.html">davranışını</a> kullan: düğüm gerekmez.</p>
+<h2 id="tourner">Bir nesneyi döndürmek</h2>
+<p>Oyun başlar başlamaz tekerlek durmadan döner.</p>
+<figure class="capture"><img src="../img/bases/tr/tourner.png" alt="Başlangıçta → Döndür" loading="lazy"><figcaption>Başlangıçta → Döndür</figcaption></figure>
+<div class="method"><ul><li><strong>Döndür</strong>: seç: <strong>wheel</strong>, 90 °/s.</li></ul></div>
+<p class="tip">💡 90 °/s, 4 saniyede bir tur demektir. -90 ile ters yöne döner.</p>
+<h2 id="tomber">Düşünce başlangıca dönmek</h2>
+<p><strong>player</strong> bir çukura düşerse başta bulunduğu yere döner.</p>
+<figure class="capture"><img src="../img/bases/tr/tomber.png" alt="Boşluğa düşer → Başa döndür" loading="lazy"><figcaption>Boşluğa düşer → Başa döndür</figcaption></figure>
+<div class="method"><ul><li><strong>Boşluğa düşer</strong>: seç: <strong>player</strong>.</li><li><strong>Başa döndür</strong>: seç: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Bir can da kaybetsin istersen sona <strong>Değişkene ekle</strong> düğümünü bağla, <strong>lives</strong> ve -1 ile.</p>
+<p class="theme-titre">👾 Düşmanlar ve ateş etme</p>
 <h2 id="poursuivre">Oyuncuyu kovalayan düşman</h2>
 <p>Oyun başlar başlamaz düşman <strong>player</strong> nesnesine doğru gider ve onu her yerde takip eder.</p>
 <figure class="capture"><img src="../img/bases/tr/poursuivre.png" alt="Başlangıçta → Kovala" loading="lazy"><figcaption>Başlangıçta → Kovala</figcaption></figure>
@@ -208,6 +198,58 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/tr/apparaitre.png" alt="Her → Şurada kopya oluştur · Rastgele sayı" loading="lazy"><figcaption>Her → Şurada kopya oluştur · Rastgele sayı</figcaption></figure>
 <div class="method"><ul><li><strong>Önce</strong>: ekranın dışına, <a href="comportement.html">davranışı</a> <strong>Düşer (yer çekimi)</strong> olan bir <strong>enemy</strong> nesnesi koy. Bu modeldir.</li><li><strong>Her</strong>: 2 s.</li><li><strong>Şurada kopya oluştur</strong>: seç: <strong>enemy</strong>, <strong>Y</strong> = 5.</li><li><strong>Rastgele sayı</strong>: <strong>Başlangıç</strong> = -6, <strong>Bitiş</strong> = 6. Yeşil baklavasını <strong>X</strong> kutusuna bağla.</li></ul></div>
 <p class="tip">💡 Yeşil düğüm her seferinde farklı bir sayı verir. Düşmanlar hep aynı yerden gelsin istersen onu kaldır ve <strong>X</strong> kutusuna bir sayı yaz.</p>
+<h2 id="tirer">Mermi atmak</h2>
+<p><strong>btn1</strong> düğmesine her dokunuşta <strong>player</strong> önüne bir mermi atar.</p>
+<figure class="capture"><img src="../img/bases/tr/tirer.png" alt="Nesneye dokununca → Ateş et" loading="lazy"><figcaption>Nesneye dokununca → Ateş et</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: ekranın dışına bir <strong>bullet</strong> nesnesi koy. Bu modeldir: her atış onun bir kopyasını yapar.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Ateş et</strong>: seç: <strong>player</strong>, <strong>bullet</strong>, 8 m/s.</li></ul></div>
+<p class="tip">💡 <strong>Ateş et</strong> düğümünde önce ateş edeni, sonra mermiyi seç. Mermi ekrandan çıkınca kendiliğinden kaybolur.</p>
+<h2 id="toucher-ennemi">Mermiyle düşmanı yok etmek</h2>
+<p>Mermi bir düşmana değince düşman kaybolur.</p>
+<figure class="capture"><img src="../img/bases/tr/toucher_ennemi.png" alt="Bir etikete değince → Yok et" loading="lazy"><figcaption>Bir etikete değince → Yok et</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: her düşmanın <strong>Etiket</strong> kutusuna <strong>enemy</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>bullet</strong>, <strong>Tüm benzerleri</strong>, <strong>Etiket</strong> = <strong>enemy</strong>.</li><li><strong>Yok et</strong>: seç: <strong>İlgili nesne</strong>. Bu, az önce vurulan düşmandır.</li></ul></div>
+<p class="tip">💡 Bu kart “Mermi atmak” ile birlikte kullanılır. Puan kazanmak için sona <strong>Değişkene ekle</strong> düğümünü bağla.</p>
+<p class="theme-titre">⭐ Skor ve canlar</p>
+<h2 id="afficher-score">Skoru göstermek</h2>
+<p><strong>btn1</strong> düğmesine her dokunuş 1 puan ekler, ekrandaki yazı kendiliğinden güncellenir.</p>
+<figure class="capture"><img src="../img/bases/tr/afficher_score.png" alt="Nesneye dokununca → Değişkene ekle" loading="lazy"><figcaption>Nesneye dokununca → Değişkene ekle</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: 0'dan başlayan tam sayı türünde bir <strong>score</strong> değişkeni oluştur (<a href="variables.html">nasıl yapılır</a>).</li><li><strong>Metin</strong>: bir <strong>Metin</strong> nesnesi koy ve içine <code>Score: {score}</code> yaz. Oyun sırasında <code>{score}</code> sayıya dönüşür. Bunun için düğüm gerekmez!</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Değişkene ekle</strong>: seç: <strong>score</strong>, <strong>Ne kadar fazla</strong> = 1.</li></ul></div>
+<p class="tip">💡 Bu, bütün değişkenlerinle çalışır, örneğin <code>Lives: {lives}</code>.</p>
+<h2 id="ramasser">Altın toplamak</h2>
+<p><strong>player</strong> bir altına dokununca altın kaybolur ve skor 1 artar. Bu 3 düğüm bütün altınlar için yeterlidir.</p>
+<figure class="capture"><img src="../img/bases/tr/ramasser.png" alt="Bir etikete değince → Yok et → Değişkene ekle" loading="lazy"><figcaption>Bir etikete değince → Yok et → Değişkene ekle</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: her altının ayarlarında <strong>Etiket</strong> kutusuna <strong>coin</strong> yaz. Bu, birkaç nesnenin ortak etiketidir.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>coin</strong>.</li><li><strong>Yok et</strong>: seç: <strong>İlgili nesne</strong>. Bu, az önce dokunulan altındır.</li><li><strong>Değişkene ekle</strong>: seç: <strong>score</strong>, <strong>Ne kadar fazla</strong> = 1.</li></ul></div>
+<p class="tip">💡 Ses eklemek için sona <strong>Ses çal</strong> düğümünü bağla.</p>
+<h2 id="score-10">Skor 10 olunca bir şey yapmak</h2>
+<p><strong>score</strong> 10 olur olmaz bir mesaj görünür.</p>
+<figure class="capture"><img src="../img/bases/tr/score_10.png" alt="Değişken değişti → Değişken ise → Kısa mesaj" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Kısa mesaj</figcaption></figure>
+<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>score</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>score</strong>, <strong>eşittir</strong>, 10.</li><li><strong>Kısa mesaj</strong>: <strong>Metin</strong> = <strong>Kazandın!</strong></li></ul></div>
+<p class="tip">💡 Skor 9'dan 12'ye atlayabiliyorsa <strong>eşittir</strong> yerine <strong>en az</strong> seç. Son düğümü <strong>evet</strong> çıkışına bağla.</p>
+<h2 id="record">En iyi skoru saklamak</h2>
+<p>Skor rekoru geçince rekor onun değerini alır.</p>
+<figure class="capture"><img src="../img/bases/tr/record.png" alt="Değişken değişti → Değişken ise → Değişkeni ayarla · Değişken değeri" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Değişkeni ayarla · Değişken değeri</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: 0'dan başlayan iki değişken oluştur: <strong>score</strong> ve <strong>record</strong>.</li><li><strong>Değişken değişti</strong>: seç: <strong>score</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>record</strong>, <strong>küçüktür</strong>.</li><li><strong>Değişkeni ayarla</strong>: seç: <strong>record</strong>.</li><li><strong>Değişken değeri</strong>: seç: <strong>score</strong>. Yeşil baklavasını, resimdeki gibi iki kutuya da bağla.</li></ul></div>
+<p class="tip">💡 Rekoru bir dahaki sefere de bulmak için <a href="#garder-partie">Oyun kapanınca skoru saklamak</a> kartını iki değişiklikle kullan: <strong>score</strong> yerine <strong>record</strong> seç ve skor yeniden 0'dan başlasın diye <strong>Kayıtlı oyunu yükle</strong> düğümünden sonra <strong>Değişkeni ayarla</strong> (<strong>score</strong>, 0) düğümünü bağla.</p>
+<h2 id="garder-partie">Oyun kapanınca skoru saklamak</h2>
+<p>Skor her değiştiğinde saklanır ve oyun yeniden açılınca geri gelir.</p>
+<figure class="capture"><img src="../img/bases/tr/garder_partie.png" alt="Değişken değişti → Oyunu kaydet · Başlangıçta → Kayıtlı oyunu yükle" loading="lazy"><figcaption>Değişken değişti → Oyunu kaydet · Başlangıçta → Kayıtlı oyunu yükle</figcaption></figure>
+<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>score</strong>.</li></ul></div>
+<p class="tip">💡 Yalnızca skor değil, oyunun bütün değişkenleri saklanır. Sıfırdan başlamak için: <strong>Kayıtlı oyunu sil</strong>.</p>
+<h2 id="perdre-vie">Can kaybetmek</h2>
+<p><strong>player</strong> bir düşmana dokununca bir can kaybeder.</p>
+<figure class="capture"><img src="../img/bases/tr/perdre_vie.png" alt="Bir etikete değince → Değişkene ekle" loading="lazy"><figcaption>Bir etikete değince → Değişkene ekle</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: 3'ten başlayan bir <strong>lives</strong> değişkeni oluştur ve her düşmanın <strong>Etiket</strong> kutusuna <strong>enemy</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>enemy</strong>.</li><li><strong>Değişkene ekle</strong>: seç: <strong>lives</strong>, <strong>Ne kadar fazla</strong> = -1.</li></ul></div>
+<p class="tip">💡 Can kazanmak için -1 yerine 1 yaz.</p>
+<h2 id="recommencer">Can kalmayınca yeniden başlamak</h2>
+<p><strong>lives</strong> 0 olur olmaz oyun, bütün canlarla en baştan başlar.</p>
+<figure class="capture"><img src="../img/bases/tr/recommencer.png" alt="Değişken değişti → Değişken ise → Oyunu yeniden başlat" loading="lazy"><figcaption>Değişken değişti → Değişken ise → Oyunu yeniden başlat</figcaption></figure>
+<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>lives</strong>.</li><li><strong>Değişken ise</strong>: seç: <strong>lives</strong>, <strong>en çok</strong>, 0.</li></ul></div>
+<p class="tip">💡 Son düğümü <strong>evet</strong> çıkışına bağla. Bu kart “Can kaybetmek” kartıyla birlikte kullanılır.</p>
+<p class="theme-titre">📦 Nesneleri değiştirme</p>
+<h2 id="cacher-montrer">Bir nesneyi gizlemek ve göstermek</h2>
+<p><strong>btn1</strong> <strong>player</strong> nesnesini gizler, <strong>btn2</strong> geri getirir.</p>
+<figure class="capture"><img src="../img/bases/tr/cacher_montrer.png" alt="Nesneye dokununca → Gizle · Nesneye dokununca → Göster" loading="lazy"><figcaption>Nesneye dokununca → Gizle · Nesneye dokununca → Göster</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Gizle</strong>: seç: <strong>player</strong>.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn2</strong>.</li><li><strong>Göster</strong>: seç: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 <strong>Yok et</strong> ile nesne tamamen yok olur. <strong>Gizle</strong> ile geri gelebilir.</p>
 <h2 id="toucher-detruire">Dokununca kaybolan nesne</h2>
 <p>Balona dokunursun: balon kaybolur ve 1 puan kazanırsın.</p>
 <figure class="capture"><img src="../img/bases/tr/toucher_detruire.png" alt="Nesneye dokununca → Yok et → Değişkene ekle" loading="lazy"><figcaption>Nesneye dokununca → Yok et → Değişkene ekle</figcaption></figure>
@@ -218,16 +260,42 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/tr/cle_porte.png" alt="Birbirine değince → Yok et → Yok et" loading="lazy"><figcaption>Birbirine değince → Yok et → Yok et</figcaption></figure>
 <div class="method"><ul><li><strong>Önce</strong>: kapının davranışı <strong>Katı (hareket etmez)</strong> olmalı: yolu kapatır.</li><li><strong>Birbirine değince</strong>: seç: <strong>player</strong>, <strong>key</strong>.</li><li><strong>Yok et</strong>: seç: <strong>key</strong>.</li><li><strong>Yok et</strong>: seç: <strong>door</strong>.</li></ul></div>
 <p class="tip">💡 Kapı sesi için sona <strong>Ses çal</strong> düğümünü bağla.</p>
-<h2 id="tomber">Düşünce başlangıca dönmek</h2>
-<p><strong>player</strong> bir çukura düşerse başta bulunduğu yere döner.</p>
-<figure class="capture"><img src="../img/bases/tr/tomber.png" alt="Boşluğa düşer → Başa döndür" loading="lazy"><figcaption>Boşluğa düşer → Başa döndür</figcaption></figure>
-<div class="method"><ul><li><strong>Boşluğa düşer</strong>: seç: <strong>player</strong>.</li><li><strong>Başa döndür</strong>: seç: <strong>player</strong>.</li></ul></div>
-<p class="tip">💡 Bir can da kaybetsin istersen sona <strong>Değişkene ekle</strong> düğümünü bağla, <strong>lives</strong> ve -1 ile.</p>
+<h2 id="changer-image">Bir nesnenin resmini değiştirmek</h2>
+<p><strong>btn1</strong> düğmesine dokununca <strong>player</strong> başka bir resim alır.</p>
+<figure class="capture"><img src="../img/bases/tr/changer_image.png" alt="Nesneye dokununca → Resmi değiştir" loading="lazy"><figcaption>Nesneye dokununca → Resmi değiştir</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: <strong>player</strong> bir resim olmalı ve ikinci resim, <strong>happy</strong>, projenin <strong>Assets</strong> bölümünde bulunmalı.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Resmi değiştir</strong>: seç: <strong>player</strong>, <strong>Resmin adı</strong> = <strong>happy</strong>.</li></ul></div>
+<p class="tip">💡 Resmin adını <strong>Assets</strong> bölümündekiyle tam aynı yaz.</p>
+<h2 id="grandir">Bir nesneyi büyütmek</h2>
+<p><strong>btn1</strong> düğmesine dokununca <strong>player</strong> yarım saniyede iki kat büyür.</p>
+<figure class="capture"><img src="../img/bases/tr/grandir.png" alt="Nesneye dokununca → Yumuşakça büyü" loading="lazy"><figcaption>Nesneye dokununca → Yumuşakça büyü</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Yumuşakça büyü</strong>: seç: <strong>player</strong>, <strong>Boyut</strong> = 2, <strong>Saniye</strong> = 0.5.</li></ul></div>
+<p class="tip">💡 Normal boyuta dönmek için: 1. Küçültmek için: 0.5.</p>
+<p class="theme-titre">🎬 Sahneler ve oyunun akışı</p>
+<h2 id="changer-scene">Sahne değiştirmek</h2>
+<p><strong>btn1</strong> düğmesine dokununca başka bir sahne açılır.</p>
+<figure class="capture"><img src="../img/bases/tr/changer_scene.png" alt="Nesneye dokununca → Sahneye git" loading="lazy"><figcaption>Nesneye dokununca → Sahneye git</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: ikinci sahneyi oluştur.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Sahneye git</strong>: seç: <strong>Level 2</strong>.</li></ul></div>
+<p class="tip">💡 Daha yumuşak bir geçiş için <strong>Solarak sahneye git</strong> düğümünü kullan.</p>
 <h2 id="camera-suit">Kamera oyuncuyu takip eder</h2>
 <p>Görüntü <strong>player</strong> ile birlikte hareket eder: bölümün ekrandan çok daha büyük olabilir.</p>
 <figure class="capture"><img src="../img/bases/tr/camera_suit.png" alt="Başlangıçta → Kamera izler" loading="lazy"><figcaption>Başlangıçta → Kamera izler</figcaption></figure>
 <div class="method"><ul><li><strong>Kamera izler</strong>: seç: <strong>player</strong>.</li></ul></div>
 <p class="tip">💡 Sahneye dekor koy. Boş bir arka planda kameranın hareket ettiği görülmez.</p>
+<h2 id="dialogue">Bir karakteri konuşturmak</h2>
+<p><strong>player</strong> <strong>friend</strong> nesnesine dokununca ekranın altında bir cümle belirir.</p>
+<figure class="capture"><img src="../img/bases/tr/dialogue.png" alt="Birbirine değince → Söyle" loading="lazy"><figcaption>Birbirine değince → Söyle</figcaption></figure>
+<div class="method"><ul><li><strong>Birbirine değince</strong>: seç: <strong>player</strong>, <strong>friend</strong>.</li><li><strong>Söyle</strong>: <strong>Kim konuşuyor</strong> = <strong>friend</strong>, <strong>Metin</strong> = <strong>Merhaba!</strong></li></ul></div>
+<p class="tip">💡 Kapatmak için cümleye dokunulur. Oyun arkada devam eder: durdurmak için <a href="#pause">Oyunu duraklatmak</a> kartını da kullan.</p>
+<h2 id="pause">Oyunu duraklatmak</h2>
+<p><strong>btn1</strong> her şeyi durdurur, <strong>btn2</strong> oyunu devam ettirir.</p>
+<figure class="capture"><img src="../img/bases/tr/pause.png" alt="Nesneye dokununca → Oyunu duraklat · Nesneye dokununca → Oyunu duraklat" loading="lazy"><figcaption>Nesneye dokununca → Oyunu duraklat · Nesneye dokununca → Oyunu duraklat</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Oyunu duraklat</strong>: seç: <strong>Duraklat</strong>.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn2</strong>.</li><li><strong>Oyunu duraklat</strong>: seç: <strong>Sürdür</strong>.</li></ul></div>
+<p class="tip">💡 Düğmeler duraklatma sırasında da çalışır: oyuna böyle devam edilir.</p>
+<h2 id="attendre">Bekleyip sonra bir şey yapmak</h2>
+<p><strong>btn1</strong> düğmesine dokunduktan 2 saniye sonra <strong>player</strong> kaybolur.</p>
+<figure class="capture"><img src="../img/bases/tr/attendre.png" alt="Nesneye dokununca → Bekle → Gizle" loading="lazy"><figcaption>Nesneye dokununca → Bekle → Gizle</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Bekle</strong>: 2 s.</li><li><strong>Gizle</strong>: seç: <strong>player</strong>.</li></ul></div>
+<p class="tip">💡 Beklerken oyunun geri kalanı devam eder.</p>
 <h2 id="temps">Geri sayım</h2>
 <p>Süre her saniye 1 azalır ve 0'da durur.</p>
 <figure class="capture"><img src="../img/bases/tr/temps.png" alt="Her → Değişken ise → Değişkene ekle" loading="lazy"><figcaption>Her → Değişken ise → Değişkene ekle</figcaption></figure>
@@ -238,16 +306,27 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/tr/hasard.png" alt="Nesneye dokununca → Rastgele çek" loading="lazy"><figcaption>Nesneye dokununca → Rastgele çek</figcaption></figure>
 <div class="method"><ul><li><strong>Önce</strong>: bir <strong>number</strong> değişkeni oluştur ve içine <code>{number}</code> yazdığın bir <strong>Metin</strong> nesnesi koy.</li><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Rastgele çek</strong>: seç: <strong>number</strong>, <strong>Başlangıç</strong> = 1, <strong>Bitiş</strong> = 6.</li></ul></div>
 <p class="tip">💡 İkide bir şans için 1 ile 2 arasında bir sayı çek.</p>
+<p class="theme-titre">🔊 Sesler ve efektler</p>
+<h2 id="jouer-son">Ses çalmak</h2>
+<p><strong>btn1</strong> düğmesine her dokunuşta bir ses duyulur.</p>
+<figure class="capture"><img src="../img/bases/tr/jouer_son.png" alt="Nesneye dokununca → Ses çal" loading="lazy"><figcaption>Nesneye dokununca → Ses çal</figcaption></figure>
+<div class="method"><ul><li><strong>Nesneye dokununca</strong>: seç: <strong>btn1</strong>.</li><li><strong>Ses çal</strong>: seç: <strong>Para</strong>.</li></ul></div>
+<p class="tip">💡 Projene eklediğin sesler de aynı listededir.</p>
 <h2 id="musique">Müzik koymak</h2>
 <p>Müzik oyunla birlikte başlar ve sürekli tekrar eder.</p>
 <figure class="capture"><img src="../img/bases/tr/musique.png" alt="Başlangıçta → Müzik çal" loading="lazy"><figcaption>Başlangıçta → Müzik çal</figcaption></figure>
 <div class="method"><ul><li><strong>Önce</strong>: projenin <strong>Assets</strong> bölümüne bir müzik ekle ya da <a href="musique.html">Müzik aracıyla</a> kendin yap.</li><li><strong>Müzik çal</strong>: seç: <strong>game</strong>.</li></ul></div>
 <p class="tip">💡 Sahne değişince müzik devam eder. Durdurmak için: <strong>Müziği durdur</strong>.</p>
-<h2 id="garder-partie">Oyun kapanınca skoru saklamak</h2>
-<p>Skor her değiştiğinde saklanır ve oyun yeniden açılınca geri gelir.</p>
-<figure class="capture"><img src="../img/bases/tr/garder_partie.png" alt="Değişken değişti → Oyunu kaydet · Başlangıçta → Kayıtlı oyunu yükle" loading="lazy"><figcaption>Değişken değişti → Oyunu kaydet · Başlangıçta → Kayıtlı oyunu yükle</figcaption></figure>
-<div class="method"><ul><li><strong>Değişken değişti</strong>: seç: <strong>score</strong>.</li></ul></div>
-<p class="tip">💡 Yalnızca skor değil, oyunun bütün değişkenleri saklanır. Sıfırdan başlamak için: <strong>Kayıtlı oyunu sil</strong>.</p>
+<h2 id="trembler">Ekranı titretmek</h2>
+<p><strong>player</strong> bir düşmana dokununca ekran titrer ve bir darbe sesi duyulur.</p>
+<figure class="capture"><img src="../img/bases/tr/trembler.png" alt="Bir etikete değince → Sarsıntı → Ses çal" loading="lazy"><figcaption>Bir etikete değince → Sarsıntı → Ses çal</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: her düşmanın <strong>Etiket</strong> kutusuna <strong>enemy</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>enemy</strong>.</li><li><strong>Sarsıntı</strong>: 0.4 s.</li><li><strong>Ses çal</strong>: seç: <strong>Vuruş</strong>.</li></ul></div>
+<p class="tip">💡 Titreme kısa olsun: yarım saniyeden azı yeter.</p>
+<h2 id="etoiles">Toplayınca çıkan yıldızlar</h2>
+<p>Altın küçük bir yıldız yağmuru içinde kaybolur.</p>
+<figure class="capture"><img src="../img/bases/tr/etoiles.png" alt="Bir etikete değince → Parçacık patlaması → Yok et" loading="lazy"><figcaption>Bir etikete değince → Parçacık patlaması → Yok et</figcaption></figure>
+<div class="method"><ul><li><strong>Önce</strong>: her altının <strong>Etiket</strong> kutusuna <strong>coin</strong> yaz.</li><li><strong>Bir etikete değince</strong>: seç: <strong>player</strong>, <strong>Etiket</strong> = <strong>coin</strong>.</li><li><strong>Parçacık patlaması</strong>: seç: <strong>İlgili nesne</strong>, <strong>Yıldızlar</strong>.</li><li><strong>Yok et</strong>: seç: <strong>İlgili nesne</strong>. Bu, az önce dokunulan altındır.</li></ul></div>
+<p class="tip">💡 <strong>Yok et</strong> düğümünü en sona koy. Puan için ardından <strong>Değişkene ekle</strong> düğümünü bağla.</p>
 <p class="tip">🚀 <strong>YopD düzenli olarak gelişiyor!</strong> Bu yardımın biraz önünde olabilir: belki bir düğmenin yeri değişmiştir ya da bir yenilik henüz anlatılmamıştır. Denemek mi istiyorsun, bir sorun ya da fikrin mi var? Bize <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> üzerinden uğra, seve seve yanıtlarız.</p>
 </main>
 <footer>YopD · Düğümlerle temel bilgiler</footer>

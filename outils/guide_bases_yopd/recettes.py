@@ -18,6 +18,9 @@ TAP = 'gestes=0.5:0.75;0.5:0.75;0.5:0.75'
 BRAVO = {'fr': 'Gagné !', 'en': 'You win!', 'es': '¡Ganaste!', 'de': 'Gewonnen!', 'it': 'Hai vinto!', 'pt': 'Você venceu!', 'ru': 'Победа!',
          'id': 'Kamu menang!', 'tr': 'Kazandın!', 'zh': '你赢了！', 'ja': 'クリア！', 'ar': 'لقد فزت!', 'fa': 'بردی!'}
 
+BONJOUR = {'fr': 'Bonjour !', 'en': 'Hello!', 'es': '¡Hola!', 'de': 'Hallo!', 'it': 'Ciao!', 'pt': 'Olá!', 'ru': 'Привет!',
+           'id': 'Halo!', 'tr': 'Merhaba!', 'zh': '你好！', 'ja': 'こんにちは！', 'ar': 'مرحبًا!', 'fa': 'سلام!'}
+
 
 def obj(nom, modele, x, y, **a):
     o = dict(nom=nom, modele=modele, x=float(x), y=float(y), z=0.0, angle=0.0, taille=1.0, comportement=0)
@@ -30,6 +33,7 @@ def recettes(langue='fr'):
     fr = langue == 'fr'
     piece, vies, ennemi = ('piece', 'vies', 'ennemi') if fr else ('coin', 'lives', 'enemy')
     ballon, cle, porte, temps, nombre = ('ballon', 'cle', 'porte', 'temps', 'nombre') if fr else ('balloon', 'key', 'door', 'time', 'number')
+    ami, content, plateau, roue = ('ami', 'content', 'plateforme', 'roue') if fr else ('friend', 'happy', 'platform', 'wheel')
     balle = obj('balle' if fr else 'bullet', 'forme_rond', -20, 1, teinte='#FFFFFF', taille=0.4)
     btn = obj('btn1', 'ui_bouton', 0, -3, texte='btn1', taille=1.5)
     btn2 = obj('btn2', 'ui_bouton', 5, -3, texte='btn2', taille=1.5)
@@ -86,12 +90,39 @@ def recettes(langue='fr'):
         'musique': ([btn], [N(1, 'Au démarrage', 2), N(2, 'Jouer une musique', texte='perso:Musiques/%s.wav' % ('jeu' if fr else 'game'))], {}, ['gestes=0'], [], {}),
         'garder_partie': ([btn, texte], [N(1, 'Variable changée', 2, variable='score'), N(2, 'Garder la partie'), N(3, 'Au démarrage', 4, x=20, y=170), N(4, 'Reprendre la partie', x=250, y=170)],
                           {'score': 0}, ['gestes=0;0.5:0.75;0.5:0.75'], [], {'score': (42, 44)}),
+        # essai : pendant la pause, player n'avance plus ; btn2 le fait repartir (photo pendant la pause)
+        'pause': ([btn, btn2, player], [clic(1, 2), N(2, 'Pause du jeu', choix=0), N(3, 'Au clic sur un objet', 4, objet=1, x=20, y=170), N(4, 'Pause du jeu', choix=1, x=250, y=170)],
+                  {}, ['gestes=0.5:0.75;0;0;0.81:0.75;0;0', 'photo1=2.0'], [], {}),
+        'dialogue': ([marche, rond(ami, 0, '#4CC38A', '')], [N(1, 'Quand se touchent', 2, objet=0, objet2=1), N(2, 'Dire', texte=ami, texte2=BONJOUR[langue])],
+                     {}, ['manche=1,0', 'gestes=0;0;0;0', 'photo1=0.85'], [], {}),  # le robot ferme la phrase au bout de 0,25 s
+        'changer_image': ([btn, dict(player, modele='perso:Images/hero.png', teinte='#FFFFFF')], [clic(1, 2), N(2, "Changer l'image", objet=1, texte=content)], {}, ['gestes=0;0.5:0.75', 'photo1=2.5'], [], {}),
+        'grandir': ([btn, player], [clic(1, 2), N(2, 'Grandir en douceur', objet=1, texte='2', texte2='0.5')], {}, ['gestes=0;0.5:0.75', 'photo1=3'], [], {}),
+        'suivre_doigt': ([player], [N(1, 'Au démarrage', 2), N(2, 'Suivre le doigt', objet=0, valeur=10.0)], {}, ['gestes=0.8:0.3;0.8:0.3;0.8:0.3', 'photo1=2.5'],
+                         [(4, 'x', '=player.x')], {'x': (-3, 8)}),
+        'aller_retour': ([obj(plateau, 'forme_carre', 0, 0, teinte='#8A5A2B')], [N(1, 'Au démarrage', 2), N(2, 'Aller-retour', objet=0, valeur=3.0)], {}, ['gestes=0'],
+                         [(t, 'x%d' % t, '=%s.x' % plateau) for t in (1, 2, 3, 4)], {}),
+        'record': ([btn, obj('texte record', 'texte', 0, 4, texte='Record : {record}')],
+                   [N(1, 'Variable changée', 2, variable='score'), N(2, 'Si variable', 3, variable='record', choix=3, texte='0', lien1=4),
+                    N(3, 'Modifier variable', variable='record', texte='0', lien1=4), N(4, 'Valeur de variable', variable='score', x=20, y=230)],
+                   {'score': 0, 'record': 2}, [TAP], [], {'record': (3, 3)}),
+        'tourner': ([rond(roue, 0, '#FFC83D', '')], [N(1, 'Au démarrage', 2), N(2, 'Tourner', objet=0, valeur=90.0)], {}, ['gestes=0'],
+                    [(1, 'a', '=%s.angle' % roue), (2, 'b', '=%s.angle' % roue)], {}),
+        'trembler': ([marche, rond(ennemi, 0, '#E5484D', ennemi)], [N(1, 'Quand touche un tag', 2, objet=0, texte=ennemi), N(2, 'Tremblement', 3, valeur=0.4), N(3, 'Jouer un son', choix=3)],
+                     {}, ['manche=1,0'], [], {}),
+        'etoiles': ([marche, rond(piece, 0, '#FFC83D', piece)], [N(1, 'Quand touche un tag', 2, objet=0, texte=piece), N(2, 'Salve de particules', 3, objet=-1, choix=4), N(3, 'Détruire', objet=-1)],
+                    {}, ['manche=1,0', 'photo1=1.3'], [], {}),
+        'glisser': ([btn, player], [clic(1, 2), N(2, 'Glisser vers un point', objet=1, choix=2, texte='4', texte2='1')], {}, ['gestes=0;0.5:0.75;0;0'],
+                    [(4, 'x', '=player.x')], {'x': (4, 4)}),
+        'toucher_ecran': ([dict(player, comportement=2, x=-4.0, y=-0.5), obj('sol', 'forme_carre', -4, -1.5, comportement=1, echelle=[4.0, 1.0, 1.0], chaine=False)],
+                          [N(1, "Au toucher de l'écran", 2), N(2, 'Sauter', objet=0, valeur=2.0)], {}, ['gestes=0;0;0.7:0.3'],
+                          [(1.5, 'bas', '=player.y'), (2.3, 'haut', '=player.y')], {'bas': (-1, 0), 'haut': (0.5, 2)}),
         'attendre': ([btn, player], [clic(1, 2), N(2, 'Attendre', 3, valeur=2.0), N(3, 'Cacher', objet=1)], {}, ['gestes=0.5:0.75', 'photo1=1.8'], [], {}),
     }
 
 
-# La fiche « musique » : un vrai son dans les Assets du projet, pour que le nœud montre un nom de fichier
-MUSIQUE = {'Musiques/%s.wav' % n: robot.son_wav(30, 330) for n in ('jeu', 'game')}
+# Les fiches « musique » et « changer d'image » : de vrais fichiers dans les Assets du projet, pour que le nœud montre un nom de fichier
+FICHIERS = {'musique': {'Musiques/%s.wav' % n: robot.son_wav(30, 330) for n in ('jeu', 'game')},
+            'changer_image': {'Images/hero.png': robot.png_soleil(), 'Images/content.png': robot.png_soleil(160), 'Images/happy.png': robot.png_soleil(160)}}
 
 
 def projet(langue, objets, noeuds, variables, lectures=(), arrivee=False, moins_une=None):
@@ -120,13 +151,21 @@ def essai(nom, ecran):
         d = json.loads(p)
         d['scenes'][0]['noeuds'] += [N(80, 'Au clic sur un objet', 81, objet=0), N(81, 'Ajouter à variable', variable='score', texte='1')]
         p = json.dumps(d, ensure_ascii=False)
+    if nom == 'pause':
+        d = json.loads(p)
+        d['scenes'][0]['noeuds'] += [N(80, 'Au démarrage', 81), N(81, 'Tourner', objet=2, valeur=90.0)]
+        p = json.dumps(d, ensure_ascii=False)
+    if nom == 'record':
+        d = json.loads(p)
+        d['scenes'][0]['noeuds'] += [N(80, 'Au clic sur un objet', 81, objet=0), N(81, 'Ajouter à variable', variable='score', texte='1')]
+        p = json.dumps(d, ensure_ascii=False)
     if nom in ('garder_partie', 'toucher_ennemi'):  # le nœud qui manque à l'image pour l'essayer : le score monte ; la balle part
         d = json.loads(p)
         d['scenes'][0]['noeuds'] += [N(80, 'Au clic sur un objet', 81, objet=0 if nom == 'garder_partie' else 3),
                                      N(81, 'Ajouter à variable', variable='score', texte='1') if nom == 'garder_partie' else N(81, 'Tirer', objet=2, objet2=0, valeur=8.0)]
         p = json.dumps(d, ensure_ascii=False)
     def ecrire(b):
-        robot.ecrire(b, p, MUSIQUE if nom == 'musique' else None)
+        robot.ecrire(b, p, FICHIERS.get(nom))
         if nom == 'garder_partie':  # une partie gardée la fois d'avant : 42 points
             for dossier in ('projets/controle', 'projets'):
                 os.makedirs(os.path.join(b, dossier), exist_ok=True)
@@ -143,7 +182,7 @@ def photo(langue, nom, ecran):
     objets, noeuds, variables, _, _, _ = recettes(langue)[nom]
     p = projet(langue, objets, [dict(n, x=n['x'] + 260, y=n['y'] + 50) for n in noeuds], variables)
     cas = 'photo_%s_%s' % (langue, nom)
-    r = robot.lancer(BIN, SORTIE, cas, ['photo_noeuds', 'photos', 'fenetre=1600x900', 'gestes=0', 'langue=' + langue], lambda b: robot.ecrire(b, p, MUSIQUE if nom == 'musique' else None), ecran=ecran)
+    r = robot.lancer(BIN, SORTIE, cas, ['photo_noeuds', 'photos', 'fenetre=1600x900', 'gestes=0', 'langue=' + langue], lambda b: robot.ecrire(b, p, FICHIERS.get(nom)), ecran=ecran)
     im = Image.open(os.path.join(SORTIE, 'cas', cas, 'noeuds.png')).convert('RGB').crop((0, 64, 1600, 900))
     fond, px = im.getpixel((1580, 820)), im.load()
     plein = [(x, y) for x in range(200, 1600, 2) for y in range(0, 836, 2) if sum(abs(a - b) for a, b in zip(px[x, y], fond)) > 40]

@@ -6,33 +6,6 @@ DESCRIPTION = "Kartu mini untuk pemula di YopD: menggerakkan objek, melompat, sk
 DEPUIS = "Nama **btn1**, **player**, **coin**… hanyalah contoh: pakai nama objekmu sendiri."
 PIED = "YopD · Dasar-dasar dengan node"
 BLOCS = [
- ('ul', [
-  "[Menggerakkan objek dengan tombol](#deplacer-bouton)",
-  "[Bergerak selama tombol ditekan](#tenir)",
-  "[Melompat dengan tombol](#sauter)",
-  "[Menampilkan skor](#afficher-score)",
-  "[Mengambil koin](#ramasser)",
-  "[Kehilangan nyawa](#perdre-vie)",
-  "[Mulai lagi saat nyawa habis](#recommencer)",
-  "[Melakukan sesuatu saat skor 10](#score-10)",
-  "[Ganti adegan](#changer-scene)",
-  "[Menyembunyikan dan menampilkan objek](#cacher-montrer)",
-  "[Memutar suara](#jouer-son)",
-  "[Menunggu, lalu bertindak](#attendre)",
-  "[Menembakkan peluru](#tirer)",
-  "[Menghancurkan musuh dengan peluru](#toucher-ennemi)",
-  "[Musuh yang mengejar pemain](#poursuivre)",
-  "[Memunculkan musuh](#apparaitre)",
-  "[Menyentuh objek agar hilang](#toucher-detruire)",
-  "[Kunci yang membuka pintu](#cle-porte)",
-  "[Kembali ke awal saat jatuh](#tomber)",
-  "[Kamera mengikuti pemain](#camera-suit)",
-  "[Hitung mundur](#temps)",
-  "[Angka acak](#hasard)",
-  "[Memasang musik](#musique)",
-  "[Menyimpan skor saat permainan ditutup](#garder-partie)",
- ]),
-
  ('h2', "Menggerakkan objek dengan tombol", 'deplacer-bouton'),
  ('p', "Setiap ketukan pada **btn1** membuat **player** maju satu meter ke kanan."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -268,4 +241,119 @@ BLOCS = [
   "**{N:Variable changée}**: pilih **score**.",
  ]),
  ('tip', "Semua variabel permainan disimpan, bukan hanya skor. Untuk mulai dari nol: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "Menjeda permainan", 'pause'),
+ ('p', "**btn1** menghentikan semuanya, **btn2** melanjutkan permainan."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Pause du jeu}**: pilih **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: pilih **btn2**.",
+  "**{N:Pause du jeu}**: pilih **{N:Reprendre}**.",
+ ]),
+ ('tip', "Tombol tetap berfungsi selama jeda: begitulah cara melanjutkannya."),
+
+ ('h2', "Membuat karakter berbicara", 'dialogue'),
+ ('p', "Saat **player** menyentuh **friend**, sebuah kalimat muncul di bawah layar."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: pilih **player**, **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**, **{N:Le texte}** = **Halo!**",
+ ]),
+ ('tip', "Sentuh kalimatnya untuk menutupnya. Permainan tetap berjalan di belakangnya: untuk menghentikannya, pakai juga kartu [Menjeda permainan](#pause)."),
+
+ ('h2', "Mengganti gambar objek", 'changer-image'),
+ ('p', "Sentuhan pada **btn1** memberi **player** gambar lain."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**Sebelumnya**: **player** adalah gambar, dan gambar kedua, **happy**, ada di **{N:Assets}** proyekmu.",
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Changer l'image}**: pilih **player**, **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "Tulis nama gambar persis seperti di **{N:Assets}**."),
+
+ ('h2', "Memperbesar objek", 'grandir'),
+ ('p', "Sentuhan pada **btn1** membuat **player** dua kali lebih besar dalam setengah detik."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Grandir en douceur}**: pilih **player**, **{N:Taille}** = 2, **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "Untuk kembali ke ukuran normal: 1. Untuk mengecilkan: 0.5."),
+
+ ('h2', "Objek yang mengikuti jari", 'suivre-doigt'),
+ ('p', "Selama jari ada di layar, **player** bergerak ke arahnya."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: pilih **player**, 10 m/s.",
+ ]),
+ ('tip', "Saat jari diangkat, ia berhenti. Agar tidak mengikuti lagi sama sekali, isi 0 m/s."),
+
+ ('h2', "Platform yang bolak-balik", 'aller-retour'),
+ ('p', "Sejak permainan dimulai, platform maju 3 m, kembali, lalu mengulang."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: pilih **platform**, 3 m.",
+ ]),
+ ('tip', "Ini juga cocok untuk musuh yang berpatroli. Untuk membawa pemain, lebih baik pakai [perilaku](guide:comportement) **{N:Plateforme mobile}**: tanpa node."),
+
+ ('h2', "Menyimpan skor terbaik", 'record'),
+ ('p', "Saat skor melewati rekor, rekor mengambil nilainya."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Sebelumnya**: buat dua variabel, **score** dan **record**, yang mulai dari 0.",
+  "**{N:Variable changée}**: pilih **score**.",
+  "**{N:Si variable}**: pilih **record**, **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: pilih **record**.",
+  "**{N:Valeur de variable}**: pilih **score**. Sambungkan belah ketupat hijaunya ke kedua kotak, seperti pada gambar.",
+ ]),
+ ('tip', "Agar rekor kembali lain kali, pakai juga kartu [Menyimpan skor saat permainan ditutup](#garder-partie) dengan dua perubahan: pilih **record**, bukan **score**, dan sambungkan **{N:Modifier variable}** (**score**, 0) setelah **{N:Reprendre la partie}**, agar skor mulai lagi dari 0."),
+
+ ('h2', "Memutar objek", 'tourner'),
+ ('p', "Sejak permainan dimulai, roda berputar tanpa henti."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: pilih **wheel**, 90 °/s.",
+ ]),
+ ('tip', "90 °/s berarti satu putaran dalam 4 detik. Dengan -90, roda berputar ke arah sebaliknya."),
+
+ ('h2', "Menggetarkan layar", 'trembler'),
+ ('p', "Saat **player** menyentuh musuh, layar bergetar dan terdengar suara pukulan."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**Sebelumnya**: tulis **enemy** di kotak **{N:Tag}** setiap musuh.",
+  "**{N:Quand touche un tag}**: pilih **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: 0.4 s.",
+  "**{N:Jouer un son}**: pilih **{N:Coup}**.",
+ ]),
+ ('tip', "Buat getarannya singkat: kurang dari setengah detik sudah cukup."),
+
+ ('h2', "Bintang saat mengambil benda", 'etoiles'),
+ ('p', "Koin hilang dalam hujan bintang kecil."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**Sebelumnya**: tulis **coin** di kotak **{N:Tag}** setiap koin.",
+  "**{N:Quand touche un tag}**: pilih **player**, **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: pilih **{N:L'objet concerné}**, **{N:Étoiles}**.",
+  "**{N:Détruire}**: pilih **{N:L'objet concerné}**. Itu koin yang baru saja disentuh.",
+ ]),
+ ('tip', "Taruh **{N:Détruire}** paling akhir. Untuk poin, sambungkan **{N:Ajouter à variable}** sesudahnya."),
+
+ ('h2', "Pergi ke tempat tertentu", 'glisser'),
+ ('p', "Sentuhan pada **btn1** membuat **player** meluncur ke sebuah titik dalam 1 detik."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: pilih **btn1**.",
+  "**{N:Glisser vers un point}**: pilih **player**, 1 s, **{N:X}** = 4, **{N:Y}** = 1.",
+ ]),
+ ('tip', "Titik X = 0, Y = 0 adalah tengah adegan. Untuk langsung ke sana, pakai **{N:Placer à}**."),
+
+ ('h2', "Melompat dengan menyentuh layar", 'toucher-ecran'),
+ ('p', "Sentuh layar di mana saja: **player** melompat."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**Sebelumnya**: perilaku **player** adalah **{N:Tombe (gravité)}**, perilaku lantai adalah **{N:Solide (ne bouge pas)}**.",
+  "**{N:Sauter}**: pilih **player**, 2 m.",
+ ]),
+ ('tip', "Praktis di ponsel: tidak perlu tombol."),
 ]

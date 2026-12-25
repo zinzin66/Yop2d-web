@@ -6,33 +6,6 @@ DESCRIPTION = "YopD'ye yeni başlayanlar için mini kartlar: nesne hareket ettir
 DEPUIS = "**btn1**, **player**, **coin**… adları örnektir: kendi nesnelerinin adlarını kullan."
 PIED = "YopD · Düğümlerle temel bilgiler"
 BLOCS = [
- ('ul', [
-  "[Bir nesneyi düğmeyle hareket ettirmek](#deplacer-bouton)",
-  "[Basılı tutarken ilerlemek](#tenir)",
-  "[Düğmeyle zıplamak](#sauter)",
-  "[Skoru göstermek](#afficher-score)",
-  "[Altın toplamak](#ramasser)",
-  "[Can kaybetmek](#perdre-vie)",
-  "[Can kalmayınca yeniden başlamak](#recommencer)",
-  "[Skor 10 olunca bir şey yapmak](#score-10)",
-  "[Sahne değiştirmek](#changer-scene)",
-  "[Bir nesneyi gizlemek ve göstermek](#cacher-montrer)",
-  "[Ses çalmak](#jouer-son)",
-  "[Bekleyip sonra bir şey yapmak](#attendre)",
-  "[Mermi atmak](#tirer)",
-  "[Mermiyle düşmanı yok etmek](#toucher-ennemi)",
-  "[Oyuncuyu kovalayan düşman](#poursuivre)",
-  "[Düşman çıkarmak](#apparaitre)",
-  "[Dokununca kaybolan nesne](#toucher-detruire)",
-  "[Kapı açan anahtar](#cle-porte)",
-  "[Düşünce başlangıca dönmek](#tomber)",
-  "[Kamera oyuncuyu takip eder](#camera-suit)",
-  "[Geri sayım](#temps)",
-  "[Rastgele sayı](#hasard)",
-  "[Müzik koymak](#musique)",
-  "[Oyun kapanınca skoru saklamak](#garder-partie)",
- ]),
-
  ('h2', "Bir nesneyi düğmeyle hareket ettirmek", 'deplacer-bouton'),
  ('p', "**btn1** düğmesine her dokunuşta **player** bir metre sağa gider."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -268,4 +241,119 @@ BLOCS = [
   "**{N:Variable changée}**: seç: **score**.",
  ]),
  ('tip', "Yalnızca skor değil, oyunun bütün değişkenleri saklanır. Sıfırdan başlamak için: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "Oyunu duraklatmak", 'pause'),
+ ('p', "**btn1** her şeyi durdurur, **btn2** oyunu devam ettirir."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Pause du jeu}**: seç: **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: seç: **btn2**.",
+  "**{N:Pause du jeu}**: seç: **{N:Reprendre}**.",
+ ]),
+ ('tip', "Düğmeler duraklatma sırasında da çalışır: oyuna böyle devam edilir."),
+
+ ('h2', "Bir karakteri konuşturmak", 'dialogue'),
+ ('p', "**player** **friend** nesnesine dokununca ekranın altında bir cümle belirir."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: seç: **player**, **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**, **{N:Le texte}** = **Merhaba!**",
+ ]),
+ ('tip', "Kapatmak için cümleye dokunulur. Oyun arkada devam eder: durdurmak için [Oyunu duraklatmak](#pause) kartını da kullan."),
+
+ ('h2', "Bir nesnenin resmini değiştirmek", 'changer-image'),
+ ('p', "**btn1** düğmesine dokununca **player** başka bir resim alır."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**Önce**: **player** bir resim olmalı ve ikinci resim, **happy**, projenin **{N:Assets}** bölümünde bulunmalı.",
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Changer l'image}**: seç: **player**, **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "Resmin adını **{N:Assets}** bölümündekiyle tam aynı yaz."),
+
+ ('h2', "Bir nesneyi büyütmek", 'grandir'),
+ ('p', "**btn1** düğmesine dokununca **player** yarım saniyede iki kat büyür."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Grandir en douceur}**: seç: **player**, **{N:Taille}** = 2, **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "Normal boyuta dönmek için: 1. Küçültmek için: 0.5."),
+
+ ('h2', "Parmağı takip eden nesne", 'suivre-doigt'),
+ ('p', "Parmak ekranda olduğu sürece **player** ona doğru gider."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: seç: **player**, 10 m/s.",
+ ]),
+ ('tip', "Parmak kalkınca durur. Artık hiç takip etmesin istersen 0 m/s yap."),
+
+ ('h2', "Gidip gelen platform", 'aller-retour'),
+ ('p', "Oyun başlar başlamaz platform 3 m ilerler, geri döner ve yeniden başlar."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: seç: **platform**, 3 m.",
+ ]),
+ ('tip', "Devriye gezen bir düşman için de işe yarar. Oyuncuyu taşımak için **{N:Plateforme mobile}** [davranışını](guide:comportement) kullan: düğüm gerekmez."),
+
+ ('h2', "En iyi skoru saklamak", 'record'),
+ ('p', "Skor rekoru geçince rekor onun değerini alır."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Önce**: 0'dan başlayan iki değişken oluştur: **score** ve **record**.",
+  "**{N:Variable changée}**: seç: **score**.",
+  "**{N:Si variable}**: seç: **record**, **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: seç: **record**.",
+  "**{N:Valeur de variable}**: seç: **score**. Yeşil baklavasını, resimdeki gibi iki kutuya da bağla.",
+ ]),
+ ('tip', "Rekoru bir dahaki sefere de bulmak için [Oyun kapanınca skoru saklamak](#garder-partie) kartını iki değişiklikle kullan: **score** yerine **record** seç ve skor yeniden 0'dan başlasın diye **{N:Reprendre la partie}** düğümünden sonra **{N:Modifier variable}** (**score**, 0) düğümünü bağla."),
+
+ ('h2', "Bir nesneyi döndürmek", 'tourner'),
+ ('p', "Oyun başlar başlamaz tekerlek durmadan döner."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: seç: **wheel**, 90 °/s.",
+ ]),
+ ('tip', "90 °/s, 4 saniyede bir tur demektir. -90 ile ters yöne döner."),
+
+ ('h2', "Ekranı titretmek", 'trembler'),
+ ('p', "**player** bir düşmana dokununca ekran titrer ve bir darbe sesi duyulur."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**Önce**: her düşmanın **{N:Tag}** kutusuna **enemy** yaz.",
+  "**{N:Quand touche un tag}**: seç: **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: 0.4 s.",
+  "**{N:Jouer un son}**: seç: **{N:Coup}**.",
+ ]),
+ ('tip', "Titreme kısa olsun: yarım saniyeden azı yeter."),
+
+ ('h2', "Toplayınca çıkan yıldızlar", 'etoiles'),
+ ('p', "Altın küçük bir yıldız yağmuru içinde kaybolur."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**Önce**: her altının **{N:Tag}** kutusuna **coin** yaz.",
+  "**{N:Quand touche un tag}**: seç: **player**, **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: seç: **{N:L'objet concerné}**, **{N:Étoiles}**.",
+  "**{N:Détruire}**: seç: **{N:L'objet concerné}**. Bu, az önce dokunulan altındır.",
+ ]),
+ ('tip', "**{N:Détruire}** düğümünü en sona koy. Puan için ardından **{N:Ajouter à variable}** düğümünü bağla."),
+
+ ('h2', "Belirli bir yere gitmek", 'glisser'),
+ ('p', "**btn1** düğmesine dokununca **player** 1 saniyede bir noktaya kayar."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: seç: **btn1**.",
+  "**{N:Glisser vers un point}**: seç: **player**, 1 s, **{N:X}** = 4, **{N:Y}** = 1.",
+ ]),
+ ('tip', "X = 0, Y = 0 noktası sahnenin ortasıdır. Oraya bir anda gitmek için **{N:Placer à}** düğümünü kullan."),
+
+ ('h2', "Ekrana dokunarak zıplamak", 'toucher-ecran'),
+ ('p', "Ekranda herhangi bir yere dokunulur: **player** zıplar."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**Önce**: **player** nesnesinin davranışı **{N:Tombe (gravité)}**, zeminin davranışı **{N:Solide (ne bouge pas)}** olmalı.",
+  "**{N:Sauter}**: seç: **player**, 2 m.",
+ ]),
+ ('tip', "Telefonda kullanışlıdır: düğme gerekmez."),
 ]
