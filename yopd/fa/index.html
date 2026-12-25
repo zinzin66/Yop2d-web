@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -84,7 +104,10 @@ html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-bl
 html[dir="rtl"] table.ordres th { text-align: right; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
   table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "YopD", "url": "https://zinzin66.github.io/Yop2d-web/yopd/fa/index.html", "description": "YopD موتور جدید Yop2D است، سازندهٔ بازی بدون برنامه‌نویسی برای اندروید: هسته‌ای فنی و کاملاً تازه برای رفتن فراتر از موتور اصلی.", "inLanguage": "fa", "applicationCategory": "DeveloperApplication", "operatingSystem": "Android, Windows 10, Windows 11", "image": "https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png", "isBasedOn": {"@type": "SoftwareApplication", "name": "Yop2D", "url": "https://zinzin66.github.io/Yop2d-web/"}}</script>
@@ -93,30 +116,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="index.html"><img src="../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>راهنما ▾</summary><div class="liste">
-<a href="../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
-<a href="../guides/fa/accueil.html">صفحه آغاز</a>
-<a href="../guides/fa/bases.html">مبانی کار با گره‌ها</a>
-<a href="../guides/fa/essentiel.html">نکته‌های اصلی</a>
-<a href="../guides/fa/scripts.html">اسکریپت‌ها در YopD</a>
-<a href="../guides/fa/noeud-script.html">ساختن گره با اسکریپت</a>
-<a href="../guides/fa/novel.html">حالت Novel</a>
-<a href="../guides/fa/portrait.html">پرتره متحرک</a>
-<a href="../guides/fa/musique.html">موسیقی</a>
-<a href="../guides/fa/langue.html">انتخاب زبان</a>
-<a href="../guides/fa/particules.html">جلوه‌های ذره‌ای</a>
-<a href="../guides/fa/animation.html">انیمیشن</a>
-<a href="../guides/fa/texte.html">متن</a>
-<a href="../guides/fa/titres.html">عنوان‌ها</a>
-<a href="../guides/fa/retouche.html">روتوش</a>
-<a href="../guides/fa/prefab.html">پریفب</a>
-<a href="../guides/fa/objet.html">تنظیم‌های شیء</a>
-<a href="../guides/fa/comportement.html">رفتار</a>
-<a href="../guides/fa/variables.html">متغیرها</a>
-<a href="../guides/fa/scene.html">تنظیم‌های صحنه</a>
-<a href="../guides/fa/camera-3d.html">دوربین صحنه 3D</a>
-<a href="../guides/fa/interface.html">دکمه‌ها و رابط</a>
-<a href="../guides/fa/projet.html">منوی پروژه</a>
-<a href="../guides/fa/pc.html">‏YopD روی رایانه</a>
+<details><summary>🚀 شروع</summary><a href="../guides/fa/accueil.html">صفحه آغاز</a><a href="../guides/fa/bases.html">مبانی کار با گره‌ها</a><a href="../guides/fa/essentiel.html">نکته‌های اصلی</a><a href="../guides/fa/langue.html">انتخاب زبان</a></details>
+<details><summary>🧩 گره‌ها، متغیرها و اسکریپت‌ها</summary><a href="../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="../guides/fa/variables.html">متغیرها</a><a href="../guides/fa/scripts.html">اسکریپت‌ها در YopD</a><a href="../guides/fa/noeud-script.html">ساختن گره با اسکریپت</a></details>
+<details><summary>🎮 اشیا و صحنه‌ها</summary><a href="../guides/fa/objet.html">تنظیم‌های شیء</a><a href="../guides/fa/comportement.html">رفتار</a><a href="../guides/fa/prefab.html">پریفب</a><a href="../guides/fa/interface.html">دکمه‌ها و رابط</a><a href="../guides/fa/scene.html">تنظیم‌های صحنه</a><a href="../guides/fa/camera-3d.html">دوربین صحنه 3D</a></details>
+<details><summary>🎨 تصویر، متن و موسیقی</summary><a href="../guides/fa/texte.html">متن</a><a href="../guides/fa/titres.html">عنوان‌ها</a><a href="../guides/fa/retouche.html">روتوش</a><a href="../guides/fa/animation.html">انیمیشن</a><a href="../guides/fa/particules.html">جلوه‌های ذره‌ای</a><a href="../guides/fa/musique.html">موسیقی</a></details>
+<details><summary>📖 داستان‌ها و پرتره‌ها</summary><a href="../guides/fa/novel.html">حالت Novel</a><a href="../guides/fa/portrait.html">پرتره متحرک</a></details>
+<details><summary>📦 اشتراک‌گذاری بازی، YopD روی رایانه</summary><a href="../guides/fa/projet.html">منوی پروژه</a><a href="../guides/fa/pc.html">‏YopD روی رایانه</a></details>
 </div></details>
 <a class="chercher" href="recherche.html">🔍 جستجو</a>
 <a class="retour" href="../../fa/index.html">← Yop2D</a>
@@ -187,31 +192,13 @@ fetch('https://api.github.com/repos/zinzin66/Yop2d-web/releases?per_page=100').t
 <p class="tip">🧪 YopD در دست گروهی از آزمایش‌کنندگان است و تقریباً هر روز بهتر می‌شود. می‌خواهید ماجرا را دنبال کنید یا سؤالی بپرسید؟ به <a href="https://discord.gg/nHqCcqHZNQ">دیسکورد Yop2D</a> بیایید.</p>
 <h2 id="aides">راهنمای YopD</h2>
 <div class="cartes" style="grid-template-columns:1fr"><a href="recherche.html"><b>🔍 می‌خواهم بسازم…</b>بگویید در بازی‌تان چه می‌خواهید بکنید: YopD آموزش‌ها، نمونه‌ها و گره‌ها را نشانتان می‌دهد.</a></div>
-<div class="cartes">
-<a href="../en/noeuds.html" lang="en" dir="ltr"><b>🧩 All the nodes of YopD</b>The complete list of the 331 nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.</a>
-<a href="../guides/fa/accueil.html"><b>صفحه آغاز YopD</b>اولین صفحه YopD: پیدا کردن پروژه‌ها، ساختن بازی، باز کردن نمونه، نصب ماژول و تنظیم زبان یا اندازه دکمه‌ها.</a>
-<a href="../guides/fa/bases.html"><b>مبانی کار با گره‌ها</b>کارت‌های کوچک برای شروع کار با YopD: حرکت دادن شیء، پرش، امتیاز، جان، تغییر صحنه، پخش صدا… تصویر گره‌های وصل‌شده و تنظیمات آن‌ها.</a>
-<a href="../guides/fa/essentiel.html"><b>نکته‌های اصلی YopD: فایل‌ها، واحدها، موقعیت‌ها</b>فایل‌هایی که YopD می‌خواند (تصویر، صدا، موسیقی، 3D، ویدیو، قلم)، واحدها (متر، ثانیه، درجه)، مرکز صحنه و اشیا، و بیشترین اندازه‌ها.</a>
-<a href="../guides/fa/scripts.html"><b>اسکریپت‌ها در YopD</b>نوشتن اسکریپت‌های کوچک در YopD: ساختن اسکریپت، اجرای آن با یک گره، متغیرها، اشیا، جوی‌استیک، دوربین، و تبدیل اسکریپت به گره.</a>
-<a href="../guides/fa/noeud-script.html"><b>ساختن گره با اسکریپت</b>در YopD یک اسکریپت کوچک Lua را به گره تبدیل کنید: آن را بنویسید، بررسی کنید، در منوی «+» پیدا کنید و به گره‌های دیگر وصل کنید.</a>
-<a href="../guides/fa/novel.html"><b>حالت Novel: داستانی از کارت‌ها</b>در YopD یک رمان تصویری را مثل کمیک بسازید: هر کارت یک صحنه واقعی است، کارت‌ها را به هم وصل می‌کنید، تعیین می‌کنید کی به کارت بعدی بروید، و فقط اگر دلتان خواست گره اضافه می‌کنید.</a>
-<a href="../guides/fa/portrait.html"><b>پرتره متحرک: تصویری که پلک می‌زند و حرف می‌زند</b>در YopD، فقط یک تصویر از شخصیتی که از روبه‌رو دیده می‌شود به پرتره‌ای زنده تبدیل می‌شود: پلک می‌زند، نفس می‌کشد، سرش را کج می‌کند و حرف می‌زند. دور سر، چشم‌ها و دهان را با انگشت می‌کشید.</a>
-<a href="../guides/fa/musique.html"><b>ساختن موسیقی برای بازی‌تان</b>در YopD، ابزار موسیقی بدون هیچ دانشی از تئوری موسیقی، موسیقی بازی‌تان را می‌سازد: بلوک‌های آماده را کنار هم می‌گذارید، از میان 34 ساز انتخاب می‌کنید، یا می‌گذارید YopD خودش یک آهنگ بسازد.</a>
-<a href="../guides/fa/langue.html"><b>انتخاب زبان YopD</b>YopD به 13 زبان حرف می‌زند: فرانسوی، انگلیسی، اسپانیایی، آلمانی، ایتالیایی، پرتغالی، روسی، اندونزیایی، ترکی، عربی، فارسی، چینی و ژاپنی. اینجا می‌بینید چطور در اولین اجرا زبانتان را انتخاب کنید و بعداً آن را عوض کنید.</a>
-<a href="../guides/fa/particules.html"><b>جلوه‌های ذره‌ای خودتان را بسازید</b>با ابزار ذرات YopD جلوه‌های خودتان را بدون نوشتن هیچ چیزی می‌سازید: از یک الگو شروع کنید (آتش، دود، برف، انفجار…)، با لغزنده‌ها تنظیمش کنید و همان لحظه نتیجه را ببینید، بعد آن را در صحنه بگذارید یا با یک گره اجرا کنید. در 2D و 3D.</a>
-<a href="../guides/fa/animation.html"><b>یک انیمیشن بسازید</b>با ابزار انیمیشن YopD یک شخصیت را با چند تصویر یا یک صفحه تصویرها به راه رفتن درمی‌آورید، و هر شیئی از صحنه را با کشیدن انگشت حرکت می‌دهید. بدون نوشتن هیچ چیزی، با پیش‌نمایش در خود صحنه واقعی.</a>
-<a href="../guides/fa/texte.html"><b>نوشتن و قرار دادن متن در بازی‌تان</b>در YopD، با پنجره متن می‌توانید یک امتیاز، یک راهنمایی یا یک پیام بنویسید، آن را با انگشت روی صحنه واقعی بگذارید و قلم، رنگ و دورخطش را انتخاب کنید.</a>
-<a href="../guides/fa/titres.html"><b>ساختن یک عنوان زیبا برای بازی‌تان</b>در YopD، ابزار عنوان‌ها یک متن را به لوگوی بازی تبدیل می‌کند: 12 الگو، مجموعه‌های رنگ، برجستگی، تصویر درون حروف و پویانمایی، بدون حتی یک گره.</a>
-<a href="../guides/fa/retouche.html"><b>روتوش یک تصویر در YopD</b>در YopD، ابزار روتوش ایرادهای کوچک یک تصویر را بدون بیرون رفتن از موتور درست می‌کند: پاک کردن یک خط اضافه، شفاف کردن پس‌زمینه، دوباره رنگ کردن یک جزء، برش، برگرداندن، روشن کردن.</a>
-<a href="../guides/fa/prefab.html"><b>ساختن پریفب در YopD</b>در YopD پریفب صحنه‌ای است که به یک شیء تبدیل شده: یک شخصیت با نامش، یک دشمن، یک دکمه... یک بار می‌سازی و هر جا بخواهی می‌گذاری، همراه با گره‌هایش.</a>
-<a href="../guides/fa/objet.html"><b>تنظیم‌های یک شیء در YopD</b>پنجره «تنظیمات» در YopD، در 2D و 3D: تغییر جا، اندازه، تصویر، رنگ، شفافیت و جنس یک شیء، و دادن صدای موتور به آن.</a>
-<a href="../guides/fa/comportement.html"><b>رفتار یک شیء در YopD</b>در YopD رفتار باعث می‌شود شیء بدون هیچ گره‌ای راه برود، بپرد، بیفتد یا گشت بزند. ۸ شیوه حرکت و همه تنظیم‌هایشان، همراه با تصویر.</a>
-<a href="../guides/fa/variables.html"><b>متغیرها در YopD</b>ساختن متغیر در YopD برای شمردن امتیاز یا جان، یا به یاد سپردن یک نام: متغیر بازی، صحنه یا یک شیء، همراه با تصویر.</a>
-<a href="../guides/fa/scene.html"><b>تنظیم‌های صحنه در YopD</b>پنجره تنظیم‌های صحنه در YopD: تعداد تصویر در ثانیه، دوربینی که دنبال قهرمان می‌رود، پس‌زمینه، آسمان، گرانش، موسیقی و سبک تصویر، بدون هیچ گره‌ای.</a>
-<a href="../guides/fa/camera-3d.html"><b>تنظیم دوربین یک صحنه 3D در YopD</b>انتخاب نمای یک بازی 3D در YopD: پشت سر قهرمان، از چشم او، از بالا یا مثل ویرایشگر، بدون هیچ گره‌ای.</a>
-<a href="../guides/fa/interface.html"><b>دکمه‌ها، لغزنده‌ها و نوارها: رابط بازی در YopD</b>گذاشتن و تنظیم عناصر رابط در YopD: دکمه با متن، لغزنده، کلید، نوار پیشرفت، رنگ و سبک آن‌ها، همراه با تصویر.</a>
-<a href="../guides/fa/projet.html"><b>منوی «پروژه» در YopD: صفحه، اشتراک‌گذاری و انتشار</b>در YopD، منوی «پروژه» صفحه بازی را تنظیم می‌کند، پروژه را در یک فایل ZIP نگه می‌دارد و بازی‌ات را به شکل APK اندروید یا صفحه وب می‌سازد.</a>
-<a href="../guides/fa/pc.html"><b>‏YopD روی رایانه (Windows): نصب و خروجی ‎.exe</b>YopD برای رایانه‌های دارای Windows 10 و 11 هم هست: نسخهٔ رایانه را نصب کنید، پروژه را از تبلت به رایانه ببرید و از بازی خود خروجی ‎.exe بگیرید.</a>
+<div class="themes">
+<details open><summary>🚀 شروع</summary><a href="../guides/fa/accueil.html"><b>صفحه آغاز YopD</b><span>اولین صفحه YopD: پیدا کردن پروژه‌ها، ساختن بازی، باز کردن نمونه، نصب ماژول و تنظیم زبان یا اندازه دکمه‌ها.</span></a><a href="../guides/fa/bases.html"><b>مبانی کار با گره‌ها</b><span>کارت‌های کوچک برای شروع کار با YopD: حرکت دادن شیء، پرش، امتیاز، جان، تغییر صحنه، پخش صدا… تصویر گره‌های وصل‌شده و تنظیمات آن‌ها.</span></a><a href="../guides/fa/essentiel.html"><b>نکته‌های اصلی YopD: فایل‌ها، واحدها، موقعیت‌ها</b><span>فایل‌هایی که YopD می‌خواند (تصویر، صدا، موسیقی، 3D، ویدیو، قلم)، واحدها (متر، ثانیه، درجه)، مرکز صحنه و اشیا، و بیشترین اندازه‌ها.</span></a><a href="../guides/fa/langue.html"><b>انتخاب زبان YopD</b><span>YopD به 13 زبان حرف می‌زند: فرانسوی، انگلیسی، اسپانیایی، آلمانی، ایتالیایی، پرتغالی، روسی، اندونزیایی، ترکی، عربی، فارسی، چینی و ژاپنی. اینجا می‌بینید چطور در اولین اجرا زبانتان را انتخاب کنید و بعداً آن را عوض کنید.</span></a></details>
+<details><summary>🧩 گره‌ها، متغیرها و اسکریپت‌ها</summary><a href="../en/noeuds.html" lang="en" dir="ltr"><b>All the nodes of YopD</b><span>The complete list of the 331 nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.</span></a><a href="../guides/fa/variables.html"><b>متغیرها در YopD</b><span>ساختن متغیر در YopD برای شمردن امتیاز یا جان، یا به یاد سپردن یک نام: متغیر بازی، صحنه یا یک شیء، همراه با تصویر.</span></a><a href="../guides/fa/scripts.html"><b>اسکریپت‌ها در YopD</b><span>نوشتن اسکریپت‌های کوچک در YopD: ساختن اسکریپت، اجرای آن با یک گره، متغیرها، اشیا، جوی‌استیک، دوربین، و تبدیل اسکریپت به گره.</span></a><a href="../guides/fa/noeud-script.html"><b>ساختن گره با اسکریپت</b><span>در YopD یک اسکریپت کوچک Lua را به گره تبدیل کنید: آن را بنویسید، بررسی کنید، در منوی «+» پیدا کنید و به گره‌های دیگر وصل کنید.</span></a></details>
+<details><summary>🎮 اشیا و صحنه‌ها</summary><a href="../guides/fa/objet.html"><b>تنظیم‌های یک شیء در YopD</b><span>پنجره «تنظیمات» در YopD، در 2D و 3D: تغییر جا، اندازه، تصویر، رنگ، شفافیت و جنس یک شیء، و دادن صدای موتور به آن.</span></a><a href="../guides/fa/comportement.html"><b>رفتار یک شیء در YopD</b><span>در YopD رفتار باعث می‌شود شیء بدون هیچ گره‌ای راه برود، بپرد، بیفتد یا گشت بزند. ۸ شیوه حرکت و همه تنظیم‌هایشان، همراه با تصویر.</span></a><a href="../guides/fa/prefab.html"><b>ساختن پریفب در YopD</b><span>در YopD پریفب صحنه‌ای است که به یک شیء تبدیل شده: یک شخصیت با نامش، یک دشمن، یک دکمه... یک بار می‌سازی و هر جا بخواهی می‌گذاری، همراه با گره‌هایش.</span></a><a href="../guides/fa/interface.html"><b>دکمه‌ها، لغزنده‌ها و نوارها: رابط بازی در YopD</b><span>گذاشتن و تنظیم عناصر رابط در YopD: دکمه با متن، لغزنده، کلید، نوار پیشرفت، رنگ و سبک آن‌ها، همراه با تصویر.</span></a><a href="../guides/fa/scene.html"><b>تنظیم‌های صحنه در YopD</b><span>پنجره تنظیم‌های صحنه در YopD: تعداد تصویر در ثانیه، دوربینی که دنبال قهرمان می‌رود، پس‌زمینه، آسمان، گرانش، موسیقی و سبک تصویر، بدون هیچ گره‌ای.</span></a><a href="../guides/fa/camera-3d.html"><b>تنظیم دوربین یک صحنه 3D در YopD</b><span>انتخاب نمای یک بازی 3D در YopD: پشت سر قهرمان، از چشم او، از بالا یا مثل ویرایشگر، بدون هیچ گره‌ای.</span></a></details>
+<details><summary>🎨 تصویر، متن و موسیقی</summary><a href="../guides/fa/texte.html"><b>نوشتن و قرار دادن متن در بازی‌تان</b><span>در YopD، با پنجره متن می‌توانید یک امتیاز، یک راهنمایی یا یک پیام بنویسید، آن را با انگشت روی صحنه واقعی بگذارید و قلم، رنگ و دورخطش را انتخاب کنید.</span></a><a href="../guides/fa/titres.html"><b>ساختن یک عنوان زیبا برای بازی‌تان</b><span>در YopD، ابزار عنوان‌ها یک متن را به لوگوی بازی تبدیل می‌کند: 12 الگو، مجموعه‌های رنگ، برجستگی، تصویر درون حروف و پویانمایی، بدون حتی یک گره.</span></a><a href="../guides/fa/retouche.html"><b>روتوش یک تصویر در YopD</b><span>در YopD، ابزار روتوش ایرادهای کوچک یک تصویر را بدون بیرون رفتن از موتور درست می‌کند: پاک کردن یک خط اضافه، شفاف کردن پس‌زمینه، دوباره رنگ کردن یک جزء، برش، برگرداندن، روشن کردن.</span></a><a href="../guides/fa/animation.html"><b>یک انیمیشن بسازید</b><span>با ابزار انیمیشن YopD یک شخصیت را با چند تصویر یا یک صفحه تصویرها به راه رفتن درمی‌آورید، و هر شیئی از صحنه را با کشیدن انگشت حرکت می‌دهید. بدون نوشتن هیچ چیزی، با پیش‌نمایش در خود صحنه واقعی.</span></a><a href="../guides/fa/particules.html"><b>جلوه‌های ذره‌ای خودتان را بسازید</b><span>با ابزار ذرات YopD جلوه‌های خودتان را بدون نوشتن هیچ چیزی می‌سازید: از یک الگو شروع کنید (آتش، دود، برف، انفجار…)، با لغزنده‌ها تنظیمش کنید و همان لحظه نتیجه را ببینید، بعد آن را در صحنه بگذارید یا با یک گره اجرا کنید. در 2D و 3D.</span></a><a href="../guides/fa/musique.html"><b>ساختن موسیقی برای بازی‌تان</b><span>در YopD، ابزار موسیقی بدون هیچ دانشی از تئوری موسیقی، موسیقی بازی‌تان را می‌سازد: بلوک‌های آماده را کنار هم می‌گذارید، از میان 34 ساز انتخاب می‌کنید، یا می‌گذارید YopD خودش یک آهنگ بسازد.</span></a></details>
+<details><summary>📖 داستان‌ها و پرتره‌ها</summary><a href="../guides/fa/novel.html"><b>حالت Novel: داستانی از کارت‌ها</b><span>در YopD یک رمان تصویری را مثل کمیک بسازید: هر کارت یک صحنه واقعی است، کارت‌ها را به هم وصل می‌کنید، تعیین می‌کنید کی به کارت بعدی بروید، و فقط اگر دلتان خواست گره اضافه می‌کنید.</span></a><a href="../guides/fa/portrait.html"><b>پرتره متحرک: تصویری که پلک می‌زند و حرف می‌زند</b><span>در YopD، فقط یک تصویر از شخصیتی که از روبه‌رو دیده می‌شود به پرتره‌ای زنده تبدیل می‌شود: پلک می‌زند، نفس می‌کشد، سرش را کج می‌کند و حرف می‌زند. دور سر، چشم‌ها و دهان را با انگشت می‌کشید.</span></a></details>
+<details><summary>📦 اشتراک‌گذاری بازی، YopD روی رایانه</summary><a href="../guides/fa/projet.html"><b>منوی «پروژه» در YopD: صفحه، اشتراک‌گذاری و انتشار</b><span>در YopD، منوی «پروژه» صفحه بازی را تنظیم می‌کند، پروژه را در یک فایل ZIP نگه می‌دارد و بازی‌ات را به شکل APK اندروید یا صفحه وب می‌سازد.</span></a><a href="../guides/fa/pc.html"><b>‏YopD روی رایانه (Windows): نصب و خروجی ‎.exe</b><span>YopD برای رایانه‌های دارای Windows 10 و 11 هم هست: نسخهٔ رایانه را نصب کنید، پروژه را از تبلت به رایانه ببرید و از بازی خود خروجی ‎.exe بگیرید.</span></a></details>
 </div>
 <p>صفحه‌های راهنمای دیگر کم‌کم اضافه می‌شوند.</p>
 </main>

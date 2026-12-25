@@ -6,33 +6,6 @@ DESCRIPTION = "Mini fiches pour débuter dans YopD : déplacer un objet, sauter,
 DEPUIS = "Les noms **btn1**, **player**, **piece**… sont des exemples : prends les noms de tes objets."
 PIED = "YopD · Les bases avec les nœuds"
 BLOCS = [
- ('ul', [
-  "[Déplacer un objet avec un bouton](#deplacer-bouton)",
-  "[Avancer tant qu'on appuie](#tenir)",
-  "[Sauter avec un bouton](#sauter)",
-  "[Afficher le score](#afficher-score)",
-  "[Ramasser une pièce](#ramasser)",
-  "[Perdre une vie](#perdre-vie)",
-  "[Recommencer quand il n'y a plus de vies](#recommencer)",
-  "[Faire quelque chose quand le score vaut 10](#score-10)",
-  "[Changer de scène](#changer-scene)",
-  "[Cacher et montrer un objet](#cacher-montrer)",
-  "[Jouer un son](#jouer-son)",
-  "[Attendre, puis agir](#attendre)",
-  "[Tirer une balle](#tirer)",
-  "[Détruire un ennemi avec une balle](#toucher-ennemi)",
-  "[Un ennemi qui poursuit le joueur](#poursuivre)",
-  "[Faire apparaître des ennemis](#apparaitre)",
-  "[Toucher un objet pour le faire disparaître](#toucher-detruire)",
-  "[Une clé qui ouvre une porte](#cle-porte)",
-  "[Revenir au départ quand on tombe](#tomber)",
-  "[La caméra suit le joueur](#camera-suit)",
-  "[Un compte à rebours](#temps)",
-  "[Un nombre au hasard](#hasard)",
-  "[Mettre une musique](#musique)",
-  "[Garder le score quand on ferme le jeu](#garder-partie)",
- ]),
-
  ('h2', "Déplacer un objet avec un bouton", 'deplacer-bouton'),
  ('p', "À chaque appui sur **btn1**, **player** avance d'un mètre vers la droite."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -268,4 +241,119 @@ BLOCS = [
   "**{N:Variable changée}** : choisis **score**.",
  ]),
  ('tip', "Toutes les variables du jeu sont gardées, pas seulement le score. Pour repartir de zéro : **{N:Effacer la partie gardée}**."),
+
+ ('h2', "Mettre le jeu en pause", 'pause'),
+ ('p', "**btn1** arrête tout, **btn2** fait repartir le jeu."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Pause du jeu}** : choisis **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}** : choisis **btn2**.",
+  "**{N:Pause du jeu}** : choisis **{N:Reprendre}**.",
+ ]),
+ ('tip', "Les boutons marchent encore pendant la pause : c'est ce qui permet de reprendre."),
+
+ ('h2', "Faire parler un personnage", 'dialogue'),
+ ('p', "Quand **player** touche **ami**, une phrase s'affiche en bas de l'écran."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}** : choisis **player**, **ami**.",
+  "**{N:Dire}** : **{N:Qui parle}** = **ami**, **{N:Le texte}** = **Bonjour !**",
+ ]),
+ ('tip', "On touche la phrase pour la fermer. Le jeu continue derrière : pour l'arrêter, prends aussi la fiche [Mettre le jeu en pause](#pause)."),
+
+ ('h2', "Changer l'image d'un objet", 'changer-image'),
+ ('p', "Un appui sur **btn1** donne une autre image à **player**."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**Avant** : **player** est une image, et une deuxième image, **content**, est dans les **{N:Assets}** de ton projet.",
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Changer l'image}** : choisis **player**, **{N:Nom de l'image}** = **content**.",
+ ]),
+ ('tip', "Écris le nom de l'image exactement comme dans les **{N:Assets}**."),
+
+ ('h2', "Grossir un objet", 'grandir'),
+ ('p', "Un appui sur **btn1** rend **player** deux fois plus grand, en une demi-seconde."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Grandir en douceur}** : choisis **player**, **{N:Taille}** = 2, **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "Pour revenir à la taille normale : 1. Pour rapetisser : 0.5."),
+
+ ('h2', "Un objet qui suit le doigt", 'suivre-doigt'),
+ ('p', "Tant que le doigt est posé sur l'écran, **player** va vers lui."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}** : choisis **player**, 10 m/s.",
+ ]),
+ ('tip', "Quand on lève le doigt, il s'arrête. Pour qu'il ne suive plus du tout, mets 0 m/s."),
+
+ ('h2', "Une plateforme qui va et vient", 'aller-retour'),
+ ('p', "Dès le début du jeu, la plateforme avance de 3 m, revient, et recommence."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}** : choisis **plateforme**, 3 m.",
+ ]),
+ ('tip', "Cela marche aussi pour un ennemi qui fait sa ronde. Pour porter le joueur, prends plutôt le [comportement](guide:comportement) **{N:Plateforme mobile}** : aucun nœud à poser."),
+
+ ('h2', "Garder le meilleur score", 'record'),
+ ('p', "Quand le score dépasse le record, le record prend sa valeur."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Avant** : crée deux variables, **score** et **record**, qui partent de 0.",
+  "**{N:Variable changée}** : choisis **score**.",
+  "**{N:Si variable}** : choisis **record**, **{N:est plus petite que}**.",
+  "**{N:Modifier variable}** : choisis **record**.",
+  "**{N:Valeur de variable}** : choisis **score**. Relie son losange vert aux deux cases, comme sur l'image.",
+ ]),
+ ('tip', "Pour retrouver le record la prochaine fois, prends aussi la fiche [Garder le score quand on ferme le jeu](#garder-partie) avec deux changements : choisis **record** au lieu de **score**, et relie **{N:Modifier variable}** (**score**, 0) après **{N:Reprendre la partie}**, pour que le score reparte de 0."),
+
+ ('h2', "Faire tourner un objet", 'tourner'),
+ ('p', "Dès le début du jeu, la roue tourne sans s'arrêter."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}** : choisis **roue**, 90 °/s.",
+ ]),
+ ('tip', "90 °/s, c'est un tour en 4 secondes. Avec -90, elle tourne dans l'autre sens."),
+
+ ('h2', "Faire trembler l'écran", 'trembler'),
+ ('p', "Quand **player** touche un ennemi, l'écran tremble et on entend un coup."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**Avant** : écris **ennemi** dans la case **{N:Tag}** de chaque ennemi.",
+  "**{N:Quand touche un tag}** : choisis **player**, **{N:Tag}** = **ennemi**.",
+  "**{N:Tremblement}** : 0.4 s.",
+  "**{N:Jouer un son}** : choisis **{N:Coup}**.",
+ ]),
+ ('tip', "Garde un tremblement court : moins d'une demi-seconde suffit."),
+
+ ('h2', "Des étoiles quand on ramasse", 'etoiles'),
+ ('p', "La pièce disparaît dans une petite pluie d'étoiles."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**Avant** : écris **piece** dans la case **{N:Tag}** de chaque pièce.",
+  "**{N:Quand touche un tag}** : choisis **player**, **{N:Tag}** = **piece**.",
+  "**{N:Salve de particules}** : choisis **{N:L'objet concerné}**, **{N:Étoiles}**.",
+  "**{N:Détruire}** : choisis **{N:L'objet concerné}**. C'est la pièce qui vient d'être touchée.",
+ ]),
+ ('tip', "Mets **{N:Détruire}** en dernier. Pour les points, relie **{N:Ajouter à variable}** à la suite."),
+
+ ('h2', "Aller à un endroit précis", 'glisser'),
+ ('p', "Un appui sur **btn1** fait glisser **player** jusqu'à un point, en 1 seconde."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}** : choisis **btn1**.",
+  "**{N:Glisser vers un point}** : choisis **player**, 1 s, **{N:X}** = 4, **{N:Y}** = 1.",
+ ]),
+ ('tip', "Le point X = 0, Y = 0 est le milieu de la scène. Pour y aller d'un seul coup, prends **{N:Placer à}**."),
+
+ ('h2', "Sauter en touchant l'écran", 'toucher-ecran'),
+ ('p', "On touche l'écran n'importe où : **player** saute."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**Avant** : le comportement de **player** est **{N:Tombe (gravité)}**, celui du sol est **{N:Solide (ne bouge pas)}**.",
+  "**{N:Sauter}** : choisis **player**, 2 m.",
+ ]),
+ ('tip', "Pratique sur un téléphone : pas besoin de bouton."),
 ]

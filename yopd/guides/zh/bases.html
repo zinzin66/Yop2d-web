@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -84,7 +104,10 @@ html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-bl
 html[dir="rtl"] table.ordres th { text-align: right; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
   table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
@@ -92,30 +115,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>帮助 ▾</summary><div class="liste">
-<a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
-<a href="accueil.html">主页</a>
-<a href="bases.html" class="ici" aria-current="page">用节点做基础功能</a>
-<a href="essentiel.html">必备知识</a>
-<a href="scripts.html">YopD 中的脚本</a>
-<a href="noeud-script.html">用脚本创建节点</a>
-<a href="novel.html">Novel 模式</a>
-<a href="portrait.html">动态头像</a>
-<a href="musique.html">音乐</a>
-<a href="langue.html">选择语言</a>
-<a href="particules.html">粒子特效</a>
-<a href="animation.html">动画</a>
-<a href="texte.html">文本</a>
-<a href="titres.html">标题</a>
-<a href="retouche.html">修图</a>
-<a href="prefab.html">Prefab</a>
-<a href="objet.html">对象设置</a>
-<a href="comportement.html">行为</a>
-<a href="variables.html">变量</a>
-<a href="scene.html">场景设置</a>
-<a href="camera-3d.html">3D 场景的摄像机</a>
-<a href="interface.html">按钮和界面</a>
-<a href="projet.html">项目菜单</a>
-<a href="pc.html">电脑版 YopD</a>
+<details open><summary>🚀 入门</summary><a href="accueil.html">主页</a><a href="bases.html" class="ici" aria-current="page">用节点做基础功能</a><a href="essentiel.html">必备知识</a><a href="langue.html">选择语言</a></details>
+<details><summary>🧩 节点、变量和脚本</summary><a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="variables.html">变量</a><a href="scripts.html">YopD 中的脚本</a><a href="noeud-script.html">用脚本创建节点</a></details>
+<details><summary>🎮 物体和场景</summary><a href="objet.html">对象设置</a><a href="comportement.html">行为</a><a href="prefab.html">Prefab</a><a href="interface.html">按钮和界面</a><a href="scene.html">场景设置</a><a href="camera-3d.html">3D 场景的摄像机</a></details>
+<details><summary>🎨 图片、文字和音乐</summary><a href="texte.html">文本</a><a href="titres.html">标题</a><a href="retouche.html">修图</a><a href="animation.html">动画</a><a href="particules.html">粒子特效</a><a href="musique.html">音乐</a></details>
+<details><summary>📖 故事和肖像</summary><a href="novel.html">Novel 模式</a><a href="portrait.html">动态头像</a></details>
+<details><summary>📦 分享游戏、电脑版 YopD</summary><a href="projet.html">项目菜单</a><a href="pc.html">电脑版 YopD</a></details>
 </div></details>
 <a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
 <a class="retour" href="../../../zh/index.html">← Yop2D</a>
@@ -127,7 +132,16 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 </header>
 <main>
 <p class="depuis"><strong>btn1</strong>、<strong>player</strong>、<strong>coin</strong> 等名称只是示例：请使用你自己对象的名称。</p>
-<div class="method"><ul><li><a href="#deplacer-bouton">用按钮移动对象</a></li><li><a href="#tenir">按住时一直移动</a></li><li><a href="#sauter">用按钮跳跃</a></li><li><a href="#afficher-score">显示分数</a></li><li><a href="#ramasser">捡金币</a></li><li><a href="#perdre-vie">失去一条命</a></li><li><a href="#recommencer">没有生命时重新开始</a></li><li><a href="#score-10">分数到 10 时做某件事</a></li><li><a href="#changer-scene">切换场景</a></li><li><a href="#cacher-montrer">隐藏和显示对象</a></li><li><a href="#jouer-son">播放声音</a></li><li><a href="#attendre">等待，然后行动</a></li><li><a href="#tirer">发射子弹</a></li><li><a href="#toucher-ennemi">用子弹消灭敌人</a></li><li><a href="#poursuivre">追赶玩家的敌人</a></li><li><a href="#apparaitre">让敌人不断出现</a></li><li><a href="#toucher-detruire">点击物体让它消失</a></li><li><a href="#cle-porte">用钥匙开门</a></li><li><a href="#tomber">掉下去就回到起点</a></li><li><a href="#camera-suit">摄像机跟随玩家</a></li><li><a href="#temps">倒计时</a></li><li><a href="#hasard">随机数字</a></li><li><a href="#musique">播放背景音乐</a></li><li><a href="#garder-partie">关闭游戏后保留分数</a></li></ul></div>
+<div class="themes" id="themes">
+<details open><summary>🏃 移动</summary><a href="#deplacer-bouton">用按钮移动对象</a><a href="#tenir">按住时一直移动</a><a href="#sauter">用按钮跳跃</a><a href="#toucher-ecran">点击屏幕就跳</a><a href="#suivre-doigt">跟随手指的物体</a><a href="#glisser">移动到指定位置</a><a href="#aller-retour">来回移动的平台</a><a href="#tourner">让物体旋转</a><a href="#tomber">掉下去就回到起点</a></details>
+<details><summary>👾 敌人和射击</summary><a href="#poursuivre">追赶玩家的敌人</a><a href="#apparaitre">让敌人不断出现</a><a href="#tirer">发射子弹</a><a href="#toucher-ennemi">用子弹消灭敌人</a></details>
+<details><summary>⭐ 分数和生命</summary><a href="#afficher-score">显示分数</a><a href="#ramasser">捡金币</a><a href="#score-10">分数到 10 时做某件事</a><a href="#record">保留最高分</a><a href="#garder-partie">关闭游戏后保留分数</a><a href="#perdre-vie">失去一条命</a><a href="#recommencer">没有生命时重新开始</a></details>
+<details><summary>📦 改变物体</summary><a href="#cacher-montrer">隐藏和显示对象</a><a href="#toucher-detruire">点击物体让它消失</a><a href="#cle-porte">用钥匙开门</a><a href="#changer-image">更换物体的图片</a><a href="#grandir">放大物体</a></details>
+<details><summary>🎬 场景和游戏流程</summary><a href="#changer-scene">切换场景</a><a href="#camera-suit">摄像机跟随玩家</a><a href="#dialogue">让角色说话</a><a href="#pause">暂停游戏</a><a href="#attendre">等待，然后行动</a><a href="#temps">倒计时</a><a href="#hasard">随机数字</a></details>
+<details><summary>🔊 声音和特效</summary><a href="#jouer-son">播放声音</a><a href="#musique">播放背景音乐</a><a href="#trembler">让屏幕震动</a><a href="#etoiles">捡东西时冒出星星</a></details>
+</div>
+<a class="remonter" href="#themes" aria-label="用节点做基础功能">↑</a>
+<p class="theme-titre">🏃 移动</p>
 <h2 id="deplacer-bouton">用按钮移动对象</h2>
 <p>每次点按 <strong>btn1</strong>，<strong>player</strong> 就向右移动一米。</p>
 <figure class="capture"><img src="../img/bases/zh/deplacer_bouton.png" alt="点按对象时 → 移动距离" loading="lazy"><figcaption>点按对象时 → 移动距离</figcaption></figure>
@@ -143,61 +157,37 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/zh/sauter.png" alt="点按对象时 → 跳跃" loading="lazy"><figcaption>点按对象时 → 跳跃</figcaption></figure>
 <div class="method"><ul><li><strong>先做</strong>：<strong>player</strong> 的行为是 <strong>下落（重力）</strong>，地面的行为是 <strong>固体（不会移动）</strong>。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>跳跃</strong>：选择 <strong>player</strong>，2 m。</li></ul></div>
 <p class="tip">💡 使用 <strong>平台跳跃角色</strong> <a href="comportement.html">行为</a> 时，跳跃按钮已经有了：不需要任何节点。</p>
-<h2 id="afficher-score">显示分数</h2>
-<p>每次点按 <strong>btn1</strong> 加 1 分，屏幕上的文字会自动更新。</p>
-<figure class="capture"><img src="../img/bases/zh/afficher_score.png" alt="点按对象时 → 增加变量" loading="lazy"><figcaption>点按对象时 → 增加变量</figcaption></figure>
-<div class="method"><ul><li><strong>先做</strong>：创建变量 <strong>score</strong>，它是从 0 开始的整数（<a href="variables.html">怎么做</a>）。</li><li><strong>文本</strong>：放一个 <strong>文本</strong> 对象，在里面写 <code>Score: {score}</code>。游戏中 <code>{score}</code> 会变成数字。这一步不需要节点！</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
-<p class="tip">💡 所有变量都可以这样显示，例如 <code>Lives: {lives}</code>。</p>
-<h2 id="ramasser">捡金币</h2>
-<p><strong>player</strong> 碰到金币时，金币消失，分数加 1。这 3 个节点对所有金币都有效。</p>
-<figure class="capture"><img src="../img/bases/zh/ramasser.png" alt="当碰到标签时 → 销毁 → 增加变量" loading="lazy"><figcaption>当碰到标签时 → 销毁 → 增加变量</figcaption></figure>
-<div class="method"><ul><li><strong>先做</strong>：在每枚金币的设置里，在 <strong>标签</strong> 框中写 <strong>coin</strong>。这是多个对象共用的标签。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>coin</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被碰到的金币。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
-<p class="tip">💡 想加声音，就在最后连接 <strong>播放声音</strong>。</p>
-<h2 id="perdre-vie">失去一条命</h2>
-<p><strong>player</strong> 碰到敌人时，失去一条命。</p>
-<figure class="capture"><img src="../img/bases/zh/perdre_vie.png" alt="当碰到标签时 → 增加变量" loading="lazy"><figcaption>当碰到标签时 → 增加变量</figcaption></figure>
-<div class="method"><ul><li><strong>先做</strong>：创建从 3 开始的变量 <strong>lives</strong>，并在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>增加变量</strong>：选择 <strong>lives</strong>，<strong>增加多少</strong> = -1。</li></ul></div>
-<p class="tip">💡 想增加一条命，把 -1 换成 1 就行。</p>
-<h2 id="recommencer">没有生命时重新开始</h2>
-<p><strong>lives</strong> 一到 0，游戏就从头开始，生命全部恢复。</p>
-<figure class="capture"><img src="../img/bases/zh/recommencer.png" alt="变量已改变 → 如果变量 → 重新开始游戏" loading="lazy"><figcaption>变量已改变 → 如果变量 → 重新开始游戏</figcaption></figure>
-<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>lives</strong>。</li><li><strong>如果变量</strong>：选择 <strong>lives</strong>，<strong>至多为</strong>，0。</li></ul></div>
-<p class="tip">💡 最后一个节点要连接到 <strong>是</strong> 出口。这张卡片与“失去一条命”配合使用。</p>
-<h2 id="score-10">分数到 10 时做某件事</h2>
-<p><strong>score</strong> 一到 10，就显示一条消息。</p>
-<figure class="capture"><img src="../img/bases/zh/score_10.png" alt="变量已改变 → 如果变量 → 小提示" loading="lazy"><figcaption>变量已改变 → 如果变量 → 小提示</figcaption></figure>
-<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li><li><strong>如果变量</strong>：选择 <strong>score</strong>，<strong>等于</strong>，10。</li><li><strong>小提示</strong>：<strong>文本内容</strong> = <strong>你赢了！</strong></li></ul></div>
-<p class="tip">💡 如果分数可能从 9 直接变成 12，请选择 <strong>至少为</strong>，不要选 <strong>等于</strong>。最后一个节点要连接到 <strong>是</strong> 出口。</p>
-<h2 id="changer-scene">切换场景</h2>
-<p>点按 <strong>btn1</strong> 打开另一个场景。</p>
-<figure class="capture"><img src="../img/bases/zh/changer_scene.png" alt="点按对象时 → 前往场景" loading="lazy"><figcaption>点按对象时 → 前往场景</figcaption></figure>
-<div class="method"><ul><li><strong>先做</strong>：创建第二个场景。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>前往场景</strong>：选择 <strong>Level 2</strong>。</li></ul></div>
-<p class="tip">💡 想要更柔和的切换，请使用 <strong>淡入淡出切换场景</strong> 节点。</p>
-<h2 id="cacher-montrer">隐藏和显示对象</h2>
-<p><strong>btn1</strong> 隐藏 <strong>player</strong>，<strong>btn2</strong> 让它再次出现。</p>
-<figure class="capture"><img src="../img/bases/zh/cacher_montrer.png" alt="点按对象时 → 隐藏 · 点按对象时 → 显示" loading="lazy"><figcaption>点按对象时 → 隐藏 · 点按对象时 → 显示</figcaption></figure>
-<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li><li><strong>点按对象时</strong>：选择 <strong>btn2</strong>。</li><li><strong>显示</strong>：选择 <strong>player</strong>。</li></ul></div>
-<p class="tip">💡 用 <strong>销毁</strong>，对象会永远消失。用 <strong>隐藏</strong>，它还可以回来。</p>
-<h2 id="jouer-son">播放声音</h2>
-<p>每次点按 <strong>btn1</strong> 都会听到一个声音。</p>
-<figure class="capture"><img src="../img/bases/zh/jouer_son.png" alt="点按对象时 → 播放声音" loading="lazy"><figcaption>点按对象时 → 播放声音</figcaption></figure>
-<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>播放声音</strong>：选择 <strong>金币</strong>。</li></ul></div>
-<p class="tip">💡 你添加到项目里的声音也在同一个列表中。</p>
-<h2 id="attendre">等待，然后行动</h2>
-<p>点按 <strong>btn1</strong> 2 秒后，<strong>player</strong> 消失。</p>
-<figure class="capture"><img src="../img/bases/zh/attendre.png" alt="点按对象时 → 等待 → 隐藏" loading="lazy"><figcaption>点按对象时 → 等待 → 隐藏</figcaption></figure>
-<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>等待</strong>：2 s。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li></ul></div>
-<p class="tip">💡 等待期间，游戏的其他部分继续运行。</p>
-<h2 id="tirer">发射子弹</h2>
-<p>每次点击 <strong>btn1</strong>，<strong>player</strong> 就向前方发射一颗子弹。</p>
-<figure class="capture"><img src="../img/bases/zh/tirer.png" alt="点按对象时 → 射击" loading="lazy"><figcaption>点按对象时 → 射击</figcaption></figure>
-<div class="method"><ul><li><strong>先做</strong>：把一个 <strong>bullet</strong> 对象放在屏幕外。它是模板：每次发射都会复制它。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>射击</strong>：选择 <strong>player</strong>，<strong>bullet</strong>，8 m/s。</li></ul></div>
-<p class="tip">💡 在 <strong>射击</strong> 里，先选择谁来发射，再选择子弹。子弹飞出屏幕后会自动消失。</p>
-<h2 id="toucher-ennemi">用子弹消灭敌人</h2>
-<p>子弹碰到敌人时，敌人消失。</p>
-<figure class="capture"><img src="../img/bases/zh/toucher_ennemi.png" alt="当碰到标签时 → 销毁" loading="lazy"><figcaption>当碰到标签时 → 销毁</figcaption></figure>
-<div class="method"><ul><li><strong>先做</strong>：在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>bullet</strong>，<strong>所有同类对象</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被打中的敌人。</li></ul></div>
-<p class="tip">💡 这张卡片与“发射子弹”配合使用。想得分，就在最后连接 <strong>增加变量</strong>。</p>
+<h2 id="toucher-ecran">点击屏幕就跳</h2>
+<p>点击屏幕任何地方：<strong>player</strong> 就跳起来。</p>
+<figure class="capture"><img src="../img/bases/zh/toucher_ecran.png" alt="点按屏幕时 → 跳跃" loading="lazy"><figcaption>点按屏幕时 → 跳跃</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：<strong>player</strong> 的行为是 <strong>下落（重力）</strong>，地面的行为是 <strong>固体（不会移动）</strong>。</li><li><strong>跳跃</strong>：选择 <strong>player</strong>，2 m。</li></ul></div>
+<p class="tip">💡 在手机上很方便：不需要按钮。</p>
+<h2 id="suivre-doigt">跟随手指的物体</h2>
+<p>只要手指放在屏幕上，<strong>player</strong> 就朝手指移动。</p>
+<figure class="capture"><img src="../img/bases/zh/suivre_doigt.png" alt="启动时 → 跟随手指" loading="lazy"><figcaption>启动时 → 跟随手指</figcaption></figure>
+<div class="method"><ul><li><strong>跟随手指</strong>：选择 <strong>player</strong>，10 m/s。</li></ul></div>
+<p class="tip">💡 抬起手指，它就停下。想让它完全不再跟随，就设为 0 m/s。</p>
+<h2 id="glisser">移动到指定位置</h2>
+<p>点击 <strong>btn1</strong>，<strong>player</strong> 在 1 秒内滑到一个点。</p>
+<figure class="capture"><img src="../img/bases/zh/glisser.png" alt="点按对象时 → 滑向某点" loading="lazy"><figcaption>点按对象时 → 滑向某点</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>滑向某点</strong>：选择 <strong>player</strong>，1 s，<strong>X</strong> = 4，<strong>Y</strong> = 1。</li></ul></div>
+<p class="tip">💡 X = 0、Y = 0 是场景的中心。想一下子到达，请用 <strong>放置到</strong>。</p>
+<h2 id="aller-retour">来回移动的平台</h2>
+<p>游戏一开始，平台前进 3 米，再返回，然后重复。</p>
+<figure class="capture"><img src="../img/bases/zh/aller_retour.png" alt="启动时 → 往返" loading="lazy"><figcaption>启动时 → 往返</figcaption></figure>
+<div class="method"><ul><li><strong>往返</strong>：选择 <strong>platform</strong>，3 m。</li></ul></div>
+<p class="tip">💡 也可以用于巡逻的敌人。如果要载着玩家移动，最好用<a href="comportement.html">行为</a> <strong>移动平台</strong>：不需要任何节点。</p>
+<h2 id="tourner">让物体旋转</h2>
+<p>游戏一开始，轮子就不停地转动。</p>
+<figure class="capture"><img src="../img/bases/zh/tourner.png" alt="启动时 → 旋转" loading="lazy"><figcaption>启动时 → 旋转</figcaption></figure>
+<div class="method"><ul><li><strong>旋转</strong>：选择 <strong>wheel</strong>，90 °/s。</li></ul></div>
+<p class="tip">💡 90 °/s 就是 4 秒转一圈。用 -90 就朝反方向转。</p>
+<h2 id="tomber">掉下去就回到起点</h2>
+<p>如果 <strong>player</strong> 掉进洞里，就会回到开始时的位置。</p>
+<figure class="capture"><img src="../img/bases/zh/tomber.png" alt="掉入虚空 → 回到起点" loading="lazy"><figcaption>掉入虚空 → 回到起点</figcaption></figure>
+<div class="method"><ul><li><strong>掉入虚空</strong>：选择 <strong>player</strong>。</li><li><strong>回到起点</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 想同时失去一条命，就在最后连接 <strong>增加变量</strong>，使用 <strong>lives</strong> 和 -1。</p>
+<p class="theme-titre">👾 敌人和射击</p>
 <h2 id="poursuivre">追赶玩家的敌人</h2>
 <p>游戏一开始，敌人就朝 <strong>player</strong> 走去，并一直跟着它。</p>
 <figure class="capture"><img src="../img/bases/zh/poursuivre.png" alt="启动时 → 追赶" loading="lazy"><figcaption>启动时 → 追赶</figcaption></figure>
@@ -208,6 +198,58 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/zh/apparaitre.png" alt="每隔 → 创建副本到 · 随机数" loading="lazy"><figcaption>每隔 → 创建副本到 · 随机数</figcaption></figure>
 <div class="method"><ul><li><strong>先做</strong>：把一个 <strong>enemy</strong> 对象放在屏幕外，<a href="comportement.html">行为</a>设为 <strong>下落（重力）</strong>。它是模板。</li><li><strong>每隔</strong>：2 s。</li><li><strong>创建副本到</strong>：选择 <strong>enemy</strong>，<strong>Y</strong> = 5。</li><li><strong>随机数</strong>：<strong>从</strong> = -6，<strong>到</strong> = 6。把它的绿色菱形连接到 <strong>X</strong> 框。</li></ul></div>
 <p class="tip">💡 绿色节点每次给出不同的数字。如果想让敌人总在同一个位置出现，就去掉它，在 <strong>X</strong> 里写一个数字。</p>
+<h2 id="tirer">发射子弹</h2>
+<p>每次点击 <strong>btn1</strong>，<strong>player</strong> 就向前方发射一颗子弹。</p>
+<figure class="capture"><img src="../img/bases/zh/tirer.png" alt="点按对象时 → 射击" loading="lazy"><figcaption>点按对象时 → 射击</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：把一个 <strong>bullet</strong> 对象放在屏幕外。它是模板：每次发射都会复制它。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>射击</strong>：选择 <strong>player</strong>，<strong>bullet</strong>，8 m/s。</li></ul></div>
+<p class="tip">💡 在 <strong>射击</strong> 里，先选择谁来发射，再选择子弹。子弹飞出屏幕后会自动消失。</p>
+<h2 id="toucher-ennemi">用子弹消灭敌人</h2>
+<p>子弹碰到敌人时，敌人消失。</p>
+<figure class="capture"><img src="../img/bases/zh/toucher_ennemi.png" alt="当碰到标签时 → 销毁" loading="lazy"><figcaption>当碰到标签时 → 销毁</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>bullet</strong>，<strong>所有同类对象</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被打中的敌人。</li></ul></div>
+<p class="tip">💡 这张卡片与“发射子弹”配合使用。想得分，就在最后连接 <strong>增加变量</strong>。</p>
+<p class="theme-titre">⭐ 分数和生命</p>
+<h2 id="afficher-score">显示分数</h2>
+<p>每次点按 <strong>btn1</strong> 加 1 分，屏幕上的文字会自动更新。</p>
+<figure class="capture"><img src="../img/bases/zh/afficher_score.png" alt="点按对象时 → 增加变量" loading="lazy"><figcaption>点按对象时 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建变量 <strong>score</strong>，它是从 0 开始的整数（<a href="variables.html">怎么做</a>）。</li><li><strong>文本</strong>：放一个 <strong>文本</strong> 对象，在里面写 <code>Score: {score}</code>。游戏中 <code>{score}</code> 会变成数字。这一步不需要节点！</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
+<p class="tip">💡 所有变量都可以这样显示，例如 <code>Lives: {lives}</code>。</p>
+<h2 id="ramasser">捡金币</h2>
+<p><strong>player</strong> 碰到金币时，金币消失，分数加 1。这 3 个节点对所有金币都有效。</p>
+<figure class="capture"><img src="../img/bases/zh/ramasser.png" alt="当碰到标签时 → 销毁 → 增加变量" loading="lazy"><figcaption>当碰到标签时 → 销毁 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在每枚金币的设置里，在 <strong>标签</strong> 框中写 <strong>coin</strong>。这是多个对象共用的标签。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>coin</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被碰到的金币。</li><li><strong>增加变量</strong>：选择 <strong>score</strong>，<strong>增加多少</strong> = 1。</li></ul></div>
+<p class="tip">💡 想加声音，就在最后连接 <strong>播放声音</strong>。</p>
+<h2 id="score-10">分数到 10 时做某件事</h2>
+<p><strong>score</strong> 一到 10，就显示一条消息。</p>
+<figure class="capture"><img src="../img/bases/zh/score_10.png" alt="变量已改变 → 如果变量 → 小提示" loading="lazy"><figcaption>变量已改变 → 如果变量 → 小提示</figcaption></figure>
+<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li><li><strong>如果变量</strong>：选择 <strong>score</strong>，<strong>等于</strong>，10。</li><li><strong>小提示</strong>：<strong>文本内容</strong> = <strong>你赢了！</strong></li></ul></div>
+<p class="tip">💡 如果分数可能从 9 直接变成 12，请选择 <strong>至少为</strong>，不要选 <strong>等于</strong>。最后一个节点要连接到 <strong>是</strong> 出口。</p>
+<h2 id="record">保留最高分</h2>
+<p>分数超过纪录时，纪录就变成这个分数。</p>
+<figure class="capture"><img src="../img/bases/zh/record.png" alt="变量已改变 → 如果变量 → 修改变量 · 变量的值" loading="lazy"><figcaption>变量已改变 → 如果变量 → 修改变量 · 变量的值</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建两个从 0 开始的变量：<strong>score</strong> 和 <strong>record</strong>。</li><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li><li><strong>如果变量</strong>：选择 <strong>record</strong>，<strong>小于</strong>。</li><li><strong>修改变量</strong>：选择 <strong>record</strong>。</li><li><strong>变量的值</strong>：选择 <strong>score</strong>。把它的绿色菱形连接到两个框，如图所示。</li></ul></div>
+<p class="tip">💡 想在下次打开时找回纪录，请再用卡片<a href="#garder-partie">关闭游戏后保留分数</a>，并做两处改动：选择 <strong>record</strong> 而不是 <strong>score</strong>；在 <strong>读取进度</strong> 后面连接 <strong>修改变量</strong>（<strong>score</strong>，0），让分数重新从 0 开始。</p>
+<h2 id="garder-partie">关闭游戏后保留分数</h2>
+<p>每次分数变化都会保存，重新打开游戏时分数会恢复。</p>
+<figure class="capture"><img src="../img/bases/zh/garder_partie.png" alt="变量已改变 → 保存进度 · 启动时 → 读取进度" loading="lazy"><figcaption>变量已改变 → 保存进度 · 启动时 → 读取进度</figcaption></figure>
+<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li></ul></div>
+<p class="tip">💡 保存的是游戏的所有变量，不只是分数。想从零开始：<strong>删除已存进度</strong>。</p>
+<h2 id="perdre-vie">失去一条命</h2>
+<p><strong>player</strong> 碰到敌人时，失去一条命。</p>
+<figure class="capture"><img src="../img/bases/zh/perdre_vie.png" alt="当碰到标签时 → 增加变量" loading="lazy"><figcaption>当碰到标签时 → 增加变量</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建从 3 开始的变量 <strong>lives</strong>，并在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>增加变量</strong>：选择 <strong>lives</strong>，<strong>增加多少</strong> = -1。</li></ul></div>
+<p class="tip">💡 想增加一条命，把 -1 换成 1 就行。</p>
+<h2 id="recommencer">没有生命时重新开始</h2>
+<p><strong>lives</strong> 一到 0，游戏就从头开始，生命全部恢复。</p>
+<figure class="capture"><img src="../img/bases/zh/recommencer.png" alt="变量已改变 → 如果变量 → 重新开始游戏" loading="lazy"><figcaption>变量已改变 → 如果变量 → 重新开始游戏</figcaption></figure>
+<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>lives</strong>。</li><li><strong>如果变量</strong>：选择 <strong>lives</strong>，<strong>至多为</strong>，0。</li></ul></div>
+<p class="tip">💡 最后一个节点要连接到 <strong>是</strong> 出口。这张卡片与“失去一条命”配合使用。</p>
+<p class="theme-titre">📦 改变物体</p>
+<h2 id="cacher-montrer">隐藏和显示对象</h2>
+<p><strong>btn1</strong> 隐藏 <strong>player</strong>，<strong>btn2</strong> 让它再次出现。</p>
+<figure class="capture"><img src="../img/bases/zh/cacher_montrer.png" alt="点按对象时 → 隐藏 · 点按对象时 → 显示" loading="lazy"><figcaption>点按对象时 → 隐藏 · 点按对象时 → 显示</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li><li><strong>点按对象时</strong>：选择 <strong>btn2</strong>。</li><li><strong>显示</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 用 <strong>销毁</strong>，对象会永远消失。用 <strong>隐藏</strong>，它还可以回来。</p>
 <h2 id="toucher-detruire">点击物体让它消失</h2>
 <p>点击气球：它消失，得 1 分。</p>
 <figure class="capture"><img src="../img/bases/zh/toucher_detruire.png" alt="点按对象时 → 销毁 → 增加变量" loading="lazy"><figcaption>点按对象时 → 销毁 → 增加变量</figcaption></figure>
@@ -218,16 +260,42 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/zh/cle_porte.png" alt="互相碰到时 → 销毁 → 销毁" loading="lazy"><figcaption>互相碰到时 → 销毁 → 销毁</figcaption></figure>
 <div class="method"><ul><li><strong>先做</strong>：门的行为是 <strong>固体（不会移动）</strong>：它挡住去路。</li><li><strong>互相碰到时</strong>：选择 <strong>player</strong>，<strong>key</strong>。</li><li><strong>销毁</strong>：选择 <strong>key</strong>。</li><li><strong>销毁</strong>：选择 <strong>door</strong>。</li></ul></div>
 <p class="tip">💡 想要开门声，就在最后连接 <strong>播放声音</strong>。</p>
-<h2 id="tomber">掉下去就回到起点</h2>
-<p>如果 <strong>player</strong> 掉进洞里，就会回到开始时的位置。</p>
-<figure class="capture"><img src="../img/bases/zh/tomber.png" alt="掉入虚空 → 回到起点" loading="lazy"><figcaption>掉入虚空 → 回到起点</figcaption></figure>
-<div class="method"><ul><li><strong>掉入虚空</strong>：选择 <strong>player</strong>。</li><li><strong>回到起点</strong>：选择 <strong>player</strong>。</li></ul></div>
-<p class="tip">💡 想同时失去一条命，就在最后连接 <strong>增加变量</strong>，使用 <strong>lives</strong> 和 -1。</p>
+<h2 id="changer-image">更换物体的图片</h2>
+<p>点击 <strong>btn1</strong>，<strong>player</strong> 就换成另一张图片。</p>
+<figure class="capture"><img src="../img/bases/zh/changer_image.png" alt="点按对象时 → 更换图片" loading="lazy"><figcaption>点按对象时 → 更换图片</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：<strong>player</strong> 是一张图片，第二张图片 <strong>happy</strong> 也在项目的 <strong>Assets</strong> 里。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>更换图片</strong>：选择 <strong>player</strong>，<strong>图片名称</strong> = <strong>happy</strong>。</li></ul></div>
+<p class="tip">💡 图片名字要和 <strong>Assets</strong> 里的完全一样。</p>
+<h2 id="grandir">放大物体</h2>
+<p>点击 <strong>btn1</strong>，<strong>player</strong> 在半秒内变成两倍大。</p>
+<figure class="capture"><img src="../img/bases/zh/grandir.png" alt="点按对象时 → 平滑变大" loading="lazy"><figcaption>点按对象时 → 平滑变大</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>平滑变大</strong>：选择 <strong>player</strong>，<strong>大小</strong> = 2，<strong>秒</strong> = 0.5。</li></ul></div>
+<p class="tip">💡 恢复正常大小：1。缩小：0.5。</p>
+<p class="theme-titre">🎬 场景和游戏流程</p>
+<h2 id="changer-scene">切换场景</h2>
+<p>点按 <strong>btn1</strong> 打开另一个场景。</p>
+<figure class="capture"><img src="../img/bases/zh/changer_scene.png" alt="点按对象时 → 前往场景" loading="lazy"><figcaption>点按对象时 → 前往场景</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：创建第二个场景。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>前往场景</strong>：选择 <strong>Level 2</strong>。</li></ul></div>
+<p class="tip">💡 想要更柔和的切换，请使用 <strong>淡入淡出切换场景</strong> 节点。</p>
 <h2 id="camera-suit">摄像机跟随玩家</h2>
 <p>画面随着 <strong>player</strong> 移动：你的关卡可以比屏幕大得多。</p>
 <figure class="capture"><img src="../img/bases/zh/camera_suit.png" alt="启动时 → 摄像机跟随" loading="lazy"><figcaption>启动时 → 摄像机跟随</figcaption></figure>
 <div class="method"><ul><li><strong>摄像机跟随</strong>：选择 <strong>player</strong>。</li></ul></div>
 <p class="tip">💡 在场景里放一些布景。背景是空的，就看不出摄像机在移动。</p>
+<h2 id="dialogue">让角色说话</h2>
+<p><strong>player</strong> 碰到 <strong>friend</strong> 时，屏幕下方出现一句话。</p>
+<figure class="capture"><img src="../img/bases/zh/dialogue.png" alt="互相碰到时 → 说话" loading="lazy"><figcaption>互相碰到时 → 说话</figcaption></figure>
+<div class="method"><ul><li><strong>互相碰到时</strong>：选择 <strong>player</strong>，<strong>friend</strong>。</li><li><strong>说话</strong>：<strong>谁在说话</strong> = <strong>friend</strong>，<strong>文本内容</strong> = <strong>你好！</strong></li></ul></div>
+<p class="tip">💡 点击这句话就能关闭它。游戏在后面继续运行：想停下来，请再用卡片<a href="#pause">暂停游戏</a>。</p>
+<h2 id="pause">暂停游戏</h2>
+<p><strong>btn1</strong> 让一切停下，<strong>btn2</strong> 让游戏继续。</p>
+<figure class="capture"><img src="../img/bases/zh/pause.png" alt="点按对象时 → 暂停游戏 · 点按对象时 → 暂停游戏" loading="lazy"><figcaption>点按对象时 → 暂停游戏 · 点按对象时 → 暂停游戏</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>暂停游戏</strong>：选择 <strong>暂停</strong>。</li><li><strong>点按对象时</strong>：选择 <strong>btn2</strong>。</li><li><strong>暂停游戏</strong>：选择 <strong>恢复</strong>。</li></ul></div>
+<p class="tip">💡 暂停时按钮仍然有效：所以才能继续游戏。</p>
+<h2 id="attendre">等待，然后行动</h2>
+<p>点按 <strong>btn1</strong> 2 秒后，<strong>player</strong> 消失。</p>
+<figure class="capture"><img src="../img/bases/zh/attendre.png" alt="点按对象时 → 等待 → 隐藏" loading="lazy"><figcaption>点按对象时 → 等待 → 隐藏</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>等待</strong>：2 s。</li><li><strong>隐藏</strong>：选择 <strong>player</strong>。</li></ul></div>
+<p class="tip">💡 等待期间，游戏的其他部分继续运行。</p>
 <h2 id="temps">倒计时</h2>
 <p>时间每秒减 1，到 0 停止。</p>
 <figure class="capture"><img src="../img/bases/zh/temps.png" alt="每隔 → 如果变量 → 增加变量" loading="lazy"><figcaption>每隔 → 如果变量 → 增加变量</figcaption></figure>
@@ -238,16 +306,27 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <figure class="capture"><img src="../img/bases/zh/hasard.png" alt="点按对象时 → 随机抽取" loading="lazy"><figcaption>点按对象时 → 随机抽取</figcaption></figure>
 <div class="method"><ul><li><strong>先做</strong>：创建变量 <strong>number</strong>，再放一个 <strong>文本</strong> 对象，里面写 <code>{number}</code>。</li><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>随机抽取</strong>：选择 <strong>number</strong>，<strong>从</strong> = 1，<strong>到</strong> = 6。</li></ul></div>
 <p class="tip">💡 想要二分之一的机会，就抽 1 到 2 的数字。</p>
+<p class="theme-titre">🔊 声音和特效</p>
+<h2 id="jouer-son">播放声音</h2>
+<p>每次点按 <strong>btn1</strong> 都会听到一个声音。</p>
+<figure class="capture"><img src="../img/bases/zh/jouer_son.png" alt="点按对象时 → 播放声音" loading="lazy"><figcaption>点按对象时 → 播放声音</figcaption></figure>
+<div class="method"><ul><li><strong>点按对象时</strong>：选择 <strong>btn1</strong>。</li><li><strong>播放声音</strong>：选择 <strong>金币</strong>。</li></ul></div>
+<p class="tip">💡 你添加到项目里的声音也在同一个列表中。</p>
 <h2 id="musique">播放背景音乐</h2>
 <p>音乐随游戏开始，并循环播放。</p>
 <figure class="capture"><img src="../img/bases/zh/musique.png" alt="启动时 → 播放音乐" loading="lazy"><figcaption>启动时 → 播放音乐</figcaption></figure>
 <div class="method"><ul><li><strong>先做</strong>：在项目的 <strong>Assets</strong> 里添加一首音乐，或用<a href="musique.html">音乐工具</a>自己创作。</li><li><strong>播放音乐</strong>：选择 <strong>game</strong>。</li></ul></div>
 <p class="tip">💡 切换场景时音乐会继续。要停止：<strong>停止音乐</strong>。</p>
-<h2 id="garder-partie">关闭游戏后保留分数</h2>
-<p>每次分数变化都会保存，重新打开游戏时分数会恢复。</p>
-<figure class="capture"><img src="../img/bases/zh/garder_partie.png" alt="变量已改变 → 保存进度 · 启动时 → 读取进度" loading="lazy"><figcaption>变量已改变 → 保存进度 · 启动时 → 读取进度</figcaption></figure>
-<div class="method"><ul><li><strong>变量已改变</strong>：选择 <strong>score</strong>。</li></ul></div>
-<p class="tip">💡 保存的是游戏的所有变量，不只是分数。想从零开始：<strong>删除已存进度</strong>。</p>
+<h2 id="trembler">让屏幕震动</h2>
+<p><strong>player</strong> 碰到敌人时，屏幕震动，并听到撞击声。</p>
+<figure class="capture"><img src="../img/bases/zh/trembler.png" alt="当碰到标签时 → 屏幕震动 → 播放声音" loading="lazy"><figcaption>当碰到标签时 → 屏幕震动 → 播放声音</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在每个敌人的 <strong>标签</strong> 框中写 <strong>enemy</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>enemy</strong>。</li><li><strong>屏幕震动</strong>：0.4 s。</li><li><strong>播放声音</strong>：选择 <strong>击打</strong>。</li></ul></div>
+<p class="tip">💡 震动要短：不到半秒就够了。</p>
+<h2 id="etoiles">捡东西时冒出星星</h2>
+<p>金币在一小阵星星中消失。</p>
+<figure class="capture"><img src="../img/bases/zh/etoiles.png" alt="当碰到标签时 → 粒子爆发 → 销毁" loading="lazy"><figcaption>当碰到标签时 → 粒子爆发 → 销毁</figcaption></figure>
+<div class="method"><ul><li><strong>先做</strong>：在每枚金币的 <strong>标签</strong> 框中写 <strong>coin</strong>。</li><li><strong>当碰到标签时</strong>：选择 <strong>player</strong>，<strong>标签</strong> = <strong>coin</strong>。</li><li><strong>粒子爆发</strong>：选择 <strong>相关对象</strong>，<strong>星星</strong>。</li><li><strong>销毁</strong>：选择 <strong>相关对象</strong>。它就是刚刚被碰到的金币。</li></ul></div>
+<p class="tip">💡 把 <strong>销毁</strong> 放在最后。想加分，就在后面连接 <strong>增加变量</strong>。</p>
 <p class="tip">🚀 <strong>YopD 一直在不断改进！</strong> 它可能比这份帮助稍微新一点：也许某个按钮换了位置，或者某个新功能还没有写进来。想试试看，有问题或想法？欢迎来 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 找我们，我们很乐意回答。</p>
 </main>
 <footer>YopD · 用节点做基础功能</footer>

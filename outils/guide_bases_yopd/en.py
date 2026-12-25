@@ -6,33 +6,6 @@ DESCRIPTION = "Mini cards for beginners in YopD: move an object, jump, score, li
 DEPUIS = "The names **btn1**, **player**, **coin**… are examples: use the names of your own objects."
 PIED = "YopD · The basics with nodes"
 BLOCS = [
- ('ul', [
-  "[Move an object with a button](#deplacer-bouton)",
-  "[Move while the button is held](#tenir)",
-  "[Jump with a button](#sauter)",
-  "[Show the score](#afficher-score)",
-  "[Collect a coin](#ramasser)",
-  "[Lose a life](#perdre-vie)",
-  "[Restart when there are no lives left](#recommencer)",
-  "[Do something when the score is 10](#score-10)",
-  "[Change scene](#changer-scene)",
-  "[Hide and show an object](#cacher-montrer)",
-  "[Play a sound](#jouer-son)",
-  "[Wait, then act](#attendre)",
-  "[Shoot a bullet](#tirer)",
-  "[Destroy an enemy with a bullet](#toucher-ennemi)",
-  "[An enemy that chases the player](#poursuivre)",
-  "[Make enemies appear](#apparaitre)",
-  "[Tap an object to make it disappear](#toucher-detruire)",
-  "[A key that opens a door](#cle-porte)",
-  "[Go back to the start after a fall](#tomber)",
-  "[The camera follows the player](#camera-suit)",
-  "[A countdown](#temps)",
-  "[A random number](#hasard)",
-  "[Add music](#musique)",
-  "[Keep the score when the game is closed](#garder-partie)",
- ]),
-
  ('h2', "Move an object with a button", 'deplacer-bouton'),
  ('p', "Each tap on **btn1** moves **player** one metre to the right."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -268,4 +241,119 @@ BLOCS = [
   "**{N:Variable changée}**: choose **score**.",
  ]),
  ('tip', "All the game's variables are saved, not only the score. To start from zero: **{N:Effacer la partie gardée}**."),
+
+ ('h2', "Pause the game", 'pause'),
+ ('p', "**btn1** stops everything, **btn2** starts the game again."),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: choose **btn1**.",
+  "**{N:Pause du jeu}**: choose **{N:Mettre en pause}**.",
+  "**{N:Au clic sur un objet}**: choose **btn2**.",
+  "**{N:Pause du jeu}**: choose **{N:Reprendre}**.",
+ ]),
+ ('tip', "Buttons still work during the pause: that's how you can resume."),
+
+ ('h2', "Make a character talk", 'dialogue'),
+ ('p', "When **player** touches **friend**, a sentence appears at the bottom of the screen."),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**: choose **player**, **friend**.",
+  "**{N:Dire}**: **{N:Qui parle}** = **friend**, **{N:Le texte}** = **Hello!**",
+ ]),
+ ('tip', "Tap the sentence to close it. The game goes on behind it: to stop it, also use the card [Pause the game](#pause)."),
+
+ ('h2', "Change an object's image", 'changer-image'),
+ ('p', "A tap on **btn1** gives **player** another image."),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**First**: **player** is an image, and a second image, **happy**, is in your project's **{N:Assets}**.",
+  "**{N:Au clic sur un objet}**: choose **btn1**.",
+  "**{N:Changer l'image}**: choose **player**, **{N:Nom de l'image}** = **happy**.",
+ ]),
+ ('tip', "Write the image name exactly as it appears in the **{N:Assets}**."),
+
+ ('h2', "Make an object bigger", 'grandir'),
+ ('p', "A tap on **btn1** makes **player** twice as big, in half a second."),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: choose **btn1**.",
+  "**{N:Grandir en douceur}**: choose **player**, **{N:Taille}** = 2, **{N:Secondes}** = 0.5.",
+ ]),
+ ('tip', "To go back to normal size: 1. To shrink it: 0.5."),
+
+ ('h2', "An object that follows the finger", 'suivre-doigt'),
+ ('p', "As long as a finger is on the screen, **player** moves toward it."),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**: choose **player**, 10 m/s.",
+ ]),
+ ('tip', "It stops when you lift your finger. To make it stop following for good, set 0 m/s."),
+
+ ('h2', "A platform that goes back and forth", 'aller-retour'),
+ ('p', "As soon as the game starts, the platform moves 3 m, comes back, and starts again."),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**: choose **platform**, 3 m.",
+ ]),
+ ('tip', "This also works for an enemy on patrol. To carry the player, use the **{N:Plateforme mobile}** [behavior](guide:comportement) instead: no node needed."),
+
+ ('h2', "Keep the best score", 'record'),
+ ('p', "When the score beats the record, the record takes its value."),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**First**: create two variables, **score** and **record**, that start at 0.",
+  "**{N:Variable changée}**: choose **score**.",
+  "**{N:Si variable}**: choose **record**, **{N:est plus petite que}**.",
+  "**{N:Modifier variable}**: choose **record**.",
+  "**{N:Valeur de variable}**: choose **score**. Connect its green diamond to both boxes, as in the picture.",
+ ]),
+ ('tip', "To find the record again next time, also use the card [Keep the score when the game is closed](#garder-partie) with two changes: choose **record** instead of **score**, and connect **{N:Modifier variable}** (**score**, 0) after **{N:Reprendre la partie}**, so that the score starts again from 0."),
+
+ ('h2', "Make an object spin", 'tourner'),
+ ('p', "As soon as the game starts, the wheel spins without stopping."),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**: choose **wheel**, 90 °/s.",
+ ]),
+ ('tip', "90 °/s is one turn in 4 seconds. With -90, it spins the other way."),
+
+ ('h2', "Shake the screen", 'trembler'),
+ ('p', "When **player** touches an enemy, the screen shakes and you hear a hit."),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**First**: write **enemy** in the **{N:Tag}** box of each enemy.",
+  "**{N:Quand touche un tag}**: choose **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Tremblement}**: 0.4 s.",
+  "**{N:Jouer un son}**: choose **{N:Coup}**.",
+ ]),
+ ('tip', "Keep the shake short: less than half a second is enough."),
+
+ ('h2', "Stars when you collect something", 'etoiles'),
+ ('p', "The coin disappears in a little burst of stars."),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**First**: write **coin** in the **{N:Tag}** box of each coin.",
+  "**{N:Quand touche un tag}**: choose **player**, **{N:Tag}** = **coin**.",
+  "**{N:Salve de particules}**: choose **{N:L'objet concerné}**, **{N:Étoiles}**.",
+  "**{N:Détruire}**: choose **{N:L'objet concerné}**. It's the coin that was just touched.",
+ ]),
+ ('tip', "Put **{N:Détruire}** last. For points, connect **{N:Ajouter à variable}** at the end."),
+
+ ('h2', "Go to a precise spot", 'glisser'),
+ ('p', "A tap on **btn1** makes **player** glide to a point in 1 second."),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: choose **btn1**.",
+  "**{N:Glisser vers un point}**: choose **player**, 1 s, **{N:X}** = 4, **{N:Y}** = 1.",
+ ]),
+ ('tip', "The point X = 0, Y = 0 is the middle of the scene. To get there instantly, use **{N:Placer à}**."),
+
+ ('h2', "Jump by tapping the screen", 'toucher-ecran'),
+ ('p', "Tap anywhere on the screen: **player** jumps."),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**First**: **player**'s behavior is **{N:Tombe (gravité)}**, the ground's is **{N:Solide (ne bouge pas)}**.",
+  "**{N:Sauter}**: choose **player**, 2 m.",
+ ]),
+ ('tip', "Handy on a phone: no button needed."),
 ]

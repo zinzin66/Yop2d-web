@@ -6,33 +6,6 @@ DESCRIPTION = "YopD 新手迷你卡片：移动对象、跳跃、分数、生命
 DEPUIS = "**btn1**、**player**、**coin** 等名称只是示例：请使用你自己对象的名称。"
 PIED = "YopD · 用节点做基础功能"
 BLOCS = [
- ('ul', [
-  "[用按钮移动对象](#deplacer-bouton)",
-  "[按住时一直移动](#tenir)",
-  "[用按钮跳跃](#sauter)",
-  "[显示分数](#afficher-score)",
-  "[捡金币](#ramasser)",
-  "[失去一条命](#perdre-vie)",
-  "[没有生命时重新开始](#recommencer)",
-  "[分数到 10 时做某件事](#score-10)",
-  "[切换场景](#changer-scene)",
-  "[隐藏和显示对象](#cacher-montrer)",
-  "[播放声音](#jouer-son)",
-  "[等待，然后行动](#attendre)",
-  "[发射子弹](#tirer)",
-  "[用子弹消灭敌人](#toucher-ennemi)",
-  "[追赶玩家的敌人](#poursuivre)",
-  "[让敌人不断出现](#apparaitre)",
-  "[点击物体让它消失](#toucher-detruire)",
-  "[用钥匙开门](#cle-porte)",
-  "[掉下去就回到起点](#tomber)",
-  "[摄像机跟随玩家](#camera-suit)",
-  "[倒计时](#temps)",
-  "[随机数字](#hasard)",
-  "[播放背景音乐](#musique)",
-  "[关闭游戏后保留分数](#garder-partie)",
- ]),
-
  ('h2', "用按钮移动对象", 'deplacer-bouton'),
  ('p', "每次点按 **btn1**，**player** 就向右移动一米。"),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -268,4 +241,119 @@ BLOCS = [
   "**{N:Variable changée}**：选择 **score**。",
  ]),
  ('tip', "保存的是游戏的所有变量，不只是分数。想从零开始：**{N:Effacer la partie gardée}**。"),
+
+ ('h2', "暂停游戏", 'pause'),
+ ('p', "**btn1** 让一切停下，**btn2** 让游戏继续。"),
+ ('img', 'bases/{langue}/pause.png', "{N:Au clic sur un objet} → {N:Pause du jeu} · {N:Au clic sur un objet} → {N:Pause du jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Pause du jeu}**：选择 **{N:Mettre en pause}**。",
+  "**{N:Au clic sur un objet}**：选择 **btn2**。",
+  "**{N:Pause du jeu}**：选择 **{N:Reprendre}**。",
+ ]),
+ ('tip', "暂停时按钮仍然有效：所以才能继续游戏。"),
+
+ ('h2', "让角色说话", 'dialogue'),
+ ('p', "**player** 碰到 **friend** 时，屏幕下方出现一句话。"),
+ ('img', 'bases/{langue}/dialogue.png', "{N:Quand se touchent} → {N:Dire}"),
+ ('ul', [
+  "**{N:Quand se touchent}**：选择 **player**，**friend**。",
+  "**{N:Dire}**：**{N:Qui parle}** = **friend**，**{N:Le texte}** = **你好！**",
+ ]),
+ ('tip', "点击这句话就能关闭它。游戏在后面继续运行：想停下来，请再用卡片[暂停游戏](#pause)。"),
+
+ ('h2', "更换物体的图片", 'changer-image'),
+ ('p', "点击 **btn1**，**player** 就换成另一张图片。"),
+ ('img', 'bases/{langue}/changer_image.png', "{N:Au clic sur un objet} → {N:Changer l'image}"),
+ ('ul', [
+  "**先做**：**player** 是一张图片，第二张图片 **happy** 也在项目的 **{N:Assets}** 里。",
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Changer l'image}**：选择 **player**，**{N:Nom de l'image}** = **happy**。",
+ ]),
+ ('tip', "图片名字要和 **{N:Assets}** 里的完全一样。"),
+
+ ('h2', "放大物体", 'grandir'),
+ ('p', "点击 **btn1**，**player** 在半秒内变成两倍大。"),
+ ('img', 'bases/{langue}/grandir.png', "{N:Au clic sur un objet} → {N:Grandir en douceur}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Grandir en douceur}**：选择 **player**，**{N:Taille}** = 2，**{N:Secondes}** = 0.5。",
+ ]),
+ ('tip', "恢复正常大小：1。缩小：0.5。"),
+
+ ('h2', "跟随手指的物体", 'suivre-doigt'),
+ ('p', "只要手指放在屏幕上，**player** 就朝手指移动。"),
+ ('img', 'bases/{langue}/suivre_doigt.png', "{N:Au démarrage} → {N:Suivre le doigt}"),
+ ('ul', [
+  "**{N:Suivre le doigt}**：选择 **player**，10 m/s。",
+ ]),
+ ('tip', "抬起手指，它就停下。想让它完全不再跟随，就设为 0 m/s。"),
+
+ ('h2', "来回移动的平台", 'aller-retour'),
+ ('p', "游戏一开始，平台前进 3 米，再返回，然后重复。"),
+ ('img', 'bases/{langue}/aller_retour.png', "{N:Au démarrage} → {N:Aller-retour}"),
+ ('ul', [
+  "**{N:Aller-retour}**：选择 **platform**，3 m。",
+ ]),
+ ('tip', "也可以用于巡逻的敌人。如果要载着玩家移动，最好用[行为](guide:comportement) **{N:Plateforme mobile}**：不需要任何节点。"),
+
+ ('h2', "保留最高分", 'record'),
+ ('p', "分数超过纪录时，纪录就变成这个分数。"),
+ ('img', 'bases/{langue}/record.png', "{N:Variable changée} → {N:Si variable} → {N:Modifier variable} · {N:Valeur de variable}"),
+ ('ul', [
+  "**先做**：创建两个从 0 开始的变量：**score** 和 **record**。",
+  "**{N:Variable changée}**：选择 **score**。",
+  "**{N:Si variable}**：选择 **record**，**{N:est plus petite que}**。",
+  "**{N:Modifier variable}**：选择 **record**。",
+  "**{N:Valeur de variable}**：选择 **score**。把它的绿色菱形连接到两个框，如图所示。",
+ ]),
+ ('tip', "想在下次打开时找回纪录，请再用卡片[关闭游戏后保留分数](#garder-partie)，并做两处改动：选择 **record** 而不是 **score**；在 **{N:Reprendre la partie}** 后面连接 **{N:Modifier variable}**（**score**，0），让分数重新从 0 开始。"),
+
+ ('h2', "让物体旋转", 'tourner'),
+ ('p', "游戏一开始，轮子就不停地转动。"),
+ ('img', 'bases/{langue}/tourner.png', "{N:Au démarrage} → {N:Tourner}"),
+ ('ul', [
+  "**{N:Tourner}**：选择 **wheel**，90 °/s。",
+ ]),
+ ('tip', "90 °/s 就是 4 秒转一圈。用 -90 就朝反方向转。"),
+
+ ('h2', "让屏幕震动", 'trembler'),
+ ('p', "**player** 碰到敌人时，屏幕震动，并听到撞击声。"),
+ ('img', 'bases/{langue}/trembler.png', "{N:Quand touche un tag} → {N:Tremblement} → {N:Jouer un son}"),
+ ('ul', [
+  "**先做**：在每个敌人的 **{N:Tag}** 框中写 **enemy**。",
+  "**{N:Quand touche un tag}**：选择 **player**，**{N:Tag}** = **enemy**。",
+  "**{N:Tremblement}**：0.4 s。",
+  "**{N:Jouer un son}**：选择 **{N:Coup}**。",
+ ]),
+ ('tip', "震动要短：不到半秒就够了。"),
+
+ ('h2', "捡东西时冒出星星", 'etoiles'),
+ ('p', "金币在一小阵星星中消失。"),
+ ('img', 'bases/{langue}/etoiles.png', "{N:Quand touche un tag} → {N:Salve de particules} → {N:Détruire}"),
+ ('ul', [
+  "**先做**：在每枚金币的 **{N:Tag}** 框中写 **coin**。",
+  "**{N:Quand touche un tag}**：选择 **player**，**{N:Tag}** = **coin**。",
+  "**{N:Salve de particules}**：选择 **{N:L'objet concerné}**，**{N:Étoiles}**。",
+  "**{N:Détruire}**：选择 **{N:L'objet concerné}**。它就是刚刚被碰到的金币。",
+ ]),
+ ('tip', "把 **{N:Détruire}** 放在最后。想加分，就在后面连接 **{N:Ajouter à variable}**。"),
+
+ ('h2', "移动到指定位置", 'glisser'),
+ ('p', "点击 **btn1**，**player** 在 1 秒内滑到一个点。"),
+ ('img', 'bases/{langue}/glisser.png', "{N:Au clic sur un objet} → {N:Glisser vers un point}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Glisser vers un point}**：选择 **player**，1 s，**{N:X}** = 4，**{N:Y}** = 1。",
+ ]),
+ ('tip', "X = 0、Y = 0 是场景的中心。想一下子到达，请用 **{N:Placer à}**。"),
+
+ ('h2', "点击屏幕就跳", 'toucher-ecran'),
+ ('p', "点击屏幕任何地方：**player** 就跳起来。"),
+ ('img', 'bases/{langue}/toucher_ecran.png', "{N:Au toucher de l'écran} → {N:Sauter}"),
+ ('ul', [
+  "**先做**：**player** 的行为是 **{N:Tombe (gravité)}**，地面的行为是 **{N:Solide (ne bouge pas)}**。",
+  "**{N:Sauter}**：选择 **player**，2 m。",
+ ]),
+ ('tip', "在手机上很方便：不需要按钮。"),
 ]

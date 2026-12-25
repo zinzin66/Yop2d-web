@@ -42,11 +42,31 @@
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
  font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
 .yopd-barre summary::-webkit-details-marker { display: none; }
 .yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
 .yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
 .yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
  border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
 .yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
 .yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
@@ -84,7 +104,10 @@ html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-bl
 html[dir="rtl"] table.ordres th { text-align: right; }
 html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
-@media (max-width: 640px) { table.ordres td:first-child { white-space: normal; }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
   table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
 </style>
 </head>
@@ -92,30 +115,12 @@ html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
 <nav class="yopd-barre" aria-label="YopD">
 <a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
 <details><summary>Ayuda ▾</summary><div class="liste">
-<a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a>
-<a href="accueil.html">La pantalla de inicio</a>
-<a href="bases.html">Lo básico con los nodos</a>
-<a href="essentiel.html">Lo esencial</a>
-<a href="scripts.html">Los scripts en YopD</a>
-<a href="noeud-script.html">Crear un nodo con un script</a>
-<a href="novel.html">El modo Novel</a>
-<a href="portrait.html">Retrato animado</a>
-<a href="musique.html">Música</a>
-<a href="langue.html">Elegir el idioma</a>
-<a href="particules.html">Efectos de partículas</a>
-<a href="animation.html">Animación</a>
-<a href="texte.html">Texto</a>
-<a href="titres.html">Títulos</a>
-<a href="retouche.html">Retoque</a>
-<a href="prefab.html">Prefab</a>
-<a href="objet.html">Ajustes de un objeto</a>
-<a href="comportement.html">Comportamiento</a>
-<a href="variables.html">Variables</a>
-<a href="scene.html">Ajustes de la escena</a>
-<a href="camera-3d.html">Cámara de una escena 3D</a>
-<a href="interface.html">Botones e interfaz</a>
-<a href="projet.html">Menú Proyecto</a>
-<a href="pc.html" class="ici" aria-current="page">YopD en PC</a>
+<details><summary>🚀 Empezar</summary><a href="accueil.html">La pantalla de inicio</a><a href="bases.html">Lo básico con los nodos</a><a href="essentiel.html">Lo esencial</a><a href="langue.html">Elegir el idioma</a></details>
+<details><summary>🧩 Nodos, variables y scripts</summary><a href="../../en/noeuds.html" lang="en" dir="ltr">🧩 All the nodes</a><a href="variables.html">Variables</a><a href="scripts.html">Los scripts en YopD</a><a href="noeud-script.html">Crear un nodo con un script</a></details>
+<details><summary>🎮 Objetos y escenas</summary><a href="objet.html">Ajustes de un objeto</a><a href="comportement.html">Comportamiento</a><a href="prefab.html">Prefab</a><a href="interface.html">Botones e interfaz</a><a href="scene.html">Ajustes de la escena</a><a href="camera-3d.html">Cámara de una escena 3D</a></details>
+<details><summary>🎨 Imágenes, textos y música</summary><a href="texte.html">Texto</a><a href="titres.html">Títulos</a><a href="retouche.html">Retoque</a><a href="animation.html">Animación</a><a href="particules.html">Efectos de partículas</a><a href="musique.html">Música</a></details>
+<details><summary>📖 Historias y retratos</summary><a href="novel.html">El modo Novel</a><a href="portrait.html">Retrato animado</a></details>
+<details open><summary>📦 Compartir tu juego, YopD en PC</summary><a href="projet.html">Menú Proyecto</a><a href="pc.html" class="ici" aria-current="page">YopD en PC</a></details>
 </div></details>
 <a class="chercher" href="../../es/recherche.html">🔍 Buscar</a>
 <a class="retour" href="../../../es/index.html">← Yop2D</a>
