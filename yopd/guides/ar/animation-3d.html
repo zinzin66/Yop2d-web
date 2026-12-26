@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحريك نموذج ثلاثي الأبعاد في YopD | YopD</title>
+<meta name="description" content="فتح صندوق، جعل روبوت يلوّح بيده، تحريك ذراعي شخصية: أداة التحريك ثلاثي الأبعاد في YopD تحرّك النموذج بإصبعك، دون تثبيت أي شيء آخر.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation-3d.html">
+<meta property="og:title" content="تحريك نموذج ثلاثي الأبعاد في YopD | YopD">
+<meta property="og:description" content="فتح صندوق، جعل روبوت يلوّح بيده، تحريك ذراعي شخصية: أداة التحريك ثلاثي الأبعاد في YopD تحرّك النموذج بإصبعك، دون تثبيت أي شيء آخر.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation-3d.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation-3d.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation-3d.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation-3d.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation-3d.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation-3d.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation-3d.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation-3d.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation-3d.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation-3d.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation-3d.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation-3d.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ar/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>المساعدة ▾</summary><div class="liste">
+<details><summary>🚀 البداية</summary><a href="accueil.html">الشاشة الرئيسية</a><a href="bases.html">الأساسيات باستخدام العقد</a><a href="essentiel.html">أهم ما يجب معرفته</a><a href="langue.html">اختيار اللغة</a></details>
+<details><summary>🧩 العُقد والمتغيرات والسكربتات</summary><a href="../../ar/noeuds.html">🧩 كل العقد</a><a href="variables.html">المتغيرات</a><a href="scripts.html">السكربتات في YopD</a><a href="noeud-script.html">إنشاء عقدة بسكربت</a></details>
+<details><summary>🎮 العناصر والمشاهد</summary><a href="objet.html">إعدادات الكائن</a><a href="comportement.html">السلوك</a><a href="prefab.html">بريفاب</a><a href="interface.html">الأزرار والواجهة</a><a href="scene.html">إعدادات المشهد</a><a href="camera-3d.html">كاميرا مشهد 3D</a></details>
+<details open><summary>🎨 الصور والنصوص والموسيقى</summary><a href="texte.html">نص</a><a href="titres.html">عناوين</a><a href="retouche.html">تنقيح</a><a href="animation.html">الرسوم المتحركة</a><a href="animation-3d.html" class="ici" aria-current="page">تحريك ثلاثي الأبعاد</a><a href="particules.html">مؤثرات الجسيمات</a><a href="musique.html">الموسيقى</a></details>
+<details><summary>📖 القصص والصور الناطقة</summary><a href="novel.html">وضع Novel</a><a href="portrait.html">الصورة الشخصية المتحركة</a></details>
+<details><summary>📦 مشاركة اللعبة وYopD على الحاسوب</summary><a href="projet.html">قائمة المشروع</a><a href="pc.html">‏YopD على الحاسوب</a></details>
+</div></details>
+<a class="chercher" href="../../ar/recherche.html">🔍 بحث</a>
+<a class="retour" href="../../../ar/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>تحريك نموذج ثلاثي الأبعاد في YopD</h1>
+<p>دليل · مع لقطات شاشة</p>
+<p class="langues" dir="ltr"><a href="../animation-3d.html" hreflang="fr">Français</a> · <a href="../en/animation-3d.html" hreflang="en">English</a> · <a href="../es/animation-3d.html" hreflang="es">Español</a> · <a href="../de/animation-3d.html" hreflang="de">Deutsch</a> · <a href="../it/animation-3d.html" hreflang="it">Italiano</a> · <a href="../pt/animation-3d.html" hreflang="pt">Português</a> · <a href="../ru/animation-3d.html" hreflang="ru">Русский</a> · <a href="../id/animation-3d.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation-3d.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation-3d.html" hreflang="zh">中文</a> · <a href="../ja/animation-3d.html" hreflang="ja">日本語</a> · <strong>العربية</strong> · <a href="../fa/animation-3d.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 267. لقطات الشاشة بالفرنسية.</p>
+<h2 id="but">ما فائدتها</h2>
+<p>غالبًا ما يأتي النموذج ثلاثي الأبعاد ساكنًا. مع أداة <strong>تحريك ثلاثي الأبعاد</strong> تمنحه حركة مباشرة داخل YopD. هناك 3 طرق:</p>
+<div class="method"><ul><li><strong>القطع</strong>: تحريك جزء من النموذج، مثل غطاء صندوق أو باب أو عجلة.</li><li><strong>هيكل عظمي</strong>: ثني ذراعي شخصية أو ساقيها أو رأسها، إذا كانت لها عظام.</li><li><strong>إعارة حركة</strong>: استعمال مشية أو قفزة شخصية أخرى في المشروع.</li></ul></div>
+<h2 id="ouvrir">فتح الأداة</h2>
+<div class="method"><ol><li>المس <strong>أدوات</strong> أعلى الشاشة، ثم <strong>تحريك ثلاثي الأبعاد...</strong>.</li><li>في نافذة <strong>اختر نموذجًا</strong>، المس صورة النموذج الذي تريد تحريكه.</li><li>اختر تبويب <strong>القطع</strong> أو <strong>هيكل عظمي</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_1.jpg" alt="تحريك ثلاثي الأبعاد... موجودة في قائمة أدوات" loading="lazy"><figcaption>تحريك ثلاثي الأبعاد... موجودة في قائمة أدوات</figcaption></figure>
+<figure class="capture"><img src="../img/anim3d_2.jpg" alt="كل النماذج ثلاثية الأبعاد في المشروع مع صورها" loading="lazy"><figcaption>كل النماذج ثلاثية الأبعاد في المشروع مع صورها</figcaption></figure>
+<p class="tip">💡 القائمة فارغة؟ استورد أولًا نموذجًا في Assets. الصيغ المقبولة موجودة في <a href="essentiel.html">أهم ما يجب معرفته</a>.</p>
+<h2 id="ecran">شاشة الأداة</h2>
+<figure class="capture"><img src="../img/anim3d_3.jpg" alt="في اليسار القطع، وفي الوسط النموذج، وفي اليمين الإعدادات، وفي الأسفل الزمن" loading="lazy"><figcaption>في اليسار القطع، وفي الوسط النموذج، وفي اليمين الإعدادات، وفي الأسفل الزمن</figcaption></figure>
+<div class="method"><ul><li><strong>في اليسار</strong>: قائمة القطع أو العظام. يمكنك أيضًا لمس القطعة على النموذج. كرة صفراء تبيّن القطعة المختارة.</li><li><strong>في الوسط</strong>: اسحب إصبعك للدوران حول النموذج.</li><li><strong>في اليمين</strong>: أشرطة ضبط القطعة. صفحة <strong>تدوير</strong> تميلها أو تديرها، وصفحة <strong>تحريك، حجم</strong> تنقلها أو تكبّرها أو تصغّرها.</li><li><strong>في الأسفل</strong>: الإطارات الرئيسية. الإطار الرئيسي هو وضعية في لحظة محددة. يحسب YopD وحده الحركة بين وضعيتين.</li></ul></div>
+<h2 id="coffre">مثال: صندوق ينفتح</h2>
+<div class="method"><ol><li>افتح نموذج الصندوق والمس <strong>جديدة</strong>: تحصل على 3 إطارات رئيسية، عند 0 و0.5 و1 ثانية.</li><li>المس الأخير (1)، ثم <strong>− إطار رئيسي</strong>. يبقى اثنان: مغلق ثم مفتوح.</li><li>المس الإطار الرئيسي 0.5، ثم الغطاء في القائمة اليسرى.</li><li>اسحب شريط <strong>إمالة للأمام / للخلف</strong> حتى ينفتح الغطاء.</li><li>أزل العلامة عن <strong>باستمرار</strong>: ينفتح الصندوق مرة واحدة ويبقى مفتوحًا.</li><li>المس <strong>عرض</strong> للمشاهدة، ثم <strong>حفظ</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_5.jpg" alt="الغطاء مائل إلى الخلف في الإطار الرئيسي الثاني، وباستمرار بلا علامة" loading="lazy"><figcaption>الغطاء مائل إلى الخلف في الإطار الرئيسي الثاني، وباستمرار بلا علامة</figcaption></figure>
+<p class="tip">💡 لرؤية النتيجة فورًا، افتح المشروع المتاح على الإنترنت «تجربة التحريك ثلاثي الأبعاد» (صفحة <strong>أمثلة</strong>): المس الصندوق فينفتح. والروبوت يلوّح لك.</p>
+<h2 id="temps">ضبط الزمن</h2>
+<div class="method"><ul><li>كل إطار رئيسي يعرض لحظته بالثواني. <strong>اسحبه</strong> لتصبح الحركة أسرع أو أبطأ. الأول يبقى عند 0.</li><li>اسحب <strong>الأخير</strong> نحو اليمين لإطالة الحركة.</li><li><strong>+ إطار رئيسي</strong> يضيف وضعية، و<strong>− إطار رئيسي</strong> يزيل المختارة.</li><li>الخط الأصفر يبيّن موضع التشغيل.</li><li>أخطأت؟ السهمان <strong>↶</strong> و<strong>↷</strong> للتراجع والإعادة.</li></ul></div>
+<h2 id="squelette">تحريك شخصية بهيكلها العظمي</h2>
+<figure class="capture"><img src="../img/anim3d_4.jpg" alt="في هيكل عظمي، تعرض القائمة عظام الشخصية" loading="lazy"><figcaption>في هيكل عظمي، تعرض القائمة عظام الشخصية</figcaption></figure>
+<div class="method"><ol><li>في تبويب <strong>هيكل عظمي</strong>، اختر إطارًا رئيسيًا ثم عظمة، مثل أعلى الذراع.</li><li>اضبط الأشرطة في اليمين. كل ما هو متصل بهذه العظمة يتبعها: اليد تتبع الذراع.</li><li><strong>نسخ الوضعية إلى الجانب الآخر</strong> يفعل الشيء نفسه مع الذراع الأخرى أو الساق الأخرى.</li></ol></div>
+<h2 id="preter">إعارة حركة</h2>
+<p>شخصيتك لا تعرف المشي، لكن شخصية أخرى في المشروع تعرف؟ لا حاجة إلى إعادة كل شيء.</p>
+<figure class="capture"><img src="../img/anim3d_6.jpg" alt="اختر النموذج الآخر، ثم إحدى حركاته" loading="lazy"><figcaption>اختر النموذج الآخر، ثم إحدى حركاته</figcaption></figure>
+<div class="method"><ol><li>افتح الشخصية التي <strong>ستستقبل</strong> الحركة، ثم تبويب <strong>إعارة حركة</strong>.</li><li>في <strong>نموذج آخر</strong>، اختر النموذج الذي يعرف الحركة، ثم المس واحدة من <strong>حركاته</strong>.</li><li>المس <strong>أعرها لهذا النموذج</strong>، ثم <strong>عرض</strong> للتحقق.</li></ol></div>
+<p class="tip attention">⚠️ يجب أن تكون <strong>أسماء العظام نفسها</strong> في الشخصيتين. هذا هو الحال غالبًا إذا كانتا من الحزمة نفسها. يمكن تغيير اسم الحركة المعارة أو تقصيرها أو إطالتها أو حذفها، لكن لا يمكن تعديلها وضعية وضعية.</p>
+<h2 id="jeu">في اللعبة</h2>
+<p>إذا كان اسم الحركة «idle» أو «walk» أو «run» أو «jump»، تشغّلها اللعبة وحدها في الوقت المناسب. وإذا كانت الحركة الوحيدة للنموذج، فإنها تعمل منذ البداية.</p>
+<p><strong>فتح الصندوق عند لمسه</strong>: <strong>عند البدء</strong> ← <strong>سرعة الحركة</strong> على 0، فينتظر الصندوق. ثم <strong>عند لمس عنصر</strong> ← <strong>سرعة الحركة</strong> على 1، فينفتح.</p>
+<p>لتشغيل حركة محددة من بين عدة حركات، استعمل عقدة <strong>تشغيل الحركة المسماة</strong> واكتب اسمها.</p>
+<h2 id="souci">إذا لم ينجح الأمر</h2>
+<div class="method"><ul><li><strong>تبويب هيكل عظمي فارغ</strong>: هذا النموذج بلا عظام. الأداة لا تصنعها: استعمل <strong>القطع</strong>.</li><li><strong>توجد قطعة واحدة فقط</strong>: النموذج كتلة واحدة، فلا يمكن تحريك غطائه أو بابه وحده.</li><li><strong>الصندوق ينغلق باستمرار</strong>: أزل العلامة عن <strong>باستمرار</strong>.</li><li><strong>لا يمكن إعارة الحركة</strong>: أسماء عظام النموذجين مختلفة.</li><li><strong>المكان ضيق على الهاتف</strong>: أدر الهاتف أفقيًا.</li></ul></div>
+<h2 id="plus">للمزيد</h2>
+<p>لتحريك شخصية ثنائية الأبعاد، اقرأ <a href="animation.html">الرسوم المتحركة</a>. ولضبط كائن ثلاثي الأبعاد في المشهد، اقرأ <a href="objet.html">إعدادات الكائن</a>.</p>
+<p class="tip">🚀 <strong>يتحسّن YopD بانتظام!</strong> قد يسبق هذه المساعدة قليلًا: ربما تغيّر مكان زر، أو لم تُشرح ميزة جديدة بعد. هل تريد التجربة، أو لديك سؤال أو فكرة؟ زُرنا على <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>، وسنجيبك بكل سرور.</p>
+</main>
+<footer>YopD · تحريك ثلاثي الأبعاد</footer>
+</body>
+</html>

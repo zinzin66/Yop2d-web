@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YopD&#x27;de 3D bir modeli canlandırmak | YopD</title>
+<meta name="description" content="Bir sandığı açmak, bir robota el sallatmak, bir karakterin kollarını oynatmak: YopD&#x27;nin 3D animasyon aracı, başka bir şey kurmadan 3D modeli parmağınla canlandırır.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation-3d.html">
+<meta property="og:title" content="YopD&#x27;de 3D bir modeli canlandırmak | YopD">
+<meta property="og:description" content="Bir sandığı açmak, bir robota el sallatmak, bir karakterin kollarını oynatmak: YopD&#x27;nin 3D animasyon aracı, başka bir şey kurmadan 3D modeli parmağınla canlandırır.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation-3d.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation-3d.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation-3d.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation-3d.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation-3d.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation-3d.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation-3d.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation-3d.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation-3d.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation-3d.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation-3d.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation-3d.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../tr/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Yardım ▾</summary><div class="liste">
+<details><summary>🚀 Başlangıç</summary><a href="accueil.html">Açılış ekranı</a><a href="bases.html">Düğümlerle temel bilgiler</a><a href="essentiel.html">Bilmen gerekenler</a><a href="langue.html">Dili seçmek</a></details>
+<details><summary>🧩 Düğümler, değişkenler ve betikler</summary><a href="../../tr/noeuds.html">🧩 Bütün düğümler</a><a href="variables.html">Değişkenler</a><a href="scripts.html">YopD&#x27;de betikler</a><a href="noeud-script.html">Betikle düğüm oluşturmak</a></details>
+<details><summary>🎮 Nesneler ve sahneler</summary><a href="objet.html">Nesne ayarları</a><a href="comportement.html">Davranış</a><a href="prefab.html">Prefab</a><a href="interface.html">Düğmeler ve arayüz</a><a href="scene.html">Sahne ayarları</a><a href="camera-3d.html">3D sahnenin kamerası</a></details>
+<details open><summary>🎨 Resimler, yazılar ve müzik</summary><a href="texte.html">Metin</a><a href="titres.html">Başlıklar</a><a href="retouche.html">Rötuş</a><a href="animation.html">Animasyon</a><a href="animation-3d.html" class="ici" aria-current="page">3D animasyon</a><a href="particules.html">Parçacık efektleri</a><a href="musique.html">Müzik</a></details>
+<details><summary>📖 Hikâyeler ve portreler</summary><a href="novel.html">Novel modu</a><a href="portrait.html">Canlı portre</a></details>
+<details><summary>📦 Oyununu paylaş, PC&#x27;de YopD</summary><a href="projet.html">Proje menüsü</a><a href="pc.html">Bilgisayarda YopD</a></details>
+</div></details>
+<a class="chercher" href="../../tr/recherche.html">🔍 Ara</a>
+<a class="retour" href="../../../index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>YopD&#x27;de 3D bir modeli canlandırmak</h1>
+<p>Rehber · ekran görüntüleriyle</p>
+<p class="langues" dir="ltr"><a href="../animation-3d.html" hreflang="fr">Français</a> · <a href="../en/animation-3d.html" hreflang="en">English</a> · <a href="../es/animation-3d.html" hreflang="es">Español</a> · <a href="../de/animation-3d.html" hreflang="de">Deutsch</a> · <a href="../it/animation-3d.html" hreflang="it">Italiano</a> · <a href="../pt/animation-3d.html" hreflang="pt">Português</a> · <a href="../ru/animation-3d.html" hreflang="ru">Русский</a> · <a href="../id/animation-3d.html" hreflang="id">Bahasa Indonesia</a> · <strong>Türkçe</strong> · <a href="../zh/animation-3d.html" hreflang="zh">中文</a> · <a href="../ja/animation-3d.html" hreflang="ja">日本語</a> · <a href="../ar/animation-3d.html" hreflang="ar">العربية</a> · <a href="../fa/animation-3d.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ YopD için, 267 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır.</p>
+<h2 id="but">Ne işe yarar</h2>
+<p>3D modeller çoğu zaman hareketsiz gelir. <strong>3D animasyon</strong> aracıyla modeli doğrudan YopD içinde hareket ettirirsin. 3 yol var:</p>
+<div class="method"><ul><li><strong>Parçalar</strong>: modelin bir parçasını oynatmak; örneğin sandığın kapağı, bir kapı ya da tekerlek.</li><li><strong>İskelet</strong>: kemikleri olan bir karakterin kollarını, bacaklarını ya da başını bükmek.</li><li><strong>Animasyon ödünç ver</strong>: projedeki başka bir karakterin yürüyüşünü ya da zıplamasını kullanmak.</li></ul></div>
+<h2 id="ouvrir">Aracı açmak</h2>
+<div class="method"><ol><li>Ekranın üstünde <strong>Araçlar</strong> düğmesine, sonra <strong>3D animasyon...</strong> satırına dokun.</li><li><strong>Bir model seç</strong> penceresinde canlandıracağın modelin resmine dokun.</li><li><strong>Parçalar</strong> ya da <strong>İskelet</strong> sekmesini seç.</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_1.jpg" alt="3D animasyon..., Araçlar menüsündedir" loading="lazy"><figcaption>3D animasyon..., Araçlar menüsündedir</figcaption></figure>
+<figure class="capture"><img src="../img/anim3d_2.jpg" alt="Projedeki tüm 3D modeller, resimleriyle" loading="lazy"><figcaption>Projedeki tüm 3D modeller, resimleriyle</figcaption></figure>
+<p class="tip">💡 Liste boş mu? Önce Assets'e bir model aktar. Kabul edilen biçimler <a href="essentiel.html">Bilmen gerekenler</a> sayfasındadır.</p>
+<h2 id="ecran">Aracın ekranı</h2>
+<figure class="capture"><img src="../img/anim3d_3.jpg" alt="Solda parçalar, ortada model, sağda ayarlar, altta zaman" loading="lazy"><figcaption>Solda parçalar, ortada model, sağda ayarlar, altta zaman</figcaption></figure>
+<div class="method"><ul><li><strong>Solda</strong>: parçaların ya da kemiklerin listesi. Parçaya modelin üzerinde de dokunabilirsin. Sarı bir top seçili olanı gösterir.</li><li><strong>Ortada</strong>: modelin çevresinde dönmek için parmağını kaydır.</li><li><strong>Sağda</strong>: parçanın kaydırıcıları. <strong>Döndür</strong> sayfası parçayı eğer ya da döndürür, <strong>Taşı, boyut</strong> sayfası taşır, büyütür ya da küçültür.</li><li><strong>Altta</strong>: anahtar kareler. Anahtar kare, belirli bir andaki pozdur. İki poz arasındaki hareketi YopD kendisi hesaplar.</li></ul></div>
+<h2 id="coffre">Örnek: açılan bir sandık</h2>
+<div class="method"><ol><li>Sandık modelini aç ve <strong>Yeni</strong> düğmesine dokun: 0, 0,5 ve 1 saniyede 3 anahtar karen olur.</li><li>Sonuncuya (1), sonra <strong>− Anahtar kare</strong> düğmesine dokun. 2 tane kalır: kapalı, sonra açık.</li><li>0,5 anahtar karesine, sonra soldaki listede kapağa dokun.</li><li><strong>Öne / arkaya eğ</strong> kaydırıcısını kapak açılana kadar kaydır.</li><li><strong>Döngüde</strong> işaretini kaldır: sandık bir kez açılır ve açık kalır.</li><li>İzlemek için <strong>Oynat</strong>, sonra <strong>Kaydet</strong> düğmesine dokun.</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_5.jpg" alt="Kapak 2. anahtar karede geriye eğik ve Döngüde işaretli değil" loading="lazy"><figcaption>Kapak 2. anahtar karede geriye eğik ve Döngüde işaretli değil</figcaption></figure>
+<p class="tip">💡 Sonucu hemen görmek için “3D animasyon denemesi” çevrimiçi projesini aç (<strong>Örnekler</strong> sayfası): sandığa dokun, açılır. Robot sana el sallar.</p>
+<h2 id="temps">Zamanı ayarlamak</h2>
+<div class="method"><ul><li>Her anahtar kare kendi anını saniye olarak gösterir. Daha hızlı ya da daha yavaş olması için <strong>onu kaydır</strong>. İlki 0'da kalır.</li><li>Animasyonu uzatmak için <strong>sonuncuyu</strong> sağa kaydır.</li><li><strong>+ Anahtar kare</strong> bir poz ekler, <strong>− Anahtar kare</strong> seçili olanı siler.</li><li>Sarı çizgi oynatmanın nerede olduğunu gösterir.</li><li>Hata mı yaptın? <strong>↶</strong> ve <strong>↷</strong> okları geri alır ve yineler.</li></ul></div>
+<h2 id="squelette">Bir karakteri iskeletiyle oynatmak</h2>
+<figure class="capture"><img src="../img/anim3d_4.jpg" alt="İskelet sekmesinde liste, karakterin kemiklerini gösterir" loading="lazy"><figcaption>İskelet sekmesinde liste, karakterin kemiklerini gösterir</figcaption></figure>
+<div class="method"><ol><li><strong>İskelet</strong> sekmesinde bir anahtar kare, sonra bir kemik seç; örneğin üst kol.</li><li>Sağdaki kaydırıcıları ayarla. O kemiğe bağlı her şey onu izler: el, kolu izler.</li><li><strong>Pozu diğer tarafa kopyala</strong> aynısını diğer kola ya da diğer bacağa yapar.</li></ol></div>
+<h2 id="preter">Animasyon ödünç vermek</h2>
+<p>Karakterin yürüyemiyor ama projedeki bir başkası yürüyor mu? Her şeyi yeniden yapmana gerek yok.</p>
+<figure class="capture"><img src="../img/anim3d_6.jpg" alt="Diğer modeli, sonra animasyonlarından birini seç" loading="lazy"><figcaption>Diğer modeli, sonra animasyonlarından birini seç</figcaption></figure>
+<div class="method"><ol><li>Animasyonu <strong>alacak</strong> karakteri, sonra <strong>Animasyon ödünç ver</strong> sekmesini aç.</li><li><strong>Diğer model</strong> kutusunda zaten hareket edeni seç, sonra <strong>Animasyonları</strong> listesinden birine dokun.</li><li><strong>Bu modele ödünç ver</strong>, sonra kontrol için <strong>Oynat</strong> düğmesine dokun.</li></ol></div>
+<p class="tip attention">⚠️ İki karakterin <strong>kemik adları aynı</strong> olmalıdır. Aynı paketten geliyorlarsa çoğu zaman öyledir. Ödünç animasyonun adı değiştirilebilir, kısaltılabilir, uzatılabilir ya da silinebilir, ama poz poz düzenlenemez.</p>
+<h2 id="jeu">Oyunda</h2>
+<p>Animasyonun adı “idle”, “walk”, “run” ya da “jump” ise oyun onu doğru anda kendisi oynatır. Modelin tek animasyonuysa baştan itibaren oynar.</p>
+<p><strong>Dokununca sandığı açmak</strong>: <strong>Başlangıçta</strong> → <strong>Animasyon hızı</strong> 0 olsun, sandık bekler. Sonra <strong>Nesneye dokununca</strong> → <strong>Animasyon hızı</strong> 1 olsun, sandık açılır.</p>
+<p>Birkaç animasyondan belirli birini başlatmak için <strong>Adlı animasyonu oynat</strong> düğümünü kullan ve adını yaz.</p>
+<h2 id="souci">Çalışmazsa</h2>
+<div class="method"><ul><li><strong>İskelet sekmesi boş</strong>: bu modelin kemiği yok. Araç kemik oluşturmaz: <strong>Parçalar</strong> sekmesini kullan.</li><li><strong>Yalnızca bir parça var</strong>: model tek bloktur, kapağı ya da kapısı ayrı hareket edemez.</li><li><strong>Sandık sürekli yeniden kapanıyor</strong>: <strong>Döngüde</strong> işaretini kaldır.</li><li><strong>Animasyon ödünç verilemiyor</strong>: iki modelin kemik adları aynı değil.</li><li><strong>Telefonda dar geliyor</strong>: telefonu yatay çevir.</li></ul></div>
+<h2 id="plus">Daha fazlası</h2>
+<p>2D bir karakteri canlandırmak için <a href="animation.html">Animasyon</a> sayfasını oku. Sahnedeki 3D bir nesneyi ayarlamak için <a href="objet.html">Nesne ayarları</a> sayfasını oku.</p>
+<p class="tip">🚀 <strong>YopD düzenli olarak gelişiyor!</strong> Bu yardımın biraz önünde olabilir: belki bir düğmenin yeri değişmiştir ya da bir yenilik henüz anlatılmamıştır. Denemek mi istiyorsun, bir sorun ya da fikrin mi var? Bize <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> üzerinden uğra, seve seve yanıtlarız.</p>
+</main>
+<footer>YopD · 3D animasyon</footer>
+</body>
+</html>

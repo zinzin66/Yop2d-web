@@ -416,6 +416,10 @@ I('jeu-3d', '3d', '🧊', {
     'fr': ("Un jeu en 3D", "3d trois dimensions relief cube monde modèle décor"),
     'en': ("A 3D game", "3d three dimensions world cube model scenery")},
   comps=['3d1', '3d2', '3d3'], projets=['boule_chrome', 'balade_camion', 'tour_plateformes', 'bivouac'])
+I('animer-3d', '3d', '🦴', {
+    'fr': ("Animer un modèle 3D (coffre, porte, personnage)", "animer animation modèle 3d coffre porte ouvrir couvercle squelette os bras jambe pose image clé keyframe prêter glb marche"),
+    'en': ("Animate a 3D model (chest, door, character)", "animate animation 3d model chest door open lid skeleton bones rig arm leg pose keyframe lend retarget glb walk")},
+  noeuds=["Vitesse de l'animation", "Jouer l'animation nommée"], outils=['Animation 3D...'], guides=['animation-3d'], projets=['essai_anim3d'])
 I('vue-3d', '3d', '🎦', {
     'fr': ("Changer de vue en 3D", "vue caméra 3d première personne yeux derrière dessus troisième tourner cinéma fps"),
     'en': ("Change the view in 3D", "view camera 3d first person eyes behind above third rotate cinema fps")},

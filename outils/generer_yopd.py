@@ -47,6 +47,7 @@ GUIDES = [
     ('langue', 'guide_langue_yopd'),
     ('particules', 'guide_particules_yopd'),
     ('animation', 'guide_animation_yopd'),
+    ('animation-3d', 'guide_animation3d_yopd'),
     ('texte', 'guide_texte_yopd'),
     ('titres', 'guide_titres_yopd'),
     ('retouche', 'guide_retouche_yopd'),

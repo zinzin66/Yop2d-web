@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在 YopD 中让 3D 模型动起来 | YopD</title>
+<meta name="description" content="打开宝箱、让机器人挥手、移动角色的手臂：YopD 的 3D 动画工具用手指就能让 3D 模型动起来，不需要安装其他软件。">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation-3d.html">
+<meta property="og:title" content="在 YopD 中让 3D 模型动起来 | YopD">
+<meta property="og:description" content="打开宝箱、让机器人挥手、移动角色的手臂：YopD 的 3D 动画工具用手指就能让 3D 模型动起来，不需要安装其他软件。">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation-3d.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation-3d.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation-3d.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation-3d.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation-3d.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation-3d.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation-3d.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation-3d.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation-3d.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation-3d.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation-3d.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation-3d.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../zh/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>帮助 ▾</summary><div class="liste">
+<details><summary>🚀 入门</summary><a href="accueil.html">主页</a><a href="bases.html">用节点做基础功能</a><a href="essentiel.html">必备知识</a><a href="langue.html">选择语言</a></details>
+<details><summary>🧩 节点、变量和脚本</summary><a href="../../zh/noeuds.html">🧩 所有节点</a><a href="variables.html">变量</a><a href="scripts.html">YopD 中的脚本</a><a href="noeud-script.html">用脚本创建节点</a></details>
+<details><summary>🎮 物体和场景</summary><a href="objet.html">对象设置</a><a href="comportement.html">行为</a><a href="prefab.html">Prefab</a><a href="interface.html">按钮和界面</a><a href="scene.html">场景设置</a><a href="camera-3d.html">3D 场景的摄像机</a></details>
+<details open><summary>🎨 图片、文字和音乐</summary><a href="texte.html">文本</a><a href="titres.html">标题</a><a href="retouche.html">修图</a><a href="animation.html">动画</a><a href="animation-3d.html" class="ici" aria-current="page">3D 动画</a><a href="particules.html">粒子特效</a><a href="musique.html">音乐</a></details>
+<details><summary>📖 故事和肖像</summary><a href="novel.html">Novel 模式</a><a href="portrait.html">动态头像</a></details>
+<details><summary>📦 分享游戏、电脑版 YopD</summary><a href="projet.html">项目菜单</a><a href="pc.html">电脑版 YopD</a></details>
+</div></details>
+<a class="chercher" href="../../zh/recherche.html">🔍 搜索</a>
+<a class="retour" href="../../../zh/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>在 YopD 中让 3D 模型动起来</h1>
+<p>指南 · 附截图</p>
+<p class="langues" dir="ltr"><a href="../animation-3d.html" hreflang="fr">Français</a> · <a href="../en/animation-3d.html" hreflang="en">English</a> · <a href="../es/animation-3d.html" hreflang="es">Español</a> · <a href="../de/animation-3d.html" hreflang="de">Deutsch</a> · <a href="../it/animation-3d.html" hreflang="it">Italiano</a> · <a href="../pt/animation-3d.html" hreflang="pt">Português</a> · <a href="../ru/animation-3d.html" hreflang="ru">Русский</a> · <a href="../id/animation-3d.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation-3d.html" hreflang="tr">Türkçe</a> · <strong>中文</strong> · <a href="../ja/animation-3d.html" hreflang="ja">日本語</a> · <a href="../ar/animation-3d.html" hreflang="ar">العربية</a> · <a href="../fa/animation-3d.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ 适用于 YopD，测试版 267 起。截图为法语界面。</p>
+<h2 id="but">有什么用</h2>
+<p>3D 模型往往是静止的。用 <strong>3D 动画</strong> 工具，可以直接在 YopD 里让它动起来。有 3 种方法：</p>
+<div class="method"><ul><li><strong>部件</strong>：移动模型的一部分，比如宝箱的盖子、一扇门或一个轮子。</li><li><strong>骷髅</strong>：弯曲角色的手臂、腿或头，前提是它已经有骨骼。</li><li><strong>借用动画</strong>：使用项目中另一个角色的走路或跳跃动作。</li></ul></div>
+<h2 id="ouvrir">打开工具</h2>
+<div class="method"><ol><li>点屏幕上方的 <strong>工具</strong>，再点 <strong>3D 动画...</strong>。</li><li>在 <strong>选择模型</strong> 窗口中，点要制作动画的模型图片。</li><li>选择 <strong>部件</strong> 或 <strong>骷髅</strong> 选项卡。</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_1.jpg" alt="3D 动画... 在 工具 菜单里" loading="lazy"><figcaption>3D 动画... 在 工具 菜单里</figcaption></figure>
+<figure class="capture"><img src="../img/anim3d_2.jpg" alt="项目中的所有 3D 模型，附带图片" loading="lazy"><figcaption>项目中的所有 3D 模型，附带图片</figcaption></figure>
+<p class="tip">💡 列表是空的？请先在 Assets 中导入一个模型。支持的格式见<a href="essentiel.html">必备知识</a>。</p>
+<h2 id="ecran">工具界面</h2>
+<figure class="capture"><img src="../img/anim3d_3.jpg" alt="左边是部件，中间是模型，右边是设置，下面是时间" loading="lazy"><figcaption>左边是部件，中间是模型，右边是设置，下面是时间</figcaption></figure>
+<div class="method"><ul><li><strong>左边</strong>：部件或骨骼的列表。也可以直接点模型上的部件。黄色小球表示当前选中的部件。</li><li><strong>中间</strong>：滑动手指，可以绕着模型转动。</li><li><strong>右边</strong>：部件的滑块。<strong>旋转</strong> 页用来倾斜或旋转，<strong>移动、大小</strong> 页用来移动、放大或缩小。</li><li><strong>下面</strong>：关键帧。关键帧就是某个时刻的姿势。两个姿势之间的动作由 YopD 自动计算。</li></ul></div>
+<h2 id="coffre">例子：会打开的宝箱</h2>
+<div class="method"><ol><li>打开宝箱模型，点 <strong>新建</strong>：会有 3 个关键帧，在 0、0.5 和 1 秒。</li><li>点最后一个（1），再点 <strong>− 关键帧</strong>。剩下 2 个：关闭和打开。</li><li>点关键帧 0.5，再点左边列表中的盖子。</li><li>拖动 <strong>前倾 / 后仰</strong> 滑块，直到盖子打开。</li><li>取消勾选 <strong>循环</strong>：宝箱只打开一次，并保持打开。</li><li>点 <strong>播放</strong> 观看，再点 <strong>保存</strong>。</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_5.jpg" alt="在第 2 个关键帧，盖子向后倾斜，循环 没有勾选" loading="lazy"><figcaption>在第 2 个关键帧，盖子向后倾斜，循环 没有勾选</figcaption></figure>
+<p class="tip">💡 想马上看到效果，请打开在线项目“3D 动画测试”（<strong>示例</strong> 页面）：点一下宝箱，它就会打开。机器人会向你挥手。</p>
+<h2 id="temps">调整时间</h2>
+<div class="method"><ul><li>每个关键帧都显示它的时刻，单位是秒。<strong>拖动它</strong>，动作就会变快或变慢。第一个始终在 0。</li><li>把<strong>最后一个</strong>向右拖，可以延长动画。</li><li><strong>+ 关键帧</strong> 添加一个姿势，<strong>− 关键帧</strong> 删除选中的姿势。</li><li>黄线表示播放到了哪里。</li><li>做错了？箭头 <strong>↶</strong> 和 <strong>↷</strong> 可以撤销和重做。</li></ul></div>
+<h2 id="squelette">用骨架移动角色</h2>
+<figure class="capture"><img src="../img/anim3d_4.jpg" alt="在 骷髅 中，列表显示角色的骨骼" loading="lazy"><figcaption>在 骷髅 中，列表显示角色的骨骼</figcaption></figure>
+<div class="method"><ol><li>在 <strong>骷髅</strong> 选项卡中，先选一个关键帧，再选一根骨骼，比如上臂。</li><li>调整右边的滑块。连在这根骨骼上的部分都会跟着动：手会跟着手臂动。</li><li><strong>把姿势复制到另一侧</strong> 会对另一只手臂或另一条腿做同样的动作。</li></ol></div>
+<h2 id="preter">借用动画</h2>
+<p>你的角色不会走路，但项目里的另一个角色会？不用从头再做。</p>
+<figure class="capture"><img src="../img/anim3d_6.jpg" alt="选择另一个模型，再选它的一个动画" loading="lazy"><figcaption>选择另一个模型，再选它的一个动画</figcaption></figure>
+<div class="method"><ol><li>打开要<strong>接收</strong>动画的角色，再打开 <strong>借用动画</strong> 选项卡。</li><li>在 <strong>其他模型</strong> 中选择已经会动的模型，再点 <strong>它的动画</strong> 中的一个。</li><li>点 <strong>借给这个模型</strong>，再点 <strong>播放</strong> 检查。</li></ol></div>
+<p class="tip attention">⚠️ 两个角色的<strong>骨骼名称必须相同</strong>。来自同一个素材包的角色通常如此。借来的动画可以改名、缩短、延长或删除，但不能逐个姿势修改。</p>
+<h2 id="jeu">在游戏中</h2>
+<p>如果动画名叫“idle”“walk”“run”或“jump”，游戏会在合适的时候自动播放。如果它是模型唯一的动画，就会从一开始播放。</p>
+<p><strong>点宝箱时打开它</strong>：<strong>启动时</strong> → <strong>动画速度</strong> 设为 0，宝箱会等待。然后 <strong>点按对象时</strong> → <strong>动画速度</strong> 设为 1，宝箱就会打开。</p>
+<p>要在多个动画中播放指定的一个，请使用节点 <strong>播放指定动画</strong>，并写上它的名字。</p>
+<h2 id="souci">如果不起作用</h2>
+<div class="method"><ul><li><strong>骷髅 选项卡是空的</strong>：这个模型没有骨骼。工具不会创建骨骼：请使用 <strong>部件</strong>。</li><li><strong>只有一个部件</strong>：模型是一整块，盖子或门不能单独移动。</li><li><strong>宝箱不停地关上</strong>：取消勾选 <strong>循环</strong>。</li><li><strong>动画不能借用</strong>：两个模型的骨骼名称不同。</li><li><strong>在手机上太挤</strong>：把手机横过来。</li></ul></div>
+<h2 id="plus">更多内容</h2>
+<p>要制作 2D 角色的动画，请看<a href="animation.html">动画</a>。要设置场景中的 3D 物体，请看<a href="objet.html">对象设置</a>。</p>
+<p class="tip">🚀 <strong>YopD 一直在不断改进！</strong> 它可能比这份帮助稍微新一点：也许某个按钮换了位置，或者某个新功能还没有写进来。想试试看，有问题或想法？欢迎来 <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> 找我们，我们很乐意回答。</p>
+</main>
+<footer>YopD · 3D 动画</footer>
+</body>
+</html>

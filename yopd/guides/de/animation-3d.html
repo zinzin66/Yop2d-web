@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ein 3D-Modell in YopD animieren | YopD</title>
+<meta name="description" content="Eine Truhe öffnen, einen Roboter winken lassen, die Arme einer Figur bewegen: Das Werkzeug 3D-Animation von YopD animiert ein 3D-Modell mit dem Finger, ohne weitere Programme.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation-3d.html">
+<meta property="og:title" content="Ein 3D-Modell in YopD animieren | YopD">
+<meta property="og:description" content="Eine Truhe öffnen, einen Roboter winken lassen, die Arme einer Figur bewegen: Das Werkzeug 3D-Animation von YopD animiert ein 3D-Modell mit dem Finger, ohne weitere Programme.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/animation-3d.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/animation-3d.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/animation-3d.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/animation-3d.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/animation-3d.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/animation-3d.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/animation-3d.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/animation-3d.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/animation-3d.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/animation-3d.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/animation-3d.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/animation-3d.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/animation-3d.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../de/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Hilfe ▾</summary><div class="liste">
+<details><summary>🚀 Erste Schritte</summary><a href="accueil.html">Der Startbildschirm</a><a href="bases.html">Die Grundlagen mit Knoten</a><a href="essentiel.html">Das Wichtigste</a><a href="langue.html">Die Sprache wählen</a></details>
+<details><summary>🧩 Knoten, Variablen und Skripte</summary><a href="../../de/noeuds.html">🧩 Alle Knoten</a><a href="variables.html">Variablen</a><a href="scripts.html">Skripte in YopD</a><a href="noeud-script.html">Einen Knoten mit einem Skript erstellen</a></details>
+<details><summary>🎮 Objekte und Szenen</summary><a href="objet.html">Objekteinstellungen</a><a href="comportement.html">Verhalten</a><a href="prefab.html">Prefab</a><a href="interface.html">Buttons und Oberfläche</a><a href="scene.html">Szeneneinstellungen</a><a href="camera-3d.html">Kamera einer 3D-Szene</a></details>
+<details open><summary>🎨 Bilder, Texte und Musik</summary><a href="texte.html">Text</a><a href="titres.html">Titel</a><a href="retouche.html">Retusche</a><a href="animation.html">Animation</a><a href="animation-3d.html" class="ici" aria-current="page">3D-Animation</a><a href="particules.html">Partikeleffekte</a><a href="musique.html">Musik</a></details>
+<details><summary>📖 Geschichten und Porträts</summary><a href="novel.html">Der Novel-Modus</a><a href="portrait.html">Animiertes Porträt</a></details>
+<details><summary>📦 Spiel teilen, YopD auf dem PC</summary><a href="projet.html">Menü Projekt</a><a href="pc.html">YopD auf dem PC</a></details>
+</div></details>
+<a class="chercher" href="../../de/recherche.html">🔍 Suchen</a>
+<a class="retour" href="../../../de/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Ein 3D-Modell in YopD animieren</h1>
+<p>Anleitung · mit Screenshots</p>
+<p class="langues" dir="ltr"><a href="../animation-3d.html" hreflang="fr">Français</a> · <a href="../en/animation-3d.html" hreflang="en">English</a> · <a href="../es/animation-3d.html" hreflang="es">Español</a> · <strong>Deutsch</strong> · <a href="../it/animation-3d.html" hreflang="it">Italiano</a> · <a href="../pt/animation-3d.html" hreflang="pt">Português</a> · <a href="../ru/animation-3d.html" hreflang="ru">Русский</a> · <a href="../id/animation-3d.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/animation-3d.html" hreflang="tr">Türkçe</a> · <a href="../zh/animation-3d.html" hreflang="zh">中文</a> · <a href="../ja/animation-3d.html" hreflang="ja">日本語</a> · <a href="../ar/animation-3d.html" hreflang="ar">العربية</a> · <a href="../fa/animation-3d.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Für YopD, ab Testversion 267. Die Screenshots sind auf Französisch.</p>
+<h2 id="but">Wozu das gut ist</h2>
+<p>Ein 3D-Modell kommt oft ohne Bewegung. Mit dem Werkzeug <strong>3D-Animation</strong> bringst du es direkt in YopD in Bewegung. Es gibt 3 Wege:</p>
+<div class="method"><ul><li><strong>Teile</strong>: ein Teil des Modells bewegen, zum Beispiel den Deckel einer Truhe, eine Tür oder ein Rad.</li><li><strong>Skelett</strong>: Arme, Beine oder Kopf einer Figur beugen, die schon Knochen hat.</li><li><strong>Animation leihen</strong>: das Gehen oder Springen einer anderen Figur des Projekts übernehmen.</li></ul></div>
+<h2 id="ouvrir">Das Werkzeug öffnen</h2>
+<div class="method"><ol><li>Tippe oben auf <strong>Werkzeuge</strong>, dann auf <strong>3D-Animation...</strong>.</li><li>Tippe im Fenster <strong>Modell wählen</strong> auf das Bild des Modells, das du animieren willst.</li><li>Wähle den Reiter <strong>Teile</strong> oder <strong>Skelett</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_1.jpg" alt="3D-Animation... steht im Menü Werkzeuge" loading="lazy"><figcaption>3D-Animation... steht im Menü Werkzeuge</figcaption></figure>
+<figure class="capture"><img src="../img/anim3d_2.jpg" alt="Alle 3D-Modelle des Projekts mit Bild" loading="lazy"><figcaption>Alle 3D-Modelle des Projekts mit Bild</figcaption></figure>
+<p class="tip">💡 Die Liste ist leer? Importiere zuerst ein Modell in den Assets. Die möglichen Formate stehen in <a href="essentiel.html">Das Wichtigste</a>.</p>
+<h2 id="ecran">Der Bildschirm des Werkzeugs</h2>
+<figure class="capture"><img src="../img/anim3d_3.jpg" alt="Links die Teile, in der Mitte das Modell, rechts die Einstellungen, unten die Zeit" loading="lazy"><figcaption>Links die Teile, in der Mitte das Modell, rechts die Einstellungen, unten die Zeit</figcaption></figure>
+<div class="method"><ul><li><strong>Links</strong>: die Liste der Teile oder Knochen. Du kannst das Teil auch am Modell antippen. Eine gelbe Kugel zeigt das gewählte Teil.</li><li><strong>In der Mitte</strong>: Ziehe mit dem Finger, um das Modell zu drehen.</li><li><strong>Rechts</strong>: die Regler des Teils. Die Seite <strong>Drehen</strong> neigt oder dreht es, die Seite <strong>Bewegen, Größe</strong> verschiebt es oder macht es größer oder kleiner.</li><li><strong>Unten</strong>: die Schlüsselbilder. Ein Schlüsselbild ist eine Pose zu einem bestimmten Zeitpunkt. YopD berechnet die Bewegung zwischen zwei Posen von selbst.</li></ul></div>
+<h2 id="coffre">Beispiel: eine Truhe, die sich öffnet</h2>
+<div class="method"><ol><li>Öffne das Modell der Truhe und tippe auf <strong>Neu</strong>: Du bekommst 3 Schlüsselbilder bei 0, 0,5 und 1 Sekunde.</li><li>Tippe auf das letzte (1), dann auf <strong>− Schlüsselbild</strong>. Es bleiben 2: geschlossen, dann offen.</li><li>Tippe auf das Schlüsselbild 0,5, dann links in der Liste auf den Deckel.</li><li>Ziehe den Regler <strong>Nach vorn / hinten neigen</strong>, bis der Deckel offen ist.</li><li>Entferne das Häkchen bei <strong>Endlos</strong>: Die Truhe öffnet sich einmal und bleibt offen.</li><li>Tippe auf <strong>Abspielen</strong> zum Ansehen, dann auf <strong>Speichern</strong>.</li></ol></div>
+<figure class="capture"><img src="../img/anim3d_5.jpg" alt="Der Deckel ist im 2. Schlüsselbild nach hinten geneigt, Endlos ist ausgeschaltet" loading="lazy"><figcaption>Der Deckel ist im 2. Schlüsselbild nach hinten geneigt, Endlos ist ausgeschaltet</figcaption></figure>
+<p class="tip">💡 Um das Ergebnis sofort zu sehen, öffne das Online-Projekt „3D-Animations-Test“ (Seite <strong>Beispiele</strong>): Tippe auf die Truhe, sie öffnet sich. Der Roboter winkt dir zu.</p>
+<h2 id="temps">Die Zeit einstellen</h2>
+<div class="method"><ul><li>Jedes Schlüsselbild zeigt seinen Zeitpunkt in Sekunden. <strong>Ziehe es</strong>, damit es schneller oder langsamer geht. Das erste bleibt bei 0.</li><li>Ziehe das <strong>letzte</strong> nach rechts, um die Animation zu verlängern.</li><li><strong>+ Schlüsselbild</strong> fügt eine Pose hinzu, <strong>− Schlüsselbild</strong> entfernt die gewählte.</li><li>Der gelbe Strich zeigt, wo die Wiedergabe gerade ist.</li><li>Ein Fehler? Die Pfeile <strong>↶</strong> und <strong>↷</strong> machen rückgängig und wiederholen.</li></ul></div>
+<h2 id="squelette">Eine Figur mit ihrem Skelett bewegen</h2>
+<figure class="capture"><img src="../img/anim3d_4.jpg" alt="Unter Skelett zeigt die Liste die Knochen der Figur" loading="lazy"><figcaption>Unter Skelett zeigt die Liste die Knochen der Figur</figcaption></figure>
+<div class="method"><ol><li>Wähle im Reiter <strong>Skelett</strong> ein Schlüsselbild, dann einen Knochen, zum Beispiel den Oberarm.</li><li>Stelle die Regler rechts ein. Alles, was an diesem Knochen hängt, folgt ihm: Die Hand folgt dem Arm.</li><li><strong>Pose auf andere Seite kopieren</strong> macht dasselbe mit dem anderen Arm oder dem anderen Bein.</li></ol></div>
+<h2 id="preter">Eine Animation leihen</h2>
+<p>Deine Figur kann nicht gehen, aber eine andere im Projekt schon? Du musst nicht alles neu machen.</p>
+<figure class="capture"><img src="../img/anim3d_6.jpg" alt="Wähle das andere Modell, dann eine seiner Animationen" loading="lazy"><figcaption>Wähle das andere Modell, dann eine seiner Animationen</figcaption></figure>
+<div class="method"><ol><li>Öffne die Figur, die die Animation <strong>bekommen</strong> soll, dann den Reiter <strong>Animation leihen</strong>.</li><li>Wähle bei <strong>Anderes Modell</strong> die Figur, die sich schon bewegt, und tippe unter <strong>Seine Animationen</strong> auf eine davon.</li><li>Tippe auf <strong>Diesem Modell leihen</strong>, dann zum Prüfen auf <strong>Abspielen</strong>.</li></ol></div>
+<p class="tip attention">⚠️ Beide Figuren müssen die <strong>gleichen Knochennamen</strong> haben. Das ist oft so, wenn sie aus demselben Paket stammen. Eine geliehene Animation kann umbenannt, gekürzt, verlängert oder gelöscht werden, aber nicht Pose für Pose bearbeitet.</p>
+<h2 id="jeu">Im Spiel</h2>
+<p>Heißt die Animation „idle“, „walk“, „run“ oder „jump“, spielt das Spiel sie von selbst im richtigen Moment. Ist sie die einzige Animation des Modells, läuft sie von Anfang an.</p>
+<p><strong>Die Truhe beim Antippen öffnen</strong>: <strong>Beim Start</strong> → <strong>Tempo der Animation</strong> auf 0, und die Truhe wartet. Dann <strong>Bei Tipp auf Objekt</strong> → <strong>Tempo der Animation</strong> auf 1, und sie öffnet sich.</p>
+<p>Um eine bestimmte von mehreren Animationen zu starten, nimm den Knoten <strong>Benannte Animation abspielen</strong> und schreibe ihren Namen.</p>
+<h2 id="souci">Wenn es nicht klappt</h2>
+<div class="method"><ul><li><strong>Der Reiter Skelett ist leer</strong>: Dieses Modell hat keine Knochen. Das Werkzeug erstellt keine: Nimm <strong>Teile</strong>.</li><li><strong>Es gibt nur ein Teil</strong>: Das Modell ist aus einem Stück, sein Deckel oder seine Tür kann sich nicht einzeln bewegen.</li><li><strong>Die Truhe schließt sich immer wieder</strong>: Entferne das Häkchen bei <strong>Endlos</strong>.</li><li><strong>Die Animation kann nicht geliehen werden</strong>: Die Knochen der beiden Modelle haben nicht die gleichen Namen.</li><li><strong>Auf dem Handy ist es eng</strong>: Drehe es ins Querformat.</li></ul></div>
+<h2 id="plus">Mehr dazu</h2>
+<p>Um eine 2D-Figur zu animieren, lies <a href="animation.html">Animation</a>. Um ein 3D-Objekt in der Szene einzustellen, lies <a href="objet.html">Objekteinstellungen</a>.</p>
+<p class="tip">🚀 <strong>YopD wird regelmäßig besser!</strong> Es kann dieser Hilfe ein wenig voraus sein: Vielleicht ist ein Knopf umgezogen oder etwas Neues noch nicht erklärt. Lust zum Testen, eine Frage oder eine Idee? Besuch uns auf <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, wir antworten dir gern.</p>
+</main>
+<footer>YopD · 3D-Animation</footer>
+</body>
+</html>
