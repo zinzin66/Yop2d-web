@@ -322,6 +322,7 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
 25/12/2026 : FICHE « L'ESSENTIEL À SAVOIR » (`essentiel`, `outils/guide_essentiel_yopd/`, 3e du menu, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; demande de l'utilisateur) : fichiers lus par YopD
   (`#fichiers`, `#refuses`), unités (`#unites`), centre de la scène et des objets (`#centre`, `#objet`), repère 3D (`#3d`), taille des images, Z, valeurs, limites, exports, touches ; contrôlée dans le code de l'essai 259. Nouveau bloc
   ('table', [entêtes], [[cellules]]) dans generer_yopd.py, verifier_guides_yopd.py et llms_yopd.py. 3 dessins SANS MOTS (les mêmes partout) : `outils/guide_essentiel_yopd/dessins.py`. Idées `fichiers` et `unites` dans « Je veux faire… ». Sitemap : 13 pages.
+  26/12/2026 (essai 264) : modèles 3D .glb, .gltf, .fbx, .obj, .vrm, .stl, .zip (mise à jour en 13 langues, PAS RELUE hors fr / en). Même jour, aide « bases » : toucher deux fois une scène l'ouvre.
   À RELIRE à chaque essai de YopD qui accepte un nouveau format, change une limite ou une unité (ex. vidéos sur PC, APK depuis le PC).
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce

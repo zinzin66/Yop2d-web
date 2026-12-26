@@ -4,7 +4,7 @@ MENU = "Bilmen gerekenler"
 SOUS_TITRE = "Elinin altında dursun diye kısa bir sayfa"
 DESCRIPTION = "YopD'nin okuyabildiği dosyalar (resim, ses, müzik, 3D, video, yazı tipi), birimler (metre, saniye, derece), sahnenin ve nesnelerin merkezi, sınırlar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 259 numaralı deneme sürümünden itibaren."
+DEPUIS = "ℹ️ YopD için, 264 numaralı deneme sürümünden itibaren."
 PIED = "YopD · Bilmen gerekenler"
 BLOCS = [
  ('h2', "10 satırda özet", 'resume'),
@@ -16,7 +16,7 @@ BLOCS = [
   "**Zaman saniye cinsindendir**, hızlar saniyede metre, açılar derecedir.",
   "**Resimler**: PNG, JPG ya da WebP.",
   "**Sesler ve müzikler**: OGG, WAV ya da MP3.",
-  "**3D modeller**: GLB, resimleri içinde olan tek bir dosya.",
+  "**3D modeller**: GLB, GLTF, FBX, OBJ, VRM veya STL ya da modellerin olduğu bir `.zip`.",
   "**Videolar**: MP4 ya da WebM. **Yazı tipleri**: TTF ya da OTF.",
   "**Bir hesap şununla başlar**: `=`, örneğin `=score + 1`.",
  ]),
@@ -28,7 +28,7 @@ BLOCS = [
   ["2D animasyonlar", "Resimlerle aynı", "**{N:Animations}** klasörü. Numaralı birkaç resim ya da Animasyon aracının kestiği tek bir resim sayfası."],
   ["Sesler", "`.ogg` `.wav` `.mp3`", "**{N:Sons}** klasörü. Kısa sesler için: zıplama, para, patlama."],
   ["Müzikler", "`.ogg` `.wav` `.mp3`", "**{N:Musiques}** klasörü. Müzik kendiliğinden tekrar eder."],
-  ["3D modeller", "`.glb`", "**{N:Modèles 3D}** klasörü. Resimler ve animasyonlar dosyanın içinde olmalı."],
+  ["3D modeller", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "**{N:Modèles 3D}** klasörü. Model birkaç dosyadan oluşuyorsa **hepsini birlikte** ya da `.zip` dosyasını seç. YopD onu kendisi GLB'ye çevirir."],
   ["Videolar", "`.mp4` `.webm`", "**{N:Vidéos}** klasörü. Android'de ve web oyununda oynar, PC'de henüz oynamaz."],
   ["Yazı tipleri", "`.ttf` `.otf`", "**{N:Polices}** klasörü. Bir metnin harflerini değiştirmek için."],
   ["Betikler", "`.lua`", "**{N:Scripts}** klasörü. İsteğe bağlı: düğümler yeterlidir."],
@@ -42,7 +42,7 @@ BLOCS = [
  ('table', ["Elindeki", "Bunu yap"], [
   ["Hareketli `.gif`", "Yalnızca ilk resim okunur. Onu numaralı birkaç PNG dosyasına dönüştür."],
   ["`.svg`, `.psd`", "Çizimini, çizim programından PNG olarak kaydet."],
-  ["`.fbx`, `.obj`, `.blend`, `.gltf`", "Modeli Blender'da aç (ücretsiz, bilgisayarda) ve GLB olarak dışa aktar."],
+  ["`.blend`, `.dae`, `.3ds`, `.usdz`", "Modeli Blender'da aç (ücretsiz, bilgisayarda) ve GLB olarak dışa aktar."],
   ["`.m4a`, `.flac`, `.mid`", "OGG ya da MP3'e dönüştür."],
   ["`.mov`, `.avi`", "Videoyu MP4'e dönüştür."],
   ["Resim dolu bir `.zip`", "Önce zip'i aç, sonra resimleri içe aktar."],
@@ -162,8 +162,8 @@ BLOCS = [
   "**Nesnem kayboldu**: belki piksel yazdın. X = 500, 500 metre sağda demektir! **{N:Position}** değerlerini yeniden 0 ve 0 yap.",
   "**Nesnem yukarı değil aşağı gidiyor**: YopD'de yukarı çıkmak, Y'nin artması demektir.",
   "**Nesnem çok fazla hızlı**: 200 hız, saniyede 200 metre demektir. 4'ü dene.",
-  "**3D modelim kabul edilmiyor**: GLB olduğuna, resimlerinin içinde olduğuna ve çok büyük olmadığına bak.",
-  "**3D modelim bembeyaz ya da gri**: resimleri büyük olasılıkla dosyada değildi. Onu yeniden GLB olarak dışa aktar.",
+  "**3D modelim kabul edilmiyor**: YopD'nin mesajını oku. Çoğu zaman modelin bir dosyası eksiktir ya da model çok büyük veya sıkıştırılmıştır.",
+  "**3D modelim bembeyaz ya da gri**: resimleri büyük olasılıkla eksikti. Resimlerini de ya da `.zip` dosyasını seçerek yeniden içe aktar.",
   "**Resmimin arka planı beyaz**: JPG'de saydamlık yoktur. PNG kullan.",
  ]),
 
