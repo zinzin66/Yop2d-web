@@ -39,7 +39,7 @@ BLOCS = [
  ('tip', "パソコンからタブレットへも同じ方法です。読み込んだプロジェクトはコピーなので、作業は一度に 1 台だけで行いましょう。"),
 
  ('h2', "パソコンからゲームを公開する", 'publier'),
- ('p', "**{N:Projet}** → **{N:Publier le jeu (APK, page web)...}** を開きます。パソコンでは、Windows 用のゲーム（.exe）か Web ゲームを作れます："),
+ ('p', "**{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}** を開きます。パソコンでは、Windows 用のゲーム（.exe）か Web ゲームを作れます："),
  ('ul', [
   "✅ **{N:Exporter le jeu pour Windows (.exe)}**：Windows パソコン用のゲームです。Android 版の YopD にはこのボタンはありません。",
   "✅ **{N:Exporter le jeu web (un fichier HTML)}**：ブラウザーで開くページです。",
