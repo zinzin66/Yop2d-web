@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}**: ein Teil des Modells bewegen, zum Beispiel den Deckel einer Truhe, eine Tür oder ein Rad.",
   "**{N:Squelette}**: Arme, Beine oder Kopf einer Figur beugen, die schon Knochen hat.",
-  "**{N:Prêter une animation}**: das Gehen oder Springen einer anderen Figur des Projekts übernehmen.",
+  "**{N:Prêter une animation}**: die Bewegung einer Figur auf eine andere kopieren.",
  ]),
 
  ('h2', "Das Werkzeug öffnen", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Eine Animation leihen", 'preter'),
- ('p', "Deine Figur kann nicht gehen, aber eine andere im Projekt schon? Du musst nicht alles neu machen."),
- ('img', 'anim3d_6.jpg', "Wähle das andere Modell, dann eine seiner Animationen"),
+ ('p', "Leihen heißt: **eine Bewegung von einer Figur auf eine andere kopieren**. Zum Beispiel kann das Skelett vor Freude die Arme heben, der Ritter kann gar nichts. Du leihst dem Ritter diese Bewegung: Jetzt kann er sie auch, und das Skelett verliert nichts. Probiere es mit dem Online-Projekt „3D-Animations-Test“:"),
  ('ol', [
-  "Öffne die Figur, die die Animation **bekommen** soll, dann den Reiter **{N:Prêter une animation}**.",
-  "Wähle bei **{N:Autre modèle}** die Figur, die sich schon bewegt, und tippe unter **{N:Ses animations}** auf eine davon.",
-  "Tippe auf **{N:Prêter à ce modèle}**, dann zum Prüfen auf **{N:Lecture}**.",
+  "Tippe in **{N:Animation 3D...}** auf den **Ritter**: Er soll etwas lernen.",
+  "Tippe auf den Reiter **{N:Prêter une animation}**.",
+  "Wähle bei **{N:Autre modèle}** das **Skelett**: Es kann die Bewegung schon.",
+  "Tippe unter **{N:Ses animations}** auf **Cheer** („jubeln“).",
+  "Tippe auf **{N:Prêter à ce modèle}**, dann auf **{N:Lecture}**: Der Ritter bewegt sich.",
+  "Tippe auf **{N:Enregistrer}** und starte das Spiel: Er bewegt sich auch im Spiel.",
  ]),
+ ('img', 'anim3d_6.jpg', "Rechts: Das Skelett ist gewählt, dann seine Animation „Cheer“"),
+ ('img', 'anim3d_7.jpg', "Der Ritter macht jetzt die Bewegung des Skeletts"),
  ('att', "Beide Figuren müssen die **gleichen Knochennamen** haben. Das ist oft so, wenn sie aus demselben Paket stammen. Eine geliehene Animation kann umbenannt, gekürzt, verlängert oder gelöscht werden, aber nicht Pose für Pose bearbeitet."),
 
  ('h2', "Im Spiel", 'jeu'),

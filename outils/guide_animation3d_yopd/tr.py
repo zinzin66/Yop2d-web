@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}**: modelin bir parçasını oynatmak; örneğin sandığın kapağı, bir kapı ya da tekerlek.",
   "**{N:Squelette}**: kemikleri olan bir karakterin kollarını, bacaklarını ya da başını bükmek.",
-  "**{N:Prêter une animation}**: projedeki başka bir karakterin yürüyüşünü ya da zıplamasını kullanmak.",
+  "**{N:Prêter une animation}**: bir karakterin hareketini başka birine kopyalamak.",
  ]),
 
  ('h2', "Aracı açmak", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Animasyon ödünç vermek", 'preter'),
- ('p', "Karakterin yürüyemiyor ama projedeki bir başkası yürüyor mu? Her şeyi yeniden yapmana gerek yok."),
- ('img', 'anim3d_6.jpg', "Diğer modeli, sonra animasyonlarından birini seç"),
+ ('p', "Ödünç vermek, **bir hareketi bir karakterden diğerine kopyalamak** demektir. Örneğin iskelet sevinçle kollarını kaldırabiliyor, şövalye ise hiçbir şey yapamıyor. Bu hareketi şövalyeye ödünç verirsin: artık o da yapabilir, iskelet de bir şey kaybetmez. “3D animasyon denemesi” çevrimiçi projesiyle dene:"),
  ('ol', [
-  "Animasyonu **alacak** karakteri, sonra **{N:Prêter une animation}** sekmesini aç.",
-  "**{N:Autre modèle}** kutusunda zaten hareket edeni seç, sonra **{N:Ses animations}** listesinden birine dokun.",
-  "**{N:Prêter à ce modèle}**, sonra kontrol için **{N:Lecture}** düğmesine dokun.",
+  "**{N:Animation 3D...}** içinde **şövalyeye** dokun: öğrenecek olan o.",
+  "**{N:Prêter une animation}** sekmesine dokun.",
+  "**{N:Autre modèle}** kutusunda **iskeleti** seç: hareketi zaten bilen o.",
+  "**{N:Ses animations}** listesinde **Cheer** (“sevinmek”) satırına dokun.",
+  "**{N:Prêter à ce modèle}**, sonra **{N:Lecture}** düğmesine dokun: şövalye hareket eder.",
+  "**{N:Enregistrer}** düğmesine dokun ve oyunu başlat: oyunda da hareket eder.",
  ]),
+ ('img', 'anim3d_6.jpg', "Sağda: iskelet seçili, sonra onun “Cheer” animasyonu"),
+ ('img', 'anim3d_7.jpg', "Şövalye artık iskeletin hareketini yapıyor"),
  ('att', "İki karakterin **kemik adları aynı** olmalıdır. Aynı paketten geliyorlarsa çoğu zaman öyledir. Ödünç animasyonun adı değiştirilebilir, kısaltılabilir, uzatılabilir ya da silinebilir, ama poz poz düzenlenemez."),
 
  ('h2', "Oyunda", 'jeu'),

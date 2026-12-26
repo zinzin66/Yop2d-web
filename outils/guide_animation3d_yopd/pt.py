@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}**: mover uma parte do modelo, como a tampa de um baú, uma porta ou uma roda.",
   "**{N:Squelette}**: dobrar os braços, as pernas ou a cabeça de um personagem que já tem ossos.",
-  "**{N:Prêter une animation}**: reaproveitar a caminhada ou o pulo de outro personagem do projeto.",
+  "**{N:Prêter une animation}**: copiar o movimento de um personagem para outro.",
  ]),
 
  ('h2', "Abrir a ferramenta", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Emprestar uma animação", 'preter'),
- ('p', "Seu personagem não sabe andar, mas outro do projeto sabe? Não precisa refazer tudo."),
- ('img', 'anim3d_6.jpg', "Escolha o outro modelo e depois uma das animações dele"),
+ ('p', "Emprestar é **copiar um movimento de um personagem para outro**. Por exemplo, o esqueleto sabe levantar os braços de alegria e o cavaleiro não sabe fazer nada. Você empresta esse movimento ao cavaleiro: agora ele também sabe, e o esqueleto não perde nada. Experimente com o projeto on-line “Teste de animação 3D”:"),
  ('ol', [
-  "Abra o personagem que deve **receber** a animação e depois a aba **{N:Prêter une animation}**.",
-  "Em **{N:Autre modèle}**, escolha o que já sabe se mexer e toque em uma de **{N:Ses animations}**.",
-  "Toque em **{N:Prêter à ce modèle}** e depois em **{N:Lecture}** para conferir.",
+  "Em **{N:Animation 3D...}**, toque no **cavaleiro**: é ele quem vai aprender.",
+  "Toque na aba **{N:Prêter une animation}**.",
+  "Em **{N:Autre modèle}**, escolha o **esqueleto**: é ele quem já sabe.",
+  "Em **{N:Ses animations}**, toque em **Cheer** (“comemorar”).",
+  "Toque em **{N:Prêter à ce modèle}** e depois em **{N:Lecture}**: o cavaleiro se mexe.",
+  "Toque em **{N:Enregistrer}** e inicie o jogo: ele se mexe no jogo também.",
  ]),
+ ('img', 'anim3d_6.jpg', "À direita: o esqueleto está escolhido e depois a animação “Cheer”"),
+ ('img', 'anim3d_7.jpg', "O cavaleiro agora faz o gesto do esqueleto"),
  ('att', "Os dois personagens precisam ter os **mesmos nomes de ossos**. Isso é comum quando vêm do mesmo pacote. Uma animação emprestada pode ser renomeada, encurtada, alongada ou apagada, mas não retocada pose por pose."),
 
  ('h2', "No jogo", 'jeu'),

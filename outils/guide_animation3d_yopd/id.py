@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}**: menggerakkan satu bagian model, seperti tutup peti, pintu, atau roda.",
   "**{N:Squelette}**: menekuk lengan, kaki, atau kepala tokoh yang sudah punya tulang.",
-  "**{N:Prêter une animation}**: memakai lagi gerakan jalan atau lompat dari tokoh lain di proyek.",
+  "**{N:Prêter une animation}**: menyalin gerakan satu tokoh ke tokoh lain.",
  ]),
 
  ('h2', "Membuka alat", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Meminjamkan animasi", 'preter'),
- ('p', "Tokohmu tidak bisa berjalan, tetapi tokoh lain di proyek bisa? Tidak perlu membuat ulang semuanya."),
- ('img', 'anim3d_6.jpg', "Pilih model lain, lalu salah satu animasinya"),
+ ('p', "Meminjamkan berarti **menyalin gerakan dari satu tokoh ke tokoh lain**. Misalnya, tengkorak bisa mengangkat tangan karena gembira, sedangkan ksatria tidak bisa apa-apa. Kamu meminjamkan gerakan itu kepada ksatria: sekarang ia juga bisa, dan tengkorak tidak kehilangan apa pun. Coba dengan proyek online “Uji coba animasi 3D”:"),
  ('ol', [
-  "Buka tokoh yang akan **menerima** animasi, lalu tab **{N:Prêter une animation}**.",
-  "Di **{N:Autre modèle}**, pilih yang sudah bisa bergerak, lalu sentuh salah satu dari **{N:Ses animations}**.",
-  "Sentuh **{N:Prêter à ce modèle}**, lalu **{N:Lecture}** untuk memeriksa.",
+  "Di **{N:Animation 3D...}**, sentuh **ksatria**: dialah yang akan belajar.",
+  "Sentuh tab **{N:Prêter une animation}**.",
+  "Di **{N:Autre modèle}**, pilih **tengkorak**: dialah yang sudah bisa.",
+  "Di **{N:Ses animations}**, sentuh **Cheer** (“bersorak”).",
+  "Sentuh **{N:Prêter à ce modèle}**, lalu **{N:Lecture}**: ksatria bergerak.",
+  "Sentuh **{N:Enregistrer}** dan jalankan game: ia juga bergerak di dalam game.",
  ]),
+ ('img', 'anim3d_6.jpg', "Di kanan: tengkorak dipilih, lalu animasinya “Cheer”"),
+ ('img', 'anim3d_7.jpg', "Ksatria sekarang melakukan gerakan tengkorak"),
  ('att', "Kedua tokoh harus punya **nama tulang yang sama**. Biasanya begitu jika berasal dari paket yang sama. Animasi pinjaman bisa diganti namanya, dipendekkan, dipanjangkan, atau dihapus, tetapi tidak bisa diubah pose demi pose."),
 
  ('h2', "Di dalam game", 'jeu'),

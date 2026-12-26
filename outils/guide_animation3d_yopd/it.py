@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}**: muovere una parte del modello, come il coperchio di un forziere, una porta o una ruota.",
   "**{N:Squelette}**: piegare le braccia, le gambe o la testa di un personaggio che ha già le ossa.",
-  "**{N:Prêter une animation}**: riprendere la camminata o il salto di un altro personaggio del progetto.",
+  "**{N:Prêter une animation}**: copiare il movimento di un personaggio su un altro.",
  ]),
 
  ('h2', "Aprire lo strumento", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Prestare un'animazione", 'preter'),
- ('p', "Il tuo personaggio non sa camminare, ma un altro del progetto sì? Non serve rifare tutto."),
- ('img', 'anim3d_6.jpg', "Scegli l'altro modello, poi una delle sue animazioni"),
+ ('p', "Prestare vuol dire **copiare un movimento da un personaggio a un altro**. Per esempio, lo scheletro sa alzare le braccia per la gioia e il cavaliere non sa fare niente. Presti quel movimento al cavaliere: ora lo sa fare anche lui, e lo scheletro non perde nulla. Prova con il progetto online «Prova animazione 3D»:"),
  ('ol', [
-  "Apri il personaggio che deve **ricevere** l'animazione, poi la scheda **{N:Prêter une animation}**.",
-  "In **{N:Autre modèle}**, scegli quello che sa già muoversi, poi tocca una delle **{N:Ses animations}**.",
-  "Tocca **{N:Prêter à ce modèle}**, poi **{N:Lecture}** per controllare.",
+  "In **{N:Animation 3D...}**, tocca il **cavaliere**: è lui che deve imparare.",
+  "Tocca la scheda **{N:Prêter une animation}**.",
+  "In **{N:Autre modèle}**, scegli lo **scheletro**: è lui che sa già farlo.",
+  "In **{N:Ses animations}**, tocca **Cheer** («esultare»).",
+  "Tocca **{N:Prêter à ce modèle}**, poi **{N:Lecture}**: il cavaliere si muove.",
+  "Tocca **{N:Enregistrer}** e avvia il gioco: si muove anche nel gioco.",
  ]),
+ ('img', 'anim3d_6.jpg', "A destra: è scelto lo scheletro, poi la sua animazione «Cheer»"),
+ ('img', 'anim3d_7.jpg', "Il cavaliere ora fa il gesto dello scheletro"),
  ('att', "I due personaggi devono avere gli **stessi nomi delle ossa**. Spesso è così quando vengono dallo stesso pacchetto. Un'animazione prestata si può rinominare, accorciare, allungare o eliminare, ma non ritoccare posa per posa."),
 
  ('h2', "Nel gioco", 'jeu'),

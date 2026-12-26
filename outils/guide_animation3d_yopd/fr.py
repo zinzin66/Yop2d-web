@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}** : bouger un morceau du modèle, comme le couvercle d'un coffre, une porte ou une roue.",
   "**{N:Squelette}** : plier les bras, les jambes ou la tête d'un personnage qui a déjà des os.",
-  "**{N:Prêter une animation}** : reprendre la marche ou le saut d'un autre personnage du projet.",
+  "**{N:Prêter une animation}** : copier le mouvement d'un personnage sur un autre.",
  ]),
 
  ('h2', "Ouvrir l'outil", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Prêter une animation", 'preter'),
- ('p', "Ton personnage ne sait pas marcher, mais un autre du projet sait ? Pas besoin de tout refaire."),
- ('img', 'anim3d_6.jpg', "Choisis l'autre modèle, puis une de ses animations"),
+ ('p', "Prêter, c'est **copier un mouvement d'un personnage sur un autre**. Par exemple, le squelette sait lever les bras de joie et le chevalier ne sait rien faire. Tu prêtes ce mouvement au chevalier : il sait le faire aussi, et le squelette ne perd rien. Essaie avec le projet en ligne « Essai animation 3D » :"),
  ('ol', [
-  "Ouvre le personnage qui doit **recevoir** l'animation, puis l'onglet **{N:Prêter une animation}**.",
-  "Dans **{N:Autre modèle}**, choisis celui qui sait déjà bouger, puis touche une de **{N:Ses animations}**.",
-  "Touche **{N:Prêter à ce modèle}**, puis **{N:Lecture}** pour vérifier.",
+  "Dans **{N:Animation 3D...}**, touche le **chevalier** : c'est lui qui va apprendre.",
+  "Touche l'onglet **{N:Prêter une animation}**.",
+  "Dans **{N:Autre modèle}**, choisis le **squelette** : c'est lui qui sait déjà.",
+  "Dans **{N:Ses animations}**, touche **Cheer** (« crier de joie »).",
+  "Touche **{N:Prêter à ce modèle}**, puis **{N:Lecture}** : le chevalier bouge.",
+  "Touche **{N:Enregistrer}** et lance le jeu : il bouge aussi dans le jeu.",
  ]),
+ ('img', 'anim3d_6.jpg', "À droite : le squelette est choisi, puis son animation « Cheer »"),
+ ('img', 'anim3d_7.jpg', "Le chevalier fait maintenant le geste du squelette"),
  ('att', "Les deux personnages doivent avoir les **mêmes noms d'os**. C'est souvent le cas s'ils viennent du même pack. Une animation prêtée peut être renommée, raccourcie, rallongée ou supprimée, mais pas retouchée pose par pose."),
 
  ('h2', "Dans le jeu", 'jeu'),

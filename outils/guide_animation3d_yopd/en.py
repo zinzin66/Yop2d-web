@@ -12,7 +12,7 @@ BLOCS = [
  ('ul', [
   "**{N:Pièces}**: move one part of the model, such as the lid of a chest, a door or a wheel.",
   "**{N:Squelette}**: bend the arms, legs or head of a character that already has bones.",
-  "**{N:Prêter une animation}**: reuse the walk or the jump of another character in the project.",
+  "**{N:Prêter une animation}**: copy one character's movement onto another.",
  ]),
 
  ('h2', "Open the tool", 'ouvrir'),
@@ -64,13 +64,17 @@ BLOCS = [
  ]),
 
  ('h2', "Lend an animation", 'preter'),
- ('p', "Your character cannot walk, but another one in the project can? No need to do it all again."),
- ('img', 'anim3d_6.jpg', "Pick the other model, then one of its animations"),
+ ('p', "Lending means **copying a movement from one character to another**. For example, the skeleton can raise its arms for joy and the knight cannot do anything. You lend that movement to the knight: now it can do it too, and the skeleton loses nothing. Try it with the online project “3D animation test”:"),
  ('ol', [
-  "Open the character that must **receive** the animation, then the **{N:Prêter une animation}** tab.",
-  "In **{N:Autre modèle}**, pick the one that already moves, then tap one of **{N:Ses animations}**.",
-  "Tap **{N:Prêter à ce modèle}**, then **{N:Lecture}** to check.",
+  "In **{N:Animation 3D...}**, tap the **knight**: it is the one that will learn.",
+  "Tap the **{N:Prêter une animation}** tab.",
+  "In **{N:Autre modèle}**, pick the **skeleton**: it is the one that already knows.",
+  "In **{N:Ses animations}**, tap **Cheer**.",
+  "Tap **{N:Prêter à ce modèle}**, then **{N:Lecture}**: the knight moves.",
+  "Tap **{N:Enregistrer}** and start the game: it moves in the game too.",
  ]),
+ ('img', 'anim3d_6.jpg', "On the right: the skeleton is chosen, then its “Cheer” animation"),
+ ('img', 'anim3d_7.jpg', "The knight now makes the skeleton's gesture"),
  ('att', "Both characters must have the **same bone names**. This is often the case when they come from the same pack. A lent animation can be renamed, made shorter or longer, or deleted, but not edited pose by pose."),
 
  ('h2', "In the game", 'jeu'),
