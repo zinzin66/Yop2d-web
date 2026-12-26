@@ -97,6 +97,7 @@ BLOCS = [
   "**{N:Aller à la scène}**: pilih **Level 2**.",
  ]),
  ('tip', "Agar pergantian lebih halus, pakai node **{N:Aller à la scène en fondu}**."),
+ ('tip', "Di editor, untuk cepat berpindah dari satu adegan ke adegan lain: ketuk nama adegan di atas, lalu ketuk adegan yang diinginkan **dua kali**. Adegan terbuka dan jendela tertutup."),
 
  ('h2', "Menyembunyikan dan menampilkan objek", 'cacher-montrer'),
  ('p', "**btn1** menyembunyikan **player**, **btn2** memunculkannya lagi."),
