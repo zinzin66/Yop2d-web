@@ -39,7 +39,7 @@ BLOCS = [
  ('tip', "Du PC vers la tablette, c'est pareil. Le projet importé est une copie : continue sur un seul appareil à la fois."),
 
  ('h2', "Publier le jeu depuis le PC", 'publier'),
- ('p', "Ouvre **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**. Sur PC, tu peux créer un jeu pour Windows (.exe) ou un jeu web :"),
+ ('p', "Ouvre **{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}**. Sur PC, tu peux créer un jeu pour Windows (.exe) ou un jeu web :"),
  ('ul', [
   "✅ **{N:Exporter le jeu pour Windows (.exe)}** : un jeu pour les PC sous Windows. YopD sur Android n'a pas ce bouton.",
   "✅ **{N:Exporter le jeu web (un fichier HTML)}** : une page qui s'ouvre dans un navigateur.",

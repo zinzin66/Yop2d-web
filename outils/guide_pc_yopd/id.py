@@ -39,7 +39,7 @@ BLOCS = [
  ('tip', "Dari PC ke tablet caranya sama. Proyek yang diimpor adalah salinan: kerjakan di satu perangkat saja pada satu waktu."),
 
  ('h2', "Menerbitkan game dari PC", 'publier'),
- ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (APK, page web)...}**. Di PC, kamu bisa membuat game Windows (.exe) atau game web:"),
+ ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}**. Di PC, kamu bisa membuat game Windows (.exe) atau game web:"),
  ('ul', [
   "✅ **{N:Exporter le jeu pour Windows (.exe)}**: game untuk PC Windows. YopD di Android tidak punya tombol ini.",
   "✅ **{N:Exporter le jeu web (un fichier HTML)}**: halaman yang terbuka di browser.",
