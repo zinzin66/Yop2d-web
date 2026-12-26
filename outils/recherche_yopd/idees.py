@@ -474,8 +474,8 @@ I('langue', 'logique', '🌍', {
     'fr': ("Changer la langue de YopD", "langue traduire traduction français anglais espagnol"),
     'en': ("Change the language of YopD", "language translate translation english french spanish")}, guides=['langue'])
 I('fichiers', 'logique', '📁', {
-    'fr': ("Quels fichiers YopD sait lire (images, sons, 3D…)", "fichier fichiers extension extensions format formats lire importer accepté refusé convertir png jpg webp gif svg ogg wav mp3 glb gltf fbx obj mp4 webm ttf otf poids limite maximum"),
-    'en': ("Which files YopD can read (images, sounds, 3D…)", "file files extension extensions format formats read import accepted refused convert png jpg webp gif svg ogg wav mp3 glb gltf fbx obj mp4 webm ttf otf weight limit maximum")},
+    'fr': ("Quels fichiers YopD sait lire (images, sons, 3D…)", "fichier fichiers extension extensions format formats lire importer accepté refusé convertir png jpg webp gif svg ogg wav mp3 glb gltf fbx obj vrm stl mp4 webm ttf otf poids limite maximum"),
+    'en': ("Which files YopD can read (images, sounds, 3D…)", "file files extension extensions format formats read import accepted refused convert png jpg webp gif svg ogg wav mp3 glb gltf fbx obj vrm stl mp4 webm ttf otf weight limit maximum")},
   guides=['essentiel#fichiers', 'essentiel#refuses', 'essentiel#limites'])
 I('unites', 'logique', '📏', {
     'fr': ("Les unités et le centre de la scène (mètres, X, Y)", "unité unités mesure mètre mètres pixel pixels degré degrés seconde centre milieu origine zéro coordonnées repère axe axes x y z position coin taille image résolution"),

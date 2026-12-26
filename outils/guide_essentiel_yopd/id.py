@@ -4,7 +4,7 @@ MENU = "Hal-hal penting"
 SOUS_TITRE = "Lembar ringkas untuk disimpan di dekatmu"
 DESCRIPTION = "File yang bisa dibaca YopD (gambar, suara, musik, 3D, video, font), satuannya (meter, detik, derajat), titik tengah adegan dan objek, serta batas-batasnya."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 259."
+DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 264."
 PIED = "YopD · Hal-hal penting"
 BLOCS = [
  ('h2', "Dalam 10 baris", 'resume'),
@@ -16,7 +16,7 @@ BLOCS = [
   "**Waktu dihitung dalam detik**, kecepatan dalam meter per detik, sudut dalam derajat.",
   "**Gambar**: PNG, JPG, atau WebP.",
   "**Suara dan musik**: OGG, WAV, atau MP3.",
-  "**Model 3D**: GLB, satu file yang sudah berisi gambar-gambarnya.",
+  "**Model 3D**: GLB, GLTF, FBX, OBJ, VRM atau STL, atau `.zip` berisi model.",
   "**Video**: MP4 atau WebM. **Font**: TTF atau OTF.",
   "**Perhitungan diawali dengan** `=`: `=score + 1`.",
  ]),
@@ -28,7 +28,7 @@ BLOCS = [
   ["Animasi 2D", "Sama seperti gambar", "Folder **{N:Animations}**. Beberapa gambar bernomor, atau satu lembar gambar yang dipotong oleh alat Animasi."],
   ["Suara", "`.ogg` `.wav` `.mp3`", "Folder **{N:Sons}**. Untuk bunyi pendek: lompatan, koin, ledakan."],
   ["Musik", "`.ogg` `.wav` `.mp3`", "Folder **{N:Musiques}**. Musik berulang dengan sendirinya."],
-  ["Model 3D", "`.glb`", "Folder **{N:Modèles 3D}**. Gambar dan animasinya harus ada di dalam file."],
+  ["Model 3D", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Folder **{N:Modèles 3D}**. Model yang terdiri dari beberapa file: pilih **semuanya sekaligus**, atau `.zip`-nya. YopD mengubahnya menjadi GLB secara otomatis."],
   ["Video", "`.mp4` `.webm`", "Folder **{N:Vidéos}**. Video bisa diputar di Android dan di game web, belum di PC."],
   ["Font", "`.ttf` `.otf`", "Folder **{N:Polices}**. Untuk mengganti bentuk huruf sebuah teks."],
   ["Skrip", "`.lua`", "Folder **{N:Scripts}**. Tidak wajib: node saja sudah cukup."],
@@ -42,7 +42,7 @@ BLOCS = [
  ('table', ["Yang kamu punya", "Lakukan ini"], [
   ["`.gif` bergerak", "Hanya gambar pertama yang dibaca. Ubah menjadi beberapa file PNG bernomor."],
   ["`.svg`, `.psd`", "Simpan gambarmu sebagai PNG dari aplikasi menggambarmu."],
-  ["`.fbx`, `.obj`, `.blend`, `.gltf`", "Buka model di Blender (gratis, di komputer), lalu ekspor sebagai GLB."],
+  ["`.blend`, `.dae`, `.3ds`, `.usdz`", "Buka model di Blender (gratis, di komputer), lalu ekspor sebagai GLB."],
   ["`.m4a`, `.flac`, `.mid`", "Konversikan ke OGG atau MP3."],
   ["`.mov`, `.avi`", "Konversikan videonya ke MP4."],
   ["`.zip` berisi gambar", "Ekstrak dulu, lalu impor gambar-gambarnya."],
@@ -162,8 +162,8 @@ BLOCS = [
   "**Objek saya hilang**: mungkin kamu menulis piksel. X = 500 berarti 500 meter ke kanan! Kembalikan **{N:Position}** ke 0 dan 0.",
   "**Objek saya turun, bukan naik**: di YopD, naik berarti Y bertambah.",
   "**Objek saya terlalu cepat**: kecepatan 200 berarti 200 meter per detik. Coba 4.",
-  "**Model 3D saya ditolak**: periksa apakah file itu GLB, gambarnya ada di dalam, dan tidak terlalu besar.",
-  "**Model 3D saya putih atau abu-abu semua**: gambarnya mungkin tidak ada di dalam file. Ekspor lagi sebagai GLB.",
+  "**Model 3D saya ditolak**: baca pesan dari YopD. Sering kali ada file model yang kurang, atau modelnya terlalu besar atau terkompresi.",
+  "**Model 3D saya putih atau abu-abu semua**: gambarnya mungkin tidak ikut. Impor lagi dan pilih juga gambarnya, atau `.zip`-nya.",
   "**Gambar saya berlatar putih**: JPG tidak punya transparansi. Pakai PNG.",
  ]),
 

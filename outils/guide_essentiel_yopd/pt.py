@@ -4,7 +4,7 @@ MENU = "O essencial"
 SOUS_TITRE = "Uma ficha para ter sempre à mão"
 DESCRIPTION = "Os arquivos que o YopD sabe ler (imagens, sons, músicas, 3D, vídeos, fontes), as unidades (metros, segundos, graus), o centro da cena e dos objetos, os limites."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 259."
+DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 264."
 PIED = "YopD · O essencial"
 BLOCS = [
  ('h2', "Em 10 linhas", 'resume'),
@@ -16,7 +16,7 @@ BLOCS = [
   "**O tempo é em segundos**, as velocidades em metros por segundo, os ângulos em graus.",
   "**Imagens**: PNG, JPG ou WebP.",
   "**Sons e músicas**: OGG, WAV ou MP3.",
-  "**Modelos 3D**: GLB, um só arquivo com as imagens dentro.",
+  "**Modelos 3D**: GLB, GLTF, FBX, OBJ, VRM ou STL, ou um `.zip` de modelos.",
   "**Vídeos**: MP4 ou WebM. **Fontes**: TTF ou OTF.",
   "**Um cálculo começa com** `=`: `=score + 1`.",
  ]),
@@ -28,7 +28,7 @@ BLOCS = [
   ["Animações 2D", "Os mesmos das imagens", "Pasta **{N:Animations}**. Várias imagens numeradas, ou uma folha de sprites que a ferramenta Animação recorta."],
   ["Sons", "`.ogg` `.wav` `.mp3`", "Pasta **{N:Sons}**. Para barulhos curtos: pulo, moeda, explosão."],
   ["Músicas", "`.ogg` `.wav` `.mp3`", "Pasta **{N:Musiques}**. Uma música se repete sozinha."],
-  ["Modelos 3D", "`.glb`", "Pasta **{N:Modèles 3D}**. As imagens e as animações precisam estar dentro do arquivo."],
+  ["Modelos 3D", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Pasta **{N:Modèles 3D}**. Um modelo com vários arquivos: escolha **todos juntos**, ou o `.zip` dele. O YopD transforma em GLB sozinho."],
   ["Vídeos", "`.mp4` `.webm`", "Pasta **{N:Vidéos}**. Eles tocam no Android e em um jogo web, ainda não no PC."],
   ["Fontes", "`.ttf` `.otf`", "Pasta **{N:Polices}**. Para mudar as letras de um texto."],
   ["Scripts", "`.lua`", "Pasta **{N:Scripts}**. Opcional: os nós bastam."],
@@ -42,7 +42,7 @@ BLOCS = [
  ('table', ["Você tem", "Faça assim"], [
   ["Um `.gif` animado", "Só a primeira imagem é lida. Transforme-o em vários PNG numerados."],
   ["`.svg`, `.psd`", "Salve seu desenho em PNG no seu programa de desenho."],
-  ["`.fbx`, `.obj`, `.blend`, `.gltf`", "Abra o modelo no Blender (grátis, no computador) e exporte em GLB."],
+  ["`.blend`, `.dae`, `.3ds`, `.usdz`", "Abra o modelo no Blender (grátis, no computador) e exporte em GLB."],
   ["`.m4a`, `.flac`, `.mid`", "Converta para OGG ou MP3."],
   ["`.mov`, `.avi`", "Converta o vídeo para MP4."],
   ["Um `.zip` cheio de imagens", "Primeiro descompacte, depois importe as imagens."],
@@ -162,8 +162,8 @@ BLOCS = [
   "**Meu objeto sumiu**: talvez você tenha escrito pixels. X = 500 são 500 metros para a direita! Coloque **{N:Position}** de volta em 0 e 0.",
   "**Meu objeto desce em vez de subir**: no YopD, subir é aumentar o Y.",
   "**Meu objeto está rápido demais**: uma velocidade de 200 são 200 metros por segundo. Experimente 4.",
-  "**Meu modelo 3D é recusado**: verifique se é um GLB, com as imagens dentro, e se não é pesado demais.",
-  "**Meu modelo 3D está todo branco ou cinza**: provavelmente as imagens dele não estavam no arquivo. Exporte de novo em GLB.",
+  "**Meu modelo 3D é recusado**: leia a mensagem do YopD. Muitas vezes falta um arquivo do modelo, ou o modelo é pesado demais ou está comprimido.",
+  "**Meu modelo 3D está todo branco ou cinza**: provavelmente faltavam as imagens dele. Importe de novo escolhendo também as imagens, ou o `.zip` dele.",
   "**Minha imagem tem um fundo branco**: um JPG não tem transparência. Use um PNG.",
  ]),
 
