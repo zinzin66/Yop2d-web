@@ -97,6 +97,7 @@ BLOCS = [
   "**{N:Aller à la scène}** : choisis **Niveau 2**.",
  ]),
  ('tip', "Pour un passage plus doux, prends le nœud **{N:Aller à la scène en fondu}**."),
+ ('tip', "Dans l'éditeur, pour aller vite d'une scène à l'autre : touche le nom de la scène, en haut, puis touche **deux fois** la scène voulue. Elle s'ouvre et la fenêtre se ferme."),
 
  ('h2', "Cacher et montrer un objet", 'cacher-montrer'),
  ('p', "**btn1** cache **player**, **btn2** le fait revenir."),

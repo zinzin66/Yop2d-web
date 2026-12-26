@@ -97,6 +97,7 @@ BLOCS = [
   "**{N:Aller à la scène}**: seç: **Level 2**.",
  ]),
  ('tip', "Daha yumuşak bir geçiş için **{N:Aller à la scène en fondu}** düğümünü kullan."),
+ ('tip', "Düzenleyicide bir sahneden diğerine hızlıca geçmek için: üstteki sahne adına dokun, sonra istediğin sahneye **iki kez** dokun. Sahne açılır ve pencere kapanır."),
 
  ('h2', "Bir nesneyi gizlemek ve göstermek", 'cacher-montrer'),
  ('p', "**btn1** **player** nesnesini gizler, **btn2** geri getirir."),

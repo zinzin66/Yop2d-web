@@ -97,6 +97,7 @@ BLOCS = [
   "**{N:Aller à la scène}**: elige **Level 2**.",
  ]),
  ('tip', "Para un cambio más suave, usa el nodo **{N:Aller à la scène en fondu}**."),
+ ('tip', "En el editor, para pasar rápido de una escena a otra: toca el nombre de la escena, arriba, y luego toca **dos veces** la escena que quieras. Se abre y la ventana se cierra."),
 
  ('h2', "Ocultar y mostrar un objeto", 'cacher-montrer'),
  ('p', "**btn1** oculta a **player**, **btn2** lo hace volver."),
