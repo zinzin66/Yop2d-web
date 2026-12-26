@@ -4140,6 +4140,100 @@ Tap anywhere on the screen: **player** jumps.
 - **Jump**: choose **player**, 2 m.
 Tip: Handy on a phone: no button needed.
 
+#### Move with a joystick
+
+The player pushes the joystick, and **player** goes that way.
+- **Move with the joystick**: choose **player**, 4 m/s.
+Tip: The joystick appears on screen by itself during the game. To go faster, raise the m/s.
+
+#### Stay on the screen
+
+**player** is stopped by the edges of the screen.
+- **Keep on screen**: choose **player**, **Yes**.
+Tip: To make it come back from the other side, use **Wrap around the screen** instead.
+
+#### Drop an object in the right place
+
+Drag **apple** with a finger. Drop it on **basket** and you win.
+- **First**: the behavior of **apple** is **Dragged by finger**, with **Gravity (0 = floats)** = 0 and **Damping** = 10: it stays where you drop it.
+- **When an object is dropped**: choose **apple**.
+- **If touching**: choose **apple**, **basket**.
+- **Small message**: **The text** = **You win!**
+Tip: With the **no** output, you can send the object back: connect **Put back at start**.
+
+#### Change a text
+
+A tap on **btn1** changes what is written on the screen.
+- **First**: add a **Text** object and name it **text**.
+- **When an object is tapped**: choose **btn1**.
+- **Change the text**: choose **text**, **The text** = **Hello!**
+Tip: To show a variable, write its name in curly brackets, for example `{score}`.
+
+#### Blink when hit
+
+When **player** touches an enemy, it blinks for 1 second.
+- **First**: write **enemy** in the **Tag** box of each enemy.
+- **When touching a tag**: choose **player**, **Tag** = **enemy**.
+- **Blink**: choose **player**, 1 s.
+Tip: To lose a life too, use the card Lose a life (#perdre-vie) and connect **Blink** at the end.
+
+#### An enemy that takes 3 hits
+
+Each tap on the enemy takes one life away. On the 3rd, it disappears.
+- **Give health**: choose **enemy**, **Health points** = 3.
+- **When an object is tapped**: choose **enemy**.
+- **Remove health**: choose **enemy**, **How much** = 1.
+- **When out of health**: choose **enemy**.
+- **Destroy**: choose **enemy**.
+Tip: With a bullet: start with **When touching a tag**, as in the card Destroy an enemy with a bullet (#toucher-ennemi), and choose **The object involved** in **Remove health**.
+
+#### A health bar
+
+A small bar above **player** shows the lives left.
+- **First**: create a variable **lives**, a whole number starting at 3.
+- **Bar above**: choose **player**, **Maximum** = 3.
+- **Variable changed**: choose **lives**.
+- **Variable value**: choose **lives**. Connect its green diamond to the **Value** box.
+Tip: Both events go to the same node: the bar is there from the start, then changes with each life lost. To lose a life: Lose a life (#perdre-vie).
+
+#### Don't shoot too fast
+
+Even if you tap **btn1** very fast, one bullet at most leaves every 0.5 seconds.
+- **First**: prepare the bullet as in the card Shoot a bullet (#tirer).
+- **When an object is tapped**: choose **btn1**.
+- **No more often than**: 0.5 s.
+- **Shoot**: choose **player**, **bullet**, 8 m/s.
+Tip: Make sure **Shoot** is connected to the **yes** output. It also works for a jump or a sword hit.
+
+#### Restart when time runs out
+
+After 30 seconds, the scene starts again.
+- **Countdown**: **Name** = **timer**, **Seconds** = 30.
+- **Countdown finished**: **Name** = **timer**.
+Tip: Write the same name in both nodes. To show the seconds on screen, use the card A countdown (#temps) instead.
+
+#### Change scene smoothly
+
+A tap on **btn1**: the screen turns black, then the new scene appears.
+- **When an object is tapped**: choose **btn1**.
+- **Go to scene with a fade**: choose **Level 2**, 0.5 s.
+Tip: For a slower change, set 1 s.
+
+#### Turn the sound off and on
+
+**btn1** turns all sounds off, **btn2** turns them back on.
+- **When an object is tapped**: choose **btn1**.
+- **Master volume**: choose **All**, 0 %.
+- **When an object is tapped**: choose **btn2**.
+- **Master volume**: choose **All**, 100 %.
+Tip: To turn off only the music, choose **Music** instead of **All**.
+
+#### A quit button
+
+A tap on **btn1** closes the game.
+- **When an object is tapped**: choose **btn1**.
+Tip: In YopD, the game stops and you go back to your project.
+
 ### YopD help: YopD essentials: files, units, positions
 (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/essentiel.html)
 

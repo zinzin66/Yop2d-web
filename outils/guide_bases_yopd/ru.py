@@ -6,6 +6,7 @@ DESCRIPTION = "Мини-карточки для начинающих в YopD: д
 DEPUIS = "Имена **btn1**, **player**, **coin**… — это примеры: используй имена своих объектов."
 PIED = "YopD · Основы работы с узлами"
 BLOCS = [
+
  ('h2', "Двигать объект кнопкой", 'deplacer-bouton'),
  ('p', "При каждом нажатии на **btn1** объект **player** сдвигается на один метр вправо."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**: выбери **player**, 2 m.",
  ]),
  ('tip', "Удобно на телефоне: кнопка не нужна."),
+
+ ('h2', "Двигаться джойстиком", 'joystick'),
+ ('p', "Игрок толкает джойстик, и **player** идёт в эту сторону."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**: выбери **player**, 4 m/s.",
+ ]),
+ ('tip', "Джойстик сам появляется на экране во время игры. Чтобы двигаться быстрее, увеличь м/с."),
+
+ ('h2', "Не выходить за экран", 'rester-ecran'),
+ ('p', "Края экрана останавливают **player**."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**: выбери **player**, **{N:Oui}**.",
+ ]),
+ ('tip', "Чтобы он появлялся с другой стороны, возьми вместо этого **{N:Traverser l'écran}**."),
+
+ ('h2', "Положить предмет на место", 'poser'),
+ ('p', "Перетащи **apple** пальцем. Если отпустить на **basket**, ты победил."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**Сначала**: поведение **apple** — **{N:Glissé au doigt}**, где **{N:Gravité (0 = flotte)}** = 0 и **{N:Freinage}** = 10: предмет остаётся там, где его отпустили.",
+  "**{N:Quand on lâche un objet}**: выбери **apple**.",
+  "**{N:Si se touchent}**: выбери **apple**, **basket**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Победа!**",
+ ]),
+ ('tip', "С выходом **{N:non}** можно вернуть предмет на место: присоедини **{N:Remettre au départ}**."),
+
+ ('h2', "Изменить текст", 'changer-texte'),
+ ('p', "Нажатие на **btn1** меняет надпись на экране."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**Сначала**: добавь объект **{N:Texte}** и назови его **text**.",
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Modifier le texte}**: выбери **text**, **{N:Le texte}** = **Привет!**",
+ ]),
+ ('tip', "Чтобы показать переменную, напиши её имя в фигурных скобках, например `{score}`."),
+
+ ('h2', "Мигать при ударе", 'clignoter'),
+ ('p', "Когда **player** касается врага, он мигает 1 секунду."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**Сначала**: напиши **enemy** в поле **{N:Tag}** каждого врага.",
+  "**{N:Quand touche un tag}**: выбери **player**, **{N:Tag}** = **enemy**.",
+  "**{N:Clignoter}**: выбери **player**, 1 s.",
+ ]),
+ ('tip', "Чтобы ещё и терять жизнь, возьми карточку [Потерять жизнь](#perdre-vie) и присоедини в конце **{N:Clignoter}**."),
+
+ ('h2', "Враг, который выдерживает 3 удара", 'plusieurs-coups'),
+ ('p', "Каждое нажатие на врага отнимает у него одну жизнь. После третьего он исчезает."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**: выбери **enemy**, **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}**: выбери **enemy**.",
+  "**{N:Enlever de la vie}**: выбери **enemy**, **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}**: выбери **enemy**.",
+  "**{N:Détruire}**: выбери **enemy**.",
+ ]),
+ ('tip', "С пулей: начни с **{N:Quand touche un tag}**, как в карточке [Уничтожить врага пулей](#toucher-ennemi), и выбери **{N:L'objet concerné}** в **{N:Enlever de la vie}**."),
+
+ ('h2', "Полоска жизни", 'barre-vie'),
+ ('p', "Маленькая полоска над **player** показывает, сколько жизней осталось."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**Сначала**: создай переменную **lives**, целое число, которое начинается с 3.",
+  "**{N:Barre au-dessus}**: выбери **player**, **{N:Maximum}** = 3.",
+  "**{N:Variable changée}**: выбери **lives**.",
+  "**{N:Valeur de variable}**: выбери **lives**. Соедини его зелёный ромб с полем **{N:Valeur}**.",
+ ]),
+ ('tip', "Оба события ведут к одному узлу: полоска видна с начала и меняется с каждой потерянной жизнью. Потерять жизнь: [Потерять жизнь](#perdre-vie)."),
+
+ ('h2', "Не стрелять слишком быстро", 'tir-delai'),
+ ('p', "Даже если нажимать **btn1** очень быстро, вылетает не больше одной пули за 0,5 секунды."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**Сначала**: подготовь пулю, как в карточке [Выстрелить пулей](#tirer).",
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Pas plus souvent que}**: 0.5 s.",
+  "**{N:Tirer}**: выбери **player**, **bullet**, 8 m/s.",
+ ]),
+ ('tip', "Присоедини **{N:Tirer}** к выходу **{N:oui}**. Подходит и для прыжка или удара мечом."),
+
+ ('h2', "Начать заново, когда время вышло", 'temps-fini'),
+ ('p', "Через 30 секунд сцена начинается заново."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**: **{N:Nom}** = **timer**, **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}**: **{N:Nom}** = **timer**.",
+ ]),
+ ('tip', "Напиши одно и то же имя в обоих узлах. Чтобы показывать секунды на экране, лучше возьми карточку [Обратный отсчёт](#temps)."),
+
+ ('h2', "Плавно сменить сцену", 'fondu'),
+ ('p', "Нажатие на **btn1**: экран становится чёрным, потом появляется новая сцена."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Aller à la scène en fondu}**: выбери **Level 2**, 0.5 s.",
+ ]),
+ ('tip', "Чтобы переход был медленнее, поставь 1 с."),
+
+ ('h2', "Выключить и включить звук", 'couper-son'),
+ ('p', "**btn1** выключает все звуки, **btn2** снова включает их."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+  "**{N:Volume général}**: выбери **{N:Tout}**, 0 %.",
+  "**{N:Au clic sur un objet}**: выбери **btn2**.",
+  "**{N:Volume général}**: выбери **{N:Tout}**, 100 %.",
+ ]),
+ ('tip', "Чтобы выключить только музыку, выбери **{N:Musique}** вместо **{N:Tout}**."),
+
+ ('h2', "Кнопка выхода", 'quitter'),
+ ('p', "Нажатие на **btn1** закрывает игру."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: выбери **btn1**.",
+ ]),
+ ('tip', "В YopD игра останавливается, и ты возвращаешься к своему проекту."),
 ]

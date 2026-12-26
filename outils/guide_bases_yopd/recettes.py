@@ -34,6 +34,8 @@ def recettes(langue='fr'):
     piece, vies, ennemi = ('piece', 'vies', 'ennemi') if fr else ('coin', 'lives', 'enemy')
     ballon, cle, porte, temps, nombre = ('ballon', 'cle', 'porte', 'temps', 'nombre') if fr else ('balloon', 'key', 'door', 'time', 'number')
     ami, content, plateau, roue = ('ami', 'content', 'plateforme', 'roue') if fr else ('friend', 'happy', 'platform', 'wheel')
+    pomme, panier, chrono = ('pomme', 'panier', 'chrono') if fr else ('apple', 'basket', 'timer')
+    mot = obj('texte' if fr else 'text', 'texte', 0, 4, texte='…')
     balle = obj('balle' if fr else 'bullet', 'forme_rond', -20, 1, teinte='#FFFFFF', taille=0.4)
     btn = obj('btn1', 'ui_bouton', 0, -3, texte='btn1', taille=1.5)
     btn2 = obj('btn2', 'ui_bouton', 5, -3, texte='btn2', taille=1.5)
@@ -116,6 +118,28 @@ def recettes(langue='fr'):
         'toucher_ecran': ([dict(player, comportement=2, x=-4.0, y=-0.5), obj('sol', 'forme_carre', -4, -1.5, comportement=1, echelle=[4.0, 1.0, 1.0], chaine=False)],
                           [N(1, "Au toucher de l'écran", 2), N(2, 'Sauter', objet=0, valeur=2.0)], {}, ['gestes=0;0;0.7:0.3'],
                           [(1.5, 'bas', '=player.y'), (2.3, 'haut', '=player.y')], {'bas': (-1, 0), 'haut': (0.5, 2)}),
+        # 4e série (25/12/2026)
+        'joystick': ([player], [N(1, 'Au démarrage', 2), N(2, 'Bouger au joystick', objet=0, valeur=4.0)], {}, ['manche=1,0'], [(1, 'x', '=player.x'), (2, 'x2', '=player.x')], {}),
+        'rester_ecran': ([marche], [N(1, 'Au démarrage', 2), N(2, "Garder dans l'écran", objet=0, choix=0)], {}, ['manche=1,0', 'gestes=0;0;0;0;0', 'photo1=5'], [(5, 'x', '=player.x')], {'x': (5, 11)}),
+        'poser': ([obj(pomme, 'forme_rond', -4, 1, teinte='#E5484D', comportement=7, reglages={'gravite': 0.0, 'frein': 10.0}), obj(panier, 'forme_carre', 4, -1, teinte='#8A5A2B', taille=2.0)],
+                  [N(1, 'Quand on lâche un objet', 2, objet=0), N(2, 'Si se touchent', 3, objet=0, objet2=1), N(3, 'Petit message', texte=BRAVO[langue])],
+                  {}, ['gestes=0;0.312:0.454>0.687:0.6;0;0', 'photo1=2.2'], [(4, 'x', '=%s.x' % pomme)], {'x': (3, 5)}),
+        'changer_texte': ([btn, mot], [clic(1, 2), N(2, 'Modifier le texte', objet=1, texte=BONJOUR[langue])], {}, ['gestes=0;0.5:0.75;0', 'photo1=2.5'], [], {}),
+        'clignoter': ([marche, rond(ennemi, 0, '#E5484D', ennemi)], [N(1, 'Quand touche un tag', 2, objet=0, texte=ennemi), N(2, 'Clignoter', objet=0, valeur=1.0)],
+                      {}, ['manche=1,0', 'photo1=1.3'], [], {}),
+        'plusieurs_coups': ([rond(ennemi, 0, '#E5484D', ennemi)], [N(1, 'Au démarrage', 2), N(2, 'Donner de la vie', objet=0, texte='3'), N(3, 'Au clic sur un objet', 4, objet=0, x=20, y=170),
+                            N(4, 'Enlever de la vie', objet=0, texte='1', x=250, y=170), N(5, "Quand n'a plus de vie", 6, objet=0, x=20, y=330), N(6, 'Détruire', objet=0, x=250, y=330)],
+                            {}, ['gestes=0;0.5:0.417;0.5:0.417;0;0.5:0.417;0'], [(2.4, 'avant', '=count("%s")' % ennemi), (3.6, 'apres', '=count("%s")' % ennemi)], {'avant': (1, 1), 'apres': (0, 0)}),
+        'barre_vie': ([marche, rond(ennemi, 0, '#E5484D', ennemi)], [N(1, 'Au démarrage', 3), N(2, 'Variable changée', 3, variable=vies, x=20, y=130), N(3, 'Barre au-dessus', objet=0, texte='0', texte2='3', lien1=4, x=300, y=10),
+                      N(4, 'Valeur de variable', variable=vies, x=20, y=270)], {vies: 3}, ['manche=1,0', 'photo1=1.4'], [], {vies: (2, 2)}),
+        'tir_delai': ([btn, player, balle], [clic(1, 2), N(2, 'Pas plus souvent que', 3, valeur=0.5), N(3, 'Tirer', objet=1, objet2=2, valeur=8.0)],
+                      {}, ['gestes=0.5:0.75;0.5:0.75;0.5:0.75', 'photo1=1.7'], [], {}),
+        'temps_fini': ([texte], [N(1, 'Au démarrage', 2), N(2, 'Compte à rebours', texte=chrono, texte2='30'), N(3, 'Fin du compte à rebours', 4, texte=chrono, x=20, y=200), N(4, 'Recommencer la scène', x=250, y=200)],
+                       {}, ['gestes=0;0;0;0;0'], [], {}),
+        'fondu': ([btn], [clic(1, 2), N(2, 'Aller à la scène en fondu', choix=1, valeur=0.5)], {}, ['gestes=0;0.5:0.75;0;0'], [], {'arrivee': (1, 1)}),
+        'couper_son': ([btn, btn2], [clic(1, 2), N(2, 'Volume général', choix=0, valeur=0.0), N(3, 'Au clic sur un objet', 4, objet=1, x=20, y=170), N(4, 'Volume général', choix=0, valeur=100.0, x=250, y=170)],
+                       {}, ['gestes=0;0.5:0.75;0;0.81:0.75;0'], [], {}),
+        'quitter': ([btn], [clic(1, 2), N(2, 'Quitter le jeu')], {}, ['gestes=0;0.5:0.75;0;0'], [], {}),
         'attendre': ([btn, player], [clic(1, 2), N(2, 'Attendre', 3, valeur=2.0), N(3, 'Cacher', objet=1)], {}, ['gestes=0.5:0.75', 'photo1=1.8'], [], {}),
     }
 
@@ -146,7 +170,7 @@ def projet(langue, objets, noeuds, variables, lectures=(), arrivee=False, moins_
 
 def essai(nom, ecran):
     objets, noeuds, variables, mots, lectures, attendu = recettes()[nom]
-    p = projet('fr', objets, noeuds, variables, lectures, nom == 'changer_scene', 'vies' if nom == 'recommencer' else 'score' if False else None)
+    p = projet('fr', objets, noeuds, variables, lectures, nom in ('changer_scene', 'fondu'), 'vies' if nom == 'recommencer' else 'score' if False else None)
     if nom == 'score_10':
         d = json.loads(p)
         d['scenes'][0]['noeuds'] += [N(80, 'Au clic sur un objet', 81, objet=0), N(81, 'Ajouter à variable', variable='score', texte='1')]
@@ -154,6 +178,16 @@ def essai(nom, ecran):
     if nom == 'pause':
         d = json.loads(p)
         d['scenes'][0]['noeuds'] += [N(80, 'Au démarrage', 81), N(81, 'Tourner', objet=2, valeur=90.0)]
+        p = json.dumps(d, ensure_ascii=False)
+    # Les nœuds en plus pour essayer (pas sur l'image)
+    plus = {'barre_vie': [N(80, 'Quand touche un tag', 81, objet=0, texte='ennemi'), N(81, 'Ajouter à variable', variable='vies', texte='-1')],
+            'temps_fini': [N(80, 'Au démarrage', 81), N(81, 'Ajouter à variable', variable='tours', texte='1')]}.get(nom)
+    if plus:
+        d = json.loads(p)
+        d['scenes'][0]['noeuds'] += plus
+        if nom == 'temps_fini':  # 2 secondes au lieu de 30 : la scène recommence au moins une fois
+            d['scenes'][0]['noeuds'][1]['texte2'] = '2'
+            d['variables'].append({'nom': 'tours', 'sorte': 'entier', 'depart': '0', 'montree': False})
         p = json.dumps(d, ensure_ascii=False)
     if nom == 'record':
         d = json.loads(p)

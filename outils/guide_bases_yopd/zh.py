@@ -6,6 +6,7 @@ DESCRIPTION = "YopD 新手迷你卡片：移动对象、跳跃、分数、生命
 DEPUIS = "**btn1**、**player**、**coin** 等名称只是示例：请使用你自己对象的名称。"
 PIED = "YopD · 用节点做基础功能"
 BLOCS = [
+
  ('h2', "用按钮移动对象", 'deplacer-bouton'),
  ('p', "每次点按 **btn1**，**player** 就向右移动一米。"),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} → {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**：选择 **player**，2 m。",
  ]),
  ('tip', "在手机上很方便：不需要按钮。"),
+
+ ('h2', "用摇杆移动", 'joystick'),
+ ('p', "玩家推动摇杆，**player** 就朝那个方向走。"),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} → {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**：选择 **player**，4 m/s。",
+ ]),
+ ('tip', "游戏中摇杆会自动出现在屏幕上。想走得更快，就调高 m/s。"),
+
+ ('h2', "不离开屏幕", 'rester-ecran'),
+ ('p', "**player** 会被屏幕边缘挡住。"),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} → {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**：选择 **player**，**{N:Oui}**。",
+ ]),
+ ('tip', "想让它从另一边出来，请改用 **{N:Traverser l'écran}**。"),
+
+ ('h2', "把物体放到正确的位置", 'poser'),
+ ('p', "用手指拖动 **apple**。在 **basket** 上松开就赢了。"),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} → {N:Si se touchent} → {N:Petit message}"),
+ ('ul', [
+  "**先做**：**apple** 的行为是 **{N:Glissé au doigt}**，**{N:Gravité (0 = flotte)}** = 0，**{N:Freinage}** = 10：松手后它会停在原地。",
+  "**{N:Quand on lâche un objet}**：选择 **apple**。",
+  "**{N:Si se touchent}**：选择 **apple**，**basket**。",
+  "**{N:Petit message}**：**{N:Le texte}** = **你赢了！**",
+ ]),
+ ('tip', "用 **{N:non}** 出口可以把物体放回原位：连接 **{N:Remettre au départ}**。"),
+
+ ('h2', "更改文字", 'changer-texte'),
+ ('p', "点击 **btn1**，屏幕上的文字就会改变。"),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} → {N:Modifier le texte}"),
+ ('ul', [
+  "**先做**：添加一个 **{N:Texte}** 物体，命名为 **text**。",
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Modifier le texte}**：选择 **text**，**{N:Le texte}** = **你好！**",
+ ]),
+ ('tip', "想显示变量，把它的名字写在花括号里，例如 `{score}`。"),
+
+ ('h2', "被碰到时闪烁", 'clignoter'),
+ ('p', "**player** 碰到敌人时，会闪烁 1 秒。"),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} → {N:Clignoter}"),
+ ('ul', [
+  "**先做**：在每个敌人的 **{N:Tag}** 框中写 **enemy**。",
+  "**{N:Quand touche un tag}**：选择 **player**，**{N:Tag}** = **enemy**。",
+  "**{N:Clignoter}**：选择 **player**，1 s。",
+ ]),
+ ('tip', "想同时失去一条命，请用卡片[失去一条命](#perdre-vie)，并在后面连接 **{N:Clignoter}**。"),
+
+ ('h2', "能承受 3 次攻击的敌人", 'plusieurs-coups'),
+ ('p', "每点击敌人一次，它就少一条命。第 3 次时它消失。"),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} → {N:Donner de la vie} · {N:Au clic sur un objet} → {N:Enlever de la vie} · {N:Quand n'a plus de vie} → {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**：选择 **enemy**，**{N:Points de vie}** = 3。",
+  "**{N:Au clic sur un objet}**：选择 **enemy**。",
+  "**{N:Enlever de la vie}**：选择 **enemy**，**{N:Combien}** = 1。",
+  "**{N:Quand n'a plus de vie}**：选择 **enemy**。",
+  "**{N:Détruire}**：选择 **enemy**。",
+ ]),
+ ('tip', "用子弹时：像卡片[用子弹消灭敌人](#toucher-ennemi)那样从 **{N:Quand touche un tag}** 开始，并在 **{N:Enlever de la vie}** 中选择 **{N:L'objet concerné}**。"),
+
+ ('h2', "生命条", 'barre-vie'),
+ ('p', "**player** 上方的小条显示剩余的生命。"),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} → {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**先做**：创建变量 **lives**，它是从 3 开始的整数。",
+  "**{N:Barre au-dessus}**：选择 **player**，**{N:Maximum}** = 3。",
+  "**{N:Variable changée}**：选择 **lives**。",
+  "**{N:Valeur de variable}**：选择 **lives**。把它的绿色菱形连接到 **{N:Valeur}** 框。",
+ ]),
+ ('tip', "两个事件连到同一个节点：生命条一开始就在，每失去一条命就变化。失去生命的方法：[失去一条命](#perdre-vie)。"),
+
+ ('h2', "不要射击太快", 'tir-delai'),
+ ('p', "即使很快地点击 **btn1**，每 0.5 秒最多发射一颗子弹。"),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} → {N:Pas plus souvent que} → {N:Tirer}"),
+ ('ul', [
+  "**先做**：像卡片[发射子弹](#tirer)那样准备好子弹。",
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Pas plus souvent que}**：0.5 s。",
+  "**{N:Tirer}**：选择 **player**，**bullet**，8 m/s。",
+ ]),
+ ('tip', "**{N:Tirer}** 要连接到 **{N:oui}** 出口。也适用于跳跃或挥剑。"),
+
+ ('h2', "时间到了就重新开始", 'temps-fini'),
+ ('p', "30 秒后，场景重新开始。"),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} → {N:Compte à rebours} · {N:Fin du compte à rebours} → {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**：**{N:Nom}** = **timer**，**{N:Secondes}** = 30。",
+  "**{N:Fin du compte à rebours}**：**{N:Nom}** = **timer**。",
+ ]),
+ ('tip', "两个节点里要写同一个名字。想在屏幕上显示秒数，请改用卡片[倒计时](#temps)。"),
+
+ ('h2', "平滑地切换场景", 'fondu'),
+ ('p', "点击 **btn1**：屏幕变黑，然后出现新场景。"),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} → {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Aller à la scène en fondu}**：选择 **Level 2**，0.5 s。",
+ ]),
+ ('tip', "想切换得慢一些，就设为 1 s。"),
+
+ ('h2', "关闭和打开声音", 'couper-son'),
+ ('p', "**btn1** 关闭所有声音，**btn2** 重新打开。"),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} → {N:Volume général} · {N:Au clic sur un objet} → {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+  "**{N:Volume général}**：选择 **{N:Tout}**，0 %。",
+  "**{N:Au clic sur un objet}**：选择 **btn2**。",
+  "**{N:Volume général}**：选择 **{N:Tout}**，100 %。",
+ ]),
+ ('tip', "只想关闭音乐，就选择 **{N:Musique}**，而不是 **{N:Tout}**。"),
+
+ ('h2', "退出按钮", 'quitter'),
+ ('p', "点击 **btn1** 就关闭游戏。"),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} → {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**：选择 **btn1**。",
+ ]),
+ ('tip', "在 YopD 中，游戏会停止，并回到你的项目。"),
 ]

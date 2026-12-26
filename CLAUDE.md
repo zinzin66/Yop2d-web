@@ -313,7 +313,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   répéter les mêmes réponses aux débutants) : 12 MINI FICHES (une image de 2 à 4 nœuds reliés + les réglages), chacune avec son lien direct (`bases.html#deplacer-bouton`, `#tenir`, `#sauter`, `#afficher-score`, `#ramasser`,
   `#perdre-vie`, `#recommencer`, `#score-10`, `#changer-scene`, `#cacher-montrer`, `#jouer-son`, `#attendre`). + 12 AUTRES (24 en tout) : `#tirer`, `#toucher-ennemi`,
   `#poursuivre`, `#apparaitre`, `#toucher-detruire`, `#cle-porte`, `#tomber`, `#camera-suit`, `#temps`, `#hasard`, `#musique`, `#garder-partie`. + 3e SÉRIE de 12 (36 en tout) :
-  `#pause`, `#dialogue`, `#changer-image`, `#grandir`, `#suivre-doigt`, `#aller-retour`, `#record`, `#tourner`, `#trembler`, `#etoiles`, `#glisser`, `#toucher-ecran`. PIÈGE : le robot ferme un dialogue
+  `#pause`, `#dialogue`, `#changer-image`, `#grandir`, `#suivre-doigt`, `#aller-retour`, `#record`, `#tourner`, `#trembler`, `#etoiles`, `#glisser`, `#toucher-ecran` + 4e SÉRIE de 12 (48 en tout) : `#joystick`, `#rester-ecran`, `#poser`, `#changer-texte`, `#clignoter`,
+  `#plusieurs-coups`, `#barre-vie`, `#tir-delai`, `#temps-fini`, `#fondu`, `#couper-son`, `#quitter`. PIÈGE : un objet « Glissé au doigt » tombe, et dérive une fois lâché : Gravité 0 et Freinage 10. PIÈGE : le robot ferme un dialogue
   tout seul au bout de 0,25 s (photo à ce moment-là). PAS DE CAPTURE À DEMANDER : `recettes.py` (mode d'emploi en tête) fait jouer chaque recette par le robot de
   YopD (`essai`) puis photographie les nœuds dans les 13 langues (`photos` -> `yopd/guides/img/bases/<langue>/`) ; il faut YopD compilé pour ordinateur (`outils_essai/controle/compiler.sh` du dépôt yopd, libgl1-mesa-dev
   installé AVANT). `{langue}` dans le nom d'une image = une image par langue. NOUVELLE FICHE (question qui revient sur Discord) = une ligne dans recettes(), un bloc dans les 13 langues, relier l'idée dans idees.py.

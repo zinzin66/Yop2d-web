@@ -6,6 +6,7 @@ DESCRIPTION = "بطاقات صغيرة للمبتدئين في YopD: تحريك 
 DEPUIS = "الأسماء **btn1** و**player** و**coin**… مجرد أمثلة: استخدم أسماء عناصرك."
 PIED = "YopD · الأساسيات باستخدام العقد"
 BLOCS = [
+
  ('h2', "تحريك عنصر بزر", 'deplacer-bouton'),
  ('p', "مع كل لمسة على **btn1** يتقدم **player** مترًا واحدًا إلى اليمين."),
  ('img', 'bases/{langue}/deplacer_bouton.png', "{N:Au clic sur un objet} ← {N:Déplacer de}"),
@@ -356,4 +357,122 @@ BLOCS = [
   "**{N:Sauter}**: اختر **player**، `2 m`.",
  ]),
  ('tip', "عملي على الهاتف: لا حاجة إلى زر."),
+
+ ('h2', "التحرك بعصا التحكم", 'joystick'),
+ ('p', "يدفع اللاعب عصا التحكم فيتجه **player** في ذلك الاتجاه."),
+ ('img', 'bases/{langue}/joystick.png', "{N:Au démarrage} ← {N:Bouger au joystick}"),
+ ('ul', [
+  "**{N:Bouger au joystick}**: اختر **player**، `4 m/s`.",
+ ]),
+ ('tip', "تظهر عصا التحكم وحدها على الشاشة أثناء اللعب. للتحرك أسرع، ارفع قيمة `m/s`."),
+
+ ('h2', "البقاء داخل الشاشة", 'rester-ecran'),
+ ('p', "تتوقف حركة **player** عند حواف الشاشة."),
+ ('img', 'bases/{langue}/rester_ecran.png', "{N:Au démarrage} ← {N:Garder dans l'écran}"),
+ ('ul', [
+  "**{N:Garder dans l'écran}**: اختر **player**، **{N:Oui}**.",
+ ]),
+ ('tip', "ليعود من الجهة الأخرى، استخدم بدلًا من ذلك **{N:Traverser l'écran}**."),
+
+ ('h2', "وضع عنصر في المكان الصحيح", 'poser'),
+ ('p', "نسحب **apple** بالإصبع. إذا تركناه فوق **basket** نفوز."),
+ ('img', 'bases/{langue}/poser.png', "{N:Quand on lâche un objet} ← {N:Si se touchent} ← {N:Petit message}"),
+ ('ul', [
+  "**أولًا**: سلوك **apple** هو **{N:Glissé au doigt}**، مع **{N:Gravité (0 = flotte)}** = 0 و**{N:Freinage}** = 10: يبقى حيث نتركه.",
+  "**{N:Quand on lâche un objet}**: اختر **apple**.",
+  "**{N:Si se touchent}**: اختر **apple**، **basket**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **لقد فزت!**",
+ ]),
+ ('tip', "مع المخرج **{N:non}** يمكنك إعادة العنصر إلى مكانه: صِل **{N:Remettre au départ}**."),
+
+ ('h2', "تغيير نص", 'changer-texte'),
+ ('p', "لمسة على **btn1** تغيّر المكتوب على الشاشة."),
+ ('img', 'bases/{langue}/changer_texte.png', "{N:Au clic sur un objet} ← {N:Modifier le texte}"),
+ ('ul', [
+  "**أولًا**: أضف عنصر **{N:Texte}** وسمّه **text**.",
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Modifier le texte}**: اختر **text**، **{N:Le texte}** = **مرحبًا!**",
+ ]),
+ ('tip', "لإظهار متغير، اكتب اسمه بين قوسين معقوفين، مثل `{score}`."),
+
+ ('h2', "الوميض عند الإصابة", 'clignoter'),
+ ('p', "عندما يلمس **player** عدوًا، يومض لمدة ثانية واحدة."),
+ ('img', 'bases/{langue}/clignoter.png', "{N:Quand touche un tag} ← {N:Clignoter}"),
+ ('ul', [
+  "**أولًا**: اكتب **enemy** في خانة **{N:Tag}** لكل عدو.",
+  "**{N:Quand touche un tag}**: اختر **player**، **{N:Tag}** = **enemy**.",
+  "**{N:Clignoter}**: اختر **player**، `1 s`.",
+ ]),
+ ('tip', "لخسارة حياة أيضًا، استخدم بطاقة [خسارة روح](#perdre-vie) وصِل بعدها **{N:Clignoter}**."),
+
+ ('h2', "عدو يتحمل 3 ضربات", 'plusieurs-coups'),
+ ('p', "كل لمسة على العدو تنقص منه حياة. عند الثالثة يختفي."),
+ ('img', 'bases/{langue}/plusieurs_coups.png', "{N:Au démarrage} ← {N:Donner de la vie} · {N:Au clic sur un objet} ← {N:Enlever de la vie} · {N:Quand n'a plus de vie} ← {N:Détruire}"),
+ ('ul', [
+  "**{N:Donner de la vie}**: اختر **enemy**، **{N:Points de vie}** = 3.",
+  "**{N:Au clic sur un objet}**: اختر **enemy**.",
+  "**{N:Enlever de la vie}**: اختر **enemy**، **{N:Combien}** = 1.",
+  "**{N:Quand n'a plus de vie}**: اختر **enemy**.",
+  "**{N:Détruire}**: اختر **enemy**.",
+ ]),
+ ('tip', "مع رصاصة: ابدأ بـ **{N:Quand touche un tag}** كما في بطاقة [تدمير عدو برصاصة](#toucher-ennemi)، واختر **{N:L'objet concerné}** في **{N:Enlever de la vie}**."),
+
+ ('h2', "شريط الحياة", 'barre-vie'),
+ ('p', "شريط صغير فوق **player** يبيّن الأرواح المتبقية."),
+ ('img', 'bases/{langue}/barre_vie.png', "{N:Au démarrage} ← {N:Barre au-dessus} · {N:Variable changée} · {N:Valeur de variable}"),
+ ('ul', [
+  "**أولًا**: أنشئ متغيرًا اسمه **lives**، وهو عدد صحيح يبدأ من 3.",
+  "**{N:Barre au-dessus}**: اختر **player**، **{N:Maximum}** = 3.",
+  "**{N:Variable changée}**: اختر **lives**.",
+  "**{N:Valeur de variable}**: اختر **lives**. صِل المعيّن الأخضر الخاص بها بخانة **{N:Valeur}**.",
+ ]),
+ ('tip', "الحدثان يذهبان إلى العقدة نفسها: يظهر الشريط من البداية ثم يتغير مع كل حياة مفقودة. لخسارة حياة: [خسارة روح](#perdre-vie)."),
+
+ ('h2', "عدم إطلاق النار بسرعة زائدة", 'tir-delai'),
+ ('p', "حتى لو لمسنا **btn1** بسرعة كبيرة، تنطلق رصاصة واحدة على الأكثر كل نصف ثانية."),
+ ('img', 'bases/{langue}/tir_delai.png', "{N:Au clic sur un objet} ← {N:Pas plus souvent que} ← {N:Tirer}"),
+ ('ul', [
+  "**أولًا**: جهّز الرصاصة كما في بطاقة [إطلاق رصاصة](#tirer).",
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Pas plus souvent que}**: `0.5 s`.",
+  "**{N:Tirer}**: اختر **player**، **bullet**، `8 m/s`.",
+ ]),
+ ('tip', "صِل **{N:Tirer}** بالمخرج **{N:oui}**. ينجح هذا أيضًا مع القفز أو ضربة السيف."),
+
+ ('h2', "البدء من جديد عند انتهاء الوقت", 'temps-fini'),
+ ('p', "بعد 30 ثانية يبدأ المشهد من جديد."),
+ ('img', 'bases/{langue}/temps_fini.png', "{N:Au démarrage} ← {N:Compte à rebours} · {N:Fin du compte à rebours} ← {N:Recommencer la scène}"),
+ ('ul', [
+  "**{N:Compte à rebours}**: **{N:Nom}** = **timer**، **{N:Secondes}** = 30.",
+  "**{N:Fin du compte à rebours}**: **{N:Nom}** = **timer**.",
+ ]),
+ ('tip', "اكتب الاسم نفسه في العقدتين. لإظهار الثواني على الشاشة، استخدم بالأحرى بطاقة [عد تنازلي](#temps)."),
+
+ ('h2', "تغيير المشهد بنعومة", 'fondu'),
+ ('p', "لمسة على **btn1**: تصبح الشاشة سوداء ثم يظهر المشهد الجديد."),
+ ('img', 'bases/{langue}/fondu.png', "{N:Au clic sur un objet} ← {N:Aller à la scène en fondu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Aller à la scène en fondu}**: اختر **Level 2**، `0.5 s`.",
+ ]),
+ ('tip', "لانتقال أبطأ، ضع `1 s`."),
+
+ ('h2', "إيقاف الصوت وإعادته", 'couper-son'),
+ ('p', "**btn1** يوقف كل الأصوات، و**btn2** يعيدها."),
+ ('img', 'bases/{langue}/couper_son.png', "{N:Au clic sur un objet} ← {N:Volume général} · {N:Au clic sur un objet} ← {N:Volume général}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+  "**{N:Volume général}**: اختر **{N:Tout}**، `0 %`.",
+  "**{N:Au clic sur un objet}**: اختر **btn2**.",
+  "**{N:Volume général}**: اختر **{N:Tout}**، `100 %`.",
+ ]),
+ ('tip', "لإيقاف الموسيقى فقط، اختر **{N:Musique}** بدلًا من **{N:Tout}**."),
+
+ ('h2', "زر للخروج", 'quitter'),
+ ('p', "لمسة على **btn1** تغلق اللعبة."),
+ ('img', 'bases/{langue}/quitter.png', "{N:Au clic sur un objet} ← {N:Quitter le jeu}"),
+ ('ul', [
+  "**{N:Au clic sur un objet}**: اختر **btn1**.",
+ ]),
+ ('tip', "في YopD تتوقف اللعبة وتعود إلى مشروعك."),
 ]
