@@ -327,6 +327,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
 26/12/2026 : aide « Animer un modèle 3D » (`animation-3d`, `outils/guide_animation3d_yopd/`, 13 langues ; fr / en et les 11 autres par Claude, PAS RELUES) pour l'outil Animation 3D de YopD (essai 267 : dans le 266, la
   liste des animations à prêter était écrasée, donc invisible) : 4 captures de l'utilisateur `anim3d_1..4.jpg` + 3 du robot de YopD (`anim3d_5..7` : `YOP_SQ_AIDE=1`, `PhotosAideSq`). Idée `animer-3d` dans « Je veux faire… ».
   Sitemap : 13 pages. 61e projet en ligne : `essai_anim3d` (essai_anim3d-3.zip, essai_min 267 : toucher le coffre l'ouvre, le robot salue, le chevalier n'a aucune animation et reçoit « Cheer » du squelette : l'exemple de la section « Prêter », que l'utilisateur ne comprenait pas ; aucun texte dans le jeu ; `outils_essai/essai_anim3d/` du dépôt yopd).
+27/12/2026 : accueil YopD, bloc « 🔁 Commencez sur PC, continuez sur tablette ou téléphone » (demande de l'utilisateur ; ancre `#continuer`, 13 langues, CONTINUER de accueil_yopd.py ; hors fr / en PAS RELUS), lien vers
+  l'aide « pc » section « passer », une ligne dans STATUT de llms_yopd.py. Ne PAS écrire « synchronisation » : c'est un zip, une copie. IDÉE EN DISCUSSION (rien de décidé) : projets enregistrés sur internet ; avis donné :
+  l'espace Google Drive de l'utilisateur, pas un serveur à nous.
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).
