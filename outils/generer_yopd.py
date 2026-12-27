@@ -58,6 +58,7 @@ GUIDES = [
     ('scene', 'guide_scene_yopd'),
     ('camera-3d', 'guide_camera3d_yopd'),
     ('grille', 'guide_grille_yopd'),
+    ('lumieres', 'guide_lumieres_yopd'),
     ('interface', 'guide_interface_yopd'),
     ('projet', 'guide_projet_yopd'),
     ('pc', 'guide_pc_yopd'),
