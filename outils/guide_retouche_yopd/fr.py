@@ -4,12 +4,12 @@ MENU = "Retouche"
 SOUS_TITRE = "Guide · avec des captures"
 DESCRIPTION = "Dans YopD, l'outil Retouche corrige les petits défauts d'une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir. On y dessine aussi en pixel art, image par image."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 273. Les captures sont en français."
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 277. Les captures sont en français."
 PIED = "YopD · l'outil Retouche"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
  ('p', "Une image importée a souvent un **petit défaut** : un trait en trop, un fond blanc qui cache le décor, du vide autour du personnage, des couleurs trop sombres. L'outil **{N:Retouche}** le corrige **dans YopD**, au doigt, sans logiciel de dessin."),
- ('img', 'retouche_1.jpg', "L'outil {N:Retouche} : l'image à gauche, la barre des 7 outils posée dessus, les réglages à droite"),
+ ('img', 'retouche_1.jpg', "L'outil {N:Retouche} : l'image à gauche, la barre des 8 outils posée dessus, les réglages à droite"),
  ('tip', "Le damier gris derrière l'image n'est pas dans l'image : il montre ce qui est **transparent**. Dans le jeu, on verra le décor à cet endroit."),
 
  ('h2', "1. Ouvrir une image", 'ouvrir'),
@@ -31,16 +31,18 @@ BLOCS = [
  ('img', 'retouche_3.jpg', "De très près, on voit chaque point de l'image : idéal pour nettoyer un bord"),
  ('tip', "La barre des outils te gêne ? Attrape-la par sa **poignée à trois traits**, à gauche, et pose-la ailleurs."),
 
- ('h2', "3. Les sept outils", 'outils'),
+ ('h2', "3. Les huit outils", 'outils'),
  ('ul', [
   "**{N:Main}** : déplacer l'image.",
   "**{N:Pinceau}** : peindre avec la couleur choisie.",
   "**{N:Gomme}** : effacer. Ce qui est gommé devient transparent.",
+  "**{N:Formes}** : tracer une **ligne**, un **rectangle** ou un **rond**. Choisis la forme en haut de la fenêtre, tire du doigt, puis lâche. **{N:Contour}** : juste le bord. **{N:Plein}** : tout rempli.",
   "**{N:Pipette}** : touche l'image pour **prendre sa couleur** ; l'outil d'avant revient tout seul.",
   "**{N:Pot}** : touche une zone, elle se remplit de la couleur.",
   "**{N:Fond}** : touche le fond, il devient **transparent**. C'est l'outil qu'il faut pour enlever un fond blanc.",
   "**{N:Sélection}** : glisse le doigt pour tracer un cadre, puis **{N:Rogner}** (ne garder que le cadre), **{N:Effacer}** ou **{N:Remplir}**. **{N:Tout}** prend toute l'image. **{N:Copier}** ou **{N:Couper}**, puis **{N:Coller}** : glisse le morceau où tu veux, même dans une autre image, et touche à côté pour le poser.",
  ]),
+ ('img', 'retouche_7.jpg', "L'outil {N:Formes} : la forme se voit pendant qu'on tire, et sa taille s'écrit à droite (ici 12 × 12)"),
  ('p', "Sous les boutons du haut, à droite, la page **{N:Outil}** ne montre que les réglages utiles à l'outil choisi :"),
  ('ul', [
   "**{N:Couleur}** : touche le bouton pour ouvrir la fenêtre des couleurs, une pastille toute prête, ou écris un code comme `#F5D94A`. Le plus simple pour une retouche : la **{N:Pipette}**, qui prend la couleur juste à côté du défaut.",
@@ -60,6 +62,15 @@ BLOCS = [
   "**{N:Rogner le vide}** : enlever le vide transparent tout autour. L'objet a alors la vraie taille du dessin, ses contacts sont plus justes.",
   "**{N:Clarté}**, **{N:Contraste}**, **{N:Saturation}** : glisse un curseur, le résultat se voit tout de suite. **{N:Valider}** le garde, **{N:Remettre}** revient comme avant.",
  ]),
+
+ ('p', "Pour **changer une couleur partout**, sans repeindre, touche **{N:Remplacer une couleur...}** :"),
+ ('img', 'retouche_8.jpg', "Le rouge du cœur va devenir blanc, dans une image ou dans toute l'animation"),
+ ('ol', [
+  "**{N:Cette couleur}** : touche dans le dessin la couleur à changer.",
+  "**{N:devient}** : touche une pastille, ou une autre couleur du dessin. Touche encore la case pour ouvrir la fenêtre des couleurs.",
+  "**{N:Cette image}** change le dessin ouvert. Dans une animation, le bouton d'à côté change **toutes les images** d'un coup, et les enregistre tout de suite.",
+ ]),
+ ('tip', "Pas content du résultat ? Une seule fois la flèche vers la gauche, et tout revient, même pour une animation entière."),
 
  ('h2', "5. Se tromper sans risque", 'annuler'),
  ('p', "La **flèche vers la gauche** annule le dernier geste, la **flèche vers la droite** le refait. On peut revenir jusqu'à 30 gestes en arrière."),

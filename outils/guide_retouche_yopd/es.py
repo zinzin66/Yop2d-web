@@ -4,12 +4,12 @@ MENU = "Retoque"
 SOUS_TITRE = "Guía · con capturas"
 DESCRIPTION = "En YopD, la herramienta Retoque corrige los pequeños defectos de una imagen sin salir del motor: borrar una raya que sobra, hacer transparente un fondo, repintar un detalle, recortar, voltear, aclarar. También sirve para dibujar en pixel art, imagen por imagen."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 273. Las capturas están en francés."
+DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 277. Las capturas están en francés."
 PIED = "YopD · la herramienta Retoque"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
  ('p', "Una imagen importada suele tener un **pequeño defecto**: una raya que sobra, un fondo blanco que tapa el decorado, vacío alrededor del personaje, colores demasiado oscuros. La herramienta **{N:Retouche}** lo corrige **dentro de YopD**, con el dedo, sin ningún programa de dibujo."),
- ('img', 'retouche_1.jpg', "La herramienta {N:Retouche}: la imagen a la izquierda, la barra de las 7 herramientas colocada encima, los ajustes a la derecha"),
+ ('img', 'retouche_1.jpg', "La herramienta {N:Retouche}: la imagen a la izquierda, la barra de las 8 herramientas colocada encima, los ajustes a la derecha"),
  ('tip', "El tablero gris que hay detrás de la imagen no forma parte de la imagen: muestra lo que es **transparente**. En el juego, ahí se verá el decorado."),
 
  ('h2', "1. Abrir una imagen", 'ouvrir'),
@@ -31,16 +31,18 @@ BLOCS = [
  ('img', 'retouche_3.jpg', "Muy de cerca se ve cada píxel de la imagen: ideal para limpiar un borde"),
  ('tip', "¿Te molesta la barra de herramientas? Agárrala por su **asa de tres rayas**, a la izquierda, y déjala en otro sitio."),
 
- ('h2', "3. Las siete herramientas", 'outils'),
+ ('h2', "3. Las ocho herramientas", 'outils'),
  ('ul', [
   "**{N:Main}**: mover la imagen.",
   "**{N:Pinceau}**: pintar con el color elegido.",
   "**{N:Gomme}**: borrar. Lo que borras se vuelve transparente.",
+  "**{N:Formes}**: dibujar una **línea**, un **rectángulo** o un **círculo**. Elige la forma en la parte de arriba de la ventana, arrastra el dedo y suelta. **{N:Contour}**: solo el borde. **{N:Plein}**: todo relleno.",
   "**{N:Pipette}**: toca la imagen para **coger su color**; la herramienta de antes vuelve sola.",
   "**{N:Pot}**: toca una zona y se rellena con el color.",
   "**{N:Fond}**: toca el fondo y se vuelve **transparente**. Es la herramienta que necesitas para quitar un fondo blanco.",
   "**{N:Sélection}**: desliza el dedo para trazar un marco y luego **{N:Rogner}** (quedarte solo con el marco), **{N:Effacer}** o **{N:Remplir}**. **{N:Tout}** coge toda la imagen. **{N:Copier}** o **{N:Couper}**, y luego **{N:Coller}**: desliza el trozo adonde quieras, incluso a otra imagen, y toca al lado para dejarlo.",
  ]),
+ ('img', 'retouche_7.jpg', "La herramienta {N:Formes}: la forma se ve mientras arrastras, y su tamaño aparece a la derecha (aquí 12 × 12)"),
  ('p', "Debajo de los botones de arriba, a la derecha, la página **{N:Outil}** solo muestra los ajustes útiles para la herramienta elegida:"),
  ('ul', [
   "**{N:Couleur}**: toca el botón para abrir la ventana de colores, toca un color ya preparado, o escribe un código como `#F5D94A`. Lo más fácil para un retoque: la **{N:Pipette}**, que coge el color que está justo al lado del defecto.",
@@ -60,6 +62,15 @@ BLOCS = [
   "**{N:Rogner le vide}**: quitar el vacío transparente de alrededor. Así el objeto tiene el tamaño real del dibujo y sus contactos son más precisos.",
   "**{N:Clarté}**, **{N:Contraste}**, **{N:Saturation}**: desliza un control y el resultado se ve enseguida. **{N:Valider}** lo guarda, **{N:Remettre}** lo deja como antes.",
  ]),
+
+ ('p', "Para **cambiar un color en todas partes** sin volver a pintar, toca **{N:Remplacer une couleur...}**:"),
+ ('img', 'retouche_8.jpg', "El rojo del corazón va a volverse blanco, en una imagen o en toda la animación"),
+ ('ol', [
+  "**{N:Cette couleur}**: toca en el dibujo el color que quieres cambiar.",
+  "**{N:devient}**: toca una muestra de color, u otro color del dibujo. Toca otra vez la casilla para abrir la ventana de colores.",
+  "**{N:Cette image}** cambia el dibujo abierto. En una animación, el botón de al lado cambia **todas las imágenes** de golpe y las guarda enseguida.",
+ ]),
+ ('tip', "¿No te gusta el resultado? Toca una sola vez la flecha hacia la izquierda y todo vuelve, incluso en una animación entera."),
 
  ('h2', "5. Equivocarse sin riesgo", 'annuler'),
  ('p', "La **flecha hacia la izquierda** deshace la última acción, la **flecha hacia la derecha** la rehace. Puedes volver hasta 30 acciones atrás."),
