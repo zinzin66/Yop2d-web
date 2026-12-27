@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "Pintunya terbuka: sang ksatria lewat di antara dua rumah"),
  ('tip', "Dengan **{N:Exacte}**, bagian yang beranimasi menghalangi di tempat ia terlihat: pintu tertutup, Anda tertahan; pintu terbuka, Anda bisa lewat. Jika pintu mendorong tokoh Anda saat terbuka, putar objeknya 180°."),
  ('att', "Objek dengan **{N:Tombe (gravité)}** tidak pernah berongga, bahkan dengan **{N:Exacte}**: kelereng tidak akan tinggal di mangkuk yang jatuh."),
+ ('tip', "Tips: untuk memberi pengaturan yang sama ke semua objek yang sama, ketuk **{N:Appliquer aux pareils}** di atas jendela (versi uji 276). Lihat [Membangun dengan kisi (3D)](guide:grille)."),
 
  ('h2', "Mengubahnya saat permainan", 'jeu'),
  ('p', "Node **{N:Changer le comportement}** memberi objek cara bergerak lain saat permainan berjalan: peti padat yang mulai jatuh, penjaga yang berhenti. Semuanya kembali seperti semula saat kamu menghentikan permainan."),

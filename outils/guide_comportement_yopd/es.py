@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "La puerta está abierta: el caballero pasa entre las dos casas"),
  ('tip', "Con **{N:Exacte}**, una pieza animada bloquea allí donde se ve: puerta cerrada, te detiene; puerta abierta, pasas. Si la puerta empuja a tu personaje al abrirse, gira el objeto 180°."),
  ('att', "Un objeto en **{N:Tombe (gravité)}** nunca tiene huecos, ni siquiera con **{N:Exacte}**: una canica no se queda en un cuenco que cae."),
+ ('tip', "Truco: para dar los mismos ajustes a todos los objetos iguales, toca **{N:Appliquer aux pareils}** arriba en la ventana (versión de prueba 276). Mira [Construir con la cuadrícula (3D)](guide:grille)."),
 
  ('h2', "Cambiarlo durante el juego", 'jeu'),
  ('p', "El nodo **{N:Changer le comportement}** da a un objeto otra forma de moverse durante la partida: una caja sólida que empieza a caer, un guardia que se para. Todo vuelve a ser como antes cuando detienes el juego."),

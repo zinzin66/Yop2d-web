@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "Die Tür ist offen: Der Ritter geht zwischen den beiden Häusern durch"),
  ('tip', "Mit **{N:Exacte}** hält ein animiertes Teil dort auf, wo man es sieht: Tür zu, man wird gestoppt; Tür offen, man kommt durch. Schiebt die Tür deine Figur beim Öffnen weg, drehe das Objekt um 180°."),
  ('att', "Ein Objekt mit **{N:Tombe (gravité)}** hat nie Hohlräume, auch nicht mit **{N:Exacte}**: Eine Murmel bleibt nicht in einer fallenden Schüssel."),
+ ('tip', "Tipp: Um allen gleichen Objekten dieselben Einstellungen zu geben, tippe oben im Fenster auf **{N:Appliquer aux pareils}** (Testversion 276). Siehe [Bauen mit dem Raster (3D)](guide:grille)."),
 
  ('h2', "Im Spiel ändern", 'jeu'),
  ('p', "Der Knoten **{N:Changer le comportement}** gibt einem Objekt im laufenden Spiel eine andere Bewegungsart: eine feste Kiste, die plötzlich fällt, eine Wache, die stehen bleibt. Wenn du das Spiel stoppst, ist alles wieder wie vorher."),
