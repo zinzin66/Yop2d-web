@@ -4,7 +4,7 @@ MENU = "Retouche"
 SOUS_TITRE = "Guide · avec des captures"
 DESCRIPTION = "Dans YopD, l'outil Retouche corrige les petits défauts d'une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir. On y dessine aussi en pixel art, image par image."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 277. Les captures sont en français."
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 279. Les captures sont en français."
 PIED = "YopD · l'outil Retouche"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** et **{N:Enlever}** : ajouter la couleur choisie, ou en retirer une.",
   "**{N:Mettre l'image dans ces couleurs}** : chaque point prend la couleur la plus proche dans la palette. La flèche vers la gauche annule.",
  ]),
+
+ ('h2', "10. Dessiner sur des calques", 'calques'),
+ ('p', "Un **calque** est une feuille transparente posée sur ton dessin. Mets le corps sur une feuille et les yeux sur une autre : tu peux refaire les yeux sans abîmer le corps. Touche l'**icône aux feuilles empilées**, à côté de **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Trois calques : le corps, les yeux et la couronne. On dessine sur celui qui est en bleu"),
+ ('ul', [
+  "**+** : ajouter une feuille vide par-dessus. Tu dessines dessus tout de suite. Une image a 16 calques au plus, moins si elle est très grande.",
+  "**Touche un calque** pour dessiner sur lui. Touche-le encore une fois pour changer son nom.",
+  "**L'œil** : cacher ou montrer le calque. On ne peut pas dessiner sur un calque caché.",
+  "**Les boutons du bas**, de gauche à droite : ajouter, dupliquer, monter, descendre, **réunir** avec le calque du dessous, supprimer.",
+  "**{N:Opacité}** : rendre tout le calque plus ou moins transparent.",
+ ]),
+ ('p', "Dans la page **{N:Image}**, **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** et **{N:Remplacer une couleur...}** changent **tous les calques**. **{N:Clarté}**, **{N:Contraste}** et **{N:Saturation}** ne changent que le calque choisi."),
+ ('tip', "Dans une animation, chaque image a ses propres calques. Le **+** du panneau **{N:Images}** copie l'image avec les siens : il ne reste qu'à bouger ce qui change."),
+ ('p', "Dans le jeu, on voit **une seule image** : les calques réunis, sans ceux que tu as cachés. Touche **{N:Enregistrer}** : tes calques sont gardés à part, tu les retrouves en rouvrant l'image."),
 
  ('h2', "Trois retouches courantes", 'exemples'),
  ('ol', [

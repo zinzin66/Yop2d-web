@@ -133,13 +133,13 @@ I('image', 'objets', '🖼️', {
     'en': ("Use your own images", "image images picture photo drawing import add png background")},
   noeuds=["Changer l'image", "Prendre l'image de"], outils=['Assets...', 'Bibliothèque...'], guides=['bases#changer-image', 'portrait#image'])
 I('retoucher_image', 'objets', '🖌️', {
-    'fr': ("Retoucher une image, enlever un fond blanc", "retoucher retouche corriger image dessin défaut gommer gomme effacer fond blanc transparent transparence pinceau peindre rogner couper recadrer découper détourer miroir tourner clarté couleur outil forme formes ligne trait droit rectangle carré rond cercle remplacer changer couleur recolorer"),
-    'en': ("Retouch an image, remove a white background", "retouch fix edit image picture drawing flaw erase eraser white background transparent transparency brush paint crop cut trim cutout flip rotate brightness colour color tool shape shapes line straight rectangle square circle round ellipse replace change colour color recolour recolor")},
+    'fr': ("Retoucher une image, enlever un fond blanc", "retoucher retouche corriger image dessin défaut gommer gomme effacer fond blanc transparent transparence pinceau peindre rogner couper recadrer découper détourer miroir tourner clarté couleur outil forme formes ligne trait droit rectangle carré rond cercle remplacer changer couleur recolorer calque calques couche couches feuille superposer"),
+    'en': ("Retouch an image, remove a white background", "retouch fix edit image picture drawing flaw erase eraser white background transparent transparency brush paint crop cut trim cutout flip rotate brightness colour color tool shape shapes line straight rectangle square circle round ellipse replace change colour color recolour recolor layer layers sheet overlay stack merge")},
   outils=['Retouche...'], guides=['retouche'])
 I('pixel_art', 'objets', '👾', {
-    'fr': ("Dessiner et animer en pixel art", "pixel pixels art pixelart dessin dessiner point carré sprite animation animer image par image grille palette couleurs lospec 8 bits 16 32 64 rétro miroir pelure transparence flou net"),
-    'en': ("Draw and animate pixel art", "pixel pixels art pixelart draw drawing dot square sprite animation animate frame by frame grid palette colours colors lospec 8 bit 16 32 64 retro mirror onion skin blurry sharp")},
-  outils=['Pixel art...', 'Retouche...'], guides=['retouche#pixel', 'retouche#animer', 'retouche#palette'])
+    'fr': ("Dessiner et animer en pixel art", "pixel pixels art pixelart dessin dessiner point carré sprite animation animer image par image grille palette couleurs lospec 8 bits 16 32 64 rétro miroir pelure transparence flou net calque calques couche couches feuille superposer"),
+    'en': ("Draw and animate pixel art", "pixel pixels art pixelart draw drawing dot square sprite animation animate frame by frame grid palette colours colors lospec 8 bit 16 32 64 retro mirror onion skin blurry sharp layer layers sheet overlay stack merge")},
+  outils=['Pixel art...', 'Retouche...'], guides=['retouche#pixel', 'retouche#animer', 'retouche#palette', 'retouche#calques'])
 I('prefab', 'objets', '📚', {
     'fr': ("Réutiliser le même objet partout (prefab)", "prefab prefabs bloc groupe grouper regrouper modèle réutiliser copier copie dupliquer plusieurs ensemble suivre nom vie dessus tête personnage scène dans une scène"),
     'en': ("Reuse the same object everywhere (prefab)", "prefab prefabs block group grouping template reuse copy duplicate several together follow name life above head character scene inside a scene")},
@@ -440,6 +440,10 @@ I('vue-3d', '3d', '🎦', {
     'fr': ("Changer de vue en 3D", "vue caméra 3d première personne yeux derrière dessus troisième tourner cinéma fps"),
     'en': ("Change the view in 3D", "view camera 3d first person eyes behind above third rotate cinema fps")},
   noeuds=['Vue de la caméra (3D)', 'Caméra qui tourne (3D)', 'Plan de cinéma (3D)', 'Champ de vision (3D)'], guides=['camera-3d', 'camera-3d#jeu'], projets=['balade_camion', 'bivouac'])
+I('camera-respire', '3d', '😮‍💨', {
+    'fr': ("Faire respirer la caméra (jeu d'horreur)", "caméra respire respiration souffle horreur peur monter descendre doucement haut bas balancement balancer pas marche première personne incliner"),
+    'en': ("Make the camera breathe (horror game)", "camera breathe breathing breath horror scary gently up down sway bob bobbing head walk steps first person tilt")},
+  noeuds=['Grandir en douceur', 'Répéter toutes les', 'Attendre', 'Tremblement'], guides=['camera-3d#respiration'])
 I('ciel-3d', '3d', '☀️', {
     'fr': ("Le ciel, le soleil et la lumière en 3D", "3d ciel soleil lumière ombre éclairage projecteur lampe matin soir"),
     'en': ("Sky, sun and light in 3D", "3d sky sun light shadow lighting spotlight lamp morning evening")},

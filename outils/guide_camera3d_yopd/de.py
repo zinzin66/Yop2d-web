@@ -60,6 +60,16 @@ BLOCS = [
   "**Während des Spiels**: Der Knoten **{N:Caméra au doigt}** mit der Auswahl **{N:Autour du héros (3D)}** schaltet es ein, wann du willst; **{N:Non}** schaltet es aus.",
  ]),
 
+ ('h2', "Eine Kamera, die atmet", 'respiration'),
+ ('p', "In einem Horrorspiel kann sich die Ansicht sanft heben und senken, wie beim Atmen. Mit der Ansicht **{N:Dans ses yeux}** ist die Kamera auf Augenhöhe des Helden: Wird er ein klein wenig größer, geht die Ansicht nach oben."),
+ ('img', 'camera3d/{langue}/respiration.png', "Der Held wächst 2 Sekunden lang und bekommt dann seine Größe zurück"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `4` Sekunden und `0` Mal, damit es nie aufhört. Verbinde den Ausgang **{N:chaque}**. Der erste Atemzug beginnt nach 4 Sekunden.",
+  "**{N:Grandir en douceur}**: Wähle deinen Helden. Größe `1.05` nach oben, dann `1` zurück nach unten. Dezenter: `1.02`. Stärker: `1.08`.",
+  "Für einen Helden außer Atem nimm `2` Sekunden bei **{N:Répéter toutes les}** und `1` Sekunde in den drei anderen Knoten. Die Regel: **{N:Répéter toutes les}** dauert doppelt so lange wie die anderen.",
+ ]),
+ ('tip', "Für einen Schreckmoment nimm zusätzlich den Knoten **{N:Tremblement}**: Das ist ein Ruckeln, keine sanfte Bewegung. Noch kein Knoten neigt die Kamera."),
+
  ('h2', "Wenn es nicht klappt", 'souci'),
  ('ul', [
   "**Die gewählte Ansicht ändert nichts**: **{N:Suivre l'objet}** steht noch auf **{N:Aucun}**.",

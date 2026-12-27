@@ -60,6 +60,16 @@ BLOCS = [
   "**Saat game berjalan**: node **{N:Caméra au doigt}** dengan pilihan **{N:Autour du héros (3D)}** menyalakannya kapan pun kamu mau; **{N:Non}** mematikannya.",
  ]),
 
+ ('h2', "Kamera yang bernapas", 'respiration'),
+ ('p', "Dalam game horor, pandangan bisa naik turun dengan lembut, seperti napas. Dengan pandangan **{N:Dans ses yeux}**, kamera ada setinggi mata jagoan: jika ia membesar sedikit saja, pandangan naik."),
+ ('img', 'camera3d/{langue}/respiration.png', "Jagoan membesar selama 2 detik, lalu kembali ke ukurannya"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `4` detik, dan `0` kali supaya tidak pernah berhenti. Hubungkan keluaran **{N:chaque}**. Napas pertama mulai setelah 4 detik.",
+  "**{N:Grandir en douceur}**: pilih jagoanmu. Ukuran `1.05` untuk naik, lalu `1` untuk turun. Lebih halus: `1.02`. Lebih kuat: `1.08`.",
+  "Untuk jagoan yang terengah-engah, pakai `2` detik di **{N:Répéter toutes les}** dan `1` detik di tiga node lainnya. Ingat aturan ini: **{N:Répéter toutes les}** berlangsung dua kali lebih lama dari yang lain.",
+ ]),
+ ('tip', "Untuk saat menakutkan, tambahkan node **{N:Tremblement}**: itu guncangan, bukan gerakan lembut. Belum ada node yang memiringkan kamera."),
+
  ('h2', "Kalau tidak berhasil", 'souci'),
  ('ul', [
   "**Pandangan yang dipilih tidak mengubah apa pun**: **{N:Suivre l'objet}** masih berisi **{N:Aucun}**.",
