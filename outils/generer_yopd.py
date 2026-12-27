@@ -62,7 +62,7 @@ GUIDES = [
     ('pc', 'guide_pc_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, EVOLUE, REMPLACE   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, CONTINUER, EVOLUE, REMPLACE   # textes de la page d'accueil de YopD
 from themes_yopd import AIDES, FICHES, THEMES, verifier   # menus déroulants par thème
 
 # Boutons « Télécharger l'essai » (24/12/2026 ; Windows et compteurs le 25/12). Les fichiers sont dans les « Releases » de CE dépôt (Yop2d-web), jamais
@@ -373,6 +373,11 @@ def faire_accueil(langue, nb_projets):
           bouton_essai('💻 Windows', TELECHARGEMENT_PC, FICHIER_PC, compteur), '</div>',
           '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK, '<p class="tip">%s</p>' % f(PC[langue]),
           '<p class="tip">🔄 <strong>%s</strong> %s</p>' % tuple(html.escape(x) for x in REMPLACE[langue])]
+    # Commencer sur PC, continuer sur tablette (textes CONTINUER de accueil_yopd.py) : 2e bloc, après « ⚡ ».
+    titre_c, texte_c, puces_c, lien_c = CONTINUER[langue]
+    continuer = ['<section class="bloc-yopd" id="continuer">', '<h2><span class="icone" aria-hidden="true">🔁</span>%s</h2>' % html.escape(titre_c),
+                 '<p>%s</p>' % f(texte_c), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces_c) + '</ul>',
+                 '<p><a href="%s#passer">👉 %s</a></p>' % (relatif(ici, page_guide('pc', langue_guides(langue))), html.escape(lien_c)), '</section>']
     for icone, titre_bloc, texte, puces in a['blocs']:
         s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">%s</span>%s</h2>' % (icone, html.escape(titre_bloc)),
               '<p>%s</p>' % f(texte), '<ul>' + ''.join('<li>%s</li>' % f(x) for x in puces) + '</ul>']
@@ -383,6 +388,8 @@ def faire_accueil(langue, nb_projets):
         if icone == '📖':
             s.append('<p class="renpy">%s</p>' % f(a['renpy']))
         s.append('</section>')
+        if icone == '⚡':
+            s += continuer
     # 3e bloc : le portrait animé (capture + lien vers l'aide), textes PORTRAIT de accueil_yopd.py.
     titre_p, texte_p, puces_p, legende_p, lien_p = PORTRAIT[langue]
     s += ['<section class="bloc-yopd">', '<h2><span class="icone" aria-hidden="true">🎭</span>%s</h2>' % html.escape(isoler(titre_p, langue)),
