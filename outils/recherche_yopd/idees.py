@@ -293,9 +293,9 @@ I('lumiere', 'effets', '🔦', {
     'en': ("Night and a lamp", "night dark darkness light lamp torch flashlight lighting shadow cave glow shine neon")},
   noeuds=['Obscurité', 'Lumière', 'Halo lumineux', 'Effet lumineux'], guides=['lumieres'], projets=['grotte_gemmes', 'garde_voleur'])
 I('force-lampe', 'effets', '💡', {
-    'fr': ("Régler la force d'une lampe, l'allumer ou l'éteindre", "intensité force puissance lumière lampe torche projecteur régler baisser augmenter allumer éteindre variateur ampoule couleur 3d nœud faible fort"),
-    'en': ("Change the strength of a lamp, turn it on or off", "intensity strength brightness power light lamp torch spotlight dim brighten raise lower turn on off switch bulb colour color 3d node weak strong")},
-  noeuds=['Changer la couleur', 'Lumière', 'Obscurité'], objets=['forme_lampe', 'forme_torche', 'forme_projecteur'], guides=['lumieres#jeu', 'lumieres#lampe'])
+    'fr': ("Régler la force d'une lampe, l'allumer ou l'éteindre", "intensité force puissance lumière lampe torche projecteur régler baisser augmenter allumer éteindre variateur ampoule couleur 3d nœud faible fort grésille grésiller vaciller clignoter scintiller tremble néon panne aléatoire hasard"),
+    'en': ("Change the strength of a lamp, turn it on or off", "intensity strength brightness power light lamp torch spotlight dim brighten raise lower turn on off switch bulb colour color 3d node weak strong flicker flickering blink buzz sizzle neon broken faulty random")},
+  noeuds=['Changer la couleur', 'Une chance sur 100', 'Lumière', 'Obscurité'], objets=['forme_lampe', 'forme_torche', 'forme_projecteur'], guides=['lumieres#jeu', 'lumieres#lampe', 'lumieres#gresille'])
 I('jour-nuit', 'effets', '🌗', {
     'fr': ("Le jour et la nuit qui passent", "jour nuit cycle matin soir soleil heure ciel"),
     'en': ("Day and night cycle", "day night cycle morning evening sun time sky")}, noeuds=['Cycle jour et nuit', 'Soleil (3D)'])

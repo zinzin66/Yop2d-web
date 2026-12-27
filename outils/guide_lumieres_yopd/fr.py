@@ -48,6 +48,15 @@ BLOCS = [
  ('p', "Pour baisser la lumière en plusieurs fois, mets un nœud **{N:Attendre}** entre deux couleurs :"),
  ('img', 'lumieres/{langue}/lampe_douce.png', "La lampe baisse en deux fois"),
  ('p', "Les nœuds **{N:Cacher}** et **{N:Montrer}** éteignent et rallument aussi la lampe, mais l'objet disparaît avec sa lumière."),
+ ('h2', "Une lampe qui grésille", 'gresille'),
+ ('p', "La lampe éclaire tantôt fort, tantôt faiblement, au hasard, comme une ampoule fatiguée :"),
+ ('img', 'lumieres/{langue}/gresille.png', "Dix fois par seconde, YopD tire au hasard : fort ou faible"),
+ ('ul', [
+  "**{N:Répéter toutes les}** : `0.1` seconde, et `0` fois pour ne jamais s'arrêter. Relie sa sortie **{N:chaque}**.",
+  "**{N:Une chance sur 100}** : `70` % du temps, la lampe éclaire fort (sortie **{N:oui}**). Sinon, elle éclaire peu (sortie **{N:non}**).",
+  "Pour une lampe presque en panne, mets `40` %. Pour des coupures complètes, mets `#000000` à la place de `#303030`.",
+ ]),
+ ('tip', "Pour une flamme qui tremble, prends l'objet **{N:Torche}** : il le fait tout seul, sans nœud."),
  ('h2', "Si ça ne marche pas", 'souci'),
  ('ul', [
   "**La lampe 3D n'éclaire rien** : la scène est trop claire, ou le décor est trop loin. Fais la nuit, ou agrandis la lampe.",

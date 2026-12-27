@@ -48,6 +48,15 @@ BLOCS = [
  ('p', "Um das Licht in mehreren Schritten zu senken, setze einen Knoten **{N:Attendre}** zwischen zwei Farben:"),
  ('img', 'lumieres/{langue}/lampe_douce.png', "Die Lampe wird in zwei Schritten schwächer"),
  ('p', "Die Knoten **{N:Cacher}** und **{N:Montrer}** schalten die Lampe auch aus und ein, aber das Objekt verschwindet mit seinem Licht."),
+ ('h2', "Eine flackernde Lampe", 'gresille'),
+ ('p', "Die Lampe leuchtet zufällig mal stark, mal schwach, wie eine alte Glühbirne:"),
+ ('img', 'lumieres/{langue}/gresille.png', "Zehnmal pro Sekunde entscheidet YopD zufällig: stark oder schwach"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `0.1` Sekunden und `0` Mal, damit es nie aufhört. Verbinde den Ausgang **{N:chaque}**.",
+  "**{N:Une chance sur 100}**: In `70` % der Fälle leuchtet die Lampe stark (Ausgang **{N:oui}**). Sonst leuchtet sie schwach (Ausgang **{N:non}**).",
+  "Für eine fast kaputte Lampe nimm `40` %. Für völlige Aussetzer nimm `#000000` statt `#303030`.",
+ ]),
+ ('tip', "Für eine zitternde Flamme nimm das Objekt **{N:Torche}**: Es macht das von allein, ohne Knoten."),
  ('h2', "Wenn es nicht klappt", 'souci'),
  ('ul', [
   "**Die 3D-Lampe erhellt nichts**: Die Szene ist zu hell oder die Umgebung zu weit weg. Mach Nacht oder vergrößere die Lampe.",

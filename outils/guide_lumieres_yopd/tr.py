@@ -48,6 +48,15 @@ BLOCS = [
  ('p', "Işığı birkaç adımda kısmak için iki rengin arasına bir **{N:Attendre}** düğümü koy:"),
  ('img', 'lumieres/{langue}/lampe_douce.png', "Lamba iki adımda kısılıyor"),
  ('p', "**{N:Cacher}** ve **{N:Montrer}** düğümleri de lambayı kapatıp açar, ama nesne ışığıyla birlikte kaybolur."),
+ ('h2', "Titreyen bir lamba", 'gresille'),
+ ('p', "Lamba, eskimiş bir ampul gibi rastgele bazen güçlü, bazen zayıf yanar:"),
+ ('img', 'lumieres/{langue}/gresille.png', "YopD saniyede on kez rastgele seçer: güçlü ya da zayıf"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `0.1` saniye ve hiç durmaması için `0` kez. **{N:chaque}** çıkışını bağla.",
+  "**{N:Une chance sur 100}**: zamanın yüzde `70` kadarında lamba güçlü yanar (**{N:oui}** çıkışı). Yoksa zayıf yanar (**{N:non}** çıkışı).",
+  "Neredeyse bozuk bir lamba için yüzde `40` yap. Tam kesintiler için `#303030` yerine `#000000` yaz.",
+ ]),
+ ('tip', "Titreyen bir alev için **{N:Torche}** nesnesini kullan: bunu düğümsüz, kendi kendine yapar."),
  ('h2', "Çalışmıyorsa", 'souci'),
  ('ul', [
   "**3D lamba hiçbir şeyi aydınlatmıyor**: sahne çok aydınlık ya da dekor çok uzak. Geceyi yap veya lambayı büyüt.",
