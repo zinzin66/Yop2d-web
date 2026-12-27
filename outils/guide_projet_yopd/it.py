@@ -30,6 +30,7 @@ BLOCS = [
   "**{N:Importer un projet (zip)...}**: il progetto ricevuto si aggiunge ai tuoi. Quello aperto non cambia.",
  ]),
  ('tip', "Fai una copia ogni tanto e conservala fuori dal tuo tablet."),
+ ('tip', "**Conservare i progetti su internet**: quando esporti, scegli **Google Drive** o **Dropbox** nella finestra che chiede dove salvare il file (l'app deve essere installata). Se il tablet si rompe, il tuo progetto è ancora lì."),
 
  ('h2', "Pubblicare il gioco", 'publier'),
  ('p', "La finestra **{N:Publier le jeu (APK, page web)...}** crea il gioco finito: il giocatore non ha bisogno di YopD."),

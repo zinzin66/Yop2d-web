@@ -329,7 +329,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   Sitemap : 13 pages. 61e projet en ligne : `essai_anim3d` (essai_anim3d-3.zip, essai_min 267 : toucher le coffre l'ouvre, le robot salue, le chevalier n'a aucune animation et reçoit « Cheer » du squelette : l'exemple de la section « Prêter », que l'utilisateur ne comprenait pas ; aucun texte dans le jeu ; `outils_essai/essai_anim3d/` du dépôt yopd).
 27/12/2026 : accueil YopD, bloc « 🔁 Commencez sur PC, continuez sur tablette ou téléphone » (demande de l'utilisateur ; ancre `#continuer`, 13 langues, CONTINUER de accueil_yopd.py ; hors fr / en PAS RELUS), lien vers
   l'aide « pc » section « passer », une ligne dans STATUT de llms_yopd.py. Ne PAS écrire « synchronisation » : c'est un zip, une copie. IDÉE EN DISCUSSION (rien de décidé) : projets enregistrés sur internet ; avis donné :
-  l'espace Google Drive de l'utilisateur, pas un serveur à nous.
+  l'espace Google Drive de l'utilisateur, pas un serveur à nous. ESSAYÉ PAR L'UTILISATEUR le 27/12 : exporter le zip dans Google Drive ou Dropbox marche ; conseil ajouté (13 langues, hors fr / en PAS RELU) dans les
+  aides « pc » (section « passer ») et « projet » (section « partager »), mots proches « google drive, dropbox » dans « Je veux faire… ».
 27/12/2026 : FORME SOLIDE EN 3D (essai 271 de YopD : on entre dans une maison, une porte ouverte laisse passer) : aide « comportement », section `#forme` + image `comportement_8.jpg` (13 langues ; hors fr / en traduites
   par Claude, PAS RELUES), idée `entrer-3d` dans « Je veux faire… », fiches des réglages « Forme solide » et « Pixels nets » (pixel art, essai 268), 62e projet en ligne `essai_formes` (essai_formes-2.zip, essai_min 271 : fabriqué par
   `outils_essai/formes_solides/creer_essai_formes.py` du dépôt yopd). À FAIRE : une aide pour le mode Pixel art de Retouche (chat « pixel art »).
