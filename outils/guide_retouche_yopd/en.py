@@ -4,7 +4,7 @@ MENU = "Retouch"
 SOUS_TITRE = "Guide · with screenshots"
 DESCRIPTION = "In YopD, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten. You can also draw pixel art in it, frame by frame."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 277. The screenshots are in French."
+DEPUIS = "ℹ️ For YopD, from test build 279. The screenshots are in French."
 PIED = "YopD · the Retouch tool"
 BLOCS = [
  ('h2', "What it is for", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** and **{N:Enlever}**: add the chosen colour, or take one out.",
   "**{N:Mettre l'image dans ces couleurs}**: every pixel takes the closest colour in the palette. The left arrow undoes it.",
  ]),
+
+ ('h2', "10. Draw on layers", 'calques'),
+ ('p', "A **layer** is a clear sheet placed over your drawing. Put the body on one sheet and the eyes on another: you can redo the eyes without damaging the body. Tap the **stacked sheets icon**, next to **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Three layers: the body, the eyes and the crown. You draw on the blue one"),
+ ('ul', [
+  "**+**: add an empty sheet on top. You draw on it right away. An image has 16 layers at most, fewer if it is very large.",
+  "**Tap a layer** to draw on it. Tap it once more to change its name.",
+  "**The eye**: hide or show the layer. You cannot draw on a hidden layer.",
+  "**The buttons at the bottom**, from left to right: add, duplicate, move up, move down, **merge** with the layer below, delete.",
+  "**{N:Opacité}**: make the whole layer more or less transparent.",
+ ]),
+ ('p', "On the **{N:Image}** page, **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** and **{N:Remplacer une couleur...}** change **all the layers**. **{N:Clarté}**, **{N:Contraste}** and **{N:Saturation}** only change the chosen layer."),
+ ('tip', "In an animation, each frame has its own layers. The **+** of the **{N:Images}** panel copies the frame with its layers: you only have to move what changes."),
+ ('p', "In the game, you see **a single image**: the layers merged together, without the ones you hid. Tap **{N:Enregistrer}**: your layers are kept separately, and you find them again when you reopen the image."),
 
  ('h2', "Three common touch-ups", 'exemples'),
  ('ol', [

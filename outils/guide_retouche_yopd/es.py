@@ -4,7 +4,7 @@ MENU = "Retoque"
 SOUS_TITRE = "Guía · con capturas"
 DESCRIPTION = "En YopD, la herramienta Retoque corrige los pequeños defectos de una imagen sin salir del motor: borrar una raya que sobra, hacer transparente un fondo, repintar un detalle, recortar, voltear, aclarar. También sirve para dibujar en pixel art, imagen por imagen."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 277. Las capturas están en francés."
+DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 279. Las capturas están en francés."
 PIED = "YopD · la herramienta Retoque"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** y **{N:Enlever}**: añadir el color elegido, o quitar uno.",
   "**{N:Mettre l'image dans ces couleurs}**: cada punto toma el color más parecido de la paleta. La flecha hacia la izquierda lo deshace.",
  ]),
+
+ ('h2', "10. Dibujar en capas", 'calques'),
+ ('p', "Una **capa** es una hoja transparente puesta sobre tu dibujo. Pon el cuerpo en una hoja y los ojos en otra: puedes rehacer los ojos sin estropear el cuerpo. Toca el **icono de las hojas apiladas**, al lado de **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Tres capas: el cuerpo, los ojos y la corona. Se dibuja en la que está en azul"),
+ ('ul', [
+  "**+**: añadir una hoja vacía encima. Dibujas en ella enseguida. Una imagen tiene 16 capas como máximo, menos si es muy grande.",
+  "**Toca una capa** para dibujar en ella. Tócala otra vez para cambiar su nombre.",
+  "**El ojo**: ocultar o mostrar la capa. No se puede dibujar en una capa oculta.",
+  "**Los botones de abajo**, de izquierda a derecha: añadir, duplicar, subir, bajar, **unir** con la capa de abajo, borrar.",
+  "**{N:Opacité}**: hacer toda la capa más o menos transparente.",
+ ]),
+ ('p', "En la página **{N:Image}**, **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** y **{N:Remplacer une couleur...}** cambian **todas las capas**. **{N:Clarté}**, **{N:Contraste}** y **{N:Saturation}** solo cambian la capa elegida."),
+ ('tip', "En una animación, cada imagen tiene sus propias capas. El **+** del panel **{N:Images}** copia la imagen con las suyas: solo queda mover lo que cambia."),
+ ('p', "En el juego se ve **una sola imagen**: las capas unidas, sin las que has ocultado. Toca **{N:Enregistrer}**: tus capas se guardan aparte y las encuentras al volver a abrir la imagen."),
 
  ('h2', "Tres retoques frecuentes", 'exemples'),
  ('ol', [

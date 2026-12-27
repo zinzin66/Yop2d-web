@@ -4,7 +4,7 @@ MENU = "Rötuş"
 SOUS_TITRE = "Kılavuz · ekran görüntüleriyle"
 DESCRIPTION = "YopD'de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak. Burada kare kare piksel sanatı da çizebilirsin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 277 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+DEPUIS = "ℹ️ YopD için, 279 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
 PIED = "YopD · Rötuş aracı"
 BLOCS = [
  ('h2', "Ne işe yarar?", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** ve **{N:Enlever}**: seçilen rengi eklemek ya da birini çıkarmak.",
   "**{N:Mettre l'image dans ces couleurs}**: her piksel paletteki en yakın rengi alır. Sol ok bunu geri alır.",
  ]),
+
+ ('h2', "10. Katmanlara çizmek", 'calques'),
+ ('p', "**Katman**, çiziminin üstüne konan saydam bir kağıttır. Gövdeyi bir kağıda, gözleri başka bir kağıda koy: gövdeyi bozmadan gözleri yeniden çizebilirsin. **{N:Image}** düğmesinin yanındaki **üst üste kağıtlar simgesine** dokun."),
+ ('img', 'retouche_9.jpg', "Üç katman: gövde, gözler ve taç. Mavi olanın üzerine çizilir"),
+ ('ul', [
+  "**+**: üste boş bir kağıt ekler. Hemen üzerine çizersin. Bir resimde en çok 16 katman olur, resim çok büyükse daha az.",
+  "Üzerine çizmek için **bir katmana dokun**. Adını değiştirmek için bir kez daha dokun.",
+  "**Göz**: katmanı gizler ya da gösterir. Gizli bir katmana çizilemez.",
+  "**Alttaki düğmeler**, soldan sağa: ekle, çoğalt, yukarı taşı, aşağı taşı, alttaki katmanla **birleştir**, sil.",
+  "**{N:Opacité}**: bütün katmanı daha çok ya da daha az saydam yapar.",
+ ]),
+ ('p', "**{N:Image}** sayfasında **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** ve **{N:Remplacer une couleur...}** **bütün katmanları** değiştirir. **{N:Clarté}**, **{N:Contraste}** ve **{N:Saturation}** yalnızca seçili katmanı değiştirir."),
+ ('tip', "Bir animasyonda her resmin kendi katmanları vardır. **{N:Images}** panelindeki **+**, resmi katmanlarıyla birlikte kopyalar: geriye yalnızca değişen şeyi oynatmak kalır."),
+ ('p', "Oyunda **tek bir resim** görünür: gizlediklerin dışında, birleşmiş katmanlar. **{N:Enregistrer}** düğmesine dokun: katmanların ayrı saklanır, resmi yeniden açınca onları bulursun."),
 
  ('h2', "Sık yapılan üç rötuş", 'exemples'),
  ('ol', [

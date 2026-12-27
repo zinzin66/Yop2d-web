@@ -4,7 +4,7 @@ MENU = "Ritocco"
 SOUS_TITRE = "Guida · con schermate"
 DESCRIPTION = "In YopD, lo strumento Ritocco corregge i piccoli difetti di un'immagine senza uscire dal motore: cancellare un tratto di troppo, rendere trasparente uno sfondo, ridipingere un dettaglio, ritagliare, capovolgere, schiarire. Ci si disegna anche in pixel art, immagine per immagine."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, dalla versione di prova 277. Le schermate sono in francese."
+DEPUIS = "ℹ️ Per YopD, dalla versione di prova 279. Le schermate sono in francese."
 PIED = "YopD · lo strumento Ritocco"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** e **{N:Enlever}**: aggiungere il colore scelto, o toglierne uno.",
   "**{N:Mettre l'image dans ces couleurs}**: ogni punto prende il colore più vicino della tavolozza. La freccia verso sinistra annulla.",
  ]),
+
+ ('h2', "10. Disegnare sui livelli", 'calques'),
+ ('p', "Un **livello** è un foglio trasparente posato sul tuo disegno. Metti il corpo su un foglio e gli occhi su un altro: puoi rifare gli occhi senza rovinare il corpo. Tocca l'**icona con i fogli impilati**, accanto a **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Tre livelli: il corpo, gli occhi e la corona. Si disegna su quello in blu"),
+ ('ul', [
+  "**+**: aggiungere un foglio vuoto sopra. Ci disegni subito. Un'immagine ha al massimo 16 livelli, meno se è molto grande.",
+  "**Tocca un livello** per disegnarci sopra. Toccalo ancora una volta per cambiare il suo nome.",
+  "**L'occhio**: nascondere o mostrare il livello. Non si può disegnare su un livello nascosto.",
+  "**I pulsanti in basso**, da sinistra a destra: aggiungere, duplicare, spostare in su, spostare in giù, **unire** al livello sotto, eliminare.",
+  "**{N:Opacité}**: rendere tutto il livello più o meno trasparente.",
+ ]),
+ ('p', "Nella pagina **{N:Image}**, **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** e **{N:Remplacer une couleur...}** cambiano **tutti i livelli**. **{N:Clarté}**, **{N:Contraste}** e **{N:Saturation}** cambiano solo il livello scelto."),
+ ('tip', "In un'animazione, ogni immagine ha i suoi livelli. Il **+** del pannello **{N:Images}** copia l'immagine con i suoi: resta solo da muovere ciò che cambia."),
+ ('p', "Nel gioco si vede **una sola immagine**: i livelli uniti, senza quelli che hai nascosto. Tocca **{N:Enregistrer}**: i tuoi livelli sono conservati a parte e li ritrovi riaprendo l'immagine."),
 
  ('h2', "Tre ritocchi frequenti", 'exemples'),
  ('ol', [
