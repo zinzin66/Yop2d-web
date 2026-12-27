@@ -1,0 +1,51 @@
+"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Menggeser, memutar, dan memiringkan objek 3D di YopD"
+MENU = "Geser, putar, miringkan (3D)"
+SOUS_TITRE = "Panduan · dengan tangkapan layar"
+DESCRIPTION = "Bilah kecil untuk objek 3D di YopD: geser, putar, miringkan, perbesar, letakkan di tanah. Untuk membuat perosotan, atap, atau tong yang rebah."
+RETOUR = "← Yop2D"
+DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 280. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopD · Geser, putar, miringkan (3D)"
+BLOCS = [
+ ('h2', "Untuk apa", 'but'),
+ ('p', "Di adegan 3D, sebuah bilah kecil muncul begitu kamu menyentuh objek. Gunanya untuk menggeser, memutar, memiringkan, dan mengubah ukurannya: perosotan, atap, tong yang rebah."),
+ ('img', 'bandeau_1.jpg', "Bilah di bagian atas: di sini perosotan sedang dipilih"),
+
+ ('h2', "Tombol-tombol di bilah", 'boutons'),
+ ('ul', [
+  "**{N:Bouger}**: panah menggeser objek ke satu arah saja. Cincin kuning memutarnya.",
+  "**{N:Tourner}**: cincin **kuning** memutar objek, yang **merah** memiringkannya ke depan atau ke belakang, yang **biru** ke kiri atau ke kanan.",
+  "**{N:Taille}**: kubus berwarna meregangkan objek ke satu arah saja. Kubus putih memperbesar semuanya.",
+  "**{N:Au sol (bandeau)|Au sol}**: meletakkan objek di tanah, walaupun sedang miring.",
+  "**{N:Droit (bandeau)|Droit}**: objek tidak miring lagi.",
+  "**X**: menutup bilah, dan tidak ada objek yang terpilih lagi. Praktis kalau tidak ada lagi tempat kosong untuk disentuh.",
+ ]),
+ ('img', 'bandeau_3.jpg', "Dengan {N:Taille}: tiga kubus berwarna, dan kubus putih di tengah"),
+ ('tip', "Bilahnya mengganggu? Seret lewat pegangannya, 3 garis kecil di kiri. YopD mengingat tempatnya."),
+
+ ('h2', "Membuat perosotan", 'pencher'),
+ ('ol', [
+  "Dengan **{N:+ Ajouter...}**, tambahkan **{N:Cube}**. Dengan **{N:Taille}**, regangkan menjadi papan.",
+  "Sentuh **{N:Tourner}** lalu tarik cincin merah. Sudutnya ditampilkan dan menempel setiap 15°.",
+  "Sentuh **{N:Bouger}** lalu naikkan papan dengan panah hijau.",
+  "Di **{N:Réglages}**, bagian **{N:Comportement}**, pilih **{N:Solide (ne bouge pas)}**.",
+  "Tambahkan **{N:Boule}** di atasnya, dengan **{N:Tombe (gravité)}**. Jalankan game: bola menggelinding sampai bawah.",
+ ]),
+ ('img', 'bandeau_2.jpg', "Papan dimiringkan 30° dengan cincin merah"),
+
+ ('h2', "Sudut yang tepat", 'angle'),
+ ('p', "Di **{N:Réglages}**, bagian **{N:Place}**, ada tiga baris: **{N:Rotation (degrés)}**, **{N:Pencher en avant / en arrière}**, dan **{N:Pencher à gauche / à droite}**. Ketik angka atau geser penggesernya."),
+ ('img', 'bandeau_4.jpg', "Atap: satu sisi miring 35, sisi lainnya -35"),
+
+ ('h2', "Kalau tidak berhasil", 'souci'),
+ ('ul', [
+  "**Bilahnya tidak terlihat**: bilah hanya ada di adegan 3D, saat ada objek yang dipilih. Kalau **{N:Pinceau}** atau alat kisi lain sedang menyala, simpan dulu.",
+  "**Tombolnya abu-abu**: objeknya terkunci, atau **{N:Déplacer}** dimatikan di bagian atas layar.",
+  "**Tidak ada cincin merah atau biru**: objek **{N:Personnage (joystick, saut)}** atau **{N:Patrouille}** selalu berdiri tegak.",
+  "**Bola menembus papan**: papannya belum **{N:Solide (ne bouge pas)}**.",
+  "**Memiringkan selama game**: belum bisa dengan node. Node **{N:Tourner}** hanya memutar objek pada dirinya sendiri.",
+ ]),
+
+ ('h2', "Langkah berikutnya", 'plus'),
+ ('p', "Di **{N:Exemples}**, buka proyek online “Uji coba kemiringan”: perosotan, papan untuk dimiringkan, dan atap yang belum selesai. Baca juga [Membangun dengan kisi](guide:grille) dan [Perilaku](guide:comportement)."),
+]

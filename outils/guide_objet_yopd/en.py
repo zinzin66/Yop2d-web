@@ -31,7 +31,7 @@ BLOCS = [
  ('ul', [
   "**{N:Position}**: where the middle of the object is. X goes from left to right, Y from bottom to top.",
   "**{N:Largeur, hauteur}**: the size. While the small **chain** is on, the image is not distorted. Turn it off to change only one number.",
-  "**{N:Rotation (degrés)}**: type an angle, or move the slider. 90 = a quarter turn.",
+  "**{N:Rotation (degrés)}**: type an angle, or move the slider. 90 = a quarter turn. In 3D, two more lines tilt the object: read [Move, turn, tilt](guide:bandeau).",
   "**Z** (in 2D): what is in front. The biggest number is drawn in front; + and − change it by one step.",
  ]),
  ('tip', "Faster with your finger: drag the object to move it, the squares to resize it, the round dot to turn it. The boxes are there to be precise."),

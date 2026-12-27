@@ -31,7 +31,7 @@ BLOCS = [
  ('ul', [
   "**{N:Position}**: letak bagian tengah objek. X dari kiri ke kanan, Y dari bawah ke atas.",
   "**{N:Largeur, hauteur}**: ukuran. Selama **rantai** kecil menyala, gambar tidak berubah bentuk. Matikan untuk mengubah satu angka saja.",
-  "**{N:Rotation (degrés)}**: ketik sudutnya, atau geser penggesernya. 90 = seperempat putaran.",
+  "**{N:Rotation (degrés)}**: ketik sudutnya, atau geser penggesernya. 90 = seperempat putaran. Di 3D, dua baris lagi memiringkan objek: baca [Geser, putar, miringkan](guide:bandeau).",
   "**Z** (dalam 2D): siapa yang di depan. Angka terbesar digambar di depan; + dan − mengubahnya satu langkah.",
  ]),
  ('tip', "Lebih cepat dengan jari: tarik objek untuk memindahkannya, kotak kecil untuk ukuran, bulatan untuk memutarnya. Kolom angka dipakai agar tepat."),

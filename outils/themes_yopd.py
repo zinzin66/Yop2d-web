@@ -5,7 +5,7 @@ Hors fr / en : traduits par Claude, PAS RELUS."""
 AIDES = [
     ('🚀', 'debuter', ['accueil', 'bases', 'essentiel', 'langue']),
     ('🧩', 'noeuds', ['noeuds', 'variables', 'scripts', 'noeud-script']),
-    ('🎮', 'objets', ['objet', 'comportement', 'prefab', 'interface', 'scene', 'lumieres', 'camera-3d', 'grille']),
+    ('🎮', 'objets', ['objet', 'comportement', 'prefab', 'interface', 'scene', 'lumieres', 'camera-3d', 'bandeau', 'grille']),
     ('🎨', 'images', ['texte', 'titres', 'retouche', 'animation', 'animation-3d', 'particules', 'musique']),
     ('📖', 'histoires', ['novel', 'portrait']),
     ('📦', 'partager', ['projet', 'pc']),

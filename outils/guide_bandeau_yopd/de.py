@@ -1,0 +1,51 @@
+"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : de. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Ein 3D-Objekt in YopD bewegen, drehen und neigen"
+MENU = "Bewegen, drehen, neigen (3D)"
+SOUS_TITRE = "Anleitung · mit Screenshots"
+DESCRIPTION = "Die kleine Leiste für 3D-Objekte in YopD: bewegen, drehen, neigen, vergrößern, auf den Boden stellen. Für eine Rutsche, ein Dach oder ein liegendes Fass."
+RETOUR = "← Yop2D"
+DEPUIS = "ℹ️ Für YopD, ab Testversion 280. Die Screenshots sind auf Französisch."
+PIED = "YopD · Bewegen, drehen, neigen (3D)"
+BLOCS = [
+ ('h2', "Wozu das gut ist", 'but'),
+ ('p', "In einer 3D-Szene erscheint eine kleine Leiste, sobald du ein Objekt antippst. Damit kannst du es bewegen, drehen, neigen und seine Größe ändern: eine Rutsche, ein Dach, ein liegendes Fass."),
+ ('img', 'bandeau_1.jpg', "Die Leiste oben: Hier ist die Rutsche ausgewählt"),
+
+ ('h2', "Die Knöpfe der Leiste", 'boutons'),
+ ('ul', [
+  "**{N:Bouger}**: Ein Pfeil bewegt das Objekt nur in eine Richtung. Der gelbe Ring dreht es.",
+  "**{N:Tourner}**: Der **gelbe** Ring dreht das Objekt, der **rote** neigt es nach vorn oder hinten, der **blaue** nach links oder rechts.",
+  "**{N:Taille}**: Ein farbiger Würfel streckt das Objekt nur in eine Richtung. Der weiße Würfel vergrößert alles.",
+  "**{N:Au sol (bandeau)|Au sol}**: stellt das Objekt auf den Boden, auch wenn es geneigt ist.",
+  "**{N:Droit (bandeau)|Droit}**: Das Objekt ist nicht mehr geneigt.",
+  "**X**: schließt die Leiste, und kein Objekt ist mehr ausgewählt. Praktisch, wenn es keine leere Stelle mehr zum Antippen gibt.",
+ ]),
+ ('img', 'bandeau_3.jpg', "Mit {N:Taille}: drei farbige Würfel und der weiße Würfel in der Mitte"),
+ ('tip', "Die Leiste stört dich? Zieh sie an ihrem Griff, den 3 kleinen Strichen links. YopD merkt sich ihren Platz."),
+
+ ('h2', "Eine Rutsche bauen", 'pencher'),
+ ('ol', [
+  "Füge mit **{N:+ Ajouter...}** einen **{N:Cube}** hinzu. Strecke ihn mit **{N:Taille}** zu einem Brett.",
+  "Tippe auf **{N:Tourner}** und zieh am roten Ring. Der Winkel wird angezeigt und rastet alle 15° ein.",
+  "Tippe auf **{N:Bouger}** und hebe das Brett mit dem grünen Pfeil an.",
+  "Wähle in **{N:Réglages}**, Bereich **{N:Comportement}**, **{N:Solide (ne bouge pas)}**.",
+  "Setze eine **{N:Boule}** darüber, mit **{N:Tombe (gravité)}**. Starte das Spiel: Sie rollt bis nach unten.",
+ ]),
+ ('img', 'bandeau_2.jpg', "Das Brett ist mit dem roten Ring um 30° geneigt"),
+
+ ('h2', "Ein genauer Winkel", 'angle'),
+ ('p', "In **{N:Réglages}**, Bereich **{N:Place}**, gibt es drei Zeilen: **{N:Rotation (degrés)}**, **{N:Pencher en avant / en arrière}** und **{N:Pencher à gauche / à droite}**. Tippe eine Zahl ein oder zieh den Regler."),
+ ('img', 'bandeau_4.jpg', "Ein Dach: eine Seite um 35 geneigt, die andere um -35"),
+
+ ('h2', "Wenn es nicht klappt", 'souci'),
+ ('ul', [
+  "**Ich sehe die Leiste nicht**: Es gibt sie nur in einer 3D-Szene, wenn ein Objekt ausgewählt ist. Ist **{N:Pinceau}** oder ein anderes Rasterwerkzeug an, leg es weg.",
+  "**Die Knöpfe sind grau**: Das Objekt hat ein Schloss, oder **{N:Déplacer}** ist oben auf dem Bildschirm ausgeschaltet.",
+  "**Kein roter und kein blauer Ring**: Ein Objekt mit **{N:Personnage (joystick, saut)}** oder **{N:Patrouille}** bleibt immer aufrecht.",
+  "**Die Kugel fällt durch das Brett**: Das Brett ist nicht **{N:Solide (ne bouge pas)}**.",
+  "**Während des Spiels neigen**: Das geht mit einem Knoten noch nicht. Der Knoten **{N:Tourner}** dreht das Objekt nur um sich selbst.",
+ ]),
+
+ ('h2', "Wie es weitergeht", 'plus'),
+ ('p', "Öffne in **{N:Exemples}** das Online-Projekt „Test: Neigen“: eine Rutsche, ein Brett zum Neigen und ein Dach zum Fertigbauen. Lies auch [Mit dem Raster bauen](guide:grille) und [Verhalten](guide:comportement)."),
+]
