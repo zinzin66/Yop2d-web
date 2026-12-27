@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "La porta è aperta: il cavaliere passa tra le due case"),
  ('tip', "Con **{N:Exacte}**, un pezzo animato blocca dove lo vedi: porta chiusa, ti ferma; porta aperta, passi. Se la porta spinge il tuo personaggio aprendosi, gira l'oggetto di 180°."),
  ('att', "Un oggetto su **{N:Tombe (gravité)}** non ha mai vuoti, nemmeno con **{N:Exacte}**: una biglia non resta in una ciotola che cade."),
+ ('tip', "Trucco: per dare le stesse impostazioni a tutti gli oggetti uguali, tocca **{N:Appliquer aux pareils}** in alto nella finestra (versione di prova 276). Vedi [Costruire con la griglia (3D)](guide:grille)."),
 
  ('h2', "Cambiarlo durante il gioco", 'jeu'),
  ('p', "Il nodo **{N:Changer le comportement}** dà a un oggetto un altro modo di muoversi durante la partita: una cassa solida che comincia a cadere, una guardia che si ferma. Tutto torna come prima quando fermi il gioco."),

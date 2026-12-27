@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "La porte est ouverte : le chevalier passe entre les deux maisons"),
  ('tip', "Avec **{N:Exacte}**, une pièce animée bloque là où on la voit : porte fermée, on est arrêté ; porte ouverte, on passe. Si la porte pousse ton personnage en s'ouvrant, tourne l'objet de 180°."),
  ('att', "Un objet réglé sur **{N:Tombe (gravité)}** n'a jamais de creux, même avec **{N:Exacte}** : une bille ne reste pas dans un bol qui tombe."),
+ ('tip', "Astuce : pour donner les mêmes réglages à tous les objets pareils, touche **{N:Appliquer aux pareils}** en haut de la fenêtre (essai 276). Voir [Construire avec la grille (3D)](guide:grille)."),
 
  ('h2', "Changer pendant le jeu", 'jeu'),
  ('p', "Le nœud **{N:Changer le comportement}** donne une autre façon de bouger à un objet pendant la partie : une caisse solide qui se met à tomber, un garde qui s'arrête. Tout revient comme avant quand tu arrêtes le jeu."),

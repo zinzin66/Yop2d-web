@@ -428,6 +428,10 @@ I('entrer-3d', '3d', '🏠', {
     'fr': ("Entrer dans une maison, passer une porte (3D)", "entrer maison porte ouvrir passer traverser arche tunnel grotte intérieur dedans creux mur bloque forme solide collision boîte 3d"),
     'en': ("Go into a house, through a door (3D)", "enter house door open go through walk arch tunnel cave inside interior hollow wall blocks solid shape collision box 3d")},
   noeuds=["Vitesse de l'animation", 'Quand se touchent'], guides=['comportement#forme', 'animation-3d'], projets=['essai_formes'])
+I('grille-3d', '3d', '🧱', {
+    'fr': ("Construire une maison, coller des pièces en 3D", "construire bâtiment maison mur murs sol route ville pièce pièces kit coller bord aligner grille aimantée quadrillage case étage pinceau rectangle gomme solide traverser pareils tous"),
+    'en': ("Build a house, snap pieces together in 3D", "build building house wall walls floor road city piece pieces kit snap edge align grid cell tile storey brush rectangle eraser solid walk through identical all")},
+  guides=['grille', 'grille#solide', 'comportement#forme'], projets=['essai_grille3d'])
 I('vue-3d', '3d', '🎦', {
     'fr': ("Changer de vue en 3D", "vue caméra 3d première personne yeux derrière dessus troisième tourner cinéma fps"),
     'en': ("Change the view in 3D", "view camera 3d first person eyes behind above third rotate cinema fps")},

@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "A porta está aberta: o cavaleiro passa entre as duas casas"),
  ('tip', "Com **{N:Exacte}**, uma peça animada bloqueia onde ela aparece: porta fechada, você para; porta aberta, você passa. Se a porta empurrar seu personagem ao abrir, gire o objeto 180°."),
  ('att', "Um objeto em **{N:Tombe (gravité)}** nunca tem vãos, mesmo com **{N:Exacte}**: uma bolinha não fica dentro de uma tigela que cai."),
+ ('tip', "Dica: para dar os mesmos ajustes a todos os objetos iguais, toque em **{N:Appliquer aux pareils}** no alto da janela (versão de teste 276). Veja [Construir com a grade (3D)](guide:grille)."),
 
  ('h2', "Mudar durante o jogo", 'jeu'),
  ('p', "O nó **{N:Changer le comportement}** dá a um objeto outra forma de se mover durante a partida: uma caixa sólida que começa a cair, um guarda que para. Tudo volta a ser como antes quando você para o jogo."),

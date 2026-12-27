@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "The door is open: the knight walks through, between the two houses"),
  ('tip', "With **{N:Exacte}**, an animated part blocks where you see it: door closed, you are stopped; door open, you go through. If the door pushes your character as it opens, turn the object by 180°."),
  ('att', "An object set to **{N:Tombe (gravité)}** never has hollows, even with **{N:Exacte}**: a marble does not stay in a falling bowl."),
+ ('tip', "Tip: to give the same settings to all identical objects, tap **{N:Appliquer aux pareils}** at the top of the window (test build 276). See [Building with the grid (3D)](guide:grille)."),
 
  ('h2', "Change it during the game", 'jeu'),
  ('p', "The **{N:Changer le comportement}** node gives an object another way of moving during the game: a solid crate that starts to fall, a guard that stops. Everything goes back to how it was when you stop the game."),

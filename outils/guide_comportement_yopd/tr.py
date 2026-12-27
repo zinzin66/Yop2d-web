@@ -106,6 +106,7 @@ BLOCS = [
  ('img', 'comportement_8.jpg', "Kapı açık: şövalye iki evin arasından geçiyor"),
  ('tip', "**{N:Exacte}** ile hareketli bir parça göründüğü yerde engeller: kapı kapalıysa durursunuz, açıksa geçersiniz. Kapı açılırken karakterinizi itiyorsa nesneyi 180° döndürün."),
  ('att', "**{N:Tombe (gravité)}** seçili bir nesnenin **{N:Exacte}** ile bile boşluğu olmaz: bilye, düşen bir kâsenin içinde kalmaz."),
+ ('tip', "İpucu: aynı olan bütün nesnelere aynı ayarları vermek için pencerenin üstünde **{N:Appliquer aux pareils}** düğmesine dokunun (deneme sürümü 276). Bkz. [Izgarayla inşa etmek (3D)](guide:grille)."),
 
  ('h2', "Oyun sırasında değiştirmek", 'jeu'),
  ('p', "**{N:Changer le comportement}** düğümü, oyun sürerken bir nesneye başka bir hareket biçimi verir: düşmeye başlayan katı bir kasa, duran bir bekçi. Oyunu durdurunca her şey eski hâline döner."),
