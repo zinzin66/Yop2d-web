@@ -46,6 +46,16 @@ BLOCS = [
  ('h2', "Changer de vue pendant le jeu", 'jeu'),
  ('p', "Le nœud **{N:Vue de la caméra (3D)}** change la vue quand tu veux, par exemple quand on touche un bouton. Il a les mêmes choix ; **{N:Vue normale}** remet la caméra comme dans l'éditeur."),
 
+ ('h2', "Une caméra qui respire", 'respiration'),
+ ('p', "Dans un jeu d'horreur, la vue peut monter et descendre doucement, comme une respiration. Avec la vue **{N:Dans ses yeux}**, la caméra est à la hauteur des yeux du héros : s'il grandit un tout petit peu, la vue monte."),
+ ('img', 'camera3d/{langue}/respiration.png', "Le héros grandit pendant 2 secondes, puis reprend sa taille"),
+ ('ul', [
+  "**{N:Répéter toutes les}** : `4` secondes, et `0` fois pour ne jamais s'arrêter. Relie sa sortie **{N:chaque}**. La première respiration commence au bout de 4 secondes.",
+  "**{N:Grandir en douceur}** : choisis ton héros. Taille `1.05` pour monter, puis `1` pour redescendre. Plus discret : `1.02`. Plus fort : `1.08`.",
+  "Pour un héros essoufflé, mets `2` secondes dans **{N:Répéter toutes les}** et `1` seconde dans les trois autres nœuds. Garde cette règle : **{N:Répéter toutes les}** dure deux fois plus longtemps que les autres.",
+ ]),
+ ('tip', "Pour un moment de peur, ajoute le nœud **{N:Tremblement}** : c'est une secousse, pas un mouvement doux. Aucun nœud ne penche encore la caméra."),
+
  ('h2', "Si ça ne marche pas", 'souci'),
  ('ul', [
   "**La vue choisie ne change rien** : **{N:Suivre l'objet}** est resté sur **{N:Aucun}**.",
