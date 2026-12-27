@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Mudar de vista durante o jogo", 'jeu'),
  ('p', "O nó **{N:Vue de la caméra (3D)}** muda a vista quando você quiser, por exemplo ao tocar em um botão. Ele tem as mesmas opções; **{N:Vue normale}** deixa a câmera de novo como no editor."),
 
+ ('h2', "Girar a câmera com o dedo", 'doigt'),
+ ('p', "A partir do teste 278: um polegar faz o herói andar, o outro gira a câmera em volta dele."),
+ ('ol', [
+  "Na aba **{N:Caméra}**, marque **{N:Tourner la caméra au doigt}**.",
+  "Inicie o jogo: um polegar no joystick, o outro desliza em qualquer outro lugar da tela.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Um polegar no joystick, o outro deslizando: a câmera gira em volta do cavaleiro"),
+ ('ul', [
+  "**A câmera sempre segue o herói**, e o joystick o leva para onde ela olha.",
+  "**Vistas possíveis**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** e **{N:Dans ses yeux}**. Com **{N:De dessus}**, o dedo não gira nada.",
+  "**Perto de uma parede sólida**, a câmera se aproxima ou sobe acima do herói. Um objeto que não é sólido não a detém.",
+  "**Durante o jogo**: o nó **{N:Caméra au doigt}**, com a opção **{N:Autour du héros (3D)}**, liga isso quando você quiser; **{N:Non}** desliga.",
+ ]),
+
  ('h2', "Uma câmera que respira", 'respiration'),
  ('p', "Em um jogo de terror, a vista pode subir e descer devagar, como uma respiração. Com a vista **{N:Dans ses yeux}**, a câmera fica na altura dos olhos do herói: se ele crescer um pouquinho, a vista sobe."),
  ('img', 'camera3d/{langue}/respiration.png', "O herói cresce por 2 segundos e depois volta ao seu tamanho"),

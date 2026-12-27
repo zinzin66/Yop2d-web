@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Die Ansicht im Spiel wechseln", 'jeu'),
  ('p', "Der Knoten **{N:Vue de la caméra (3D)}** wechselt die Ansicht, wann du willst, zum Beispiel beim Tippen auf einen Knopf. Er hat dieselben Möglichkeiten; **{N:Vue normale}** stellt die Kamera wieder wie im Editor ein."),
 
+ ('h2', "Die Kamera mit dem Finger drehen", 'doigt'),
+ ('p', "Ab Test 278: Ein Daumen lässt den Helden laufen, der andere dreht die Kamera um ihn herum."),
+ ('ol', [
+  "Setze im Reiter **{N:Caméra}** das Häkchen bei **{N:Tourner la caméra au doigt}**.",
+  "Starte das Spiel: ein Daumen auf dem Joystick, der andere gleitet irgendwo sonst über den Bildschirm.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Ein Daumen auf dem Joystick, der andere gleitet: Die Kamera dreht sich um den Ritter"),
+ ('ul', [
+  "**Die Kamera folgt dem Helden immer**, und der Joystick führt ihn dorthin, wohin sie schaut.",
+  "**Mögliche Ansichten**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** und **{N:Dans ses yeux}**. Bei **{N:De dessus}** dreht der Finger nichts.",
+  "**Nahe an einer festen Wand** rückt die Kamera näher oder steigt über den Helden. Ein Objekt, das nicht fest ist, hält sie nicht auf.",
+  "**Während des Spiels**: Der Knoten **{N:Caméra au doigt}** mit der Auswahl **{N:Autour du héros (3D)}** schaltet es ein, wann du willst; **{N:Non}** schaltet es aus.",
+ ]),
+
  ('h2', "Eine Kamera, die atmet", 'respiration'),
  ('p', "In einem Horrorspiel kann sich die Ansicht sanft heben und senken, wie beim Atmen. Mit der Ansicht **{N:Dans ses yeux}** ist die Kamera auf Augenhöhe des Helden: Wird er ein klein wenig größer, geht die Ansicht nach oben."),
  ('img', 'camera3d/{langue}/respiration.png', "Der Held wächst 2 Sekunden lang und bekommt dann seine Größe zurück"),

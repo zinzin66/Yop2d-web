@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Change the view during the game", 'jeu'),
  ('p', "The **{N:Vue de la caméra (3D)}** node changes the view whenever you want, for example when a button is tapped. It has the same choices; **{N:Vue normale}** puts the camera back as in the editor."),
 
+ ('h2', "Turn the camera with a finger", 'doigt'),
+ ('p', "From test 278 on: one thumb makes the hero walk, the other turns the camera around them."),
+ ('ol', [
+  "In the **{N:Caméra}** tab, tick **{N:Tourner la caméra au doigt}**.",
+  "Start the game: one thumb on the joystick, the other slides anywhere else on the screen.",
+ ]),
+ ('img', 'camera3d_4.jpg', "One thumb on the joystick, the other sliding: the camera turns around the knight"),
+ ('ul', [
+  "**The camera always follows the hero**, and the joystick takes them where the camera is looking.",
+  "**Views that work**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** and **{N:Dans ses yeux}**. With **{N:De dessus}**, the finger turns nothing.",
+  "**Near a solid wall**, the camera moves closer or rises above the hero. An object that is not solid does not stop it.",
+  "**During the game**: the **{N:Caméra au doigt}** node, with the **{N:Autour du héros (3D)}** choice, turns it on whenever you want; **{N:Non}** turns it off.",
+ ]),
+
  ('h2', "A camera that breathes", 'respiration'),
  ('p', "In a horror game, the view can gently go up and down, like breathing. With the **{N:Dans ses yeux}** view, the camera is at the height of the hero's eyes: if the hero grows a tiny bit, the view goes up."),
  ('img', 'camera3d/{langue}/respiration.png', "The hero grows for 2 seconds, then returns to normal size"),

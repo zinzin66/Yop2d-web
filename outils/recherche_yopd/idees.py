@@ -320,9 +320,9 @@ I('camera-suit', 'camera', '🎥', {
     'en': ("A camera that follows the hero", "camera follow follows hero big level limits edges smooth")},
   noeuds=['La caméra suit', 'Limites de la caméra', 'Douceur de la caméra'], guides=['bases#camera-suit', 'scene#camera', 'camera-3d', 'scripts#camera'], projets=['balade_soleil', 'grotte_gemmes'])
 I('zoom', 'camera', '🔎', {
-    'fr': ("Zoomer, déplacer la caméra", "zoom zoomer dézoomer agrandir rapprocher éloigner caméra placer regarder"),
-    'en': ("Zoom, move the camera", "zoom in out closer further camera place pan look")},
-  noeuds=['Zoom', 'Placer la caméra', 'Caméra au doigt', 'Champ de vision (3D)'], guides=['scripts#camera'], projets=['cartes_postales'])
+    'fr': ("Zoomer, déplacer la caméra", "zoom zoomer dézoomer agrandir rapprocher éloigner caméra placer regarder tourner doigt pouce autour"),
+    'en': ("Zoom, move the camera", "zoom in out closer further camera place pan look turn rotate orbit finger thumb around")},
+  noeuds=['Zoom', 'Placer la caméra', 'Caméra au doigt', 'Champ de vision (3D)'], guides=['camera-3d#doigt', 'scripts#camera'], projets=['essai_camera', 'cartes_postales'])
 I('niveaux', 'camera', '🚪', {
     'fr': ("Passer au niveau suivant, changer de scène", "niveau niveaux scène suivant changer passer aller porte monde pièce salle"),
     'en': ("Go to the next level, change scene", "level levels scene next change go door world room")},

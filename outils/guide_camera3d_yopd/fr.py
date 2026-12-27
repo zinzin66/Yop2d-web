@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Changer de vue pendant le jeu", 'jeu'),
  ('p', "Le nœud **{N:Vue de la caméra (3D)}** change la vue quand tu veux, par exemple quand on touche un bouton. Il a les mêmes choix ; **{N:Vue normale}** remet la caméra comme dans l'éditeur."),
 
+ ('h2', "Tourner la caméra au doigt", 'doigt'),
+ ('p', "À partir de l'essai 278 : un pouce fait marcher le héros, l'autre fait tourner la caméra autour de lui."),
+ ('ol', [
+  "Dans l'onglet **{N:Caméra}**, coche **{N:Tourner la caméra au doigt}**.",
+  "Lance le jeu : un pouce sur le joystick, l'autre glisse n'importe où ailleurs sur l'écran.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Un pouce sur le joystick, l'autre qui glisse : la caméra tourne autour du chevalier"),
+ ('ul', [
+  "**La caméra suit toujours le héros**, et le joystick l'emmène là où elle regarde.",
+  "**Les vues possibles** : **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** et **{N:Dans ses yeux}**. Avec **{N:De dessus}**, le doigt ne tourne rien.",
+  "**Près d'un mur solide**, la caméra s'approche ou monte au-dessus du héros. Un objet qui n'est pas solide ne l'arrête pas.",
+  "**Pendant le jeu** : le nœud **{N:Caméra au doigt}**, avec le choix **{N:Autour du héros (3D)}**, l'allume quand tu veux ; **{N:Non}** l'éteint.",
+ ]),
+
  ('h2', "Une caméra qui respire", 'respiration'),
  ('p', "Dans un jeu d'horreur, la vue peut monter et descendre doucement, comme une respiration. Avec la vue **{N:Dans ses yeux}**, la caméra est à la hauteur des yeux du héros : s'il grandit un tout petit peu, la vue monte."),
  ('img', 'camera3d/{langue}/respiration.png', "Le héros grandit pendant 2 secondes, puis reprend sa taille"),
