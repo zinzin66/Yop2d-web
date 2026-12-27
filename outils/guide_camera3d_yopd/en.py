@@ -46,6 +46,16 @@ BLOCS = [
  ('h2', "Change the view during the game", 'jeu'),
  ('p', "The **{N:Vue de la caméra (3D)}** node changes the view whenever you want, for example when a button is tapped. It has the same choices; **{N:Vue normale}** puts the camera back as in the editor."),
 
+ ('h2', "A camera that breathes", 'respiration'),
+ ('p', "In a horror game, the view can gently go up and down, like breathing. With the **{N:Dans ses yeux}** view, the camera is at the height of the hero's eyes: if the hero grows a tiny bit, the view goes up."),
+ ('img', 'camera3d/{langue}/respiration.png', "The hero grows for 2 seconds, then returns to normal size"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `4` seconds, and `0` times so it never stops. Connect its **{N:chaque}** output. The first breath starts after 4 seconds.",
+  "**{N:Grandir en douceur}**: choose your hero. Size `1.05` to go up, then `1` to come back down. More subtle: `1.02`. Stronger: `1.08`.",
+  "For a hero out of breath, use `2` seconds in **{N:Répéter toutes les}** and `1` second in the three other nodes. Keep this rule: **{N:Répéter toutes les}** lasts twice as long as the others.",
+ ]),
+ ('tip', "For a scary moment, add the **{N:Tremblement}** node: it is a jolt, not a gentle movement. No node tilts the camera yet."),
+
  ('h2', "If it does not work", 'souci'),
  ('ul', [
   "**The chosen view changes nothing**: **{N:Suivre l'objet}** is still on **{N:Aucun}**.",

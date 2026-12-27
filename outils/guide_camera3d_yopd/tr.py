@@ -46,6 +46,16 @@ BLOCS = [
  ('h2', "Oyun sırasında görünümü değiştirmek", 'jeu'),
  ('p', "**{N:Vue de la caméra (3D)}** düğümü görünümü istediğin zaman değiştirir, örneğin bir düğmeye dokunulunca. Aynı seçenekler vardır; **{N:Vue normale}** kamerayı yeniden düzenleyicideki gibi yapar."),
 
+ ('h2', "Nefes alan bir kamera", 'respiration'),
+ ('p', "Bir korku oyununda görüntü, nefes alır gibi yavaşça yükselip alçalabilir. **{N:Dans ses yeux}** görünümünde kamera kahramanın göz hizasındadır: kahraman çok az büyürse görüntü yükselir."),
+ ('img', 'camera3d/{langue}/respiration.png', "Kahraman 2 saniye boyunca büyür, sonra eski boyutuna döner"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `4` saniye ve hiç durmaması için `0` kez. **{N:chaque}** çıkışını bağla. İlk nefes 4 saniye sonra başlar.",
+  "**{N:Grandir en douceur}**: kahramanını seç. Yükselmek için boyut `1.05`, alçalmak için `1`. Daha hafif: `1.02`. Daha güçlü: `1.08`.",
+  "Nefes nefese bir kahraman için **{N:Répéter toutes les}** düğümüne `2` saniye, diğer üç düğüme `1` saniye yaz. Şu kuralı unutma: **{N:Répéter toutes les}** diğerlerinin iki katı sürer.",
+ ]),
+ ('tip', "Korkunç bir an için **{N:Tremblement}** düğümünü ekle: bu bir sarsıntıdır, yumuşak bir hareket değil. Kamerayı eğen bir düğüm henüz yok."),
+
  ('h2', "Çalışmıyorsa", 'souci'),
  ('ul', [
   "**Seçilen görünüm hiçbir şeyi değiştirmiyor**: **{N:Suivre l'objet}** satırı **{N:Aucun}** olarak kalmış.",

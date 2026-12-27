@@ -440,6 +440,10 @@ I('vue-3d', '3d', '🎦', {
     'fr': ("Changer de vue en 3D", "vue caméra 3d première personne yeux derrière dessus troisième tourner cinéma fps"),
     'en': ("Change the view in 3D", "view camera 3d first person eyes behind above third rotate cinema fps")},
   noeuds=['Vue de la caméra (3D)', 'Caméra qui tourne (3D)', 'Plan de cinéma (3D)', 'Champ de vision (3D)'], guides=['camera-3d', 'camera-3d#jeu'], projets=['balade_camion', 'bivouac'])
+I('camera-respire', '3d', '😮‍💨', {
+    'fr': ("Faire respirer la caméra (jeu d'horreur)", "caméra respire respiration souffle horreur peur monter descendre doucement haut bas balancement balancer pas marche première personne incliner"),
+    'en': ("Make the camera breathe (horror game)", "camera breathe breathing breath horror scary gently up down sway bob bobbing head walk steps first person tilt")},
+  noeuds=['Grandir en douceur', 'Répéter toutes les', 'Attendre', 'Tremblement'], guides=['camera-3d#respiration'])
 I('ciel-3d', '3d', '☀️', {
     'fr': ("Le ciel, le soleil et la lumière en 3D", "3d ciel soleil lumière ombre éclairage projecteur lampe matin soir"),
     'en': ("Sky, sun and light in 3D", "3d sky sun light shadow lighting spotlight lamp morning evening")},

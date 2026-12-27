@@ -46,6 +46,16 @@ BLOCS = [
  ('h2', "Mudar de vista durante o jogo", 'jeu'),
  ('p', "O nó **{N:Vue de la caméra (3D)}** muda a vista quando você quiser, por exemplo ao tocar em um botão. Ele tem as mesmas opções; **{N:Vue normale}** deixa a câmera de novo como no editor."),
 
+ ('h2', "Uma câmera que respira", 'respiration'),
+ ('p', "Em um jogo de terror, a vista pode subir e descer devagar, como uma respiração. Com a vista **{N:Dans ses yeux}**, a câmera fica na altura dos olhos do herói: se ele crescer um pouquinho, a vista sobe."),
+ ('img', 'camera3d/{langue}/respiration.png', "O herói cresce por 2 segundos e depois volta ao seu tamanho"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `4` segundos, e `0` vezes para nunca parar. Ligue a saída **{N:chaque}**. A primeira respiração começa depois de 4 segundos.",
+  "**{N:Grandir en douceur}**: escolha seu herói. Tamanho `1.05` para subir, depois `1` para descer. Mais discreto: `1.02`. Mais forte: `1.08`.",
+  "Para um herói sem fôlego, coloque `2` segundos em **{N:Répéter toutes les}** e `1` segundo nos outros três nós. Guarde esta regra: **{N:Répéter toutes les}** dura o dobro dos outros.",
+ ]),
+ ('tip', "Para um momento de medo, acrescente o nó **{N:Tremblement}**: é um solavanco, não um movimento suave. Nenhum nó inclina a câmera por enquanto."),
+
  ('h2', "Se não funcionar", 'souci'),
  ('ul', [
   "**A vista escolhida não muda nada**: **{N:Suivre l'objet}** ficou em **{N:Aucun}**.",
