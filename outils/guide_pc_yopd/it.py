@@ -37,6 +37,7 @@ BLOCS = [
   "Sul PC: nella schermata iniziale, scegli **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dal PC al tablet è uguale. Il progetto importato è una copia: lavora su un solo dispositivo alla volta."),
+ ('tip', "**Senza cavo, via internet**: quando esporti, scegli **Google Drive** o **Dropbox** nella finestra che chiede dove salvare il file (l'app deve essere installata). Sul PC, scarica lo zip dal loro sito, poi importalo."),
 
  ('h2', "Pubblicare il gioco dal PC", 'publier'),
  ('p', "Apri **{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}**. Su PC puoi creare un gioco per Windows (.exe) o un gioco web:"),

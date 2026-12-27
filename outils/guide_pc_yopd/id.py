@@ -37,6 +37,7 @@ BLOCS = [
   "Di PC: di layar awal, pilih **{N:Importer (zip)...}**.",
  ]),
  ('tip', "Dari PC ke tablet caranya sama. Proyek yang diimpor adalah salinan: kerjakan di satu perangkat saja pada satu waktu."),
+ ('tip', "**Tanpa kabel, lewat internet**: saat mengekspor, pilih **Google Drive** atau **Dropbox** di jendela yang menanyakan tempat menyimpan file (aplikasinya harus terpasang). Di PC, unduh zip dari situs mereka, lalu impor."),
 
  ('h2', "Menerbitkan game dari PC", 'publier'),
  ('p', "Buka **{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}**. Di PC, kamu bisa membuat game Windows (.exe) atau game web:"),
