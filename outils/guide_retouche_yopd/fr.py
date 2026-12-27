@@ -2,9 +2,9 @@
 TITRE = "Retoucher une image dans YopD"
 MENU = "Retouche"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Dans YopD, l'outil Retouche corrige les petits défauts d'une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir."
+DESCRIPTION = "Dans YopD, l'outil Retouche corrige les petits défauts d'une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir. On y dessine aussi en pixel art, image par image."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 253. Les captures sont en français."
+DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 273. Les captures sont en français."
 PIED = "YopD · l'outil Retouche"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
@@ -19,7 +19,7 @@ BLOCS = [
   "**Depuis les {N:Assets}** : ouvre le dossier **{N:Images}**, touche une image, puis **{N:Modifier}**.",
   "**Depuis le menu {N:Outils}** : touche **{N:Retouche...}**. Si aucun objet image n'est choisi, des vignettes s'affichent : touche l'image à retoucher.",
  ]),
- ('p', "Pour passer à une autre image sans fermer l'outil, touche **{N:Image...}** en haut à droite."),
+ ('p', "Pour passer à une autre image sans fermer l'outil, touche l'**icône dossier** en haut à droite. La **feuille avec un +**, juste à côté, commence un dessin neuf."),
  ('att', "On retouche les images **de ton projet** (celles que tu as importées). Une très grande image est ramenée à 2048 points de côté."),
 
  ('h2', "2. Se déplacer et zoomer", 'zoom'),
@@ -39,11 +39,11 @@ BLOCS = [
   "**{N:Pipette}** : touche l'image pour **prendre sa couleur** ; l'outil d'avant revient tout seul.",
   "**{N:Pot}** : touche une zone, elle se remplit de la couleur.",
   "**{N:Fond}** : touche le fond, il devient **transparent**. C'est l'outil qu'il faut pour enlever un fond blanc.",
-  "**{N:Sélection}** : glisse le doigt pour tracer un cadre, puis **{N:Rogner}** (ne garder que le cadre), **{N:Effacer}** ou **{N:Remplir}**. **{N:Tout}** prend toute l'image.",
+  "**{N:Sélection}** : glisse le doigt pour tracer un cadre, puis **{N:Rogner}** (ne garder que le cadre), **{N:Effacer}** ou **{N:Remplir}**. **{N:Tout}** prend toute l'image. **{N:Copier}** ou **{N:Couper}**, puis **{N:Coller}** : glisse le morceau où tu veux, même dans une autre image, et touche à côté pour le poser.",
  ]),
  ('p', "Sous les boutons du haut, à droite, la page **{N:Outil}** ne montre que les réglages utiles à l'outil choisi :"),
  ('ul', [
-  "**{N:Couleur}** : 16 couleurs toutes prêtes, ou un code comme `#F5D94A`. Le plus simple pour une retouche : la **{N:Pipette}**, qui prend la couleur juste à côté du défaut.",
+  "**{N:Couleur}** : touche le bouton pour ouvrir la fenêtre des couleurs, une pastille toute prête, ou écris un code comme `#F5D94A`. Le plus simple pour une retouche : la **{N:Pipette}**, qui prend la couleur juste à côté du défaut.",
   "**{N:Taille}** : de 1 point (un détail) à 200 points (une grande zone). Les boutons **−** et **+** changent la taille pas à pas.",
   "**{N:Opacité}** : à 100, le trait couvre tout ; plus bas, il laisse voir ce qu'il y a dessous.",
   "**{N:Bord net}** / **{N:Bord doux}** : touche le bouton pour changer. Net pour du pixel art, doux pour un dessin lisse.",
@@ -68,10 +68,43 @@ BLOCS = [
  ('h2', "6. Enregistrer ou faire une copie", 'enregistrer'),
  ('ul', [
   "**{N:Enregistrer}** **remplace** l'image. Tous les objets de ton jeu qui la montrent changent tout de suite.",
-  "**{N:Copie}** écrit une **nouvelle image** à côté (son nom finit par « copie ») et laisse l'ancienne intacte. Pratique pour faire une variante : le même personnage avec un autre tee-shirt.",
+  "**{N:Dupliquer}** écrit une **nouvelle image** à côté (son nom finit par « copie ») et laisse l'ancienne intacte. Pratique pour faire une variante : le même personnage avec un autre tee-shirt.",
  ]),
  ('p', "Une petite étoile (*) à côté du nom de l'image signale des retouches pas encore enregistrées. Si tu fermes à ce moment-là, la croix demande d'être touchée une deuxième fois."),
- ('att', "**{N:Enregistrer}** ne se défait pas une fois l'outil fermé. Dans le doute, fais d'abord une **{N:Copie}**."),
+ ('att', "**{N:Enregistrer}** ne se défait pas une fois l'outil fermé. Dans le doute, touche d'abord **{N:Dupliquer}**."),
+
+ ('h2', "7. Dessiner en pixel art", 'pixel'),
+ ('p', "Touche **{N:Outils}**, puis **{N:Pixel art...}**. C'est le même outil, déjà réglé pour dessiner **point par point**. Choisis un **{N:Nouveau dessin}** ou une **{N:Nouvelle animation}** de 16, 32 ou 64 points de côté."),
+ ('img', 'retouche_4.jpg', "{N:Pixel art...} : choisir la taille du dessin, ou ouvrir une image du projet"),
+ ('ul', [
+  "**{N:Pixel art}** : un pinceau carré, sans flou. Il s'allume tout seul sur une petite image (64 points de côté au plus).",
+  "**{N:Grille}** : voir chaque case du dessin.",
+  "**{N:Miroir}** : ce que tu dessines se fait aussi de l'autre côté. **↔** : à gauche et à droite. **↕** : en haut et en bas. **+** : les deux.",
+  "**{N:Pixels nets}** : dans le jeu, l'image agrandie garde ses carrés bien nets au lieu de devenir floue. C'est déjà allumé pour un dessin neuf.",
+ ]),
+ ('tip', "Commence petit : 16 × 16 pour une pièce ou un cœur, 32 × 32 pour un personnage."),
+ ('att', "Un dessin neuf n'existe dans ton projet qu'après **{N:Enregistrer}**. Tu le retrouves dans **{N:Assets}**, dossier **{N:Images}**."),
+
+ ('h2', "8. Faire une animation", 'animer'),
+ ('p', "À gauche, le panneau **{N:Images}** montre les images de l'animation, de haut en bas. Avec un dessin seul, touche la languette pour l'ouvrir, puis **+**, et donne deux noms : le personnage et l'animation. Une animation nommée « marche » ou « saut » se joue toute seule au bon moment."),
+ ('img', 'retouche_5.jpg', "Le panneau {N:Images} à gauche. On voit l'image d'avant en transparence derrière le dessin"),
+ ('ul', [
+  "Touche une vignette pour dessiner cette image. Celle que tu quittes est **enregistrée toute seule**.",
+  "**+** : ajouter une copie de l'image, juste après. Change un peu le dessin, puis recommence.",
+  "**Garde le doigt** sur une vignette pour la déplacer.",
+  "**▶** : voir l'animation. Les **deux carrés** : voir l'image d'avant en transparence, pour bien placer la suivante.",
+  "**•••** : **{N:Copier}**, **{N:Coller}**, **{N:Image vide}**, **{N:Supprimer}**, la **{N:Vitesse}**, et **{N:Poser dans la scène}**.",
+ ]),
+
+ ('h2', "9. Utiliser une palette de couleurs", 'palette'),
+ ('p', "Un beau pixel art utilise souvent **peu de couleurs**. Touche l'**icône palette**, à côté du code de la couleur."),
+ ('img', 'retouche_6.jpg', "La petite fenêtre des palettes"),
+ ('ul', [
+  "**{N:Fichier...}** : importer une palette `.hex`, `.gpl`, `.pal` ou `.txt`. Le site [Lospec](https://lospec.com/palette-list) en propose beaucoup.",
+  "**{N:Depuis l'image}** : faire une palette avec les couleurs du dessin.",
+  "**{N:+ Ma couleur}** et **{N:Enlever}** : ajouter la couleur choisie, ou en retirer une.",
+  "**{N:Mettre l'image dans ces couleurs}** : chaque point prend la couleur la plus proche dans la palette. La flèche vers la gauche annule.",
+ ]),
 
  ('h2', "Trois retouches courantes", 'exemples'),
  ('ol', [

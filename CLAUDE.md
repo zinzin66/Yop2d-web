@@ -334,6 +334,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
 27/12/2026 : FORME SOLIDE EN 3D (essai 271 de YopD : on entre dans une maison, une porte ouverte laisse passer) : aide « comportement », section `#forme` + image `comportement_8.jpg` (13 langues ; hors fr / en traduites
   par Claude, PAS RELUES), idée `entrer-3d` dans « Je veux faire… », fiches des réglages « Forme solide » et « Pixels nets » (pixel art, essai 268), 62e projet en ligne `essai_formes` (essai_formes-2.zip, essai_min 271 : fabriqué par
   `outils_essai/formes_solides/creer_essai_formes.py` du dépôt yopd). À FAIRE : une aide pour le mode Pixel art de Retouche (chat « pixel art »).
+27/12/2026 : aide « Retouche » REFAITE pour l'essai 273 de YopD (13 langues ; hors fr / en traduites par Claude, PAS RELUES) : boutons renommés (« Dupliquer », icône dossier, Copier / Couper / Coller, fenêtre Couleur) et 3 sections neuves
+  `#pixel` (Outils → « Pixel art... »), `#animer` (panneau « Images »), `#palette`. Captures `retouche_1..6.jpg` PRISES PAR LE ROBOT de YopD (petit slime dessiné par nous, garçon de packs/cartoon CC0 ; en français). Idée `pixel_art` dans « Je veux faire… » ; aide
+  « essentiel » : « Pixels nets » cité là où une petite image devient floue. À CHANGER si Retouche gagne d'autres outils (ligne, rectangle, rond, remplacer une couleur : idées notées dans RETOUCHE.md du dépôt yopd).
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).
