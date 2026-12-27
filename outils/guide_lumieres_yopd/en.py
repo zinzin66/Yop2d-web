@@ -48,6 +48,15 @@ BLOCS = [
  ('p', "To dim the light in several steps, put a **{N:Attendre}** node between two colours:"),
  ('img', 'lumieres/{langue}/lampe_douce.png', "The lamp dims in two steps"),
  ('p', "The **{N:Cacher}** and **{N:Montrer}** nodes also turn the lamp off and on, but the object disappears along with its light."),
+ ('h2', "A lamp that flickers", 'gresille'),
+ ('p', "The lamp shines bright, then weak, at random, like a worn-out bulb:"),
+ ('img', 'lumieres/{langue}/gresille.png', "Ten times a second, YopD draws at random: bright or weak"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `0.1` second, and `0` times so it never stops. Connect its **{N:chaque}** output.",
+  "**{N:Une chance sur 100}**: `70`% of the time, the lamp shines bright (**{N:oui}** output). Otherwise it shines weakly (**{N:non}** output).",
+  "For a lamp that is almost broken, use `40`%. For complete cuts, use `#000000` instead of `#303030`.",
+ ]),
+ ('tip', "For a trembling flame, use the **{N:Torche}** object: it does it by itself, without any node."),
  ('h2', "If it doesn't work", 'souci'),
  ('ul', [
   "**The 3D lamp lights nothing**: the scene is too bright, or the scenery is too far away. Make it night, or make the lamp bigger.",

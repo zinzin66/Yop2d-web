@@ -22,6 +22,9 @@ def noeuds(langue='fr'):
         'nuit_2d': ([heros], [N(1, 'Au démarrage', 2), N(2, 'Obscurité', 3, valeur=85.0), N(3, 'Lumière', objet=0, valeur=4.0)]),
         'lampe_couleur': ([lampe], [clic, N(2, 'Changer la couleur', objet=0, texte='#303030')]),
         'lampe_douce': ([lampe], [clic, N(2, 'Changer la couleur', 3, objet=0, texte='#808080'), N(3, 'Attendre', 4, valeur=0.5, x=20, y=190), N(4, 'Changer la couleur', objet=0, texte='#303030', x=250, y=190)]),
+        # essayé en jeu pendant 5 s : 36 fois fort, 15 fois faible
+        'gresille': ([lampe], [N(1, 'Au démarrage', 2), N(2, 'Répéter toutes les', texte='0.1', texte2='0', sinon=3, x=225), N(3, 'Une chance sur 100', 4, valeur=70.0, sinon=5, x=430),
+                               N(4, 'Changer la couleur', objet=0, texte='#ffffff', x=635), N(5, 'Changer la couleur', objet=0, texte='#303030', x=635, y=170)]),
     }
 
 
