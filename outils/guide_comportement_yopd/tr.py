@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "3D'de", '3d'),
  ('p', "Pencere aynıdır, ayarlar daha azdır. **{N:Personnage de plateforme}** orada **{N:Personnage (joystick, saut)}** adını alır, **{N:Personnage vu de dessus}** ise yoktur."),
 
+ ('h2', "3D'de bir eve girmek: katı şekil", 'forme'),
+ ('p', "271. denemeden itibaren **{N:Forme solide}** ayarı (**{N:Physique}** sütunu) hangi şeklin diğer nesneleri durduracağını belirler. **{N:Décor (traversable)}** seçeneğinden **{N:Solide (ne bouge pas)}** seçeneğine geçirdiğiniz bir 3D model kendiliğinden **{N:Exacte}** alır. Eski bir projede bunu kendiniz seçin."),
+ ('ul', [
+  "**{N:Boîte}**: modelin çevresinde görünmez bir kutu. Basit ve hızlıdır, ama içine girilemez.",
+  "**{N:Exacte}**: modelin boşluklarıyla birlikte gerçek şekli: kapıdan girilir, kemerin altından geçilir.",
+  "**{N:Simplifiée}**: boşluksuz bir kılıf, daha hafif: kaya için uygundur.",
+ ]),
+ ('img', 'comportement_8.jpg', "Kapı açık: şövalye iki evin arasından geçiyor"),
+ ('tip', "**{N:Exacte}** ile hareketli bir parça göründüğü yerde engeller: kapı kapalıysa durursunuz, açıksa geçersiniz. Kapı açılırken karakterinizi itiyorsa nesneyi 180° döndürün."),
+ ('att', "**{N:Tombe (gravité)}** seçili bir nesnenin **{N:Exacte}** ile bile boşluğu olmaz: bilye, düşen bir kâsenin içinde kalmaz."),
+
  ('h2', "Oyun sırasında değiştirmek", 'jeu'),
  ('p', "**{N:Changer le comportement}** düğümü, oyun sürerken bir nesneye başka bir hareket biçimi verir: düşmeye başlayan katı bir kasa, duran bir bekçi. Oyunu durdurunca her şey eski hâline döner."),
 

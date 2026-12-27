@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "In 3D", '3d'),
  ('p', "The window is the same, with fewer settings. **{N:Personnage de plateforme}** is called **{N:Personnage (joystick, saut)}**, and **{N:Personnage vu de dessus}** does not exist."),
 
+ ('h2', "Going into a house in 3D: the solid shape", 'forme'),
+ ('p', "From trial 271 on, the **{N:Forme solide}** setting (**{N:Physique}** column) says which shape blocks the other objects. A 3D model you switch from **{N:Décor (traversable)}** to **{N:Solide (ne bouge pas)}** gets **{N:Exacte}** by itself. In an older project, pick it yourself."),
+ ('ul', [
+  "**{N:Boîte}**: an invisible box around the model. Simple and fast, but you cannot go inside.",
+  "**{N:Exacte}**: the real shape of the model, hollows included: you go in through the door, you walk under the arch.",
+  "**{N:Simplifiée}**: a wrapping without hollows, lighter: good for a rock.",
+ ]),
+ ('img', 'comportement_8.jpg', "The door is open: the knight walks through, between the two houses"),
+ ('tip', "With **{N:Exacte}**, an animated part blocks where you see it: door closed, you are stopped; door open, you go through. If the door pushes your character as it opens, turn the object by 180°."),
+ ('att', "An object set to **{N:Tombe (gravité)}** never has hollows, even with **{N:Exacte}**: a marble does not stay in a falling bowl."),
+
  ('h2', "Change it during the game", 'jeu'),
  ('p', "The **{N:Changer le comportement}** node gives an object another way of moving during the game: a solid crate that starts to fall, a guard that stops. Everything goes back to how it was when you stop the game."),
 

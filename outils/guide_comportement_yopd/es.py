@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "En 3D", '3d'),
  ('p', "La ventana es la misma, con menos ajustes. **{N:Personnage de plateforme}** se llama **{N:Personnage (joystick, saut)}**, y **{N:Personnage vu de dessus}** no existe."),
 
+ ('h2', "Entrar en una casa en 3D: la forma sólida", 'forme'),
+ ('p', "A partir del ensayo 271, el ajuste **{N:Forme solide}** (columna **{N:Physique}**) dice qué forma bloquea a los demás objetos. Un modelo 3D que pasas de **{N:Décor (traversable)}** a **{N:Solide (ne bouge pas)}** recibe **{N:Exacte}** solo. En un proyecto antiguo, elígela tú."),
+ ('ul', [
+  "**{N:Boîte}**: una caja invisible alrededor del modelo. Sencilla y rápida, pero no se puede entrar.",
+  "**{N:Exacte}**: la forma real del modelo, con sus huecos: se entra por la puerta, se pasa bajo el arco.",
+  "**{N:Simplifiée}**: una envoltura sin huecos, más ligera: buena para una roca.",
+ ]),
+ ('img', 'comportement_8.jpg', "La puerta está abierta: el caballero pasa entre las dos casas"),
+ ('tip', "Con **{N:Exacte}**, una pieza animada bloquea allí donde se ve: puerta cerrada, te detiene; puerta abierta, pasas. Si la puerta empuja a tu personaje al abrirse, gira el objeto 180°."),
+ ('att', "Un objeto en **{N:Tombe (gravité)}** nunca tiene huecos, ni siquiera con **{N:Exacte}**: una canica no se queda en un cuenco que cae."),
+
  ('h2', "Cambiarlo durante el juego", 'jeu'),
  ('p', "El nodo **{N:Changer le comportement}** da a un objeto otra forma de moverse durante la partida: una caja sólida que empieza a caer, un guardia que se para. Todo vuelve a ser como antes cuando detienes el juego."),
 

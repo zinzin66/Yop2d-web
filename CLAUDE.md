@@ -331,6 +331,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   l'aide « pc » section « passer », une ligne dans STATUT de llms_yopd.py. Ne PAS écrire « synchronisation » : c'est un zip, une copie. IDÉE EN DISCUSSION (rien de décidé) : projets enregistrés sur internet ; avis donné :
   l'espace Google Drive de l'utilisateur, pas un serveur à nous. ESSAYÉ PAR L'UTILISATEUR le 27/12 : exporter le zip dans Google Drive ou Dropbox marche ; conseil ajouté (13 langues, hors fr / en PAS RELU) dans les
   aides « pc » (section « passer ») et « projet » (section « partager »), mots proches « google drive, dropbox » dans « Je veux faire… ».
+27/12/2026 : FORME SOLIDE EN 3D (essai 271 de YopD : on entre dans une maison, une porte ouverte laisse passer) : aide « comportement », section `#forme` + image `comportement_8.jpg` (13 langues ; hors fr / en traduites
+  par Claude, PAS RELUES), idée `entrer-3d` dans « Je veux faire… », fiches des réglages « Forme solide » et « Pixels nets » (pixel art, essai 268), 62e projet en ligne `essai_formes` (essai_formes-2.zip, essai_min 271 : fabriqué par
+  `outils_essai/formes_solides/creer_essai_formes.py` du dépôt yopd). À FAIRE : une aide pour le mode Pixel art de Retouche (chat « pixel art »).
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).

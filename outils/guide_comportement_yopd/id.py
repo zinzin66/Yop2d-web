@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "Dalam 3D", '3d'),
  ('p', "Jendelanya sama, dengan lebih sedikit pengaturan. **{N:Personnage de plateforme}** bernama **{N:Personnage (joystick, saut)}**, dan **{N:Personnage vu de dessus}** tidak ada."),
 
+ ('h2', "Masuk ke rumah dalam 3D: bentuk padat", 'forme'),
+ ('p', "Mulai uji coba 271, pengaturan **{N:Forme solide}** (kolom **{N:Physique}**) menentukan bentuk mana yang menghalangi objek lain. Model 3D yang Anda ubah dari **{N:Décor (traversable)}** ke **{N:Solide (ne bouge pas)}** otomatis mendapat **{N:Exacte}**. Di proyek lama, pilih sendiri."),
+ ('ul', [
+  "**{N:Boîte}**: kotak tak terlihat di sekeliling model. Sederhana dan cepat, tetapi tidak bisa dimasuki.",
+  "**{N:Exacte}**: bentuk asli model beserta rongganya: bisa masuk lewat pintu dan lewat di bawah lengkungan.",
+  "**{N:Simplifiée}**: pembungkus tanpa rongga, lebih ringan: cocok untuk batu.",
+ ]),
+ ('img', 'comportement_8.jpg', "Pintunya terbuka: sang ksatria lewat di antara dua rumah"),
+ ('tip', "Dengan **{N:Exacte}**, bagian yang beranimasi menghalangi di tempat ia terlihat: pintu tertutup, Anda tertahan; pintu terbuka, Anda bisa lewat. Jika pintu mendorong tokoh Anda saat terbuka, putar objeknya 180°."),
+ ('att', "Objek dengan **{N:Tombe (gravité)}** tidak pernah berongga, bahkan dengan **{N:Exacte}**: kelereng tidak akan tinggal di mangkuk yang jatuh."),
+
  ('h2', "Mengubahnya saat permainan", 'jeu'),
  ('p', "Node **{N:Changer le comportement}** memberi objek cara bergerak lain saat permainan berjalan: peti padat yang mulai jatuh, penjaga yang berhenti. Semuanya kembali seperti semula saat kamu menghentikan permainan."),
 
