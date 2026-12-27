@@ -109,7 +109,7 @@ BLOCS = [
  ]),
  ('ul', [
   "**Wenn du ein Bild einfügst**, macht YopD es zuerst 1.5 Meter lang, damit es auf den Bildschirm passt. Ändere danach **{N:Largeur, hauteur}** im Inspektor.",
-  "**Ein zu kleines Bild wird unscharf**, wenn du es vergrößerst. Zeichne lieber etwas zu groß.",
+  "**Ein zu kleines Bild wird unscharf**, wenn du es vergrößerst. Zeichne lieber etwas zu groß. Für Pixel-Art schalte **{N:Pixels nets}** ein: [siehe Anleitung Retusche](guide:retouche).",
   "**Nimm Bilder in vernünftiger Größe**: Viele sehr große Bilder füllen den Speicher im Handy des Spielers.",
  ]),
 

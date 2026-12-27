@@ -2,9 +2,9 @@
 TITRE = "Ritoccare un'immagine in YopD"
 MENU = "Ritocco"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "In YopD, lo strumento Ritocco corregge i piccoli difetti di un'immagine senza uscire dal motore: cancellare un tratto di troppo, rendere trasparente uno sfondo, ridipingere un dettaglio, ritagliare, capovolgere, schiarire."
+DESCRIPTION = "In YopD, lo strumento Ritocco corregge i piccoli difetti di un'immagine senza uscire dal motore: cancellare un tratto di troppo, rendere trasparente uno sfondo, ridipingere un dettaglio, ritagliare, capovolgere, schiarire. Ci si disegna anche in pixel art, immagine per immagine."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, dalla versione di prova 253. Le schermate sono in francese."
+DEPUIS = "ℹ️ Per YopD, dalla versione di prova 273. Le schermate sono in francese."
 PIED = "YopD · lo strumento Ritocco"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
@@ -19,7 +19,7 @@ BLOCS = [
   "**Dagli {N:Assets}**: apri la cartella **{N:Images}**, tocca un'immagine, poi **{N:Modifier}**.",
   "**Dal menu {N:Outils}**: tocca **{N:Retouche...}**. Se nessun oggetto immagine è scelto, compaiono delle miniature: tocca l'immagine da ritoccare.",
  ]),
- ('p', "Per passare a un'altra immagine senza chiudere lo strumento, tocca **{N:Image...}** in alto a destra."),
+ ('p', "Per passare a un'altra immagine senza chiudere lo strumento, tocca l'**icona della cartella** in alto a destra. Il **foglio con un +**, lì accanto, comincia un disegno nuovo."),
  ('att', "Si ritoccano le immagini **del tuo progetto** (quelle che hai importato). Un'immagine molto grande viene ridotta a 2048 pixel di lato."),
 
  ('h2', "2. Spostarsi e zoomare", 'zoom'),
@@ -39,11 +39,11 @@ BLOCS = [
   "**{N:Pipette}**: tocca l'immagine per **prendere il suo colore**; lo strumento di prima torna da solo.",
   "**{N:Pot}**: tocca una zona, si riempie del colore.",
   "**{N:Fond}**: tocca lo sfondo, diventa **trasparente**. È lo strumento giusto per togliere uno sfondo bianco.",
-  "**{N:Sélection}**: trascina il dito per tracciare un riquadro, poi **{N:Rogner}** (tenere solo il riquadro), **{N:Effacer}** o **{N:Remplir}**. **{N:Tout}** prende tutta l'immagine.",
+  "**{N:Sélection}**: trascina il dito per tracciare un riquadro, poi **{N:Rogner}** (tenere solo il riquadro), **{N:Effacer}** o **{N:Remplir}**. **{N:Tout}** prende tutta l'immagine. **{N:Copier}** o **{N:Couper}**, poi **{N:Coller}**: trascina il pezzo dove vuoi, anche in un'altra immagine, e tocca accanto per posarlo.",
  ]),
  ('p', "Sotto i pulsanti in alto, a destra, la pagina **{N:Outil}** mostra solo le regolazioni utili per lo strumento scelto:"),
  ('ul', [
-  "**{N:Couleur}**: 16 colori già pronti, oppure un codice come `#F5D94A`. La cosa più semplice per un ritocco: la **{N:Pipette}**, che prende il colore proprio accanto al difetto.",
+  "**{N:Couleur}**: tocca il pulsante per aprire la finestra dei colori, tocca un colore già pronto, oppure scrivi un codice come `#F5D94A`. La cosa più semplice per un ritocco: la **{N:Pipette}**, che prende il colore proprio accanto al difetto.",
   "**{N:Taille}**: da 1 pixel (un dettaglio) a 200 pixel (una zona grande). I pulsanti **−** e **+** cambiano la dimensione un passo alla volta.",
   "**{N:Opacité}**: a 100 il tratto copre tutto; più in basso lascia vedere quello che c'è sotto.",
   "**{N:Bord net}** / **{N:Bord doux}**: tocca il pulsante per cambiare. Netto per la pixel art, morbido per un disegno liscio.",
@@ -68,10 +68,43 @@ BLOCS = [
  ('h2', "6. Salvare o fare una copia", 'enregistrer'),
  ('ul', [
   "**{N:Enregistrer}** **sostituisce** l'immagine. Tutti gli oggetti del tuo gioco che la mostrano cambiano subito.",
-  "**{N:Copie}** scrive una **nuova immagine** accanto (il suo nome finisce con «copia») e lascia intatta quella vecchia. Comodo per fare una variante: lo stesso personaggio con un'altra maglietta.",
+  "**{N:Dupliquer}** scrive una **nuova immagine** accanto (il suo nome finisce con «copia») e lascia intatta quella vecchia. Comodo per fare una variante: lo stesso personaggio con un'altra maglietta.",
  ]),
  ('p', "Una piccola stella (*) accanto al nome dell'immagine segnala dei ritocchi non ancora salvati. Se chiudi in quel momento, la croce chiede di essere toccata una seconda volta."),
- ('att', "**{N:Enregistrer}** non si può annullare una volta chiuso lo strumento. Nel dubbio, fai prima una **{N:Copie}**."),
+ ('att', "**{N:Enregistrer}** non si può annullare una volta chiuso lo strumento. Nel dubbio, tocca prima **{N:Dupliquer}**."),
+
+ ('h2', "7. Disegnare in pixel art", 'pixel'),
+ ('p', "Tocca **{N:Outils}**, poi **{N:Pixel art...}**. È lo stesso strumento, già pronto per disegnare **punto per punto**. Scegli **{N:Nouveau dessin}** o **{N:Nouvelle animation}**, di 16, 32 o 64 punti per lato."),
+ ('img', 'retouche_4.jpg', "{N:Pixel art...}: scegliere la dimensione del disegno o aprire un'immagine del progetto"),
+ ('ul', [
+  "**{N:Pixel art}**: un pennello quadrato, senza sfocatura. Si accende da solo con un'immagine piccola (al massimo 64 punti per lato).",
+  "**{N:Grille}**: vedere ogni casella del disegno.",
+  "**{N:Miroir}**: quello che disegni si fa anche dall'altra parte. **↔**: a sinistra e a destra. **↕**: in alto e in basso. **+**: tutti e due.",
+  "**{N:Pixels nets}**: nel gioco, l'immagine ingrandita mantiene i suoi quadrati nitidi invece di diventare sfocata. È già acceso per un disegno nuovo.",
+ ]),
+ ('tip', "Comincia in piccolo: 16 × 16 per una moneta o un cuore, 32 × 32 per un personaggio."),
+ ('att', "Un disegno nuovo esiste nel tuo progetto solo dopo **{N:Enregistrer}**. Lo ritrovi in **{N:Assets}**, cartella **{N:Images}**."),
+
+ ('h2', "8. Fare un'animazione", 'animer'),
+ ('p', "A sinistra, il pannello **{N:Images}** mostra le immagini dell'animazione, dall'alto in basso. Con un solo disegno, tocca la linguetta per aprirlo, poi **+**, e scrivi due nomi: il personaggio e l'animazione. Un'animazione chiamata «walk» o «jump» parte da sola al momento giusto."),
+ ('img', 'retouche_5.jpg', "Il pannello {N:Images} a sinistra. L'immagine precedente si vede in trasparenza dietro il disegno"),
+ ('ul', [
+  "Tocca una miniatura per disegnare quell'immagine. Quella che lasci viene **salvata da sola**.",
+  "**+**: aggiungere una copia dell'immagine, subito dopo. Cambia un po' il disegno e ricomincia.",
+  "**Tieni il dito** su una miniatura per spostarla.",
+  "**▶**: vedere l'animazione. I **due quadrati**: vedere l'immagine precedente in trasparenza, per posizionare bene la successiva.",
+  "**•••**: **{N:Copier}**, **{N:Coller}**, **{N:Image vide}**, **{N:Supprimer}**, la **{N:Vitesse}** e **{N:Poser dans la scène}**.",
+ ]),
+
+ ('h2', "9. Usare una tavolozza di colori", 'palette'),
+ ('p', "Una bella pixel art usa spesso **pochi colori**. Tocca l'**icona della tavolozza**, accanto al codice del colore."),
+ ('img', 'retouche_6.jpg', "La piccola finestra delle tavolozze"),
+ ('ul', [
+  "**{N:Fichier...}**: importare una tavolozza `.hex`, `.gpl`, `.pal` o `.txt`. Il sito [Lospec](https://lospec.com/palette-list) ne propone molte.",
+  "**{N:Depuis l'image}**: fare una tavolozza con i colori del disegno.",
+  "**{N:+ Ma couleur}** e **{N:Enlever}**: aggiungere il colore scelto, o toglierne uno.",
+  "**{N:Mettre l'image dans ces couleurs}**: ogni punto prende il colore più vicino della tavolozza. La freccia verso sinistra annulla.",
+ ]),
 
  ('h2', "Tre ritocchi frequenti", 'exemples'),
  ('ol', [

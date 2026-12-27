@@ -2,9 +2,9 @@
 TITRE = "Meretus gambar di YopD"
 MENU = "Retus"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan."
+DESCRIPTION = "Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan. Di sini kamu juga bisa menggambar pixel art, gambar demi gambar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 253. Tangkapan layar dalam bahasa Prancis."
+DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 273. Tangkapan layar dalam bahasa Prancis."
 PIED = "YopD · alat Retus"
 BLOCS = [
  ('h2', "Apa gunanya", 'but'),
@@ -19,7 +19,7 @@ BLOCS = [
   "**Dari {N:Assets}**: buka folder **{N:Images}**, sentuh sebuah gambar, lalu **{N:Modifier}**.",
   "**Dari menu {N:Outils}**: sentuh **{N:Retouche...}**. Kalau tidak ada objek gambar yang dipilih, gambar-gambar kecil akan muncul: sentuh gambar yang ingin kamu retus.",
  ]),
- ('p', "Untuk pindah ke gambar lain tanpa menutup alat ini, sentuh **{N:Image...}** di kanan atas."),
+ ('p', "Untuk pindah ke gambar lain tanpa menutup alat ini, sentuh **ikon folder** di kanan atas. **Lembar dengan tanda +** di sebelahnya memulai gambar baru."),
  ('att', "Yang diretus adalah gambar **milik proyekmu** (yang sudah kamu impor). Gambar yang sangat besar diperkecil menjadi 2048 piksel per sisi."),
 
  ('h2', "2. Bergeser dan memperbesar", 'zoom'),
@@ -39,11 +39,11 @@ BLOCS = [
   "**{N:Pipette}**: sentuh gambar untuk **mengambil warnanya**; alat sebelumnya kembali dengan sendirinya.",
   "**{N:Pot}**: sentuh satu area, area itu terisi warna.",
   "**{N:Fond}**: sentuh latar, latar itu menjadi **transparan**. Inilah alat untuk menghilangkan latar putih.",
-  "**{N:Sélection}**: geser jarimu untuk membuat bingkai, lalu **{N:Rogner}** (hanya menyimpan isi bingkai), **{N:Effacer}**, atau **{N:Remplir}**. **{N:Tout}** memilih seluruh gambar.",
+  "**{N:Sélection}**: geser jarimu untuk membuat bingkai, lalu **{N:Rogner}** (hanya menyimpan isi bingkai), **{N:Effacer}**, atau **{N:Remplir}**. **{N:Tout}** memilih seluruh gambar. **{N:Copier}** atau **{N:Couper}**, lalu **{N:Coller}**: geser potongannya ke tempat yang kamu mau, bahkan ke gambar lain, dan sentuh di sampingnya untuk meletakkannya.",
  ]),
  ('p', "Di bawah tombol-tombol atas, di kanan, halaman **{N:Outil}** hanya menampilkan pengaturan yang berguna untuk alat yang dipilih:"),
  ('ul', [
-  "**{N:Couleur}**: 16 warna siap pakai, atau kode seperti `#F5D94A`. Cara termudah untuk meretus: **{N:Pipette}**, yang mengambil warna tepat di samping cacatnya.",
+  "**{N:Couleur}**: sentuh tombolnya untuk membuka jendela warna, sentuh warna siap pakai, atau tulis kode seperti `#F5D94A`. Cara termudah untuk meretus: **{N:Pipette}**, yang mengambil warna tepat di samping cacatnya.",
   "**{N:Taille}**: dari 1 piksel (detail kecil) sampai 200 piksel (area besar). Tombol **−** dan **+** mengubah ukuran selangkah demi selangkah.",
   "**{N:Opacité}**: pada 100, goresan menutupi semuanya; lebih rendah, yang ada di bawahnya masih terlihat.",
   "**{N:Bord net}** / **{N:Bord doux}**: sentuh tombolnya untuk berganti. Tajam untuk pixel art, lembut untuk gambar yang halus.",
@@ -68,10 +68,43 @@ BLOCS = [
  ('h2', "6. Menyimpan atau membuat salinan", 'enregistrer'),
  ('ul', [
   "**{N:Enregistrer}** **mengganti** gambar itu. Semua objek di game-mu yang menampilkannya langsung berubah.",
-  "**{N:Copie}** menulis **gambar baru** di sampingnya (namanya berakhiran “salinan”) dan membiarkan yang lama tetap utuh. Praktis untuk membuat variasi: karakter yang sama dengan kaus lain.",
+  "**{N:Dupliquer}** menulis **gambar baru** di sampingnya (namanya berakhiran “salinan”) dan membiarkan yang lama tetap utuh. Praktis untuk membuat variasi: karakter yang sama dengan kaus lain.",
  ]),
  ('p', "Bintang kecil (*) di samping nama gambar berarti ada perubahan yang belum disimpan. Kalau kamu menutup saat itu, tanda silang minta disentuh sekali lagi."),
- ('att', "**{N:Enregistrer}** tidak bisa dibatalkan setelah alat ditutup. Kalau ragu, buat **{N:Copie}** dulu."),
+ ('att', "**{N:Enregistrer}** tidak bisa dibatalkan setelah alat ditutup. Kalau ragu, sentuh **{N:Dupliquer}** dulu."),
+
+ ('h2', "7. Menggambar pixel art", 'pixel'),
+ ('p', "Sentuh **{N:Outils}**, lalu **{N:Pixel art...}**. Ini alat yang sama, sudah disiapkan untuk menggambar **titik demi titik**. Pilih **{N:Nouveau dessin}** atau **{N:Nouvelle animation}** dengan sisi 16, 32, atau 64 piksel."),
+ ('img', 'retouche_4.jpg', "{N:Pixel art...}: memilih ukuran gambar, atau membuka gambar proyek"),
+ ('ul', [
+  "**{N:Pixel art}**: kuas persegi tanpa kabur. Menyala sendiri pada gambar kecil (sisi paling besar 64 piksel).",
+  "**{N:Grille}**: melihat setiap kotak gambar.",
+  "**{N:Miroir}**: yang kamu gambar juga muncul di sisi lain. **↔**: kiri dan kanan. **↕**: atas dan bawah. **+**: keduanya.",
+  "**{N:Pixels nets}**: di dalam game, gambar yang diperbesar tetap berupa kotak yang tajam, tidak menjadi buram. Sudah menyala untuk gambar baru.",
+ ]),
+ ('tip', "Mulailah dari yang kecil: 16 × 16 untuk koin atau hati, 32 × 32 untuk karakter."),
+ ('att', "Gambar baru hanya ada di proyekmu setelah **{N:Enregistrer}**. Kamu menemukannya di **{N:Assets}**, folder **{N:Images}**."),
+
+ ('h2', "8. Membuat animasi", 'animer'),
+ ('p', "Di kiri, panel **{N:Images}** menampilkan gambar-gambar animasi dari atas ke bawah. Kalau gambarnya hanya satu, sentuh tab di tepi untuk membukanya, lalu **+**, dan beri dua nama: karakter dan animasi. Animasi bernama “walk” atau “jump” diputar sendiri pada saat yang tepat."),
+ ('img', 'retouche_5.jpg', "Panel {N:Images} di kiri. Gambar sebelumnya tampak tembus pandang di belakang gambar"),
+ ('ul', [
+  "Sentuh gambar mini untuk menggambar gambar itu. Gambar yang kamu tinggalkan **tersimpan sendiri**.",
+  "**+**: menambah salinan gambar tepat sesudahnya. Ubah sedikit gambarnya, lalu ulangi.",
+  "**Tahan jarimu** pada gambar mini untuk memindahkannya.",
+  "**▶**: melihat animasi. **Dua kotak**: melihat gambar sebelumnya secara tembus pandang, supaya gambar berikutnya pas.",
+  "**•••**: **{N:Copier}**, **{N:Coller}**, **{N:Image vide}**, **{N:Supprimer}**, **{N:Vitesse}**, dan **{N:Poser dans la scène}**.",
+ ]),
+
+ ('h2', "9. Memakai palet warna", 'palette'),
+ ('p', "Pixel art yang bagus sering memakai **sedikit warna**. Sentuh **ikon palet** di samping kode warna."),
+ ('img', 'retouche_6.jpg', "Jendela kecil palet"),
+ ('ul', [
+  "**{N:Fichier...}**: mengimpor palet `.hex`, `.gpl`, `.pal`, atau `.txt`. Situs [Lospec](https://lospec.com/palette-list) punya banyak.",
+  "**{N:Depuis l'image}**: membuat palet dari warna-warna gambar.",
+  "**{N:+ Ma couleur}** dan **{N:Enlever}**: menambah warna yang dipilih, atau menghapus satu.",
+  "**{N:Mettre l'image dans ces couleurs}**: setiap piksel mengambil warna terdekat di palet. Panah ke kiri membatalkannya.",
+ ]),
 
  ('h2', "Tiga retus yang sering dilakukan", 'exemples'),
  ('ol', [

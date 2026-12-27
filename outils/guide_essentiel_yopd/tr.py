@@ -109,7 +109,7 @@ BLOCS = [
  ]),
  ('ul', [
   "**Bir resim koyduğunda** YopD, ekrana sığsın diye önce onu 1.5 metre uzunluğunda yapar. Sonra Ayarlar penceresinde **{N:Largeur, hauteur}** değerini değiştir.",
-  "**Çok küçük bir resim bulanıklaşır**, onu büyüttüğünde. Biraz fazla büyük çizmek daha iyidir.",
+  "**Çok küçük bir resim bulanıklaşır**, onu büyüttüğünde. Biraz fazla büyük çizmek daha iyidir. Piksel sanatı için **{N:Pixels nets}** ayarını aç: [Rötuş rehberine bak](guide:retouche).",
   "**Resimlerin boyutunu makul tut**: çok sayıda dev resim, oyuncunun telefonunun belleğini doldurur.",
  ]),
 

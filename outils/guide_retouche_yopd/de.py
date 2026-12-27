@@ -2,9 +2,9 @@
 TITRE = "Ein Bild in YopD retuschieren"
 MENU = "Retusche"
 SOUS_TITRE = "Anleitung · mit Bildschirmfotos"
-DESCRIPTION = "In YopD behebt das Werkzeug Retusche kleine Fehler in einem Bild, ohne die Engine zu verlassen: einen überflüssigen Strich wegradieren, einen Hintergrund durchsichtig machen, ein Detail übermalen, zuschneiden, spiegeln, aufhellen."
+DESCRIPTION = "In YopD behebt das Werkzeug Retusche kleine Fehler in einem Bild, ohne die Engine zu verlassen: einen überflüssigen Strich wegradieren, einen Hintergrund durchsichtig machen, ein Detail übermalen, zuschneiden, spiegeln, aufhellen. Du kannst darin auch Pixel-Art zeichnen, Bild für Bild."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 253. Die Bildschirmfotos sind auf Französisch."
+DEPUIS = "ℹ️ Für YopD ab Testversion 273. Die Bildschirmfotos sind auf Französisch."
 PIED = "YopD · das Werkzeug Retusche"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
@@ -19,7 +19,7 @@ BLOCS = [
   "**Aus den {N:Assets}**: Öffne den Ordner **{N:Images}**, tippe auf ein Bild und dann auf **{N:Modifier}**.",
   "**Aus dem Menü {N:Outils}**: Tippe auf **{N:Retouche...}**. Wenn kein Bildobjekt ausgewählt ist, erscheinen Vorschaubilder: Tippe auf das Bild, das du retuschieren willst.",
  ]),
- ('p', "Um zu einem anderen Bild zu wechseln, ohne das Werkzeug zu schließen, tippe oben rechts auf **{N:Image...}**."),
+ ('p', "Um zu einem anderen Bild zu wechseln, ohne das Werkzeug zu schließen, tippe oben rechts auf das **Ordner-Symbol**. Das **Blatt mit einem +** gleich daneben beginnt eine neue Zeichnung."),
  ('att', "Du retuschierst die Bilder **deines Projekts** (die du importiert hast). Ein sehr großes Bild wird auf 2048 Pixel Seitenlänge verkleinert."),
 
  ('h2', "2. Verschieben und zoomen", 'zoom'),
@@ -39,11 +39,11 @@ BLOCS = [
   "**{N:Pipette}**: Tippe auf das Bild, um **seine Farbe aufzunehmen**; das vorherige Werkzeug kommt von allein zurück.",
   "**{N:Pot}**: Tippe auf eine Fläche, sie füllt sich mit der Farbe.",
   "**{N:Fond}**: Tippe auf den Hintergrund, er wird **durchsichtig**. Das ist das richtige Werkzeug, um einen weißen Hintergrund zu entfernen.",
-  "**{N:Sélection}**: Ziehe mit dem Finger einen Rahmen auf, dann **{N:Rogner}** (nur den Rahmen behalten), **{N:Effacer}** oder **{N:Remplir}**. **{N:Tout}** nimmt das ganze Bild.",
+  "**{N:Sélection}**: Ziehe mit dem Finger einen Rahmen auf, dann **{N:Rogner}** (nur den Rahmen behalten), **{N:Effacer}** oder **{N:Remplir}**. **{N:Tout}** nimmt das ganze Bild. **{N:Copier}** oder **{N:Couper}**, dann **{N:Coller}**: Ziehe das Stück an die gewünschte Stelle, auch in ein anderes Bild, und tippe daneben, um es abzulegen.",
  ]),
  ('p', "Unter den oberen Schaltflächen, rechts, zeigt die Seite **{N:Outil}** nur die Einstellungen, die für das gewählte Werkzeug wichtig sind:"),
  ('ul', [
-  "**{N:Couleur}**: 16 fertige Farben oder ein Code wie `#F5D94A`. Am einfachsten für eine Retusche: die **{N:Pipette}**, sie nimmt die Farbe direkt neben dem Fehler auf.",
+  "**{N:Couleur}**: Tippe auf die Schaltfläche, um das Farbfenster zu öffnen, tippe auf eine fertige Farbe oder schreibe einen Code wie `#F5D94A`. Am einfachsten für eine Retusche: die **{N:Pipette}**, sie nimmt die Farbe direkt neben dem Fehler auf.",
   "**{N:Taille}**: von 1 Pixel (ein Detail) bis 200 Pixel (eine große Fläche). Die Schaltflächen **−** und **+** ändern die Größe Schritt für Schritt.",
   "**{N:Opacité}**: Bei 100 deckt der Strich alles ab; niedriger scheint durch, was darunter liegt.",
   "**{N:Bord net}** / **{N:Bord doux}**: Tippe auf die Schaltfläche, um zu wechseln. Scharf für Pixel-Art, weich für eine glatte Zeichnung.",
@@ -68,10 +68,43 @@ BLOCS = [
  ('h2', "6. Speichern oder eine Kopie machen", 'enregistrer'),
  ('ul', [
   "**{N:Enregistrer}** **ersetzt** das Bild. Alle Objekte in deinem Spiel, die es zeigen, ändern sich sofort.",
-  "**{N:Copie}** schreibt ein **neues Bild** daneben (sein Name endet auf „Kopie“) und lässt das alte unberührt. Praktisch für eine Variante: dieselbe Figur mit einem anderen T-Shirt.",
+  "**{N:Dupliquer}** schreibt ein **neues Bild** daneben (sein Name endet auf „Kopie“) und lässt das alte unberührt. Praktisch für eine Variante: dieselbe Figur mit einem anderen T-Shirt.",
  ]),
  ('p', "Ein kleines Sternchen (*) neben dem Bildnamen zeigt, dass es noch nicht gespeicherte Änderungen gibt. Wenn du in diesem Moment schließt, will das Kreuz ein zweites Mal angetippt werden."),
- ('att', "**{N:Enregistrer}** lässt sich nicht rückgängig machen, sobald das Werkzeug geschlossen ist. Mach im Zweifel zuerst eine **{N:Copie}**."),
+ ('att', "**{N:Enregistrer}** lässt sich nicht rückgängig machen, sobald das Werkzeug geschlossen ist. Tippe im Zweifel zuerst auf **{N:Dupliquer}**."),
+
+ ('h2', "7. Pixel-Art zeichnen", 'pixel'),
+ ('p', "Tippe auf **{N:Outils}**, dann auf **{N:Pixel art...}**. Es ist dasselbe Werkzeug, schon eingestellt zum Zeichnen **Punkt für Punkt**. Wähle **{N:Nouveau dessin}** oder **{N:Nouvelle animation}** mit 16, 32 oder 64 Pixeln Seitenlänge."),
+ ('img', 'retouche_4.jpg', "{N:Pixel art...}: die Größe der Zeichnung wählen oder ein Bild des Projekts öffnen"),
+ ('ul', [
+  "**{N:Pixel art}**: ein eckiger Pinsel ohne Unschärfe. Er schaltet sich bei einem kleinen Bild (höchstens 64 Pixel Seitenlänge) von allein ein.",
+  "**{N:Grille}**: jedes Kästchen der Zeichnung sehen.",
+  "**{N:Miroir}**: Was du zeichnest, entsteht auch auf der anderen Seite. **↔**: links und rechts. **↕**: oben und unten. **+**: beides.",
+  "**{N:Pixels nets}**: Im Spiel behält das vergrößerte Bild seine scharfen Quadrate, statt unscharf zu werden. Bei einer neuen Zeichnung ist das schon eingeschaltet.",
+ ]),
+ ('tip', "Fang klein an: 16 × 16 für eine Münze oder ein Herz, 32 × 32 für eine Figur."),
+ ('att', "Eine neue Zeichnung gibt es in deinem Projekt erst nach **{N:Enregistrer}**. Du findest sie in **{N:Assets}**, Ordner **{N:Images}**."),
+
+ ('h2', "8. Eine Animation machen", 'animer'),
+ ('p', "Links zeigt die Leiste **{N:Images}** die Bilder der Animation von oben nach unten. Bei einer einzelnen Zeichnung tippe auf die Lasche, um sie zu öffnen, dann auf **+**, und gib zwei Namen ein: die Figur und die Animation. Eine Animation namens „walk“ oder „jump“ wird im richtigen Moment von allein abgespielt."),
+ ('img', 'retouche_5.jpg', "Links die Leiste {N:Images}. Das vorherige Bild scheint hinter der Zeichnung durch"),
+ ('ul', [
+  "Tippe auf ein Vorschaubild, um dieses Bild zu zeichnen. Das Bild, das du verlässt, wird **von allein gespeichert**.",
+  "**+**: eine Kopie des Bildes direkt dahinter einfügen. Ändere die Zeichnung ein wenig und mach so weiter.",
+  "**Halte den Finger** auf ein Vorschaubild, um es zu verschieben.",
+  "**▶**: die Animation ansehen. Die **zwei Quadrate**: das vorherige Bild durchscheinen lassen, um das nächste gut zu platzieren.",
+  "**•••**: **{N:Copier}**, **{N:Coller}**, **{N:Image vide}**, **{N:Supprimer}**, das **{N:Vitesse}** und **{N:Poser dans la scène}**.",
+ ]),
+
+ ('h2', "9. Eine Farbpalette benutzen", 'palette'),
+ ('p', "Gute Pixel-Art kommt oft mit **wenigen Farben** aus. Tippe auf das **Paletten-Symbol** neben dem Farbcode."),
+ ('img', 'retouche_6.jpg', "Das kleine Palettenfenster"),
+ ('ul', [
+  "**{N:Fichier...}**: eine Palette als `.hex`, `.gpl`, `.pal` oder `.txt` importieren. Die Website [Lospec](https://lospec.com/palette-list) bietet viele an.",
+  "**{N:Depuis l'image}**: eine Palette aus den Farben der Zeichnung machen.",
+  "**{N:+ Ma couleur}** und **{N:Enlever}**: die gewählte Farbe hinzufügen oder eine herausnehmen.",
+  "**{N:Mettre l'image dans ces couleurs}**: Jeder Pixel bekommt die ähnlichste Farbe der Palette. Der Pfeil nach links macht es rückgängig.",
+ ]),
 
  ('h2', "Drei häufige Retuschen", 'exemples'),
  ('ol', [

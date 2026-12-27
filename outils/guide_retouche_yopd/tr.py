@@ -2,9 +2,9 @@
 TITRE = "YopD'de bir resme rötuş yapmak"
 MENU = "Rötuş"
 SOUS_TITRE = "Kılavuz · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak."
+DESCRIPTION = "YopD'de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak. Burada kare kare piksel sanatı da çizebilirsin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 253 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+DEPUIS = "ℹ️ YopD için, 273 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
 PIED = "YopD · Rötuş aracı"
 BLOCS = [
  ('h2', "Ne işe yarar?", 'but'),
@@ -19,7 +19,7 @@ BLOCS = [
   "**{N:Assets} bölümünden**: **{N:Images}** klasörünü aç, bir resme dokun, sonra **{N:Modifier}** düğmesine dokun.",
   "**{N:Outils} menüsünden**: **{N:Retouche...}** seçeneğine dokun. Hiçbir resim nesnesi seçili değilse küçük resimler görünür: rötuş yapmak istediğin resme dokun.",
  ]),
- ('p', "Aracı kapatmadan başka bir resme geçmek için sağ üstteki **{N:Image...}** düğmesine dokun."),
+ ('p', "Aracı kapatmadan başka bir resme geçmek için sağ üstteki **klasör simgesine** dokun. Hemen yanındaki **artı işaretli sayfa** yeni bir çizim başlatır."),
  ('att', "**Projendeki** resimlere (içe aktardıklarına) rötuş yaparsın. Çok büyük bir resim, kenar başına 2048 piksele küçültülür."),
 
  ('h2', "2. Gezin ve yakınlaştır", 'zoom'),
@@ -39,11 +39,11 @@ BLOCS = [
   "**{N:Pipette}**: **rengini almak** için resme dokun; önceki araç kendiliğinden geri gelir.",
   "**{N:Pot}**: bir alana dokun, o alan renkle dolar.",
   "**{N:Fond}**: arka plana dokun, **saydam** olur. Beyaz bir arka planı kaldırmak için gereken araç budur.",
-  "**{N:Sélection}**: parmağını sürükleyerek bir çerçeve çiz, sonra **{N:Rogner}** (yalnızca çerçeveyi tut), **{N:Effacer}** ya da **{N:Remplir}**. **{N:Tout}** resmin tamamını seçer.",
+  "**{N:Sélection}**: parmağını sürükleyerek bir çerçeve çiz, sonra **{N:Rogner}** (yalnızca çerçeveyi tut), **{N:Effacer}** ya da **{N:Remplir}**. **{N:Tout}** resmin tamamını seçer. **{N:Copier}** ya da **{N:Couper}**, sonra **{N:Coller}**: parçayı istediğin yere, hatta başka bir resme sürükle ve bırakmak için yanına dokun.",
  ]),
  ('p', "Üstteki düğmelerin altında, sağda, **{N:Outil}** sayfası yalnızca seçilen araç için gerekli ayarları gösterir:"),
  ('ul', [
-  "**{N:Couleur}**: 16 hazır renk ya da `#F5D94A` gibi bir kod. Rötuş için en kolayı **{N:Pipette}**: kusurun hemen yanındaki rengi alır.",
+  "**{N:Couleur}**: renk penceresini açmak için düğmeye dokun, hazır bir renge dokun ya da `#F5D94A` gibi bir kod yaz. Rötuş için en kolayı **{N:Pipette}**: kusurun hemen yanındaki rengi alır.",
   "**{N:Taille}**: 1 pikselden (bir ayrıntı) 200 piksele (büyük bir alan) kadar. **−** ve **+** düğmeleri boyutu adım adım değiştirir.",
   "**{N:Opacité}**: 100'de çizgi her şeyi örter; daha düşükte altındakini gösterir.",
   "**{N:Bord net}** / **{N:Bord doux}**: değiştirmek için düğmeye dokun. Piksel sanatı için keskin, pürüzsüz bir çizim için yumuşak.",
@@ -68,10 +68,43 @@ BLOCS = [
  ('h2', "6. Kaydet ya da bir kopya yap", 'enregistrer'),
  ('ul', [
   "**{N:Enregistrer}** resmi **değiştirir**. Oyununda bu resmi gösteren bütün nesneler hemen değişir.",
-  "**{N:Copie}** yanına **yeni bir resim** yazar (adı “kopya” ile biter) ve eskisine dokunmaz. Bir çeşitleme için kullanışlıdır: aynı karakter, başka bir tişörtle.",
+  "**{N:Dupliquer}** yanına **yeni bir resim** yazar (adı “kopya” ile biter) ve eskisine dokunmaz. Bir çeşitleme için kullanışlıdır: aynı karakter, başka bir tişörtle.",
  ]),
  ('p', "Resim adının yanındaki küçük yıldız (*) henüz kaydedilmemiş değişiklikler olduğunu gösterir. O anda kapatırsan çarpıya ikinci kez dokunman istenir."),
- ('att', "Araç kapandıktan sonra **{N:Enregistrer}** geri alınamaz. Emin değilsen önce bir **{N:Copie}** yap."),
+ ('att', "Araç kapandıktan sonra **{N:Enregistrer}** geri alınamaz. Emin değilsen önce **{N:Dupliquer}** düğmesine dokun."),
+
+ ('h2', "7. Piksel sanatı çizmek", 'pixel'),
+ ('p', "Önce **{N:Outils}**, sonra **{N:Pixel art...}** düğmesine dokun. Aynı araçtır, **nokta nokta** çizmek için hazır ayarlanmıştır. Kenarı 16, 32 ya da 64 piksel olan bir **{N:Nouveau dessin}** ya da **{N:Nouvelle animation}** seç."),
+ ('img', 'retouche_4.jpg', "{N:Pixel art...}: çizimin boyutunu seçmek ya da projeden bir resim açmak"),
+ ('ul', [
+  "**{N:Pixel art}**: bulanıklığı olmayan kare bir fırça. Küçük bir resimde (kenarı en çok 64 piksel) kendiliğinden açılır.",
+  "**{N:Grille}**: çizimin her karesini görmek.",
+  "**{N:Miroir}**: çizdiğin şey öbür tarafta da oluşur. **↔**: solda ve sağda. **↕**: üstte ve altta. **+**: ikisi birden.",
+  "**{N:Pixels nets}**: oyunda büyütülen resim bulanıklaşmaz, kareleri keskin kalır. Yeni bir çizimde zaten açıktır.",
+ ]),
+ ('tip', "Küçük başla: madeni para ya da kalp için 16 × 16, karakter için 32 × 32."),
+ ('att', "Yeni bir çizim ancak **{N:Enregistrer}** düğmesinden sonra projende yer alır. Onu **{N:Assets}** içinde, **{N:Images}** klasöründe bulursun."),
+
+ ('h2', "8. Animasyon yapmak", 'animer'),
+ ('p', "Solda **{N:Images}** paneli animasyonun karelerini yukarıdan aşağıya gösterir. Tek bir çizimin varsa açmak için kenardaki dile, sonra **+** düğmesine dokun ve iki ad ver: karakter ve animasyon. Adı “walk” ya da “jump” olan bir animasyon doğru anda kendiliğinden oynar."),
+ ('img', 'retouche_5.jpg', "Solda {N:Images} paneli. Önceki kare çizimin arkasında saydam görünür"),
+ ('ul', [
+  "O kareyi çizmek için küçük resme dokun. Bıraktığın kare **kendiliğinden kaydedilir**.",
+  "**+**: karenin bir kopyasını hemen arkasına ekler. Çizimi biraz değiştir ve tekrarla.",
+  "Taşımak için küçük resmin üstünde **parmağını basılı tut**.",
+  "**▶**: animasyonu izlemek. **İki kare**: sonrakini iyi yerleştirmek için önceki kareyi saydam görmek.",
+  "**•••**: **{N:Copier}**, **{N:Coller}**, **{N:Image vide}**, **{N:Supprimer}**, **{N:Vitesse}** ve **{N:Poser dans la scène}**.",
+ ]),
+
+ ('h2', "9. Renk paleti kullanmak", 'palette'),
+ ('p', "Güzel bir piksel sanatı çoğu zaman **az renk** kullanır. Renk kodunun yanındaki **palet simgesine** dokun."),
+ ('img', 'retouche_6.jpg', "Küçük palet penceresi"),
+ ('ul', [
+  "**{N:Fichier...}**: `.hex`, `.gpl`, `.pal` ya da `.txt` palet içe aktarmak. [Lospec](https://lospec.com/palette-list) sitesinde çok sayıda var.",
+  "**{N:Depuis l'image}**: çizimin renklerinden bir palet yapmak.",
+  "**{N:+ Ma couleur}** ve **{N:Enlever}**: seçilen rengi eklemek ya da birini çıkarmak.",
+  "**{N:Mettre l'image dans ces couleurs}**: her piksel paletteki en yakın rengi alır. Sol ok bunu geri alır.",
+ ]),
 
  ('h2', "Sık yapılan üç rötuş", 'exemples'),
  ('ol', [

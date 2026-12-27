@@ -109,7 +109,7 @@ BLOCS = [
  ]),
  ('ul', [
   "**Quand tu poses une image**, YopD lui donne d'abord 1.5 mètre de long, pour qu'elle tienne à l'écran. Change ensuite **{N:Largeur, hauteur}** dans l'Inspecteur.",
-  "**Une image trop petite devient floue** quand on l'agrandit. Dessine plutôt un peu trop grand.",
+  "**Une image trop petite devient floue** quand on l'agrandit. Dessine plutôt un peu trop grand. Pour du pixel art, allume **{N:Pixels nets}** : [voir l'aide Retouche](guide:retouche).",
   "**Garde des images raisonnables** : beaucoup de très grandes images remplissent la mémoire du téléphone du joueur.",
  ]),
 

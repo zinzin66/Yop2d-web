@@ -4,13 +4,6 @@ Liste à relire facilement. Le détail technique est dans le `CLAUDE.md` du mote
 Mise à jour : 26/12/2026.
 
 ## Encore ouvert
-- **YopD : mode « Pixel art » dans l'outil Retouche** (26/12/2026, demande d'un utilisateur : un outil pixel art, ou un lien vers un outil existant). **Idée notée, rien de décidé ni commencé.** Avis de Claude : pas de lien automatique (on importe déjà un PNG fait dans Pixel Studio, Piskel ou Aseprite), plutôt agrandir Retouche, qui a déjà le pinceau d'un point, « Bord net », la gomme, le pot, la pipette et le zoom. Estimation : chantier moyen (faite d'après l'aide du site, le code de YopD n'a pas été lu).
-  1) **À vérifier en premier** : une petite image agrandie reste-t-elle nette dans le jeu ? L'aide dit qu'elle devient floue ; il faudrait un réglage « Pixels nets » ;
-  2) nouvelle image vide (16, 32 ou 64) ;
-  3) grille visible quand on zoome ;
-  4) miroir pendant qu'on dessine ;
-  5) plus tard, si des utilisateurs le demandent : plusieurs images à la suite, avec celle d'avant en transparence (lien avec l'outil Animation).
-  À la fin : nouveaux boutons et aide « Retouche » dans les 13 langues.
 - **Abandon d'Android 7 (décision du 05/11/2026)** : trop lent pour un moteur avec des effets, aucun testeur ne l'a. Côté moteur : `minSdk` 26 dans le même build que PostHog (consignes dans `Doc/STATISTIQUES_POSTHOG.md`, dépôt privé). Les joueurs sur Android 7 gardent leur version actuelle, sans nouvelles mises à jour. **Côté site, À FAIRE LE JOUR DE LA PUBLICATION** (pas avant, car la version Play actuelle accepte encore Android 7) : remplacer « Android 7+ » par « Android 8+ » dans l'accueil (`outils/accueil/<langue>.json`, 9 langues, et `generer_accueil.py`), les FAQ, `llms.txt` (relancer `generer_accueil.py`), la page testeurs, `CLAUDE.md` (« Faits à respecter ») ; et, à la main par l'utilisateur : fiche Google Play et page itch.io. Publier la mise à jour avec un **déploiement progressif** (20 à 50 % des joueurs puis 100 %) et regarder *Android vitals* de la console.
 - **Plateaux hexagonaux ou en isométrique** avec un ancrage « pieds » (un objet qui dépasse de sa case) : idée Discord récente.
 - **Gyroscope** : contrôler un personnage en inclinant l'appareil : idée Discord récente.
@@ -56,6 +49,7 @@ Déjà fait :
 - fenêtres coupées par les boutons d'Android : réglé (« Ya se arregló el problema »).
 
 ## Autres demandes, déjà réalisées
+- **YopD : mode « Pixel art » dans l'outil Retouche** (demande du 26/12/2026) : FAIT, essais 267 à 273, en ligne dans l'aide « Retouche » : dessin neuf 16 / 32 / 64, grille, miroir, pixels nets, panneau « Images » pour animer (image d'avant en transparence), palettes à importer, Outils → « Pixel art... ». Idées notées, rien de décidé : ligne / rectangle / rond, remplacer une couleur, calques.
 - **Miroir de l'image du héros** (05/11/2026, utilisateur Discord : le garçon du pack « cartoon » marchait à l'envers) : réglage « Son image regarde : à gauche / à droite » dans ⚙ Comportement (Plateforme et Vue de dessus), ajouté dans le moteur (`Doc/MIROIR_IMAGE_HEROS.md`, dépôt privé), **pas encore publié** (build de test à faire, puis prochaine mise à jour). Les packs ne sont pas modifiés. À la sortie : phrase dans le guide « comportements » (9 langues) et, peut-être, une ligne dans la FAQ. Idée pour plus tard : un indice « regarde à gauche » dans le pack pour régler le champ tout seul.
 - Russe : langue des jeux exportés et retour à l'écran titre.
 - Personnaliser les boutons « Nouvelle partie ».

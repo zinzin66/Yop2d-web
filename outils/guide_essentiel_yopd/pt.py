@@ -109,7 +109,7 @@ BLOCS = [
  ]),
  ('ul', [
   "**Quando você coloca uma imagem**, o YopD dá a ela primeiro 1.5 metro de comprimento, para caber na tela. Depois mude **{N:Largeur, hauteur}** no Inspetor.",
-  "**Uma imagem pequena demais fica borrada** quando você aumenta. É melhor desenhar um pouco maior.",
+  "**Uma imagem pequena demais fica borrada** quando você aumenta. É melhor desenhar um pouco maior. Para pixel art, ligue **{N:Pixels nets}**: [ver o guia Retoque](guide:retouche).",
   "**Use imagens de tamanho razoável**: muitas imagens enormes enchem a memória do celular do jogador.",
  ]),
 

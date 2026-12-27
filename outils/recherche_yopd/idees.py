@@ -136,6 +136,10 @@ I('retoucher_image', 'objets', '🖌️', {
     'fr': ("Retoucher une image, enlever un fond blanc", "retoucher retouche corriger image dessin défaut gommer gomme effacer fond blanc transparent transparence pinceau peindre rogner couper recadrer découper détourer miroir tourner clarté couleur outil"),
     'en': ("Retouch an image, remove a white background", "retouch fix edit image picture drawing flaw erase eraser white background transparent transparency brush paint crop cut trim cutout flip rotate brightness colour color tool")},
   outils=['Retouche...'], guides=['retouche'])
+I('pixel_art', 'objets', '👾', {
+    'fr': ("Dessiner et animer en pixel art", "pixel pixels art pixelart dessin dessiner point carré sprite animation animer image par image grille palette couleurs lospec 8 bits 16 32 64 rétro miroir pelure transparence flou net"),
+    'en': ("Draw and animate pixel art", "pixel pixels art pixelart draw drawing dot square sprite animation animate frame by frame grid palette colours colors lospec 8 bit 16 32 64 retro mirror onion skin blurry sharp")},
+  outils=['Pixel art...', 'Retouche...'], guides=['retouche#pixel', 'retouche#animer', 'retouche#palette'])
 I('prefab', 'objets', '📚', {
     'fr': ("Réutiliser le même objet partout (prefab)", "prefab prefabs bloc groupe grouper regrouper modèle réutiliser copier copie dupliquer plusieurs ensemble suivre nom vie dessus tête personnage scène dans une scène"),
     'en': ("Reuse the same object everywhere (prefab)", "prefab prefabs block group grouping template reuse copy duplicate several together follow name life above head character scene inside a scene")},

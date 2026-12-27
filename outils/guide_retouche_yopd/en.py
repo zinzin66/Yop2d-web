@@ -2,9 +2,9 @@
 TITRE = "Retouching an image in YopD"
 MENU = "Retouch"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "In YopD, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten."
+DESCRIPTION = "In YopD, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten. You can also draw pixel art in it, frame by frame."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 253. The screenshots are in French."
+DEPUIS = "ℹ️ For YopD, from test build 273. The screenshots are in French."
 PIED = "YopD · the Retouch tool"
 BLOCS = [
  ('h2', "What it is for", 'but'),
@@ -19,7 +19,7 @@ BLOCS = [
   "**From the {N:Assets}**: open the **{N:Images}** folder, tap an image, then **{N:Modifier}**.",
   "**From the {N:Outils} menu**: tap **{N:Retouche...}**. If no image object is selected, thumbnails appear: tap the image you want to retouch.",
  ]),
- ('p', "To switch to another image without closing the tool, tap **{N:Image...}** at the top right."),
+ ('p', "To switch to another image without closing the tool, tap the **folder icon** at the top right. The **sheet with a +**, right next to it, starts a new drawing."),
  ('att', "You retouch the images **of your project** (the ones you imported). A very large image is brought down to 2048 pixels per side."),
 
  ('h2', "2. Move around and zoom", 'zoom'),
@@ -39,11 +39,11 @@ BLOCS = [
   "**{N:Pipette}**: tap the image to **pick its colour**; the previous tool comes back by itself.",
   "**{N:Pot}**: tap an area, it fills with the colour.",
   "**{N:Fond}**: tap the background, it becomes **transparent**. This is the tool for removing a white background.",
-  "**{N:Sélection}**: drag your finger to draw a frame, then **{N:Rogner}** (keep only the frame), **{N:Effacer}** or **{N:Remplir}**. **{N:Tout}** takes the whole image.",
+  "**{N:Sélection}**: drag your finger to draw a frame, then **{N:Rogner}** (keep only the frame), **{N:Effacer}** or **{N:Remplir}**. **{N:Tout}** takes the whole image. **{N:Copier}** or **{N:Couper}**, then **{N:Coller}**: drag the piece where you want it, even into another image, and tap beside it to drop it.",
  ]),
  ('p', "Under the top buttons, on the right, the **{N:Outil}** page only shows the settings that matter for the chosen tool:"),
  ('ul', [
-  "**{N:Couleur}**: 16 ready-made colours, or a code such as `#F5D94A`. The easiest for a touch-up: the **{N:Pipette}**, which picks the colour right next to the flaw.",
+  "**{N:Couleur}**: tap the button to open the colour window, tap a ready-made colour, or type a code such as `#F5D94A`. The easiest for a touch-up: the **{N:Pipette}**, which picks the colour right next to the flaw.",
   "**{N:Taille}**: from 1 pixel (a detail) to 200 pixels (a large area). The **−** and **+** buttons change the size step by step.",
   "**{N:Opacité}**: at 100, the stroke covers everything; lower, it lets what is underneath show through.",
   "**{N:Bord net}** / **{N:Bord doux}**: tap the button to switch. Hard for pixel art, soft for a smooth drawing.",
@@ -68,10 +68,43 @@ BLOCS = [
  ('h2', "6. Save or make a copy", 'enregistrer'),
  ('ul', [
   "**{N:Enregistrer}** **replaces** the image. Every object in your game that shows it changes at once.",
-  "**{N:Copie}** writes a **new image** next to it (its name ends with “copy”) and leaves the old one untouched. Handy for a variant: the same character with another T-shirt.",
+  "**{N:Dupliquer}** writes a **new image** next to it (its name ends with “copy”) and leaves the old one untouched. Handy for a variant: the same character with another T-shirt.",
  ]),
  ('p', "A small star (*) next to the image name means there are changes not saved yet. If you close at that moment, the cross asks to be tapped a second time."),
- ('att', "**{N:Enregistrer}** cannot be undone once the tool is closed. If in doubt, make a **{N:Copie}** first."),
+ ('att', "**{N:Enregistrer}** cannot be undone once the tool is closed. If in doubt, tap **{N:Dupliquer}** first."),
+
+ ('h2', "7. Draw pixel art", 'pixel'),
+ ('p', "Tap **{N:Outils}**, then **{N:Pixel art...}**. It is the same tool, already set up for drawing **dot by dot**. Choose a **{N:Nouveau dessin}** or a **{N:Nouvelle animation}** of 16, 32 or 64 pixels per side."),
+ ('img', 'retouche_4.jpg', "{N:Pixel art...}: choose the size of the drawing, or open an image of the project"),
+ ('ul', [
+  "**{N:Pixel art}**: a square brush, with no blur. It turns on by itself for a small image (64 pixels per side at most).",
+  "**{N:Grille}**: see every square of the drawing.",
+  "**{N:Miroir}**: what you draw is also drawn on the other side. **↔**: left and right. **↕**: top and bottom. **+**: both.",
+  "**{N:Pixels nets}**: in the game, the enlarged image keeps its crisp squares instead of turning blurry. It is already on for a new drawing.",
+ ]),
+ ('tip', "Start small: 16 × 16 for a coin or a heart, 32 × 32 for a character."),
+ ('att', "A new drawing only exists in your project after **{N:Enregistrer}**. You will find it in **{N:Assets}**, folder **{N:Images}**."),
+
+ ('h2', "8. Make an animation", 'animer'),
+ ('p', "On the left, the **{N:Images}** panel shows the frames of the animation, from top to bottom. With a single drawing, tap the side tab to open it, then **+**, and give two names: the character and the animation. An animation named “walk” or “jump” plays by itself at the right moment."),
+ ('img', 'retouche_5.jpg', "The {N:Images} panel on the left. The previous frame shows through behind the drawing"),
+ ('ul', [
+  "Tap a thumbnail to draw that frame. The one you leave is **saved by itself**.",
+  "**+**: add a copy of the frame, right after it. Change the drawing a little, then do it again.",
+  "**Hold your finger** on a thumbnail to move it.",
+  "**▶**: watch the animation. The **two squares**: see the previous frame through the drawing, to place the next one well.",
+  "**•••**: **{N:Copier}**, **{N:Coller}**, **{N:Image vide}**, **{N:Supprimer}**, the **{N:Vitesse}**, and **{N:Poser dans la scène}**.",
+ ]),
+
+ ('h2', "9. Use a colour palette", 'palette'),
+ ('p', "Good pixel art often uses **few colours**. Tap the **palette icon**, next to the colour code."),
+ ('img', 'retouche_6.jpg', "The small palette window"),
+ ('ul', [
+  "**{N:Fichier...}**: import a `.hex`, `.gpl`, `.pal` or `.txt` palette. The [Lospec](https://lospec.com/palette-list) site offers many of them.",
+  "**{N:Depuis l'image}**: make a palette from the colours of the drawing.",
+  "**{N:+ Ma couleur}** and **{N:Enlever}**: add the chosen colour, or take one out.",
+  "**{N:Mettre l'image dans ces couleurs}**: every pixel takes the closest colour in the palette. The left arrow undoes it.",
+ ]),
 
  ('h2', "Three common touch-ups", 'exemples'),
  ('ol', [

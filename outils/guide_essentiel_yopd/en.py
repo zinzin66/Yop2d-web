@@ -109,7 +109,7 @@ BLOCS = [
  ]),
  ('ul', [
   "**When you place an image**, YopD first makes it 1.5 metres long, so that it fits on the screen. Then change **{N:Largeur, hauteur}** in the Inspector.",
-  "**An image that is too small becomes blurry** when you enlarge it. It is better to draw a little too big.",
+  "**An image that is too small becomes blurry** when you enlarge it. It is better to draw a little too big. For pixel art, turn on **{N:Pixels nets}**: [see the Retouch guide](guide:retouche).",
   "**Keep images reasonable**: many very large images fill up the memory of the player's phone.",
  ]),
 

@@ -109,7 +109,7 @@ BLOCS = [
  ]),
  ('ul', [
   "**Saat kamu menaruh gambar**, YopD mula-mula memberinya panjang 1.5 meter, supaya muat di layar. Setelah itu, ubah **{N:Largeur, hauteur}** di jendela Pengaturan.",
-  "**Gambar yang terlalu kecil menjadi buram** saat diperbesar. Lebih baik menggambar sedikit terlalu besar.",
+  "**Gambar yang terlalu kecil menjadi buram** saat diperbesar. Lebih baik menggambar sedikit terlalu besar. Untuk pixel art, nyalakan **{N:Pixels nets}**: [lihat panduan Retus](guide:retouche).",
   "**Pakai gambar dengan ukuran wajar**: banyak gambar yang sangat besar memenuhi memori ponsel pemain.",
  ]),
 
