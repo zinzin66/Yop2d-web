@@ -30,6 +30,7 @@ BLOCS = [
   "**{N:Importer un projet (zip)...}**: proyek yang diterima ditambahkan ke proyekmu. Proyek yang terbuka tidak berubah.",
  ]),
  ('tip', "Buat salinan sesekali, dan simpan di luar tabletmu."),
+ ('tip', "**Menyimpan proyek di internet**: saat mengekspor, pilih **Google Drive** atau **Dropbox** di jendela yang menanyakan tempat menyimpan file (aplikasinya harus terpasang). Kalau tabletmu rusak, proyekmu tetap ada."),
 
  ('h2', "Menerbitkan game", 'publier'),
  ('p', "Jendela **{N:Publier le jeu (APK, page web)...}** membuat game jadi: pemain tidak memerlukan YopD."),

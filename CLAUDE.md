@@ -329,7 +329,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   Sitemap : 13 pages. 61e projet en ligne : `essai_anim3d` (essai_anim3d-3.zip, essai_min 267 : toucher le coffre l'ouvre, le robot salue, le chevalier n'a aucune animation et reçoit « Cheer » du squelette : l'exemple de la section « Prêter », que l'utilisateur ne comprenait pas ; aucun texte dans le jeu ; `outils_essai/essai_anim3d/` du dépôt yopd).
 27/12/2026 : accueil YopD, bloc « 🔁 Commencez sur PC, continuez sur tablette ou téléphone » (demande de l'utilisateur ; ancre `#continuer`, 13 langues, CONTINUER de accueil_yopd.py ; hors fr / en PAS RELUS), lien vers
   l'aide « pc » section « passer », une ligne dans STATUT de llms_yopd.py. Ne PAS écrire « synchronisation » : c'est un zip, une copie. IDÉE EN DISCUSSION (rien de décidé) : projets enregistrés sur internet ; avis donné :
-  l'espace Google Drive de l'utilisateur, pas un serveur à nous.
+  l'espace Google Drive de l'utilisateur, pas un serveur à nous. ESSAYÉ PAR L'UTILISATEUR le 27/12 : exporter le zip dans Google Drive ou Dropbox marche ; conseil ajouté (13 langues, hors fr / en PAS RELU) dans les
+  aides « pc » (section « passer ») et « projet » (section « partager »), mots proches « google drive, dropbox » dans « Je veux faire… ».
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).

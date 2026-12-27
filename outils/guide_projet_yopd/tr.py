@@ -30,6 +30,7 @@ BLOCS = [
   "**{N:Importer un projet (zip)...}**: aldığın proje kendi projelerine eklenir. Açık olan değişmez.",
  ]),
  ('tip', "Arada bir kopya al ve onu tabletinden başka bir yerde sakla."),
+ ('tip', "**Projelerini internette sakla**: dışa aktarırken, dosyanın nereye kaydedileceğini soran pencerede **Google Drive** veya **Dropbox** seç (uygulama yüklü olmalı). Tabletin bozulsa bile projen orada durur."),
 
  ('h2', "Oyunu yayımlamak", 'publier'),
  ('p', "**{N:Publier le jeu (APK, page web)...}** penceresi bitmiş oyunu hazırlar: oyuncunun YopD'ye ihtiyacı yoktur."),

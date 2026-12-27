@@ -30,6 +30,7 @@ BLOCS = [
   "**{N:Importer un projet (zip)...}**: das erhaltene Projekt kommt zu deinen Projekten dazu. Das geöffnete ändert sich nicht.",
  ]),
  ('tip', "Mach ab und zu eine Kopie und bewahre sie nicht nur auf deinem Tablet auf."),
+ ('tip', "**Projekte im Internet aufbewahren**: Wähle beim Exportieren **Google Drive** oder **Dropbox** in dem Fenster, das nach dem Speicherort fragt (die App muss installiert sein). Geht dein Tablet kaputt, ist dein Projekt noch da."),
 
  ('h2', "Das Spiel veröffentlichen", 'publier'),
  ('p', "Das Fenster **{N:Publier le jeu (APK, page web)...}** erstellt das fertige Spiel: Der Spieler braucht YopD nicht."),

@@ -37,6 +37,7 @@ BLOCS = [
   "Bilgisayarda: açılış ekranında **{N:Importer (zip)...}** seçeneğini seç.",
  ]),
  ('tip', "Bilgisayardan tablete de aynı şekilde olur. İçe aktarılan proje bir kopyadır: aynı anda tek cihazda çalış."),
+ ('tip', "**Kablosuz, internet üzerinden**: dışa aktarırken, dosyanın nereye kaydedileceğini soran pencerede **Google Drive** veya **Dropbox** seç (uygulama yüklü olmalı). Bilgisayarda zip dosyasını onların sitesinden indir, sonra içe aktar."),
 
  ('h2', "Oyunu bilgisayardan yayımlamak", 'publier'),
  ('p', "**{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}** yolunu aç. Bilgisayarda bir Windows oyunu (.exe) ya da bir web oyunu yapabilirsin:"),
