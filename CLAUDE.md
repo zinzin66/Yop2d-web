@@ -340,6 +340,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
 27/12/2026 : aide « Construire avec la grille (3D) » (`grille`, `outils/guide_grille_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES) pour la grille aimantée de YopD (essais 274 à 276) : allumer, placer,
   pinceau / rectangle / gomme, `#solide` (pièces déjà solides, bouton « Appliquer aux pareils »). 4 images `grille_1..4.jpg` DU ROBOT de YopD (cas `grille_3d` et `grille_pinceau`), en français. Astuce « Appliquer aux pareils » dans l'aide
   « comportement », idée `grille-3d` dans « Je veux faire… », sitemap, 63e projet en ligne `essai_grille3d` (essai_grille3d-1.zip, essai_min 274, aucun texte dans le jeu ; `outils_essai/grille3d/` du dépôt yopd).
+27/12/2026 : aide « Régler les lumières » (`lumieres`, `outils/guide_lumieres_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES ; question d'un testeur : l'intensité d'une lampe par les nœuds) : 2D
+  (Obscurité + Lumière), 3D (Lampe, Torche, Projecteur : la COULEUR donne aussi la force, « Changer la couleur » pendant le jeu). Images prises et essayées par le robot de YopD : `photos.py` du même dossier
+  (`jeu`, `noeuds` = 3 images par langue dans `yopd/guides/img/lumieres/<langue>/`). Idée `force-lampe` dans « Je veux faire… », sitemap. À CHANGER quand YopD aura le nœud « Intensité de la lampe » (A43 d'URGENCES.md du dépôt yopd).
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).
