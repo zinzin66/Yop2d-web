@@ -4,12 +4,12 @@ MENU = "Rötuş"
 SOUS_TITRE = "Kılavuz · ekran görüntüleriyle"
 DESCRIPTION = "YopD'de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak. Burada kare kare piksel sanatı da çizebilirsin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 273 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+DEPUIS = "ℹ️ YopD için, 277 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
 PIED = "YopD · Rötuş aracı"
 BLOCS = [
  ('h2', "Ne işe yarar?", 'but'),
  ('p', "İçe aktarılan bir resimde çoğu zaman **küçük bir kusur** olur: fazla bir çizgi, dekoru kapatan beyaz bir arka plan, karakterin çevresinde boşluk, fazla koyu renkler. **{N:Retouche}** aracı bunu **YopD'nin içinde**, parmağınla düzeltir; çizim programı gerekmez."),
- ('img', 'retouche_1.jpg', "{N:Retouche} aracı: solda resim, üzerinde 7 araçlı çubuk, sağda ayarlar"),
+ ('img', 'retouche_1.jpg', "{N:Retouche} aracı: solda resim, üzerinde 8 araçlı çubuk, sağda ayarlar"),
  ('tip', "Resmin arkasındaki gri damalı desen resme ait değildir: **saydam** olan yerleri gösterir. Oyunda o yerlerde dekor görünür."),
 
  ('h2', "1. Bir resim aç", 'ouvrir'),
@@ -31,16 +31,18 @@ BLOCS = [
  ('img', 'retouche_3.jpg', "Çok yakından resmin her pikseli görünür: bir kenarı temizlemek için ideal"),
  ('tip', "Araç çubuğu seni rahatsız mı ediyor? Soldaki **üç çizgili tutamağından** tut ve başka bir yere bırak."),
 
- ('h2', "3. Yedi araç", 'outils'),
+ ('h2', "3. Sekiz araç", 'outils'),
  ('ul', [
   "**{N:Main}**: resmi kaydırır.",
   "**{N:Pinceau}**: seçilen renkle boyar.",
   "**{N:Gomme}**: siler. Silinen yer saydam olur.",
+  "**{N:Formes}**: bir **çizgi**, **dikdörtgen** ya da **daire** çizer. Pencerenin üstünden şekli seç, parmağınla çek, sonra bırak. **{N:Contour}**: yalnızca kenar. **{N:Plein}**: içi tamamen dolu.",
   "**{N:Pipette}**: **rengini almak** için resme dokun; önceki araç kendiliğinden geri gelir.",
   "**{N:Pot}**: bir alana dokun, o alan renkle dolar.",
   "**{N:Fond}**: arka plana dokun, **saydam** olur. Beyaz bir arka planı kaldırmak için gereken araç budur.",
   "**{N:Sélection}**: parmağını sürükleyerek bir çerçeve çiz, sonra **{N:Rogner}** (yalnızca çerçeveyi tut), **{N:Effacer}** ya da **{N:Remplir}**. **{N:Tout}** resmin tamamını seçer. **{N:Copier}** ya da **{N:Couper}**, sonra **{N:Coller}**: parçayı istediğin yere, hatta başka bir resme sürükle ve bırakmak için yanına dokun.",
  ]),
+ ('img', 'retouche_7.jpg', "{N:Formes} aracı: çekerken şekil görünür, boyutu sağda yazar (burada 12 × 12)"),
  ('p', "Üstteki düğmelerin altında, sağda, **{N:Outil}** sayfası yalnızca seçilen araç için gerekli ayarları gösterir:"),
  ('ul', [
   "**{N:Couleur}**: renk penceresini açmak için düğmeye dokun, hazır bir renge dokun ya da `#F5D94A` gibi bir kod yaz. Rötuş için en kolayı **{N:Pipette}**: kusurun hemen yanındaki rengi alır.",
@@ -60,6 +62,15 @@ BLOCS = [
   "**{N:Rogner le vide}**: çevredeki saydam boşluğu kaldırır. Böylece nesne çizimin gerçek boyutunu alır, temasları daha doğru olur.",
   "**{N:Clarté}**, **{N:Contraste}**, **{N:Saturation}**: bir kaydırıcıyı sürükle, sonuç hemen görünür. **{N:Valider}** sonucu tutar, **{N:Remettre}** eski hâline döndürür.",
  ]),
+
+ ('p', "Yeniden boyamadan **bir rengi her yerde değiştirmek** için **{N:Remplacer une couleur...}** düğmesine dokun:"),
+ ('img', 'retouche_8.jpg', "Kalbin kırmızısı beyaz olmak üzere: tek bir resimde ya da bütün animasyonda"),
+ ('ol', [
+  "**{N:Cette couleur}**: çizimde değiştirmek istediğin renge dokun.",
+  "**{N:devient}**: bir renk kutusuna ya da çizimdeki başka bir renge dokun. Renk penceresini açmak için kutuya bir daha dokun.",
+  "**{N:Cette image}** açık olan çizimi değiştirir. Animasyonda, yanındaki düğme **bütün resimleri** bir seferde değiştirir ve hemen kaydeder.",
+ ]),
+ ('tip', "Sonucu beğenmedin mi? Sola bakan oka bir kez dokunman yeter: bütün bir animasyonda bile her şey geri gelir."),
 
  ('h2', "5. Korkmadan hata yap", 'annuler'),
  ('p', "**Sol ok** son işlemi geri alır, **sağ ok** onu yeniden yapar. En çok 30 işlem geriye gidebilirsin."),

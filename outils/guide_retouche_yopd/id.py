@@ -4,12 +4,12 @@ MENU = "Retus"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
 DESCRIPTION = "Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan. Di sini kamu juga bisa menggambar pixel art, gambar demi gambar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 273. Tangkapan layar dalam bahasa Prancis."
+DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 277. Tangkapan layar dalam bahasa Prancis."
 PIED = "YopD · alat Retus"
 BLOCS = [
  ('h2', "Apa gunanya", 'but'),
  ('p', "Gambar yang diimpor sering punya **cacat kecil**: garis yang berlebih, latar putih yang menutupi dekor, ruang kosong di sekitar karakter, warna yang terlalu gelap. Alat **{N:Retouche}** memperbaikinya **di dalam YopD**, dengan jari, tanpa aplikasi menggambar."),
- ('img', 'retouche_1.jpg', "Alat {N:Retouche}: gambar di kiri, bilah 7 alat di atasnya, pengaturan di kanan"),
+ ('img', 'retouche_1.jpg', "Alat {N:Retouche}: gambar di kiri, bilah 8 alat di atasnya, pengaturan di kanan"),
  ('tip', "Kotak-kotak abu-abu di belakang gambar bukan bagian dari gambar: itu menunjukkan bagian yang **transparan**. Di dalam game, dekor akan terlihat di bagian itu."),
 
  ('h2', "1. Membuka gambar", 'ouvrir'),
@@ -31,16 +31,18 @@ BLOCS = [
  ('img', 'retouche_3.jpg', "Dari sangat dekat, setiap piksel gambar terlihat: pas untuk membersihkan tepi"),
  ('tip', "Bilah alat mengganggumu? Pegang **pegangan tiga garisnya**, di kiri, lalu taruh di tempat lain."),
 
- ('h2', "3. Tujuh alat", 'outils'),
+ ('h2', "3. Delapan alat", 'outils'),
  ('ul', [
   "**{N:Main}**: menggeser gambar.",
   "**{N:Pinceau}**: mengecat dengan warna yang dipilih.",
   "**{N:Gomme}**: menghapus. Bagian yang dihapus menjadi transparan.",
+  "**{N:Formes}**: menggambar **garis**, **persegi panjang**, atau **lingkaran**. Pilih bentuknya di bagian atas jendela, tarik dengan jari, lalu lepas. **{N:Contour}**: hanya tepinya. **{N:Plein}**: terisi penuh.",
   "**{N:Pipette}**: sentuh gambar untuk **mengambil warnanya**; alat sebelumnya kembali dengan sendirinya.",
   "**{N:Pot}**: sentuh satu area, area itu terisi warna.",
   "**{N:Fond}**: sentuh latar, latar itu menjadi **transparan**. Inilah alat untuk menghilangkan latar putih.",
   "**{N:Sélection}**: geser jarimu untuk membuat bingkai, lalu **{N:Rogner}** (hanya menyimpan isi bingkai), **{N:Effacer}**, atau **{N:Remplir}**. **{N:Tout}** memilih seluruh gambar. **{N:Copier}** atau **{N:Couper}**, lalu **{N:Coller}**: geser potongannya ke tempat yang kamu mau, bahkan ke gambar lain, dan sentuh di sampingnya untuk meletakkannya.",
  ]),
+ ('img', 'retouche_7.jpg', "Alat {N:Formes}: bentuk terlihat selama ditarik, dan ukurannya tertulis di kanan (di sini 12 × 12)"),
  ('p', "Di bawah tombol-tombol atas, di kanan, halaman **{N:Outil}** hanya menampilkan pengaturan yang berguna untuk alat yang dipilih:"),
  ('ul', [
   "**{N:Couleur}**: sentuh tombolnya untuk membuka jendela warna, sentuh warna siap pakai, atau tulis kode seperti `#F5D94A`. Cara termudah untuk meretus: **{N:Pipette}**, yang mengambil warna tepat di samping cacatnya.",
@@ -60,6 +62,15 @@ BLOCS = [
   "**{N:Rogner le vide}**: membuang ruang kosong transparan di sekelilingnya. Objek lalu berukuran sama dengan gambar aslinya, dan sentuhannya lebih tepat.",
   "**{N:Clarté}**, **{N:Contraste}**, **{N:Saturation}**: geser penggesernya, hasilnya langsung terlihat. **{N:Valider}** menyimpannya, **{N:Remettre}** mengembalikan seperti semula.",
  ]),
+
+ ('p', "Untuk **mengganti satu warna di semua tempat** tanpa mengecat ulang, sentuh **{N:Remplacer une couleur...}**:"),
+ ('img', 'retouche_8.jpg', "Warna merah pada hati akan menjadi putih, di satu gambar atau di seluruh animasi"),
+ ('ol', [
+  "**{N:Cette couleur}**: sentuh warna yang ingin diganti pada gambar.",
+  "**{N:devient}**: sentuh kotak warna, atau warna lain pada gambar. Sentuh kotaknya sekali lagi untuk membuka jendela warna.",
+  "**{N:Cette image}** mengubah gambar yang terbuka. Dalam animasi, tombol di sebelahnya mengubah **semua gambar** sekaligus dan langsung menyimpannya.",
+ ]),
+ ('tip', "Tidak suka hasilnya? Sentuh panah ke kiri sekali saja, dan semuanya kembali, bahkan untuk seluruh animasi."),
 
  ('h2', "5. Salah pun tidak apa-apa", 'annuler'),
  ('p', "**Panah kiri** membatalkan tindakan terakhir, **panah kanan** mengulanginya. Kamu bisa mundur sampai 30 tindakan."),

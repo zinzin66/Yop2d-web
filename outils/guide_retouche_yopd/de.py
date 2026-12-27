@@ -4,12 +4,12 @@ MENU = "Retusche"
 SOUS_TITRE = "Anleitung · mit Bildschirmfotos"
 DESCRIPTION = "In YopD behebt das Werkzeug Retusche kleine Fehler in einem Bild, ohne die Engine zu verlassen: einen überflüssigen Strich wegradieren, einen Hintergrund durchsichtig machen, ein Detail übermalen, zuschneiden, spiegeln, aufhellen. Du kannst darin auch Pixel-Art zeichnen, Bild für Bild."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 273. Die Bildschirmfotos sind auf Französisch."
+DEPUIS = "ℹ️ Für YopD ab Testversion 277. Die Bildschirmfotos sind auf Französisch."
 PIED = "YopD · das Werkzeug Retusche"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
  ('p', "Ein importiertes Bild hat oft einen **kleinen Fehler**: einen überflüssigen Strich, einen weißen Hintergrund, der die Kulisse verdeckt, leeren Rand um die Figur, zu dunkle Farben. Das Werkzeug **{N:Retouche}** behebt ihn **direkt in YopD**, mit dem Finger, ganz ohne Zeichenprogramm."),
- ('img', 'retouche_1.jpg', "Das Werkzeug {N:Retouche}: links das Bild, darauf die Leiste mit den 7 Werkzeugen, rechts die Einstellungen"),
+ ('img', 'retouche_1.jpg', "Das Werkzeug {N:Retouche}: links das Bild, darauf die Leiste mit den 8 Werkzeugen, rechts die Einstellungen"),
  ('tip', "Das graue Schachbrettmuster hinter dem Bild gehört nicht zum Bild: Es zeigt, was **durchsichtig** ist. Im Spiel sieht man an dieser Stelle die Kulisse."),
 
  ('h2', "1. Ein Bild öffnen", 'ouvrir'),
@@ -31,16 +31,18 @@ BLOCS = [
  ('img', 'retouche_3.jpg', "Ganz aus der Nähe siehst du jeden Pixel des Bildes: ideal, um einen Rand zu säubern"),
  ('tip', "Die Werkzeugleiste ist dir im Weg? Fasse sie an ihrem **Griff mit den drei Strichen** links an und lege sie woanders hin."),
 
- ('h2', "3. Die sieben Werkzeuge", 'outils'),
+ ('h2', "3. Die acht Werkzeuge", 'outils'),
  ('ul', [
   "**{N:Main}**: das Bild verschieben.",
   "**{N:Pinceau}**: mit der gewählten Farbe malen.",
   "**{N:Gomme}**: radieren. Was du wegradierst, wird durchsichtig.",
+  "**{N:Formes}**: eine **Linie**, ein **Rechteck** oder einen **Kreis** zeichnen. Wähle die Form oben im Fenster, ziehe mit dem Finger und lass los. **{N:Contour}**: nur der Rand. **{N:Plein}**: ganz ausgefüllt.",
   "**{N:Pipette}**: Tippe auf das Bild, um **seine Farbe aufzunehmen**; das vorherige Werkzeug kommt von allein zurück.",
   "**{N:Pot}**: Tippe auf eine Fläche, sie füllt sich mit der Farbe.",
   "**{N:Fond}**: Tippe auf den Hintergrund, er wird **durchsichtig**. Das ist das richtige Werkzeug, um einen weißen Hintergrund zu entfernen.",
   "**{N:Sélection}**: Ziehe mit dem Finger einen Rahmen auf, dann **{N:Rogner}** (nur den Rahmen behalten), **{N:Effacer}** oder **{N:Remplir}**. **{N:Tout}** nimmt das ganze Bild. **{N:Copier}** oder **{N:Couper}**, dann **{N:Coller}**: Ziehe das Stück an die gewünschte Stelle, auch in ein anderes Bild, und tippe daneben, um es abzulegen.",
  ]),
+ ('img', 'retouche_7.jpg', "Das Werkzeug {N:Formes}: Die Form ist schon beim Ziehen zu sehen, ihre Größe steht rechts (hier 12 × 12)"),
  ('p', "Unter den oberen Schaltflächen, rechts, zeigt die Seite **{N:Outil}** nur die Einstellungen, die für das gewählte Werkzeug wichtig sind:"),
  ('ul', [
   "**{N:Couleur}**: Tippe auf die Schaltfläche, um das Farbfenster zu öffnen, tippe auf eine fertige Farbe oder schreibe einen Code wie `#F5D94A`. Am einfachsten für eine Retusche: die **{N:Pipette}**, sie nimmt die Farbe direkt neben dem Fehler auf.",
@@ -60,6 +62,15 @@ BLOCS = [
   "**{N:Rogner le vide}**: den durchsichtigen leeren Rand ringsum entfernen. Das Objekt hat dann die echte Größe der Zeichnung, und seine Berührungen sind genauer.",
   "**{N:Clarté}**, **{N:Contraste}**, **{N:Saturation}**: Ziehe einen Regler, das Ergebnis siehst du sofort. **{N:Valider}** behält es, **{N:Remettre}** stellt den alten Zustand wieder her.",
  ]),
+
+ ('p', "Um **eine Farbe überall zu ändern**, ohne neu zu malen, tippe auf **{N:Remplacer une couleur...}**:"),
+ ('img', 'retouche_8.jpg', "Das Rot des Herzens wird gleich weiß, in einem Bild oder in der ganzen Animation"),
+ ('ol', [
+  "**{N:Cette couleur}**: Tippe in der Zeichnung auf die Farbe, die du ändern willst.",
+  "**{N:devient}**: Tippe auf ein Farbfeld oder auf eine andere Farbe der Zeichnung. Tippe noch einmal auf das Feld, um das Farbfenster zu öffnen.",
+  "**{N:Cette image}** ändert die geöffnete Zeichnung. Bei einer Animation ändert die Schaltfläche daneben **alle Bilder** auf einmal und speichert sie sofort.",
+ ]),
+ ('tip', "Gefällt dir das Ergebnis nicht? Tippe nur einmal auf den Pfeil nach links, und alles ist wieder da, sogar bei einer ganzen Animation."),
 
  ('h2', "5. Gefahrlos Fehler machen", 'annuler'),
  ('p', "Der **Pfeil nach links** macht die letzte Aktion rückgängig, der **Pfeil nach rechts** wiederholt sie. Du kannst bis zu 30 Aktionen zurückgehen."),
