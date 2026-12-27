@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "在 3D 中", '3d'),
  ('p', "窗口一样，设置少一些。**{N:Personnage de plateforme}**叫做**{N:Personnage (joystick, saut)}**，没有**{N:Personnage vu de dessus}**。"),
 
+ ('h2', "在 3D 中走进房子：碰撞形状", 'forme'),
+ ('p', "从测试版 271 开始，**{N:Forme solide}**设置（**{N:Physique}**一栏）决定用什么形状挡住其他对象。把 3D 模型从**{N:Décor (traversable)}**改为**{N:Solide (ne bouge pas)}**时，会自动选用**{N:Exacte}**。旧项目请自己选择。"),
+ ('ul', [
+  "**{N:Boîte}**：模型外面一个看不见的方盒。简单快速，但不能走进去。",
+  "**{N:Exacte}**：模型的真实形状，包括空洞：可以从门进去，可以从拱门下走过。",
+  "**{N:Simplifiée}**：没有空洞的外壳，更轻：适合石头。",
+ ]),
+ ('img', 'comportement_8.jpg', "门开着：骑士从两座房子之间走过"),
+ ('tip', "使用**{N:Exacte}**时，会动的部件在你看到它的位置挡住：门关着就过不去，门开着就能通过。如果门打开时推开了你的角色，把对象旋转 180°。"),
+ ('att', "设为**{N:Tombe (gravité)}**的对象永远没有空洞，即使选了**{N:Exacte}**：弹珠不会留在正在下落的碗里。"),
+
  ('h2', "在游戏中更改", 'jeu'),
  ('p', "节点**{N:Changer le comportement}**可以在游戏进行中给对象换一种移动方式：固体箱子开始下落，守卫停下来。停止游戏后，一切恢复原样。"),
 

@@ -126,6 +126,11 @@ G('fixe', 'apparence', ["Fixé à l'écran"], {
            "fixer fixé fixe écran caméra score bouge suit reste collé accroché interface hud bouton joystick vies coin"),
     'en': ("The object stays at the same place on the screen, even when the camera moves. Tick it for the score, the lives, the buttons, the joystick.", "in 2D.",
            "fix fixed screen camera score moves follows stays stick stuck interface hud button joystick lives corner")})
+G('pixels-nets', 'apparence', ['Pixels nets'], {
+    'fr': ("Coché, les pixels de l'image restent bien carrés quand elle est agrandie, au lieu de devenir flous. Pour le pixel art. Pour toutes les images d'un coup : "
+           "{N:Écran du jeu...}, puis {N:Pixels nets : toutes les images}.", "en 2D, pour une image de ton projet.", "pixel pixels pixel art net nette nets flou floue image rétro 8 bits agrandir carré"),
+    'en': ("Ticked, the pixels of the image stay square when it is enlarged, instead of turning blurry. For pixel art. For all the images at once: "
+           "{N:Écran du jeu...}, then {N:Pixels nets : toutes les images}.", "in 2D, for an image of your project.", "pixel pixels pixel art sharp crisp blurry blur image retro 8 bit enlarge square")})
 G('opacite', 'apparence', ['Opacité', 'Opacité : %1 %'], {
     'fr': ("Plus le curseur est à gauche, plus l'objet est transparent. 100 % = normal, 0 % = on ne le voit plus. Pendant le jeu : le nœud « {N:Opacité} » ou "
            "« {N:Fondu} ».", None, "opacité transparent transparence invisible fantôme translucide estomper voir travers"),
@@ -356,6 +361,11 @@ G('c-rebond', 'compo', ['Rebond (0 à 1)'], {
 G('c-frottement', 'compo', ['Frottement (0 = glace)'], {
     'fr': ("0 = ça glisse comme sur la glace ; un grand nombre = ça accroche.", None, "frottement glisser glisse glace glissant accrocher adhérence"),
     'en': ("0 = it slides like on ice; a large number = it grips.", None, "friction slide slides ice slippery grip")})
+G('c-forme_solide', 'compo', ['Forme solide'], {
+    'fr': ("La forme qui bloque les autres objets. {N:Boîte} : une boîte autour du modèle. {N:Exacte} : la vraie forme, avec ses creux (entrer dans une maison, passer une porte ouverte). "
+           "{N:Simplifiée} : une enveloppe sans creux. Ce qui tombe n'a jamais de creux.", "en 3D, pour un modèle.", "forme solide collision boîte exacte simplifiée creux entrer maison porte arche tunnel intérieur bloque invisible"),
+    'en': ("The shape that blocks the other objects. {N:Boîte}: a box around the model. {N:Exacte}: the real shape, hollows included (go into a house, through an open door). "
+           "{N:Simplifiée}: a wrapping without hollows. Whatever falls never has hollows.", "in 3D, for a model.", "solid shape collision collider box exact simplified hollow enter house door arch tunnel inside blocks invisible")})
 G('c-gravite', 'compo', ['Gravité (0 = flotte)'], {
     'fr': ("1 = l'objet tombe normalement, 2 = plus fort, 0 = il flotte, un nombre négatif = il monte. Pour changer la gravité de toute la scène : {N:Réglages de la scène...}.", None,
            "gravité tomber tombe flotter flotte espace lune monter vite chute"),

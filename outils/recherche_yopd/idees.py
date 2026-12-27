@@ -420,6 +420,10 @@ I('animer-3d', '3d', '🦴', {
     'fr': ("Animer un modèle 3D (coffre, porte, personnage)", "animer animation modèle 3d coffre porte ouvrir couvercle squelette os bras jambe pose image clé keyframe prêter glb marche"),
     'en': ("Animate a 3D model (chest, door, character)", "animate animation 3d model chest door open lid skeleton bones rig arm leg pose keyframe lend retarget glb walk")},
   noeuds=["Vitesse de l'animation", "Jouer l'animation nommée"], outils=['Animation 3D...'], guides=['animation-3d'], projets=['essai_anim3d'])
+I('entrer-3d', '3d', '🏠', {
+    'fr': ("Entrer dans une maison, passer une porte (3D)", "entrer maison porte ouvrir passer traverser arche tunnel grotte intérieur dedans creux mur bloque forme solide collision boîte 3d"),
+    'en': ("Go into a house, through a door (3D)", "enter house door open go through walk arch tunnel cave inside interior hollow wall blocks solid shape collision box 3d")},
+  noeuds=["Vitesse de l'animation", 'Quand se touchent'], guides=['comportement#forme', 'animation-3d'], projets=['essai_formes'])
 I('vue-3d', '3d', '🎦', {
     'fr': ("Changer de vue en 3D", "vue caméra 3d première personne yeux derrière dessus troisième tourner cinéma fps"),
     'en': ("Change the view in 3D", "view camera 3d first person eyes behind above third rotate cinema fps")},

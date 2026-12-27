@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "En 3D", '3d'),
  ('p', "La fenêtre est la même, avec moins de réglages. **{N:Personnage de plateforme}** s'appelle **{N:Personnage (joystick, saut)}**, et **{N:Personnage vu de dessus}** n'existe pas."),
 
+ ('h2', "Entrer dans une maison en 3D : la forme solide", 'forme'),
+ ('p', "À partir de l'essai 271, le réglage **{N:Forme solide}** (colonne **{N:Physique}**) dit quelle forme bloque les autres objets. Un modèle 3D que tu passes de **{N:Décor (traversable)}** à **{N:Solide (ne bouge pas)}** reçoit **{N:Exacte}** tout seul. Dans un ancien projet, choisis-la toi-même."),
+ ('ul', [
+  "**{N:Boîte}** : une boîte invisible autour du modèle. Simple et rapide, mais on ne peut pas y entrer.",
+  "**{N:Exacte}** : la vraie forme du modèle, avec ses creux : on entre par la porte, on passe sous l'arche.",
+  "**{N:Simplifiée}** : une enveloppe sans creux, plus légère : bien pour un rocher.",
+ ]),
+ ('img', 'comportement_8.jpg', "La porte est ouverte : le chevalier passe entre les deux maisons"),
+ ('tip', "Avec **{N:Exacte}**, une pièce animée bloque là où on la voit : porte fermée, on est arrêté ; porte ouverte, on passe. Si la porte pousse ton personnage en s'ouvrant, tourne l'objet de 180°."),
+ ('att', "Un objet réglé sur **{N:Tombe (gravité)}** n'a jamais de creux, même avec **{N:Exacte}** : une bille ne reste pas dans un bol qui tombe."),
+
  ('h2', "Changer pendant le jeu", 'jeu'),
  ('p', "Le nœud **{N:Changer le comportement}** donne une autre façon de bouger à un objet pendant la partie : une caisse solide qui se met à tomber, un garde qui s'arrête. Tout revient comme avant quand tu arrêtes le jeu."),
 

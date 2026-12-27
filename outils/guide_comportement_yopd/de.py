@@ -96,6 +96,17 @@ BLOCS = [
  ('h2', "In 3D", '3d'),
  ('p', "Das Fenster ist dasselbe, mit weniger Einstellungen. **{N:Personnage de plateforme}** heißt dort **{N:Personnage (joystick, saut)}**, und **{N:Personnage vu de dessus}** gibt es nicht."),
 
+ ('h2', "In 3D in ein Haus gehen: die feste Form", 'forme'),
+ ('p', "Ab Test 271 sagt die Einstellung **{N:Forme solide}** (Spalte **{N:Physique}**), welche Form die anderen Objekte aufhält. Ein 3D-Modell, das du von **{N:Décor (traversable)}** auf **{N:Solide (ne bouge pas)}** umstellst, bekommt von selbst **{N:Exacte}**. In einem alten Projekt wählst du sie selbst."),
+ ('ul', [
+  "**{N:Boîte}**: ein unsichtbarer Quader um das Modell. Einfach und schnell, aber man kann nicht hinein.",
+  "**{N:Exacte}**: die echte Form des Modells mit ihren Hohlräumen: Man geht durch die Tür hinein und unter dem Bogen durch.",
+  "**{N:Simplifiée}**: eine Hülle ohne Hohlräume, leichter: gut für einen Felsen.",
+ ]),
+ ('img', 'comportement_8.jpg', "Die Tür ist offen: Der Ritter geht zwischen den beiden Häusern durch"),
+ ('tip', "Mit **{N:Exacte}** hält ein animiertes Teil dort auf, wo man es sieht: Tür zu, man wird gestoppt; Tür offen, man kommt durch. Schiebt die Tür deine Figur beim Öffnen weg, drehe das Objekt um 180°."),
+ ('att', "Ein Objekt mit **{N:Tombe (gravité)}** hat nie Hohlräume, auch nicht mit **{N:Exacte}**: Eine Murmel bleibt nicht in einer fallenden Schüssel."),
+
  ('h2', "Im Spiel ändern", 'jeu'),
  ('p', "Der Knoten **{N:Changer le comportement}** gibt einem Objekt im laufenden Spiel eine andere Bewegungsart: eine feste Kiste, die plötzlich fällt, eine Wache, die stehen bleibt. Wenn du das Spiel stoppst, ist alles wieder wie vorher."),
 
