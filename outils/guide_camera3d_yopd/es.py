@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Cambiar de vista durante el juego", 'jeu'),
  ('p', "El nodo **{N:Vue de la caméra (3D)}** cambia la vista cuando quieras, por ejemplo al tocar un botón. Tiene las mismas opciones; **{N:Vue normale}** vuelve a poner la cámara como en el editor."),
 
+ ('h2', "Girar la cámara con el dedo", 'doigt'),
+ ('p', "A partir de la prueba 278: un pulgar hace andar al héroe y el otro gira la cámara a su alrededor."),
+ ('ol', [
+  "En la pestaña **{N:Caméra}**, marca **{N:Tourner la caméra au doigt}**.",
+  "Inicia el juego: un pulgar en el joystick y el otro se desliza por cualquier otra parte de la pantalla.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Un pulgar en el joystick y el otro deslizándose: la cámara gira alrededor del caballero"),
+ ('ul', [
+  "**La cámara siempre sigue al héroe**, y el joystick lo lleva hacia donde ella mira.",
+  "**Vistas posibles**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** y **{N:Dans ses yeux}**. Con **{N:De dessus}**, el dedo no gira nada.",
+  "**Cerca de una pared sólida**, la cámara se acerca o sube por encima del héroe. Un objeto que no es sólido no la detiene.",
+  "**Durante el juego**: el nodo **{N:Caméra au doigt}**, con la opción **{N:Autour du héros (3D)}**, la activa cuando quieras; **{N:Non}** la desactiva.",
+ ]),
+
  ('h2', "Si no funciona", 'souci'),
  ('ul', [
   "**La vista elegida no cambia nada**: **{N:Suivre l'objet}** se ha quedado en **{N:Aucun}**.",

@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Cambiare vista durante il gioco", 'jeu'),
  ('p', "Il nodo **{N:Vue de la caméra (3D)}** cambia la vista quando vuoi, per esempio quando si tocca un pulsante. Ha le stesse scelte; **{N:Vue normale}** rimette la telecamera come nell'editor."),
 
+ ('h2', "Ruotare la telecamera con il dito", 'doigt'),
+ ('p', "Dalla prova 278: un pollice fa camminare l'eroe, l'altro ruota la telecamera intorno a lui."),
+ ('ol', [
+  "Nella scheda **{N:Caméra}**, spunta **{N:Tourner la caméra au doigt}**.",
+  "Avvia il gioco: un pollice sul joystick, l'altro scorre in qualsiasi altro punto dello schermo.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Un pollice sul joystick, l'altro che scorre: la telecamera ruota intorno al cavaliere"),
+ ('ul', [
+  "**La telecamera segue sempre l'eroe**, e il joystick lo porta dove lei guarda.",
+  "**Le viste possibili**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** e **{N:Dans ses yeux}**. Con **{N:De dessus}**, il dito non ruota nulla.",
+  "**Vicino a un muro solido**, la telecamera si avvicina o sale sopra l'eroe. Un oggetto che non è solido non la ferma.",
+  "**Durante il gioco**: il nodo **{N:Caméra au doigt}**, con la scelta **{N:Autour du héros (3D)}**, la attiva quando vuoi; **{N:Non}** la spegne.",
+ ]),
+
  ('h2', "Se non funziona", 'souci'),
  ('ul', [
   "**La vista scelta non cambia nulla**: **{N:Suivre l'objet}** è rimasto su **{N:Aucun}**.",

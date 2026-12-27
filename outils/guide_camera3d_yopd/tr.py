@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Oyun sırasında görünümü değiştirmek", 'jeu'),
  ('p', "**{N:Vue de la caméra (3D)}** düğümü görünümü istediğin zaman değiştirir, örneğin bir düğmeye dokunulunca. Aynı seçenekler vardır; **{N:Vue normale}** kamerayı yeniden düzenleyicideki gibi yapar."),
 
+ ('h2', "Kamerayı parmakla döndürmek", 'doigt'),
+ ('p', "278. denemeden itibaren: bir başparmak kahramanı yürütür, diğeri kamerayı onun çevresinde döndürür."),
+ ('ol', [
+  "**{N:Caméra}** sekmesinde **{N:Tourner la caméra au doigt}** kutusunu işaretle.",
+  "Oyunu başlat: bir başparmak joystickte, diğeri ekranın başka herhangi bir yerinde kayar.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Bir başparmak joystickte, diğeri kayıyor: kamera şövalyenin çevresinde dönüyor"),
+ ('ul', [
+  "**Kamera kahramanı hep izler**, joystick de onu kameranın baktığı yöne götürür.",
+  "**Kullanılabilen görünümler**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** ve **{N:Dans ses yeux}**. **{N:De dessus}** ile parmak hiçbir şeyi döndürmez.",
+  "**Katı bir duvarın yanında** kamera yaklaşır ya da kahramanın üstüne yükselir. Katı olmayan bir nesne onu durdurmaz.",
+  "**Oyun sırasında**: **{N:Caméra au doigt}** düğümü, **{N:Autour du héros (3D)}** seçeneğiyle bunu istediğin zaman açar; **{N:Non}** kapatır.",
+ ]),
+
  ('h2', "Çalışmıyorsa", 'souci'),
  ('ul', [
   "**Seçilen görünüm hiçbir şeyi değiştirmiyor**: **{N:Suivre l'objet}** satırı **{N:Aucun}** olarak kalmış.",

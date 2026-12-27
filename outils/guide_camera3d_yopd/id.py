@@ -46,6 +46,20 @@ BLOCS = [
  ('h2', "Mengganti pandangan saat game berjalan", 'jeu'),
  ('p', "Node **{N:Vue de la caméra (3D)}** mengganti pandangan kapan pun kamu mau, misalnya saat tombol disentuh. Pilihannya sama; **{N:Vue normale}** mengembalikan kamera seperti di editor."),
 
+ ('h2', "Memutar kamera dengan jari", 'doigt'),
+ ('p', "Mulai uji coba 278: satu jempol membuat jagoan berjalan, jempol lain memutar kamera di sekelilingnya."),
+ ('ol', [
+  "Di tab **{N:Caméra}**, centang **{N:Tourner la caméra au doigt}**.",
+  "Jalankan game: satu jempol di joystick, jempol lain menggeser di bagian layar mana pun.",
+ ]),
+ ('img', 'camera3d_4.jpg', "Satu jempol di joystick, yang lain menggeser: kamera berputar mengelilingi ksatria"),
+ ('ul', [
+  "**Kamera selalu mengikuti jagoan**, dan joystick membawanya ke arah pandangan kamera.",
+  "**Pandangan yang bisa dipakai**: **{N:Comme dans l'éditeur}**, **{N:Derrière lui}** dan **{N:Dans ses yeux}**. Dengan **{N:De dessus}**, jari tidak memutar apa pun.",
+  "**Di dekat dinding padat**, kamera mendekat atau naik ke atas jagoan. Objek yang tidak padat tidak menahannya.",
+  "**Saat game berjalan**: node **{N:Caméra au doigt}** dengan pilihan **{N:Autour du héros (3D)}** menyalakannya kapan pun kamu mau; **{N:Non}** mematikannya.",
+ ]),
+
  ('h2', "Kalau tidak berhasil", 'souci'),
  ('ul', [
   "**Pandangan yang dipilih tidak mengubah apa pun**: **{N:Suivre l'objet}** masih berisi **{N:Aucun}**.",
