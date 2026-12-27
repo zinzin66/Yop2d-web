@@ -48,6 +48,15 @@ BLOCS = [
  ('p', "Para diminuir a luz em várias etapas, coloque um nó **{N:Attendre}** entre duas cores:"),
  ('img', 'lumieres/{langue}/lampe_douce.png', "A lâmpada diminui em duas etapas"),
  ('p', "Os nós **{N:Cacher}** e **{N:Montrer}** também apagam e acendem a lâmpada, mas o objeto desaparece junto com a luz."),
+ ('h2', "Uma lâmpada que pisca com defeito", 'gresille'),
+ ('p', "A lâmpada ilumina ora muito, ora pouco, ao acaso, como uma lâmpada velha:"),
+ ('img', 'lumieres/{langue}/gresille.png', "Dez vezes por segundo, o YopD sorteia: forte ou fraca"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `0.1` segundo, e `0` vezes para nunca parar. Ligue a saída **{N:chaque}**.",
+  "**{N:Une chance sur 100}**: em `70` % das vezes, a lâmpada ilumina muito (saída **{N:oui}**). Senão, ilumina pouco (saída **{N:non}**).",
+  "Para uma lâmpada quase quebrada, coloque `40` %. Para apagões completos, coloque `#000000` no lugar de `#303030`.",
+ ]),
+ ('tip', "Para uma chama que treme, use o objeto **{N:Torche}**: ele faz isso sozinho, sem nós."),
  ('h2', "Se não funcionar", 'souci'),
  ('ul', [
   "**A lâmpada 3D não ilumina nada**: a cena está clara demais ou o cenário está longe demais. Faça a noite ou aumente a lâmpada.",

@@ -48,6 +48,15 @@ BLOCS = [
  ('p', "Untuk meredupkan cahaya dalam beberapa langkah, taruh node **{N:Attendre}** di antara dua warna:"),
  ('img', 'lumieres/{langue}/lampe_douce.png', "Lampu meredup dalam dua langkah"),
  ('p', "Node **{N:Cacher}** dan **{N:Montrer}** juga memadamkan dan menyalakan lampu, tetapi objeknya ikut hilang bersama cahayanya."),
+ ('h2', "Lampu yang berkedip-kedip", 'gresille'),
+ ('p', "Lampu kadang terang, kadang redup, secara acak, seperti bohlam yang sudah tua:"),
+ ('img', 'lumieres/{langue}/gresille.png', "Sepuluh kali per detik, YopD memilih secara acak: terang atau redup"),
+ ('ul', [
+  "**{N:Répéter toutes les}**: `0.1` detik, dan `0` kali supaya tidak pernah berhenti. Hubungkan keluaran **{N:chaque}**.",
+  "**{N:Une chance sur 100}**: `70` % dari waktu, lampu bersinar terang (keluaran **{N:oui}**). Jika tidak, lampu redup (keluaran **{N:non}**).",
+  "Untuk lampu yang hampir rusak, pakai `40` %. Untuk padam total, pakai `#000000` sebagai ganti `#303030`.",
+ ]),
+ ('tip', "Untuk nyala api yang bergetar, pakai objek **{N:Torche}**: ia melakukannya sendiri, tanpa node."),
  ('h2', "Jika tidak berhasil", 'souci'),
  ('ul', [
   "**Lampu 3D tidak menerangi apa pun**: adegan terlalu terang, atau dekorasinya terlalu jauh. Buat malam, atau perbesar lampunya.",
