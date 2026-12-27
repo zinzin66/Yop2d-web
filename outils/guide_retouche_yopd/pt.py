@@ -4,7 +4,7 @@ MENU = "Retoque"
 SOUS_TITRE = "Guia · com capturas de tela"
 DESCRIPTION = "No YopD, a ferramenta Retoque corrige os pequenos defeitos de uma imagem sem sair do motor: apagar um traço sobrando, deixar um fundo transparente, repintar um detalhe, recortar, virar, clarear. Também dá para desenhar em pixel art, imagem por imagem."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 277. As capturas estão em francês."
+DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 279. As capturas estão em francês."
 PIED = "YopD · a ferramenta Retoque"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** e **{N:Enlever}**: acrescentar a cor escolhida, ou retirar uma.",
   "**{N:Mettre l'image dans ces couleurs}**: cada ponto recebe a cor mais próxima da paleta. A seta para a esquerda desfaz.",
  ]),
+
+ ('h2', "10. Desenhar em camadas", 'calques'),
+ ('p', "Uma **camada** é uma folha transparente colocada sobre o seu desenho. Ponha o corpo em uma folha e os olhos em outra: você pode refazer os olhos sem estragar o corpo. Toque no **ícone das folhas empilhadas**, ao lado de **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Três camadas: o corpo, os olhos e a coroa. Desenha-se na que está em azul"),
+ ('ul', [
+  "**+**: adicionar uma folha vazia por cima. Você desenha nela na hora. Uma imagem tem no máximo 16 camadas, menos se for muito grande.",
+  "**Toque em uma camada** para desenhar nela. Toque mais uma vez para mudar o nome.",
+  "**O olho**: esconder ou mostrar a camada. Não dá para desenhar em uma camada escondida.",
+  "**Os botões de baixo**, da esquerda para a direita: adicionar, duplicar, subir, descer, **juntar** com a camada de baixo, apagar.",
+  "**{N:Opacité}**: deixar a camada inteira mais ou menos transparente.",
+ ]),
+ ('p', "Na página **{N:Image}**, **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** e **{N:Remplacer une couleur...}** mudam **todas as camadas**. **{N:Clarté}**, **{N:Contraste}** e **{N:Saturation}** mudam só a camada escolhida."),
+ ('tip', "Em uma animação, cada imagem tem as suas próprias camadas. O **+** do painel **{N:Images}** copia a imagem com as dela: só falta mover o que muda."),
+ ('p', "No jogo, vemos **uma única imagem**: as camadas juntas, sem as que você escondeu. Toque em **{N:Enregistrer}**: as suas camadas ficam guardadas à parte e você as encontra ao reabrir a imagem."),
 
  ('h2', "Três retoques comuns", 'exemples'),
  ('ol', [

@@ -4,7 +4,7 @@ MENU = "Retusche"
 SOUS_TITRE = "Anleitung · mit Bildschirmfotos"
 DESCRIPTION = "In YopD behebt das Werkzeug Retusche kleine Fehler in einem Bild, ohne die Engine zu verlassen: einen überflüssigen Strich wegradieren, einen Hintergrund durchsichtig machen, ein Detail übermalen, zuschneiden, spiegeln, aufhellen. Du kannst darin auch Pixel-Art zeichnen, Bild für Bild."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 277. Die Bildschirmfotos sind auf Französisch."
+DEPUIS = "ℹ️ Für YopD ab Testversion 279. Die Bildschirmfotos sind auf Französisch."
 PIED = "YopD · das Werkzeug Retusche"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** und **{N:Enlever}**: die gewählte Farbe hinzufügen oder eine herausnehmen.",
   "**{N:Mettre l'image dans ces couleurs}**: Jeder Pixel bekommt die ähnlichste Farbe der Palette. Der Pfeil nach links macht es rückgängig.",
  ]),
+
+ ('h2', "10. Auf Ebenen zeichnen", 'calques'),
+ ('p', "Eine **Ebene** ist ein durchsichtiges Blatt, das auf deiner Zeichnung liegt. Lege den Körper auf ein Blatt und die Augen auf ein anderes: So kannst du die Augen neu malen, ohne den Körper zu beschädigen. Tippe auf das **Symbol mit den gestapelten Blättern** neben **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Drei Ebenen: der Körper, die Augen und die Krone. Gezeichnet wird auf der blauen"),
+ ('ul', [
+  "**+**: ein leeres Blatt obendrauf hinzufügen. Du zeichnest sofort darauf. Ein Bild hat höchstens 16 Ebenen, weniger, wenn es sehr groß ist.",
+  "**Tippe auf eine Ebene**, um darauf zu zeichnen. Tippe noch einmal darauf, um ihren Namen zu ändern.",
+  "**Das Auge**: die Ebene verbergen oder zeigen. Auf einer verborgenen Ebene kann man nicht zeichnen.",
+  "**Die Knöpfe unten**, von links nach rechts: hinzufügen, duplizieren, nach oben, nach unten, mit der Ebene darunter **vereinen**, löschen.",
+  "**{N:Opacité}**: die ganze Ebene mehr oder weniger durchsichtig machen.",
+ ]),
+ ('p', "Auf der Seite **{N:Image}** ändern **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}** und **{N:Remplacer une couleur...}** **alle Ebenen**. **{N:Clarté}**, **{N:Contraste}** und **{N:Saturation}** ändern nur die gewählte Ebene."),
+ ('tip', "In einer Animation hat jedes Bild seine eigenen Ebenen. Das **+** der Leiste **{N:Images}** kopiert das Bild mit seinen Ebenen: Du musst nur noch bewegen, was sich ändert."),
+ ('p', "Im Spiel sieht man **ein einziges Bild**: die vereinten Ebenen, ohne die verborgenen. Tippe auf **{N:Enregistrer}**: Deine Ebenen werden getrennt aufbewahrt, und du findest sie wieder, wenn du das Bild erneut öffnest."),
 
  ('h2', "Drei häufige Retuschen", 'exemples'),
  ('ol', [

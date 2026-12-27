@@ -4,7 +4,7 @@ MENU = "Retus"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
 DESCRIPTION = "Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan. Di sini kamu juga bisa menggambar pixel art, gambar demi gambar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 277. Tangkapan layar dalam bahasa Prancis."
+DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 279. Tangkapan layar dalam bahasa Prancis."
 PIED = "YopD · alat Retus"
 BLOCS = [
  ('h2', "Apa gunanya", 'but'),
@@ -116,6 +116,20 @@ BLOCS = [
   "**{N:+ Ma couleur}** dan **{N:Enlever}**: menambah warna yang dipilih, atau menghapus satu.",
   "**{N:Mettre l'image dans ces couleurs}**: setiap piksel mengambil warna terdekat di palet. Panah ke kiri membatalkannya.",
  ]),
+
+ ('h2', "10. Menggambar di lapisan", 'calques'),
+ ('p', "**Lapisan** adalah lembar bening di atas gambarmu. Taruh badan di satu lembar dan mata di lembar lain: kamu bisa mengulang mata tanpa merusak badan. Ketuk **ikon lembar bertumpuk**, di sebelah **{N:Image}**."),
+ ('img', 'retouche_9.jpg', "Tiga lapisan: badan, mata, dan mahkota. Kita menggambar di lapisan yang berwarna biru"),
+ ('ul', [
+  "**+**: menambah lembar kosong di atasnya. Kamu langsung menggambar di situ. Satu gambar punya paling banyak 16 lapisan, lebih sedikit kalau gambarnya sangat besar.",
+  "**Ketuk sebuah lapisan** untuk menggambar di situ. Ketuk sekali lagi untuk mengganti namanya.",
+  "**Mata**: menyembunyikan atau menampilkan lapisan. Lapisan yang tersembunyi tidak bisa digambari.",
+  "**Tombol di bawah**, dari kiri ke kanan: tambah, gandakan, naikkan, turunkan, **gabungkan** dengan lapisan di bawahnya, hapus.",
+  "**{N:Opacité}**: membuat seluruh lapisan lebih atau kurang transparan.",
+ ]),
+ ('p', "Di halaman **{N:Image}**, **{N:Miroir}**, **{N:Tourner}**, **{N:Rogner le vide}**, dan **{N:Remplacer une couleur...}** mengubah **semua lapisan**. **{N:Clarté}**, **{N:Contraste}**, dan **{N:Saturation}** hanya mengubah lapisan yang dipilih."),
+ ('tip', "Dalam animasi, setiap gambar punya lapisannya sendiri. Tombol **+** di panel **{N:Images}** menyalin gambar beserta lapisannya: tinggal gerakkan yang berubah."),
+ ('p', "Di dalam game, yang terlihat hanya **satu gambar**: semua lapisan yang digabung, tanpa yang kamu sembunyikan. Ketuk **{N:Enregistrer}**: lapisanmu disimpan terpisah dan muncul lagi saat gambar dibuka kembali."),
 
  ('h2', "Tiga retus yang sering dilakukan", 'exemples'),
  ('ol', [
