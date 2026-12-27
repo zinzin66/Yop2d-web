@@ -4,12 +4,12 @@ MENU = "Retouch"
 SOUS_TITRE = "Guide · with screenshots"
 DESCRIPTION = "In YopD, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten. You can also draw pixel art in it, frame by frame."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 273. The screenshots are in French."
+DEPUIS = "ℹ️ For YopD, from test build 277. The screenshots are in French."
 PIED = "YopD · the Retouch tool"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "An imported image often has a **small flaw**: a stray line, a white background hiding the scenery, empty space around the character, colours that are too dark. The **{N:Retouche}** tool fixes it **inside YopD**, with your finger, without any drawing software."),
- ('img', 'retouche_1.jpg', "The {N:Retouche} tool: the image on the left, the bar of 7 tools lying on it, the settings on the right"),
+ ('img', 'retouche_1.jpg', "The {N:Retouche} tool: the image on the left, the bar of 8 tools lying on it, the settings on the right"),
  ('tip', "The grey checkerboard behind the image is not part of the image: it shows what is **transparent**. In the game, the scenery will show through there."),
 
  ('h2', "1. Open an image", 'ouvrir'),
@@ -31,16 +31,18 @@ BLOCS = [
  ('img', 'retouche_3.jpg', "Up close, you can see every pixel of the image: ideal for cleaning an edge"),
  ('tip', "Is the toolbar in your way? Grab it by its **three-line handle**, on the left, and put it somewhere else."),
 
- ('h2', "3. The seven tools", 'outils'),
+ ('h2', "3. The eight tools", 'outils'),
  ('ul', [
   "**{N:Main}**: move the image.",
   "**{N:Pinceau}**: paint with the chosen colour.",
   "**{N:Gomme}**: erase. What you erase becomes transparent.",
+  "**{N:Formes}**: draw a **line**, a **rectangle** or a **circle**. Choose the shape at the top of the window, drag your finger, then let go. **{N:Contour}**: just the edge. **{N:Plein}**: completely filled.",
   "**{N:Pipette}**: tap the image to **pick its colour**; the previous tool comes back by itself.",
   "**{N:Pot}**: tap an area, it fills with the colour.",
   "**{N:Fond}**: tap the background, it becomes **transparent**. This is the tool for removing a white background.",
   "**{N:Sélection}**: drag your finger to draw a frame, then **{N:Rogner}** (keep only the frame), **{N:Effacer}** or **{N:Remplir}**. **{N:Tout}** takes the whole image. **{N:Copier}** or **{N:Couper}**, then **{N:Coller}**: drag the piece where you want it, even into another image, and tap beside it to drop it.",
  ]),
+ ('img', 'retouche_7.jpg', "The {N:Formes} tool: you see the shape while you drag, and its size is written on the right (here 12 × 12)"),
  ('p', "Under the top buttons, on the right, the **{N:Outil}** page only shows the settings that matter for the chosen tool:"),
  ('ul', [
   "**{N:Couleur}**: tap the button to open the colour window, tap a ready-made colour, or type a code such as `#F5D94A`. The easiest for a touch-up: the **{N:Pipette}**, which picks the colour right next to the flaw.",
@@ -60,6 +62,15 @@ BLOCS = [
   "**{N:Rogner le vide}**: remove the transparent emptiness all around. The object then has the true size of the drawing, and its contacts are more accurate.",
   "**{N:Clarté}**, **{N:Contraste}**, **{N:Saturation}**: drag a slider, the result shows at once. **{N:Valider}** keeps it, **{N:Remettre}** goes back to how it was.",
  ]),
+
+ ('p', "To **change a colour everywhere** without repainting, tap **{N:Remplacer une couleur...}**:"),
+ ('img', 'retouche_8.jpg', "The red of the heart is about to become white, in one image or in the whole animation"),
+ ('ol', [
+  "**{N:Cette couleur}**: tap the colour to change, in the drawing.",
+  "**{N:devient}**: tap a swatch, or another colour in the drawing. Tap the box again to open the colour window.",
+  "**{N:Cette image}** changes the open drawing. In an animation, the button next to it changes **all the frames** at once, and saves them right away.",
+ ]),
+ ('tip', "Not happy with the result? Tap the left arrow just once and everything comes back, even for a whole animation."),
 
  ('h2', "5. Make mistakes safely", 'annuler'),
  ('p', "The **left arrow** undoes the last action, the **right arrow** redoes it. You can go back up to 30 actions."),
