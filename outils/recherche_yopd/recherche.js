@@ -107,7 +107,7 @@ function montrer({ titre, message, idees, noeud = -1, strict, projets, suite, re
   if (apres) fiches();
   res.append(el('h2', {}, '🎮 ' + T.exemples));
   if (ex.size) {
-    res.append(el('p', { class: 'note' }, T.ouvrir));
+    res.append(el('p', {}, ...gras(T.ouvrir)));
     res.append(el('div', { class: 'exemples' }, ...[...ex].slice(0, 6).map(([n, quoi]) => {
       const p = D.projets[n];
       return el('article', { class: 'ex' }, el('img', { src: p.v, alt: '', loading: 'lazy', width: 640, height: 360 }),
