@@ -92,6 +92,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Di adegan cerita"),
  ('p', "**Untuk kembali ke cerita**, mini-game yang menentukan. Saat pemain menang, pakai {N:Aller à la scène} dan pilih kelanjutannya. Variabel menyimpan nilainya: skor atau pilihan tetap dihitung setelahnya."),
  ('img', 'novel/{langue}/gagner.png', "Di mini-game: pemain menyentuh beruang, dan cerita berlanjut"),
+ ('tip', "Contoh siap pakai: buka “Uji coba mini-game” di tab **{N:Exemples}** pada layar awal."),
  ('att', "Dengan {N:Placer une scène}, YopD tidak menampilkan joystick-nya sendiri. Tambahkan **{N:Joystick}** dan **{N:Bouton d'action}** di adegan mini-game."),
  ('att', "Panah “{N:une variable}” hanya diperiksa sekali, di akhir dialog. Panah ini tidak bisa mengeluarkan pemain dari mini-game: pakai {N:Aller à la scène}."),
  ('p', "**Bagaimana dengan 3D?** Kartu proyek Novel berupa 2D. Untuk menggabungkan cerita dan game 3D, buat proyek 2D atau 3D: proyek itu menerima kedua jenis adegan. Ceritakan kisahmu dengan node {N:Dire} dan {N:Poser un choix}, tanpa peta."),

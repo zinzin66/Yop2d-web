@@ -94,6 +94,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Dans la scène de l'histoire"),
  ('p', "**Pour revenir à l'histoire**, c'est le mini-jeu qui décide. Quand le joueur a gagné, utilise {N:Aller à la scène} et choisis la suite. Les variables gardent leur valeur : un score ou un choix compte encore après."),
  ('img', 'novel/{langue}/gagner.png', "Dans le mini-jeu : le joueur touche l'ours, et l'histoire continue"),
+ ('tip', "Un exemple tout prêt : ouvre « Essai mini-jeu » dans l'onglet **{N:Exemples}** de l'écran d'accueil."),
  ('att', "Avec {N:Placer une scène}, YopD ne montre pas son joystick. Ajoute un **{N:Joystick}** et un **{N:Bouton d'action}** dans la scène du mini-jeu."),
  ('att', "La flèche « {N:une variable} » est regardée une seule fois, à la fin du dialogue. Elle ne fait pas sortir d'un mini-jeu : prends {N:Aller à la scène}."),
  ('p', "**Et en 3D ?** Les cartes d'un projet Novel sont en 2D. Pour mélanger une histoire et un jeu en 3D, crée un projet 2D ou 3D : il accepte les deux sortes de scènes. Raconte ton histoire avec les nœuds {N:Dire} et {N:Poser un choix}, sans la carte."),

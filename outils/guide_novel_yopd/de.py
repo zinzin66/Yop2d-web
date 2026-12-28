@@ -92,6 +92,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "In der Szene der Geschichte"),
  ('p', "**Zurück zur Geschichte**: Das entscheidet das Minispiel. Wenn der Spieler gewonnen hat, nimm {N:Aller à la scène} und wähle, wie es weitergeht. Variablen behalten ihren Wert: Punkte oder eine Entscheidung zählen auch danach noch."),
  ('img', 'novel/{langue}/gagner.png', "Im Minispiel: Der Spieler berührt den Bären, und die Geschichte geht weiter"),
+ ('tip', "Ein fertiges Beispiel: Öffne „Minispiel-Test“ im Tab **{N:Exemples}** der Startseite."),
  ('att', "Mit {N:Placer une scène} zeigt YopD seinen eigenen Joystick nicht. Füge der Szene des Minispiels einen **{N:Joystick}** und einen **{N:Bouton d'action}** hinzu."),
  ('att', "Der Pfeil „{N:une variable}“ wird nur einmal geprüft, am Ende des Dialogs. Aus einem Minispiel führt er nicht heraus: Nimm {N:Aller à la scène}."),
  ('p', "**Und in 3D?** Die Kärtchen eines Novel-Projekts sind in 2D. Um eine Geschichte und ein 3D-Spiel zu mischen, erstelle ein 2D- oder 3D-Projekt: Es nimmt beide Arten von Szenen an. Erzähle deine Geschichte mit den Knoten {N:Dire} und {N:Poser un choix}, ohne die Karte."),

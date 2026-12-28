@@ -92,6 +92,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Na cena da história"),
  ('p', "**Para voltar à história**, é o minijogo que decide. Quando o jogador ganhar, use {N:Aller à la scène} e escolha a continuação. As variáveis mantêm o valor: uma pontuação ou uma escolha ainda conta depois."),
  ('img', 'novel/{langue}/gagner.png', "No minijogo: o jogador toca no urso e a história continua"),
+ ('tip', "Um exemplo pronto: abra “Teste de minijogo” na aba **{N:Exemples}** da tela inicial."),
  ('att', "Com {N:Placer une scène}, o YopD não mostra o joystick dele. Adicione um **{N:Joystick}** e um **{N:Bouton d'action}** na cena do minijogo."),
  ('att', "A seta « {N:une variable} » é verificada uma única vez, no fim do diálogo. Ela não faz sair de um minijogo: use {N:Aller à la scène}."),
  ('p', "**E em 3D?** Os cartões de um projeto Novel são em 2D. Para misturar uma história e um jogo em 3D, crie um projeto 2D ou 3D: ele aceita os dois tipos de cenas. Conte a sua história com os nós {N:Dire} e {N:Poser un choix}, sem o mapa."),

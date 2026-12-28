@@ -92,6 +92,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "在故事场景里"),
  ('p', "**回到故事**由小游戏决定。玩家获胜时，使用{N:Aller à la scène}并选择后面的场景。变量会保留它们的值：分数或选择之后仍然有效。"),
  ('img', 'novel/{langue}/gagner.png', "在小游戏里：玩家碰到小熊，故事就继续"),
+ ('tip', "现成的示例：在主屏幕的**{N:Exemples}**标签里打开“小游戏测试”。"),
  ('att', "使用{N:Placer une scène}时，YopD 不会显示自带的摇杆。请在小游戏的场景里添加一个**{N:Joystick}**和一个**{N:Bouton d'action}**。"),
  ('att', "“{N:une variable}”箭头只在对话结束时检查一次。它不能让玩家离开小游戏：请用{N:Aller à la scène}。"),
  ('p', "**那 3D 呢？**Novel 项目的卡片都是 2D 的。想把故事和 3D 游戏放在一起，请创建 2D 或 3D 项目：两种场景它都支持。用{N:Dire}和{N:Poser un choix}节点讲故事，只是没有地图。"),

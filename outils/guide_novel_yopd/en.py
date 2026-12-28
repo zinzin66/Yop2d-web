@@ -92,6 +92,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "In the story scene"),
  ('p', "**To return to the story**, the mini-game decides. When the player wins, use {N:Aller à la scène} and choose what comes next. Variables keep their value: a score or a choice still counts afterwards."),
  ('img', 'novel/{langue}/gagner.png', "In the mini-game: the player touches the bear, and the story goes on"),
+ ('tip', "A ready-made example: open “Mini-game test” in the **{N:Exemples}** tab of the home screen."),
  ('att', "With {N:Placer une scène}, YopD does not show its own joystick. Add a **{N:Joystick}** and a **{N:Bouton d'action}** to the mini-game scene."),
  ('att', "The “{N:une variable}” arrow is checked only once, at the end of the dialogue. It does not get you out of a mini-game: use {N:Aller à la scène}."),
  ('p', "**What about 3D?** The cards of a Novel project are in 2D. To mix a story and a 3D game, create a 2D or 3D project: it accepts both kinds of scenes. Tell your story with the {N:Dire} and {N:Poser un choix} nodes, without the map."),

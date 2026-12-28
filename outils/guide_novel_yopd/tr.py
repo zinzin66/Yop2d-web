@@ -92,6 +92,7 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Hikâye sahnesinde"),
  ('p', "**Hikâyeye dönmeye** mini oyun karar verir. Oyuncu kazanınca {N:Aller à la scène} kullan ve devamını seç. Değişkenler değerini korur: bir puan ya da seçim sonrasında da geçerlidir."),
  ('img', 'novel/{langue}/gagner.png', "Mini oyunda: oyuncu ayıya dokunur ve hikâye devam eder"),
+ ('tip', "Hazır bir örnek: ana ekranın **{N:Exemples}** sekmesinde “Mini oyun denemesi” projesini aç."),
  ('att', "{N:Placer une scène} ile YopD kendi joystick'ini göstermez. Mini oyun sahnesine bir **{N:Joystick}** ve bir **{N:Bouton d'action}** ekle."),
  ('att', "“{N:une variable}” oku yalnızca bir kez, diyaloğun sonunda denetlenir. Mini oyundan çıkarmaz: {N:Aller à la scène} kullan."),
  ('p', "**Peki 3D?** Novel projesinin kartları 2D'dir. Bir hikâyeyi 3D oyunla birleştirmek için 2D ya da 3D proje oluştur: iki tür sahneyi de kabul eder. Hikâyeni harita olmadan {N:Dire} ve {N:Poser un choix} düğümleriyle anlat."),
