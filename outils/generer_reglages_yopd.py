@@ -82,6 +82,7 @@ def lire(clone):
     for m in re.finditer(r'static const unsigned (CP_CORPS|CP_LIBRES) = (.*?);', code):
         masques[m.group(1)] = valeur(m.group(2))
     en3d = set(re.findall(r'RC_\w+', re.search(r'REGLAGES_3D = (.*?);', code, re.S).group(1)))
+    en3d |= {rc for rc in re.findall(r'\bRC_VO_\w+', code) if 'RC_VO_COMMANDES' in en3d}   # la voiture : écrits d'un bloc (« 511ull << RC_VO_COMMANDES »)
     # Compo3DPermis : les façons de bouger qui existent en 3D
     permis = re.search(r'static bool Compo3DPermis\(int c\) \{ return (.*?); \}', code).group(1)
     expr = re.sub(r'CP_\w+', lambda m: str(codes_cp.index(m.group())), permis).replace('&&', ' and ').replace('||', ' or ')

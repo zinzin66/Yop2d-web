@@ -5768,7 +5768,7 @@ With **Dragged by finger**, the player grabs the object and moves it with a fing
 
 #### In 3D
 
-The window is the same, with fewer settings. **Platformer character** is called **Character (joystick, jump)**, and **Top-down character** does not exist.
+The window is the same, with fewer settings. **Platformer character** is called **Character (joystick, jump)**, and **Top-down character** does not exist. From test build 282, there is also **Car**: read Make a car (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/voiture.html).
 
 #### Going into a house in 3D: the solid shape
 
@@ -6054,6 +6054,64 @@ Tip: Whatever stands on it follows the move. To close it again, add a second nod
 #### Going further
 
 In **Examples**, open the online project “Tilt test”: a slide, a plank to tilt and a roof to finish. And “Drawbridge test”: a bridge, a trapdoor and a seesaw that move during the game. Also read Building with the grid (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/grille.html) and Behaviour (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html).
+
+### YopD help: Make a car you can drive in YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/voiture.html)
+
+A 3D car that accelerates, brakes, drifts and jumps in YopD, without a single node: the controls, the 5 presets, the settings, your own 3D model.
+ℹ️ For YopD, from test build 282. The screenshots are in French.
+
+
+#### The ready-made car
+
+1. In a 3D scene, tap **+ Add...**, then **Car**.
+2. Tap **▶  Play**. It drives **without a single node**, and the camera follows it.
+
+#### Driving
+
+- **Accelerate**: it moves forward. **Brake**: it brakes. Keep your finger on it: it reverses.
+- **<** and **>**: it turns.
+- **Handbrake** during a bend: it drifts.
+- On PC: the arrow keys, and the space bar for the handbrake.
+
+#### The settings
+
+Choose the car. In **Settings**, section **Behaviour**, tap **Settings...**.
+- **Controls**: **Arrows and pedals**, **Joystick and pedals**, **Joystick only** (up = accelerate, down = brake) or **Tilting the device**.
+- **Preset**: **Small car**, **Race car**, **Off-road**, **Truck** or **Kart**. It fills in all six numbers at once.
+- **Grip (%)**: the smaller the number, the more it slides.
+- **Suspension (%)**: small number = soft, it sways. Big number = stiff.
+- **Steering (°)**: the bigger the number, the tighter it turns.
+- **Gets back on its wheels**: when it is upside down, it gets back up by itself after 2 seconds.
+Tip: Choose the preset first, then change the numbers: a new preset replaces them all.
+
+#### With your own 3D model
+
+1. Import your model and place it in the scene.
+2. In **Settings**, section **Behaviour**, choose **Car**.
+The wheels turn if they are separate parts whose name starts with `wheel` or `roue`. If not, the car still drives, but its wheels stay still.
+
+#### A car without a player
+
+Set **Controls** to **None**: the car stays parked. To make it drive by itself, connect **On start** to the **Move** node: 5 = 5 metres per second, which is 18 km/h.
+
+#### Sound, dust and speedometer
+
+- **Engine sound...**: the engine noise, off at first. Read Engine, dust and tyre marks (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/objet.html#moteur).
+- **Dust and marks...**: already on for the ready-made car.
+- **Speedometer**: add it to your HUD scene. It shows the speed of the object the camera follows.
+
+#### If it does not work
+
+- **Car is not in the list**: it only exists in a 3D scene.
+- **It goes backwards when I accelerate**: the front of your model is on the wrong side. Turn it around in a 3D program, or use another one.
+- **It goes through a wall**: set the wall to **Solid (does not move)**.
+- **The camera does not follow it**: in **Scene settings...**, section **Camera**, choose it in **Follow object**.
+- **The car of an old project does not drift**: it is still a character. In **Behaviour**, choose **Car**.
+
+#### Going further
+
+In **Examples**, open the online project “Car test”: a ramp, a slalom, crates and bumps. Also read Camera of a 3D scene (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/camera-3d.html) and Behaviour (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/comportement.html).
 
 ### YopD help: Building with the snap grid in YopD
 (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/grille.html)
@@ -6420,7 +6478,7 @@ For the game screen and the other exports, read Project menu (https://zinzin66.g
 ### YopD: all the nodes
 (https://zinzin66.github.io/Yop2d-web/yopd/en/noeuds.html)
 
-The complete list of the 332 nodes of YopD (test build 281): exact English name, French name in brackets, what it does, its settings. Use ONLY these names and settings when you explain a YopD game; if a node is not in this list, YopD does not have it. Direct link to a node: the page above + the #anchor given after its name.
+The complete list of the 332 nodes of YopD (test build 282): exact English name, French name in brackets, what it does, its settings. Use ONLY these names and settings when you explain a YopD game; if a node is not in this list, YopD does not have it. Direct link to a node: the page above + the #anchor given after its name.
 
 How to read the list:
 
@@ -6484,7 +6542,7 @@ How to read the list:
 - Back and forth [Aller-retour] (#patrouille): The object goes back and forth by itself over this distance. Settings: Object: one object of the scene; Slider: from 0.5 to 10 m (at first: 3 m).
 - Throw forward [Lancer devant soi] (#lancer): The object goes off in front of itself at this speed, like a thrown ball. Settings: Object: one object of the scene; Slider: from 1 to 20 m/s (at first: 8 m/s).
 - Move by tilting [Bouger en penchant] (#pencher): The player steers the object by tilting the device. This value is its top speed. Settings: Object: one object of the scene; Slider: from 0.5 to 15 m/s (at first: 5 m/s).
-- Change behaviour [Changer le comportement] (#comportement): Changes the way the object moves during the game. Its original behavior comes back when the game stops. Settings: Object: one object of the scene; Choices: Scenery (pass through) · Solid (does not move) · Falls (gravity) · Platformer character · Top-down character · Patrol · Moving platform · Dragged by finger.
+- Change behaviour [Changer le comportement] (#comportement): Changes the way the object moves during the game. Its original behavior comes back when the game stops. Settings: Object: one object of the scene; Choices: Scenery (pass through) · Solid (does not move) · Falls (gravity) · Platformer character · Top-down character · Patrol · Moving platform · Dragged by finger · Car (3D).
 - Place at [Placer à] (#placer): Puts the object at this place at once. 0, 0 = the center of the frame; in 2D, Y goes up. In 3D, the boxes are X and Z (on the ground). Settings: Object: one object of the scene; X; Y.
 - Move by [Déplacer de] (#deplacer): Shifts the object from where it is, in meters. Negative X = to the left. In 3D, the boxes are X and Z (on the ground). Settings: Object: one object of the scene; Added X: at first: 1; Added Y: at first: 0.
 - Glide to an object [Glisser vers un objet] (#glisser): The first object smoothly joins the second one, in this time. Settings: Object: two objects of the scene; Slider: from 0.25 to 10 s (at first: 1 s).
@@ -6802,7 +6860,7 @@ How to read the list:
 
 ### YopD online projects
 
-66 ready-made projects open from the "Online" tab of YopD's start screen (they are YopD projects: the current Yop2D cannot open them). Suggest one when it matches what the user wants to make.
+67 ready-made projects open from the "Online" tab of YopD's start screen (they are YopD projects: the current Yop2D cannot open them). Suggest one when it matches what the user wants to make.
 
 Games:
 
@@ -6871,6 +6929,7 @@ Demos and tests:
 - Like the current Yop2D (from test build 166): What YopD learned from the current Yop2D: a short story (expressions, entrances, effects, letters one by one), then the 32 screen filters and ten transition shapes. Watch above all whether a filter stays black or freezes the screen.
 - Flower rain (scripts) (from test build 202): Catch 15 flowers with the basket! The whole game fits in two small scripts explained line by line: open the Scripts folder of the Assets to read and change them.
 - Animation test (from test build 245): A penguin walks, jumps and turns around with a single animation made of keys and image blocks. Tap the star: the “Play named animation” node makes it spin. In the Assets, a sprite sheet to cut up yourself.
+- Car test (from test build 282): Drive a small truck: a ramp, a slalom, crates to knock over and bumps. It drives without a single node.
 - Tilt test (from test build 280): A slide, a plank to tilt and a roof to finish. Tap the plank, then “Rotate”, and drag the red ring. Start the game: the ball rolls.
 - Drawbridge test (from test build 281): Walk on the yellow slab: the bridge comes down and you cross. The blue one raises it, the red one opens the trapdoor. All made with the “Tilt an object (3D)” node.
 - Snap grid test (from test build 274): The grid is already on. Look at the finished house, then put together the pieces next to it: they snap edge to edge. Start the game to walk in with the knight.
