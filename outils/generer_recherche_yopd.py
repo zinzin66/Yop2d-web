@@ -29,7 +29,7 @@ INFO_REGLAGES = json.load(open(os.path.join(ICI, 'recherche_yopd', 'reglages.jso
 NOMS_REGLAGES = INFO_REGLAGES['noms']
 COMPS = {'2d1': "Solide (ne bouge pas)", '2d2': "Tombe (gravité)", '2d3': "Personnage de plateforme", '2d4': "Personnage vu de dessus", '2d5': "Patrouille",
          '2d6': "Plateforme mobile", '2d7': "Glissé au doigt", '3d1': "Solide (ne bouge pas)", '3d2': "Tombe (gravité)",
-         '3d3': "Personnage (joystick, saut)", '3d5': "Patrouille", '3d6': "Plateforme mobile", '3d7': "Glissé au doigt"}
+         '3d3': "Personnage (joystick, saut)", '3d5': "Patrouille", '3d6': "Plateforme mobile", '3d7': "Glissé au doigt", '3d8': "Voiture"}
 OBJETS = {'joystick': "Joystick", 'bouton_action': "Bouton d'action", 'ui_compteur': "Compteur", 'ui_bouton': "Bouton avec texte", 'ui_onglets': "Onglets", 'ui_panneau': "Panneau", 'ui_curseur': "Curseur",
           'ui_case': "Case à cocher", 'ui_interrupteur': "Interrupteur", 'ui_liste': "Liste de choix", 'ui_choix': "Choix unique",
           'ui_nombre': "Nombre − / +", 'ui_etoiles': "Étoiles", 'ui_jauge': "Jauge ronde", 'barre_progression': "Barre de progression",
@@ -176,7 +176,7 @@ def reglages(langue):
             chemin.insert(0, t['choisir'])
         plus, c = [], info['compo'].get(g['id'])
         if c:
-            seulement = '%s %s%s.' % (t['facons'], ', '.join('**%s**' % N(p) for p in c['pour']), '' if c['trois'] else ' ; ' + t['deuxd'] if langue == 'fr' else '; ' + t['deuxd'])
+            seulement = '%s %s%s.' % (t['facons'], ', '.join('**%s**' % N(p) for p in c['pour']), (' ; ' if langue == 'fr' else '; ') + t['troisd'] if g['id'].startswith(('c-voiture_', 'c-forme_solide')) else '' if c['trois'] else (' ; ' if langue == 'fr' else '; ') + t['deuxd'])
             if c['choix']:
                 plus.append('%s %s' % (t['choix'], ', '.join(N(x) for x in c['choix'])))
             plus.append('%s %s' % (t['depart'], N(c['choix'][int(c['depart'])]) if c['choix'] else t['coche' if c['depart'] else 'pas_coche'] if c['sorte'] == 1 else nombre(c['depart'])))

@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Aracı aç", 'ouvrir'),
  ('p', "Açık bir projede **{N:Outils}** düğmesine, sonra **{N:Musique...}** seçeneğine dokun."),
- ('img', 'musique_1.jpg', "{N:Outils} menüsü: {N:Musique...} sağdaki sütunda"),
+ ('img', 'menus/{langue}/outils.png', "{N:Outils} menüsü: {N:Musique...}, {N:Effets et sons} grubunda"),
  ('p', "**{N:Assets}** üzerinden de gidebilirsin: **{N:Musiques}** klasörü, **{N:Créer}** düğmesi. Daha önce yaptığın bir müziği değiştirmek için onu bu klasörde seç ve **{N:Modifier}** düğmesine dokun."),
 
  ('h2', "2. Aracın ekranı", 'ecran'),

@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Das Werkzeug öffnen", 'ouvrir'),
  ('p', "Tippe in einem geöffneten Projekt auf **{N:Outils}** und dann auf **{N:Musique...}**."),
- ('img', 'musique_1.jpg', "Das Menü {N:Outils}: {N:Musique...} steht in der rechten Spalte"),
+ ('img', 'menus/{langue}/outils.png', "Das Menü {N:Outils}: {N:Musique...} steht in der Gruppe {N:Effets et sons}"),
  ('p', "Du kommst auch über die **{N:Assets}** dorthin: Ordner **{N:Musiques}**, Knopf **{N:Créer}**. Um eine Musik zu ändern, die du schon gemacht hast, wähle sie in diesem Ordner aus und tippe auf **{N:Modifier}**."),
 
  ('h2', "2. Der Bildschirm des Werkzeugs", 'ecran'),

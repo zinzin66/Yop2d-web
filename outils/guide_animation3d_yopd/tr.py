@@ -21,7 +21,7 @@ BLOCS = [
   "**{N:Choisir un modèle}** penceresinde canlandıracağın modelin resmine dokun.",
   "**{N:Pièces}** ya da **{N:Squelette}** sekmesini seç.",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...}, {N:Outils} menüsündedir"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...}, {N:Outils} menüsündedir"),
  ('img', 'anim3d_2.jpg', "Projedeki tüm 3D modeller, resimleriyle"),
  ('tip', "Liste boş mu? Önce Assets'e bir model aktar. Kabul edilen biçimler [Bilmen gerekenler](guide:essentiel) sayfasındadır."),
 

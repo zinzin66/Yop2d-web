@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Membuka alat Musik", 'ouvrir'),
  ('p', "Di proyek yang sedang terbuka, sentuh **{N:Outils}**, lalu **{N:Musique...}**."),
- ('img', 'musique_1.jpg', "Menu {N:Outils}: {N:Musique...} ada di kolom kanan"),
+ ('img', 'menus/{langue}/outils.png', "Menu {N:Outils}: {N:Musique...} ada di kelompok {N:Effets et sons}"),
  ('p', "Kamu juga bisa lewat **{N:Assets}**: folder **{N:Musiques}**, tombol **{N:Créer}**. Untuk mengubah musik yang sudah kamu buat, pilih musiknya di folder itu lalu sentuh **{N:Modifier}**."),
 
  ('h2', "2. Layar alat Musik", 'ecran'),

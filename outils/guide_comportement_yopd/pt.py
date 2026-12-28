@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: o personagem pula através da plataforma e pousa em cima.",
   "**{N:Une échelle}**: um personagem que tem **{N:Grimpe aux échelles}** pode subir nele. Para uma escada, prefira **{N:Décor (traversable)}**: um objeto sólido fecha a passagem.",
  ]),
+ ('tip', "O objeto toca no vazio em volta do desenho? Ajuste a [área de contato](guide:zone) dele."),
 
  ('h2', "Cai", 'tombe'),
  ('p', "Com **{N:Tombe (gravité)}**, o objeto cai, rola, quica e pode ser empurrado: uma bola, uma caixa, uma pedra."),
@@ -94,7 +95,7 @@ BLOCS = [
  ('p', "Com **{N:Glissé au doigt}**, o jogador pega o objeto e o move com o dedo. Quando solta, ele cai. Para um quebra-cabeça, coloque **{N:Gravité (0 = flotte)}** em 0: ele fica onde foi solto."),
 
  ('h2', "Em 3D", '3d'),
- ('p', "A janela é a mesma, com menos ajustes. **{N:Personnage de plateforme}** se chama **{N:Personnage (joystick, saut)}**, e **{N:Personnage vu de dessus}** não existe."),
+ ('p', "A janela é a mesma, com menos ajustes. **{N:Personnage de plateforme}** se chama **{N:Personnage (joystick, saut)}**, e **{N:Personnage vu de dessus}** não existe. A partir do teste 282, há também **{N:Voiture}**: leia [Fazer um carro](guide:voiture)."),
 
  ('h2', "Entrar em uma casa em 3D: a forma sólida", 'forme'),
  ('p', "A partir do teste 271, o ajuste **{N:Forme solide}** (coluna **{N:Physique}**) diz qual forma bloqueia os outros objetos. Um modelo 3D que você muda de **{N:Décor (traversable)}** para **{N:Solide (ne bouge pas)}** recebe **{N:Exacte}** sozinho. Em um projeto antigo, escolha você mesmo."),

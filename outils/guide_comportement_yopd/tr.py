@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: karakter platformun içinden zıplar ve üstüne konar.",
   "**{N:Une échelle}**: **{N:Grimpe aux échelles}** ayarı açık olan bir karakter ona tırmanabilir. Merdiven için **{N:Décor (traversable)}** seçmek daha iyidir: katı bir nesne yolu kapatır.",
  ]),
+ ('tip', "Nesne, çizimin çevresindeki boşlukta mı değiyor? [Temas alanını](guide:zone) ayarla."),
 
  ('h2', "Düşer", 'tombe'),
  ('p', "**{N:Tombe (gravité)}** ile nesne düşer, yuvarlanır, seker ve itilebilir: bir top, bir kasa, bir kaya."),
@@ -94,7 +95,7 @@ BLOCS = [
  ('p', "**{N:Glissé au doigt}** ile oyuncu nesneyi tutar ve parmağıyla taşır. Bırakınca nesne düşer. Yapboz için **{N:Gravité (0 = flotte)}** ayarını 0 yap: bırakıldığı yerde kalır."),
 
  ('h2', "3D'de", '3d'),
- ('p', "Pencere aynıdır, ayarlar daha azdır. **{N:Personnage de plateforme}** orada **{N:Personnage (joystick, saut)}** adını alır, **{N:Personnage vu de dessus}** ise yoktur."),
+ ('p', "Pencere aynıdır, ayarlar daha azdır. **{N:Personnage de plateforme}** orada **{N:Personnage (joystick, saut)}** adını alır, **{N:Personnage vu de dessus}** ise yoktur. 282 numaralı denemeden itibaren **{N:Voiture}** da var: [Araba yapmak](guide:voiture) yardımını oku."),
 
  ('h2', "3D'de bir eve girmek: katı şekil", 'forme'),
  ('p', "271. denemeden itibaren **{N:Forme solide}** ayarı (**{N:Physique}** sütunu) hangi şeklin diğer nesneleri durduracağını belirler. **{N:Décor (traversable)}** seçeneğinden **{N:Solide (ne bouge pas)}** seçeneğine geçirdiğiniz bir 3D model kendiliğinden **{N:Exacte}** alır. Eski bir projede bunu kendiniz seçin."),

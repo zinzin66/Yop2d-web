@@ -24,10 +24,10 @@ LIEUX = [  # (clé, titre du groupe, chemin après « choisis l'objet »)
 
 TEXTES_REGLAGES = {
     'fr': dict(titre="Le réglage", tous="Réglages", objet="Réglages d'un objet", projet="en haut à gauche", choisir="Choisis l'objet dans la scène", droite="à droite", haut="tout en haut", seulement="Visible seulement :",
-               facons="pour", deuxd="en 2D", depart="Au départ :", choix="Choix :", coche="coché", pas_coche="pas coché",
+               facons="pour", deuxd="en 2D", troisd="en 3D", depart="Au départ :", choix="Choix :", coche="coché", pas_coche="pas coché",
                verbes="changer modifier régler rendre donner choisir voir trouver trouve réglage option trop x"),   # verbes : ignorés pour chercher un réglage
     'en': dict(titre="The setting", tous="Settings", objet="Object settings", projet="top left", choisir="Pick the object in the scene", droite="on the right", haut="at the top", seulement="Only shown:",
-               facons="for", deuxd="in 2D", depart="At first:", choix="Choices:", coche="ticked", pas_coche="not ticked",
+               facons="for", deuxd="in 2D", troisd="in 3D", depart="At first:", choix="Choices:", coche="ticked", pas_coche="not ticked",
                verbes="change edit set adjust give choose pick see find setting option put another too x"),
 }
 
@@ -371,6 +371,33 @@ G('c-forme_solide', 'compo', ['Forme solide'], {
            "{N:Simplifiée} : une enveloppe sans creux. Ce qui tombe n'a jamais de creux.", "en 3D, pour un modèle.", "forme solide collision boîte exacte simplifiée creux entrer maison porte arche tunnel intérieur bloque invisible"),
     'en': ("The shape that blocks the other objects. {N:Boîte}: a box around the model. {N:Exacte}: the real shape, hollows included (go into a house, through an open door). "
            "{N:Simplifiée}: a wrapping without hollows. Whatever falls never has hollows.", "in 3D, for a model.", "solid shape collision collider box exact simplified hollow enter house door arch tunnel inside blocks invisible")})
+G('c-voiture_commandes', 'compo', ['Commandes'], {
+    'fr': ("Comment le joueur conduit la voiture. {N:Joystick seul} : haut = accélérer, bas = freiner. {N:Aucune} : elle reste garée, ou ce sont tes nœuds qui la font rouler.", None, "voiture commandes conduire flèches pédales joystick pencher incliner téléphone volant manette"),
+    'en': ("How the player drives the car. {N:Joystick seul}: up = accelerate, down = brake. {N:Aucune}: it stays parked, or your nodes drive it.", None, "car controls drive arrows pedals joystick tilt phone steering wheel")})
+G('c-voiture_modele', 'compo', ['Modèle'], {
+    'fr': ("Un modèle tout prêt : il remplit d'un coup les six nombres (vitesse, accélération, freins, braquage, adhérence, suspension). Choisis-le d'abord, puis change les nombres.", None, "voiture modèle course camion kart tout-terrain petite réglage tout prêt"),
+    'en': ("A ready-made preset: it fills in all six numbers at once (speed, acceleration, brakes, steering, grip, suspension). Choose it first, then change the numbers.", None, "car preset race truck kart off-road small ready-made")})
+G('c-voiture_vitesse', 'compo', ['Vitesse (km/h)'], {
+    'fr': ("La plus grande vitesse de la voiture, en kilomètres par heure.", None, "voiture vitesse maximum rapide lente vite km/h"),
+    'en': ("The top speed of the car, in kilometres per hour.", None, "car speed top maximum fast slow km/h")})
+G('c-voiture_accel', 'compo', ['Accélération'], {
+    'fr': ("Plus le nombre est grand, plus la voiture prend vite de la vitesse.", None, "voiture accélération accélérer démarrer puissance moteur nerveuse lente"),
+    'en': ("The bigger the number, the faster the car gains speed.", None, "car acceleration accelerate start power engine quick slow")})
+G('c-voiture_frein', 'compo', ['Freins'], {
+    'fr': ("Plus le nombre est grand, plus la voiture s'arrête court.", None, "voiture frein freins freiner arrêter stopper distance"),
+    'en': ("The bigger the number, the shorter the car takes to stop.", None, "car brake brakes braking stop distance")})
+G('c-voiture_braquage', 'compo', ['Braquage (°)'], {
+    'fr': ("De combien les roues avant tournent. Plus le nombre est grand, plus la voiture tourne court.", None, "voiture braquage tourner virage volant roues direction court serré"),
+    'en': ("How far the front wheels turn. The bigger the number, the tighter the car turns.", None, "car steering turn bend corner wheel tight direction")})
+G('c-voiture_adherence', 'compo', ['Adhérence (%)'], {
+    'fr': ("Comment les pneus tiennent la route. Petit nombre : la voiture glisse et dérape. Grand nombre : elle colle au sol.", None, "voiture adhérence glisser glisse déraper dérapage drift pneus route glace verglas colle"),
+    'en': ("How well the tyres hold the road. Small number: the car slides and drifts. Big number: it sticks to the ground.", None, "car grip slide slip skid drift tyres road ice sticks")})
+G('c-voiture_suspension', 'compo', ['Suspension (%)'], {
+    'fr': ("Petit nombre : molle, la voiture se balance. Grand nombre : dure, comme une voiture de course.", None, "voiture suspension ressort amortisseur molle dure rebondir balancer secouer bosse"),
+    'en': ("Small number: soft, the car sways. Big number: stiff, like a race car.", None, "car suspension spring shock absorber soft stiff bounce sway bump")})
+G('c-voiture_remet', 'compo', ['Se remet sur ses roues'], {
+    'fr': ("Coché : si la voiture est retournée, elle se redresse toute seule après 2 secondes.", None, "voiture retournée renversée toit redresser remettre roues bloquée tonneau"),
+    'en': ("Ticked: if the car is upside down, it gets back up by itself after 2 seconds.", None, "car upside down flipped roof upright wheels stuck roll over")})
 G('c-gravite', 'compo', ['Gravité (0 = flotte)'], {
     'fr': ("1 = l'objet tombe normalement, 2 = plus fort, 0 = il flotte, un nombre négatif = il monte. Pour changer la gravité de toute la scène : {N:Réglages de la scène...}.", None,
            "gravité tomber tombe flotter flotte espace lune monter vite chute"),

@@ -112,6 +112,10 @@ I('toucher', 'objets', '💥', {
     'fr': ("Savoir quand deux objets se touchent", "collision contact toucher touchent cogner heurter détecter choc entrer zone"),
     'en': ("Know when two objects touch", "collision collide contact touch hit bump detect overlap enter zone")},
   noeuds=['Quand se touchent', 'Quand touche un tag', 'Si se touchent', 'Si touche un tag', 'Ne se touchent plus'], guides=['bases#ramasser', 'bases#perdre-vie'], projets=['boule_penche'])
+I('zone', 'objets', '🔲', {
+    'fr': ("Savoir quand on entre dans une zone", "zone entrer entre entrée sortir sortie dedans détecter détection invisible déclencher déclencheur trigger arrivée passage piège secteur endroit"),
+    'en': ("Know when someone enters a zone", "zone area enter entering leave exit inside detect detection invisible trigger finish line trap region")},
+  noeuds=['Quand se touchent', 'Ne se touchent plus'], guides=['bases#zone', 'comportement#decor', 'zone'], aussi=['Quand touche un tag', 'Si se touchent'])
 I('detruire', 'objets', '🗑️', {
     'fr': ("Faire disparaître un objet", "détruire supprimer disparaître enlever effacer cacher montrer invisible apparaître"),
     'en': ("Make an object disappear", "destroy delete remove disappear erase hide show invisible appear")},
@@ -151,6 +155,10 @@ I('annuler', 'objets', '↩️', {
     'fr': ("Annuler une erreur, revenir en arrière", "annuler refaire revenir arrière retour erreur trompé défaire rétablir flèche flèches undo redo ctrl z supprimé effacé par erreur récupérer"),
     'en': ("Undo a mistake, go back", "undo redo back mistake error wrong revert restore arrow arrows ctrl z deleted erased by accident recover")},
   guides=['objet#annuler', 'pc#souris'])
+I('zone-contact', 'objets', '🎯', {
+    'fr': ("Régler la zone de contact d'une image", "zone contact collision collisions hitbox boîte précise précision forme rond cercle rectangle polygone points contour automatique transparent vide autour toucher traverser bloque trop tôt masque"),
+    'en': ("Set the contact area of an image", "contact area collision collisions hitbox collider custom accurate shape circle rectangle polygon points outline automatic transparent empty space touch mask")},
+  noeuds=['Quand se touchent'], outils=['Zone de contact...'], guides=['zone', 'comportement#decor'])
 I('comportement', 'objets', '⚙️', {
     'fr': ("Choisir comment un objet bouge (comportement)", "comportement façon bouger réglage réglages fenêtre solide décor traverser traversable bloquer mur sol collision capteur échelle gravité tomber patrouille plateforme sans nœud"),
     'en': ("Choose how an object moves (behaviour)", "behaviour behavior way moving setting settings window solid scenery pass through block wall floor ground collision sensor ladder gravity fall patrol platform without node")},
@@ -339,7 +347,11 @@ I('bords', 'camera', '🖼️', {
 # ----- Sons et vidéo -----
 I('son', 'sons', '🔊', {
     'fr': ("Jouer un bruitage", "son bruit bruitage jouer audio effet sonore"),
-    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], guides=['bases#jouer-son', 'bases#couper-son'])
+    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], outils=['Bruitages...'], guides=['bases#jouer-son', 'bases#couper-son', 'bruitages'])
+I('creer_bruitage', 'sons', '🎛️', {
+    'fr': ("Créer mes propres bruitages", "créer fabriquer inventer bruitage son bruit effet sonore laser explosion saut pièce tir pas voix cloche grotte écho retoucher outil sfx"),
+    'en': ("Make my own sound effects", "create make invent sound effect sfx noise laser explosion jump coin shot footstep voice bell cave echo edit tool")},
+  noeuds=['Jouer un son'], outils=['Bruitages...'], guides=['bruitages'])
 I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},
@@ -367,9 +379,9 @@ I('corde', 'physique', '🪢', {
     'en': ("A rope, a bridge, cutting a rope", "rope cut bridge chain spring link attach tie hang pendulum swing hinge")},
   noeuds=['Relier', 'Couper les liaisons', 'Cordes et liaisons', 'Quand une corde est coupée'], projets=['coupe_corde', 'pont_cordes'])
 I('vehicule', 'physique', '🚗', {
-    'fr': ("Une voiture, un véhicule qui roule", "voiture véhicule rouler roue roues moteur camion conduire course moto"),
-    'en': ("A car, a rolling vehicle", "car vehicle drive wheel wheels motor truck driving race racing bike")},
-  noeuds=['Moteur de roue'], aussi=['Relier'], guides=['objet#moteur'], projets=['petit_bolide', 'balade_camion', 'camion_pousse_tout'])
+    'fr': ("Une voiture, un véhicule qui roule", "voiture véhicule rouler roue roues moteur camion conduire course moto kart auto accélérer freiner frein pédale pédales volant tourner déraper dérapage drift suspension tremplin compteur vitesse pencher"),
+    'en': ("A car, a rolling vehicle", "car vehicle drive wheel wheels motor truck driving race racing bike kart accelerate brake handbrake pedal pedals steering turn drift suspension ramp speedometer tilt")},
+  noeuds=['Moteur de roue'], aussi=['Relier'], comps=['3d8'], guides=['voiture', 'objet#moteur'], projets=['essai_voiture', 'petit_bolide', 'balade_camion', 'camion_pousse_tout'])
 I('accrocher', 'physique', '📎', {
     'fr': ("Accrocher un objet à un autre", "accrocher attacher coller tenir porter main arme suivre suivi"),
     'en': ("Attach an object to another", "attach stick hold carry hand weapon follow parent")}, noeuds=['Accrocher à'], guides=['prendre#objets'])

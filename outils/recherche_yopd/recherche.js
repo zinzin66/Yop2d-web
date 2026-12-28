@@ -138,8 +138,11 @@ function montrerNoeud(noeud, reglages) {
 }
 const trouverNoeud = nom => D.noeuds.findIndex(x => norme(x[0]) === norme(nom));
 
+// les mots qui comptent. En français, « son » est un petit mot (« son épée »), sauf après un article (« créer un son ») ou à la fin (« couper son »)
+const utiles = texte => mots(texte).filter((m, k, l) => !vides.has(m) || LANGUE === 'fr' && m === 'son' && (k === l.length - 1 || /^(un|le|du|mon|ton|ce|au|de)$/.test(l[k - 1])));
+
 function chercher(texte) {
-  const liste = uniques(mots(texte).filter(m => !vides.has(m))), noeud = trouverNoeud(texte);
+  const liste = uniques(utiles(texte)), noeud = trouverNoeud(texte);
   let trouve = liste.length ? noter(D.idees, liste) : [];
   // les réglages qui répondent à (presque) tous les mots ; les idées qui répondent moins bien qu'eux s'effacent
   const precis = liste.filter(m => !VERBES.has(m)), r = precis.length ? noter(D.reglages, precis, 0.75).filter(x => x.part >= 0.7) : [], reglages = r.filter(x => x.note >= 0.8 * r[0].note && x.part >= r[0].part - 0.05).slice(0, 3).map(x => x.i);
@@ -165,7 +168,7 @@ function afficher() { // ce que dit l'adresse : ?q=mots, ?i=idée, ?r=réglage o
     texte = i ? i.t : r ? r.t : noeud >= 0 ? D.noeuds[noeud][0] : a.get('q') || '';
   if (q.value !== texte && document.activeElement !== q || i || r || noeud >= 0) q.value = texte;
   $('x').hidden = !texte;
-  res.hidden = !mots(texte).some(m => !vides.has(m)) && noeud < 0 && trouverNoeud(texte) < 0 && !i && !r; // rien, ou seulement « je veux faire un jeu »
+  res.hidden = !utiles(texte).length && noeud < 0 && trouverNoeud(texte) < 0 && !i && !r; // rien, ou seulement « je veux faire un jeu »
   choix.hidden = !res.hidden;
   if (i) montrer({ titre: i.i + ' ' + i.t, idees: [i], suite: voisines([i], []) });
   else if (r) montrer({ titre: '', idees: [], reglages: [r] });

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fazer um carro para dirigir no YopD | YopD</title>
+<meta name="description" content="Um carro 3D que acelera, freia, derrapa e salta no YopD, sem nenhum nó: os comandos, os 5 modelos, os ajustes, o seu próprio modelo 3D.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/voiture.html">
+<meta property="og:title" content="Fazer um carro para dirigir no YopD | YopD">
+<meta property="og:description" content="Um carro 3D que acelera, freia, derrapa e salta no YopD, sem nenhum nó: os comandos, os 5 modelos, os ajustes, o seu próprio modelo 3D.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/voiture.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/voiture.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/voiture.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/voiture.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/voiture.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/voiture.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/voiture.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/voiture.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/voiture.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/voiture.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/voiture.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/voiture.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/voiture.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/voiture.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../pt/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ajuda ▾</summary><div class="liste">
+<details><summary>🚀 Começar</summary><a href="accueil.html">A tela inicial</a><a href="bases.html">O básico com os nós</a><a href="essentiel.html">O essencial</a><a href="langue.html">Escolher o idioma</a></details>
+<details><summary>🧩 Nós, variáveis e scripts</summary><a href="../../pt/noeuds.html">🧩 Todos os nós</a><a href="variables.html">Variáveis</a><a href="scripts.html">Os scripts no YopD</a><a href="noeud-script.html">Criar um nó com um script</a></details>
+<details open><summary>🎮 Objetos e cenas</summary><a href="objet.html">Ajustes de um objeto</a><a href="comportement.html">Comportamento</a><a href="zone.html">Área de contato</a><a href="voiture.html" class="ici" aria-current="page">Fazer um carro (3D)</a><a href="prendre.html">Pegar e lançar um objeto</a><a href="prefab.html">Prefab</a><a href="interface.html">Botões e interface</a><a href="scene.html">Ajustes da cena</a><a href="lumieres.html">Ajustar as luzes</a><a href="camera-3d.html">Câmera de uma cena 3D</a><a href="bandeau.html">Mover, girar, inclinar (3D)</a><a href="grille.html">Construir com a grade (3D)</a></details>
+<details><summary>🎨 Imagens, textos e música</summary><a href="texte.html">Texto</a><a href="titres.html">Títulos</a><a href="retouche.html">Retoque</a><a href="animation.html">Animação</a><a href="animation-3d.html">Animação 3D</a><a href="particules.html">Efeitos de partículas</a><a href="bruitages.html">Efeitos sonoros</a><a href="musique.html">Música</a></details>
+<details><summary>📖 Histórias e retratos</summary><a href="novel.html">O modo Novel</a><a href="portrait.html">Retrato animado</a></details>
+<details><summary>📦 Compartilhar o jogo, YopD no PC</summary><a href="projet.html">Menu Projeto</a><a href="pc.html">YopD no PC</a></details>
+</div></details>
+<a class="chercher" href="../../pt/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../pt/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Fazer um carro para dirigir no YopD</h1>
+<p>Guia · com capturas</p>
+<p class="langues" dir="ltr"><a href="../voiture.html" hreflang="fr">Français</a> · <a href="../en/voiture.html" hreflang="en">English</a> · <a href="../es/voiture.html" hreflang="es">Español</a> · <a href="../de/voiture.html" hreflang="de">Deutsch</a> · <a href="../it/voiture.html" hreflang="it">Italiano</a> · <strong>Português</strong> · <a href="../ru/voiture.html" hreflang="ru">Русский</a> · <a href="../id/voiture.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/voiture.html" hreflang="tr">Türkçe</a> · <a href="../zh/voiture.html" hreflang="zh">中文</a> · <a href="../ja/voiture.html" hreflang="ja">日本語</a> · <a href="../ar/voiture.html" hreflang="ar">العربية</a> · <a href="../fa/voiture.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para o YopD, a partir da versão de teste 282. As capturas estão em francês.</p>
+<h2 id="prete">O carro já pronto</h2>
+<div class="method"><ol><li>Em uma cena 3D, toque em <strong>+ Adicionar...</strong> e depois em <strong>Carro</strong>.</li><li>Toque em <strong>▶  Jogar</strong>. Ele anda <strong>sem nenhum nó</strong>, e a câmera o segue.</li></ol></div>
+<figure class="capture"><img src="../img/voiture_1.jpg" alt="O projeto de teste: o caminhãozinho, seus comandos e um velocímetro" loading="lazy"><figcaption>O projeto de teste: o caminhãozinho, seus comandos e um velocímetro</figcaption></figure>
+<h2 id="conduire">Dirigir</h2>
+<div class="method"><ul><li><strong>Acelerar</strong>: ele avança. <strong>Frear</strong>: ele freia. Mantenha o dedo: ele dá ré.</li><li><strong>&lt;</strong> e <strong>&gt;</strong>: ele vira.</li><li><strong>Freio de mão</strong> em uma curva: ele derrapa.</li><li>No PC: as setas do teclado, e a barra de espaço para o freio de mão.</li></ul></div>
+<figure class="capture"><img src="../img/voiture_2.jpg" alt="Uma curva com Freio de mão: ele desliza e deixa marcas" loading="lazy"><figcaption>Uma curva com Freio de mão: ele desliza e deixa marcas</figcaption></figure>
+<h2 id="reglages">Os ajustes</h2>
+<p>Escolha o carro. Em <strong>Ajustes</strong>, parte <strong>Comportamento</strong>, toque em <strong>Definições...</strong>.</p>
+<figure class="capture"><img src="../img/voiture_3.jpg" alt="O modo de se mover Carro e seus ajustes" loading="lazy"><figcaption>O modo de se mover Carro e seus ajustes</figcaption></figure>
+<div class="method"><ul><li><strong>Comandos</strong>: <strong>Setas e pedais</strong>, <strong>Joystick e pedais</strong>, <strong>Só joystick</strong> (cima = acelerar, baixo = frear) ou <strong>Inclinar o aparelho</strong>.</li><li><strong>Modelo</strong>: <strong>Carro pequeno</strong>, <strong>Carro de corrida</strong>, <strong>Off-road</strong>, <strong>Caminhão</strong> ou <strong>Kart</strong>. Preenche os seis números de uma vez.</li><li><strong>Aderência (%)</strong>: quanto menor o número, mais ele desliza.</li><li><strong>Suspensão (%)</strong>: número pequeno = macia, ele balança. Número grande = dura.</li><li><strong>Direção (°)</strong>: quanto maior o número, mais fechada é a curva.</li><li><strong>Volta a ficar de pé</strong>: se capotar, ele se endireita sozinho depois de 2 segundos.</li></ul></div>
+<p class="tip">💡 Escolha primeiro o modelo e depois mude os números: um novo modelo troca todos eles.</p>
+<h2 id="modele">Com o seu próprio modelo 3D</h2>
+<div class="method"><ol><li>Importe o seu modelo e coloque-o na cena.</li><li>Em <strong>Ajustes</strong>, parte <strong>Comportamento</strong>, escolha <strong>Carro</strong>.</li></ol></div>
+<p>As rodas giram se forem peças separadas cujo nome começa com <code>wheel</code> ou <code>roue</code>. Se não, o carro anda mesmo assim, mas as rodas ficam paradas.</p>
+<h2 id="seule">Um carro sem jogador</h2>
+<p>Coloque <strong>Comandos</strong> em <strong>Nenhum</strong>: o carro fica estacionado. Para ele andar sozinho, ligue <strong>Ao iniciar</strong> ao nó <strong>Avançar</strong>: 5 = 5 metros por segundo, ou seja, 18 km/h.</p>
+<h2 id="bruit">Barulho, poeira e velocímetro</h2>
+<div class="method"><ul><li><strong>Som do motor...</strong>: o barulho do motor, desligado no início. Leia <a href="objet.html#moteur">Motor, poeira e marcas</a>.</li><li><strong>Poeira e marcas...</strong>: já ligado no carro pronto.</li><li><strong>Velocímetro</strong>: adicione-o à sua cena HUD. Ele mostra a velocidade do objeto que a câmera segue.</li></ul></div>
+<figure class="capture"><img src="../img/voiture_4.jpg" alt="Ele salta da rampa" loading="lazy"><figcaption>Ele salta da rampa</figcaption></figure>
+<h2 id="souci">Se não funcionar</h2>
+<div class="method"><ul><li><strong>Carro não está na lista</strong>: só existe em uma cena 3D.</li><li><strong>Ele vai para trás quando acelero</strong>: a frente do seu modelo está do lado errado. Vire-o em um programa 3D, ou use outro.</li><li><strong>Ele atravessa uma parede</strong>: ajuste a parede para <strong>Sólido (não se move)</strong>.</li><li><strong>A câmera não o segue</strong>: em <strong>Configurações da cena...</strong>, parte <strong>Câmera</strong>, escolha-o em <strong>Seguir o objeto</strong>.</li><li><strong>O carro de um projeto antigo não derrapa</strong>: ele ainda é um personagem. Em <strong>Comportamento</strong>, escolha <strong>Carro</strong>.</li></ul></div>
+<h2 id="plus">Para ir mais longe</h2>
+<p>Em <strong>Exemplos</strong>, abra o projeto on-line “Teste de carro”: uma rampa, um slalom, caixas e lombadas. Leia também <a href="camera-3d.html">Câmera de uma cena 3D</a> e <a href="comportement.html">Comportamento</a>.</p>
+<p class="tip">🚀 <strong>O YopD melhora regularmente!</strong> Ele pode estar um pouco à frente desta ajuda: talvez um botão tenha mudado de lugar ou uma novidade ainda não esteja explicada. Quer testar, tem uma pergunta ou uma ideia? Venha nos ver no <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, vamos responder com prazer.</p>
+</main>
+<footer>YopD · Fazer um carro (3D)</footer>
+</body>
+</html>

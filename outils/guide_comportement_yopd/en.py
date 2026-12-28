@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: the character jumps through the platform and lands on it.",
   "**{N:Une échelle}**: a character with **{N:Grimpe aux échelles}** can climb it. Prefer **{N:Décor (traversable)}** for a ladder: a solid object blocks the way.",
  ]),
+ ('tip', "Does the object touch things in the empty space around the drawing? Set its [contact area](guide:zone)."),
 
  ('h2', "Falls", 'tombe'),
  ('p', "With **{N:Tombe (gravité)}**, the object falls, rolls, bounces and can be pushed: a ball, a crate, a rock."),
@@ -94,7 +95,7 @@ BLOCS = [
  ('p', "With **{N:Glissé au doigt}**, the player grabs the object and moves it with a finger. When released, it falls. For a puzzle, set **{N:Gravité (0 = flotte)}** to 0: it stays where it is dropped."),
 
  ('h2', "In 3D", '3d'),
- ('p', "The window is the same, with fewer settings. **{N:Personnage de plateforme}** is called **{N:Personnage (joystick, saut)}**, and **{N:Personnage vu de dessus}** does not exist."),
+ ('p', "The window is the same, with fewer settings. **{N:Personnage de plateforme}** is called **{N:Personnage (joystick, saut)}**, and **{N:Personnage vu de dessus}** does not exist. From test build 282, there is also **{N:Voiture}**: read [Make a car](guide:voiture)."),
 
  ('h2', "Going into a house in 3D: the solid shape", 'forme'),
  ('p', "From trial 271 on, the **{N:Forme solide}** setting (**{N:Physique}** column) says which shape blocks the other objects. A 3D model you switch from **{N:Décor (traversable)}** to **{N:Solide (ne bouge pas)}** gets **{N:Exacte}** by itself. In an older project, pick it yourself."),

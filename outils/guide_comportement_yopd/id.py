@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: karakter melompat menembus platform lalu mendarat di atasnya.",
   "**{N:Une échelle}**: karakter yang punya **{N:Grimpe aux échelles}** bisa memanjatnya. Untuk tangga, lebih baik pilih **{N:Décor (traversable)}**: objek padat menutup jalan.",
  ]),
+ ('tip', "Objek bersentuhan di ruang kosong sekitar gambar? Atur [area kontak](guide:zone)-nya."),
 
  ('h2', "Jatuh", 'tombe'),
  ('p', "Dengan **{N:Tombe (gravité)}**, objek jatuh, menggelinding, memantul, dan bisa didorong: bola, peti, batu."),
@@ -94,7 +95,7 @@ BLOCS = [
  ('p', "Dengan **{N:Glissé au doigt}**, pemain mengambil objek dan memindahkannya dengan jari. Saat dilepas, objek jatuh. Untuk puzzle, atur **{N:Gravité (0 = flotte)}** ke 0: objek tetap di tempat ia dilepas."),
 
  ('h2', "Dalam 3D", '3d'),
- ('p', "Jendelanya sama, dengan lebih sedikit pengaturan. **{N:Personnage de plateforme}** bernama **{N:Personnage (joystick, saut)}**, dan **{N:Personnage vu de dessus}** tidak ada."),
+ ('p', "Jendelanya sama, dengan lebih sedikit pengaturan. **{N:Personnage de plateforme}** bernama **{N:Personnage (joystick, saut)}**, dan **{N:Personnage vu de dessus}** tidak ada. Mulai uji coba 282, ada juga **{N:Voiture}**: baca [Membuat mobil](guide:voiture)."),
 
  ('h2', "Masuk ke rumah dalam 3D: bentuk padat", 'forme'),
  ('p', "Mulai uji coba 271, pengaturan **{N:Forme solide}** (kolom **{N:Physique}**) menentukan bentuk mana yang menghalangi objek lain. Model 3D yang Anda ubah dari **{N:Décor (traversable)}** ke **{N:Solide (ne bouge pas)}** otomatis mendapat **{N:Exacte}**. Di proyek lama, pilih sendiri."),

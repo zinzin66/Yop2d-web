@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Aracı aç", 'ouvrir'),
  ('p', "2D bir sahnede **{N:Outils}** düğmesine, sonra **{N:Titres...}** seçeneğine dokun."),
- ('img', 'texte_1.jpg', "{N:Outils} menüsü: {N:Titres...} sağdaki sütunun en üstünde"),
+ ('img', 'menus/{langue}/outils.png', "{N:Outils} menüsü: {N:Titres...}, {N:Images et décors} grubunda"),
  ('p', "Sahnende zaten bir metin mi var? [Metin penceresini](guide:texte) aç, **{N:Style}** sayfasına geç ve **{N:En faire un titre...}** düğmesine dokun: araç senin sözcüklerinle açılır."),
 
  ('h2', "2. Yaz ve bir şablon seç", 'modele'),

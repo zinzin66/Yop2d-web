@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**：角色可以从下面跳穿平台，落在上面。",
   "**{N:Une échelle}**：勾选了**{N:Grimpe aux échelles}**的角色可以爬上去。做梯子最好选**{N:Décor (traversable)}**：固体对象会挡住去路。",
  ]),
+ ('tip', "物体在图案周围的空白处就碰到了？请设置它的[接触区域](guide:zone)。"),
 
  ('h2', "下落", 'tombe'),
  ('p', "选**{N:Tombe (gravité)}**，对象会下落、滚动、弹跳，也能被推动：球、箱子、石头。"),
@@ -94,7 +95,7 @@ BLOCS = [
  ('p', "选**{N:Glissé au doigt}**，玩家可以用手指抓住对象并移动它。松开后对象会下落。做拼图时把**{N:Gravité (0 = flotte)}**设为 0：它会停在松手的地方。"),
 
  ('h2', "在 3D 中", '3d'),
- ('p', "窗口一样，设置少一些。**{N:Personnage de plateforme}**叫做**{N:Personnage (joystick, saut)}**，没有**{N:Personnage vu de dessus}**。"),
+ ('p', "窗口一样，设置少一些。**{N:Personnage de plateforme}**叫做**{N:Personnage (joystick, saut)}**，没有**{N:Personnage vu de dessus}**。从测试版 282 起，还有**{N:Voiture}**：请看[做一辆汽车](guide:voiture)。"),
 
  ('h2', "在 3D 中走进房子：碰撞形状", 'forme'),
  ('p', "从测试版 271 开始，**{N:Forme solide}**设置（**{N:Physique}**一栏）决定用什么形状挡住其他对象。把 3D 模型从**{N:Décor (traversable)}**改为**{N:Solide (ne bouge pas)}**时，会自动选用**{N:Exacte}**。旧项目请自己选择。"),

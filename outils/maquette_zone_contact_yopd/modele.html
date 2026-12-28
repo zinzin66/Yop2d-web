@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Zone de contact YopD</title>
+<meta name="claude:search" content="Maquette tactile du réglage « Zone de contact » de YopD, pour les jeux 2D. On choisit un rectangle, un rond, un contour automatique ou des points posés à la main autour d'une image, puis on essaie avec des balles. Éditeur sombre, éditeur de hitbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fond:#1A1F26;--carte:#252B33;--bouton:#2F3B45;--bord:#46505b;--ink:#ECEEF0;--doux:#a9b0b8;--bleu:#85B7EB;--ambre:#FAC775;--rouge:#F08A80}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--fond);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 320px;overflow:hidden}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px;background:var(--carte);border-bottom:1px solid var(--bord)}
+h1{font-size:19px;margin:0}h1 span{color:var(--ambre);font-weight:600;margin-left:8px}
+header .r{margin-left:auto;display:flex;gap:8px}
+button{font:600 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bouton);border:1px solid var(--bord);border-radius:8px;min-height:44px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#40587a;border-color:var(--bleu);color:#dcecff}
+button:disabled{opacity:.4;cursor:default}
+button.ok{background:var(--ambre);border-color:var(--ambre);color:#202020}
+button:focus-visible,input:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+#fl button{font-size:20px;width:46px;padding:0}
+main{position:relative;background:#39424d;overflow:hidden}
+svg#s{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#etat{position:absolute;left:12px;right:12px;top:10px;text-align:center;pointer-events:none}
+#etat span{display:inline-block;background:#1A1F26e6;border-radius:8px;padding:7px 13px;font-weight:600}
+aside{background:var(--carte);border-left:1px solid var(--bord);padding:14px 16px;overflow-y:auto}
+h2{font-size:15px;color:var(--bleu);margin:18px 0 8px}aside>div:first-child h2:first-child{margin-top:0}#opts h2:first-child{margin-top:18px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#formes button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px}
+#formes svg{width:34px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+p{margin:8px 0;color:var(--doux);font-size:14px}
+.n{display:flex;align-items:center;justify-content:space-between;margin:7px 0;gap:10px}
+.n input{width:92px;min-height:44px;font:600 16px Inter,sans-serif;color:var(--ink);background:var(--fond);border:1px solid var(--bleu);border-radius:8px;padding:4px 10px}
+input[type=range]{width:100%;height:44px;accent-color:var(--bleu);margin:0}
+.p{width:100%;margin-top:8px}
+@media(max-width:640px){body{grid-template:auto minmax(0,46%) minmax(0,1fr)/minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--bord)}h1{font-size:17px}}
+</style></head><body>
+<header><h1>Zone de contact<span id="nom"></span></h1>
+<div class="r"><div id="fl"><button id="undo" aria-label="Annuler">↶</button> <button id="redo" aria-label="Refaire">↷</button></div>
+<button id="bReg" aria-pressed="true">Régler</button><button id="bEss" aria-pressed="false">Essayer</button></div></header>
+<main><svg id="s" role="img" aria-label="L'objet et sa zone de contact"></svg><div id="etat" aria-live="polite"><span id="msg"></span></div></main>
+<aside>
+<div id="pReg"><h2>Forme</h2><div class="g" id="formes"></div><div id="opts"></div></div>
+<div id="pEss" hidden><h2>Quelle zone ?</h2><div class="g"><button id="zN">La nouvelle</button><button id="zA">Celle d'aujourd'hui</button></div>
+<h2>Balles</h2><p>Glisse la balle orange contre l'objet, ou fais-en tomber d'autres.</p><button class="ok p" id="pluie">Faire tomber des balles</button>
+<h2>Tourner l'objet : <span id="deg">0</span>°</h2><input type="range" id="rot" min="-180" max="180" step="5" value="0" aria-label="Tourner l'objet"></div>
+<h2>Objet de la maquette</h2><div class="t" id="objs"></div>
+<p>Maquette : dans YopD, ce serait l'objet choisi dans ta scène.</p>
+</aside>
+<script>
+{
+const IMG=/*IMAGES*/;
+const $=i=>document.getElementById(i),svg=$('s');
+const FORMES=[['rect','Rectangle','<rect x="4" y="5" width="26" height="20"/>'],['rond','Rond','<circle cx="17" cy="15" r="11"/>'],['auto','Automatique','<path d="M17 3l4 8 9 2-6 6 1 9-8-4-8 4 1-9-6-6 9-2z"/>'],['main','À la main','<path d="M6 8l20-3 4 16-15 5z"/><g fill="currentColor"><circle cx="6" cy="8" r="2.5"/><circle cx="26" cy="5" r="2.5"/><circle cx="30" cy="21" r="2.5"/><circle cx="15" cy="26" r="2.5"/></g>']];
+let ob='garcon',zones={},hist=[],fut=[],essai=false,ancien=false,rot=0,sel=-1,balles=[],balle=null,anim=0,drag=null;
+const masks={};
+const copy=x=>JSON.parse(JSON.stringify(x)),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+function masque(k){ // Les points visibles de l'image, en petit
+  const o=IMG[k],q=Math.min(1,170/Math.max(o.w,o.h)),P=14,w=Math.round(o.w*q)+2*P,h=Math.round(o.h*q)+2*P;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(o.el,P,P,w-2*P,h-2*P);const d=x.getImageData(0,0,w,h).data,a=new Uint8Array(w*h);
+  let x0=w,y0=h,x1=0,y1=0;
+  for(let i=0;i<a.length;i++)if(d[i*4+3]>90){a[i]=1;const X=i%w,Y=i/w|0;x0=Math.min(x0,X);x1=Math.max(x1,X+1);y0=Math.min(y0,Y);y1=Math.max(y1,Y+1)}
+  masks[k]={a,w,h,q,P,box:{x:(x0-P)/q,y:(y0-P)/q,w:(x1-x0)/q,h:(y1-y0)/q}};
+}
+const aire=p=>{let s=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]});return s/2};
+function contour(k,nb,marge){
+  const m=masks[k],{w,h}=m;let a=m.a;const r=Math.round(marge/100*Math.max(w,h)*.5);
+  if(r){const b=new Uint8Array(w*h);const s=Math.abs(r);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=r>0?0:1;for(let j=-s;j<=s;j++)for(let i=-s;i<=s;i++){if(i*i+j*j>s*s)continue;const X=x+i,Y=y+j,u=X>=0&&Y>=0&&X<w&&Y<h?a[Y*w+X]:0;if(r>0&&u)v=1;if(r<0&&!u)v=0}b[y*w+x]=v}a=b}
+  const at=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&a[y*w+x],e=new Map(),add=(x,y,X,Y)=>{const c=x+','+y;e.has(c)||e.set(c,[]);e.get(c).push([X,Y])};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(at(x,y)){if(!at(x,y-1))add(x,y,x+1,y);if(!at(x+1,y))add(x+1,y,x+1,y+1);if(!at(x,y+1))add(x+1,y+1,x,y+1);if(!at(x-1,y))add(x,y+1,x,y)}
+  let best=[],ba=0;
+  for(const [c,l] of e)while(l.length){const p=[];let n=c;for(;;){const L=e.get(n);if(!L||!L.length)break;const t=L.pop();p.push(t);n=t[0]+','+t[1]}const A=Math.abs(aire(p));if(A>ba){ba=A;best=p}}
+  if(best.length<4)return null;
+  const D=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+  const dp=(p,t)=>{let i=0,m=0;for(let j=1;j<p.length-1;j++){const d=D(p[j],p[0],p[p.length-1]);if(d>m){m=d;i=j}}return m>t?dp(p.slice(0,i+1),t).slice(0,-1).concat(dp(p.slice(i),t)):[p[0],p[p.length-1]]};
+  let f=0,fm=0;best.forEach((p,i)=>{const d=Math.hypot(p[0]-best[0][0],p[1]-best[0][1]);if(d>fm){fm=d;f=i}});
+  const A=best.slice(0,f+1),B=best.slice(f).concat([best[0]]),simple=t=>dp(A,t).slice(0,-1).concat(dp(B,t).slice(0,-1));
+  let lo=0,hi=60;for(let i=0;i<18;i++){const t=(lo+hi)/2;simple(t).length>nb?lo=t:hi=t}
+  return simple(hi).map(p=>[(p[0]-m.P)/m.q,(p[1]-m.P)/m.q]);
+}
+function neuve(k){const o=IMG[k],b=masks[k].box;return{mode:'auto',rect:{x:0,y:0,w:o.w,h:o.h},rond:{x:b.x+b.w/2,y:b.y+b.h/2,r:Math.min(b.w,b.h)/2},prec:18,marge:0,pts:null,poly:contour(k,18,0)}}
+const Z=()=>zones[ob];
+function forme(){const z=Z(),o=IMG[ob];
+  const R=r=>[[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]];
+  if(essai&&ancien)return R({x:0,y:0,w:o.w,h:o.h});
+  if(z.mode==='rect')return R(z.rect);
+  if(z.mode==='rond')return Array.from({length:40},(_,i)=>[z.rond.x+z.rond.r*Math.cos(i*Math.PI/20),z.rond.y+z.rond.r*Math.sin(i*Math.PI/20)]);
+  return z.mode==='auto'?z.poly:z.pts}
+// Place à l'écran
+let W=1,H=1,ech=1,ox=0,oy=0;
+function mesure(){const r=svg.getBoundingClientRect();W=r.width||1;H=r.height||1;const o=IMG[ob];ech=Math.min((W-70)/o.w,(H-110)/o.h);ox=(W-o.w*ech)/2;oy=(H-o.h*ech)/2+18}
+function ecran(p){let x=ox+p[0]*ech,y=oy+p[1]*ech;if(essai&&rot){const cx=ox+IMG[ob].w*ech/2,cy=oy+IMG[ob].h*ech/2,a=rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a),X=x-cx,Y=y-cy;x=cx+X*c-Y*s;y=cy+X*s+Y*c}return[x,y]}
+const image=(x,y)=>[(x-ox)/ech,(y-oy)/ech];
+function poignees(){const z=Z();
+  if(z.mode==='rect'){const r=z.rect,l=[];for(const i of[0,.5,1])for(const j of[0,.5,1])if(i!==.5||j!==.5)l.push({p:[r.x+r.w*i,r.y+r.h*j],i,j});return l}
+  if(z.mode==='rond')return[[1,0],[-1,0],[0,1],[0,-1]].map(d=>({p:[z.rond.x+z.rond.r*d[0],z.rond.y+z.rond.r*d[1]]}));
+  if(z.mode==='main'){const l=z.pts.map((p,n)=>({p,n}));if(z.pts.length<32)z.pts.forEach((p,n)=>{const q=z.pts[(n+1)%z.pts.length];if(Math.hypot(p[0]-q[0],p[1]-q[1])*ech>34)l.push({p:[(p[0]+q[0])/2,(p[1]+q[1])/2],n,mil:1})});return l}
+  return[]}
+const dedans=(p,f)=>{let c=false;for(let i=0,j=f.length-1;i<f.length;j=i++){const a=f[i],b=f[j];if(a[1]>p[1]!==b[1]>p[1]&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+function proche(p,f){let m=1e9,q=p;f.forEach((a,i)=>{const b=f[(i+1)%f.length],dx=b[0]-a[0],dy=b[1]-a[1],t=cl(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1),0,1),c=[a[0]+t*dx,a[1]+t*dy],d=Math.hypot(p[0]-c[0],p[1]-c[1]);if(d<m){m=d;q=c}});return{d:m,q}}
+const touche=(b,f)=>dedans([b.x,b.y],f)||proche([b.x,b.y],f).d<=b.r;
+function dessine(){
+  const o=IMG[ob],F=forme().map(ecran),cx=ox+o.w*ech/2,cy=oy+o.h*ech/2,t=essai&&balle&&touche(balle,F),coul=t?'#FAC775':'#85B7EB';
+  let h='<defs><pattern id="q" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#46515d"/></pattern></defs><rect width="100%" height="100%" fill="url(#q)"/>';
+  h+=`<g transform="rotate(${essai?rot:0} ${cx} ${cy})"><image href="${o.src}" x="${ox}" y="${oy}" width="${o.w*ech}" height="${o.h*ech}" style="image-rendering:${o.px?'pixelated':'auto'}"/>${essai?'':`<rect x="${ox}" y="${oy}" width="${o.w*ech}" height="${o.h*ech}" fill="none" stroke="#c3cad1" stroke-dasharray="4 6" opacity=".6"/>`}</g>`;
+  h+=`<polygon points="${F.map(p=>p.join()).join(' ')}" fill="${coul}" fill-opacity="${t?.42:.24}" stroke="#12161b" stroke-width="5" stroke-linejoin="round"/><polygon points="${F.map(p=>p.join()).join(' ')}" fill="none" stroke="${coul}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(!essai){if(Z().mode==='auto')for(const p of F)h+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#dcecff"/>`;
+    for(const k of poignees()){const p=ecran(k.p),s=!k.mil&&k.n===sel&&Z().mode==='main';h+=k.mil?`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#1A1F26" stroke="#85B7EB" stroke-width="2"/><path d="M${p[0]-3.5} ${p[1]}h7M${p[0]} ${p[1]-3.5}v7" stroke="#dcecff" stroke-width="1.6"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="${s?11:9}" fill="${s?'#FAC775':'#fff'}" stroke="#1A1F26" stroke-width="2.5"/>`}}
+  else{for(const b of balles)h+=`<circle cx="${b.x}" cy="${b.y}" r="${b.r}" fill="#dfe6ee" stroke="#1A1F26" stroke-width="2"/>`;
+    h+=`<circle cx="${balle.x}" cy="${balle.y}" r="${balle.r}" fill="#F29A3A" stroke="#1A1F26" stroke-width="3"/><circle cx="${balle.x-6}" cy="${balle.y-7}" r="5" fill="#ffd9a8"/>`}
+  svg.innerHTML=h;
+  const M={rect:'Tire les ronds blancs, ou glisse la zone.',rond:'Tire un rond blanc, ou glisse la zone.',auto:'YopD suit le dessin, sans le transparent.',main:'Glisse un point. Touche un « + » pour en ajouter un.'};
+  const m=essai?(t?'Ça touche':'Ça ne touche pas'):M[Z().mode];if($('msg').textContent!==m)$('msg').textContent=m;$('msg').style.color=t?'#FAC775':'';
+}
+function change(f){const a=copy(zones);f();note(a)}
+function note(a){if(JSON.stringify(a)===JSON.stringify(zones))return;hist.push({ob,z:a});if(hist.length>60)hist.shift();fut=[];tout()}
+function choix(m){change(()=>{const z=Z();if(m==='main'&&!z.pts)z.pts=copy(z.poly);z.mode=m});sel=-1;tout()}
+function options(){
+  const z=Z(),o=IMG[ob],pc=(v,t)=>Math.round(v/t*100),num=(id,n,v)=>`<label class="n">${n}<input id="${id}" type="number" inputmode="numeric" value="${v}"></label>`;let h='<h2>Réglages</h2>';
+  if(z.mode==='rect')h+=num('rw','Largeur (%)',pc(z.rect.w,o.w))+num('rh','Hauteur (%)',pc(z.rect.h,o.h))+num('rx','Décalage X (%)',pc(z.rect.x+z.rect.w/2-o.w/2,o.w))+num('ry','Décalage Y (%)',pc(o.h/2-z.rect.y-z.rect.h/2,o.h))+'<div class="g"><button id="aj">Serrer sur le dessin</button><button id="ent">Image entière</button></div>';
+  if(z.mode==='rond')h+=num('cr','Taille (%)',pc(z.rond.r*2,o.w))+num('cx','Décalage X (%)',pc(z.rond.x-o.w/2,o.w))+num('cy','Décalage Y (%)',pc(o.h/2-z.rond.y,o.h))+'<button class="p" id="ajr">Centrer sur le dessin</button>';
+  if(z.mode==='auto')h+=`<p>Précision</p><div class="t">${[[10,'Simple'],[18,'Moyenne'],[30,'Fine']].map(p=>`<button data-p="${p[0]}" aria-pressed="${z.prec===p[0]}" style="padding:6px 2px">${p[1]}</button>`).join('')}</div><label><p>Marge : ${z.marge>0?'+':''}${z.marge} %</p><input id="marge" type="range" min="-10" max="10" step="2" value="${z.marge}"></label><button class="p" id="ret">Retoucher les points</button>`;
+  if(z.mode==='main')h+=`<p>${z.pts.length} points sur 32</p><div class="g"><button id="enl" ${sel<0||z.pts.length<4?'disabled':''}>Enlever le point</button><button id="rep">Reprendre le contour</button></div>`;
+  $('opts').innerHTML=h;
+  const on=(i,f,e='onclick')=>{if($(i))$(i)[e]=f},val=i=>{const v=parseFloat($(i).value);return isFinite(v)?v/100:null};
+  const rc=()=>{const w=val('rw'),k=val('rh'),x=val('rx'),y=val('ry');if([w,k,x,y].includes(null))return tout();change(()=>{const W2=cl(w,.03,2)*o.w,H2=cl(k,.03,2)*o.h;z.rect={w:W2,h:H2,x:o.w/2+cl(x,-1,1)*o.w-W2/2,y:o.h/2-cl(y,-1,1)*o.h-H2/2}})};
+  ['rw','rh','rx','ry'].forEach(i=>on(i,rc,'onchange'));
+  const ro=()=>{const r=val('cr'),x=val('cx'),y=val('cy');if([r,x,y].includes(null))return tout();change(()=>z.rond={r:cl(r,.03,2)*o.w/2,x:o.w/2+cl(x,-1,1)*o.w,y:o.h/2-cl(y,-1,1)*o.h})};
+  ['cr','cx','cy'].forEach(i=>on(i,ro,'onchange'));
+  on('aj',()=>change(()=>z.rect={...masks[ob].box}));on('ent',()=>change(()=>z.rect={x:0,y:0,w:o.w,h:o.h}));on('ajr',()=>change(()=>z.rond=neuve(ob).rond));
+  $('opts').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>change(()=>{z.prec=+b.dataset.p;z.poly=contour(ob,z.prec,z.marge)||z.poly}));
+  on('marge',()=>change(()=>{z.marge=+$('marge').value;z.poly=contour(ob,z.prec,z.marge)||z.poly}),'onchange');
+  on('ret',()=>{sel=-1;change(()=>{z.pts=copy(z.poly);z.mode='main'})});on('rep',()=>{sel=-1;change(()=>z.pts=copy(z.poly))});
+  on('enl',()=>{const n=sel;sel=-1;change(()=>z.pts.splice(n,1))});
+}
+function tout(){
+  $('nom').textContent=IMG[ob].nom;
+  $('formes').innerHTML=FORMES.map(f=>`<button data-m="${f[0]}" aria-pressed="${Z().mode===f[0]}"><svg viewBox="0 0 34 30">${f[2]}</svg>${f[1]}</button>`).join('');
+  $('formes').querySelectorAll('button').forEach(b=>b.onclick=()=>choix(b.dataset.m));
+  $('objs').innerHTML=Object.keys(IMG).map(k=>`<button data-o="${k}" aria-pressed="${k===ob}" style="padding:6px 2px;font-size:14px">${IMG[k].nom}</button>`).join('');
+  $('objs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ob=b.dataset.o;sel=-1;balles=[];mesure();place();tout()});
+  $('undo').disabled=essai||!hist.length;$('redo').disabled=essai||!fut.length;
+  $('bReg').setAttribute('aria-pressed',!essai);$('bEss').setAttribute('aria-pressed',essai);$('pReg').hidden=essai;$('pEss').hidden=!essai;
+  $('zN').setAttribute('aria-pressed',!ancien);$('zA').setAttribute('aria-pressed',ancien);$('deg').textContent=rot;$('rot').value=rot;
+  options();dessine();
+}
+const place=()=>{balle={x:Math.max(30,W*.1),y:H*.3,r:20}};
+const va=(de,vers)=>()=>{const a=de.pop();if(!a)return;vers.push({ob,z:copy(zones)});zones=a.z;ob=a.ob;sel=-1;mesure();tout()};
+$('undo').onclick=()=>va(hist,fut)();$('redo').onclick=()=>va(fut,hist)();
+$('bReg').onclick=()=>{essai=false;balles=[];tout()};$('bEss').onclick=()=>{essai=true;place();tout()};
+$('zN').onclick=()=>{ancien=false;tout()};$('zA').onclick=()=>{ancien=true;tout()};
+$('rot').oninput=()=>{rot=+$('rot').value;$('deg').textContent=rot;dessine()};
+$('pluie').onclick=()=>{for(let i=0;i<26&&balles.length<90;i++)balles.push({x:W/2+(Math.random()-.5)*IMG[ob].w*ech*1.15,y:-20-i*24,r:9,vx:0,vy:0});if(!anim)anim=requestAnimationFrame(pas)};
+function pas(){anim=0;if(!essai)return;const F=forme().map(ecran);
+  for(let n=0;n<3;n++){for(const b of balles){b.vy+=.018;b.x+=b.vx;b.y+=b.vy;
+      const p=proche([b.x,b.y],F),i=dedans([b.x,b.y],F);if(i||p.d<b.r){let nx=b.x-p.q[0],ny=b.y-p.q[1];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;if(i){nx=-nx;ny=-ny}b.x=p.q[0]+nx*b.r;b.y=p.q[1]+ny*b.r;const v=b.vx*nx+b.vy*ny;if(v<0){b.vx-=1.3*v*nx;b.vy-=1.3*v*ny;b.vx*=.995}}}
+    for(let i=0;i<balles.length;i++)for(let j=i+1;j<balles.length;j++){const a=balles[i],b=balles[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r-d;if(m>0&&d>0){const x=dx/d,y=dy/d;a.x-=x*m/2;a.y-=y*m/2;b.x+=x*m/2;b.y+=y*m/2;const v=(b.vx-a.vx)*x+(b.vy-a.vy)*y;if(v<0){a.vx+=v*x*.55;a.vy+=v*y*.55;b.vx-=v*x*.55;b.vy-=v*y*.55}}}}
+  balles=balles.filter(b=>b.y<H+30);dessine();if(balles.length)anim=requestAnimationFrame(pas)}
+const pos=e=>{const r=svg.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+svg.onpointerdown=e=>{if(drag)return;const p=pos(e);
+  if(essai){drag={id:e.pointerId,b:1};balle.x=p[0];balle.y=p[1]}
+  else{const z=Z();if(z.mode==='auto')return;const av=copy(zones);let k=null,m=30;
+    for(const q of poignees()){const s=ecran(q.p),d=Math.hypot(s[0]-p[0],s[1]-p[1])+(q.mil?8:0);if(d<m){m=d;k=q}}
+    if(k&&z.mode==='main'){if(k.mil){z.pts.splice(k.n+1,0,k.p.slice());k={n:k.n+1}}sel=k.n}
+    if(!k&&!dedans(image(...p),forme())){if(sel>=0){sel=-1;tout()}return}
+    drag={id:e.pointerId,k,de:image(...p),z0:copy(z),av}}
+  try{svg.setPointerCapture(e.pointerId)}catch(_){}
+  dessine()};
+svg.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;const p=pos(e);
+  if(drag.b){balle.x=cl(p[0],0,W);balle.y=cl(p[1],0,H);dessine();return}
+  const z=Z(),o=IMG[ob],q=image(...p),dx=q[0]-drag.de[0],dy=q[1]-drag.de[1],a=drag.z0,k=drag.k,mi=o.w*.03;
+  if(z.mode==='rect'){let{x,y,w,h}=a.rect;if(!k){x+=dx;y+=dy}else{let X=x+w,Y=y+h;if(k.i===0)x=Math.min(x+dx,X-mi);if(k.i===1)X=Math.max(X+dx,x+mi);if(k.j===0)y=Math.min(y+dy,Y-mi);if(k.j===1)Y=Math.max(Y+dy,y+mi);w=X-x;h=Y-y}z.rect={x,y,w,h}}
+  if(z.mode==='rond')z.rond=k?{...a.rond,r:Math.max(mi,Math.hypot(q[0]-a.rond.x,q[1]-a.rond.y))}:{...a.rond,x:a.rond.x+dx,y:a.rond.y+dy};
+  if(z.mode==='main'){if(k)z.pts[k.n]=[cl(q[0],-o.w*.3,o.w*1.3),cl(q[1],-o.h*.3,o.h*1.3)];else z.pts=a.pts.map(c=>[c[0]+dx,c[1]+dy])}
+  dessine()};
+svg.onpointerup=svg.onpointercancel=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.b){note(d.av);tout()}};
+window.claude?.hot?.snapshot(()=>({ob,zones}));
+Promise.all(Object.values(IMG).map(o=>new Promise(r=>{o.el=new Image();o.el.onload=r;o.el.src=o.src}))).then(()=>{
+  for(const k in IMG){masque(k);zones[k]=neuve(k)}
+  const go=d=>{if(d?.zones&&Object.keys(IMG).every(k=>d.zones[k])){zones=d.zones;ob=d.ob}
+    mesure();place();tout();const taille=new ResizeObserver(()=>{mesure();if(essai)place();dessine()});taille.observe(svg)};
+  window.claude?.hot?.ready?window.claude.hot.ready(go):go()});
+}
+</script></body></html>

@@ -9,7 +9,7 @@ PIED = "YopD · 项目菜单"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "与整个游戏有关的内容，都在左上角的**{N:Projet}**菜单里。"),
- ('img', 'projet_1.jpg', "{N:Projet}菜单，最上面是项目的名字"),
+ ('img', 'menus/{langue}/projet.png', "{N:Projet}菜单，最上面是项目的名字"),
 
  ('h2', "游戏屏幕", 'ecran'),
  ('p', "在**{N:Écran du jeu...}**窗口里选择玩家能看到什么。"),

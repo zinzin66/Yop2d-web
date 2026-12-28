@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. 打开工具", 'ouvrir'),
  ('p', "在 2D 场景里，点按**{N:Outils}**，然后点按**{N:Titres...}**。"),
- ('img', 'texte_1.jpg', "{N:Outils}菜单：{N:Titres...}在右边一列的最上面"),
+ ('img', 'menus/{langue}/outils.png', "{N:Outils}菜单：{N:Titres...}在{N:Images et décors}这一组里"),
  ('p', "场景里已经有文本了？打开[文本窗口](guide:texte)的**{N:Style}**页面，点按**{N:En faire un titre...}**：工具打开时，你的文字已经在里面了。"),
 
  ('h2', "2. 写标题，选模板", 'modele'),

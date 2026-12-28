@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. افتح الأداة", 'ouvrir'),
  ('p', "في مشروع مفتوح، المس **{N:Outils}**، ثم **{N:Musique...}**."),
- ('img', 'musique_1.jpg', "قائمة {N:Outils}: تجد {N:Musique...} في العمود الأيمن"),
+ ('img', 'menus/{langue}/outils.png', "قائمة {N:Outils}: تجد {N:Musique...} في مجموعة {N:Effets et sons}"),
  ('p', "يمكنك أيضًا المرور من **{N:Assets}**: مجلد **{N:Musiques}**، ثم زر **{N:Créer}**. ولتعديل لحن صنعته من قبل، اختره في هذا المجلد والمس **{N:Modifier}**."),
 
  ('h2', "2. شاشة الأداة", 'ecran'),

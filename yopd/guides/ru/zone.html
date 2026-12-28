@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как настроить зону касания объекта | YopD</title>
+<meta name="description" content="В YopD инструмент «Зона касания» показывает, где картинка на самом деле касается других: прямоугольник, круг, автоматический контур или точки вручную. Больше никаких касаний в пустоте вокруг рисунка.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/zone.html">
+<meta property="og:title" content="Как настроить зону касания объекта | YopD">
+<meta property="og:description" content="В YopD инструмент «Зона касания» показывает, где картинка на самом деле касается других: прямоугольник, круг, автоматический контур или точки вручную. Больше никаких касаний в пустоте вокруг рисунка.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zone.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/zone.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/zone.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/zone.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/zone.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/zone.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/zone.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/zone.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/zone.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/zone.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/zone.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/zone.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/zone.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/zone.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../ru/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Помощь ▾</summary><div class="liste">
+<details><summary>🚀 Первые шаги</summary><a href="accueil.html">Начальный экран</a><a href="bases.html">Основы работы с узлами</a><a href="essentiel.html">Главное о YopD</a><a href="langue.html">Выбор языка</a></details>
+<details><summary>🧩 Узлы, переменные и скрипты</summary><a href="../../ru/noeuds.html">🧩 Все узлы</a><a href="variables.html">Переменные</a><a href="scripts.html">Скрипты в YopD</a><a href="noeud-script.html">Создать узел из скрипта</a></details>
+<details open><summary>🎮 Объекты и сцены</summary><a href="objet.html">Настройки объекта</a><a href="comportement.html">Поведение</a><a href="zone.html" class="ici" aria-current="page">Зона касания</a><a href="voiture.html">Сделать машину (3D)</a><a href="prendre.html">Взять и бросить предмет</a><a href="prefab.html">Префаб</a><a href="interface.html">Кнопки и интерфейс</a><a href="scene.html">Настройки сцены</a><a href="lumieres.html">Настройка света</a><a href="camera-3d.html">Камера 3D-сцены</a><a href="bandeau.html">Двигать, поворачивать, наклонять (3D)</a><a href="grille.html">Строительство по сетке (3D)</a></details>
+<details><summary>🎨 Картинки, тексты и музыка</summary><a href="texte.html">Текст</a><a href="titres.html">Заголовки</a><a href="retouche.html">Ретушь</a><a href="animation.html">Анимация</a><a href="animation-3d.html">3D-анимация</a><a href="particules.html">Эффекты из частиц</a><a href="bruitages.html">Звуковые эффекты</a><a href="musique.html">Музыка</a></details>
+<details><summary>📖 Истории и портреты</summary><a href="novel.html">Режим Novel</a><a href="portrait.html">Живой портрет</a></details>
+<details><summary>📦 Поделиться игрой, YopD на ПК</summary><a href="projet.html">Меню «Проект»</a><a href="pc.html">YopD на ПК</a></details>
+</div></details>
+<a class="chercher" href="../../ru/recherche.html">🔍 Поиск</a>
+<a class="retour" href="../../../ru/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Как настроить зону касания объекта</h1>
+<p>Руководство · со снимками экрана</p>
+<p class="langues" dir="ltr"><a href="../zone.html" hreflang="fr">Français</a> · <a href="../en/zone.html" hreflang="en">English</a> · <a href="../es/zone.html" hreflang="es">Español</a> · <a href="../de/zone.html" hreflang="de">Deutsch</a> · <a href="../it/zone.html" hreflang="it">Italiano</a> · <a href="../pt/zone.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/zone.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/zone.html" hreflang="tr">Türkçe</a> · <a href="../zh/zone.html" hreflang="zh">中文</a> · <a href="../ja/zone.html" hreflang="ja">日本語</a> · <a href="../ar/zone.html" hreflang="ar">العربية</a> · <a href="../fa/zone.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой сборки 286.</p>
+<h2 id="but">Зачем это нужно</h2>
+<p>Картинка — всегда прямоугольник, но рисунок не заполняет его целиком. <strong>Зона касания</strong> — это часть, которая действительно касается: мяч останавливается у рисунка, а не у пустоты вокруг. Больше не нужно прятать невидимый круг за персонажем.</p>
+<h2 id="ouvrir">1. Открыть инструмент</h2>
+<p>Есть три пути, и все ведут на один экран (только в 2D):</p>
+<div class="method"><ul><li>От объекта: нажми на него, затем на значок с точками по углам вверху окна <strong>Настройки</strong>. Кнопка <strong>Зона касания...</strong> есть и в разделе <strong>Поведение</strong>.</li><li>Через меню: <strong>Сервис</strong>, затем <strong>Зона касания...</strong>.</li><li>От картинок: <strong>Сервис</strong>, <strong>Ресурсы...</strong>, нажми на картинку, затем <strong>Зона</strong>.</li></ul></div>
+<figure class="capture" style="max-width:360px"><img src="../img/zone_1.jpg" alt="Значок вверху справа и кнопка Зона касания... в разделе Поведение" loading="lazy"><figcaption>Значок вверху справа и кнопка Зона касания... в разделе Поведение</figcaption></figure>
+<h2 id="forme">2. Выбрать форму</h2>
+<div class="method"><ul><li><strong>Прямоугольник</strong>: тяни за белые кружки. <strong>По рисунку</strong> сразу задаёт нужный размер.</li><li><strong>Круг</strong>: лучший выбор для мяча или круглого персонажа.</li><li><strong>Авто</strong>: YopD идёт по контуру рисунка, без прозрачной части. <strong>Простая</strong>, <strong>Средний</strong> или <strong>Точная</strong> задаёт точность.</li><li><strong>Вручную</strong>: ты сам ставишь точки.</li></ul></div>
+<figure class="capture"><img src="../img/zone_2.jpg" alt="Авто: контур повторил рисунок в форме буквы L, пустой угол больше не считается" loading="lazy"><figcaption>Авто: контур повторил рисунок в форме буквы L, пустой угол больше не считается</figcaption></figure>
+<p class="tip">💡 Сохранять ничего не нужно: всё запоминается сразу. Ошибка? Нажми <strong>↶</strong>.</p>
+<h2 id="points">3. Поставить точки вручную</h2>
+<p>Начни с <strong>Авто</strong>, затем нажми <strong>Править точки</strong>: останется только поправить.</p>
+<div class="method"><ul><li>Перетащи точку, чтобы её сдвинуть.</li><li>Нажми на маленький <strong>+</strong> между двумя точками, чтобы добавить новую.</li><li>Выбери точку и нажми <strong>Убрать точку</strong>.</li><li>Двумя пальцами можно приблизить и работать точнее.</li></ul></div>
+<figure class="capture"><img src="../img/zone_3.jpg" alt="Оранжевая точка — та, которую сейчас двигают" loading="lazy"><figcaption>Оранжевая точка — та, которую сейчас двигают</figcaption></figure>
+<h2 id="qui">4. Все картинки или один объект?</h2>
+<p>Зона хранится вместе с картинкой: её используют все объекты с этой картинкой. Это <strong>Картинка везде</strong>. Если открыть инструмент от объекта, можно выбрать <strong>Только этот объект</strong>: остальные не изменятся.</p>
+<h2 id="essayer">5. Проверить, не запуская игру</h2>
+<p>Нажми <strong>Проба</strong> и подведи оранжевый мяч к рисунку: YopD скажет, касается он или нет. <strong>Бросить мячи</strong> покажет, как мячи по нему катятся.</p>
+<figure class="capture"><img src="../img/zone_4.jpg" alt="Оранжевый мяч на зоне: касается" loading="lazy"><figcaption>Оранжевый мяч на зоне: касается</figcaption></figure>
+<h2 id="savoir">Полезно знать</h2>
+<div class="method"><ul><li><strong>Персонаж платформера</strong>: лучше круг или прямоугольник. С точным контуром он может цепляться за мелкие углы.</li><li><strong>Анимированный персонаж</strong>: одна зона служит для всех его кадров.</li><li><strong>Новая картинка</strong>: когда ставишь её впервые, YopD делает прямоугольник вплотную к рисунку. Картинки, которые уже есть в проекте, не меняются.</li><li><strong>Палец</strong>: <strong>При нажатии на объект</strong> всегда срабатывает на всей картинке.</li></ul></div>
+<h2 id="souci">Если не работает</h2>
+<div class="method"><ul><li><strong>Сквозь объект можно пройти</strong>: у него выбрано <strong>Декор (проходимый)</strong>. Выбери <strong>Твёрдый (не двигается)</strong> в разделе <strong>Поведение</strong>.</li><li><strong>При касании ничего не происходит</strong>: зона только задаёт форму. Что-то запускает узел <strong>При касании</strong>.</li></ul></div>
+<h2 id="plus">Что дальше</h2>
+<p>Выбери, как движется объект, с помощью <a href="comportement.html">поведения</a> или убери фон картинки в <a href="retouche.html">ретуши</a>.</p>
+<p class="tip">🚀 <strong>YopD регулярно становится лучше!</strong> Он может немного опережать эту справку: возможно, кнопка переехала или новинка ещё не описана. Хотите попробовать, есть вопрос или идея? Заходите к нам в <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, мы с радостью ответим.</p>
+</main>
+<footer>YopD · Зона касания</footer>
+</body>
+</html>
