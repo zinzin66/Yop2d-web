@@ -100,7 +100,7 @@ I('vagues', 'ennemis', '🌊', {
 I('defense', 'ennemis', '🏰', {
     'fr': ("Défendre une tour (tower defense)", "tower defense tour défense défendre village vagues"),
     'en': ("Tower defense", "tower defense defend turret village waves")},
-  noeuds=['Trouver le plus proche'], aussi=['Attaquer', 'Suivre le parcours', 'Créer une copie à'], projets=['tour_garde'])
+  noeuds=['Trouver le plus proche'], aussi=['Attaquer', 'Suivre le parcours', 'Créer une copie à'], projets=['night_tower', 'tour_garde'])
 
 # ----- Objets -----
 I('ramasser', 'objets', '🪙', {
