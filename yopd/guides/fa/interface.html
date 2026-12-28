@@ -117,7 +117,7 @@ main [id] { scroll-margin-top: 5rem; }
 <details><summary>راهنما ▾</summary><div class="liste">
 <details><summary>🚀 شروع</summary><a href="accueil.html">صفحه آغاز</a><a href="bases.html">مبانی کار با گره‌ها</a><a href="essentiel.html">نکته‌های اصلی</a><a href="langue.html">انتخاب زبان</a></details>
 <details><summary>🧩 گره‌ها، متغیرها و اسکریپت‌ها</summary><a href="../../fa/noeuds.html">🧩 همهٔ گره‌ها</a><a href="variables.html">متغیرها</a><a href="scripts.html">اسکریپت‌ها در YopD</a><a href="noeud-script.html">ساختن گره با اسکریپت</a></details>
-<details open><summary>🎮 اشیا و صحنه‌ها</summary><a href="objet.html">تنظیم‌های شیء</a><a href="comportement.html">رفتار</a><a href="prefab.html">پریفب</a><a href="interface.html" class="ici" aria-current="page">دکمه‌ها و رابط</a><a href="scene.html">تنظیم‌های صحنه</a><a href="lumieres.html">تنظیم نورها</a><a href="camera-3d.html">دوربین صحنه 3D</a><a href="bandeau.html">جابه‌جایی، چرخاندن، کج کردن (3D)</a><a href="grille.html">ساختن با شبکه (3D)</a></details>
+<details open><summary>🎮 اشیا و صحنه‌ها</summary><a href="objet.html">تنظیم‌های شیء</a><a href="comportement.html">رفتار</a><a href="prendre.html">برداشتن و پرتاب یک شیء</a><a href="prefab.html">پریفب</a><a href="interface.html" class="ici" aria-current="page">دکمه‌ها و رابط</a><a href="scene.html">تنظیم‌های صحنه</a><a href="lumieres.html">تنظیم نورها</a><a href="camera-3d.html">دوربین صحنه 3D</a><a href="bandeau.html">جابه‌جایی، چرخاندن، کج کردن (3D)</a><a href="grille.html">ساختن با شبکه (3D)</a></details>
 <details><summary>🎨 تصویر، متن و موسیقی</summary><a href="texte.html">متن</a><a href="titres.html">عنوان‌ها</a><a href="retouche.html">روتوش</a><a href="animation.html">انیمیشن</a><a href="animation-3d.html">انیمیشن سه‌بعدی</a><a href="particules.html">جلوه‌های ذره‌ای</a><a href="musique.html">موسیقی</a></details>
 <details><summary>📖 داستان‌ها و پرتره‌ها</summary><a href="novel.html">حالت Novel</a><a href="portrait.html">پرتره متحرک</a></details>
 <details><summary>📦 اشتراک‌گذاری بازی، YopD روی رایانه</summary><a href="projet.html">منوی پروژه</a><a href="pc.html">‏YopD روی رایانه</a></details>
@@ -145,7 +145,14 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture"><img src="../img/interface_2.jpg" alt="پنجره سبک یک دکمه" loading="lazy"><figcaption>پنجره سبک یک دکمه</figcaption></figure>
 <div class="method"><ul><li><strong>رنگ متن</strong>: گزینه <strong>خودکار</strong> خودش حروف روشن یا تیره را انتخاب می‌کند.</li><li><strong>قلم</strong>: قلم نوشته.</li><li><strong>رنگ قاب</strong>: خطی دور دکمه. با ضخامت 0 خطی نیست.</li><li><strong>گردی گوشه‌ها</strong>: از چهارگوش تا کاملاً گرد.</li><li><strong>تصویر</strong>: تصویری داخل دکمه، کنار متن، بالای آن یا تنها.</li></ul></div>
 <p><strong>سبک اولیه</strong> همه‌چیز را مثل اول می‌کند.</p>
-<p class="tip attention">⚠️ بعضی عنصرها هنوز این پنجره را ندارند: نوار پیشرفت، کلید، چک‌باکس، لغزنده، ستاره‌ها، جوی‌استیک و دکمه کنش.</p>
+<p class="tip">💡 جوی‌استیک و دکمه کنش هم <strong>سبک...</strong> دارند (از نسخه آزمایشی 260 به بعد): رنگ‌ها، تصویر پایه و گوی، متن و تصویر دکمه.</p>
+<h2 id="hud">تغییر جوی‌استیک و دکمه‌های بازیکن</h2>
+<p>YopD خودش یک جوی‌استیک و یک دکمه پرش نشان می‌دهد. برای گذاشتن مال خودت، یک <strong>HUD</strong> بساز: صحنه‌ای که روی بازی قرار می‌گیرد.</p>
+<figure class="capture"><img src="../img/interface_5.jpg" alt="یک جوی‌استیک و دو دکمه با رنگ‌های خودمان، روی یک بازی 3D" loading="lazy"><figcaption>یک جوی‌استیک و دو دکمه با رنگ‌های خودمان، روی یک بازی 3D</figcaption></figure>
+<div class="method"><ol><li>یک <strong>صحنه 2D</strong> بساز (حتی اگر بازی‌ات 3D است) و نامش را <code>HUD</code> بگذار.</li><li>یک <strong>جوی‌استیک</strong> و یک یا چند <strong>دکمه عمل</strong> اضافه کن. هر جا می‌خواهی بگذارشان.</li><li>برای هر دکمه، نقشش را در <strong>این دکمه انجام می‌دهد</strong> انتخاب کن: <strong>پرش</strong>، <strong>عمل</strong>...</li><li>برای تغییر رنگ‌ها، تصویرها و متن، <strong>سبک...</strong> را بزن.</li><li>در صحنه بازی، این دو گره را اضافه کن:</li></ol></div>
+<figure class="capture"><img src="../img/prendre/fa/hud.png" alt="HUD همراه بازی باز می‌شود" loading="lazy"><figcaption>HUD همراه بازی باز می‌شود</figcaption></figure>
+<p>جوی‌استیک و دکمه YopD ناپدید می‌شوند و مال تو جایشان را می‌گیرد. گره <strong>دکمه فشرده شد</strong> که روی <strong>عمل</strong> تنظیم شده، هر کاری بخواهی انجام می‌دهد. مثال: <a href="prendre.html">برداشتن و پرتاب یک شیء</a>.</p>
+<p class="tip">💡 امتیاز یا نوار جان را هم در این HUD بگذار: روی صفحه می‌مانند.</p>
 <h2 id="curseur">یک لغزنده یا نوار</h2>
 <p><strong>شروع، کمینه، بیشینه</strong>: مقدار هنگام شروع بازی، کوچک‌ترین و بزرگ‌ترین.</p>
 <figure class="capture"><img src="../img/interface_3.jpg" alt="لغزنده‌ای که از 25 شروع می‌شود، بین 0 و 100" loading="lazy"><figcaption>لغزنده‌ای که از 25 شروع می‌شود، بین 0 و 100</figcaption></figure>
@@ -155,7 +162,7 @@ main [id] { scroll-margin-top: 5rem; }
 <h2 id="noeuds">وصل کردنشان با گره‌ها</h2>
 <div class="method"><ul><li><strong>هنگام لمس یک شیء</strong>: بازیکن روی دکمه‌ای می‌زند.</li><li><strong>وقتی یک عنصر رابط تغییر می‌کند</strong>: بازیکن یک کلید، چک‌باکس یا لغزنده را تغییر داده است.</li><li><strong>مقدار یک شیء</strong>، تنظیم‌شده روی <strong>پیشرفت</strong>: خواندن مقدار یک لغزنده یا نوار.</li><li><strong>تغییر پیشرفت</strong>: پر یا خالی کردن یک نوار.</li></ul></div>
 <h2 id="souci">اگر کار نمی‌کند</h2>
-<div class="method"><ul><li><strong>دکمه کاری نمی‌کند</strong>: یک گره <strong>هنگام لمس یک شیء</strong> لازم دارد.</li><li><strong>دکمه پشت چیزی پنهان است</strong>: به آن <strong>Z</strong> بزرگ‌تری بده.</li><li><strong>دکمه‌ای برای سبک نیست</strong>: این عنصر هنوز آن را ندارد، یا صحنه 3D است.</li></ul></div>
+<div class="method"><ul><li><strong>دکمه کاری نمی‌کند</strong>: یک گره <strong>هنگام لمس یک شیء</strong> لازم دارد.</li><li><strong>دکمه پشت چیزی پنهان است</strong>: به آن <strong>Z</strong> بزرگ‌تری بده.</li><li><strong>دکمه‌ای برای سبک نیست</strong>: صحنه 3D است.</li></ul></div>
 <h2 id="plus">برای ادامه</h2>
 <p>برای جا، اندازه و شفافیت، <a href="objet.html">تنظیم‌های شیء</a> را بخوان. برای به یاد سپردن امتیاز یا یک انتخاب، <a href="variables.html">متغیرها</a> را بخوان.</p>
 <p class="tip">🚀 <strong>YopD مرتب بهتر می‌شود!</strong> شاید کمی از این راهنما جلوتر باشد: ممکن است جای دکمه‌ای عوض شده باشد یا چیز تازه‌ای هنوز توضیح داده نشده باشد. می‌خواهید امتحان کنید، سؤال یا ایده‌ای دارید؟ در <a href="https://discord.gg/nHqCcqHZNQ">Discord</a> به ما سر بزنید، با کمال میل پاسخ می‌دهیم.</p>

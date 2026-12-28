@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}**: gambar di dalam tombol, di samping teks, di atasnya, atau sendirian.",
  ]),
  ('p', "**{N:Style de départ}** mengembalikan semuanya seperti semula."),
- ('att', "Beberapa elemen belum punya jendela ini: bar progres, sakelar, kotak centang, penggeser, bintang, joystick, dan tombol aksi."),
+ ('tip', "Joystick dan tombol aksi juga punya **{N:Style...}** (mulai versi uji 260): warna, gambar alas dan bola, teks dan gambar tombol."),
+
+ ('h2', "Mengubah joystick dan tombol pemain", 'hud'),
+ ('p', "YopD menampilkan sendiri sebuah joystick dan tombol lompat. Untuk memakai milikmu, buat **HUD**: adegan yang diletakkan di atas permainan."),
+ ('img', 'interface_5.jpg', "Joystick dan dua tombol dengan warna kita, di atas permainan 3D"),
+ ('ol', [
+  "Buat **adegan 2D** (walaupun permainanmu 3D) dan beri nama `HUD`.",
+  "Tambahkan **{N:Joystick}** dan satu atau beberapa **{N:Bouton d'action}**. Letakkan di mana pun kamu mau.",
+  "Untuk setiap tombol, pilih tugasnya di **{N:Ce bouton fait}**: **{N:Saut}**, **{N:Action}**...",
+  "Ketuk **{N:Style...}** untuk mengubah warna, gambar, dan teks.",
+  "Di adegan permainan, tambahkan dua node ini:",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "HUD terbuka bersama permainan"),
+ ('p', "Joystick dan tombol YopD menghilang: milikmu menggantikannya. Node **{N:Bouton appuyé}**, diatur ke **{N:Action}**, menjalankan apa pun yang kamu mau. Contoh: [Mengambil dan melempar objek](guide:prendre)."),
+ ('tip', "Taruh juga skor atau bar nyawa di HUD ini: semuanya tetap di layar."),
 
  ('h2', "Penggeser atau bar", 'curseur'),
  ('p', "**{N:Départ, min, max}**: nilai saat game dimulai, yang terkecil, dan yang terbesar."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**Tombol tidak melakukan apa-apa**: perlu node **{N:Au clic sur un objet}**.",
   "**Tombol tertutup**: beri **Z** yang lebih besar.",
-  "**Tidak ada tombol untuk gaya**: elemen ini belum punya, atau adegannya 3D.",
+  "**Tidak ada tombol untuk gaya**: adegannya 3D.",
  ]),
 
  ('h2', "Langkah berikutnya", 'plus'),

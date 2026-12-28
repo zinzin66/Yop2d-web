@@ -346,6 +346,10 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   (`jeu`, `noeuds` = 4 images par langue, dont `#gresille` « Une lampe qui grésille », ajoutée le même jour, dans `yopd/guides/img/lumieres/<langue>/`). Idée `force-lampe` dans « Je veux faire… », sitemap. À CHANGER quand YopD aura le nœud « Intensité de la lampe » (A43 d'URGENCES.md du dépôt yopd).
 27/12/2026 : CAMÉRA AU DOIGT EN 3D (essai 278 de YopD, validé) : section `#doigt` de l'aide « Caméra d'une scène 3D » (13 langues ; hors fr / en traduites par Claude, PAS RELUES), image `camera3d_4.jpg` (robot de YopD, doigts dessinés),
   explication du nœud « Caméra au doigt », mots proches de l'idée « zoom », 64e projet en ligne `essai_camera` (essai_camera-1.zip, essai_min 278, aucun texte dans le jeu ; `outils_essai/camera_doigt/` du dépôt yopd).
+28/12/2026 : aide « Prendre, tenir et lancer un objet » (`prendre`, `outils/guide_prendre_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES ; demande d'un testeur) : 2D, 3D, première personne, cacher le corps.
+  Recettes ESSAYÉES par le robot de YopD (essai 280, pas sur tablette) : `photos.py` du même dossier (`essai`, `bouton` = vrai appui sur le HUD, `jeu`, `noeuds`). Ne pas lancer deux fois `photos.py` en même temps (mêmes écrans virtuels).
+  Idées `prendre` et `hud` dans « Je veux faire… », sitemap. NOUVEAU : un lien `(guide:autre#partie)` mène à une partie d'une aide (generer_yopd.py s'arrête si l'ancre n'existe pas).
+  À CHANGER quand YopD aura « Objet dans la main » ou une caméra « Dans ses yeux » plus proche (A48 d'URGENCES.md du dépôt yopd).
 27/12/2026 : aide « Bouger, tourner, pencher (3D) » (`bandeau`, `outils/guide_bandeau_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES) pour le petit bandeau des objets 3D (essai 280 de YopD, validé) :
   boutons, faire un toboggan, `#angle`. 4 captures `bandeau_1..4.jpg` DU ROBOT de YopD (cas `aide_pencher`), en français. Idée `pencher-3d` et fiche de réglage `pencher` dans « Je veux faire… », phrase dans l'aide « objet », sitemap,
   65e projet en ligne `essai_pencher` (essai_pencher-1.zip, essai_min 280, aucun texte dans le jeu ; `outils_essai/pencher/` du dépôt yopd). À CHANGER quand YopD aura un nœud pour pencher pendant le jeu (dernière ligne de « Si ça ne marche pas »).
@@ -359,8 +363,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   24/12/2026 (suite) : + 2 AIDES (13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES ; contrôlées dans le code de l'essai 255) : « Le menu Projet » (`projet`,
   `outils/guide_projet_yopd/`, captures `projet_1..4.jpg` : écran du jeu, partager en zip, publier en APK / page web) et « Boutons et interface » (`interface`, `outils/guide_interface_yopd/`,
   captures `interface_1..4.jpg`, en français et en anglais : bouton, fenêtre Style, curseur / barre, couleur, nœuds). Idée `projet` dans « Je veux faire… », idées bouton / menu / reglages reliées. Sitemap : 26 pages.
-  À CHANGER dans l'aide « interface » quand A32 d'URGENCES.md du dépôt yopd sera fait : 7 éléments n'ont pas encore « Style... » (bloc ⚠️ de la section style + dernière ligne de « Si ça ne marche pas »).
-  RESTE À FAIRE : joystick, bouton d'action, listes / onglets / inventaire (captures à demander), si l'utilisateur veut continuer.
+  FAIT le 28/12/2026 : aide « interface » mise à jour (les 7 éléments ont « Style... » depuis l'essai 260) et section `#hud` (son propre joystick et ses boutons), image `interface_5.jpg`.
+  RESTE À FAIRE : listes / onglets / inventaire (captures à demander), si l'utilisateur veut continuer.
   24/12/2026 : aide « YopD sur PC » (`pc`, `outils/guide_pc_yopd/`, 13 langues ; fr / en par Claude, les 11 autres traduites par Claude, PAS RELUES), écrite d'après le code de
   l'essai Windows 6 (branche `zinzin/intelligent-euler-29hy3x` du dépôt yopd, `WINDOWS.md`) : installer, souris / clavier, tablette <-> PC par zip, export .exe (seulement sur PC), page web.
   PAS possible sur PC : APK, vidéos, écrire un script dans YopD. LE FICHIER WINDOWS EST DANS LES RELEASES de ce dépôt depuis le 25/12 (essai Windows 11 ; aide mise à jour : lien, touche Échap de l'essai 8, astuce « passer » enlevée). Ligne « 💻 » sous le bouton de l'accueil

@@ -361,7 +361,7 @@ I('gravite', 'physique', '🍎', {
 I('lancer', 'physique', '🚀', {
     'fr': ("Lancer ou pousser un objet avec force", "lancer pousser force élan catapulte jeter propulser frapper vitesse"),
     'en': ("Throw or push an object with force", "throw push force launch catapult toss propel kick impulse speed")},
-  noeuds=['Pousser (angle, force)', 'Pousser (3D)', 'Lancer devant soi', 'Régler la vitesse', 'Régler la vitesse (3D)'], guides=['scripts#camera'])
+  noeuds=['Pousser (angle, force)', 'Pousser (3D)', 'Lancer devant soi', 'Régler la vitesse', 'Régler la vitesse (3D)'], guides=['prendre#lancer-2d', 'prendre#lancer-3d', 'scripts#camera'])
 I('corde', 'physique', '🪢', {
     'fr': ("Une corde, un pont, couper une corde", "corde couper pont chaîne ressort relier attacher lier pendre pendule balancer charnière"),
     'en': ("A rope, a bridge, cutting a rope", "rope cut bridge chain spring link attach tie hang pendulum swing hinge")},
@@ -372,7 +372,7 @@ I('vehicule', 'physique', '🚗', {
   noeuds=['Moteur de roue'], aussi=['Relier'], guides=['objet#moteur'], projets=['petit_bolide', 'balade_camion', 'camion_pousse_tout'])
 I('accrocher', 'physique', '📎', {
     'fr': ("Accrocher un objet à un autre", "accrocher attacher coller tenir porter main arme suivre suivi"),
-    'en': ("Attach an object to another", "attach stick hold carry hand weapon follow parent")}, noeuds=['Accrocher à'])
+    'en': ("Attach an object to another", "attach stick hold carry hand weapon follow parent")}, noeuds=['Accrocher à'], guides=['prendre#objets'])
 
 # ----- Cases, cartes, puzzles -----
 I('aligner', 'cases', '💎', {
@@ -509,3 +509,11 @@ I('unites', 'logique', '📏', {
     'fr': ("Les unités et le centre de la scène (mètres, X, Y)", "unité unités mesure mètre mètres pixel pixels degré degrés seconde centre milieu origine zéro coordonnées repère axe axes x y z position coin taille image résolution"),
     'en': ("Units and the centre of the scene (metres, X, Y)", "unit units measure metre metres meter meters pixel pixels degree degrees second centre center middle origin zero coordinates axis axes x y z position corner size image resolution")},
   guides=['essentiel#unites', 'essentiel#centre', 'essentiel#objet', 'essentiel#3d', 'essentiel#taille-images'])
+I('prendre', 'objets', '🤾', {
+    'fr': ("Prendre, tenir et lancer un objet", "prendre ramasser attraper saisir tenir porter main lancer jeter cloche arc balle grenade pierre arme épée première personne fps"),
+    'en': ("Pick up, hold and throw an object", "pick up grab take hold carry hand throw lob toss arc ball grenade rock weapon sword first person fps")},
+  noeuds=['Accrocher à'], aussi=['Quand touche un tag', 'Tirer', 'Faire apparaître', 'Régler la vitesse (3D)'], guides=['prendre', 'prendre#yeux', 'prendre#corps'])
+I('hud', 'interface', '🕹️', {
+    'fr': ("Changer le joystick et les boutons du joueur", "hud interface joystick manette commandes contrôles bouton saut action couleur image changer personnaliser apparence écran joueur"),
+    'en': ("Change the joystick and the player's buttons", "hud ui interface joystick controls control button jump action colour color image change customize custom look screen player")},
+  noeuds=['Ouvrir le HUD', 'Fermer le HUD'], aussi=['Bouton appuyé'], objets=['joystick', 'bouton_action'], guides=['interface#hud', 'interface#style'])

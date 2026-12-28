@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}** : une image dans le bouton, à côté du texte, au-dessus ou toute seule.",
  ]),
  ('p', "**{N:Style de départ}** remet tout comme au début."),
- ('att', "Certains éléments n'ont pas encore cette fenêtre : barre de progression, interrupteur, case à cocher, curseur, étoiles, joystick et bouton d'action."),
+ ('tip', "Le joystick et le bouton d'action ont aussi leur fenêtre **{N:Style...}** (à partir de l'essai 260) : couleurs, image du socle et de la boule, texte et image du bouton."),
+
+ ('h2', "Changer le joystick et les boutons du joueur", 'hud'),
+ ('p', "YopD affiche tout seul un joystick et un bouton de saut. Pour mettre les tiens, fais un **HUD** : une scène posée par-dessus le jeu."),
+ ('img', 'interface_5.jpg', "Un joystick et deux boutons à nos couleurs, par-dessus un jeu en 3D"),
+ ('ol', [
+  "Crée une **scène 2D** (même si ton jeu est en 3D) et appelle-la `HUD`.",
+  "Ajoute un **{N:Joystick}** et un ou plusieurs **{N:Bouton d'action}**. Place-les où tu veux.",
+  "Pour chaque bouton, choisis son rôle dans **{N:Ce bouton fait}** : **{N:Saut}**, **{N:Action}**...",
+  "Touche **{N:Style...}** pour changer les couleurs, les images et le texte.",
+  "Dans la scène du jeu, ajoute ces deux nœuds :",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "Le HUD s'ouvre avec le jeu"),
+ ('p', "Le joystick et le bouton de YopD disparaissent : les tiens les remplacent. Le nœud **{N:Bouton appuyé}**, réglé sur **{N:Action}**, lance ce que tu veux. Exemple : [Prendre et lancer un objet](guide:prendre)."),
+ ('tip', "Mets aussi dans ce HUD le score ou la barre de vie : ils resteront à l'écran."),
 
  ('h2', "Un curseur ou une barre", 'curseur'),
  ('p', "**{N:Départ, min, max}** : la valeur au début du jeu, la plus petite et la plus grande."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**Le bouton ne fait rien** : il lui faut un nœud **{N:Au clic sur un objet}**.",
   "**Le bouton est caché** : donne-lui un **Z** plus grand.",
-  "**Pas de bouton pour le style** : cet élément ne l'a pas encore, ou la scène est en 3D.",
+  "**Pas de bouton pour le style** : la scène est en 3D.",
  ]),
 
  ('h2', "Pour aller plus loin", 'plus'),

@@ -60,6 +60,7 @@ GUIDES = [
     ('bandeau', 'guide_bandeau_yopd'),
     ('grille', 'guide_grille_yopd'),
     ('lumieres', 'guide_lumieres_yopd'),
+    ('prendre', 'guide_prendre_yopd'),
     ('interface', 'guide_interface_yopd'),
     ('projet', 'guide_projet_yopd'),
     ('pc', 'guide_pc_yopd'),
@@ -248,10 +249,12 @@ def forme(texte, langue, ici, noms=None):
     def lien(m):
         cible = m.group(2)
         if cible.startswith('guide:'):
-            guide = cible[6:]
+            guide, _, ancre = cible[6:].partition('#')   # (guide:autre#partie) : droit à une partie de l'aide
             if guide not in dict(GUIDES):
                 sys.exit('Lien vers un guide inconnu : %s' % guide)
-            cible = relatif(ici, page_guide(guide, langue_guides(langue)))   # pas de guide dans la langue : l'anglais
+            if ancre and ancre not in [b[2] for b in charger(dict(GUIDES)[guide], langue_guides(langue)).BLOCS if b[0] == 'h2']:
+                sys.exit("Lien vers une partie inconnue de l'aide %s : %s" % (guide, ancre))
+            cible = relatif(ici, page_guide(guide, langue_guides(langue))) + ('#' + ancre if ancre else '')   # pas de guide dans la langue : l'anglais
         elif cible.startswith('accueil:'):   # l'accueil de YopD dans la même langue, ex. (accueil:essai) = les boutons de téléchargement
             cible = '%s#%s' % (relatif(ici, page_accueil(langue)), cible[8:])
         return '<a href="%s">%s</a>' % (cible, m.group(1))
