@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. ツールを開く", 'ouvrir'),
  ('p', "2Dのシーンで**{N:Outils}**をタッチし、**{N:Titres...}**をタッチします。"),
- ('img', 'texte_1.jpg', "{N:Outils}メニュー：{N:Titres...}は右の列のいちばん上にあります"),
+ ('img', 'menus/{langue}/outils.png', "{N:Outils}メニュー：{N:Titres...}は{N:Images et décors}のグループにあります"),
  ('p', "シーンにもうテキストがありますか？[テキストのウィンドウ](guide:texte)の**{N:Style}**のページを開いて、**{N:En faire un titre...}**をタッチすると、その言葉が入った状態でツールが開きます。"),
 
  ('h2', "2. 書いて、テンプレートを選ぶ", 'modele'),

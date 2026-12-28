@@ -21,7 +21,7 @@ BLOCS = [
   "在 **{N:Choisir un modèle}** 窗口中，点要制作动画的模型图片。",
   "选择 **{N:Pièces}** 或 **{N:Squelette}** 选项卡。",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} 在 {N:Outils} 菜单里"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} 在 {N:Outils} 菜单里"),
  ('img', 'anim3d_2.jpg', "项目中的所有 3D 模型，附带图片"),
  ('tip', "列表是空的？请先在 Assets 中导入一个模型。支持的格式见[必备知识](guide:essentiel)。"),
 

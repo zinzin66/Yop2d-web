@@ -21,7 +21,7 @@ BLOCS = [
   "В окне **{N:Choisir un modèle}** нажми на картинку нужной модели.",
   "Выбери вкладку **{N:Pièces}** или **{N:Squelette}**.",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} находится в меню {N:Outils}"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} находится в меню {N:Outils}"),
  ('img', 'anim3d_2.jpg', "Все 3D-модели проекта с картинками"),
  ('tip', "Список пуст? Сначала импортируй модель в Assets. Подходящие форматы перечислены в справке [Главное о YopD](guide:essentiel)."),
 

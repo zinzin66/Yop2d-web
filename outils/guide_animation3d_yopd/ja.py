@@ -21,7 +21,7 @@ BLOCS = [
   "**{N:Choisir un modèle}** ウィンドウで、動かしたいモデルの画像をタップします。",
   "**{N:Pièces}** か **{N:Squelette}** のタブを選びます。",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} は {N:Outils} メニューにあります"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} は {N:Outils} メニューにあります"),
  ('img', 'anim3d_2.jpg', "プロジェクトのすべての 3D モデルと画像"),
  ('tip', "リストが空ですか？ 先に Assets でモデルを読み込んでください。使える形式は[基本知識](guide:essentiel)にあります。"),
 

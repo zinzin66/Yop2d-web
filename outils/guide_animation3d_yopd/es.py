@@ -21,7 +21,7 @@ BLOCS = [
   "En la ventana **{N:Choisir un modèle}**, toca la imagen del modelo que quieres animar.",
   "Elige la pestaña **{N:Pièces}** o **{N:Squelette}**.",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} está en el menú {N:Outils}"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} está en el menú {N:Outils}"),
  ('img', 'anim3d_2.jpg', "Todos los modelos 3D del proyecto, con su imagen"),
  ('tip', "¿La lista está vacía? Importa primero un modelo en los Assets. Los formatos aceptados están en [Lo esencial](guide:essentiel)."),
 

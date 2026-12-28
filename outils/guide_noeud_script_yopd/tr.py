@@ -15,7 +15,7 @@ BLOCS = [
  ('ol', [
   "{N:Outils} menüsüne, sonra {N:Scripts...} satırına dokunun.",
  ]),
- ('img', 'noeud_script_1.jpg', "{N:Outils} menüsü açık, {N:Scripts...} satırı görünüyor"),
+ ('img', 'menus/{langue}/outils.png', "{N:Outils} menüsü açık, {N:Scripts...} satırı görünüyor"),
  ('p', "{N:Assets} penceresi {N:Scripts} klasöründe açılır. Henüz betik yazılmadıysa klasör boştur."),
  ('img', 'noeud_script_2.jpg', "{N:Scripts} klasörü ve üstteki düğme sırası"),
 

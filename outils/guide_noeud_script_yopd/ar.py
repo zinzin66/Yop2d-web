@@ -15,7 +15,7 @@ BLOCS = [
  ('ol', [
   "المس {N:Outils}، ثم {N:Scripts...}.",
  ]),
- ('img', 'noeud_script_1.jpg', "قائمة {N:Outils} مفتوحة على {N:Scripts...}"),
+ ('img', 'menus/{langue}/outils.png', "قائمة {N:Outils} مفتوحة على {N:Scripts...}"),
  ('p', "تُفتح نافذة {N:Assets} على مجلد {N:Scripts}. يبقى المجلد فارغًا ما دمت لم تكتب أي سكربت."),
  ('img', 'noeud_script_2.jpg', "مجلد {N:Scripts}، وصف الأزرار في الأعلى"),
 

@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. 打开工具", 'ouvrir'),
  ('p', "在打开的项目里，点按**{N:Outils}**，然后点按**{N:Musique...}**。"),
- ('img', 'musique_1.jpg', "{N:Outils}菜单：{N:Musique...}在右边一列"),
+ ('img', 'menus/{langue}/outils.png', "{N:Outils}菜单：{N:Musique...}在{N:Effets et sons}这一组里"),
  ('p', "也可以从 **{N:Assets}** 进入：**{N:Musiques}**文件夹，**{N:Créer}**按钮。要修改已经做好的曲子：在这个文件夹里选择它，然后点按**{N:Modifier}**。"),
 
  ('h2', "2. 工具的画面", 'ecran'),

@@ -15,7 +15,7 @@ BLOCS = [
  ('ol', [
   "Sentuh {N:Outils}, lalu {N:Scripts...}.",
  ]),
- ('img', 'noeud_script_1.jpg', "Menu {N:Outils} terbuka di {N:Scripts...}"),
+ ('img', 'menus/{langue}/outils.png', "Menu {N:Outils} terbuka di {N:Scripts...}"),
  ('p', "Jendela {N:Assets} terbuka di folder {N:Scripts}. Folder ini kosong selama belum ada skrip yang ditulis."),
  ('img', 'noeud_script_2.jpg', "Folder {N:Scripts}, dengan barisan tombol di atas"),
 

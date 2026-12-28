@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Open the tool", 'ouvrir'),
  ('p', "In a 2D scene, tap **{N:Outils}**, then **{N:Titres...}**."),
- ('img', 'texte_1.jpg', "The {N:Outils} menu: {N:Titres...} is at the top of the right column"),
+ ('img', 'menus/{langue}/outils.png', "The {N:Outils} menu: {N:Titres...} is in the {N:Images et décors} group"),
  ('p', "Already have a text in your scene? Open the [Text window](guide:texte), **{N:Style}** page, and tap **{N:En faire un titre...}**: the tool opens with your words."),
 
  ('h2', "2. Write and choose a template", 'modele'),

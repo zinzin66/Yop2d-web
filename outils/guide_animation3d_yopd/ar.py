@@ -21,7 +21,7 @@ BLOCS = [
   "في نافذة **{N:Choisir un modèle}**، المس صورة النموذج الذي تريد تحريكه.",
   "اختر تبويب **{N:Pièces}** أو **{N:Squelette}**.",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} موجودة في قائمة {N:Outils}"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} موجودة في قائمة {N:Outils}"),
  ('img', 'anim3d_2.jpg', "كل النماذج ثلاثية الأبعاد في المشروع مع صورها"),
  ('tip', "القائمة فارغة؟ استورد أولًا نموذجًا في Assets. الصيغ المقبولة موجودة في [أهم ما يجب معرفته](guide:essentiel)."),
 
