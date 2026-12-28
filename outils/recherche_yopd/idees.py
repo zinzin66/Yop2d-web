@@ -112,6 +112,10 @@ I('toucher', 'objets', '💥', {
     'fr': ("Savoir quand deux objets se touchent", "collision contact toucher touchent cogner heurter détecter choc entrer zone"),
     'en': ("Know when two objects touch", "collision collide contact touch hit bump detect overlap enter zone")},
   noeuds=['Quand se touchent', 'Quand touche un tag', 'Si se touchent', 'Si touche un tag', 'Ne se touchent plus'], guides=['bases#ramasser', 'bases#perdre-vie'], projets=['boule_penche'])
+I('zone', 'objets', '🔲', {
+    'fr': ("Savoir quand on entre dans une zone", "zone entrer entre entrée sortir sortie dedans détecter détection invisible déclencher déclencheur trigger arrivée passage piège secteur endroit"),
+    'en': ("Know when someone enters a zone", "zone area enter entering leave exit inside detect detection invisible trigger finish line trap region")},
+  noeuds=['Quand se touchent', 'Ne se touchent plus'], guides=['bases#zone', 'comportement#decor'], aussi=['Quand touche un tag', 'Si se touchent'])
 I('detruire', 'objets', '🗑️', {
     'fr': ("Faire disparaître un objet", "détruire supprimer disparaître enlever effacer cacher montrer invisible apparaître"),
     'en': ("Make an object disappear", "destroy delete remove disappear erase hide show invisible appear")},

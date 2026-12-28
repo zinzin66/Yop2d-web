@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "Para un ruido de puerta, conecta **{N:Jouer un son}** al final."),
 
+ ('h2', "Saber cuándo se entra en una zona", 'zone'),
+ ('p', "Una zona es un rectángulo **invisible durante el juego**. Sirve para lanzar algo cuando **player** entra, y otra cosa cuando sale: un mensaje, una puerta, una trampa, la meta…"),
+ ('img', 'bases/{langue}/zone_scene.png', "En el editor la zona se ve: es el rectángulo verde seleccionado."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**Antes**: toca **{N:+ Ajouter...}** → **{N:Zone}**. Ponla donde quieras y tira de sus tiradores para agrandarla.",
+  "**{N:Quand se touchent}**: elige **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **¡Hola!**",
+  "**{N:Ne se touchent plus}**: elige **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **¡Adiós!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "Durante el juego es invisible, pero **player** está dentro: aparece el mensaje. La línea de puntos, añadida aquí, muestra dónde está."),
+ ('tip', "En lugar del mensaje, conecta lo que quieras: **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "La zona no bloquea a **player**: la atraviesa. Para hacer un muro invisible, elige el [comportamiento](guide:comportement) **{N:Solide (ne bouge pas)}**. Y deja la zona recta: si la giras, sigue reaccionando como si estuviera recta."),
+
  ('h2', "Volver al inicio al caer", 'tomber'),
  ('p', "Si **player** cae en un agujero, vuelve al lugar donde estaba al principio."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

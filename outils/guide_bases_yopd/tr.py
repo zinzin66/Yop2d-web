@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "Kapı sesi için sona **{N:Jouer un son}** düğümünü bağla."),
 
+ ('h2', "Bir bölgeye girildiğini anlamak", 'zone'),
+ ('p', "Bölge, **oyun sırasında görünmeyen** bir dikdörtgendir. **player** içine girince bir şeyi, çıkınca başka bir şeyi başlatır: bir mesaj, bir kapı, bir tuzak, bitiş çizgisi…"),
+ ('img', 'bases/{langue}/zone_scene.png', "Düzenleyicide bölge görünür: seçili yeşil dikdörtgen."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**Önce**: **{N:+ Ajouter...}** → **{N:Zone}** seç. İstediğin yere koy, büyütmek için tutamaçlarını çek.",
+  "**{N:Quand se touchent}**: seç: **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Merhaba!**",
+  "**{N:Ne se touchent plus}**: seç: **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Görüşürüz!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "Oyunda görünmez ama **player** gerçekten içindedir: mesaj çıkar. Buraya eklenen kesik çizgi yerini gösterir."),
+ ('tip', "Mesaj yerine istediğini bağla: **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "Bölge **player** nesnesini durdurmaz: içinden geçer. Görünmez bir duvar yapmak için **{N:Solide (ne bouge pas)}** [davranışını](guide:comportement) seç. Bölgeyi de düz bırak: döndürürsen hâlâ düzmüş gibi tepki verir."),
+
  ('h2', "Düşünce başlangıca dönmek", 'tomber'),
  ('p', "**player** bir çukura düşerse başta bulunduğu yere döner."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

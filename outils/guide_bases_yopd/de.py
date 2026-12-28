@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "Für ein Türgeräusch verbinde am Ende **{N:Jouer un son}**."),
 
+ ('h2', "Wissen, wann jemand eine Zone betritt", 'zone'),
+ ('p', "Eine Zone ist ein Rechteck, das **im Spiel unsichtbar** ist. Sie löst etwas aus, wenn **player** hineingeht, und etwas anderes, wenn er herauskommt: eine Nachricht, eine Tür, eine Falle, das Ziel…"),
+ ('img', 'bases/{langue}/zone_scene.png', "Im Editor sieht man die Zone: Es ist das ausgewählte grüne Rechteck."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**Vorher**: Tippe auf **{N:+ Ajouter...}** → **{N:Zone}**. Setze sie, wohin du willst, und ziehe an ihren Griffen, um sie zu vergrößern.",
+  "**{N:Quand se touchent}**: wähle **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Hallo!**",
+  "**{N:Ne se touchent plus}**: wähle **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Bis bald!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "Im Spiel ist sie unsichtbar, aber **player** ist wirklich darin: Die Nachricht erscheint. Die gestrichelte Linie, hier hinzugefügt, zeigt, wo sie ist."),
+ ('tip', "Statt der Nachricht kannst du verbinden, was du willst: **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "Die Zone hält **player** nicht auf: Er geht hindurch. Für eine unsichtbare Wand wähle das [Verhalten](guide:comportement) **{N:Solide (ne bouge pas)}**. Und lass die Zone gerade: Wenn du sie drehst, reagiert sie weiter so, als wäre sie gerade."),
+
  ('h2', "Nach einem Sturz zurück zum Start", 'tomber'),
  ('p', "Wenn **player** in ein Loch fällt, kehrt er dorthin zurück, wo er am Anfang war."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

@@ -14,7 +14,7 @@ FICHES = [
     ('🏃', 'bouger', ['deplacer-bouton', 'tenir', 'joystick', 'sauter', 'toucher-ecran', 'suivre-doigt', 'glisser', 'aller-retour', 'tourner', 'tomber', 'rester-ecran']),
     ('👾', 'ennemis', ['poursuivre', 'apparaitre', 'tirer', 'toucher-ennemi', 'plusieurs-coups', 'tir-delai']),
     ('⭐', 'score', ['afficher-score', 'ramasser', 'score-10', 'record', 'garder-partie', 'perdre-vie', 'clignoter', 'barre-vie', 'recommencer']),
-    ('📦', 'objets_f', ['cacher-montrer', 'toucher-detruire', 'cle-porte', 'poser', 'changer-image', 'grandir', 'changer-texte']),
+    ('📦', 'objets_f', ['cacher-montrer', 'toucher-detruire', 'cle-porte', 'zone', 'poser', 'changer-image', 'grandir', 'changer-texte']),
     ('🎬', 'jeu', ['changer-scene', 'fondu', 'camera-suit', 'dialogue', 'pause', 'attendre', 'temps', 'temps-fini', 'hasard', 'quitter']),
     ('🔊', 'sons', ['jouer-son', 'couper-son', 'musique', 'trembler', 'etoiles']),
 ]
