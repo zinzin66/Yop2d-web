@@ -21,6 +21,10 @@ BRAVO = {'fr': 'Gagné !', 'en': 'You win!', 'es': '¡Ganaste!', 'de': 'Gewonnen
 BONJOUR = {'fr': 'Bonjour !', 'en': 'Hello!', 'es': '¡Hola!', 'de': 'Hallo!', 'it': 'Ciao!', 'pt': 'Olá!', 'ru': 'Привет!',
            'id': 'Halo!', 'tr': 'Merhaba!', 'zh': '你好！', 'ja': 'こんにちは！', 'ar': 'مرحبًا!', 'fa': 'سلام!'}
 
+ZONE = {'fr': 'Zone', 'en': 'Zone', 'es': 'Zona', 'de': 'Zone', 'it': 'Zona', 'pt': 'Zona', 'ru': 'Зона', 'id': 'Zona', 'tr': 'Bölge', 'zh': '区域', 'ja': 'ゾーン', 'ar': 'منطقة', 'fa': 'ناحیه'}  # le nom que YopD donne à une zone
+REVOIR = {'fr': 'À bientôt !', 'en': 'Bye!', 'es': '¡Adiós!', 'de': 'Bis bald!', 'it': 'A presto!',
+          'pt': 'Até logo!', 'ru': 'До скорого!', 'id': 'Dadah!', 'tr': 'Görüşürüz!', 'zh': '再见！', 'ja': 'またね！', 'ar': 'إلى اللقاء!', 'fa': 'به امید دیدار!'}
+
 
 def obj(nom, modele, x, y, **a):
     o = dict(nom=nom, modele=modele, x=float(x), y=float(y), z=0.0, angle=0.0, taille=1.0, comportement=0)
@@ -81,6 +85,10 @@ def recettes(langue='fr'):
         'cle_porte': ([marche, rond(cle, -1, '#FFC83D', ''), obj(porte, 'forme_carre', 2, 1, teinte='#8A5A2B', comportement=1)],
                       [N(1, 'Quand se touchent', 2, objet=0, objet2=1), N(2, 'Détruire', 3, objet=1), N(3, 'Détruire', objet=2)], {}, ['manche=1,0', 'photo1=2.5'],
                       [(4, 'x', '=player.x')], {'x': (3, 40)}),
+        # la zone est faite comme par « + Ajouter » -> Zone (une forme_carre avec la clé « zone ») ; photos du jeu et de l'éditeur : photo_zone()
+        'zone': ([dict(marche, y=0.0), obj(ZONE[langue], 'forme_carre', 0, 0, teinte='#2FB7A8', taille=2.0, zone=True)],
+                 [N(1, 'Quand se touchent', 2, objet=0, objet2=1), N(2, 'Petit message', texte=BONJOUR[langue]), N(3, 'Ne se touchent plus', 4, objet=0, objet2=1, x=20, y=170),
+                  N(4, 'Petit message', texte=REVOIR[langue], x=250, y=170)], {}, ['manche=1,0', 'gestes=0;0;0;0', 'photo1=1.0'], [(4, 'x', '=player.x')], {'x': (4, 40), 'entre': (1, 1), 'sorti': (1, 1)}),
         'tomber': ([dict(player, comportement=2, x=0.0, y=3.0), obj('sol', 'forme_carre', -5, -3, comportement=1)], [N(1, 'Tombe dans le vide', 2, objet=0), N(2, 'Remettre au départ', objet=0)],
                    {}, ['gestes=0;0;0;0'], [(5, 'y', '=player.y')], {'y': (-12, 3.1)}),
         'camera_suit': ([marche, obj('sol', 'forme_carre', 0, -2)], [N(1, 'Au démarrage', 2), N(2, 'La caméra suit', objet=0)], {}, ['manche=1,0', 'photo1=3.5'], [], {}),
@@ -180,11 +188,15 @@ def essai(nom, ecran):
         d['scenes'][0]['noeuds'] += [N(80, 'Au démarrage', 81), N(81, 'Tourner', objet=2, valeur=90.0)]
         p = json.dumps(d, ensure_ascii=False)
     # Les nœuds en plus pour essayer (pas sur l'image)
-    plus = {'barre_vie': [N(80, 'Quand touche un tag', 81, objet=0, texte='ennemi'), N(81, 'Ajouter à variable', variable='vies', texte='-1')],
+    plus = {'zone': [N(80, 'Quand se touchent', 81, objet=0, objet2=1), N(81, 'Ajouter à variable', variable='entre', texte='1'),
+                     N(82, 'Ne se touchent plus', 83, objet=0, objet2=1), N(83, 'Ajouter à variable', variable='sorti', texte='1')],
+            'barre_vie': [N(80, 'Quand touche un tag', 81, objet=0, texte='ennemi'), N(81, 'Ajouter à variable', variable='vies', texte='-1')],
             'temps_fini': [N(80, 'Au démarrage', 81), N(81, 'Ajouter à variable', variable='tours', texte='1')]}.get(nom)
     if plus:
         d = json.loads(p)
         d['scenes'][0]['noeuds'] += plus
+        if nom == 'zone':
+            d['variables'] += [{'nom': v, 'sorte': 'entier', 'depart': '0', 'montree': False} for v in ('entre', 'sorti')]
         if nom == 'temps_fini':  # 2 secondes au lieu de 30 : la scène recommence au moins une fois
             d['scenes'][0]['noeuds'][1]['texte2'] = '2'
             d['variables'].append({'nom': 'tours', 'sorte': 'entier', 'depart': '0', 'montree': False})
@@ -226,12 +238,35 @@ def photo(langue, nom, ecran):
     return '%s %s %s' % (langue, nom, r[0])
 
 
+
+def photo_zone(langue, ecran):
+    """Fiche « zone » : l'éditeur juste après « + Ajouter » -> Zone (zone_scene.png), et le jeu quand player est dedans (zone_jeu.png)."""
+    from PIL import Image, ImageDraw
+    objets, noeuds, variables, mots, _, _ = recettes(langue)['zone']
+    etats = []
+    for image, prise, objs, plus in (('zone_scene', 'prets.png', objets[:1], ['prets=zone', 'gestes=0']), ('zone_jeu', 'jeu1.png', objets, ['photos'] + mots)):
+        cas = 'photo_%s_%s' % (langue, image)
+        p = projet(langue, objs, noeuds if image == 'zone_jeu' else [], variables)
+        etats.append(robot.lancer(BIN, SORTIE, cas, plus + ['fenetre=1600x900', 'langue=' + langue], lambda b: robot.ecrire(b, p, None), ecran=ecran)[0])
+        im = Image.open(os.path.join(SORTIE, 'cas', cas, prise)).convert('RGB')
+        if image == 'zone_jeu':  # un pointillé là où est la zone (2 m sur 2 au milieu ; 1 m = 70 points), puis seulement le milieu de l'écran
+            d = ImageDraw.Draw(im)
+            for k in range(0, 140, 20):
+                for trait in ((730 + k, 410, 740 + k, 410), (730 + k, 550, 740 + k, 550), (730, 410 + k, 730, 420 + k), (870, 410 + k, 870, 420 + k)):
+                    d.line(trait, fill='#2FB7A8', width=3)
+            im = im.crop((400, 290, 1200, 790))
+        im.quantize(128, dither=0).save(os.path.join(IMAGES, langue, image + '.png'), optimize=True)
+    return '%s zone_scene, zone_jeu %s' % (langue, etats)
+
+
 if __name__ == '__main__':
     noms = os.environ['RECETTE'].split(',') if os.environ.get('RECETTE') else list(recettes())
     if sys.argv[1] == 'essai':
         travail = [lambda i=i, n=n: essai(n, 90 + i) for i, n in enumerate(noms)]
     else:
         travail = [lambda i=i, l=l, n=n: photo(l, n, 90 + i) for i, (l, n) in enumerate((l, n) for l in (sys.argv[2:] or LANGUES) for n in noms)]
+        if 'zone' in noms:
+            travail += [lambda i=i, l=l: photo_zone(l, 90 + i) for i, l in enumerate(sys.argv[2:] or LANGUES, len(travail))]
     with ThreadPoolExecutor(4) as e:
         for r in e.map(lambda t: t(), travail):
             print(r, flush=True)

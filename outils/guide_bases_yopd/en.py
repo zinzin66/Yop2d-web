@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "For a door sound, connect **{N:Jouer un son}** at the end."),
 
+ ('h2', "Know when someone enters a zone", 'zone'),
+ ('p', "A zone is a rectangle that is **invisible during the game**. It starts something when **player** goes in, and something else when it comes out: a message, a door, a trap, the finish line…"),
+ ('img', 'bases/{langue}/zone_scene.png', "In the editor you can see the zone: it is the selected green rectangle."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**First**: tap **{N:+ Ajouter...}** → **{N:Zone}**. Put it where you want, then pull its handles to make it bigger.",
+  "**{N:Quand se touchent}**: choose **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Hello!**",
+  "**{N:Ne se touchent plus}**: choose **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Bye!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "During the game it is invisible, but **player** really is inside: the message appears. The dashed line, added here, shows where it is."),
+ ('tip', "Instead of the message, connect whatever you like: **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "The zone does not block **player**: it goes right through. To make an invisible wall, choose the **{N:Solide (ne bouge pas)}** [behavior](guide:comportement). And keep the zone straight: if you rotate it, it still reacts as if it were straight."),
+
  ('h2', "Go back to the start after a fall", 'tomber'),
  ('p', "If **player** falls into a hole, it returns to where it was at the beginning."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

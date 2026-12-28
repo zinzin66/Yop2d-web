@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "Untuk suara pintu, sambungkan **{N:Jouer un son}** di akhir."),
 
+ ('h2', "Mengetahui saat masuk ke sebuah zona", 'zone'),
+ ('p', "Zona adalah persegi panjang yang **tidak terlihat saat bermain**. Gunanya menjalankan sesuatu saat **player** masuk, dan hal lain saat ia keluar: pesan, pintu, jebakan, garis akhir…"),
+ ('img', 'bases/{langue}/zone_scene.png', "Di editor, zona terlihat: persegi panjang hijau yang dipilih."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**Sebelumnya**: ketuk **{N:+ Ajouter...}** → **{N:Zone}**. Taruh di mana saja, lalu tarik gagangnya untuk memperbesar.",
+  "**{N:Quand se touchent}**: pilih **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Halo!**",
+  "**{N:Ne se touchent plus}**: pilih **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Dadah!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "Saat bermain zona tidak terlihat, tetapi **player** benar-benar di dalamnya: pesannya muncul. Garis putus-putus, ditambahkan di sini, menunjukkan letaknya."),
+ ('tip', "Sebagai ganti pesan, sambungkan apa saja: **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "Zona tidak menghalangi **player**: ia lewat begitu saja. Untuk membuat dinding tak terlihat, pilih [perilaku](guide:comportement) **{N:Solide (ne bouge pas)}**. Biarkan zona tetap lurus: kalau diputar, zona tetap bereaksi seolah-olah lurus."),
+
  ('h2', "Kembali ke awal saat jatuh", 'tomber'),
  ('p', "Jika **player** jatuh ke lubang, ia kembali ke tempatnya semula."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
