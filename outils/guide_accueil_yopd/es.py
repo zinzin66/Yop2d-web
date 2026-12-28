@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "Toca la rueda dentada ⚙, arriba a la derecha."),
- ('img', 'accueil_5.jpg', "La ventana {N:Réglages}"),
+ ('img', 'reglages/{langue}.png', "La ventana {N:Réglages}"),
  ('ul', [
   "**{N:Langue}**: 13 idiomas para elegir. Lee [Elegir el idioma](guide:langue).",
-  "**{N:Taille}**: **{N:Normale}**, **{N:Grande}** o **{N:Très grande}**, para agrandar los textos y los botones de YopD. Tus juegos no cambian.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}** o **{N:Très grande}**, para ajustar el tamaño de los textos y los botones de YopD. **{N:Petite}** deja más espacio para tu juego: está pensado para PC. Tus juegos no cambian.",
   "**{N:Statistiques anonymes}**: desmarca la casilla si no quieres enviarlas.",
   "**{N:Guides}** y **Discord**: leer las ayudas o hacer una pregunta.",
  ]),

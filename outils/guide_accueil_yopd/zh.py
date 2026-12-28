@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "点右上角的齿轮 ⚙。"),
- ('img', 'accueil_5.jpg', "{N:Réglages}窗口"),
+ ('img', 'reglages/{langue}.png', "{N:Réglages}窗口"),
  ('ul', [
   "**{N:Langue}**：有 13 种语言可选。请看[选择语言](guide:langue)。",
-  "**{N:Taille}**：**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，可放大 YopD 的文字和按钮。你的游戏不会改变。",
+  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，用来调整 YopD 文字和按钮的大小。**{N:Petite}**给游戏留出的空间最多，适合电脑使用。你的游戏不会改变。",
   "**{N:Statistiques anonymes}**：如果不想发送，就取消勾选。",
   "**{N:Guides}**和 **Discord**：阅读帮助或提问。",
  ]),

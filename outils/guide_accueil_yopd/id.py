@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "Sentuh roda gigi ⚙ di kanan atas."),
- ('img', 'accueil_5.jpg', "Jendela {N:Réglages}"),
+ ('img', 'reglages/{langue}.png', "Jendela {N:Réglages}"),
  ('ul', [
   "**{N:Langue}**: ada 13 pilihan bahasa. Lihat [Memilih bahasa](guide:langue).",
-  "**{N:Taille}**: **{N:Normale}**, **{N:Grande}**, atau **{N:Très grande}**, untuk memperbesar teks dan tombol YopD. Game-mu tidak berubah.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}**, atau **{N:Très grande}**, untuk mengatur besar teks dan tombol YopD. **{N:Petite}** memberi ruang paling luas untuk game-mu: ukuran ini dibuat untuk PC. Game-mu tidak berubah.",
   "**{N:Statistiques anonymes}**: hapus centangnya jika kamu tidak mau mengirimnya.",
   "**{N:Guides}** dan **Discord**: membaca panduan atau mengajukan pertanyaan.",
  ]),

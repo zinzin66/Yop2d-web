@@ -371,6 +371,8 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
 28/12/2026 : aide « Régler la zone de contact d'un objet » (`zone`, `outils/guide_zone_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES) pour l'outil « Zone de contact » de YopD (essai 286, validé) : ouvrir (3 chemins),
   4 formes, points à la main, image ou objet seul, essayer. 4 captures `zone_1..4.jpg` DU ROBOT de YopD (cas `zone_outil`), en français. Idée `zone-contact` dans « Je veux faire… », astuce dans l'aide « comportement » (section `#decor`), sitemap.
   PAS FAIT : projet d'essai en ligne.
+28/12/2026 : TAILLES DE L'INTERFACE DE YOPD DÉCALÉES (essai 287 : Petite = nouvelle, plus petite ; Normale = l'ancienne Petite ; Grande = l'ancienne Normale ; Très grande = l'ancienne Grande) : aides « accueil » et « langue »
+  (13 langues ; hors fr / en traduites par Claude, PAS RELUES), photo de la fenêtre « Réglages » par langue `yopd/guides/img/reglages/<langue>.png`, faite par `outils/photo_reglages_yopd.py` (robot de YopD ; à relancer si la fenêtre change).
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).

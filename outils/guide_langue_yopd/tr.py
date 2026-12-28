@@ -41,7 +41,7 @@ BLOCS = [
   "**{N:Langue}** satırında, geçerli dilin adını gösteren düğmeye dokunun (örneğin “Türkçe ›”).",
   "Yeni dile dokunun: YopD yeniden başlamadan, hemen değişir.",
  ]),
- ('img', 'langue_1.jpg', "{N:Réglages} penceresi: {N:Langue} satırı en üsttedir"),
+ ('img', 'reglages/{langue}.png', "{N:Réglages} penceresi: {N:Langue} satırı en üsttedir"),
  ('p', "Bir proje açıkken aynı yere **{N:Outils}** menüsünden de ulaşabilirsiniz: “Düzenleyici dili” ile başlayan satıra dokunun."),
  ('tip', "Okuyamadığınız bir dili mi seçtiniz? Ana sayfanın sağ üstündeki çarkı ⚙ bulun, sonra küçük pencerenin **ilk düğmesine** dokunun: dil listesi geri gelir."),
 
@@ -55,7 +55,7 @@ BLOCS = [
 
  ('h2', "Aynı pencerede", 'reglages'),
  ('ul', [
-  "**{N:Taille}**: YopD'nin düğmelerini ve metinlerini büyütmek için {N:Normale}, {N:Grande} ya da {N:Très grande}.",
+  "**{N:Taille}**: YopD'nin yazılarının ve düğmelerinin büyüklüğünü ayarlamak için **{N:Petite}**, **{N:Normale}**, **{N:Grande}** ya da **{N:Très grande}**. **{N:Petite}**, oyununa en çok yeri bırakır: bilgisayar için düşünülmüştür.",
   "**{N:Statistiques anonymes}**: göndermek istemiyorsanız işareti kaldırın.",
   "**{N:Guides}**: YopD'nin yardım sayfalarını açar (13 dilde de vardır).",
  ]),

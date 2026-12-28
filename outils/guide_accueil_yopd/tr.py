@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "Sağ üstteki dişliye ⚙ dokun."),
- ('img', 'accueil_5.jpg', "{N:Réglages} penceresi"),
+ ('img', 'reglages/{langue}.png', "{N:Réglages} penceresi"),
  ('ul', [
   "**{N:Langue}**: seçebileceğin 13 dil var. Bak: [Dili seçmek](guide:langue).",
-  "**{N:Taille}**: YopD'nin yazılarını ve düğmelerini büyütmek için **{N:Normale}**, **{N:Grande}** ya da **{N:Très grande}**. Oyunların değişmez.",
+  "**{N:Taille}**: YopD'nin yazılarının ve düğmelerinin büyüklüğünü ayarlamak için **{N:Petite}**, **{N:Normale}**, **{N:Grande}** ya da **{N:Très grande}**. **{N:Petite}**, oyununa en çok yeri bırakır: bilgisayar için düşünülmüştür. Oyunların değişmez.",
   "**{N:Statistiques anonymes}**: göndermek istemiyorsan işareti kaldır.",
   "**{N:Guides}** ve **Discord**: rehberleri okumak ya da soru sormak için.",
  ]),
