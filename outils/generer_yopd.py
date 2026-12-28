@@ -44,6 +44,7 @@ GUIDES = [
     ('novel', 'guide_novel_yopd'),
     ('portrait', 'guide_portrait_yopd'),
     ('musique', 'guide_musique_yopd'),
+    ('bruitages', 'guide_bruitages_yopd'),
     ('langue', 'guide_langue_yopd'),
     ('particules', 'guide_particules_yopd'),
     ('animation', 'guide_animation_yopd'),

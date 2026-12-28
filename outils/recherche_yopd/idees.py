@@ -339,7 +339,11 @@ I('bords', 'camera', '🖼️', {
 # ----- Sons et vidéo -----
 I('son', 'sons', '🔊', {
     'fr': ("Jouer un bruitage", "son bruit bruitage jouer audio effet sonore"),
-    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], guides=['bases#jouer-son', 'bases#couper-son'])
+    'en': ("Play a sound effect", "sound sfx noise play audio effect")}, noeuds=['Jouer un son'], outils=['Bruitages...'], guides=['bases#jouer-son', 'bases#couper-son', 'bruitages'])
+I('creer_bruitage', 'sons', '🎛️', {
+    'fr': ("Créer mes propres bruitages", "créer fabriquer inventer bruitage son bruit effet sonore laser explosion saut pièce tir pas voix cloche grotte écho retoucher outil sfx"),
+    'en': ("Make my own sound effects", "create make invent sound effect sfx noise laser explosion jump coin shot footstep voice bell cave echo edit tool")},
+  noeuds=['Jouer un son'], outils=['Bruitages...'], guides=['bruitages'])
 I('musique', 'sons', '🎵', {
     'fr': ("Mettre une musique, régler le volume", "musique chanson mélodie fond boucle volume baisser couper muet"),
     'en': ("Add music, set the volume", "music song melody background loop volume lower mute")},
