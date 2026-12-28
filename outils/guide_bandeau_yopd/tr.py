@@ -37,15 +37,25 @@ BLOCS = [
  ('p', "**{N:Réglages}** penceresinin **{N:Place}** bölümünde üç satır vardır: **{N:Rotation (degrés)}**, **{N:Pencher en avant / en arrière}** ve **{N:Pencher à gauche / à droite}**. Bir sayı yazın ya da kaydırıcıyı sürükleyin."),
  ('img', 'bandeau_4.jpg', "Bir çatı: bir yanı 35, öbür yanı -35 eğik"),
 
+ ('h2', "Oyun sırasında eğmek", 'jeu'),
+ ('p', "**{N:Pencher un objet (3D)}** düğümü, oyun çalışırken bir nesneyi eğer: asma köprü, kapak, tahterevalli. YopD'nin 281. denemesi veya sonrası gerekir."),
+ ('ul', [
+  "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: yön. **{N:Tout droit}** nesneyi yeniden dikleştirir.",
+  "**{N:Angle (°)}**: **{N:Réglages}** içindekiyle aynı sayı. **{N:Secondes}**: hareketin süresi; 0 = bir anda.",
+  "**{N:Ce qui ne bouge pas}**: tahta için **{N:Milieu (bascule)}**, köprü için **{N:Bas (pont-levis)}**, kapak için **{N:Haut (trappe)}**.",
+ ]),
+ ('img', 'bandeau_5.jpg', "Şövalye sarı taşa basıyor: köprü iniyor"),
+ ('tip', "Üzerinde duran her şey harekete uyar. Yeniden kapatmak için {N:Tout droit} ayarlı ikinci bir düğüm ekleyin."),
+
  ('h2', "Çalışmıyorsa", 'souci'),
  ('ul', [
   "**Çubuğu görmüyorum**: yalnızca 3D sahnede, bir nesne seçiliyken vardır. **{N:Pinceau}** ya da başka bir ızgara aracı açıksa onu kapatın.",
   "**Düğmeler gri**: nesne kilitlidir ya da ekranın üstündeki **{N:Déplacer}** kapalıdır.",
   "**Kırmızı ve mavi halka yok**: **{N:Personnage (joystick, saut)}** ya da **{N:Patrouille}** olan bir nesne her zaman dik durur.",
   "**Top tahtanın içinden geçiyor**: tahta **{N:Solide (ne bouge pas)}** değildir.",
-  "**Oyun sırasında eğmek**: bir düğümle henüz mümkün değil. **{N:Tourner}** düğümü nesneyi yalnızca kendi çevresinde döndürür.",
+  "**Düğüm nesneyi eğmiyor**: {N:Personnage (joystick, saut)} ve {N:Patrouille} her zaman dik durur, oyunda da.",
  ]),
 
  ('h2', "Daha ileri gitmek için", 'plus'),
- ('p', "**{N:Exemples}** içinde çevrimiçi “Eğme denemesi” projesini açın: bir kaydırak, eğilecek bir tahta ve tamamlanacak bir çatı. Şunları da okuyun: [Izgarayla inşa etmek](guide:grille), [Davranış](guide:comportement)."),
+ ('p', "**{N:Exemples}** içinde çevrimiçi “Eğme denemesi” projesini açın: bir kaydırak, eğilecek bir tahta ve tamamlanacak bir çatı. Bir de “Asma köprü denemesi”: oyun sırasında hareket eden bir köprü, bir kapak ve bir tahterevalli. Şunları da okuyun: [Izgarayla inşa etmek](guide:grille), [Davranış](guide:comportement)."),
 ]

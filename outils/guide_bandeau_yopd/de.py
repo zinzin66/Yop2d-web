@@ -37,15 +37,25 @@ BLOCS = [
  ('p', "In **{N:Réglages}**, Bereich **{N:Place}**, gibt es drei Zeilen: **{N:Rotation (degrés)}**, **{N:Pencher en avant / en arrière}** und **{N:Pencher à gauche / à droite}**. Tippe eine Zahl ein oder zieh den Regler."),
  ('img', 'bandeau_4.jpg', "Ein Dach: eine Seite um 35 geneigt, die andere um -35"),
 
+ ('h2', "Während des Spiels neigen", 'jeu'),
+ ('p', "Der Knoten **{N:Pencher un objet (3D)}** neigt ein Objekt, während das Spiel läuft: eine Zugbrücke, eine Falltür, eine Wippe. Du brauchst YopD ab Test 281."),
+ ('ul', [
+  "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: die Richtung. **{N:Tout droit}** richtet das Objekt wieder auf.",
+  "**{N:Angle (°)}**: dieselbe Zahl wie in **{N:Réglages}**. **{N:Secondes}**: die Dauer der Bewegung; 0 = sofort.",
+  "**{N:Ce qui ne bouge pas}**: **{N:Milieu (bascule)}** für ein Brett, **{N:Bas (pont-levis)}** für eine Brücke, **{N:Haut (trappe)}** für eine Falltür.",
+ ]),
+ ('img', 'bandeau_5.jpg', "Der Ritter tritt auf die gelbe Platte: Die Brücke senkt sich"),
+ ('tip', "Was darauf steht, bewegt sich mit. Zum Schließen fügst du einen zweiten Knoten mit {N:Tout droit} hinzu."),
+
  ('h2', "Wenn es nicht klappt", 'souci'),
  ('ul', [
   "**Ich sehe die Leiste nicht**: Es gibt sie nur in einer 3D-Szene, wenn ein Objekt ausgewählt ist. Ist **{N:Pinceau}** oder ein anderes Rasterwerkzeug an, leg es weg.",
   "**Die Knöpfe sind grau**: Das Objekt hat ein Schloss, oder **{N:Déplacer}** ist oben auf dem Bildschirm ausgeschaltet.",
   "**Kein roter und kein blauer Ring**: Ein Objekt mit **{N:Personnage (joystick, saut)}** oder **{N:Patrouille}** bleibt immer aufrecht.",
   "**Die Kugel fällt durch das Brett**: Das Brett ist nicht **{N:Solide (ne bouge pas)}**.",
-  "**Während des Spiels neigen**: Das geht mit einem Knoten noch nicht. Der Knoten **{N:Tourner}** dreht das Objekt nur um sich selbst.",
+  "**Der Knoten neigt das Objekt nicht**: {N:Personnage (joystick, saut)} und {N:Patrouille} stehen immer aufrecht, auch im Spiel.",
  ]),
 
  ('h2', "Wie es weitergeht", 'plus'),
- ('p', "Öffne in **{N:Exemples}** das Online-Projekt „Test: Neigen“: eine Rutsche, ein Brett zum Neigen und ein Dach zum Fertigbauen. Lies auch [Mit dem Raster bauen](guide:grille) und [Verhalten](guide:comportement)."),
+ ('p', "Öffne in **{N:Exemples}** das Online-Projekt „Test: Neigen“: eine Rutsche, ein Brett zum Neigen und ein Dach zum Fertigbauen. Und „Test: Zugbrücke“: eine Brücke, eine Falltür und eine Wippe, die sich im Spiel bewegen. Lies auch [Mit dem Raster bauen](guide:grille) und [Verhalten](guide:comportement)."),
 ]

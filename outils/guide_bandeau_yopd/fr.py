@@ -37,15 +37,25 @@ BLOCS = [
  ('p', "Dans **{N:Réglages}**, partie **{N:Place}**, il y a trois lignes : **{N:Rotation (degrés)}**, **{N:Pencher en avant / en arrière}** et **{N:Pencher à gauche / à droite}**. Tape un nombre ou fais glisser le curseur."),
  ('img', 'bandeau_4.jpg', "Un toit : un côté penché de 35, l'autre de -35"),
 
+ ('h2', "Pencher pendant le jeu", 'jeu'),
+ ('p', "Le nœud **{N:Pencher un objet (3D)}** penche un objet pendant que le jeu tourne : un pont-levis, une trappe, une planche à bascule. Il faut YopD à partir de l'essai 281."),
+ ('ul', [
+  "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}** : le sens. **{N:Tout droit}** remet l'objet droit.",
+  "**{N:Angle (°)}** : le même nombre que dans **{N:Réglages}**. **{N:Secondes}** : la durée du mouvement ; 0 = d'un coup.",
+  "**{N:Ce qui ne bouge pas}** : **{N:Milieu (bascule)}** pour une planche, **{N:Bas (pont-levis)}** pour un pont, **{N:Haut (trappe)}** pour une trappe.",
+ ]),
+ ('img', 'bandeau_5.jpg', "Le chevalier marche sur la dalle jaune : le pont se couche"),
+ ('tip', "Ce qui est posé dessus suit le mouvement. Pour refermer, ajoute un deuxième nœud réglé sur {N:Tout droit}."),
+
  ('h2', "Si ça ne marche pas", 'souci'),
  ('ul', [
   "**Je ne vois pas le bandeau** : il n'existe que dans une scène 3D, avec un objet choisi. Si **{N:Pinceau}** ou un autre outil de la grille est allumé, range-le.",
   "**Les boutons sont gris** : l'objet a un cadenas, ou **{N:Déplacer}** est éteint en haut de l'écran.",
   "**Pas d'anneau rouge ni bleu** : un objet **{N:Personnage (joystick, saut)}** ou **{N:Patrouille}** reste toujours debout.",
   "**La boule traverse la planche** : la planche n'est pas **{N:Solide (ne bouge pas)}**.",
-  "**Pencher pendant le jeu** : pas encore possible avec un nœud. Le nœud **{N:Tourner}** fait seulement tourner l'objet sur lui-même.",
+  "**Le nœud ne penche pas l'objet** : un {N:Personnage (joystick, saut)} ou une {N:Patrouille} reste toujours debout, dans le jeu aussi.",
  ]),
 
  ('h2', "Pour aller plus loin", 'plus'),
- ('p', "Dans **{N:Exemples}**, ouvre le projet en ligne « Essai pencher » : un toboggan, une planche à pencher et un toit à finir. Lis aussi [Construire avec la grille](guide:grille) et [Comportement](guide:comportement)."),
+ ('p', "Dans **{N:Exemples}**, ouvre le projet en ligne « Essai pencher » : un toboggan, une planche à pencher et un toit à finir. Et « Essai pont-levis » : un pont, une trappe et une bascule qui bougent pendant le jeu. Lis aussi [Construire avec la grille](guide:grille) et [Comportement](guide:comportement)."),
 ]
