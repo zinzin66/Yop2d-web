@@ -31,7 +31,7 @@ BLOCS = [
  ('ul', [
   "**{N:Position}**: el lugar del centro del objeto. X va de izquierda a derecha, Y de abajo arriba.",
   "**{N:Largeur, hauteur}**: el tamaño. Mientras la pequeña **cadena** está encendida, la imagen no se deforma. Apágala para cambiar un solo número.",
-  "**{N:Rotation (degrés)}**: escribe un ángulo, o desliza el control. 90 = un cuarto de vuelta.",
+  "**{N:Rotation (degrés)}**: escribe un ángulo, o desliza el control. 90 = un cuarto de vuelta. En 3D, dos líneas más inclinan el objeto: lee [Mover, girar, inclinar](guide:bandeau).",
   "**Z** (en 2D): quién pasa por delante. El número más grande se dibuja delante; + y − lo cambian un paso.",
  ]),
  ('tip', "Más rápido con el dedo: arrastra el objeto para moverlo, los cuadrados para el tamaño, el círculo para girarlo. Las casillas sirven para ser preciso."),

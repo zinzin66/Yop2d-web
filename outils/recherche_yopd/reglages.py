@@ -109,6 +109,11 @@ G('rotation', 'place', ['Rotation (degrés)'], {
            "« {N:Tourner} ».", None, "tourner rotation pivoter incliner pencher angle degrés orienter sens"),
     'en': ("Turns the object in the editor: type an angle (90 = a quarter turn) or drag the slider. To make it turn during the game, use the “{N:Tourner}” node.",
            None, "turn rotate rotation tilt lean angle degrees orient spin")})
+G('pencher', 'place', ['Pencher en avant / en arrière', 'Pencher à gauche / à droite'], {
+    'fr': ("Penche l'objet dans l'éditeur, de -180 à 180 degrés : 90 = un quart de tour. On peut aussi tirer l'anneau rouge ou bleu, avec « {N:Tourner} » dans le petit bandeau. "
+           "Un personnage ou une patrouille reste toujours debout.", "en 3D.", "pencher incliner coucher allonger pente toboggan toit rampe avant arrière gauche droite angle degrés"),
+    'en': ("Tilts the object in the editor, from -180 to 180 degrees: 90 = a quarter turn. You can also drag the red or blue ring, with “{N:Tourner}” in the small toolbar. "
+           "A character or a patrol always stands upright.", "in 3D.", "tilt lean incline lay down slope slide roof ramp forward backward left right angle degrees")})
 G('z', 'place', ['Z'], {
     'fr': ("Qui est dessiné devant qui. L'objet qui a le plus grand nombre passe devant. Les boutons + et − l'avancent ou le reculent d'un cran.", "en 2D.",
            "devant derrière dessus dessous premier plan arrière ordre calque couche profondeur caché superposer z avant recouvre masque", "Z (devant ou derrière)"),

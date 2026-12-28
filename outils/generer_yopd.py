@@ -57,6 +57,7 @@ GUIDES = [
     ('variables', 'guide_variables_yopd'),
     ('scene', 'guide_scene_yopd'),
     ('camera-3d', 'guide_camera3d_yopd'),
+    ('bandeau', 'guide_bandeau_yopd'),
     ('grille', 'guide_grille_yopd'),
     ('lumieres', 'guide_lumieres_yopd'),
     ('interface', 'guide_interface_yopd'),

@@ -31,7 +31,7 @@ BLOCS = [
  ('ul', [
   "**{N:Position}**: nesnenin ortasının yeri. X soldan sağa, Y aşağıdan yukarıya gider.",
   "**{N:Largeur, hauteur}**: boyut. Küçük **zincir** yanarken resim bozulmaz. Tek bir sayıyı değiştirmek için onu söndür.",
-  "**{N:Rotation (degrés)}**: bir açı yaz ya da sürgüyü kaydır. 90 = çeyrek dönüş.",
+  "**{N:Rotation (degrés)}**: bir açı yaz ya da sürgüyü kaydır. 90 = çeyrek dönüş. 3D'de iki satır daha nesneyi eğer: [Taşı, döndür, eğ](guide:bandeau) rehberini okuyun.",
   "**Z** (2D'de): kim önde. En büyük sayı önde çizilir; + ve − onu bir adım değiştirir.",
  ]),
  ('tip', "Parmakla daha hızlı: taşımak için nesneyi, boyut için kareleri, döndürmek için yuvarlağı sürükle. Kutular kesin değerler içindir."),

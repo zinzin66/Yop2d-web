@@ -31,7 +31,7 @@ BLOCS = [
  ('ul', [
   "**{N:Position}** : l'endroit du milieu de l'objet. X va de gauche à droite, Y de bas en haut.",
   "**{N:Largeur, hauteur}** : la taille. Tant que la petite **chaîne** est allumée, l'image n'est pas déformée. Éteins-la pour changer un seul nombre.",
-  "**{N:Rotation (degrés)}** : tape un angle, ou fais glisser le curseur. 90 = un quart de tour.",
+  "**{N:Rotation (degrés)}** : tape un angle, ou fais glisser le curseur. 90 = un quart de tour. En 3D, deux lignes de plus penchent l'objet : lis [Bouger, tourner, pencher](guide:bandeau).",
   "**Z** (en 2D) : qui passe devant. Le plus grand nombre est dessiné devant ; + et − changent d'un cran.",
  ]),
  ('tip', "Plus rapide au doigt : tire l'objet pour le déplacer, les carrés pour la taille, le rond pour le tourner. Les cases servent à être précis."),

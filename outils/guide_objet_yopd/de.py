@@ -31,7 +31,7 @@ BLOCS = [
  ('ul', [
   "**{N:Position}**: wo die Mitte des Objekts ist. X geht von links nach rechts, Y von unten nach oben.",
   "**{N:Largeur, hauteur}**: die Größe. Solange die kleine **Kette** leuchtet, wird das Bild nicht verzerrt. Schalte sie aus, um nur eine Zahl zu ändern.",
-  "**{N:Rotation (degrés)}**: Winkel eintippen oder Regler schieben. 90 = eine Vierteldrehung.",
+  "**{N:Rotation (degrés)}**: Winkel eintippen oder Regler schieben. 90 = eine Vierteldrehung. In 3D neigen zwei weitere Zeilen das Objekt: Lies [Bewegen, drehen, neigen](guide:bandeau).",
   "**Z** (in 2D): wer vorne ist. Die größte Zahl wird vorne gezeichnet; + und − ändern sie um einen Schritt.",
  ]),
  ('tip', "Schneller mit dem Finger: am Objekt ziehen verschiebt es, die Quadrate ändern die Größe, der runde Punkt dreht es. Die Felder sind für genaue Werte da."),
