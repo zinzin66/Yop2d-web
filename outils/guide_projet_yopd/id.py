@@ -9,7 +9,7 @@ PIED = "YopD · Menu Proyek"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Semua yang menyangkut seluruh game ada di menu **{N:Projet}**, di kiri atas."),
- ('img', 'projet_1.jpg', "Menu {N:Projet}, dengan nama proyek di atas"),
+ ('img', 'menus/{langue}/projet.png', "Menu {N:Projet}, dengan nama proyek di atas"),
 
  ('h2', "Layar game", 'ecran'),
  ('p', "Jendela **{N:Écran du jeu...}** dipakai untuk memilih apa yang dilihat pemain."),

@@ -15,7 +15,7 @@ BLOCS = [
 
  ('h2', "1. Ouvrir l'outil", 'ouvrir'),
  ('p', "Dans un projet ouvert, touche **{N:Outils}**, puis **{N:Musique...}**."),
- ('img', 'musique_1.jpg', "Le menu {N:Outils} : {N:Musique...} est dans la colonne de droite"),
+ ('img', 'menus/{langue}/outils.png', "Le menu {N:Outils} : {N:Musique...} est dans le groupe {N:Effets et sons}"),
  ('p', "On peut aussi passer par les **{N:Assets}** : dossier **{N:Musiques}**, bouton **{N:Créer}**. Pour retoucher une musique déjà faite, choisis-la dans ce dossier puis touche **{N:Modifier}**."),
 
  ('h2', "2. L'écran de l'outil", 'ecran'),

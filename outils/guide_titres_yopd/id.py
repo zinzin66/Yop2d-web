@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Membuka alat Judul", 'ouvrir'),
  ('p', "Di adegan 2D, sentuh **{N:Outils}**, lalu **{N:Titres...}**."),
- ('img', 'texte_1.jpg', "Menu {N:Outils}: {N:Titres...} ada di bagian atas kolom kanan"),
+ ('img', 'menus/{langue}/outils.png', "Menu {N:Outils}: {N:Titres...} ada di kelompok {N:Images et décors}"),
  ('p', "Sudah punya teks di adeganmu? Buka [jendela Teks](guide:texte), halaman **{N:Style}**, dan sentuh **{N:En faire un titre...}**: alat ini terbuka dengan kata-katamu."),
 
  ('h2', "2. Menulis dan memilih contoh", 'modele'),

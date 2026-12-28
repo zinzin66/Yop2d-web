@@ -9,7 +9,7 @@ PIED = "YopD · Proje menüsü"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "Oyunun tamamıyla ilgili her şey sol üstteki **{N:Projet}** menüsündedir."),
- ('img', 'projet_1.jpg', "{N:Projet} menüsü, en üstte projenin adı"),
+ ('img', 'menus/{langue}/projet.png', "{N:Projet} menüsü, en üstte projenin adı"),
 
  ('h2', "Oyun ekranı", 'ecran'),
  ('p', "**{N:Écran du jeu...}** penceresinde oyuncunun ne göreceğini seçersin."),

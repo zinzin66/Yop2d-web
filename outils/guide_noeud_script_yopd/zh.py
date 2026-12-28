@@ -15,7 +15,7 @@ BLOCS = [
  ('ol', [
   "点按{N:Outils}，然后点按{N:Scripts...}",
  ]),
- ('img', 'noeud_script_1.jpg', "打开的{N:Outils}菜单，选中{N:Scripts...}（截图为法语界面）"),
+ ('img', 'menus/{langue}/outils.png', "打开的{N:Outils}菜单，里面有{N:Scripts...}"),
  ('p', "{N:Assets} 窗口会打开，并显示{N:Scripts}文件夹。还没有写脚本时，它是空的。"),
  ('img', 'noeud_script_2.jpg', "{N:Scripts}文件夹，上方是一排按钮"),
 

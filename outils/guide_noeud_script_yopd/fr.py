@@ -16,7 +16,7 @@ BLOCS = [
  ('ol', [
   "Touche {N:Outils}, puis {N:Scripts...}.",
  ]),
- ('img', 'noeud_script_1.jpg', "Le menu {N:Outils} ouvert sur {N:Scripts...}"),
+ ('img', 'menus/{langue}/outils.png', "Le menu {N:Outils} ouvert sur {N:Scripts...}"),
  ('p', "La fenêtre {N:Assets} s'ouvre sur le dossier {N:Scripts}. Il est vide tant qu'aucun script n'est écrit."),
  ('img', 'noeud_script_2.jpg', "Le dossier {N:Scripts}, avec la ligne de boutons en haut"),
 

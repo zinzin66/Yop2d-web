@@ -9,7 +9,7 @@ PIED = "YopD · Menu Progetto"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "Tutto ciò che riguarda l'intero gioco è nel menu **{N:Projet}**, in alto a sinistra."),
- ('img', 'projet_1.jpg', "Il menu {N:Projet}, con il nome del progetto in alto"),
+ ('img', 'menus/{langue}/projet.png', "Il menu {N:Projet}, con il nome del progetto in alto"),
 
  ('h2', "Lo schermo del gioco", 'ecran'),
  ('p', "La finestra **{N:Écran du jeu...}** serve a scegliere cosa vede il giocatore."),

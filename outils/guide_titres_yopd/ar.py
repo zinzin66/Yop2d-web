@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. افتح الأداة", 'ouvrir'),
  ('p', "في مشهد ثنائي الأبعاد، المس **{N:Outils}**، ثم **{N:Titres...}**."),
- ('img', 'texte_1.jpg', "قائمة {N:Outils}: تجد {N:Titres...} في أعلى العمود الأيمن"),
+ ('img', 'menus/{langue}/outils.png', "قائمة {N:Outils}: تجد {N:Titres...} في مجموعة {N:Images et décors}"),
  ('p', "عندك نص في مشهدك من قبل؟ افتح [نافذة النص](guide:texte)، صفحة **{N:Style}**، والمس **{N:En faire un titre...}**: تُفتح الأداة وفيها كلماتك."),
 
  ('h2', "2. اكتب واختر نموذجًا", 'modele'),

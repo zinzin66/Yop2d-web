@@ -21,7 +21,7 @@ BLOCS = [
   "در پنجره **{N:Choisir un modèle}**، تصویر مدلی را که می‌خواهید متحرک کنید لمس کنید.",
   "زبانه **{N:Pièces}** یا **{N:Squelette}** را انتخاب کنید.",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} در منوی {N:Outils} است"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} در منوی {N:Outils} است"),
  ('img', 'anim3d_2.jpg', "همه مدل‌های سه‌بعدی پروژه، همراه با تصویر"),
  ('tip', "فهرست خالی است؟ اول یک مدل را در Assets وارد کنید. قالب‌های پذیرفته‌شده در [نکته‌های اصلی](guide:essentiel) آمده‌اند."),
 

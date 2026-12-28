@@ -13,7 +13,7 @@ BLOCS = [
 
  ('h2', "1. Das Werkzeug öffnen", 'ouvrir'),
  ('p', "Tippe in einer 2D-Szene auf **{N:Outils}** und dann auf **{N:Titres...}**."),
- ('img', 'texte_1.jpg', "Das Menü {N:Outils}: {N:Titres...} steht oben in der rechten Spalte"),
+ ('img', 'menus/{langue}/outils.png', "Das Menü {N:Outils}: {N:Titres...} steht in der Gruppe {N:Images et décors}"),
  ('p', "Du hast schon einen Text in deiner Szene? Öffne das [Fenster Text](guide:texte), Seite **{N:Style}**, und tippe auf **{N:En faire un titre...}**: Das Werkzeug öffnet sich mit deinen Wörtern."),
 
  ('h2', "2. Schreiben und eine Vorlage wählen", 'modele'),

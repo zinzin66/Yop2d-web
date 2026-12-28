@@ -21,7 +21,7 @@ BLOCS = [
   "Di jendela **{N:Choisir un modèle}**, sentuh gambar model yang ingin dianimasikan.",
   "Pilih tab **{N:Pièces}** atau **{N:Squelette}**.",
  ]),
- ('img', 'anim3d_1.jpg', "{N:Animation 3D...} ada di menu {N:Outils}"),
+ ('img', 'menus/{langue}/outils.png', "{N:Animation 3D...} ada di menu {N:Outils}"),
  ('img', 'anim3d_2.jpg', "Semua model 3D di proyek, dengan gambarnya"),
  ('tip', "Daftarnya kosong? Impor dulu sebuah model di Assets. Format yang diterima ada di [Hal-hal penting](guide:essentiel)."),
 
