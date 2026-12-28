@@ -85,15 +85,14 @@ BLOCS = [
  ('p', "A mini-game is a scene like any other: on the map, tap **{N:+ Nouvelle}** and build your game in it. Then choose how it enters the story:"),
  ('ul', [
   "**Instead of the picture** (the simplest): link the scene before it to the mini-game with an arrow, like any other card.",
-  "**On top of the picture**: in the story scene, the {N:Quand le dialogue est fini} node, then {N:Ouvrir le HUD} with the mini-game scene. The background stays behind it.",
-  "**Inside the scene**: the same, with {N:Placer une scène} instead of {N:Ouvrir le HUD}. Its objects are added to your scene, like a prefab (the {N:→ Prefab} button does not exist in a Novel project).",
+  "**On top of the picture**: in the story scene, the {N:Quand le dialogue est fini} node, then {N:Placer une scène} with the mini-game scene. It is overlaid on the picture, like a prefab, and the background stays behind it.",
  ]),
  ('img', 'novel_6.jpg', "The mini-game open on top of the story picture"),
+ ('tip', "For a small game window like this one, put a big square behind the objects of the mini-game."),
  ('img', 'novel/{langue}/lancer.png', "In the story scene"),
  ('p', "**To return to the story**, the mini-game decides. When the player wins, use {N:Aller à la scène} and choose what comes next. Variables keep their value: a score or a choice still counts afterwards."),
  ('img', 'novel/{langue}/gagner.png', "In the mini-game: the player touches the bear, and the story goes on"),
- ('att', "Only one HUD can be open. If your mini-game is a HUD, open the **{N:Menu du joueur}** again just before {N:Aller à la scène}, as in the picture. Otherwise the mini-game starts again in the next scene."),
- ('att', "With {N:Ouvrir le HUD} or {N:Placer une scène}, YopD does not show its own joystick. Add a **{N:Joystick}** and a **{N:Bouton d'action}** to the mini-game scene."),
+ ('att', "With {N:Placer une scène}, YopD does not show its own joystick. Add a **{N:Joystick}** and a **{N:Bouton d'action}** to the mini-game scene."),
  ('att', "The “{N:une variable}” arrow is checked only once, at the end of the dialogue. It does not get you out of a mini-game: use {N:Aller à la scène}."),
  ('p', "**What about 3D?** The cards of a Novel project are in 2D. To mix a story and a 3D game, create a 2D or 3D project: it accepts both kinds of scenes. Tell your story with the {N:Dire} and {N:Poser un choix} nodes, without the map."),
 

@@ -85,15 +85,14 @@ BLOCS = [
  ('p', "小游戏也是一个普通的场景：在地图上点按**{N:+ Nouvelle}**，在里面制作你的游戏。然后选择它怎样进入故事："),
  ('ul', [
   "**代替图片**（最简单）：像其他卡片一样，用箭头把前一个场景连到小游戏。",
-  "**在图片上面**：在故事场景里，用{N:Quand le dialogue est fini}节点，再用{N:Ouvrir le HUD}并选择小游戏的场景。背景会留在后面。",
-  "**在场景里面**：做法相同，但用{N:Placer une scène}代替{N:Ouvrir le HUD}。它的对象会像预制体一样加进你的场景（Novel 项目里没有{N:→ Prefab}按钮）。",
+  "**在图片上面**：在故事场景里，用{N:Quand le dialogue est fini}节点，再用{N:Placer une scène}并选择小游戏的场景。它会像预制体一样叠在图片上，背景留在后面。",
  ]),
  ('img', 'novel_6.jpg', "小游戏在故事图片上面打开"),
+ ('tip', "想要像这样的小游戏窗口，请在小游戏的对象后面放一个大方块。"),
  ('img', 'novel/{langue}/lancer.png', "在故事场景里"),
  ('p', "**回到故事**由小游戏决定。玩家获胜时，使用{N:Aller à la scène}并选择后面的场景。变量会保留它们的值：分数或选择之后仍然有效。"),
  ('img', 'novel/{langue}/gagner.png', "在小游戏里：玩家碰到小熊，故事就继续"),
- ('att', "同时只能打开一个 HUD。如果你的小游戏是 HUD，请像图中那样，在{N:Aller à la scène}之前重新打开**{N:Menu du joueur}**。否则小游戏会在下一个场景里重新开始。"),
- ('att', "使用{N:Ouvrir le HUD}或{N:Placer une scène}时，YopD 不会显示自带的摇杆。请在小游戏的场景里添加一个**{N:Joystick}**和一个**{N:Bouton d'action}**。"),
+ ('att', "使用{N:Placer une scène}时，YopD 不会显示自带的摇杆。请在小游戏的场景里添加一个**{N:Joystick}**和一个**{N:Bouton d'action}**。"),
  ('att', "“{N:une variable}”箭头只在对话结束时检查一次。它不能让玩家离开小游戏：请用{N:Aller à la scène}。"),
  ('p', "**那 3D 呢？**Novel 项目的卡片都是 2D 的。想把故事和 3D 游戏放在一起，请创建 2D 或 3D 项目：两种场景它都支持。用{N:Dire}和{N:Poser un choix}节点讲故事，只是没有地图。"),
 

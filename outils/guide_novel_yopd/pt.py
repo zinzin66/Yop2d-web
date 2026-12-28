@@ -85,15 +85,14 @@ BLOCS = [
  ('p', "Um minijogo é uma cena como as outras: no mapa, toque em **{N:+ Nouvelle}** e construa o seu jogo nela. Depois, escolha como ele entra na história:"),
  ('ul', [
   "**No lugar da imagem** (o mais simples): ligue a cena anterior ao minijogo com uma seta, como qualquer cartão.",
-  "**Por cima da imagem**: na cena da história, o nó {N:Quand le dialogue est fini} e depois {N:Ouvrir le HUD} com a cena do minijogo. O cenário continua atrás.",
-  "**Dentro da cena**: igual, com {N:Placer une scène} no lugar de {N:Ouvrir le HUD}. Os objetos dele são adicionados à sua cena, como um prefab (o botão {N:→ Prefab} não existe em um projeto Novel).",
+  "**Por cima da imagem**: na cena da história, o nó {N:Quand le dialogue est fini} e depois {N:Placer une scène} com a cena do minijogo. Ele se sobrepõe à imagem, como um prefab, e o cenário continua atrás.",
  ]),
  ('img', 'novel_6.jpg', "O minijogo aberto por cima da imagem da história"),
+ ('tip', "Para uma pequena janela de jogo, como aqui, coloque um quadrado grande atrás dos objetos do minijogo."),
  ('img', 'novel/{langue}/lancer.png', "Na cena da história"),
  ('p', "**Para voltar à história**, é o minijogo que decide. Quando o jogador ganhar, use {N:Aller à la scène} e escolha a continuação. As variáveis mantêm o valor: uma pontuação ou uma escolha ainda conta depois."),
  ('img', 'novel/{langue}/gagner.png', "No minijogo: o jogador toca no urso e a história continua"),
- ('att', "Só pode haver um HUD aberto. Se o seu minijogo é um HUD, abra de novo o **{N:Menu du joueur}** logo antes de {N:Aller à la scène}, como na imagem. Senão, o minijogo recomeça na cena seguinte."),
- ('att', "Com {N:Ouvrir le HUD} ou {N:Placer une scène}, o YopD não mostra o joystick dele. Adicione um **{N:Joystick}** e um **{N:Bouton d'action}** na cena do minijogo."),
+ ('att', "Com {N:Placer une scène}, o YopD não mostra o joystick dele. Adicione um **{N:Joystick}** e um **{N:Bouton d'action}** na cena do minijogo."),
  ('att', "A seta « {N:une variable} » é verificada uma única vez, no fim do diálogo. Ela não faz sair de um minijogo: use {N:Aller à la scène}."),
  ('p', "**E em 3D?** Os cartões de um projeto Novel são em 2D. Para misturar uma história e um jogo em 3D, crie um projeto 2D ou 3D: ele aceita os dois tipos de cenas. Conte a sua história com os nós {N:Dire} e {N:Poser un choix}, sem o mapa."),
 

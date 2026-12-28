@@ -414,7 +414,7 @@ I('novel', 'histoire', '📖', {
 I('novel-mini-jeu', 'histoire', '🕹️', {
     'fr': ("Un mini-jeu dans une histoire", "mini-jeu mini jeu minijeu visual novel histoire mélanger combiner mixer 2d 3d scène hud prefab revenir"),
     'en': ("A mini-game in a story", "mini-game minigame mini game visual novel story mix combine modes 2d 3d scene hud prefab return")},
-  noeuds=['Quand le dialogue est fini', 'Ouvrir le HUD', 'Placer une scène', 'Aller à la scène'], guides=['novel#mini-jeu'], projets=['novel_pompon'])
+  noeuds=['Quand le dialogue est fini', 'Placer une scène', 'Aller à la scène'], guides=['novel#mini-jeu'], projets=['novel_pompon'])
 I('sms', 'histoire', '📲', {
     'fr': ("Une histoire en messages de téléphone", "sms message téléphone texto chat messagerie"),
     'en': ("A story told in text messages", "sms text message phone texting chat messaging")}, noeuds=['Mode SMS'], projets=['message_minuit'])

@@ -85,15 +85,14 @@ BLOCS = [
  ('p', "Un minigioco è una scena come le altre: sulla mappa, tocca **{N:+ Nouvelle}** e costruisci lì il tuo gioco. Poi scegli come entra nella storia:"),
  ('ul', [
   "**Al posto dell'immagine** (il più semplice): collega la scena precedente al minigioco con una freccia, come qualsiasi scheda.",
-  "**Sopra l'immagine**: nella scena della storia, il nodo {N:Quand le dialogue est fini}, poi {N:Ouvrir le HUD} con la scena del minigioco. Lo sfondo resta dietro.",
-  "**Dentro la scena**: allo stesso modo, con {N:Placer une scène} al posto di {N:Ouvrir le HUD}. I suoi oggetti si aggiungono alla tua scena, come un prefab (il pulsante {N:→ Prefab} non esiste in un progetto Novel).",
+  "**Sopra l'immagine**: nella scena della storia, il nodo {N:Quand le dialogue est fini}, poi {N:Placer une scène} con la scena del minigioco. Si sovrappone all'immagine, come un prefab, e lo sfondo resta dietro.",
  ]),
  ('img', 'novel_6.jpg', "Il minigioco aperto sopra l'immagine della storia"),
+ ('tip', "Per una piccola finestra di gioco, come qui, metti un grande quadrato dietro gli oggetti del minigioco."),
  ('img', 'novel/{langue}/lancer.png', "Nella scena della storia"),
  ('p', "**Per tornare alla storia**, decide il minigioco. Quando il giocatore ha vinto, usa {N:Aller à la scène} e scegli il seguito. Le variabili conservano il loro valore: un punteggio o una scelta conta ancora dopo."),
  ('img', 'novel/{langue}/gagner.png', "Nel minigioco: il giocatore tocca l'orso e la storia continua"),
- ('att', "Può essere aperto un solo HUD. Se il tuo minigioco è un HUD, riapri il **{N:Menu du joueur}** subito prima di {N:Aller à la scène}, come nell'immagine. Altrimenti il minigioco ricomincia nella scena successiva."),
- ('att', "Con {N:Ouvrir le HUD} o {N:Placer une scène}, YopD non mostra il suo joystick. Aggiungi un **{N:Joystick}** e un **{N:Bouton d'action}** nella scena del minigioco."),
+ ('att', "Con {N:Placer une scène}, YopD non mostra il suo joystick. Aggiungi un **{N:Joystick}** e un **{N:Bouton d'action}** nella scena del minigioco."),
  ('att', "La freccia «{N:une variable}» viene controllata una sola volta, alla fine del dialogo. Non fa uscire da un minigioco: usa {N:Aller à la scène}."),
  ('p', "**E in 3D?** Le schede di un progetto Novel sono in 2D. Per unire una storia e un gioco in 3D, crea un progetto 2D o 3D: accetta i due tipi di scene. Racconta la tua storia con i nodi {N:Dire} e {N:Poser un choix}, senza la mappa."),
 

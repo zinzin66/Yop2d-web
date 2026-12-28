@@ -85,15 +85,14 @@ BLOCS = [
  ('p', "Mini oyun da diğerleri gibi bir sahnedir: haritada **{N:+ Nouvelle}** düğmesine dokun ve oyununu içinde kur. Sonra hikâyeye nasıl gireceğini seç:"),
  ('ul', [
   "**Resmin yerine** (en kolayı): önceki sahneyi, diğer kartlar gibi bir okla mini oyuna bağla.",
-  "**Resmin üstünde**: hikâye sahnesinde {N:Quand le dialogue est fini} düğümü, ardından mini oyun sahnesiyle {N:Ouvrir le HUD}. Arka plan arkada kalır.",
-  "**Sahnenin içinde**: aynı şekilde, ama {N:Ouvrir le HUD} yerine {N:Placer une scène}. Nesneleri bir prefab gibi sahnene eklenir ({N:→ Prefab} düğmesi Novel projesinde yoktur).",
+  "**Resmin üstünde**: hikâye sahnesinde {N:Quand le dialogue est fini} düğümü, ardından mini oyun sahnesiyle {N:Placer une scène}. Mini oyun bir prefab gibi resmin üstüne yerleşir, arka plan arkada kalır.",
  ]),
  ('img', 'novel_6.jpg', "Hikâye resminin üstünde açılan mini oyun"),
+ ('tip', "Buradaki gibi küçük bir oyun penceresi için mini oyunun nesnelerinin arkasına büyük bir kare koy."),
  ('img', 'novel/{langue}/lancer.png', "Hikâye sahnesinde"),
  ('p', "**Hikâyeye dönmeye** mini oyun karar verir. Oyuncu kazanınca {N:Aller à la scène} kullan ve devamını seç. Değişkenler değerini korur: bir puan ya da seçim sonrasında da geçerlidir."),
  ('img', 'novel/{langue}/gagner.png', "Mini oyunda: oyuncu ayıya dokunur ve hikâye devam eder"),
- ('att', "Aynı anda tek bir HUD açık olabilir. Mini oyunun bir HUD ise, resimdeki gibi {N:Aller à la scène} düğümünden hemen önce **{N:Menu du joueur}** sahnesini yeniden aç. Yoksa mini oyun sonraki sahnede baştan başlar."),
- ('att', "{N:Ouvrir le HUD} ya da {N:Placer une scène} ile YopD kendi joystick'ini göstermez. Mini oyun sahnesine bir **{N:Joystick}** ve bir **{N:Bouton d'action}** ekle."),
+ ('att', "{N:Placer une scène} ile YopD kendi joystick'ini göstermez. Mini oyun sahnesine bir **{N:Joystick}** ve bir **{N:Bouton d'action}** ekle."),
  ('att', "“{N:une variable}” oku yalnızca bir kez, diyaloğun sonunda denetlenir. Mini oyundan çıkarmaz: {N:Aller à la scène} kullan."),
  ('p', "**Peki 3D?** Novel projesinin kartları 2D'dir. Bir hikâyeyi 3D oyunla birleştirmek için 2D ya da 3D proje oluştur: iki tür sahneyi de kabul eder. Hikâyeni harita olmadan {N:Dire} ve {N:Poser un choix} düğümleriyle anlat."),
 

@@ -2,7 +2,7 @@
 """Essais et images de la partie « Un mini-jeu dans ton histoire » de l'aide « Le mode Novel » (YopD), avec le robot de YopD
 (mêmes variables YOPD, YOPD_BIN et SORTIE que outils/guide_bases_yopd/recettes.py).
 
-    python3 photos.py essai             -> histoire, mini-jeu (carte, HUD, scène placée), puis retour à l'histoire (c = 1)
+    python3 photos.py essai             -> histoire, mini-jeu (carte ou scène placée), puis retour à l'histoire (c = 1)
     python3 photos.py jeu               -> yopd/guides/img/novel_6.jpg
     python3 photos.py noeuds [langue…]  -> yopd/guides/img/novel/<langue>/<nom>.png"""
 import json, os, sys, zipfile
@@ -20,12 +20,16 @@ TAP = '0.5:0.8>0.5:0.8'
 
 def noeuds(langue):
     """Les scènes : 0 = l'histoire, 1 = le mini-jeu, 2 = la suite, 3 = le menu du joueur."""
-    gemme = 'ours' if langue == 'fr' else 'bear'
-    return {'lancer': [N(20, 'Quand le dialogue est fini', 21, x=20), N(21, 'Ouvrir le HUD', choix=1, x=225)],
-            'gagner': [N(10, 'Quand touche un tag', 11, objet=0, texte=gemme, x=20), N(11, 'Ouvrir le HUD', 12, choix=3, x=225), N(12, 'Aller à la scène', choix=2, x=430)]}
+    ours = 'ours' if langue == 'fr' else 'bear'
+    return {'lancer': [N(20, 'Quand le dialogue est fini', 21, x=20), N(21, 'Placer une scène', choix=1, texte='0', texte2='0', x=225)],
+            'gagner': [N(10, 'Quand touche un tag', 11, objet=0, texte=ours, x=20), N(11, 'Aller à la scène', choix=2, x=225)]}
 
 
-def projet(langue, facon='hud', gemme=1.0):
+def bloc(nom, x, y, large, haut, teinte, ordre, **a):
+    return obj(nom, 'forme_carre', x, y, teinte=teinte, ordre=ordre, echelle=[large, haut, 1.0], chaine=False, **a)
+
+
+def projet(langue, facon='placer', ours=2.5):
     fr, n = langue == 'fr', noeuds(langue)
     noms = ('La forêt', 'Mini-jeu', 'La suite') if fr else ('The forest', 'Mini-game', 'What happens next')
     menu = json.loads(json.dumps(next(s for s in P['scenes'] if s['nom'] == 'Menu du joueur')))
@@ -37,14 +41,13 @@ def projet(langue, facon='hud', gemme=1.0):
         return {'nom': noms[i], 'mode': '2d', 'plan': {'id': i + 1, 'x': 300 * i, 'y': 30, 'suites': [{'vers': 2, 'quand': 'fin'}] if i == 0 and facon == 'carte' else []},
                 'dialogue': {'lignes': [{'qui': 'Lina', 'texte': texte, 'duree': 0}], 'fin': 'efface' if i == 0 else 'reste'},
                 'objets': decor, 'variables': [], 'noeuds': plus, 'cadre': {'x': 0.0, 'y': 0.0, 'hauteur': 9.0}}
-    debut = {'hud': n['lancer'], 'placer': [n['lancer'][0], N(21, 'Placer une scène', choix=1)], 'carte': []}[facon]
-    gagner = n['gagner'] if facon == 'hud' else [n['gagner'][0] | {'suite': 12}, n['gagner'][2]]
-    mini = {'nom': noms[1], 'mode': '2d', 'plan': {'id': 2, 'x': 300, 'y': 30, 'suites': []}, 'variables': [], 'cadre': {'x': 0.0, 'y': 0.0, 'hauteur': 9.0}, 'noeuds': gagner,
-            'objets': [obj('player', 'forme_carre', -5, 0, teinte='#4DA6FF', comportement=3, reglages={'commandes': 1, 'vitesse': 3.0}),
-                       obj('ours' if fr else 'bear', 'perso:Images/Pompon/Objets/ours.png', gemme, -1.5, taille=0.8, tag='ours' if fr else 'bear'),
-                       obj('sol', 'forme_carre', 0, -3.3, teinte='#4C8A4A', comportement=1, echelle=[60.0, 2.4, 1.0], chaine=False)]}
+    debut = n['lancer'] if facon == 'placer' else []
+    mini = {'nom': noms[1], 'mode': '2d', 'plan': {'id': 2, 'x': 300, 'y': 30, 'suites': []}, 'variables': [], 'cadre': {'x': 0.0, 'y': 0.0, 'hauteur': 9.0}, 'noeuds': n['gagner'],
+            'objets': [obj('player', 'forme_carre', -3.6, -0.9, teinte='#E5484D', ordre=3, comportement=3, reglages={'commandes': 1, 'vitesse': 3.0}),
+                       bloc('fenetre', 0, 0.2, 9.4, 5.4, '#2B2F4A', 0), bloc('fond', 0, 0.2, 9.0, 5.0, '#8FD3F4', 1), bloc('sol', 0, -1.9, 9.0, 0.8, '#4C8A4A', 2, comportement=1),
+                       obj('ours' if fr else 'bear', 'perso:Images/Pompon/Objets/ours.png', ours, -0.8, taille=0.7, ordre=3, tag='ours' if fr else 'bear')]}
     if facon != 'carte':  # par-dessus l'image ou dans la scène, YopD ne montre pas son joystick : le mini-jeu a le sien
-        mini['objets'] += [obj('joystick', 'joystick', -6.2, -2.7, taille=1.7, teinte='#7C5CFF'), obj('saut', 'bouton_action', 6.4, -2.9, taille=1.1, teinte='#E5484D', action=2, texte_bouton='A')]
+        mini['objets'] += [obj('joystick', 'joystick', -6.4, -2.9, taille=1.7, teinte='#7C5CFF'), obj('saut', 'bouton_action', 6.6, -3.0, taille=1.1, teinte='#E5484D', action=2, texte_bouton='A')]
     if facon != 'photo':
         mini['noeuds'] = mini['noeuds'] + compter('mini')
     d = dict(P, nom='Mini', langueNovel='fr', courante=0, depart=0, fonctions=[], scenes=[histoire(0, "Attrape l'ours !", debut), mini, histoire(2, 'Bravo !', compter('c')), menu], titreJoueur=True,
@@ -52,16 +55,16 @@ def projet(langue, facon='hud', gemme=1.0):
     return json.dumps(d, ensure_ascii=False)
 
 
-def jouer(cas, facon, photo, ecran, gemme):
-    r = robot.lancer(R.BIN, R.SORTIE, cas, ['valeurs', 'photos', 'photo1=%s' % photo, 'gestes=' + ';'.join(['0', TAP, '0'] + ['0.11:0.82>0.17:0.82'] * 7)],
-                     lambda b: robot.ecrire(b, projet('fr', facon, gemme), FICHIERS), ecran=ecran)[:2]
+def jouer(cas, facon, photo, ecran, ours):
+    r = robot.lancer(R.BIN, R.SORTIE, cas, ['valeurs', 'photos', 'photo1=%s' % photo, 'gestes=' + ';'.join(['0', TAP, '0'] + ['0.1:0.845>0.16:0.845'] * 7)],
+                     lambda b: robot.ecrire(b, projet('fr', facon, ours), FICHIERS), ecran=ecran)[:2]
     v = [m for l in r[1] if l.startswith('variables') for m in l.split() if m.split('=')[0] in ('mini', 'c')]
     return cas, r[0], v, [l[:110] for l in r[1] if l.startswith('❌') or 'HUD' in l]
 
 
 if __name__ == '__main__':
     if sys.argv[1] in ('essai', 'jeu'):
-        T = [('nv_' + f, f, 8, 90 + i, -3.0) for i, f in enumerate(('hud', 'placer', 'carte'))] if sys.argv[1] == 'essai' else [('nv_jeu', 'hud', 3.6, 90, 3.0)]
+        T = [('nv_' + f, f, 8, 90 + i, -1.8) for i, f in enumerate(('placer', 'carte'))] if sys.argv[1] == 'essai' else [('nv_jeu', 'placer', 3.6, 90, 2.5)]
         with ThreadPoolExecutor(3) as e:
             for r in e.map(lambda t: jouer(*t), T):
                 print(*r)
