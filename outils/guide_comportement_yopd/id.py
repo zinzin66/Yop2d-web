@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: karakter melompat menembus platform lalu mendarat di atasnya.",
   "**{N:Une échelle}**: karakter yang punya **{N:Grimpe aux échelles}** bisa memanjatnya. Untuk tangga, lebih baik pilih **{N:Décor (traversable)}**: objek padat menutup jalan.",
  ]),
+ ('tip', "Objek bersentuhan di ruang kosong sekitar gambar? Atur [area kontak](guide:zone)-nya."),
 
  ('h2', "Jatuh", 'tombe'),
  ('p', "Dengan **{N:Tombe (gravité)}**, objek jatuh, menggelinding, memantul, dan bisa didorong: bola, peti, batu."),

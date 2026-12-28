@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: karakter platformun içinden zıplar ve üstüne konar.",
   "**{N:Une échelle}**: **{N:Grimpe aux échelles}** ayarı açık olan bir karakter ona tırmanabilir. Merdiven için **{N:Décor (traversable)}** seçmek daha iyidir: katı bir nesne yolu kapatır.",
  ]),
+ ('tip', "Nesne, çizimin çevresindeki boşlukta mı değiyor? [Temas alanını](guide:zone) ayarla."),
 
  ('h2', "Düşer", 'tombe'),
  ('p', "**{N:Tombe (gravité)}** ile nesne düşer, yuvarlanır, seker ve itilebilir: bir top, bir kasa, bir kaya."),

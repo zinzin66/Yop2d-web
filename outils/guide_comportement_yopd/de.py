@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: Die Figur springt durch die Plattform und landet darauf.",
   "**{N:Une échelle}**: Eine Figur mit **{N:Grimpe aux échelles}** kann daran hochklettern. Nimm für eine Leiter lieber **{N:Décor (traversable)}**: Ein festes Objekt versperrt den Weg.",
  ]),
+ ('tip', "Berührt das Objekt andere schon im leeren Raum um die Zeichnung? Stelle seine [Kontaktzone](guide:zone) ein."),
 
  ('h2', "Fällt", 'tombe'),
  ('p', "Mit **{N:Tombe (gravité)}** fällt das Objekt, rollt, prallt ab und lässt sich schieben: ein Ball, eine Kiste, ein Felsen."),

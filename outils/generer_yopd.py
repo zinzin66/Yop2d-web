@@ -55,6 +55,7 @@ GUIDES = [
     ('prefab', 'guide_prefab_yopd'),
     ('objet', 'guide_objet_yopd'),
     ('comportement', 'guide_comportement_yopd'),
+    ('zone', 'guide_zone_yopd'),
     ('variables', 'guide_variables_yopd'),
     ('scene', 'guide_scene_yopd'),
     ('camera-3d', 'guide_camera3d_yopd'),
