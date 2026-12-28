@@ -367,9 +367,9 @@ I('corde', 'physique', '🪢', {
     'en': ("A rope, a bridge, cutting a rope", "rope cut bridge chain spring link attach tie hang pendulum swing hinge")},
   noeuds=['Relier', 'Couper les liaisons', 'Cordes et liaisons', 'Quand une corde est coupée'], projets=['coupe_corde', 'pont_cordes'])
 I('vehicule', 'physique', '🚗', {
-    'fr': ("Une voiture, un véhicule qui roule", "voiture véhicule rouler roue roues moteur camion conduire course moto"),
-    'en': ("A car, a rolling vehicle", "car vehicle drive wheel wheels motor truck driving race racing bike")},
-  noeuds=['Moteur de roue'], aussi=['Relier'], guides=['objet#moteur'], projets=['petit_bolide', 'balade_camion', 'camion_pousse_tout'])
+    'fr': ("Une voiture, un véhicule qui roule", "voiture véhicule rouler roue roues moteur camion conduire course moto kart auto accélérer freiner frein pédale pédales volant tourner déraper dérapage drift suspension tremplin compteur vitesse pencher"),
+    'en': ("A car, a rolling vehicle", "car vehicle drive wheel wheels motor truck driving race racing bike kart accelerate brake handbrake pedal pedals steering turn drift suspension ramp speedometer tilt")},
+  noeuds=['Moteur de roue'], aussi=['Relier'], comps=['3d8'], guides=['voiture', 'objet#moteur'], projets=['essai_voiture', 'petit_bolide', 'balade_camion', 'camion_pousse_tout'])
 I('accrocher', 'physique', '📎', {
     'fr': ("Accrocher un objet à un autre", "accrocher attacher coller tenir porter main arme suivre suivi"),
     'en': ("Attach an object to another", "attach stick hold carry hand weapon follow parent")}, noeuds=['Accrocher à'], guides=['prendre#objets'])

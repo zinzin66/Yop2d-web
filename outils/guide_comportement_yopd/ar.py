@@ -94,7 +94,7 @@ BLOCS = [
  ('p', "مع **{N:Glissé au doigt}**، يمسك اللاعب الكائن ويحركه بإصبعه. وعندما يتركه يسقط. للأحجية اضبط **{N:Gravité (0 = flotte)}** على 0: يبقى حيث تُرك."),
 
  ('h2', "في 3D", '3d'),
- ('p', "النافذة نفسها لكن بإعدادات أقل. **{N:Personnage de plateforme}** اسمها **{N:Personnage (joystick, saut)}**، أما **{N:Personnage vu de dessus}** فغير موجودة."),
+ ('p', "النافذة نفسها لكن بإعدادات أقل. **{N:Personnage de plateforme}** اسمها **{N:Personnage (joystick, saut)}**، أما **{N:Personnage vu de dessus}** فغير موجودة. ابتداءً من النسخة التجريبية 282، توجد أيضًا **{N:Voiture}**: اقرأ [اصنع سيارة](guide:voiture)."),
 
  ('h2', "الدخول إلى منزل في 3D: الشكل الصلب", 'forme'),
  ('p', "ابتداءً من النسخة التجريبية 271، يحدد إعداد **{N:Forme solide}** (عمود **{N:Physique}**) الشكل الذي يوقف الكائنات الأخرى. النموذج الذي تحوّله من **{N:Décor (traversable)}** إلى **{N:Solide (ne bouge pas)}** يأخذ **{N:Exacte}** تلقائيًا. في مشروع قديم، اخترها بنفسك."),

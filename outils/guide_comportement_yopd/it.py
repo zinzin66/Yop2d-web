@@ -94,7 +94,7 @@ BLOCS = [
  ('p', "Con **{N:Glissé au doigt}**, il giocatore prende l'oggetto e lo sposta con il dito. Quando lo lascia, cade. Per un puzzle, metti **{N:Gravité (0 = flotte)}** a 0: resta dove lo si lascia."),
 
  ('h2', "In 3D", '3d'),
- ('p', "La finestra è la stessa, con meno impostazioni. **{N:Personnage de plateforme}** si chiama **{N:Personnage (joystick, saut)}**, e **{N:Personnage vu de dessus}** non esiste."),
+ ('p', "La finestra è la stessa, con meno impostazioni. **{N:Personnage de plateforme}** si chiama **{N:Personnage (joystick, saut)}**, e **{N:Personnage vu de dessus}** non esiste. Dalla prova 282 c'è anche **{N:Voiture}**: leggi [Creare un'auto](guide:voiture)."),
 
  ('h2', "Entrare in una casa in 3D: la forma solida", 'forme'),
  ('p', "Dalla prova 271, l'impostazione **{N:Forme solide}** (colonna **{N:Physique}**) dice quale forma blocca gli altri oggetti. Un modello 3D che passi da **{N:Décor (traversable)}** a **{N:Solide (ne bouge pas)}** riceve **{N:Exacte}** da solo. In un vecchio progetto, sceglila tu."),

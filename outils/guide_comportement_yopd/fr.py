@@ -94,7 +94,7 @@ BLOCS = [
  ('p', "Avec **{N:Glissé au doigt}**, le joueur prend l'objet et le déplace au doigt. Quand il le lâche, l'objet tombe. Pour un puzzle, mets **{N:Gravité (0 = flotte)}** à 0 : il reste où on le lâche."),
 
  ('h2', "En 3D", '3d'),
- ('p', "La fenêtre est la même, avec moins de réglages. **{N:Personnage de plateforme}** s'appelle **{N:Personnage (joystick, saut)}**, et **{N:Personnage vu de dessus}** n'existe pas."),
+ ('p', "La fenêtre est la même, avec moins de réglages. **{N:Personnage de plateforme}** s'appelle **{N:Personnage (joystick, saut)}**, et **{N:Personnage vu de dessus}** n'existe pas. À partir de l'essai 282, il y a aussi **{N:Voiture}** : lis [Faire une voiture](guide:voiture)."),
 
  ('h2', "Entrer dans une maison en 3D : la forme solide", 'forme'),
  ('p', "À partir de l'essai 271, le réglage **{N:Forme solide}** (colonne **{N:Physique}**) dit quelle forme bloque les autres objets. Un modèle 3D que tu passes de **{N:Décor (traversable)}** à **{N:Solide (ne bouge pas)}** reçoit **{N:Exacte}** tout seul. Dans un ancien projet, choisis-la toi-même."),
