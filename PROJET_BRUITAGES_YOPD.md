@@ -13,9 +13,9 @@ aussi en ligne : https://claude.ai/artifact/NGev5wvVFxtKRFnasTi215, privée). La
 - [x] Morceau 3 : « Créer le son », Assets, « Modifier »
 - [x] Morceau 4 : le module (435 sons enregistrés)
 - [x] Textes en 13 langues, robot, Android et Windows
-- [ ] Essai validé sur tablette, puis aide du site
+- [x] Essai validé sur tablette, puis aide du site
 CONSTRUIT le 28/12/2026 (essai 284 / Windows 32, branche `zinzin/bruitages-a51` du dépôt yopd ; tout est dans `BRUITAGES.md` de ce dépôt). VALIDÉ par
-l'utilisateur sur tablette le 28/12 et réuni dans `yopd`. RESTE : l'aide du site.
+l'utilisateur sur tablette le 28/12 et réuni dans `yopd`. Aide du site faite le 28/12 (`yopd/guides/bruitages.html`, 13 langues).
 
 ## Ce que voit l'utilisateur
 - **Entrées** : Outils → « Bruitages... », « + Ajouter » → Outils, Assets → Sons → « Créer » (et « Modifier » sur un son fait ici).

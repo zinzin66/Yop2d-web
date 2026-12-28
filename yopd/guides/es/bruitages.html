@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear un efecto de sonido para tu juego | YopD</title>
+<meta name="description" content="En YopD, la herramienta Efectos de sonido crea los sonidos de tu juego: láser, salto, moneda, explosión… Tocas un sonido, lo oyes, lo cambias y lo pones en tu juego. 29 sonidos ya hechos y 435 sonidos reales grabados.">
+<link rel="canonical" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bruitages.html">
+<meta property="og:title" content="Crear un efecto de sonido para tu juego | YopD">
+<meta property="og:description" content="En YopD, la herramienta Efectos de sonido crea los sonidos de tu juego: láser, salto, moneda, explosión… Tocas un sonido, lo oyes, lo cambias y lo pones en tu juego. 29 sonidos ya hechos y 435 sonidos reales grabados.">
+<meta property="og:image" content="https://zinzin66.github.io/Yop2d-web/yopd/logo_yopd.png">
+<link rel="alternate" hreflang="fr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/bruitages.html">
+<link rel="alternate" hreflang="en" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bruitages.html">
+<link rel="alternate" hreflang="es" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/es/bruitages.html">
+<link rel="alternate" hreflang="de" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/de/bruitages.html">
+<link rel="alternate" hreflang="it" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/it/bruitages.html">
+<link rel="alternate" hreflang="pt" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/pt/bruitages.html">
+<link rel="alternate" hreflang="ru" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ru/bruitages.html">
+<link rel="alternate" hreflang="id" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/id/bruitages.html">
+<link rel="alternate" hreflang="tr" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/tr/bruitages.html">
+<link rel="alternate" hreflang="zh" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/zh/bruitages.html">
+<link rel="alternate" hreflang="ja" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ja/bruitages.html">
+<link rel="alternate" hreflang="ar" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/ar/bruitages.html">
+<link rel="alternate" hreflang="fa" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/fa/bruitages.html">
+<link rel="alternate" hreflang="x-default" href="https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bruitages.html">
+<link rel="icon" href="../../logo_yopd.png">
+<link rel="stylesheet" href="../../../guides/guide.css">
+<style>
+.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
+.essai .titre { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.essai .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.4rem; }
+.essai .bouton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--teal); color: #10141a; font-weight: 700;
+ font-size: 1.1rem; text-decoration: none; }
+.essai .bouton:hover { filter: brightness(1.1); }
+.essai .infos { margin: 0.6rem 0 0; font-weight: 600; color: var(--text); }
+.essai .note { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-dim); }
+.yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+ padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
+.yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
+.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
+.yopd-barre details { position: relative; }
+.yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
+ font-weight: 600; color: var(--text); }
+.yopd-barre .liste details summary, .yopd-barre details[open] .liste details summary { border: 0; border-radius: 6px; padding: 0.6rem 0.7rem; color: var(--text); }
+.yopd-barre .liste details[open] summary { color: var(--ambre) !important; }
+.yopd-barre .liste details a { margin-inline-start: 1.2rem; }
+.yopd-barre .liste summary::after, .themes summary::after { content: '▾'; float: inline-end; color: var(--teal); }
+.yopd-barre .liste details[open] summary::after, .themes details[open] summary::after { content: '▴'; }
+.themes { margin: 1rem 0 1.6rem; scroll-margin-top: 5rem; }
+.themes details { background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 0.6rem; }
+.themes summary { list-style: none; cursor: pointer; padding: 0.9rem 1rem; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.themes summary::-webkit-details-marker { display: none; }
+.themes details[open] { border-color: var(--teal); }
+.themes details[open] summary { color: var(--ambre); border-bottom: 1px solid var(--bordure); }
+.themes a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--teal); border-bottom: 1px solid var(--bordure); }
+.themes a:last-child { border-bottom: 0; }
+.themes a:hover { background: var(--survol); }
+.themes a b { display: block; }
+.themes a span { color: var(--text-dim); font-size: 0.93rem; }
+.theme-titre { font-size: 1.5rem; font-weight: 700; color: var(--text) !important; margin: 3rem 0 0; }
+.remonter { position: fixed; bottom: 1rem; inset-inline-end: 1rem; z-index: 9; width: 3rem; height: 3rem; line-height: 3rem; text-align: center;
+ border-radius: 50%; background: var(--teal); color: #10141a !important; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.yopd-barre summary::-webkit-details-marker { display: none; }
+.yopd-barre details[open] summary { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .chercher { padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px; text-decoration: none; color: var(--text); font-weight: 600; }
+.yopd-barre .chercher[aria-current] { border-color: var(--teal); color: var(--teal); }
+.yopd-barre .liste { position: absolute; left: 0; top: calc(100% + 6px); min-width: 260px; max-width: 86vw; background: var(--card);
+ max-height: 75vh; overflow-y: auto; width: 340px;
+ border: 1px solid var(--bordure); border-radius: 10px; padding: 0.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.yopd-barre .liste a { display: block; padding: 0.5rem 0.7rem; border-radius: 6px; text-decoration: none; color: var(--text); }
+.yopd-barre .liste a:hover, .yopd-barre .liste a.ici { background: var(--survol); color: var(--teal); }
+.accroche { font-size: 1.15rem; color: var(--text) !important; }
+.bloc-yopd { background: linear-gradient(160deg, #262d38, #1c2129); border: 1px solid var(--bordure); border-radius: 14px;
+ padding: 1.2rem 1.4rem; margin-top: 1.6rem; }
+.bloc-yopd h2 { margin-top: 0; border: 0; font-size: 1.35rem; }
+.bloc-yopd .icone { font-size: 1.6rem; margin-right: 0.4rem; }
+.bloc-yopd ul { padding-left: 1.2rem; margin-bottom: 0; }
+.bloc-yopd li { margin-bottom: 0.45rem; }
+.renpy { font-style: italic; color: var(--text-dim); border-left: 3px solid var(--teal); padding-left: 0.9rem; margin-top: 1rem; }
+.titre-yopd { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.presente { font-size: 1.08rem; }
+.logo-yopd { display: block; max-width: min(420px, 90%); height: auto; margin: 0 auto 0.6rem; }
+.cartes { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1rem; }
+.cartes a { display: block; background: var(--card); border: 1px solid var(--bordure); border-radius: 10px; padding: 0.9rem 1rem;
+ text-decoration: none; color: var(--text-dim); }
+.cartes a:hover { border-color: var(--teal); }
+.cartes b { display: block; color: var(--teal); margin-bottom: 0.3rem; }
+pre { background: #10182c; color: #ffd98a; border: 1px solid #2c3a5e; border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+ font-size: 0.95em; line-height: 1.45; direction: ltr; text-align: left; }
+pre code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
+table.ordres { width: 100%; border-collapse: collapse; margin: 12px 0 24px; }
+table.ordres th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #2c3a5e; }
+table.ordres td { padding: 6px 8px; border-bottom: 1px solid #2c3a5e; vertical-align: top; }
+table.ordres td:first-child { white-space: nowrap; }
+table.fiche td:first-child { font-weight: bold; white-space: normal; }
+table.ordres tr.titre td { font-weight: bold; padding-top: 16px; border-bottom: 2px solid #2c3a5e; }
+html[dir="rtl"] .bloc-yopd ul { padding-left: 0; padding-right: 1.2rem; }
+html[dir="rtl"] .bloc-yopd .icone { margin-right: 0; margin-left: 0.4rem; }
+html[dir="rtl"] .renpy { border-left: 0; border-right: 3px solid var(--teal); padding-left: 0; padding-right: 0.9rem; }
+html[dir="rtl"] .yopd-barre .retour { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .yopd-barre .liste { left: auto; right: 0; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir="rtl"] table.ordres th { text-align: right; }
+html[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .tip { border-left: 0; border-right: 4px solid var(--ambre); }
+main [id] { scroll-margin-top: 5rem; }
+@media (max-width: 640px) { .yopd-barre > details { position: static; } .yopd-barre .liste, html[dir="rtl"] .yopd-barre .liste { left: 0.5rem; right: 0.5rem; width: auto; max-width: none; }
+  main [id], .themes, .essai { scroll-margin-top: 7rem; }
+  table.ordres td:first-child { white-space: normal; }
+  table.fiche { font-size: 0.86em; } table.fiche td, table.fiche th { padding: 6px 5px; overflow-wrap: anywhere; hyphens: auto; } }
+</style>
+</head>
+<body>
+<nav class="yopd-barre" aria-label="YopD">
+<a class="marque" href="../../es/index.html"><img src="../../logo_yopd.png" alt="YopD" width="90" height="30"></a>
+<details><summary>Ayuda ▾</summary><div class="liste">
+<details><summary>🚀 Empezar</summary><a href="accueil.html">La pantalla de inicio</a><a href="bases.html">Lo básico con los nodos</a><a href="essentiel.html">Lo esencial</a><a href="langue.html">Elegir el idioma</a></details>
+<details><summary>🧩 Nodos, variables y scripts</summary><a href="../../es/noeuds.html">🧩 Todos los nodos</a><a href="variables.html">Variables</a><a href="scripts.html">Los scripts en YopD</a><a href="noeud-script.html">Crear un nodo con un script</a></details>
+<details><summary>🎮 Objetos y escenas</summary><a href="objet.html">Ajustes de un objeto</a><a href="comportement.html">Comportamiento</a><a href="voiture.html">Hacer un coche (3D)</a><a href="prendre.html">Coger y lanzar un objeto</a><a href="prefab.html">Prefab</a><a href="interface.html">Botones e interfaz</a><a href="scene.html">Ajustes de la escena</a><a href="lumieres.html">Ajustar las luces</a><a href="camera-3d.html">Cámara de una escena 3D</a><a href="bandeau.html">Mover, girar, inclinar (3D)</a><a href="grille.html">Construir con la cuadrícula (3D)</a></details>
+<details open><summary>🎨 Imágenes, textos y música</summary><a href="texte.html">Texto</a><a href="titres.html">Títulos</a><a href="retouche.html">Retoque</a><a href="animation.html">Animación</a><a href="animation-3d.html">Animación 3D</a><a href="particules.html">Efectos de partículas</a><a href="bruitages.html" class="ici" aria-current="page">Efectos de sonido</a><a href="musique.html">Música</a></details>
+<details><summary>📖 Historias y retratos</summary><a href="novel.html">El modo Novel</a><a href="portrait.html">Retrato animado</a></details>
+<details><summary>📦 Compartir tu juego, YopD en PC</summary><a href="projet.html">Menú Proyecto</a><a href="pc.html">YopD en PC</a></details>
+</div></details>
+<a class="chercher" href="../../es/recherche.html">🔍 Buscar</a>
+<a class="retour" href="../../../es/index.html">← Yop2D</a>
+</nav>
+<header>
+<h1>Crear un efecto de sonido para tu juego</h1>
+<p>Guía · con capturas</p>
+<p class="langues" dir="ltr"><a href="../bruitages.html" hreflang="fr">Français</a> · <a href="../en/bruitages.html" hreflang="en">English</a> · <strong>Español</strong> · <a href="../de/bruitages.html" hreflang="de">Deutsch</a> · <a href="../it/bruitages.html" hreflang="it">Italiano</a> · <a href="../pt/bruitages.html" hreflang="pt">Português</a> · <a href="../ru/bruitages.html" hreflang="ru">Русский</a> · <a href="../id/bruitages.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/bruitages.html" hreflang="tr">Türkçe</a> · <a href="../zh/bruitages.html" hreflang="zh">中文</a> · <a href="../ja/bruitages.html" hreflang="ja">日本語</a> · <a href="../ar/bruitages.html" hreflang="ar">العربية</a> · <a href="../fa/bruitages.html" hreflang="fa">فارسی</a></p>
+</header>
+<main>
+<p class="depuis">ℹ️ Para YopD, a partir de la versión de prueba 284.</p>
+<h2 id="rapide">Un sonido en tres pasos</h2>
+<div class="method"><ol><li>Toca <strong>Herramientas</strong> y luego <strong>Efectos de sonido...</strong>.</li><li>En la lista de la izquierda, toca un sonido, por ejemplo <strong>Láser</strong>: lo oyes enseguida.</li><li>¿Te gusta? Toca <strong>Crear el sonido</strong> y luego <strong>Aceptar</strong>. Ya está en tu proyecto.</li></ol></div>
+<figure class="capture"><img src="../img/menus/es/outils.png" alt="El menú Herramientas: Efectos de sonido... está en el grupo Efectos y sonido" loading="lazy"><figcaption>El menú Herramientas: Efectos de sonido... está en el grupo Efectos y sonido</figcaption></figure>
+<h2 id="choisir">Elegir un sonido</h2>
+<figure class="capture"><img src="../img/bruitages/es/1.png" alt="A la izquierda, la lista de sonidos. A la derecha, el dibujo del sonido y sus ajustes" loading="lazy"><figcaption>A la izquierda, la lista de sonidos. A la derecha, el dibujo del sonido y sus ajustes</figcaption></figure>
+<div class="method"><ul><li>Toca el nombre de un grupo para abrirlo o cerrarlo: <strong>Disparos y golpes</strong>, <strong>Personaje</strong>, <strong>Ganar y perder</strong>, <strong>Botones y menús</strong>, <strong>Entorno</strong>.</li><li><strong>Al azar</strong> inventa un sonido. Toca otra vez el mismo botón: sale otro.</li><li><strong>Variar un poco</strong> conserva tu sonido, pero lo cambia ligeramente.</li><li><strong>▶ Escuchar</strong> lo vuelve a tocar. También puedes tocar su dibujo.</li><li><strong>↶</strong> y <strong>↷</strong> deshacen o rehacen: no pierdes nada por probar.</li></ul></div>
+<p class="tip">💡 En un teléfono en vertical, la lista y los ajustes no se ven a la vez: pasa de una a otros con <strong>Elegir</strong> y <strong>Ajustar</strong>.</p>
+<h2 id="regler">Cambiar el sonido</h2>
+<p>Desliza un control y suéltalo: oyes el resultado.</p>
+<div class="method"><ul><li><strong>¿Qué sonido?</strong>: de qué está hecho el sonido. Por ejemplo, <strong>Consola</strong> para un videojuego antiguo, <strong>Soplo</strong> para el viento o una explosión, <strong>Metal</strong> para una campana.</li><li><strong>Tono</strong>: grave o agudo.</li><li><strong>Deslizamiento</strong>: el sonido sube (un salto) o baja (un láser).</li><li><strong>Duración</strong>: corto o largo.</li><li><strong>Ruido mezclado</strong>: añade ruido, para un sonido más sucio.</li><li><strong>Vibrato (la nota tiembla)</strong>: la nota tiembla.</li></ul></div>
+<h2 id="lieu">¿Dónde se oye?</h2>
+<p>Debajo de los controles, <strong>¿Dónde se oye?</strong> coloca el sonido en algún lugar, con un solo toque: <strong>Sala pequeña</strong>, <strong>Cueva</strong>, <strong>A lo lejos</strong>, <strong>Radio</strong>, <strong>Bajo el agua</strong>, <strong>Tras una pared</strong>, <strong>Consola retro</strong> o <strong>Robot</strong>. <strong>Sin efecto</strong> lo quita todo.</p>
+<h2 id="vrais">Los sonidos reales grabados</h2>
+<p>Al final de la lista, toca <strong>Descargar</strong>: llegan 435 sonidos reales (impactos, pasos, voces…). Solo necesitas Internet una vez.</p>
+<figure class="capture"><img src="../img/bruitages/es/3.png" alt="Los Sonidos reales grabados y los botones de ¿Dónde se oye?" loading="lazy"><figcaption>Los Sonidos reales grabados y los botones de ¿Dónde se oye?</figcaption></figure>
+<div class="method"><ul><li><strong>Tono (semitonos)</strong>: más grave o más agudo.</li><li><strong>Velocidad</strong>: más lento o más rápido.</li><li><strong>Cortar el inicio</strong> y <strong>Cortar el final</strong>: quédate solo con el trozo bueno.</li></ul></div>
+<p class="tip">💡 La casilla <strong>Buscar</strong> encuentra un sonido por su nombre. Los sonidos reales tienen nombres en inglés: prueba <code>wood</code> (madera), <code>metal</code> o <code>glass</code> (cristal).</p>
+<h2 id="tout">Todos los ajustes</h2>
+<p>No los necesitas para hacer buenos sonidos. Si quieres ir más lejos, toca <strong>Todos los ajustes</strong> y luego el nombre de una parte para abrirla.</p>
+<figure class="capture"><img src="../img/bruitages/es/2.png" alt="Todos los ajustes: la palabra cambiado señala las partes que has cambiado" loading="lazy"><figcaption>Todos los ajustes: la palabra cambiado señala las partes que has cambiado</figcaption></figure>
+<div class="method"><ul><li><strong>El sonido inicial</strong>: por ejemplo, <strong>Salto de nota (semitonos)</strong>, el pequeño «ding» más agudo de una moneda.</li><li><strong>El volumen a lo largo del sonido</strong>: empieza de golpe o poco a poco, se apaga rápido o despacio.</li><li><strong>Un 2.º sonido mezclado</strong>: dos sonidos a la vez, para un ruido más rico.</li><li><strong>Filtro</strong>: más apagado, más fino o como por teléfono.</li><li><strong>Efectos</strong>: la sala, el eco, la distorsión, el sonido retro.</li><li><strong>Repetir</strong>: el sonido suena varias veces, como unos pasos.</li><li><strong>Para terminar</strong>: el volumen y <strong>Reproducir al revés</strong>.</li></ul></div>
+<h2 id="jeu">Oírlo en el juego</h2>
+<p>Tu sonido está en los <strong>Assets</strong>, carpeta <strong>Sonidos</strong>. Para que suene, usa el nodo <strong>Tocar un sonido</strong> y elige tu sonido en su lista.</p>
+<figure class="capture"><img src="../img/bases/es/jouer_son.png" alt="Con cada toque en el botón, se oye el sonido" loading="lazy"><figcaption>Con cada toque en el botón, se oye el sonido</figcaption></figure>
+<p>¿Empiezas con los nodos? Lee <a href="bases.html#jouer-son">Reproducir un sonido</a>.</p>
+<h2 id="modifier">Retocar un sonido ya hecho</h2>
+<div class="method"><ol><li>Toca <strong>Herramientas</strong>, luego <strong>Assets...</strong>, y abre la carpeta <strong>Sonidos</strong>.</li><li>Elige tu sonido y toca <strong>Editar</strong>. Vuelven todos sus ajustes.</li><li>Cámbialo y luego toca <strong>Crear el sonido</strong> y <strong>Aceptar</strong>.</li></ol></div>
+<p>Mismo nombre: el sonido nuevo sustituye al antiguo en todo tu juego. Otro nombre: conservas los dos.</p>
+<p class="tip">💡 Tus sonidos también están en la herramienta, en el grupo <strong>Mis efectos de sonido</strong>.</p>
+<h2 id="souci">Si no funciona</h2>
+<div class="method"><ul><li><strong>Editar rechaza mi sonido</strong>: no se hizo con esta herramienta. Solo se pueden retocar los sonidos creados aquí.</li><li><strong>La herramienta dice que falta el módulo</strong>: tu sonido parte de un sonido real grabado. Toca <strong>Descargar</strong> en la lista. En el juego, el sonido funciona incluso sin el módulo.</li><li><strong>Quiero un sonido más largo</strong>: un efecto de sonido dura 12 segundos como máximo. Para una música, lee <a href="musique.html">Música</a>.</li></ul></div>
+<p class="tip">🚀 <strong>¡YopD mejora con regularidad!</strong> Puede ir un poco por delante de esta ayuda: quizá un botón haya cambiado de sitio o una novedad aún no esté explicada. ¿Quieres probarlo, tienes una pregunta o una idea? Ven a vernos en <a href="https://discord.gg/nHqCcqHZNQ">Discord</a>, te responderemos con mucho gusto.</p>
+</main>
+<footer>YopD · la herramienta Efectos de sonido</footer>
+</body>
+</html>
