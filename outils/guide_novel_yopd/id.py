@@ -76,10 +76,25 @@ BLOCS = [
  ('ul', [
   "**Video**: taruh objek {N:Vidéo} di adegan, lalu node {N:Jouer la vidéo} (pembuka, kenangan, layar televisi…).",
   "**Animasi**: karakter yang melompat-lompat, pintu yang terbuka, dengan {N:Jouer une animation}.",
-  "**Mini-game**: sebuah adegan bisa menjadi game 2D kecil sungguhan. Saat pemain menang, sebuah variabel berubah, dan panah “{N:une variable}” melanjutkan cerita.",
+  "**Mini-game**: sebuah adegan bisa menjadi game 2D kecil sungguhan. Lihat [Mini-game dalam ceritamu](guide:novel#mini-jeu).",
   "**Node khusus Novel**: {N:Quand le dialogue est fini}, {N:Lancer le dialogue}, {N:Aller à la ligne du dialogue}, {N:Poser un choix}…",
  ]),
  ('p', "Apa pun yang kamu bayangkan: peta menceritakan kisahnya, node membuatnya hidup."),
+
+ ('h2', "7. Mini-game dalam ceritamu", 'mini-jeu'),
+ ('p', "Mini-game adalah adegan seperti yang lain: di peta, sentuh **{N:+ Nouvelle}** dan buat game-mu di dalamnya. Lalu pilih cara ia masuk ke cerita:"),
+ ('ul', [
+  "**Menggantikan gambar** (paling mudah): hubungkan adegan sebelumnya ke mini-game dengan panah, seperti kartu lainnya.",
+  "**Di atas gambar**: di adegan cerita, node {N:Quand le dialogue est fini}, lalu {N:Placer une scène} dengan adegan mini-game. Mini-game muncul di atas gambar, seperti prefab, dan latarnya tetap di belakang.",
+ ]),
+ ('img', 'novel_6.jpg', "Mini-game terbuka di atas gambar cerita"),
+ ('tip', "Untuk jendela game kecil seperti ini, letakkan persegi besar di belakang objek mini-game."),
+ ('img', 'novel/{langue}/lancer.png', "Di adegan cerita"),
+ ('p', "**Untuk kembali ke cerita**, mini-game yang menentukan. Saat pemain menang, pakai {N:Aller à la scène} dan pilih kelanjutannya. Variabel menyimpan nilainya: skor atau pilihan tetap dihitung setelahnya."),
+ ('img', 'novel/{langue}/gagner.png', "Di mini-game: pemain menyentuh beruang, dan cerita berlanjut"),
+ ('att', "Dengan {N:Placer une scène}, YopD tidak menampilkan joystick-nya sendiri. Tambahkan **{N:Joystick}** dan **{N:Bouton d'action}** di adegan mini-game."),
+ ('att', "Panah “{N:une variable}” hanya diperiksa sekali, di akhir dialog. Panah ini tidak bisa mengeluarkan pemain dari mini-game: pakai {N:Aller à la scène}."),
+ ('p', "**Bagaimana dengan 3D?** Kartu proyek Novel berupa 2D. Untuk menggabungkan cerita dan game 3D, buat proyek 2D atau 3D: proyek itu menerima kedua jenis adegan. Ceritakan kisahmu dengan node {N:Dire} dan {N:Poser un choix}, tanpa peta."),
 
  ('h2', "Langkah berikutnya", 'plus'),
  ('p', "Untuk melihat cerita yang lengkap, buka tab **{N:Exemples}** di layar awal YopD dan unduh “Di mana Pompon?”: timer, kunci tersembunyi, peti berkode, nama pemain, dan 4 akhir cerita."),

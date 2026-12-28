@@ -76,10 +76,25 @@ BLOCS = [
  ('ul', [
   "**Bir video**: sahneye bir {N:Vidéo} nesnesi, ardından {N:Jouer la vidéo} düğümünü koyun (bir giriş, bir anı, bir televizyon ekranı…).",
   "**Animasyonlar**: {N:Jouer une animation} ile zıplayan bir karakter, açılan bir kapı.",
-  "**Bir mini oyun**: bir sahne gerçek, küçük bir 2D oyun olabilir. Oyuncu kazanınca bir değişken değişir ve “{N:une variable}” seçili bir ok hikâyeyi sürdürür.",
+  "**Bir mini oyun**: bir sahne gerçek, küçük bir 2D oyun olabilir. Bak: [Hikâyende bir mini oyun](guide:novel#mini-jeu).",
   "**Novel düğümleri**: {N:Quand le dialogue est fini}, {N:Lancer le dialogue}, {N:Aller à la ligne du dialogue}, {N:Poser un choix}…",
  ]),
  ('p', "Hayal gücünüz ne isterse: hikâyeyi harita anlatır, düğümler ona can verir."),
+
+ ('h2', "7. Hikâyende bir mini oyun", 'mini-jeu'),
+ ('p', "Mini oyun da diğerleri gibi bir sahnedir: haritada **{N:+ Nouvelle}** düğmesine dokun ve oyununu içinde kur. Sonra hikâyeye nasıl gireceğini seç:"),
+ ('ul', [
+  "**Resmin yerine** (en kolayı): önceki sahneyi, diğer kartlar gibi bir okla mini oyuna bağla.",
+  "**Resmin üstünde**: hikâye sahnesinde {N:Quand le dialogue est fini} düğümü, ardından mini oyun sahnesiyle {N:Placer une scène}. Mini oyun bir prefab gibi resmin üstüne yerleşir, arka plan arkada kalır.",
+ ]),
+ ('img', 'novel_6.jpg', "Hikâye resminin üstünde açılan mini oyun"),
+ ('tip', "Buradaki gibi küçük bir oyun penceresi için mini oyunun nesnelerinin arkasına büyük bir kare koy."),
+ ('img', 'novel/{langue}/lancer.png', "Hikâye sahnesinde"),
+ ('p', "**Hikâyeye dönmeye** mini oyun karar verir. Oyuncu kazanınca {N:Aller à la scène} kullan ve devamını seç. Değişkenler değerini korur: bir puan ya da seçim sonrasında da geçerlidir."),
+ ('img', 'novel/{langue}/gagner.png', "Mini oyunda: oyuncu ayıya dokunur ve hikâye devam eder"),
+ ('att', "{N:Placer une scène} ile YopD kendi joystick'ini göstermez. Mini oyun sahnesine bir **{N:Joystick}** ve bir **{N:Bouton d'action}** ekle."),
+ ('att', "“{N:une variable}” oku yalnızca bir kez, diyaloğun sonunda denetlenir. Mini oyundan çıkarmaz: {N:Aller à la scène} kullan."),
+ ('p', "**Peki 3D?** Novel projesinin kartları 2D'dir. Bir hikâyeyi 3D oyunla birleştirmek için 2D ya da 3D proje oluştur: iki tür sahneyi de kabul eder. Hikâyeni harita olmadan {N:Dire} ve {N:Poser un choix} düğümleriyle anlat."),
 
  ('h2', "Daha fazlası", 'plus'),
  ('p', "Eksiksiz bir hikâye görmek için YopD'nin ana ekranında **{N:Exemples}** sekmesini açın ve “Pompon nerede?” projesini indirin: sayaç, gizli anahtar, şifreli sandık, oyuncunun adı ve 4 farklı son."),

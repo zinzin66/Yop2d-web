@@ -76,10 +76,25 @@ BLOCS = [
  ('ul', [
   "**Um vídeo**: coloque um objeto {N:Vidéo} na cena e depois o nó {N:Jouer la vidéo} (uma introdução, uma lembrança, uma tela de TV…).",
   "**Animações**: um personagem que dá pulinhos, uma porta que se abre, com {N:Jouer une animation}.",
-  "**Um minijogo**: uma cena pode ser um pequeno jogo 2D de verdade. Quando o jogador ganha, uma variável muda e uma seta « {N:une variable} » faz a história continuar.",
+  "**Um minijogo**: uma cena pode ser um pequeno jogo 2D de verdade. Veja [Um minijogo na sua história](guide:novel#mini-jeu).",
   "**Os nós do Novel**: {N:Quand le dialogue est fini}, {N:Lancer le dialogue}, {N:Aller à la ligne du dialogue}, {N:Poser un choix}…",
  ]),
  ('p', "Tudo o que a sua imaginação quiser: o mapa conta a história, os nós dão vida a ela."),
+
+ ('h2', "7. Um minijogo na sua história", 'mini-jeu'),
+ ('p', "Um minijogo é uma cena como as outras: no mapa, toque em **{N:+ Nouvelle}** e construa o seu jogo nela. Depois, escolha como ele entra na história:"),
+ ('ul', [
+  "**No lugar da imagem** (o mais simples): ligue a cena anterior ao minijogo com uma seta, como qualquer cartão.",
+  "**Por cima da imagem**: na cena da história, o nó {N:Quand le dialogue est fini} e depois {N:Placer une scène} com a cena do minijogo. Ele se sobrepõe à imagem, como um prefab, e o cenário continua atrás.",
+ ]),
+ ('img', 'novel_6.jpg', "O minijogo aberto por cima da imagem da história"),
+ ('tip', "Para uma pequena janela de jogo, como aqui, coloque um quadrado grande atrás dos objetos do minijogo."),
+ ('img', 'novel/{langue}/lancer.png', "Na cena da história"),
+ ('p', "**Para voltar à história**, é o minijogo que decide. Quando o jogador ganhar, use {N:Aller à la scène} e escolha a continuação. As variáveis mantêm o valor: uma pontuação ou uma escolha ainda conta depois."),
+ ('img', 'novel/{langue}/gagner.png', "No minijogo: o jogador toca no urso e a história continua"),
+ ('att', "Com {N:Placer une scène}, o YopD não mostra o joystick dele. Adicione um **{N:Joystick}** e um **{N:Bouton d'action}** na cena do minijogo."),
+ ('att', "A seta « {N:une variable} » é verificada uma única vez, no fim do diálogo. Ela não faz sair de um minijogo: use {N:Aller à la scène}."),
+ ('p', "**E em 3D?** Os cartões de um projeto Novel são em 2D. Para misturar uma história e um jogo em 3D, crie um projeto 2D ou 3D: ele aceita os dois tipos de cenas. Conte a sua história com os nós {N:Dire} e {N:Poser un choix}, sem o mapa."),
 
  ('h2', "Para ir mais longe", 'plus'),
  ('p', "Para ver uma história completa, abra a aba **{N:Exemples}** da tela inicial do YopD e baixe « Cadê o Pompon? »: cronômetro, chave escondida, baú com código, nome do jogador e 4 finais."),
