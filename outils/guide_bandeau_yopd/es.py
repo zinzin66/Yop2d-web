@@ -37,15 +37,25 @@ BLOCS = [
  ('p', "En **{N:Réglages}**, parte **{N:Place}**, hay tres líneas: **{N:Rotation (degrés)}**, **{N:Pencher en avant / en arrière}** y **{N:Pencher à gauche / à droite}**. Escribe un número o desliza el cursor."),
  ('img', 'bandeau_4.jpg', "Un tejado: un lado inclinado 35, el otro -35"),
 
+ ('h2', "Inclinar durante el juego", 'jeu'),
+ ('p', "El nodo **{N:Pencher un objet (3D)}** inclina un objeto mientras el juego funciona: un puente levadizo, una trampilla, un balancín. Hace falta YopD a partir de la prueba 281."),
+ ('ul', [
+  "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: el sentido. **{N:Tout droit}** vuelve a poner el objeto recto.",
+  "**{N:Angle (°)}**: el mismo número que en **{N:Réglages}**. **{N:Secondes}**: la duración del movimiento; 0 = de golpe.",
+  "**{N:Ce qui ne bouge pas}**: **{N:Milieu (bascule)}** para una tabla, **{N:Bas (pont-levis)}** para un puente, **{N:Haut (trappe)}** para una trampilla.",
+ ]),
+ ('img', 'bandeau_5.jpg', "El caballero pisa la losa amarilla: el puente baja"),
+ ('tip', "Lo que está encima sigue el movimiento. Para volver a cerrar, añade un segundo nodo con {N:Tout droit}."),
+
  ('h2', "Si no funciona", 'souci'),
  ('ul', [
   "**No veo la barra**: solo existe en una escena 3D, con un objeto elegido. Si **{N:Pinceau}** u otra herramienta de la cuadrícula está activa, guárdala.",
   "**Los botones están en gris**: el objeto tiene un candado, o **{N:Déplacer}** está apagado arriba en la pantalla.",
   "**No hay anillo rojo ni azul**: un objeto **{N:Personnage (joystick, saut)}** o **{N:Patrouille}** siempre está de pie.",
   "**La bola atraviesa la tabla**: la tabla no está en **{N:Solide (ne bouge pas)}**.",
-  "**Inclinar durante el juego**: todavía no es posible con un nodo. El nodo **{N:Tourner}** solo hace girar el objeto sobre sí mismo.",
+  "**El nodo no inclina el objeto**: un {N:Personnage (joystick, saut)} o una {N:Patrouille} siempre está de pie, también en el juego.",
  ]),
 
  ('h2', "Para ir más lejos", 'plus'),
- ('p', "En **{N:Exemples}**, abre el proyecto en línea «Prueba de inclinación»: un tobogán, una tabla para inclinar y un tejado por terminar. Lee también [Construir con la cuadrícula](guide:grille) y [Comportamiento](guide:comportement)."),
+ ('p', "En **{N:Exemples}**, abre el proyecto en línea «Prueba de inclinación»: un tobogán, una tabla para inclinar y un tejado por terminar. Y «Prueba del puente levadizo»: un puente, una trampilla y un balancín que se mueven durante el juego. Lee también [Construir con la cuadrícula](guide:grille) y [Comportamiento](guide:comportement)."),
 ]
