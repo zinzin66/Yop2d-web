@@ -8,13 +8,14 @@ aussi en ligne : https://claude.ai/artifact/NGev5wvVFxtKRFnasTi215, privée). La
 
 ## Où on en est
 - [x] Maquette validée (28/12/2026)
-- [ ] Morceau 1 : le calcul du son
-- [ ] Morceau 2 : la fenêtre
-- [ ] Morceau 3 : « Créer le son », Assets, « Modifier »
-- [ ] Morceau 4 : le module (435 sons enregistrés)
-- [ ] Textes en 13 langues, robot, Android et Windows
+- [x] Morceau 1 : le calcul du son
+- [x] Morceau 2 : la fenêtre
+- [x] Morceau 3 : « Créer le son », Assets, « Modifier »
+- [x] Morceau 4 : le module (435 sons enregistrés)
+- [x] Textes en 13 langues, robot, Android et Windows
 - [ ] Essai validé sur tablette, puis aide du site
-RIEN N'EST COMMENCÉ dans le code. C'est l'utilisateur qui dit quand et dans quel chat.
+CONSTRUIT le 28/12/2026 (essai 284 / Windows 32, branche `zinzin/bruitages-a51` du dépôt yopd ; tout est dans `BRUITAGES.md` de ce dépôt). EN ATTENTE du retour de
+l'utilisateur sur tablette ; pas encore réuni dans `yopd`. L'aide du site se fait APRÈS la validation.
 
 ## Ce que voit l'utilisateur
 - **Entrées** : Outils → « Bruitages... », « + Ajouter » → Outils, Assets → Sons → « Créer » (et « Modifier » sur un son fait ici).
