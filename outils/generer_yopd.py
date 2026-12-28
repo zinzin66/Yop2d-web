@@ -417,6 +417,15 @@ def faire_accueil(langue, nb_projets):
     return '\n'.join(s)
 
 
+def code_de(codes, cle, langue):
+    """Un morceau de script : noms français pour le français, noms anglais (CODES_EN) pour les autres langues."""
+    return codes.CODES[cle] if langue == 'fr' else getattr(codes, 'CODES_EN', {}).get(cle, codes.CODES[cle])
+
+
+def ordre_de(codes, ordre, langue):
+    return ordre if langue == 'fr' else getattr(codes, 'ORDRES_EN', {}).get(ordre, ordre)
+
+
 def faire_guide(guide, dossier, langue, noms, codes):
     t = charger(dossier, langue)
     ici = page_guide(guide, langue)
@@ -453,7 +462,7 @@ def faire_guide(guide, dossier, langue, noms, codes):
         elif sorte == 'att':
             s.append('<p class="tip attention">⚠️ %s</p>' % f(bloc[1]))
         elif sorte == 'code':
-            s.append('<pre><code>%s</code></pre>' % html.escape(codes.CODES[bloc[1]], quote=False))
+            s.append('<pre><code>%s</code></pre>' % html.escape(code_de(codes, bloc[1], langue), quote=False))
         elif sorte == 'img':
             image = bloc[1].replace('{langue}', langue)   # une photo par langue (guide « bases »)
             fichier = os.path.join(RACINE, 'yopd/guides/img', image)
@@ -486,7 +495,7 @@ def faire_guide(guide, dossier, langue, noms, codes):
                 if ordre == 't':
                     s.append('<tr class="titre"><td colspan="2">%s</td></tr>' % f(t.ORDRES[cle]))
                 else:
-                    s.append('<tr><td><code>%s</code></td><td>%s</td></tr>' % (html.escape(ordre, quote=False), f(t.ORDRES[cle])))
+                    s.append('<tr><td><code>%s</code></td><td>%s</td></tr>' % (html.escape(ordre_de(codes, ordre, langue), quote=False), f(t.ORDRES[cle])))
             s.append('</table>')
         else:
             sys.exit('%s/%s.py : bloc inconnu %r' % (dossier, langue, sorte))

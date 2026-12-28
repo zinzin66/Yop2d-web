@@ -138,7 +138,7 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="tip">💡 Du musst nicht alles lernen: In YopD zeigt Werkzeuge → Hilfe → Skripte (Hilfe)... die Liste aller Befehle, jeweils mit einer kurzen Erklärung.</p>
 <h2 id="creer">1. Dein erstes Skript erstellen</h2>
 <div class="method"><ol><li>Tippe auf Werkzeuge → Skripte...: Das Fenster Assets öffnet sich beim Ordner <strong>Skripte</strong>.</li><li>Tippe auf <strong>Erstellen</strong>: Ein Beispielskript erscheint in der Liste.</li><li>Tippe auf <strong>Bearbeiten</strong>: Das Schreibfenster öffnet sich, mit der Tastatur. Über der Tastatur findest du eine Reihe mit nützlichen Zeichen ( ) " = + − …</li><li>Lösche das Beispiel, schreibe die Zeile hier unten und tippe dann auf <strong>Speichern</strong>.</li></ol></div>
-<pre><code>message("Bonjour !")</code></pre>
+<pre><code>message("Hello!")</code></pre>
 <p>Wenn du in der Liste auf ein Skript tippst, liest YopD es noch einmal: Es sagt dir, dass das Skript richtig geschrieben ist, oder zeigt den Fehler und die Nummer der Zeile.</p>
 <h2 id="debout">Im Hochformat schreiben, auf dem Handy</h2>
 <p>Das Schreibfenster hat oben 3 Tasten: <strong>↶</strong> macht die letzte Eingabe rückgängig, <strong>↷</strong> stellt sie wieder her, und <strong>↻</strong> dreht den Bildschirm, damit du <strong>im Hochformat</strong> schreiben kannst (ab Testversion 219). Im Hochformat ist der Bildschirm höher: Du siehst mehr Zeilen und die Tastatur stört weniger, das ist auf dem Handy viel bequemer. Wenn du das Fenster schließt, dreht sich der Bildschirm von selbst zurück ins Querformat.</p>
@@ -147,7 +147,7 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="Dasselbe Skript nach ↻: Der Bildschirm ist im Hochformat" loading="lazy"><figcaption>Dasselbe Skript nach ↻: Der Bildschirm ist im Hochformat</figcaption></figure>
 <p class="tip">💡 Mit <strong>Schließen</strong> verlierst du deine Arbeit nie aus Versehen: Wurde der Text geändert, fragt YopD vor dem Schließen „Ohne Speichern schließen?“.</p>
 <h2 id="lancer">2. Es mit einem Knoten starten</h2>
-<div class="method"><ol><li>Öffne die Seite <strong>Knoten</strong>.</li><li>Platziere den Knoten <strong>Beim Start</strong>, dann den Knoten <strong>Skript starten</strong> (Gruppe Spiel und Szenen), und verbinde sie.</li><li>Auf der Karte wählt das <strong>erste Menü</strong> ein Objekt und das <strong>zweite</strong> das Skript.</li><li>Starte das Spiel: Der Hinweis „Bonjour !“ (Hallo!) erscheint.</li></ol></div>
+<div class="method"><ol><li>Öffne die Seite <strong>Knoten</strong>.</li><li>Platziere den Knoten <strong>Beim Start</strong>, dann den Knoten <strong>Skript starten</strong> (Gruppe Spiel und Szenen), und verbinde sie.</li><li>Auf der Karte wählt das <strong>erste Menü</strong> ein Objekt und das <strong>zweite</strong> das Skript.</li><li>Starte das Spiel: Der Hinweis „Hello!“ (Hallo!) erscheint.</li></ol></div>
 <p class="tip">💡 Das Objekt aus dem ersten Menü heißt im Skript <strong><code>self</code></strong>. Es ist „das Objekt, mit dem das Skript arbeitet“.</p>
 <h2 id="variables">3. Variablen</h2>
 <p>Eine Variable des Spiels oder der Szene schreibt man <strong>mit ihrem Namen</strong>, wie in den Knoten. Ändert das Skript sie, sehen Texte wie „Punkte: {score}“ und die Knoten das sofort. Das Wort <code>local</code> erstellt eine Variable, die es nur im Skript gibt.</p>
@@ -157,15 +157,15 @@ local bonus = 5
 score = score + bonus</code></pre>
 <p>Enthält der Name ein Leerzeichen oder einen Umlaut, benutze <code>get("my name")</code> und <code>set("my name", 5)</code>.</p>
 <h2 id="objets">4. Objekte</h2>
-<p><code>self</code> ist das Objekt des Knotens. <code>object("Porte")</code> findet ein Objekt über seinen Namen (hier „Porte“, Tür), und <code>objects("ennemi")</code> liefert alle Objekte mit diesem Tag (hier „ennemi“, Gegner). Nach einem Punkt liest oder änderst du, was du willst: Position, Winkel, Größe, sichtbar, Text…</p>
+<p><code>self</code> ist das Objekt des Knotens. <code>object("Door")</code> findet ein Objekt über seinen Namen (hier „Door“, Tür), und <code>objects("enemy")</code> liefert alle Objekte mit diesem Tag (hier „enemy“, Gegner). Nach einem Punkt liest oder änderst du, was du willst: Position, Winkel, Größe, sichtbar, Text…</p>
 <pre><code>self.x = self.x + 1
 self.angle = 45
 self.size = 2
 
-local porte = object("Porte")
-porte.visible = false
+local door = object("Door")
+door.visible = false
 
-for i, e in ipairs(objects("ennemi")) do
+for i, e in ipairs(objects("enemy")) do
     e:destroy()
 end</code></pre>
 <p>Positionen und Größen sind in <strong>Metern</strong>, wie in den Knoten (100 Pixel eines Bilds = 1 Meter).</p>
@@ -216,13 +216,14 @@ self:jump(2)
 self:push(90, 5)</code></pre>
 <h2 id="noeud">9. Aus einem Skript wird ein Knoten</h2>
 <p>Beginnt ein Skript mit einem <strong>Kopf</strong>, erscheint es von selbst im Menü „+“ der Knoten, in Türkis. Ein Anfänger kann es dann wie jeden anderen Knoten platzieren, ohne den Text je zu sehen.</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code>: der Name des Knotens (hier „heilen“).</li><li><code>-- input: quantite = 10</code>: ein <strong>Feld</strong> auf der Karte, mit seinem Startwert. Im Skript ist es eine Variable mit diesem Namen. Höchstens vier Felder (zwei vor Testversion 220).</li><li><code>-- outputs: soigne, deja_plein</code>: zwei benannte <strong>Ausgänge</strong>. Das Skript wählt mit <code>return "soigne"</code>. Höchstens zwei Ausgänge, dazu „danach“.</li></ul></div>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: der Name des Knotens (hier „heilen“).</li><li><code>-- input: amount = 10</code>: ein <strong>Feld</strong> auf der Karte, mit seinem Startwert. Im Skript ist es eine Variable mit diesem Namen. Höchstens vier Felder (zwei vor Testversion 220).</li><li><code>-- outputs: healed, already_full</code>: zwei benannte <strong>Ausgänge</strong>. Das Skript wählt mit <code>return "healed"</code>. Höchstens zwei Ausgänge, dazu „danach“.</li></ul></div>
+<p class="tip">💡 Die Namen bestimmst du selbst, in jeder Sprache: Nur die Befehle (<code>return</code>, <code>wait</code>, <code>show</code>…) bleiben, wie sie sind. Schreibe denselben Namen überall gleich; am einfachsten ohne Leerzeichen und ohne Umlaute.</p>
 <p>Ein Skript kann auch einem grünen Knoten <strong>einen Wert liefern</strong>. Platziere den grünen Knoten <strong>Wert eines Skripts</strong> und wähle das Skript: Sein Wert ist das, was das Skript mit <code>return</code> zurückgibt.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -231,7 +232,7 @@ return n * 2</code></pre>
 
 function update(dt)
     force = joystick_x * 10
-    puissance = force
+    power = force
 end</code></pre>
 <h2 id="erreurs">10. Wenn es nicht klappt</h2>
 <div class="method"><ul><li>Ein Tippfehler macht das Spiel nie kaputt: Ein Hinweis sagt, <strong>welches Skript</strong>, <strong>welche Zeile</strong> und warum, dann läuft das Spiel weiter.</li><li>Ein Skript, das endlos läuft, stoppt YopD von selbst.</li><li><code>print(n)</code> schreibt während des Spiels einen Wert ins Protokoll des Fensters Variablen: praktisch, um zu verstehen, was passiert.</li><li>Ein Skript kommt nicht an die Dateien oder das Handy heran: Es steuert nur das Spiel.</li></ul></div>
@@ -252,33 +253,33 @@ end</code></pre>
 <tr><td><code>stop()</code></td><td>Dieses Skript stoppen</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>Eine Zufallszahl von 1 bis 6</td></tr>
 <tr><td><code>time()</code></td><td>Die Spielzeit in Sekunden</td></tr>
-<tr><td><code>calc("len(nom)")</code></td><td>Eine YopD-Formel</td></tr>
+<tr><td><code>calc("len(player_name)")</code></td><td>Eine YopD-Formel</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>Der Joystick, von −1 bis 1</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>Wo der Finger ist; berührt er den Bildschirm?</td></tr>
 <tr><td><code>touched_object  object_at(2, 3)</code></td><td>Das Objekt unter dem Finger; das Objekt an dieser Stelle (Testversion 219)</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>Das geneigte Gerät</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Ist diese Spieltaste gedrückt?</td></tr>
 <tr class="titre"><td colspan="2">Das Spiel</td></tr>
-<tr><td><code>message("Bravo", 2)</code></td><td>Ein Hinweis für 2 Sekunden</td></tr>
-<tr><td><code>show("Gagné !")  show()</code></td><td>Ein großer Text; ihn löschen</td></tr>
+<tr><td><code>message("Well done", 2)</code></td><td>Ein Hinweis für 2 Sekunden</td></tr>
+<tr><td><code>show("You win!")  show()</code></td><td>Ein großer Text; ihn löschen</td></tr>
 <tr><td><code>print(n)</code></td><td>Ins Protokoll schreiben</td></tr>
-<tr><td><code>sound("saut")  sound(1)</code></td><td>Einen Ton abspielen (sein Name oder 1 bis 4)</td></tr>
-<tr><td><code>music("nom")  music()</code></td><td>Eine Musik abspielen; sie stoppen</td></tr>
-<tr><td><code>scene("Niveau 2")</code></td><td>Zu einer Szene gehen</td></tr>
-<tr><td><code>call("porte")</code></td><td>Löst das Ereignis „Wenn aufgerufen“ aus</td></tr>
-<tr><td><code>run("Mon nœud")</code></td><td>Startet einen von „Meine Knoten“</td></tr>
+<tr><td><code>sound("jump")  sound(1)</code></td><td>Einen Ton abspielen (sein Name oder 1 bis 4)</td></tr>
+<tr><td><code>music("name")  music()</code></td><td>Eine Musik abspielen; sie stoppen</td></tr>
+<tr><td><code>scene("Level 2")</code></td><td>Zu einer Szene gehen</td></tr>
+<tr><td><code>call("door")</code></td><td>Löst das Ereignis „Wenn aufgerufen“ aus</td></tr>
+<tr><td><code>run("My node")</code></td><td>Startet einen von „Meine Knoten“</td></tr>
 <tr class="titre"><td colspan="2">Die Objekte</td></tr>
 <tr><td><code>self</code></td><td>Das im Knoten gewählte Objekt</td></tr>
 <tr><td><code>other</code></td><td>Das andere Objekt, nach einer Berührung</td></tr>
-<tr><td><code>object("Lutin")</code></td><td>Ein Objekt über seinen Namen</td></tr>
-<tr><td><code>objects("ennemi")  objects()</code></td><td>Alle Objekte mit einem Tag; alle Objekte</td></tr>
+<tr><td><code>object("Elf")</code></td><td>Ein Objekt über seinen Namen</td></tr>
+<tr><td><code>objects("enemy")  objects()</code></td><td>Alle Objekte mit einem Tag; alle Objekte</td></tr>
 <tr><td><code>create(self)</code></td><td>Eine Kopie des Objekts</td></tr>
 <tr><td><code>self.x  self.y  self.z</code></td><td>Seine Position</td></tr>
 <tr><td><code>self.width  self.height</code></td><td>Seine Breite, seine Höhe</td></tr>
 <tr><td><code>self.size  self.angle</code></td><td>Sein Maßstab (1 = normal), sein Winkel</td></tr>
 <tr><td><code>self.opacity  self.visible</code></td><td>Seine Deckkraft (0 bis 100); sichtbar oder nicht</td></tr>
 <tr><td><code>self.text  self.tag  self.name</code></td><td>Sein Text, sein Tag, sein Name</td></tr>
-<tr><td><code>self.life  self.vie</code></td><td>Sein Leben; eine Variable des Objekts</td></tr>
+<tr><td><code>self.life  self.energy</code></td><td>Sein Leben; eine Variable des Objekts</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>Seine Geschwindigkeit</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>Berühren sich diese beiden Objekte?</td></tr>
 <tr><td><code>self.touched</code></td><td>Ist der Finger darauf? (Testversion 219)</td></tr>

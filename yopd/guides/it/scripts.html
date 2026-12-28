@@ -138,7 +138,7 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="tip">💡 Non serve imparare tutto: in YopD, Strumenti → Aiuto → Script (aiuto)... mostra l'elenco di tutti i comandi, con una breve spiegazione per ognuno.</p>
 <h2 id="creer">1. Creare il tuo primo script</h2>
 <div class="method"><ol><li>Tocca Strumenti → Script...: la finestra Assets si apre sulla cartella <strong>Script</strong>.</li><li>Tocca <strong>Crea</strong>: nell'elenco appare uno script di esempio.</li><li>Tocca <strong>Modifica</strong>: si apre la finestra di scrittura, con la tastiera. Sopra la tastiera, una fila offre i segni utili ( ) " = + − …</li><li>Cancella l'esempio e scrivi la riga qui sotto, poi tocca <strong>Salva</strong>.</li></ol></div>
-<pre><code>message("Bonjour !")</code></pre>
+<pre><code>message("Hello!")</code></pre>
 <p>Quando tocchi uno script nell'elenco, YopD lo rilegge: ti dice che lo script è scritto bene, oppure mostra l'errore e il numero della riga.</p>
 <h2 id="debout">Scrivere in verticale, su un telefono</h2>
 <p>La finestra di scrittura ha 3 tasti in alto: <strong>↶</strong> annulla ciò che hai appena scritto, <strong>↷</strong> lo ripristina, e <strong>↻</strong> ruota lo schermo per scrivere <strong>in verticale</strong> (dalla versione di prova 219). In verticale lo schermo è più alto: vedi più righe e la tastiera dà meno fastidio, ed è molto più comodo su un telefono. Quando chiudi la finestra, lo schermo torna da solo in orizzontale.</p>
@@ -147,7 +147,7 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="Lo stesso script dopo ↻: lo schermo è in verticale" loading="lazy"><figcaption>Lo stesso script dopo ↻: lo schermo è in verticale</figcaption></figure>
 <p class="tip">💡 <strong>Chiudi</strong> non fa mai perdere il tuo lavoro per sbaglio: se il testo è cambiato, YopD chiede «Chiudere senza salvare?» prima di chiudere.</p>
 <h2 id="lancer">2. Avviarlo con un nodo</h2>
-<div class="method"><ol><li>Apri la pagina <strong>Nodi</strong>.</li><li>Metti il nodo <strong>All'avvio</strong>, poi il nodo <strong>Avvia uno script</strong> (famiglia Gioco e scene), e collegali.</li><li>Sulla scheda, il <strong>primo menu</strong> sceglie un oggetto e il <strong>secondo</strong> sceglie lo script.</li><li>Avvia il gioco: appare l'avviso «Bonjour !» (Ciao!).</li></ol></div>
+<div class="method"><ol><li>Apri la pagina <strong>Nodi</strong>.</li><li>Metti il nodo <strong>All'avvio</strong>, poi il nodo <strong>Avvia uno script</strong> (famiglia Gioco e scene), e collegali.</li><li>Sulla scheda, il <strong>primo menu</strong> sceglie un oggetto e il <strong>secondo</strong> sceglie lo script.</li><li>Avvia il gioco: appare l'avviso «Hello!» (Ciao!).</li></ol></div>
 <p class="tip">💡 L'oggetto scelto nel primo menu si chiama <strong><code>self</code></strong> nello script. È «l'oggetto su cui lavora lo script».</p>
 <h2 id="variables">3. Le variabili</h2>
 <p>Una variabile del gioco o della scena si scrive <strong>con il suo nome</strong>, come nei nodi. Se lo script la cambia, i testi come «Punteggio: {score}» e i nodi lo vedono subito. La parola <code>local</code> crea una variabile che esiste solo nello script.</p>
@@ -157,15 +157,15 @@ local bonus = 5
 score = score + bonus</code></pre>
 <p>Se il nome contiene uno spazio o un accento, usa <code>get("my name")</code> e <code>set("my name", 5)</code>.</p>
 <h2 id="objets">4. Gli oggetti</h2>
-<p><code>self</code> è l'oggetto del nodo. <code>object("Porte")</code> trova un oggetto dal suo nome, e <code>objects("ennemi")</code> dà tutti gli oggetti che hanno quel tag. Dopo un punto, leggi o cambi quello che vuoi: posizione, angolo, dimensione, visibile, testo…</p>
+<p><code>self</code> è l'oggetto del nodo. <code>object("Door")</code> trova un oggetto dal suo nome, e <code>objects("enemy")</code> dà tutti gli oggetti che hanno quel tag. Dopo un punto, leggi o cambi quello che vuoi: posizione, angolo, dimensione, visibile, testo…</p>
 <pre><code>self.x = self.x + 1
 self.angle = 45
 self.size = 2
 
-local porte = object("Porte")
-porte.visible = false
+local door = object("Door")
+door.visible = false
 
-for i, e in ipairs(objects("ennemi")) do
+for i, e in ipairs(objects("enemy")) do
     e:destroy()
 end</code></pre>
 <p>Le posizioni e le dimensioni sono in <strong>metri</strong>, come nei nodi (100 pixel dell'immagine = 1 metro).</p>
@@ -216,13 +216,14 @@ self:jump(2)
 self:push(90, 5)</code></pre>
 <h2 id="noeud">9. Uno script diventa un nodo</h2>
 <p>Se uno script inizia con un'<strong>intestazione</strong>, appare da solo nel menu «+» dei nodi, in turchese. Un principiante può allora usarlo come qualsiasi altro nodo, senza mai vedere il testo.</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code>: il nome del nodo.</li><li><code>-- input: quantite = 10</code>: un <strong>campo</strong> sulla scheda, con il suo valore iniziale. Nello script è una variabile con quel nome. Quattro campi al massimo (due prima della versione di prova 220).</li><li><code>-- outputs: soigne, deja_plein</code>: due <strong>uscite</strong> con un nome. Lo script sceglie con <code>return "soigne"</code>. Due uscite al massimo, oltre a «poi».</li></ul></div>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: il nome del nodo.</li><li><code>-- input: amount = 10</code>: un <strong>campo</strong> sulla scheda, con il suo valore iniziale. Nello script è una variabile con quel nome. Quattro campi al massimo (due prima della versione di prova 220).</li><li><code>-- outputs: healed, already_full</code>: due <strong>uscite</strong> con un nome. Lo script sceglie con <code>return "healed"</code>. Due uscite al massimo, oltre a «poi».</li></ul></div>
+<p class="tip">💡 I nomi li scegli tu, in qualsiasi lingua: solo i comandi (<code>return</code>, <code>wait</code>, <code>show</code>…) restano come sono. Usa lo stesso nome dappertutto; il più semplice è senza spazi né accenti.</p>
 <p>Uno script può anche <strong>dare un valore</strong> a un nodo verde. Metti il nodo verde <strong>Valore di uno script</strong> e scegli lo script: il suo valore è quello che lo script restituisce con <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -231,7 +232,7 @@ return n * 2</code></pre>
 
 function update(dt)
     force = joystick_x * 10
-    puissance = force
+    power = force
 end</code></pre>
 <h2 id="erreurs">10. Quando non funziona</h2>
 <div class="method"><ul><li>Un errore di scrittura non rompe mai il gioco: un avviso dice <strong>quale script</strong>, <strong>quale riga</strong> e perché, poi il gioco continua.</li><li>Uno script che gira all'infinito viene fermato da YopD stesso.</li><li><code>print(n)</code> scrive un valore nel registro della finestra Variabili, durante il gioco: comodo per capire che cosa succede.</li><li>Uno script non può toccare né i file né il telefono: comanda solo il gioco.</li></ul></div>
@@ -252,33 +253,33 @@ end</code></pre>
 <tr><td><code>stop()</code></td><td>Ferma questo script</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>Un numero a caso da 1 a 6</td></tr>
 <tr><td><code>time()</code></td><td>Secondi di gioco</td></tr>
-<tr><td><code>calc("len(nom)")</code></td><td>Una formula di YopD</td></tr>
+<tr><td><code>calc("len(player_name)")</code></td><td>Una formula di YopD</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>Il joystick, da −1 a 1</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>Dov'è il dito; è appoggiato?</td></tr>
 <tr><td><code>touched_object  object_at(2, 3)</code></td><td>L'oggetto sotto il dito; l'oggetto in questo punto (versione di prova 219)</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>Il dispositivo inclinato</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Questo pulsante del gioco è premuto?</td></tr>
 <tr class="titre"><td colspan="2">Il gioco</td></tr>
-<tr><td><code>message("Bravo", 2)</code></td><td>Un avviso per 2 secondi</td></tr>
-<tr><td><code>show("Gagné !")  show()</code></td><td>Un testo grande; cancellarlo</td></tr>
+<tr><td><code>message("Well done", 2)</code></td><td>Un avviso per 2 secondi</td></tr>
+<tr><td><code>show("You win!")  show()</code></td><td>Un testo grande; cancellarlo</td></tr>
 <tr><td><code>print(n)</code></td><td>Scrivi nel registro</td></tr>
-<tr><td><code>sound("saut")  sound(1)</code></td><td>Riproduci un suono (il suo nome, o da 1 a 4)</td></tr>
-<tr><td><code>music("nom")  music()</code></td><td>Riproduci una musica; fermala</td></tr>
-<tr><td><code>scene("Niveau 2")</code></td><td>Vai a una scena</td></tr>
-<tr><td><code>call("porte")</code></td><td>Fa partire l'evento «Quando è chiamato»</td></tr>
-<tr><td><code>run("Mon nœud")</code></td><td>Avvia uno dei «miei nodi»</td></tr>
+<tr><td><code>sound("jump")  sound(1)</code></td><td>Riproduci un suono (il suo nome, o da 1 a 4)</td></tr>
+<tr><td><code>music("name")  music()</code></td><td>Riproduci una musica; fermala</td></tr>
+<tr><td><code>scene("Level 2")</code></td><td>Vai a una scena</td></tr>
+<tr><td><code>call("door")</code></td><td>Fa partire l'evento «Quando è chiamato»</td></tr>
+<tr><td><code>run("My node")</code></td><td>Avvia uno dei «miei nodi»</td></tr>
 <tr class="titre"><td colspan="2">Gli oggetti</td></tr>
 <tr><td><code>self</code></td><td>L'oggetto scelto nel nodo</td></tr>
 <tr><td><code>other</code></td><td>L'altro oggetto, dopo un contatto</td></tr>
-<tr><td><code>object("Lutin")</code></td><td>Un oggetto dal suo nome</td></tr>
-<tr><td><code>objects("ennemi")  objects()</code></td><td>Tutti gli oggetti di un tag; tutti gli oggetti</td></tr>
+<tr><td><code>object("Elf")</code></td><td>Un oggetto dal suo nome</td></tr>
+<tr><td><code>objects("enemy")  objects()</code></td><td>Tutti gli oggetti di un tag; tutti gli oggetti</td></tr>
 <tr><td><code>create(self)</code></td><td>Una copia dell'oggetto</td></tr>
 <tr><td><code>self.x  self.y  self.z</code></td><td>La sua posizione</td></tr>
 <tr><td><code>self.width  self.height</code></td><td>La sua larghezza, la sua altezza</td></tr>
 <tr><td><code>self.size  self.angle</code></td><td>La sua scala (1 = normale), il suo angolo</td></tr>
 <tr><td><code>self.opacity  self.visible</code></td><td>La sua opacità (da 0 a 100); visibile o no</td></tr>
 <tr><td><code>self.text  self.tag  self.name</code></td><td>Il suo testo, il suo tag, il suo nome</td></tr>
-<tr><td><code>self.life  self.vie</code></td><td>La sua vita; una variabile dell'oggetto</td></tr>
+<tr><td><code>self.life  self.energy</code></td><td>La sua vita; una variabile dell'oggetto</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>La sua velocità</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>Questi due oggetti si toccano?</td></tr>
 <tr><td><code>self.touched</code></td><td>Il dito è sopra? (versione di prova 219)</td></tr>

@@ -131,10 +131,10 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <strong>English</strong> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
 </header>
 <main>
-<p class="depuis">ℹ️ For YopD, from test build 199. The screenshots are in French.</p>
+<p class="depuis">ℹ️ For YopD, from test build 199. The screenshots are in French. In them, the node is called “Soigner” (Heal hero).</p>
 <h2 id="but">What we are going to do</h2>
-<p>We write a small script that heals the hero, then use it like any other node: the <strong>Soigner</strong> (heal) node, with one box and two outputs. Once it is written, anyone can place it without ever seeing the script.</p>
-<p class="tip">💡 Before you start: create a game variable named <code>sante</code> (health), worth 50 at the start (Nodes page, Variables button, then + Variable). The script uses it.</p>
+<p>We write a small script that heals the hero, then use it like any other node: the <strong>Heal hero</strong> node, with one box and two outputs. Once it is written, anyone can place it without ever seeing the script.</p>
+<p class="tip">💡 Before you start: create a game variable named <code>health</code>, worth 50 at the start (Nodes page, Variables button, then + Variable). The script uses it.</p>
 <h2 id="ouvrir">1. Open the scripts folder</h2>
 <div class="method"><ol><li>Tap Tools, then Scripts....</li></ol></div>
 <figure class="capture"><img src="../img/menus/en/outils.png" alt="The Tools menu open on Scripts..." loading="lazy"><figcaption>The Tools menu open on Scripts...</figcaption></figure>
@@ -143,41 +143,42 @@ main [id] { scroll-margin-top: 5rem; }
 <h2 id="ecrire">2. Write the script</h2>
 <div class="method"><ol><li>Tap <strong>Create</strong>, type the name of the script and confirm: it appears in the list. (Before test build 219, it is simply named “Script”.)</li><li>Tap <strong>Edit</strong>: the writing window opens, with the keyboard.</li><li>Erase everything, then type (or paste) the script below.</li><li>Tap <strong>Save</strong>.</li></ol></div>
 <p class="tip">💡 In the writing window, the ↶ and ↷ keys undo and redo the last typing, and ↻ rotates the screen so you can write upright (from test build 219).</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
 <p>The first three lines are the <strong>header</strong>. This is what turns the script into a node:</p>
-<div class="method"><ul><li><code>-- node: Soigner</code>: the name of the node in the “+” menu.</li><li><code>-- input: quantite = 10</code>: a <strong>box</strong> on the card, worth 10 at the start. In the script, it is the variable <code>quantite</code> (amount).</li><li><code>-- outputs: soigne, deja_plein</code>: two named <strong>outputs</strong> (healed, already full). The script picks which one fires with <code>return "soigne"</code> or <code>return "deja_plein"</code>.</li></ul></div>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: the name of the node in the “+” menu.</li><li><code>-- input: amount = 10</code>: a <strong>box</strong> on the card, worth 10 at the start. In the script, it is the variable <code>amount</code>.</li><li><code>-- outputs: healed, already_full</code>: two named <strong>outputs</strong>. The script picks which one fires with <code>return "healed"</code> or <code>return "already_full"</code>.</li></ul></div>
+<p class="tip">💡 The names are up to you, in any language: only the commands (<code>return</code>, <code>wait</code>, <code>show</code>…) must stay as they are. Write the same name everywhere. The easiest names have no spaces and no accents.</p>
 <h2 id="verifier">3. Check</h2>
-<p>Tap the script in the list. The bottom line says what YopD understood: “Node “Soigner” · 1 box(es) · 2 output(s) · “+” menu of the nodes”. If there is a mistake, it says which one and on which line.</p>
+<p>Tap the script in the list. The bottom line says what YopD understood: “Node “Heal hero” · 1 box(es) · 2 output(s) · “+” menu of the nodes”. If there is a mistake, it says which one and on which line.</p>
 <figure class="capture"><img src="../img/noeud_script_3.jpg" alt="The script is recognised as a node: 1 box, 2 outputs" loading="lazy"><figcaption>The script is recognised as a node: 1 box, 2 outputs</figcaption></figure>
 <p class="tip">💡 The node name comes from the <code>-- node:</code> line, not from the file name. You can still give the file a clear name with Rename.</p>
 <h2 id="trouver">4. Find the node</h2>
-<div class="method"><ol><li>Open the <strong>Nodes</strong> page and tap the <strong>+</strong> button.</li><li>In Search:, type “soi”. Your node is also in the Game and scenes family.</li></ol></div>
-<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="Searching “soi”: two “Soigner” nodes" loading="lazy"><figcaption>Searching “soi”: two “Soigner” nodes</figcaption></figure>
-<p class="tip attention">⚠️ There are <strong>two</strong> “Soigner” nodes! In the list, the <strong>green</strong> one is your script. The <strong>blue</strong> one is a node already built into YopD (Points and Maximum boxes). Pick the green one. To avoid confusion, give your nodes a name that does not already exist in YopD.</p>
-<p>On the placed card: the first menu picks the object (in the script it is called <code>self</code>), then comes the <strong>quantite</strong> box. On the right, three outputs: <strong>soigne</strong>, <strong>deja_plein</strong> and <strong>then</strong>.</p>
-<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="Your “Soigner” card: the quantite box and the soigne, deja_plein, then outputs" loading="lazy"><figcaption>Your “Soigner” card: the quantite box and the soigne, deja_plein, then outputs</figcaption></figure>
+<div class="method"><ol><li>Open the <strong>Nodes</strong> page and tap the <strong>+</strong> button.</li><li>In Search:, type “heal”. Your node is also in the Game and scenes family.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="The search in the French YopD (“soi”): your node is the green one" loading="lazy"><figcaption>The search in the French YopD (“soi”): your node is the green one</figcaption></figure>
+<p class="tip attention">⚠️ In the list, the <strong>green</strong> node is your script. In the French screenshot, the <strong>blue</strong> one has the same name: it is a node already built into YopD. To avoid confusion, give your nodes a name that does not already exist in YopD.</p>
+<p>On the placed card: the first menu picks the object (in the script it is called <code>self</code>), then comes the <strong>amount</strong> box. On the right, three outputs: <strong>healed</strong>, <strong>already_full</strong> and <strong>then</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script/en/carte.png" alt="Your “Heal hero” card: the amount box and the healed, already_full, then outputs" loading="lazy"><figcaption>Your “Heal hero” card: the amount box and the healed, already_full, then outputs</figcaption></figure>
 <h2 id="relier">5. Connect it to other nodes</h2>
-<div class="method"><ol><li>Place the <strong>On start</strong> node and connect it to <strong>Soigner</strong>.</li><li>Connect the <strong>soigne</strong> output to a <strong>Show text</strong> node that writes: “Healed! Health: {sante}”.</li><li>Connect the <strong>deja_plein</strong> output to another <strong>Show text</strong> that writes: “Already in great shape”.</li><li>Tap <strong>▶  Play</strong>: health goes from 50 to 60, and the message says so.</li></ol></div>
-<p class="tip">💡 Change the <strong>quantite</strong> box on the card (for example 60): health goes up to 100 at most, and the next time it is the <strong>deja_plein</strong> output that fires.</p>
+<div class="method"><ol><li>Place the <strong>On start</strong> node and connect it to <strong>Heal hero</strong>.</li><li>Connect the <strong>healed</strong> output to a <strong>Show text</strong> node that writes: “Healed! Health: {health}”.</li><li>Connect the <strong>already_full</strong> output to another <strong>Show text</strong> that writes: “Already in great shape”.</li><li>Tap <strong>▶  Play</strong>: health goes from 50 to 60, and the message says so.</li></ol></div>
+<p class="tip">💡 Change the <strong>amount</strong> box on the card (for example 60): health goes up to 100 at most, and the next time it is the <strong>already_full</strong> output that fires.</p>
 <h2 id="cases">6. Boxes with a menu</h2>
 <p class="tip">💡 From test build 219.</p>
 <p>A box does not have to be a number you type. What you put after the <code>=</code> decides what the card shows:</p>
-<div class="method"><ul><li><code>-- input: cible = object</code>: a <strong>menu of the objects</strong> of the scene. The script receives the object itself: <code>cible.x</code>, <code>cible:hide()</code>… (or <code>nil</code> if nothing is chosen).</li><li><code>-- input: actif = yes</code> (or <code>no</code>): a <strong>Yes / No</strong> menu. The script receives <code>true</code> or <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: a <strong>list of choices</strong>. The script receives the chosen text.</li><li><code>-- input: compteur = variable</code>: the <strong>menu of variables</strong>. The script receives the name of the variable: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
-<pre><code>-- node: Viser
--- input: cible = object
--- input: mode = lent | vite
-if cible == nil then return end
-local pas = 1
-if mode == "vite" then pas = 3 end
-if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<div class="method"><ul><li><code>-- input: target = object</code>: a <strong>menu of the objects</strong> of the scene. The script receives the object itself: <code>target.x</code>, <code>target.visible = false</code>… (or <code>nil</code> if nothing is chosen).</li><li><code>-- input: active = yes</code> (or <code>no</code>): a <strong>Yes / No</strong> menu. The script receives <code>true</code> or <code>false</code>.</li><li><code>-- input: mode = slow | fast</code>: a <strong>list of choices</strong>. The script receives the chosen text.</li><li><code>-- input: counter = variable</code>: the <strong>menu of variables</strong>. The script receives the name of the variable: <code>get(counter)</code>, <code>set(counter, 5)</code>.</li></ul></div>
+<pre><code>-- node: Aim
+-- input: target = object
+-- input: mode = slow | fast
+if target == nil then return end
+local step = 1
+if mode == "fast" then step = 3 end
+if target.x &gt; self.x then self.x = self.x + step else self.x = self.x - step end</code></pre>
 <p class="tip">💡 A green node plugged into the box always wins over the menu.</p>
 <h2 id="regles">Rules to remember</h2>
-<div class="method"><ul><li><strong>4 boxes at most</strong> (four <code>-- input:</code> lines; 2 before test build 220). A box accepts a number or a formula; the first two also accept a green node.</li><li><strong>2 outputs at most</strong>, plus “then”.</li><li>Without the <code>-- outputs:</code> line, the node has a single output, like an ordinary action.</li><li>If the script returns nothing (no <code>return</code>), only “then” fires.</li><li>If you change the header later, cards already placed update by themselves (from test build 219; before that, delete the card and place it again).</li><li>If the script uses a variable that does not exist (here <code>sante</code>), a banner says which line is the problem, and the game keeps running.</li></ul></div>
+<div class="method"><ul><li><strong>4 boxes at most</strong> (four <code>-- input:</code> lines; 2 before test build 220). A box accepts a number or a formula; the first two also accept a green node.</li><li><strong>2 outputs at most</strong>, plus “then”.</li><li>Without the <code>-- outputs:</code> line, the node has a single output, like an ordinary action.</li><li>If the script returns nothing (no <code>return</code>), only “then” fires.</li><li>If you change the header later, cards already placed update by themselves (from test build 219; before that, delete the card and place it again).</li><li>If the script uses a variable that does not exist (here <code>health</code>), a banner says which line is the problem, and the game keeps running.</li></ul></div>
 <h2 id="plus">Going further</h2>
 <p>A script can also <strong>give a value</strong> without a node header: place the green node <strong>Script value</strong> and pick the script; its value is what the script returns with <code>return</code>.</p>
 <pre><code>-- input: n = 4

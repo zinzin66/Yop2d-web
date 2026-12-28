@@ -77,6 +77,7 @@ BLOCS = [
   "`-- input: quantite = 10` : une **case** sur la carte, avec sa valeur de départ. Dans le script, c'est une variable de ce nom. Quatre cases au plus (deux avant l'essai 220).",
   "`-- outputs: soigne, deja_plein` : deux **sorties** nommées. Le script choisit avec `return \"soigne\"`. Deux sorties au plus, en plus de « {N:ensuite} ».",
  ]),
+ ('tip', "Les noms sont libres, dans la langue que tu veux : seuls les ordres (`return`, `wait`, `show`…) restent tels quels. Écris le même nom partout ; le plus simple est sans espace ni accent."),
  ('p', "Un script peut aussi **rendre une valeur** à un nœud vert. Pose le nœud vert **{N:Valeur d'un script}**, choisis le script : sa valeur est ce que le script rend avec `return`."),
  ('code', 'vert'),
  ('att', "Le nœud vert **relit le script depuis le début** chaque fois qu'on lui demande sa valeur, d'un seul coup : `update` n'y est pas appelée et les variables `local` repartent de zéro. Il ne voit pas non plus les variables d'un script lancé par {N:Lancer un script} : chaque lancement a les siennes. Pour donner aux nœuds une valeur calculée dans `update`, range-la dans une variable du jeu ou de la scène (créée dans la fenêtre {N:Variables}) : les nœuds la lisent directement."),

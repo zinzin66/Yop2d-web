@@ -33,7 +33,7 @@ BLOCS = [
   "Open the **{N:Nœuds}** page.",
   "Place the **{N:Au démarrage}** node, then the **{N:Lancer un script}** node ({N:Jeu et scènes} family), and link them.",
   "On the card, the **first menu** picks an object and the **second** picks the script.",
-  "Start the game: the “Bonjour !” banner appears.",
+  "Start the game: the “Hello!” banner appears.",
  ]),
  ('tip', "The object picked in the first menu is called **`self`** in the script. It is “the object the script works on”."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "If the name has a space or an accent, use `get(\"my name\")` and `set(\"my name\", 5)`."),
 
  ('h2', "4. Objects", 'objets'),
- ('p', "`self` is the node's object. `object(\"Porte\")` finds an object by its name, and `objects(\"ennemi\")` gives all objects carrying that tag. After a dot, you read or change what you want: position, angle, size, visible, text…"),
+ ('p', "`self` is the node's object. `object(\"Door\")` finds an object by its name, and `objects(\"enemy\")` gives all objects carrying that tag. After a dot, you read or change what you want: position, angle, size, visible, text…"),
  ('code', 'objets'),
  ('p', "Positions and sizes are in **metres**, as in nodes (100 image pixels = 1 metre)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "If a script starts with a **header**, it appears by itself in the “+” menu of nodes, in turquoise. A beginner can then place it like any other node, without ever seeing the text."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: the name of the node.",
-  "`-- input: quantite = 10`: a **field** on the card, with its starting value. In the script, it is a variable of that name. Four fields at most (two before test build 220).",
-  "`-- outputs: soigne, deja_plein`: two named **outputs**. The script chooses with `return \"soigne\"`. Two outputs at most, besides “{N:ensuite}”.",
+  "`-- node: Heal hero`: the name of the node.",
+  "`-- input: amount = 10`: a **field** on the card, with its starting value. In the script, it is a variable of that name. Four fields at most (two before test build 220).",
+  "`-- outputs: healed, already_full`: two named **outputs**. The script chooses with `return \"healed\"`. Two outputs at most, besides “{N:ensuite}”.",
  ]),
+ ('tip', "The names are up to you, in any language: only the commands (`return`, `wait`, `show`…) must stay as they are. Write the same name everywhere. The easiest names have no spaces and no accents."),
  ('p', "A script can also **give a value** to a green node. Place the green node **{N:Valeur d'un script}**, pick the script: its value is what the script returns with `return`."),
  ('code', 'vert'),
  ('att', "The green node **reads the script again from the top** each time its value is asked for, in one go: `update` is not called there and `local` variables start again from zero. It does not see the variables of a script started by {N:Lancer un script} either: each run has its own. To give nodes a value worked out in `update`, store it in a game or scene variable (created in the {N:Variables} window): nodes read it directly."),

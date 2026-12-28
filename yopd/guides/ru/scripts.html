@@ -138,7 +138,7 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="tip">💡 Учить всё наизусть не нужно: в YopD Сервис → Справка → Скрипты (справка)... показывает список всех команд с коротким пояснением к каждой.</p>
 <h2 id="creer">1. Создать первый скрипт</h2>
 <div class="method"><ol><li>Нажмите Сервис → Скрипты...: окно «Ресурсы» откроется на папке <strong>Скрипты</strong>.</li><li>Нажмите <strong>Создать</strong>: в списке появится скрипт-пример.</li><li>Нажмите <strong>Изменить</strong>: откроется окно для письма, с клавиатурой. Над клавиатурой есть ряд полезных знаков ( ) " = + − …</li><li>Сотрите пример и напишите строку ниже, затем нажмите <strong>Сохранить</strong>.</li></ol></div>
-<pre><code>message("Bonjour !")</code></pre>
+<pre><code>message("Hello!")</code></pre>
 <p>Когда вы нажимаете на скрипт в списке, YopD перечитывает его: он отвечает, что скрипт написан верно, или показывает ошибку и номер её строки.</p>
 <h2 id="debout">Писать вертикально, на телефоне</h2>
 <p>В окне письма наверху 3 кнопки: <strong>↶</strong> отменяет последний ввод, <strong>↷</strong> возвращает его, а <strong>↻</strong> поворачивает экран, чтобы писать <strong>вертикально</strong> (начиная с тестовой сборки 219). В вертикальном положении экран выше: видно больше строк и клавиатура меньше мешает — на телефоне так гораздо удобнее. Когда окно закрывается, экран сам возвращается в горизонтальное положение.</p>
@@ -147,7 +147,7 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="Тот же скрипт после ↻: экран стоит вертикально" loading="lazy"><figcaption>Тот же скрипт после ↻: экран стоит вертикально</figcaption></figure>
 <p class="tip">💡 <strong>Закрыть</strong> ничего не теряет по ошибке: если текст изменился, YopD спросит «Закрыть без сохранения?» перед закрытием.</p>
 <h2 id="lancer">2. Запустить его узлом</h2>
-<div class="method"><ol><li>Откройте страницу <strong>Узлы</strong>.</li><li>Поставьте узел <strong>При запуске</strong>, затем узел <strong>Запустить скрипт</strong> (группа «Игра и сцены») и соедините их.</li><li>На карточке <strong>первое меню</strong> выбирает объект, а <strong>второе</strong> — скрипт.</li><li>Запустите игру: появится полоска «Bonjour !».</li></ol></div>
+<div class="method"><ol><li>Откройте страницу <strong>Узлы</strong>.</li><li>Поставьте узел <strong>При запуске</strong>, затем узел <strong>Запустить скрипт</strong> (группа «Игра и сцены») и соедините их.</li><li>На карточке <strong>первое меню</strong> выбирает объект, а <strong>второе</strong> — скрипт.</li><li>Запустите игру: появится полоска «Hello!».</li></ol></div>
 <p class="tip">💡 Объект, выбранный в первом меню, в скрипте называется <strong><code>self</code></strong>. Это «объект, с которым работает скрипт».</p>
 <h2 id="variables">3. Переменные</h2>
 <p>Переменная игры или сцены пишется <strong>по имени</strong>, как в узлах. Если скрипт её меняет, тексты «Score: {score}» и узлы видят это сразу. Слово <code>local</code> создаёт переменную, которая живёт только в скрипте.</p>
@@ -157,15 +157,15 @@ local bonus = 5
 score = score + bonus</code></pre>
 <p>Если в имени есть пробел или не латинские буквы, пользуйтесь <code>get("моё имя")</code> и <code>set("моё имя", 5)</code>.</p>
 <h2 id="objets">4. Объекты</h2>
-<p><code>self</code> — объект узла. <code>object("Porte")</code> находит объект по имени, а <code>objects("ennemi")</code> даёт все объекты с этим тегом. После точки можно прочитать или изменить что угодно: место, угол, размер, видимость, текст…</p>
+<p><code>self</code> — объект узла. <code>object("Door")</code> находит объект по имени, а <code>objects("enemy")</code> даёт все объекты с этим тегом. После точки можно прочитать или изменить что угодно: место, угол, размер, видимость, текст…</p>
 <pre><code>self.x = self.x + 1
 self.angle = 45
 self.size = 2
 
-local porte = object("Porte")
-porte.visible = false
+local door = object("Door")
+door.visible = false
 
-for i, e in ipairs(objects("ennemi")) do
+for i, e in ipairs(objects("enemy")) do
     e:destroy()
 end</code></pre>
 <p>Места и размеры — в <strong>метрах</strong>, как в узлах (100 пикселей картинки = 1 метр).</p>
@@ -216,13 +216,14 @@ self:jump(2)
 self:push(90, 5)</code></pre>
 <h2 id="noeud">9. Скрипт становится узлом</h2>
 <p>Если скрипт начинается с <strong>заголовка</strong>, он сам появляется в меню «+» узлов, бирюзового цвета. Новичок может поставить его как любой другой узел, ни разу не увидев текста.</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code> — название узла.</li><li><code>-- input: quantite = 10</code> — <strong>поле</strong> на карточке с начальным значением. В скрипте это переменная с таким именем. Не больше четырёх полей (двух до тестовой сборки 220).</li><li><code>-- outputs: soigne, deja_plein</code> — два именованных <strong>выхода</strong>. Скрипт выбирает через <code>return "soigne"</code>. Не больше двух выходов, кроме «затем».</li></ul></div>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
+<div class="method"><ul><li><code>-- node: Heal hero</code> — название узла.</li><li><code>-- input: amount = 10</code> — <strong>поле</strong> на карточке с начальным значением. В скрипте это переменная с таким именем. Не больше четырёх полей (двух до тестовой сборки 220).</li><li><code>-- outputs: healed, already_full</code> — два именованных <strong>выхода</strong>. Скрипт выбирает через <code>return "healed"</code>. Не больше двух выходов, кроме «затем».</li></ul></div>
+<p class="tip">💡 Имена вы придумываете сами: только команды (<code>return</code>, <code>wait</code>, <code>show</code>…) остаются как есть. Пишите одно и то же имя везде одинаково. В скрипте проще всего имена латиницей, без пробелов.</p>
 <p>Скрипт может и <strong>вернуть значение</strong> зелёному узлу. Поставьте зелёный узел <strong>Значение скрипта</strong>, выберите скрипт: его значение — то, что скрипт возвращает через <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -231,7 +232,7 @@ return n * 2</code></pre>
 
 function update(dt)
     force = joystick_x * 10
-    puissance = force
+    power = force
 end</code></pre>
 <h2 id="erreurs">10. Когда не работает</h2>
 <div class="method"><ul><li>Опечатка никогда не ломает игру: полоска говорит, <strong>какой скрипт</strong>, <strong>какая строка</strong> и почему, а игра продолжается.</li><li>Скрипт, который крутится без конца, YopD останавливает сам.</li><li><code>print(n)</code> пишет значение в журнал окна «Переменные» во время игры: удобно, чтобы понять, что происходит.</li><li>Скрипт не может трогать файлы и телефон: он управляет только игрой.</li></ul></div>
@@ -252,33 +253,33 @@ end</code></pre>
 <tr><td><code>stop()</code></td><td>Остановить этот скрипт</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>Случайное число от 1 до 6</td></tr>
 <tr><td><code>time()</code></td><td>Секунды игры</td></tr>
-<tr><td><code>calc("len(nom)")</code></td><td>Формула YopD</td></tr>
+<tr><td><code>calc("len(player_name)")</code></td><td>Формула YopD</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>Джойстик, от −1 до 1</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>Где палец; касается ли он экрана?</td></tr>
 <tr><td><code>touched_object  object_at(2, 3)</code></td><td>Объект под пальцем; объект в этом месте (сборка 219)</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>Наклон устройства</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Зажата ли эта кнопка игры?</td></tr>
 <tr class="titre"><td colspan="2">Игра</td></tr>
-<tr><td><code>message("Bravo", 2)</code></td><td>Полоска на 2 секунды</td></tr>
-<tr><td><code>show("Gagné !")  show()</code></td><td>Большой текст; убрать его</td></tr>
+<tr><td><code>message("Well done", 2)</code></td><td>Полоска на 2 секунды</td></tr>
+<tr><td><code>show("You win!")  show()</code></td><td>Большой текст; убрать его</td></tr>
 <tr><td><code>print(n)</code></td><td>Записать в журнал</td></tr>
-<tr><td><code>sound("saut")  sound(1)</code></td><td>Сыграть звук (имя или 1–4)</td></tr>
-<tr><td><code>music("nom")  music()</code></td><td>Включить музыку; остановить её</td></tr>
-<tr><td><code>scene("Niveau 2")</code></td><td>Перейти к сцене</td></tr>
-<tr><td><code>call("porte")</code></td><td>Вызвать событие «Когда вызывают»</td></tr>
-<tr><td><code>run("Mon nœud")</code></td><td>Запустить один из «Моих узлов»</td></tr>
+<tr><td><code>sound("jump")  sound(1)</code></td><td>Сыграть звук (имя или 1–4)</td></tr>
+<tr><td><code>music("name")  music()</code></td><td>Включить музыку; остановить её</td></tr>
+<tr><td><code>scene("Level 2")</code></td><td>Перейти к сцене</td></tr>
+<tr><td><code>call("door")</code></td><td>Вызвать событие «Когда вызывают»</td></tr>
+<tr><td><code>run("My node")</code></td><td>Запустить один из «Моих узлов»</td></tr>
 <tr class="titre"><td colspan="2">Объекты</td></tr>
 <tr><td><code>self</code></td><td>Объект, выбранный в узле</td></tr>
 <tr><td><code>other</code></td><td>Другой объект, после касания</td></tr>
-<tr><td><code>object("Lutin")</code></td><td>Объект по имени</td></tr>
-<tr><td><code>objects("ennemi")  objects()</code></td><td>Все объекты с тегом; все объекты</td></tr>
+<tr><td><code>object("Elf")</code></td><td>Объект по имени</td></tr>
+<tr><td><code>objects("enemy")  objects()</code></td><td>Все объекты с тегом; все объекты</td></tr>
 <tr><td><code>create(self)</code></td><td>Копия объекта</td></tr>
 <tr><td><code>self.x  self.y  self.z</code></td><td>Его место</td></tr>
 <tr><td><code>self.width  self.height</code></td><td>Его ширина и высота</td></tr>
 <tr><td><code>self.size  self.angle</code></td><td>Его увеличение (1 = обычное), угол</td></tr>
 <tr><td><code>self.opacity  self.visible</code></td><td>Непрозрачность (0–100); виден или нет</td></tr>
 <tr><td><code>self.text  self.tag  self.name</code></td><td>Его текст, тег, имя</td></tr>
-<tr><td><code>self.life  self.vie</code></td><td>Его жизнь; переменная объекта</td></tr>
+<tr><td><code>self.life  self.energy</code></td><td>Его жизнь; переменная объекта</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>Его скорость</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>Касаются ли эти два объекта?</td></tr>
 <tr><td><code>self.touched</code></td><td>Палец на нём? (сборка 219)</td></tr>

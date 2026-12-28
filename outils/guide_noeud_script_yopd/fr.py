@@ -35,6 +35,7 @@ BLOCS = [
   "`-- input: quantite = 10` : une **case** sur la carte, avec 10 au départ. Dans le script, c'est la variable `quantite`.",
   "`-- outputs: soigne, deja_plein` : deux **sorties** nommées. Le script choisit laquelle part avec `return \"soigne\"` ou `return \"deja_plein\"`.",
  ]),
+ ('tip', "Les noms sont libres, dans la langue que tu veux : seuls les ordres (`return`, `wait`, `show`…) restent tels quels. Écris le même nom partout ; le plus simple est sans espace ni accent."),
 
  ('h2', "3. Vérifier", 'verifier'),
  ('p', "Touche le script dans la liste. La ligne du bas dit ce que YopD a compris : « Nœud « Soigner » · 1 case(s) · 2 sortie(s) · menu « + » des nœuds ». S'il y a une faute, elle dit laquelle et sur quelle ligne."),
@@ -50,7 +51,7 @@ BLOCS = [
  ('att', "Il y a **deux** « Soigner » ! Dans la liste, le **vert** est ton script. Le **bleu** est un nœud qui existe déjà dans YopD (cases Points et Maximum). Choisis le vert. Pour éviter la confusion, donne à tes nœuds un nom qui n'existe pas encore dans YopD."),
  ('p', "Sur la carte posée : le premier menu choisit l'objet (dans le script, il s'appelle `self`), puis vient la case **quantite**. À droite, trois sorties : **soigne**, **deja_plein** et **{N:ensuite}**."),
 
- ('img', 'noeud_script_5.jpg', 'Ta carte « Soigner » : la case quantite et les sorties soigne, deja_plein, {N:ensuite}'),
+ ('img', 'noeud_script/{langue}/carte.png', 'Ta carte « Soigner » : la case quantite et les sorties soigne, deja_plein, {N:ensuite}'),
 
  ('h2', "5. Le relier aux autres nœuds", 'relier'),
  ('ol', [
@@ -65,7 +66,7 @@ BLOCS = [
  ('tip', "À partir de l'essai 219."),
  ('p', "Une case n'est pas forcément un nombre à écrire. Ce que tu mets après le `=` décide de ce que la carte montre :"),
  ('ul', [
-  "`-- input: cible = object` : un **menu des objets** de la scène. Le script reçoit l'objet lui-même : `cible.x`, `cible:hide()`… (ou `nil` si rien n'est choisi).",
+  "`-- input: cible = object` : un **menu des objets** de la scène. Le script reçoit l'objet lui-même : `cible.x`, `cible.visible = false`… (ou `nil` si rien n'est choisi).",
   '`-- input: actif = yes` (ou `no`) : un menu **Oui / Non**. Le script reçoit `true` ou `false`.',
   '`-- input: mode = lent | vite` : une **liste de choix**. Le script reçoit le texte choisi.',
   '`-- input: compteur = variable` : le **menu des variables**. Le script reçoit le nom de la variable : `get(compteur)`, `set(compteur, 5)`.',

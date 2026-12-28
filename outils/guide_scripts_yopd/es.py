@@ -33,7 +33,7 @@ BLOCS = [
   "Abre la página **{N:Nœuds}**.",
   "Pon el nodo **{N:Au démarrage}**, luego el nodo **{N:Lancer un script}** (familia {N:Jeu et scènes}), y únelos.",
   "En la tarjeta, el **primer menú** elige un objeto y el **segundo** elige el script.",
-  "Inicia el juego: aparece el aviso «Bonjour !» (¡Hola!).",
+  "Inicia el juego: aparece el aviso «Hello!» (¡Hola!).",
  ]),
  ('tip', "El objeto elegido en el primer menú se llama **`self`** en el script. Es «el objeto con el que trabaja el script»."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "Si el nombre tiene un espacio o una tilde, usa `get(\"my name\")` y `set(\"my name\", 5)`."),
 
  ('h2', "4. Los objetos", 'objets'),
- ('p', "`self` es el objeto del nodo. `object(\"Porte\")` encuentra un objeto por su nombre, y `objects(\"ennemi\")` da todos los objetos que llevan esa etiqueta. Después de un punto, lees o cambias lo que quieras: posición, ángulo, tamaño, visible, texto…"),
+ ('p', "`self` es el objeto del nodo. `object(\"Door\")` encuentra un objeto por su nombre, y `objects(\"enemy\")` da todos los objetos que llevan esa etiqueta. Después de un punto, lees o cambias lo que quieras: posición, ángulo, tamaño, visible, texto…"),
  ('code', 'objets'),
  ('p', "Las posiciones y los tamaños están en **metros**, como en los nodos (100 píxeles de imagen = 1 metro)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "Si un script empieza por un **encabezado**, aparece solo en el menú «+» de los nodos, en turquesa. Así un principiante puede ponerlo como cualquier otro nodo, sin ver nunca el texto."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: el nombre del nodo.",
-  "`-- input: quantite = 10`: un **campo** en la tarjeta, con su valor inicial. En el script es una variable con ese nombre. Cuatro campos como máximo (dos antes de la versión de prueba 220).",
-  "`-- outputs: soigne, deja_plein`: dos **salidas** con nombre. El script elige con `return \"soigne\"`. Dos salidas como máximo, además de «{N:ensuite}».",
+  "`-- node: Heal hero`: el nombre del nodo.",
+  "`-- input: amount = 10`: un **campo** en la tarjeta, con su valor inicial. En el script es una variable con ese nombre. Cuatro campos como máximo (dos antes de la versión de prueba 220).",
+  "`-- outputs: healed, already_full`: dos **salidas** con nombre. El script elige con `return \"healed\"`. Dos salidas como máximo, además de «{N:ensuite}».",
  ]),
+ ('tip', "Los nombres los eliges tú, en cualquier idioma: solo las órdenes (`return`, `wait`, `show`…) se quedan como están. Usa el mismo nombre en todas partes; lo más fácil es sin espacios ni acentos."),
  ('p', "Un script también puede **dar un valor** a un nodo verde. Pon el nodo verde **{N:Valeur d'un script}** y elige el script: su valor es lo que el script devuelve con `return`."),
  ('code', 'vert'),
  ('att', "El nodo verde **vuelve a leer el script desde el principio** cada vez que se le pide su valor, de una sola vez: ahí no se llama a `update` y las variables `local` vuelven a empezar de cero. Tampoco ve las variables de un script lanzado con {N:Lancer un script}: cada lanzamiento tiene las suyas. Para dar a los nodos un valor calculado en `update`, guárdalo en una variable del juego o de la escena (creada en la ventana {N:Variables}): los nodos la leen directamente."),

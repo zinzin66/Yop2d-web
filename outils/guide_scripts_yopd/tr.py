@@ -33,7 +33,7 @@ BLOCS = [
   "**{N:Nœuds}** sayfasını açın.",
   "**{N:Au démarrage}** düğümünü, sonra **{N:Lancer un script}** düğümünü ({N:Jeu et scènes} grubu) yerleştirin ve ikisini bağlayın.",
   "Kartta **ilk menü** bir nesne, **ikincisi** ise betiği seçer.",
-  "Oyunu başlatın: “Bonjour !” (Merhaba!) şeridi görünür.",
+  "Oyunu başlatın: “Hello!” (Merhaba!) şeridi görünür.",
  ]),
  ('tip', "İlk menüde seçilen nesnenin betikteki adı **`self`** olur. Bu, “betiğin üzerinde çalıştığı nesne” demektir."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "Adda boşluk ya da ş, ğ, ı gibi özel bir harf varsa `get(\"my name\")` ve `set(\"my name\", 5)` kullanın."),
 
  ('h2', "4. Nesneler", 'objets'),
- ('p', "`self`, düğümdeki nesnedir. `object(\"Porte\")` bir nesneyi adıyla bulur, `objects(\"ennemi\")` ise bu etiketi taşıyan bütün nesneleri verir. Noktadan sonra istediğinizi okur ya da değiştirirsiniz: konum, açı, boyut, görünürlük, metin…"),
+ ('p', "`self`, düğümdeki nesnedir. `object(\"Door\")` bir nesneyi adıyla bulur, `objects(\"enemy\")` ise bu etiketi taşıyan bütün nesneleri verir. Noktadan sonra istediğinizi okur ya da değiştirirsiniz: konum, açı, boyut, görünürlük, metin…"),
  ('code', 'objets'),
  ('p', "Konumlar ve boyutlar, düğümlerde olduğu gibi **metre** cinsindendir (resimdeki 100 piksel = 1 metre)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "Bir betik **başlıkla** başlıyorsa, düğümlerin “+” menüsünde turkuaz renkte kendiliğinden görünür. Yeni başlayan biri onu metni hiç görmeden, herhangi bir düğüm gibi yerleştirebilir."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: düğümün adı (Soigner = iyileştir).",
-  "`-- input: quantite = 10`: kartta, başlangıç değeriyle bir **kutu**. Betikte bu adı taşıyan bir değişkendir. En çok dört kutu olur (220 numaralı deneme sürümünden önce iki).",
-  "`-- outputs: soigne, deja_plein`: adı olan iki **çıkış**. Betik `return \"soigne\"` ile seçer. “{N:ensuite}” dışında en çok iki çıkış olur.",
+  "`-- node: Heal hero`: düğümün adı (Heal hero = iyileştir).",
+  "`-- input: amount = 10`: kartta, başlangıç değeriyle bir **kutu**. Betikte bu adı taşıyan bir değişkendir. En çok dört kutu olur (220 numaralı deneme sürümünden önce iki).",
+  "`-- outputs: healed, already_full`: adı olan iki **çıkış**. Betik `return \"healed\"` ile seçer. “{N:ensuite}” dışında en çok iki çıkış olur.",
  ]),
+ ('tip', "Adları siz seçersiniz, hangi dilde isterseniz: yalnızca komutlar (`return`, `wait`, `show`…) olduğu gibi kalır. Aynı adı her yerde aynı yazın; en kolayı boşluksuz ve ç, ş, ğ gibi harfler olmadan yazmaktır."),
  ('p', "Betik, yeşil bir düğüme **değer de verebilir**. Yeşil **{N:Valeur d'un script}** düğümünü yerleştirin ve betiği seçin: değeri, betiğin `return` ile döndürdüğü şeydir."),
  ('code', 'vert'),
  ('att', "Yeşil düğüm, değeri her istendiğinde betiği **baştan yeniden okur**, tek seferde: orada `update` çağrılmaz ve `local` değişkenler yeniden sıfırdan başlar. {N:Lancer un script} ile başlatılan bir betiğin değişkenlerini de görmez: her çalıştırmanın kendi değişkenleri vardır. `update` içinde hesaplanan bir değeri düğümlere vermek için onu bir oyun ya da sahne değişkenine yazın ({N:Variables} penceresinde oluşturulmuş): düğümler onu doğrudan okur."),

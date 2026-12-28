@@ -33,7 +33,7 @@ BLOCS = [
   "Buka halaman **{N:Nœuds}**.",
   "Pasang node **{N:Au démarrage}**, lalu node **{N:Lancer un script}** (kelompok {N:Jeu et scènes}), dan hubungkan keduanya.",
   "Di kartunya, **menu pertama** untuk memilih objek dan **menu kedua** untuk memilih skrip.",
-  "Jalankan game: pesan singkat “Bonjour !” (Halo!) muncul.",
+  "Jalankan game: pesan singkat “Hello!” (Halo!) muncul.",
  ]),
  ('tip', "Objek yang dipilih di menu pertama bernama **`self`** di dalam skrip. Itulah “objek yang dikerjakan oleh skrip”."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "Kalau namanya mengandung spasi atau huruf beraksen, pakai `get(\"my name\")` dan `set(\"my name\", 5)`."),
 
  ('h2', "4. Objek", 'objets'),
- ('p', "`self` adalah objek dari node. `object(\"Porte\")` mencari objek berdasarkan namanya, dan `objects(\"ennemi\")` memberikan semua objek yang memiliki tag itu. Setelah tanda titik, kamu bisa membaca atau mengubah apa pun yang kamu mau: posisi, sudut, ukuran, terlihat atau tidak, teks…"),
+ ('p', "`self` adalah objek dari node. `object(\"Door\")` mencari objek berdasarkan namanya, dan `objects(\"enemy\")` memberikan semua objek yang memiliki tag itu. Setelah tanda titik, kamu bisa membaca atau mengubah apa pun yang kamu mau: posisi, sudut, ukuran, terlihat atau tidak, teks…"),
  ('code', 'objets'),
  ('p', "Posisi dan ukuran dihitung dalam **meter**, seperti di node (100 piksel gambar = 1 meter)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "Kalau skrip diawali dengan **kepala skrip**, skrip itu muncul sendiri di menu “+” node, berwarna biru toska. Pemula pun bisa memasangnya seperti node lain, tanpa pernah melihat teksnya."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: nama node.",
-  "`-- input: quantite = 10`: sebuah **kolom** di kartu, dengan nilai awalnya. Di dalam skrip, ini adalah variabel dengan nama itu. Maksimal empat kolom (dua sebelum versi uji 220).",
-  "`-- outputs: soigne, deja_plein`: dua **keluaran** yang diberi nama. Skrip memilih dengan `return \"soigne\"`. Maksimal dua keluaran, selain “{N:ensuite}”.",
+  "`-- node: Heal hero`: nama node.",
+  "`-- input: amount = 10`: sebuah **kolom** di kartu, dengan nilai awalnya. Di dalam skrip, ini adalah variabel dengan nama itu. Maksimal empat kolom (dua sebelum versi uji 220).",
+  "`-- outputs: healed, already_full`: dua **keluaran** yang diberi nama. Skrip memilih dengan `return \"healed\"`. Maksimal dua keluaran, selain “{N:ensuite}”.",
  ]),
+ ('tip', "Namanya bebas, dalam bahasa apa pun: hanya perintahnya (`return`, `wait`, `show`…) yang tidak boleh diubah. Pakai nama yang sama di semua tempat; paling mudah tanpa spasi."),
  ('p', "Skrip juga bisa **memberikan nilai** ke node hijau. Pasang node hijau **{N:Valeur d'un script}**, lalu pilih skripnya: nilainya adalah apa yang dikembalikan skrip dengan `return`."),
  ('code', 'vert'),
  ('att', "Node hijau **membaca ulang skrip dari awal** setiap kali nilainya diminta, sekaligus: di situ `update` tidak dipanggil dan variabel `local` mulai lagi dari nol. Node ini juga tidak melihat variabel milik skrip yang dijalankan dengan {N:Lancer un script}: setiap kali dijalankan, skrip punya variabelnya sendiri. Untuk memberi node sebuah nilai yang dihitung di `update`, simpan nilai itu di variabel game atau adegan (dibuat di jendela {N:Variables}): node membacanya langsung."),

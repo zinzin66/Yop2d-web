@@ -125,7 +125,7 @@ def section_longue():
             elif sorte == 'att':
                 s.append("Warning: " + f(bloc[1]))
             elif sorte == 'code':
-                s += ["```lua", codes.CODES[bloc[1]], "```"]
+                s += ["```lua", gy.code_de(codes, bloc[1], 'en'), "```"]
             elif sorte == 'video':
                 s.append("Video: https://www.youtube.com/watch?v=%s (%s)" % (bloc[1], f(bloc[2])))
             elif sorte == 'table':
@@ -137,7 +137,7 @@ def section_longue():
                     if ordre == 't':
                         s += ["", f(t.ORDRES[cle]) + ":", ""]
                     else:
-                        s.append("- `%s`: %s" % (ordre, f(t.ORDRES[cle])))
+                        s.append("- `%s`: %s" % (gy.ordre_de(codes, ordre, 'en'), f(t.ORDRES[cle])))
             # 'img' : une capture d'écran n'apporte rien à une IA
         s.append("")
     s += liste_ia(SITE)

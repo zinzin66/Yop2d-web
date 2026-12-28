@@ -131,10 +131,10 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <a href="../it/noeud-script.html" hreflang="it">Italiano</a> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <strong>Русский</strong> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
 </header>
 <main>
-<p class="depuis">ℹ️ Для YopD, начиная с тестовой сборки 199. Снимки экрана на французском.</p>
+<p class="depuis">ℹ️ Для YopD, начиная с тестовой сборки 199. Снимки экрана на французском. На них узел называется «Soigner» (Heal hero).</p>
 <h2 id="but">Что мы сделаем</h2>
-<p>Напишем маленький скрипт, который лечит героя, а потом будем пользоваться им как обычным узлом: узел <strong>Soigner</strong> (лечить), с одним полем и двумя выходами. Когда он написан, любой может поставить его, ни разу не увидев скрипт.</p>
-<p class="tip">💡 Перед началом: создайте переменную игры с именем <code>sante</code> (здоровье), равную 50 в начале (страница Узлы, кнопка Переменные, затем + Переменная). Скрипт ею пользуется.</p>
+<p>Напишем маленький скрипт, который лечит героя, а потом будем пользоваться им как обычным узлом: узел <strong>Heal hero</strong> (лечить), с одним полем и двумя выходами. Когда он написан, любой может поставить его, ни разу не увидев скрипт.</p>
+<p class="tip">💡 Перед началом: создайте переменную игры с именем <code>health</code> (здоровье), равную 50 в начале (страница Узлы, кнопка Переменные, затем + Переменная). Скрипт ею пользуется.</p>
 <h2 id="ouvrir">1. Открыть папку скриптов</h2>
 <div class="method"><ol><li>Нажмите Сервис, затем Скрипты....</li></ol></div>
 <figure class="capture"><img src="../img/menus/ru/outils.png" alt="Меню Сервис, открытое на пункте Скрипты..." loading="lazy"><figcaption>Меню Сервис, открытое на пункте Скрипты...</figcaption></figure>
@@ -143,41 +143,42 @@ main [id] { scroll-margin-top: 5rem; }
 <h2 id="ecrire">2. Написать скрипт</h2>
 <div class="method"><ol><li>Нажмите <strong>Создать</strong>, напишите имя скрипта и подтвердите: он появится в списке. (До сборки 219 он просто называется «Script».)</li><li>Нажмите <strong>Изменить</strong>: откроется окно для письма с клавиатурой.</li><li>Сотрите всё и напишите (или вставьте) скрипт ниже.</li><li>Нажмите <strong>Сохранить</strong>.</li></ol></div>
 <p class="tip">💡 В окне для письма кнопки ↶ и ↷ отменяют и возвращают последний ввод, а ↻ поворачивает экран, чтобы писать вертикально (начиная со сборки 219).</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
 <p>Первые три строки — это <strong>заголовок</strong>. Именно он превращает скрипт в узел:</p>
-<div class="method"><ul><li><code>-- node: Soigner</code>: имя узла в меню «+».</li><li><code>-- input: quantite = 10</code>: <strong>поле</strong> на карточке, в начале равное 10. В скрипте это переменная <code>quantite</code> (количество).</li><li><code>-- outputs: soigne, deja_plein</code>: два именованных <strong>выхода</strong> (вылечен, уже полон). Скрипт выбирает, какой сработает, через <code>return "soigne"</code> или <code>return "deja_plein"</code>.</li></ul></div>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: имя узла в меню «+».</li><li><code>-- input: amount = 10</code>: <strong>поле</strong> на карточке, в начале равное 10. В скрипте это переменная <code>amount</code> (количество).</li><li><code>-- outputs: healed, already_full</code>: два именованных <strong>выхода</strong> (вылечен, уже полон). Скрипт выбирает, какой сработает, через <code>return "healed"</code> или <code>return "already_full"</code>.</li></ul></div>
+<p class="tip">💡 Имена вы придумываете сами: только команды (<code>return</code>, <code>wait</code>, <code>show</code>…) остаются как есть. Пишите одно и то же имя везде одинаково. В скрипте проще всего имена латиницей, без пробелов.</p>
 <h2 id="verifier">3. Проверить</h2>
-<p>Нажмите на скрипт в списке. Нижняя строка показывает, что понял YopD: «Узел «Soigner» · полей: 1 · выходов: 2 · меню «+» узлов». Если есть ошибка, строка скажет, какая и в какой строке.</p>
+<p>Нажмите на скрипт в списке. Нижняя строка показывает, что понял YopD: «Узел «Heal hero» · полей: 1 · выходов: 2 · меню «+» узлов». Если есть ошибка, строка скажет, какая и в какой строке.</p>
 <figure class="capture"><img src="../img/noeud_script_3.jpg" alt="Скрипт распознан как узел: 1 поле, 2 выхода" loading="lazy"><figcaption>Скрипт распознан как узел: 1 поле, 2 выхода</figcaption></figure>
 <p class="tip">💡 Имя узла берётся из строки <code>-- node:</code>, а не из имени файла. Но файлу всё равно можно дать понятное имя кнопкой Переименовать.</p>
 <h2 id="trouver">4. Найти узел</h2>
-<div class="method"><ol><li>Откройте страницу <strong>Узлы</strong> и нажмите кнопку <strong>+</strong>.</li><li>В поле Поиск: напишите «soi». Ваш узел также лежит в группе Игра и сцены.</li></ol></div>
-<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="Поиск «soi»: два узла «Soigner»" loading="lazy"><figcaption>Поиск «soi»: два узла «Soigner»</figcaption></figure>
-<p class="tip attention">⚠️ Здесь <strong>два</strong> «Soigner»! В списке <strong>зелёный</strong> — это ваш скрипт. <strong>Синий</strong> — узел, который уже есть в YopD (поля «Очки» и «Максимум»). Выберите зелёный. Чтобы не путаться, давайте своим узлам имена, которых ещё нет в YopD.</p>
-<p>На поставленной карточке: первое меню выбирает объект (в скрипте он называется <code>self</code>), затем идёт поле <strong>quantite</strong>. Справа три выхода: <strong>soigne</strong>, <strong>deja_plein</strong> и <strong>затем</strong>.</p>
-<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="Ваша карточка «Soigner»: поле quantite и выходы soigne, deja_plein, затем" loading="lazy"><figcaption>Ваша карточка «Soigner»: поле quantite и выходы soigne, deja_plein, затем</figcaption></figure>
+<div class="method"><ol><li>Откройте страницу <strong>Узлы</strong> и нажмите кнопку <strong>+</strong>.</li><li>В поле Поиск: напишите «heal». Ваш узел также лежит в группе Игра и сцены.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="Поиск во французском YopD («soi»): ваш узел — зелёный" loading="lazy"><figcaption>Поиск во французском YopD («soi»): ваш узел — зелёный</figcaption></figure>
+<p class="tip attention">⚠️ В списке <strong>зелёный</strong> узел — это ваш скрипт. На французском снимке у <strong>синего</strong> такое же имя: это узел, который уже есть в YopD. Чтобы не путаться, давайте своим узлам имена, которых ещё нет в YopD.</p>
+<p>На поставленной карточке: первое меню выбирает объект (в скрипте он называется <code>self</code>), затем идёт поле <strong>amount</strong>. Справа три выхода: <strong>healed</strong>, <strong>already_full</strong> и <strong>затем</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script/ru/carte.png" alt="Ваша карточка «Heal hero»: поле amount и выходы healed, already_full, затем" loading="lazy"><figcaption>Ваша карточка «Heal hero»: поле amount и выходы healed, already_full, затем</figcaption></figure>
 <h2 id="relier">5. Соединить с другими узлами</h2>
-<div class="method"><ol><li>Поставьте узел <strong>При запуске</strong> и соедините его с <strong>Soigner</strong>.</li><li>Соедините выход <strong>soigne</strong> с узлом <strong>Показать текст</strong>, который пишет: «Вылечен! Здоровье: {sante}».</li><li>Соедините выход <strong>deja_plein</strong> с другим <strong>Показать текст</strong>, который пишет: «Уже в отличной форме».</li><li>Нажмите <strong>▶  Играть</strong>: здоровье вырастет с 50 до 60, и сообщение об этом скажет.</li></ol></div>
-<p class="tip">💡 Измените поле <strong>quantite</strong> на карточке (например, на 60): здоровье поднимется самое большее до 100, а в следующий раз сработает выход <strong>deja_plein</strong>.</p>
+<div class="method"><ol><li>Поставьте узел <strong>При запуске</strong> и соедините его с <strong>Heal hero</strong>.</li><li>Соедините выход <strong>healed</strong> с узлом <strong>Показать текст</strong>, который пишет: «Вылечен! Здоровье: {health}».</li><li>Соедините выход <strong>already_full</strong> с другим <strong>Показать текст</strong>, который пишет: «Уже в отличной форме».</li><li>Нажмите <strong>▶  Играть</strong>: здоровье вырастет с 50 до 60, и сообщение об этом скажет.</li></ol></div>
+<p class="tip">💡 Измените поле <strong>amount</strong> на карточке (например, на 60): здоровье поднимется самое большее до 100, а в следующий раз сработает выход <strong>already_full</strong>.</p>
 <h2 id="cases">6. Поля с меню</h2>
 <p class="tip">💡 Начиная с тестовой сборки 219.</p>
 <p>Поле — это не обязательно число, которое нужно написать. То, что стоит после <code>=</code>, решает, что покажет карточка:</p>
-<div class="method"><ul><li><code>-- input: cible = object</code>: <strong>меню объектов</strong> сцены. Скрипт получает сам объект: <code>cible.x</code>, <code>cible:hide()</code>… (или <code>nil</code>, если ничего не выбрано).</li><li><code>-- input: actif = yes</code> (или <code>no</code>): меню <strong>Да / Нет</strong>. Скрипт получает <code>true</code> или <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: <strong>список вариантов</strong>. Скрипт получает выбранный текст.</li><li><code>-- input: compteur = variable</code>: <strong>меню переменных</strong>. Скрипт получает имя переменной: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
-<pre><code>-- node: Viser
--- input: cible = object
--- input: mode = lent | vite
-if cible == nil then return end
-local pas = 1
-if mode == "vite" then pas = 3 end
-if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<div class="method"><ul><li><code>-- input: target = object</code>: <strong>меню объектов</strong> сцены. Скрипт получает сам объект: <code>target.x</code>, <code>target.visible = false</code>… (или <code>nil</code>, если ничего не выбрано).</li><li><code>-- input: active = yes</code> (или <code>no</code>): меню <strong>Да / Нет</strong>. Скрипт получает <code>true</code> или <code>false</code>.</li><li><code>-- input: mode = slow | fast</code>: <strong>список вариантов</strong>. Скрипт получает выбранный текст.</li><li><code>-- input: counter = variable</code>: <strong>меню переменных</strong>. Скрипт получает имя переменной: <code>get(counter)</code>, <code>set(counter, 5)</code>.</li></ul></div>
+<pre><code>-- node: Aim
+-- input: target = object
+-- input: mode = slow | fast
+if target == nil then return end
+local step = 1
+if mode == "fast" then step = 3 end
+if target.x &gt; self.x then self.x = self.x + step else self.x = self.x - step end</code></pre>
 <p class="tip">💡 Зелёный узел, подключённый к полю, всегда важнее меню.</p>
 <h2 id="regles">Правила, которые стоит запомнить</h2>
-<div class="method"><ul><li><strong>Не больше 4 полей</strong> (четыре строки <code>-- input:</code>; 2 до тестовой сборки 220). Поле принимает число или формулу; первые два поля принимают ещё и зелёный узел.</li><li><strong>Не больше 2 выходов</strong>, плюс «затем».</li><li>Без строки <code>-- outputs:</code> у узла один выход, как у обычного действия.</li><li>Если скрипт ничего не возвращает (нет <code>return</code>), срабатывает только «затем».</li><li>Если потом изменить заголовок, уже поставленные карточки обновятся сами (начиная со сборки 219; раньше карточку нужно удалить и поставить заново).</li><li>Если скрипт использует несуществующую переменную (здесь <code>sante</code>), плашка покажет, в какой строке проблема, а игра продолжится.</li></ul></div>
+<div class="method"><ul><li><strong>Не больше 4 полей</strong> (четыре строки <code>-- input:</code>; 2 до тестовой сборки 220). Поле принимает число или формулу; первые два поля принимают ещё и зелёный узел.</li><li><strong>Не больше 2 выходов</strong>, плюс «затем».</li><li>Без строки <code>-- outputs:</code> у узла один выход, как у обычного действия.</li><li>Если скрипт ничего не возвращает (нет <code>return</code>), срабатывает только «затем».</li><li>Если потом изменить заголовок, уже поставленные карточки обновятся сами (начиная со сборки 219; раньше карточку нужно удалить и поставить заново).</li><li>Если скрипт использует несуществующую переменную (здесь <code>health</code>), плашка покажет, в какой строке проблема, а игра продолжится.</li></ul></div>
 <h2 id="plus">Что дальше</h2>
 <p>Скрипт может и просто <strong>давать значение</strong>, без заголовка узла: поставьте зелёный узел <strong>Значение скрипта</strong> и выберите скрипт; его значение — то, что скрипт возвращает через <code>return</code>.</p>
 <pre><code>-- input: n = 4

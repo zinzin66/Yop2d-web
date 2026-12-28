@@ -33,3 +33,23 @@ ORDRES = [
  ('t', 'camera'),
  ('camera(self)  camera(0, 0)  camera()', 'o_camera'), ('camera_x  camera_y', 'o_camxy'), ('zoom(1.5)  shake(0.4)', 'o_zoom'),
 ]
+# Les mêmes avec des noms ANGLAIS, pour toutes les langues sauf le français (28/12/2026 : un testeur croyait devoir recopier « quantite »)
+CODES_EN = {
+ 'premier': 'message("Hello!")',
+ 'objets': 'self.x = self.x + 1\nself.angle = 45\nself.size = 2\n\nlocal door = object("Door")\ndoor.visible = false\n\nfor i, e in ipairs(objects("enemy")) do\n    e:destroy()\nend',
+ 'noeud': '-- node: Heal hero\n-- input: amount = 10\n-- outputs: healed, already_full\nif health >= 100 then return "already_full" end\nhealth = math.min(100, health + amount)\nreturn "healed"',
+ 'partager': 'local force = 0\n\nfunction update(dt)\n    force = joystick_x * 10\n    power = force\nend',
+}
+ORDRES_EN = {  # ordre du tableau -> le même en anglais
+ 'calc("len(nom)")': 'calc("len(player_name)")',
+ 'message("Bravo", 2)': 'message("Well done", 2)',
+ 'show("Gagné !")  show()': 'show("You win!")  show()',
+ 'sound("saut")  sound(1)': 'sound("jump")  sound(1)',
+ 'music("nom")  music()': 'music("name")  music()',
+ 'scene("Niveau 2")': 'scene("Level 2")',
+ 'call("porte")': 'call("door")',
+ 'run("Mon nœud")': 'run("My node")',
+ 'object("Lutin")': 'object("Elf")',
+ 'objects("ennemi")  objects()': 'objects("enemy")  objects()',
+ 'self.life  self.vie': 'self.life  self.energy',
+}

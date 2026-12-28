@@ -33,7 +33,7 @@ BLOCS = [
   "Öffne die Seite **{N:Nœuds}**.",
   "Platziere den Knoten **{N:Au démarrage}**, dann den Knoten **{N:Lancer un script}** (Gruppe {N:Jeu et scènes}), und verbinde sie.",
   "Auf der Karte wählt das **erste Menü** ein Objekt und das **zweite** das Skript.",
-  "Starte das Spiel: Der Hinweis „Bonjour !“ (Hallo!) erscheint.",
+  "Starte das Spiel: Der Hinweis „Hello!“ (Hallo!) erscheint.",
  ]),
  ('tip', "Das Objekt aus dem ersten Menü heißt im Skript **`self`**. Es ist „das Objekt, mit dem das Skript arbeitet“."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "Enthält der Name ein Leerzeichen oder einen Umlaut, benutze `get(\"my name\")` und `set(\"my name\", 5)`."),
 
  ('h2', "4. Objekte", 'objets'),
- ('p', "`self` ist das Objekt des Knotens. `object(\"Porte\")` findet ein Objekt über seinen Namen (hier „Porte“, Tür), und `objects(\"ennemi\")` liefert alle Objekte mit diesem Tag (hier „ennemi“, Gegner). Nach einem Punkt liest oder änderst du, was du willst: Position, Winkel, Größe, sichtbar, Text…"),
+ ('p', "`self` ist das Objekt des Knotens. `object(\"Door\")` findet ein Objekt über seinen Namen (hier „Door“, Tür), und `objects(\"enemy\")` liefert alle Objekte mit diesem Tag (hier „enemy“, Gegner). Nach einem Punkt liest oder änderst du, was du willst: Position, Winkel, Größe, sichtbar, Text…"),
  ('code', 'objets'),
  ('p', "Positionen und Größen sind in **Metern**, wie in den Knoten (100 Pixel eines Bilds = 1 Meter)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "Beginnt ein Skript mit einem **Kopf**, erscheint es von selbst im Menü „+“ der Knoten, in Türkis. Ein Anfänger kann es dann wie jeden anderen Knoten platzieren, ohne den Text je zu sehen."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: der Name des Knotens (hier „heilen“).",
-  "`-- input: quantite = 10`: ein **Feld** auf der Karte, mit seinem Startwert. Im Skript ist es eine Variable mit diesem Namen. Höchstens vier Felder (zwei vor Testversion 220).",
-  "`-- outputs: soigne, deja_plein`: zwei benannte **Ausgänge**. Das Skript wählt mit `return \"soigne\"`. Höchstens zwei Ausgänge, dazu „{N:ensuite}“.",
+  "`-- node: Heal hero`: der Name des Knotens (hier „heilen“).",
+  "`-- input: amount = 10`: ein **Feld** auf der Karte, mit seinem Startwert. Im Skript ist es eine Variable mit diesem Namen. Höchstens vier Felder (zwei vor Testversion 220).",
+  "`-- outputs: healed, already_full`: zwei benannte **Ausgänge**. Das Skript wählt mit `return \"healed\"`. Höchstens zwei Ausgänge, dazu „{N:ensuite}“.",
  ]),
+ ('tip', "Die Namen bestimmst du selbst, in jeder Sprache: Nur die Befehle (`return`, `wait`, `show`…) bleiben, wie sie sind. Schreibe denselben Namen überall gleich; am einfachsten ohne Leerzeichen und ohne Umlaute."),
  ('p', "Ein Skript kann auch einem grünen Knoten **einen Wert liefern**. Platziere den grünen Knoten **{N:Valeur d'un script}** und wähle das Skript: Sein Wert ist das, was das Skript mit `return` zurückgibt."),
  ('code', 'vert'),
  ('att', "Der grüne Knoten **liest das Skript jedes Mal von vorn**, wenn sein Wert gebraucht wird, in einem Zug: `update` wird dabei nicht aufgerufen, und die `local`-Variablen beginnen wieder bei null. Er sieht auch nicht die Variablen eines Skripts, das mit {N:Lancer un script} gestartet wurde: Jeder Start hat seine eigenen. Um den Knoten einen in `update` berechneten Wert zu geben, lege ihn in einer Spiel- oder Szenenvariable ab (im Fenster {N:Variables} angelegt): Die Knoten lesen sie direkt."),

@@ -33,7 +33,7 @@ BLOCS = [
   "Abra a página **{N:Nœuds}**.",
   "Coloque o nó **{N:Au démarrage}**, depois o nó **{N:Lancer un script}** (família {N:Jeu et scènes}), e ligue os dois.",
   "No cartão, o **primeiro menu** escolhe um objeto e o **segundo** escolhe o script.",
-  "Inicie o jogo: a faixa “Bonjour !” aparece.",
+  "Inicie o jogo: a faixa “Hello!” aparece.",
  ]),
  ('tip', "O objeto escolhido no primeiro menu se chama **`self`** no script. É “o objeto com que o script trabalha”."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "Se o nome tem espaço ou acento, use `get(\"meu nome\")` e `set(\"meu nome\", 5)`."),
 
  ('h2', "4. Os objetos", 'objets'),
- ('p', "`self` é o objeto do nó. `object(\"Porte\")` encontra um objeto pelo nome, e `objects(\"ennemi\")` dá todos os objetos com essa tag. Depois de um ponto, lê-se ou muda-se o que quiser: posição, ângulo, tamanho, visível, texto…"),
+ ('p', "`self` é o objeto do nó. `object(\"Door\")` encontra um objeto pelo nome, e `objects(\"enemy\")` dá todos os objetos com essa tag. Depois de um ponto, lê-se ou muda-se o que quiser: posição, ângulo, tamanho, visível, texto…"),
  ('code', 'objets'),
  ('p', "As posições e os tamanhos são em **metros**, como nos nós (100 pixels de imagem = 1 metro)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "Se um script começa com um **cabeçalho**, ele aparece sozinho no menu “+” dos nós, em turquesa. Um iniciante pode então colocá-lo como qualquer outro nó, sem nunca ver o texto."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: o nome do nó.",
-  "`-- input: quantite = 10`: um **campo** no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Quatro campos no máximo (dois antes do teste 220).",
-  "`-- outputs: soigne, deja_plein`: duas **saídas** com nome. O script escolhe com `return \"soigne\"`. Duas saídas no máximo, além de “{N:ensuite}”.",
+  "`-- node: Heal hero`: o nome do nó.",
+  "`-- input: amount = 10`: um **campo** no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Quatro campos no máximo (dois antes do teste 220).",
+  "`-- outputs: healed, already_full`: duas **saídas** com nome. O script escolhe com `return \"healed\"`. Duas saídas no máximo, além de “{N:ensuite}”.",
  ]),
+ ('tip', "Os nomes são livres, em qualquer idioma: só os comandos (`return`, `wait`, `show`…) ficam como estão. Use o mesmo nome em todo lugar; o mais fácil é sem espaços nem acentos."),
  ('p', "Um script também pode **devolver um valor** a um nó verde. Coloque o nó verde **{N:Valeur d'un script}**, escolha o script: o seu valor é o que o script devolve com `return`."),
  ('code', 'vert'),
  ('att', "O nó verde **volta a ler o script desde o início** cada vez que lhe pedem o valor, de uma só vez: aí `update` não é chamada e as variáveis `local` recomeçam do zero. Também não vê as variáveis de um script lançado por {N:Lancer un script}: cada lançamento tem as suas. Para dar aos nós um valor calculado em `update`, guarde-o numa variável do jogo ou da cena (criada na janela {N:Variables}): os nós leem-na diretamente."),

@@ -138,7 +138,7 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="tip">💡 Não é preciso aprender tudo: no YopD, Ferramentas → Ajuda → Scripts (ajuda)... mostra a lista de todas as ordens, com uma explicação curta para cada uma.</p>
 <h2 id="creer">1. Criar o primeiro script</h2>
 <div class="method"><ol><li>Toque em Ferramentas → Scripts...: a janela Assets abre na pasta <strong>Scripts</strong>.</li><li>Toque em <strong>Criar</strong>: um script de exemplo aparece na lista.</li><li>Toque em <strong>Editar</strong>: a janela de escrita abre, com o teclado. Acima do teclado, uma fileira traz os sinais úteis ( ) " = + − …</li><li>Apague o exemplo e escreva a linha abaixo, depois toque em <strong>Salvar</strong>.</li></ol></div>
-<pre><code>message("Bonjour !")</code></pre>
+<pre><code>message("Hello!")</code></pre>
 <p>Quando você toca em um script da lista, o YopD o relê: ele responde que o script está bem escrito, ou mostra o erro e o número da linha.</p>
 <h2 id="debout">Escrever na vertical, num telemóvel</h2>
 <p>A janela de escrita tem 3 teclas em cima: <strong>↶</strong> desfaz a última digitação, <strong>↷</strong> refaz-a e <strong>↻</strong> roda o ecrã para escrever <strong>na vertical</strong> (a partir do teste 219). Na vertical, o ecrã é mais alto: vês mais linhas e o teclado incomoda menos, o que é muito mais confortável num telemóvel. Ao fechar a janela, o ecrã volta sozinho à horizontal.</p>
@@ -147,7 +147,7 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="O mesmo script depois de ↻: o ecrã está na vertical" loading="lazy"><figcaption>O mesmo script depois de ↻: o ecrã está na vertical</figcaption></figure>
 <p class="tip">💡 <strong>Fechar</strong> não perde nada por engano: se o texto mudou, o YopD pergunta «Fechar sem salvar?» antes de fechar.</p>
 <h2 id="lancer">2. Rodá-lo com um nó</h2>
-<div class="method"><ol><li>Abra a página <strong>Nós</strong>.</li><li>Coloque o nó <strong>Ao iniciar</strong>, depois o nó <strong>Rodar um script</strong> (família Jogo e cenas), e ligue os dois.</li><li>No cartão, o <strong>primeiro menu</strong> escolhe um objeto e o <strong>segundo</strong> escolhe o script.</li><li>Inicie o jogo: a faixa “Bonjour !” aparece.</li></ol></div>
+<div class="method"><ol><li>Abra a página <strong>Nós</strong>.</li><li>Coloque o nó <strong>Ao iniciar</strong>, depois o nó <strong>Rodar um script</strong> (família Jogo e cenas), e ligue os dois.</li><li>No cartão, o <strong>primeiro menu</strong> escolhe um objeto e o <strong>segundo</strong> escolhe o script.</li><li>Inicie o jogo: a faixa “Hello!” aparece.</li></ol></div>
 <p class="tip">💡 O objeto escolhido no primeiro menu se chama <strong><code>self</code></strong> no script. É “o objeto com que o script trabalha”.</p>
 <h2 id="variables">3. As variáveis</h2>
 <p>Uma variável do jogo ou da cena se escreve <strong>pelo nome</strong>, como nos nós. Se o script a muda, os textos “Score: {score}” e os nós veem na hora. A palavra <code>local</code> cria uma variável que só existe no script.</p>
@@ -157,15 +157,15 @@ local bonus = 5
 score = score + bonus</code></pre>
 <p>Se o nome tem espaço ou acento, use <code>get("meu nome")</code> e <code>set("meu nome", 5)</code>.</p>
 <h2 id="objets">4. Os objetos</h2>
-<p><code>self</code> é o objeto do nó. <code>object("Porte")</code> encontra um objeto pelo nome, e <code>objects("ennemi")</code> dá todos os objetos com essa tag. Depois de um ponto, lê-se ou muda-se o que quiser: posição, ângulo, tamanho, visível, texto…</p>
+<p><code>self</code> é o objeto do nó. <code>object("Door")</code> encontra um objeto pelo nome, e <code>objects("enemy")</code> dá todos os objetos com essa tag. Depois de um ponto, lê-se ou muda-se o que quiser: posição, ângulo, tamanho, visível, texto…</p>
 <pre><code>self.x = self.x + 1
 self.angle = 45
 self.size = 2
 
-local porte = object("Porte")
-porte.visible = false
+local door = object("Door")
+door.visible = false
 
-for i, e in ipairs(objects("ennemi")) do
+for i, e in ipairs(objects("enemy")) do
     e:destroy()
 end</code></pre>
 <p>As posições e os tamanhos são em <strong>metros</strong>, como nos nós (100 pixels de imagem = 1 metro).</p>
@@ -216,13 +216,14 @@ self:jump(2)
 self:push(90, 5)</code></pre>
 <h2 id="noeud">9. Um script vira um nó</h2>
 <p>Se um script começa com um <strong>cabeçalho</strong>, ele aparece sozinho no menu “+” dos nós, em turquesa. Um iniciante pode então colocá-lo como qualquer outro nó, sem nunca ver o texto.</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code>: o nome do nó.</li><li><code>-- input: quantite = 10</code>: um <strong>campo</strong> no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Quatro campos no máximo (dois antes do teste 220).</li><li><code>-- outputs: soigne, deja_plein</code>: duas <strong>saídas</strong> com nome. O script escolhe com <code>return "soigne"</code>. Duas saídas no máximo, além de “depois”.</li></ul></div>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: o nome do nó.</li><li><code>-- input: amount = 10</code>: um <strong>campo</strong> no cartão, com o seu valor inicial. No script, é uma variável com esse nome. Quatro campos no máximo (dois antes do teste 220).</li><li><code>-- outputs: healed, already_full</code>: duas <strong>saídas</strong> com nome. O script escolhe com <code>return "healed"</code>. Duas saídas no máximo, além de “depois”.</li></ul></div>
+<p class="tip">💡 Os nomes são livres, em qualquer idioma: só os comandos (<code>return</code>, <code>wait</code>, <code>show</code>…) ficam como estão. Use o mesmo nome em todo lugar; o mais fácil é sem espaços nem acentos.</p>
 <p>Um script também pode <strong>devolver um valor</strong> a um nó verde. Coloque o nó verde <strong>Valor de um script</strong>, escolha o script: o seu valor é o que o script devolve com <code>return</code>.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -231,7 +232,7 @@ return n * 2</code></pre>
 
 function update(dt)
     force = joystick_x * 10
-    puissance = force
+    power = force
 end</code></pre>
 <h2 id="erreurs">10. Quando não funciona</h2>
 <div class="method"><ul><li>Um erro de escrita nunca quebra o jogo: uma faixa diz <strong>qual script</strong>, <strong>qual linha</strong> e por quê, e o jogo continua.</li><li>Um script que roda sem fim é parado pelo próprio YopD.</li><li><code>print(n)</code> escreve um valor no registro da janela Variáveis, durante o jogo: prático para entender o que acontece.</li><li>Um script não pode mexer nos arquivos nem no telefone: ele só comanda o jogo.</li></ul></div>
@@ -252,33 +253,33 @@ end</code></pre>
 <tr><td><code>stop()</code></td><td>Parar este script</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>Um número ao acaso de 1 a 6</td></tr>
 <tr><td><code>time()</code></td><td>Os segundos de jogo</td></tr>
-<tr><td><code>calc("len(nom)")</code></td><td>Uma fórmula do YopD</td></tr>
+<tr><td><code>calc("len(player_name)")</code></td><td>Uma fórmula do YopD</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>O joystick, de −1 a 1</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>Onde está o dedo; está na tela?</td></tr>
 <tr><td><code>touched_object  object_at(2, 3)</code></td><td>O objeto sob o dedo; o objeto neste lugar (teste 219)</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>O aparelho inclinado</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Este botão do jogo está pressionado?</td></tr>
 <tr class="titre"><td colspan="2">O jogo</td></tr>
-<tr><td><code>message("Bravo", 2)</code></td><td>Uma faixa por 2 segundos</td></tr>
-<tr><td><code>show("Gagné !")  show()</code></td><td>Um texto grande; apagá-lo</td></tr>
+<tr><td><code>message("Well done", 2)</code></td><td>Uma faixa por 2 segundos</td></tr>
+<tr><td><code>show("You win!")  show()</code></td><td>Um texto grande; apagá-lo</td></tr>
 <tr><td><code>print(n)</code></td><td>Escrever no registro</td></tr>
-<tr><td><code>sound("saut")  sound(1)</code></td><td>Tocar um som (o nome, ou 1 a 4)</td></tr>
-<tr><td><code>music("nom")  music()</code></td><td>Tocar uma música; pará-la</td></tr>
-<tr><td><code>scene("Niveau 2")</code></td><td>Ir para uma cena</td></tr>
-<tr><td><code>call("porte")</code></td><td>Disparar o evento “Quando é chamado”</td></tr>
-<tr><td><code>run("Mon nœud")</code></td><td>Rodar um de “Meus nós”</td></tr>
+<tr><td><code>sound("jump")  sound(1)</code></td><td>Tocar um som (o nome, ou 1 a 4)</td></tr>
+<tr><td><code>music("name")  music()</code></td><td>Tocar uma música; pará-la</td></tr>
+<tr><td><code>scene("Level 2")</code></td><td>Ir para uma cena</td></tr>
+<tr><td><code>call("door")</code></td><td>Disparar o evento “Quando é chamado”</td></tr>
+<tr><td><code>run("My node")</code></td><td>Rodar um de “Meus nós”</td></tr>
 <tr class="titre"><td colspan="2">Os objetos</td></tr>
 <tr><td><code>self</code></td><td>O objeto escolhido no nó</td></tr>
 <tr><td><code>other</code></td><td>O outro objeto, depois de um contato</td></tr>
-<tr><td><code>object("Lutin")</code></td><td>Um objeto pelo nome</td></tr>
-<tr><td><code>objects("ennemi")  objects()</code></td><td>Todos os objetos de uma tag; todos os objetos</td></tr>
+<tr><td><code>object("Elf")</code></td><td>Um objeto pelo nome</td></tr>
+<tr><td><code>objects("enemy")  objects()</code></td><td>Todos os objetos de uma tag; todos os objetos</td></tr>
 <tr><td><code>create(self)</code></td><td>Uma cópia do objeto</td></tr>
 <tr><td><code>self.x  self.y  self.z</code></td><td>A posição</td></tr>
 <tr><td><code>self.width  self.height</code></td><td>A largura, a altura</td></tr>
 <tr><td><code>self.size  self.angle</code></td><td>A ampliação (1 = normal), o ângulo</td></tr>
 <tr><td><code>self.opacity  self.visible</code></td><td>A opacidade (0 a 100); visível ou não</td></tr>
 <tr><td><code>self.text  self.tag  self.name</code></td><td>O texto, a tag, o nome</td></tr>
-<tr><td><code>self.life  self.vie</code></td><td>A vida; uma variável do objeto</td></tr>
+<tr><td><code>self.life  self.energy</code></td><td>A vida; uma variável do objeto</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>A velocidade</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>Estes dois objetos se tocam?</td></tr>
 <tr><td><code>self.touched</code></td><td>O dedo está nele? (teste 219)</td></tr>

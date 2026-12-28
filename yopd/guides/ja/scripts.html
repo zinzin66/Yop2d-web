@@ -138,7 +138,7 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="tip">💡 全部覚える必要はありません。YopDのツール → ヘルプ → スクリプト（ヘルプ）...で、すべての命令の一覧と短い説明が見られます。</p>
 <h2 id="creer">1. 最初のスクリプトを作る</h2>
 <div class="method"><ol><li>ツール → スクリプト...をタッチすると、Assetsのウィンドウが<strong>スクリプト</strong>フォルダーで開きます。</li><li><strong>作成</strong>をタッチすると、見本のスクリプトが一覧に現れます。</li><li><strong>編集</strong>をタッチすると、書くためのウィンドウがキーボードといっしょに開きます。キーボードの上には、よく使う記号 ( ) " = + − … が並んでいます。</li><li>見本を消して下の行を書き、<strong>保存</strong>をタッチします。</li></ol></div>
-<pre><code>message("Bonjour !")</code></pre>
+<pre><code>message("Hello!")</code></pre>
 <p>一覧のスクリプトをタッチすると、YopDがそれを読み直します。「スクリプトに間違いはありません」と答えるか、間違いとその行の番号を教えてくれます。</p>
 <h2 id="debout">スマホを縦にして書く</h2>
 <p>書くためのウィンドウの上には、3つのキーがあります。<strong>↶</strong> は最後の入力を元に戻し、<strong>↷</strong> はそれをやり直し、<strong>↻</strong> は画面を回して<strong>縦向き</strong>で書けるようにします（テスト版219から）。縦向きだと画面が高くなり、見える行が増えてキーボードもじゃまになりにくいので、スマホではずっと楽に書けます。ウィンドウを閉じると、画面は自動で横向きに戻ります。</p>
@@ -147,7 +147,7 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="↻ を押したあとの同じスクリプト：画面が縦向きになりました" loading="lazy"><figcaption>↻ を押したあとの同じスクリプト：画面が縦向きになりました</figcaption></figure>
 <p class="tip">💡 <strong>閉じる</strong>をまちがって押しても、何も失われません。テキストが変わっていれば、YopDは閉じる前に「保存せずに閉じますか？」と聞きます。</p>
 <h2 id="lancer">2. ノードで実行する</h2>
-<div class="method"><ol><li><strong>ノード</strong>のページを開きます。</li><li><strong>開始時</strong>のノードと、<strong>スクリプトを実行</strong>のノード（ゲームとシーンのグループ）を置いて、つなぎます。</li><li>カードの<strong>1つ目のメニュー</strong>でオブジェクトを、<strong>2つ目のメニュー</strong>でスクリプトを選びます。</li><li>ゲームを再生すると、「Bonjour !」（こんにちは！）というお知らせが出ます。</li></ol></div>
+<div class="method"><ol><li><strong>ノード</strong>のページを開きます。</li><li><strong>開始時</strong>のノードと、<strong>スクリプトを実行</strong>のノード（ゲームとシーンのグループ）を置いて、つなぎます。</li><li>カードの<strong>1つ目のメニュー</strong>でオブジェクトを、<strong>2つ目のメニュー</strong>でスクリプトを選びます。</li><li>ゲームを再生すると、「Hello!」（こんにちは！）というお知らせが出ます。</li></ol></div>
 <p class="tip">💡 1つ目のメニューで選んだオブジェクトは、スクリプトの中では <strong><code>self</code></strong> と呼びます。「スクリプトが仕事をする相手のオブジェクト」のことです。</p>
 <h2 id="variables">3. 変数</h2>
 <p>ゲームやシーンの変数は、ノードと同じように<strong>その名前で</strong>書きます。スクリプトが変数を変えると、「Score : {score}」のようなテキストやノードにもすぐに伝わります。<code>local</code> という言葉をつけると、スクリプトの中だけの変数ができます。</p>
@@ -157,15 +157,15 @@ local bonus = 5
 score = score + bonus</code></pre>
 <p>名前に空白、アクセント記号、日本語の文字などがあるときは、<code>get("mon nom")</code> と <code>set("mon nom", 5)</code> を使います。</p>
 <h2 id="objets">4. オブジェクト</h2>
-<p><code>self</code> はノードで選んだオブジェクトです。<code>object("Porte")</code> は名前でオブジェクトを見つけ、<code>objects("ennemi")</code> はそのタグがついたオブジェクトをすべて返します。点のあとに、読みたいものや変えたいものを書きます：位置、角度、サイズ、表示、テキストなど。</p>
+<p><code>self</code> はノードで選んだオブジェクトです。<code>object("Door")</code> は名前でオブジェクトを見つけ、<code>objects("enemy")</code> はそのタグがついたオブジェクトをすべて返します。点のあとに、読みたいものや変えたいものを書きます：位置、角度、サイズ、表示、テキストなど。</p>
 <pre><code>self.x = self.x + 1
 self.angle = 45
 self.size = 2
 
-local porte = object("Porte")
-porte.visible = false
+local door = object("Door")
+door.visible = false
 
-for i, e in ipairs(objects("ennemi")) do
+for i, e in ipairs(objects("enemy")) do
     e:destroy()
 end</code></pre>
 <p>位置とサイズは、ノードと同じく<strong>メートル</strong>で表します（画像の100ピクセル = 1メートル）。</p>
@@ -216,13 +216,14 @@ self:jump(2)
 self:push(90, 5)</code></pre>
 <h2 id="noeud">9. スクリプトがノードになる</h2>
 <p>スクリプトの先頭に<strong>見出し</strong>を書くと、ノードの「+」メニューに青緑色で自動的に現れます。初心者でも、中のテキストを見ずに、ほかのノードと同じように置けます。</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code>：ノードの名前です（Soigner = 回復する）。</li><li><code>-- input: quantite = 10</code>：カードに出る<strong>項目</strong>と、その最初の値です（quantite = 量）。スクリプトの中では、この名前の変数になります。項目は4つまでです（テスト版220より前は2つ）。</li><li><code>-- outputs: soigne, deja_plein</code>：名前のついた2つの<strong>出力</strong>です（回復した、もう満タン）。スクリプトは <code>return "soigne"</code> で出力を選びます。「次に」のほかに2つまでです。</li></ul></div>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
+<div class="method"><ul><li><code>-- node: Heal hero</code>：ノードの名前です（Heal hero = 回復する）。</li><li><code>-- input: amount = 10</code>：カードに出る<strong>項目</strong>と、その最初の値です（amount = 量）。スクリプトの中では、この名前の変数になります。項目は4つまでです（テスト版220より前は2つ）。</li><li><code>-- outputs: healed, already_full</code>：名前のついた2つの<strong>出力</strong>です（回復した、もう満タン）。スクリプトは <code>return "healed"</code> で出力を選びます。「次に」のほかに2つまでです。</li></ul></div>
+<p class="tip">💡 名前は自由に決められます。変えてはいけないのは命令（<code>return</code>、<code>wait</code>、<code>show</code>など）だけです。同じ名前はどこでも同じように書きましょう。スクリプトの中では、スペースなしの半角英字がいちばん簡単です。</p>
 <p>スクリプトは、緑のノードに<strong>値を返す</strong>こともできます。緑のノード<strong>スクリプトの値</strong>を置いて、スクリプトを選んでください。スクリプトが <code>return</code> で返したものが、その値になります。</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -231,7 +232,7 @@ return n * 2</code></pre>
 
 function update(dt)
     force = joystick_x * 10
-    puissance = force
+    power = force
 end</code></pre>
 <h2 id="erreurs">10. うまく動かないとき</h2>
 <div class="method"><ul><li>書き間違いでゲームが壊れることはありません。お知らせが、<strong>どのスクリプト</strong>の<strong>どの行</strong>か、そしてその理由を教えてくれて、ゲームはそのまま続きます。</li><li>いつまでも終わらないスクリプトは、YopDが自動で止めます。</li><li><code>print(n)</code> は、ゲーム中に変数のウィンドウのログへ値を書きます。何が起きているかを知るのに便利です。</li><li>スクリプトは、ファイルやスマホにはさわれません。動かせるのはゲームだけです。</li></ul></div>
@@ -252,33 +253,33 @@ end</code></pre>
 <tr><td><code>stop()</code></td><td>このスクリプトを止める</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>1から6までのランダムな数</td></tr>
 <tr><td><code>time()</code></td><td>ゲームが始まってからの秒数</td></tr>
-<tr><td><code>calc("len(nom)")</code></td><td>YopDの式</td></tr>
+<tr><td><code>calc("len(player_name)")</code></td><td>YopDの式</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>ジョイスティック、−1から1まで</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>指の位置；指がふれているか？</td></tr>
 <tr><td><code>touched_object  object_at(2, 3)</code></td><td>指の下のオブジェクト；その場所にあるオブジェクト（テスト版219）</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>端末のかたむき</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>ゲームのこのボタンが押されているか？</td></tr>
 <tr class="titre"><td colspan="2">ゲーム</td></tr>
-<tr><td><code>message("Bravo", 2)</code></td><td>2秒間のお知らせ</td></tr>
-<tr><td><code>show("Gagné !")  show()</code></td><td>大きなテキスト；それを消す</td></tr>
+<tr><td><code>message("Well done", 2)</code></td><td>2秒間のお知らせ</td></tr>
+<tr><td><code>show("You win!")  show()</code></td><td>大きなテキスト；それを消す</td></tr>
 <tr><td><code>print(n)</code></td><td>ログに書く</td></tr>
-<tr><td><code>sound("saut")  sound(1)</code></td><td>サウンドを再生（名前、または1から4）</td></tr>
-<tr><td><code>music("nom")  music()</code></td><td>音楽を再生；停止</td></tr>
-<tr><td><code>scene("Niveau 2")</code></td><td>シーンへ移動</td></tr>
-<tr><td><code>call("porte")</code></td><td>イベント「呼び出されたとき」を起こす</td></tr>
-<tr><td><code>run("Mon nœud")</code></td><td>「マイノード」の1つを実行</td></tr>
+<tr><td><code>sound("jump")  sound(1)</code></td><td>サウンドを再生（名前、または1から4）</td></tr>
+<tr><td><code>music("name")  music()</code></td><td>音楽を再生；停止</td></tr>
+<tr><td><code>scene("Level 2")</code></td><td>シーンへ移動</td></tr>
+<tr><td><code>call("door")</code></td><td>イベント「呼び出されたとき」を起こす</td></tr>
+<tr><td><code>run("My node")</code></td><td>「マイノード」の1つを実行</td></tr>
 <tr class="titre"><td colspan="2">オブジェクト</td></tr>
 <tr><td><code>self</code></td><td>ノードで選んだオブジェクト</td></tr>
 <tr><td><code>other</code></td><td>ぶつかったあとの、相手のオブジェクト</td></tr>
-<tr><td><code>object("Lutin")</code></td><td>名前で選んだオブジェクト</td></tr>
-<tr><td><code>objects("ennemi")  objects()</code></td><td>そのタグのオブジェクトすべて；全部のオブジェクト</td></tr>
+<tr><td><code>object("Elf")</code></td><td>名前で選んだオブジェクト</td></tr>
+<tr><td><code>objects("enemy")  objects()</code></td><td>そのタグのオブジェクトすべて；全部のオブジェクト</td></tr>
 <tr><td><code>create(self)</code></td><td>オブジェクトのコピー</td></tr>
 <tr><td><code>self.x  self.y  self.z</code></td><td>位置</td></tr>
 <tr><td><code>self.width  self.height</code></td><td>幅、高さ</td></tr>
 <tr><td><code>self.size  self.angle</code></td><td>拡大（1 = ふつう）、角度</td></tr>
 <tr><td><code>self.opacity  self.visible</code></td><td>不透明度（0〜100）；表示か非表示か</td></tr>
 <tr><td><code>self.text  self.tag  self.name</code></td><td>テキスト、タグ、名前</td></tr>
-<tr><td><code>self.life  self.vie</code></td><td>HP；オブジェクトの変数</td></tr>
+<tr><td><code>self.life  self.energy</code></td><td>HP；オブジェクトの変数</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>速度</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>この2つのオブジェクトはふれているか？</td></tr>
 <tr><td><code>self.touched</code></td><td>指がその上にあるか？（テスト版219）</td></tr>

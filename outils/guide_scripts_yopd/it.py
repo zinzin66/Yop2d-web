@@ -33,7 +33,7 @@ BLOCS = [
   "Apri la pagina **{N:Nœuds}**.",
   "Metti il nodo **{N:Au démarrage}**, poi il nodo **{N:Lancer un script}** (famiglia {N:Jeu et scènes}), e collegali.",
   "Sulla scheda, il **primo menu** sceglie un oggetto e il **secondo** sceglie lo script.",
-  "Avvia il gioco: appare l'avviso «Bonjour !» (Ciao!).",
+  "Avvia il gioco: appare l'avviso «Hello!» (Ciao!).",
  ]),
  ('tip', "L'oggetto scelto nel primo menu si chiama **`self`** nello script. È «l'oggetto su cui lavora lo script»."),
 
@@ -43,7 +43,7 @@ BLOCS = [
  ('p', "Se il nome contiene uno spazio o un accento, usa `get(\"my name\")` e `set(\"my name\", 5)`."),
 
  ('h2', "4. Gli oggetti", 'objets'),
- ('p', "`self` è l'oggetto del nodo. `object(\"Porte\")` trova un oggetto dal suo nome, e `objects(\"ennemi\")` dà tutti gli oggetti che hanno quel tag. Dopo un punto, leggi o cambi quello che vuoi: posizione, angolo, dimensione, visibile, testo…"),
+ ('p', "`self` è l'oggetto del nodo. `object(\"Door\")` trova un oggetto dal suo nome, e `objects(\"enemy\")` dà tutti gli oggetti che hanno quel tag. Dopo un punto, leggi o cambi quello che vuoi: posizione, angolo, dimensione, visibile, testo…"),
  ('code', 'objets'),
  ('p', "Le posizioni e le dimensioni sono in **metri**, come nei nodi (100 pixel dell'immagine = 1 metro)."),
 
@@ -73,10 +73,11 @@ BLOCS = [
  ('p', "Se uno script inizia con un'**intestazione**, appare da solo nel menu «+» dei nodi, in turchese. Un principiante può allora usarlo come qualsiasi altro nodo, senza mai vedere il testo."),
  ('code', 'noeud'),
  ('ul', [
-  "`-- node: Soigner`: il nome del nodo.",
-  "`-- input: quantite = 10`: un **campo** sulla scheda, con il suo valore iniziale. Nello script è una variabile con quel nome. Quattro campi al massimo (due prima della versione di prova 220).",
-  "`-- outputs: soigne, deja_plein`: due **uscite** con un nome. Lo script sceglie con `return \"soigne\"`. Due uscite al massimo, oltre a «{N:ensuite}».",
+  "`-- node: Heal hero`: il nome del nodo.",
+  "`-- input: amount = 10`: un **campo** sulla scheda, con il suo valore iniziale. Nello script è una variabile con quel nome. Quattro campi al massimo (due prima della versione di prova 220).",
+  "`-- outputs: healed, already_full`: due **uscite** con un nome. Lo script sceglie con `return \"healed\"`. Due uscite al massimo, oltre a «{N:ensuite}».",
  ]),
+ ('tip', "I nomi li scegli tu, in qualsiasi lingua: solo i comandi (`return`, `wait`, `show`…) restano come sono. Usa lo stesso nome dappertutto; il più semplice è senza spazi né accenti."),
  ('p', "Uno script può anche **dare un valore** a un nodo verde. Metti il nodo verde **{N:Valeur d'un script}** e scegli lo script: il suo valore è quello che lo script restituisce con `return`."),
  ('code', 'vert'),
  ('att', "Il nodo verde **rilegge lo script dall'inizio** ogni volta che gli si chiede il valore, tutto in una volta: lì `update` non viene chiamata e le variabili `local` ripartono da zero. Non vede nemmeno le variabili di uno script avviato con {N:Lancer un script}: ogni avvio ha le sue. Per dare ai nodi un valore calcolato in `update`, mettilo in una variabile del gioco o della scena (creata nella finestra {N:Variables}): i nodi la leggono direttamente."),

@@ -131,10 +131,10 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="langues" dir="ltr"><a href="../noeud-script.html" hreflang="fr">Français</a> · <a href="../en/noeud-script.html" hreflang="en">English</a> · <a href="../es/noeud-script.html" hreflang="es">Español</a> · <a href="../de/noeud-script.html" hreflang="de">Deutsch</a> · <strong>Italiano</strong> · <a href="../pt/noeud-script.html" hreflang="pt">Português</a> · <a href="../ru/noeud-script.html" hreflang="ru">Русский</a> · <a href="../id/noeud-script.html" hreflang="id">Bahasa Indonesia</a> · <a href="../tr/noeud-script.html" hreflang="tr">Türkçe</a> · <a href="../zh/noeud-script.html" hreflang="zh">中文</a> · <a href="../ja/noeud-script.html" hreflang="ja">日本語</a> · <a href="../ar/noeud-script.html" hreflang="ar">العربية</a> · <a href="../fa/noeud-script.html" hreflang="fa">فارسی</a></p>
 </header>
 <main>
-<p class="depuis">ℹ️ Per YopD, dalla versione di prova 199. Le schermate sono in francese.</p>
+<p class="depuis">ℹ️ Per YopD, dalla versione di prova 199. Le schermate sono in francese. Lì il nodo si chiama «Soigner» (Heal hero).</p>
 <h2 id="but">Che cosa faremo</h2>
-<p>Scriviamo un piccolo script che cura l'eroe, poi lo usiamo come qualsiasi altro nodo: il nodo <strong>Soigner</strong> (curare), con un campo e due uscite. Una volta scritto, chiunque può metterlo nel gioco senza mai vedere lo script.</p>
-<p class="tip">💡 Prima di iniziare: crea una variabile del gioco chiamata <code>sante</code> (salute), che all'inizio vale 50 (pagina Nodi, pulsante Variabili, poi + Variabile). Lo script la usa.</p>
+<p>Scriviamo un piccolo script che cura l'eroe, poi lo usiamo come qualsiasi altro nodo: il nodo <strong>Heal hero</strong> (curare), con un campo e due uscite. Una volta scritto, chiunque può metterlo nel gioco senza mai vedere lo script.</p>
+<p class="tip">💡 Prima di iniziare: crea una variabile del gioco chiamata <code>health</code> (salute), che all'inizio vale 50 (pagina Nodi, pulsante Variabili, poi + Variabile). Lo script la usa.</p>
 <h2 id="ouvrir">1. Aprire la cartella degli script</h2>
 <div class="method"><ol><li>Tocca Strumenti, poi Script....</li></ol></div>
 <figure class="capture"><img src="../img/menus/it/outils.png" alt="Il menu Strumenti aperto su Script..." loading="lazy"><figcaption>Il menu Strumenti aperto su Script...</figcaption></figure>
@@ -143,41 +143,42 @@ main [id] { scroll-margin-top: 5rem; }
 <h2 id="ecrire">2. Scrivere lo script</h2>
 <div class="method"><ol><li>Tocca <strong>Crea</strong>, scrivi il nome dello script e conferma: appare nell'elenco. (Prima della versione di prova 219 si chiama semplicemente «Script».)</li><li>Tocca <strong>Modifica</strong>: si apre la finestra di scrittura, con la tastiera.</li><li>Cancella tutto, poi scrivi (o incolla) lo script qui sotto.</li><li>Tocca <strong>Salva</strong>.</li></ol></div>
 <p class="tip">💡 Nella finestra di scrittura, i tasti ↶ e ↷ annullano e ripristinano ciò che hai appena scritto, e ↻ ruota lo schermo per scrivere in verticale (dalla versione di prova 219).</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
 <p>Le prime tre righe sono l'<strong>intestazione</strong>. È lei che trasforma lo script in un nodo:</p>
-<div class="method"><ul><li><code>-- node: Soigner</code>: il nome del nodo nel menu «+».</li><li><code>-- input: quantite = 10</code>: un <strong>campo</strong> sulla scheda, che all'inizio vale 10. Nello script è la variabile <code>quantite</code> (quantità).</li><li><code>-- outputs: soigne, deja_plein</code>: due <strong>uscite</strong> con un nome (curato, già al massimo). Lo script sceglie quale parte con <code>return "soigne"</code> o <code>return "deja_plein"</code>.</li></ul></div>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: il nome del nodo nel menu «+».</li><li><code>-- input: amount = 10</code>: un <strong>campo</strong> sulla scheda, che all'inizio vale 10. Nello script è la variabile <code>amount</code> (quantità).</li><li><code>-- outputs: healed, already_full</code>: due <strong>uscite</strong> con un nome (curato, già al massimo). Lo script sceglie quale parte con <code>return "healed"</code> o <code>return "already_full"</code>.</li></ul></div>
+<p class="tip">💡 I nomi li scegli tu, in qualsiasi lingua: solo i comandi (<code>return</code>, <code>wait</code>, <code>show</code>…) restano come sono. Usa lo stesso nome dappertutto; il più semplice è senza spazi né accenti.</p>
 <h2 id="verifier">3. Controllare</h2>
-<p>Tocca lo script nell'elenco. La riga in basso dice che cosa ha capito YopD: «Nodo «Soigner» · 1 campo/i · 2 uscita/e · menu «+» dei nodi». Se c'è un errore, dice quale e in quale riga.</p>
+<p>Tocca lo script nell'elenco. La riga in basso dice che cosa ha capito YopD: «Nodo «Heal hero» · 1 campo/i · 2 uscita/e · menu «+» dei nodi». Se c'è un errore, dice quale e in quale riga.</p>
 <figure class="capture"><img src="../img/noeud_script_3.jpg" alt="Lo script è riconosciuto come nodo: 1 campo, 2 uscite" loading="lazy"><figcaption>Lo script è riconosciuto come nodo: 1 campo, 2 uscite</figcaption></figure>
 <p class="tip">💡 Il nome del nodo viene dalla riga <code>-- node:</code>, non dal nome del file. Puoi comunque dare al file un nome chiaro con Rinomina.</p>
 <h2 id="trouver">4. Trovare il nodo</h2>
-<div class="method"><ol><li>Apri la pagina <strong>Nodi</strong> e tocca il pulsante <strong>+</strong>.</li><li>In Cerca:, scrivi «soi». Il tuo nodo si trova anche nella famiglia Gioco e scene.</li></ol></div>
-<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="La ricerca «soi»: due nodi «Soigner»" loading="lazy"><figcaption>La ricerca «soi»: due nodi «Soigner»</figcaption></figure>
-<p class="tip attention">⚠️ Nella schermata ci sono <strong>due</strong> nodi «Soigner»! Quello <strong>verde</strong> è il tuo script. Quello <strong>blu</strong> è un nodo già presente in YopD (campi Punti e Massimo); in italiano si chiama «Cura». Scegli quello verde. Per evitare confusione, dai ai tuoi nodi un nome che non esiste già in YopD.</p>
-<p>Sulla scheda del nodo: il primo menu sceglie l'oggetto (nello script si chiama <code>self</code>), poi c'è il campo <strong>quantite</strong>. A destra, tre uscite: <strong>soigne</strong>, <strong>deja_plein</strong> e <strong>poi</strong>.</p>
-<figure class="capture"><img src="../img/noeud_script_5.jpg" alt="La tua scheda «Soigner»: il campo quantite e le uscite soigne, deja_plein, poi" loading="lazy"><figcaption>La tua scheda «Soigner»: il campo quantite e le uscite soigne, deja_plein, poi</figcaption></figure>
+<div class="method"><ol><li>Apri la pagina <strong>Nodi</strong> e tocca il pulsante <strong>+</strong>.</li><li>In Cerca:, scrivi «heal». Il tuo nodo si trova anche nella famiglia Gioco e scene.</li></ol></div>
+<figure class="capture"><img src="../img/noeud_script_4.jpg" alt="La ricerca in YopD in francese («soi»): il tuo nodo è quello verde" loading="lazy"><figcaption>La ricerca in YopD in francese («soi»): il tuo nodo è quello verde</figcaption></figure>
+<p class="tip attention">⚠️ Nell'elenco, il nodo <strong>verde</strong> è il tuo script. Nella schermata in francese, quello <strong>blu</strong> ha lo stesso nome: è un nodo già presente in YopD. Per evitare confusione, dai ai tuoi nodi un nome che non esiste già in YopD.</p>
+<p>Sulla scheda del nodo: il primo menu sceglie l'oggetto (nello script si chiama <code>self</code>), poi c'è il campo <strong>amount</strong>. A destra, tre uscite: <strong>healed</strong>, <strong>already_full</strong> e <strong>poi</strong>.</p>
+<figure class="capture"><img src="../img/noeud_script/it/carte.png" alt="La tua scheda «Heal hero»: il campo amount e le uscite healed, already_full, poi" loading="lazy"><figcaption>La tua scheda «Heal hero»: il campo amount e le uscite healed, already_full, poi</figcaption></figure>
 <h2 id="relier">5. Collegarlo ad altri nodi</h2>
-<div class="method"><ol><li>Metti il nodo <strong>All'avvio</strong> e collegalo a <strong>Soigner</strong>.</li><li>Collega l'uscita <strong>soigne</strong> a un nodo <strong>Mostra testo</strong> che scrive: «Curato! Salute: {sante}».</li><li>Collega l'uscita <strong>deja_plein</strong> a un altro <strong>Mostra testo</strong> che scrive: «Già in piena forma».</li><li>Tocca <strong>▶  Gioca</strong>: la salute passa da 50 a 60, e il messaggio lo dice.</li></ol></div>
-<p class="tip">💡 Cambia il campo <strong>quantite</strong> sulla scheda (per esempio 60): la salute sale al massimo a 100, e la volta dopo parte l'uscita <strong>deja_plein</strong>.</p>
+<div class="method"><ol><li>Metti il nodo <strong>All'avvio</strong> e collegalo a <strong>Heal hero</strong>.</li><li>Collega l'uscita <strong>healed</strong> a un nodo <strong>Mostra testo</strong> che scrive: «Curato! Salute: {health}».</li><li>Collega l'uscita <strong>already_full</strong> a un altro <strong>Mostra testo</strong> che scrive: «Già in piena forma».</li><li>Tocca <strong>▶  Gioca</strong>: la salute passa da 50 a 60, e il messaggio lo dice.</li></ol></div>
+<p class="tip">💡 Cambia il campo <strong>amount</strong> sulla scheda (per esempio 60): la salute sale al massimo a 100, e la volta dopo parte l'uscita <strong>already_full</strong>.</p>
 <h2 id="cases">6. Campi con un menu</h2>
 <p class="tip">💡 Dalla versione di prova 219.</p>
 <p>Un campo non è per forza un numero da scrivere. Quello che metti dopo il segno <code>=</code> decide che cosa mostra la scheda:</p>
-<div class="method"><ul><li><code>-- input: cible = object</code>: un <strong>menu degli oggetti</strong> della scena. Lo script riceve l'oggetto stesso: <code>cible.x</code>, <code>cible:hide()</code>… (o <code>nil</code> se non è stato scelto nulla).</li><li><code>-- input: actif = yes</code> (o <code>no</code>): un menu <strong>Sì / No</strong>. Lo script riceve <code>true</code> o <code>false</code>.</li><li><code>-- input: mode = lent | vite</code>: un <strong>elenco di scelte</strong>. Lo script riceve il testo scelto.</li><li><code>-- input: compteur = variable</code>: il <strong>menu delle variabili</strong>. Lo script riceve il nome della variabile: <code>get(compteur)</code>, <code>set(compteur, 5)</code>.</li></ul></div>
-<pre><code>-- node: Viser
--- input: cible = object
--- input: mode = lent | vite
-if cible == nil then return end
-local pas = 1
-if mode == "vite" then pas = 3 end
-if cible.x &gt; self.x then self.x = self.x + pas else self.x = self.x - pas end</code></pre>
+<div class="method"><ul><li><code>-- input: target = object</code>: un <strong>menu degli oggetti</strong> della scena. Lo script riceve l'oggetto stesso: <code>target.x</code>, <code>target.visible = false</code>… (o <code>nil</code> se non è stato scelto nulla).</li><li><code>-- input: active = yes</code> (o <code>no</code>): un menu <strong>Sì / No</strong>. Lo script riceve <code>true</code> o <code>false</code>.</li><li><code>-- input: mode = slow | fast</code>: un <strong>elenco di scelte</strong>. Lo script riceve il testo scelto.</li><li><code>-- input: counter = variable</code>: il <strong>menu delle variabili</strong>. Lo script riceve il nome della variabile: <code>get(counter)</code>, <code>set(counter, 5)</code>.</li></ul></div>
+<pre><code>-- node: Aim
+-- input: target = object
+-- input: mode = slow | fast
+if target == nil then return end
+local step = 1
+if mode == "fast" then step = 3 end
+if target.x &gt; self.x then self.x = self.x + step else self.x = self.x - step end</code></pre>
 <p class="tip">💡 Un nodo verde collegato al campo ha sempre la precedenza sul menu.</p>
 <h2 id="regles">Regole da ricordare</h2>
-<div class="method"><ul><li><strong>4 campi al massimo</strong> (quattro righe <code>-- input:</code>; 2 prima della versione di prova 220). Un campo accetta un numero o una formula; i primi due accettano anche un nodo verde.</li><li><strong>2 uscite al massimo</strong>, più «poi».</li><li>Senza la riga <code>-- outputs:</code>, il nodo ha una sola uscita, come un'azione normale.</li><li>Se lo script non restituisce nulla (nessun <code>return</code>), parte solo «poi».</li><li>Se in seguito cambi l'intestazione, le schede già messe si aggiornano da sole (dalla versione di prova 219; prima bisogna eliminare la scheda e rimetterla).</li><li>Se lo script usa una variabile che non esiste (qui <code>sante</code>), un avviso sullo schermo dice quale riga dà problemi, e il gioco continua.</li></ul></div>
+<div class="method"><ul><li><strong>4 campi al massimo</strong> (quattro righe <code>-- input:</code>; 2 prima della versione di prova 220). Un campo accetta un numero o una formula; i primi due accettano anche un nodo verde.</li><li><strong>2 uscite al massimo</strong>, più «poi».</li><li>Senza la riga <code>-- outputs:</code>, il nodo ha una sola uscita, come un'azione normale.</li><li>Se lo script non restituisce nulla (nessun <code>return</code>), parte solo «poi».</li><li>Se in seguito cambi l'intestazione, le schede già messe si aggiornano da sole (dalla versione di prova 219; prima bisogna eliminare la scheda e rimetterla).</li><li>Se lo script usa una variabile che non esiste (qui <code>health</code>), un avviso sullo schermo dice quale riga dà problemi, e il gioco continua.</li></ul></div>
 <h2 id="plus">Per andare oltre</h2>
 <p>Uno script può anche <strong>dare un valore</strong>, senza l'intestazione di un nodo: metti il nodo verde <strong>Valore di uno script</strong> e scegli lo script; il suo valore è quello che lo script restituisce con <code>return</code>.</p>
 <pre><code>-- input: n = 4

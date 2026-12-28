@@ -138,7 +138,7 @@ main [id] { scroll-margin-top: 5rem; }
 <p class="tip">💡 Hepsini ezberlemenize gerek yok: YopD'de Araçlar → Yardım → Betikler (yardım)... bütün komutları kısa birer açıklamayla listeler.</p>
 <h2 id="creer">1. İlk betiğinizi oluşturun</h2>
 <div class="method"><ol><li>Araçlar → Betikler... yolunu izleyin: Assets penceresi <strong>Betikler</strong> klasöründe açılır.</li><li><strong>Oluştur</strong> düğmesine dokunun: listede örnek bir betik belirir.</li><li><strong>Düzenle</strong> düğmesine dokunun: yazma penceresi klavyeyle birlikte açılır. Klavyenin üstündeki sırada işe yarayan işaretler vardır: ( ) " = + − …</li><li>Örneği silip aşağıdaki satırı yazın, sonra <strong>Kaydet</strong> düğmesine dokunun.</li></ol></div>
-<pre><code>message("Bonjour !")</code></pre>
+<pre><code>message("Hello!")</code></pre>
 <p>Listede bir betiğe dokunduğunuzda YopD onu yeniden okur: ya doğru yazıldığını söyler ya da hatayı ve satır numarasını gösterir.</p>
 <h2 id="debout">Telefonda dik yazmak</h2>
 <p>Yazma penceresinin üstünde 3 tuş vardır: <strong>↶</strong> son yazdığınızı geri alır, <strong>↷</strong> yineler, <strong>↻</strong> ise <strong>dik</strong> yazabilmeniz için ekranı döndürür (219 numaralı deneme sürümünden itibaren). Dik ekran daha uzundur: daha çok satır görürsünüz ve klavye daha az yer kaplar; telefonda bu çok daha rahattır. Pencereyi kapatınca ekran kendiliğinden yeniden yatay olur.</p>
@@ -147,7 +147,7 @@ main [id] { scroll-margin-top: 5rem; }
 <figure class="capture" style="max-width:360px"><img src="../img/scripts_ecrire_debout.jpg" alt="↻ tuşundan sonra aynı betik: ekran dik" loading="lazy"><figcaption>↻ tuşundan sonra aynı betik: ekran dik</figcaption></figure>
 <p class="tip">💡 <strong>Kapat</strong> düğmesi çalışmanızı yanlışlıkla asla kaybettirmez: metin değiştiyse YopD kapatmadan önce “Kaydetmeden kapatılsın mı?” diye sorar.</p>
 <h2 id="lancer">2. Bir düğümden çalıştırın</h2>
-<div class="method"><ol><li><strong>Düğümler</strong> sayfasını açın.</li><li><strong>Başlangıçta</strong> düğümünü, sonra <strong>Betik çalıştır</strong> düğümünü (Oyun ve sahneler grubu) yerleştirin ve ikisini bağlayın.</li><li>Kartta <strong>ilk menü</strong> bir nesne, <strong>ikincisi</strong> ise betiği seçer.</li><li>Oyunu başlatın: “Bonjour !” (Merhaba!) şeridi görünür.</li></ol></div>
+<div class="method"><ol><li><strong>Düğümler</strong> sayfasını açın.</li><li><strong>Başlangıçta</strong> düğümünü, sonra <strong>Betik çalıştır</strong> düğümünü (Oyun ve sahneler grubu) yerleştirin ve ikisini bağlayın.</li><li>Kartta <strong>ilk menü</strong> bir nesne, <strong>ikincisi</strong> ise betiği seçer.</li><li>Oyunu başlatın: “Hello!” (Merhaba!) şeridi görünür.</li></ol></div>
 <p class="tip">💡 İlk menüde seçilen nesnenin betikteki adı <strong><code>self</code></strong> olur. Bu, “betiğin üzerinde çalıştığı nesne” demektir.</p>
 <h2 id="variables">3. Değişkenler</h2>
 <p>Bir oyun ya da sahne değişkeni, düğümlerde olduğu gibi <strong>adıyla</strong> yazılır. Betik onu değiştirirse “Puan: {score}” gibi metinler ve düğümler bunu hemen görür. <code>local</code> sözcüğü yalnızca betikte var olan bir değişken oluşturur.</p>
@@ -157,15 +157,15 @@ local bonus = 5
 score = score + bonus</code></pre>
 <p>Adda boşluk ya da ş, ğ, ı gibi özel bir harf varsa <code>get("my name")</code> ve <code>set("my name", 5)</code> kullanın.</p>
 <h2 id="objets">4. Nesneler</h2>
-<p><code>self</code>, düğümdeki nesnedir. <code>object("Porte")</code> bir nesneyi adıyla bulur, <code>objects("ennemi")</code> ise bu etiketi taşıyan bütün nesneleri verir. Noktadan sonra istediğinizi okur ya da değiştirirsiniz: konum, açı, boyut, görünürlük, metin…</p>
+<p><code>self</code>, düğümdeki nesnedir. <code>object("Door")</code> bir nesneyi adıyla bulur, <code>objects("enemy")</code> ise bu etiketi taşıyan bütün nesneleri verir. Noktadan sonra istediğinizi okur ya da değiştirirsiniz: konum, açı, boyut, görünürlük, metin…</p>
 <pre><code>self.x = self.x + 1
 self.angle = 45
 self.size = 2
 
-local porte = object("Porte")
-porte.visible = false
+local door = object("Door")
+door.visible = false
 
-for i, e in ipairs(objects("ennemi")) do
+for i, e in ipairs(objects("enemy")) do
     e:destroy()
 end</code></pre>
 <p>Konumlar ve boyutlar, düğümlerde olduğu gibi <strong>metre</strong> cinsindendir (resimdeki 100 piksel = 1 metre).</p>
@@ -216,13 +216,14 @@ self:jump(2)
 self:push(90, 5)</code></pre>
 <h2 id="noeud">9. Betik düğüme dönüşüyor</h2>
 <p>Bir betik <strong>başlıkla</strong> başlıyorsa, düğümlerin “+” menüsünde turkuaz renkte kendiliğinden görünür. Yeni başlayan biri onu metni hiç görmeden, herhangi bir düğüm gibi yerleştirebilir.</p>
-<pre><code>-- node: Soigner
--- input: quantite = 10
--- outputs: soigne, deja_plein
-if sante &gt;= 100 then return "deja_plein" end
-sante = math.min(100, sante + quantite)
-return "soigne"</code></pre>
-<div class="method"><ul><li><code>-- node: Soigner</code>: düğümün adı (Soigner = iyileştir).</li><li><code>-- input: quantite = 10</code>: kartta, başlangıç değeriyle bir <strong>kutu</strong>. Betikte bu adı taşıyan bir değişkendir. En çok dört kutu olur (220 numaralı deneme sürümünden önce iki).</li><li><code>-- outputs: soigne, deja_plein</code>: adı olan iki <strong>çıkış</strong>. Betik <code>return "soigne"</code> ile seçer. “sonra” dışında en çok iki çıkış olur.</li></ul></div>
+<pre><code>-- node: Heal hero
+-- input: amount = 10
+-- outputs: healed, already_full
+if health &gt;= 100 then return "already_full" end
+health = math.min(100, health + amount)
+return "healed"</code></pre>
+<div class="method"><ul><li><code>-- node: Heal hero</code>: düğümün adı (Heal hero = iyileştir).</li><li><code>-- input: amount = 10</code>: kartta, başlangıç değeriyle bir <strong>kutu</strong>. Betikte bu adı taşıyan bir değişkendir. En çok dört kutu olur (220 numaralı deneme sürümünden önce iki).</li><li><code>-- outputs: healed, already_full</code>: adı olan iki <strong>çıkış</strong>. Betik <code>return "healed"</code> ile seçer. “sonra” dışında en çok iki çıkış olur.</li></ul></div>
+<p class="tip">💡 Adları siz seçersiniz, hangi dilde isterseniz: yalnızca komutlar (<code>return</code>, <code>wait</code>, <code>show</code>…) olduğu gibi kalır. Aynı adı her yerde aynı yazın; en kolayı boşluksuz ve ç, ş, ğ gibi harfler olmadan yazmaktır.</p>
 <p>Betik, yeşil bir düğüme <strong>değer de verebilir</strong>. Yeşil <strong>Betik değeri</strong> düğümünü yerleştirin ve betiği seçin: değeri, betiğin <code>return</code> ile döndürdüğü şeydir.</p>
 <pre><code>-- input: n = 4
 return n * 2</code></pre>
@@ -231,7 +232,7 @@ return n * 2</code></pre>
 
 function update(dt)
     force = joystick_x * 10
-    puissance = force
+    power = force
 end</code></pre>
 <h2 id="erreurs">10. Çalışmadığında</h2>
 <div class="method"><ul><li>Bir yazım hatası oyunu asla bozmaz: bir şerit <strong>hangi betikte</strong>, <strong>hangi satırda</strong> ve neden hata olduğunu söyler, sonra oyun devam eder.</li><li>Hiç bitmeyen bir betiği YopD kendisi durdurur.</li><li><code>print(n)</code> oyun sırasında Değişkenler penceresinin günlüğüne bir değer yazar: neler olduğunu anlamak için kullanışlıdır.</li><li>Bir betik dosyalara ya da telefona dokunamaz: yalnızca oyunu yönetir.</li></ul></div>
@@ -252,33 +253,33 @@ end</code></pre>
 <tr><td><code>stop()</code></td><td>Bu betiği durdur</td></tr>
 <tr><td><code>math.random(1, 6)</code></td><td>1 ile 6 arasında rastgele bir sayı</td></tr>
 <tr><td><code>time()</code></td><td>Oyunun başından beri geçen saniye</td></tr>
-<tr><td><code>calc("len(nom)")</code></td><td>Bir YopD formülü</td></tr>
+<tr><td><code>calc("len(player_name)")</code></td><td>Bir YopD formülü</td></tr>
 <tr><td><code>joystick_x  joystick_y</code></td><td>Joystick, −1 ile 1 arası</td></tr>
 <tr><td><code>touch_x  touch_y  touching</code></td><td>Parmak nerede; ekrana değiyor mu?</td></tr>
 <tr><td><code>touched_object  object_at(2, 3)</code></td><td>Parmağın altındaki nesne; bu yerdeki nesne (deneme 219)</td></tr>
 <tr><td><code>tilt_x  tilt_y</code></td><td>Cihazın eğimi</td></tr>
 <tr><td><code>button("jump")  "left"  "right"  "action"</code></td><td>Bu oyun düğmesi basılı mı?</td></tr>
 <tr class="titre"><td colspan="2">Oyun</td></tr>
-<tr><td><code>message("Bravo", 2)</code></td><td>2 saniyelik bir şerit</td></tr>
-<tr><td><code>show("Gagné !")  show()</code></td><td>Büyük bir metin; onu sil</td></tr>
+<tr><td><code>message("Well done", 2)</code></td><td>2 saniyelik bir şerit</td></tr>
+<tr><td><code>show("You win!")  show()</code></td><td>Büyük bir metin; onu sil</td></tr>
 <tr><td><code>print(n)</code></td><td>Günlüğe yaz</td></tr>
-<tr><td><code>sound("saut")  sound(1)</code></td><td>Ses çal (adı ya da 1 ile 4 arası)</td></tr>
-<tr><td><code>music("nom")  music()</code></td><td>Müzik çal; durdur</td></tr>
-<tr><td><code>scene("Niveau 2")</code></td><td>Bir sahneye git</td></tr>
-<tr><td><code>call("porte")</code></td><td>“Çağrılınca” olayını tetikle</td></tr>
-<tr><td><code>run("Mon nœud")</code></td><td>“Düğümlerim”den birini çalıştır</td></tr>
+<tr><td><code>sound("jump")  sound(1)</code></td><td>Ses çal (adı ya da 1 ile 4 arası)</td></tr>
+<tr><td><code>music("name")  music()</code></td><td>Müzik çal; durdur</td></tr>
+<tr><td><code>scene("Level 2")</code></td><td>Bir sahneye git</td></tr>
+<tr><td><code>call("door")</code></td><td>“Çağrılınca” olayını tetikle</td></tr>
+<tr><td><code>run("My node")</code></td><td>“Düğümlerim”den birini çalıştır</td></tr>
 <tr class="titre"><td colspan="2">Nesneler</td></tr>
 <tr><td><code>self</code></td><td>Düğümde seçilen nesne</td></tr>
 <tr><td><code>other</code></td><td>Temastan sonra, öteki nesne</td></tr>
-<tr><td><code>object("Lutin")</code></td><td>Adıyla bir nesne</td></tr>
-<tr><td><code>objects("ennemi")  objects()</code></td><td>Bu etiketteki bütün nesneler; bütün nesneler</td></tr>
+<tr><td><code>object("Elf")</code></td><td>Adıyla bir nesne</td></tr>
+<tr><td><code>objects("enemy")  objects()</code></td><td>Bu etiketteki bütün nesneler; bütün nesneler</td></tr>
 <tr><td><code>create(self)</code></td><td>Nesnenin bir kopyası</td></tr>
 <tr><td><code>self.x  self.y  self.z</code></td><td>Konumu</td></tr>
 <tr><td><code>self.width  self.height</code></td><td>Genişliği, yüksekliği</td></tr>
 <tr><td><code>self.size  self.angle</code></td><td>Ölçeği (1 = normal), açısı</td></tr>
 <tr><td><code>self.opacity  self.visible</code></td><td>Opaklığı (0 ile 100 arası); görünür mü, değil mi</td></tr>
 <tr><td><code>self.text  self.tag  self.name</code></td><td>Metni, etiketi, adı</td></tr>
-<tr><td><code>self.life  self.vie</code></td><td>Canı; nesnenin bir değişkeni</td></tr>
+<tr><td><code>self.life  self.energy</code></td><td>Canı; nesnenin bir değişkeni</td></tr>
 <tr><td><code>self.speedx  self.speedy</code></td><td>Hızı</td></tr>
 <tr><td><code>self:touches(other)</code></td><td>Bu iki nesne birbirine değiyor mu?</td></tr>
 <tr><td><code>self.touched</code></td><td>Parmak üzerinde mi? (deneme 219)</td></tr>
