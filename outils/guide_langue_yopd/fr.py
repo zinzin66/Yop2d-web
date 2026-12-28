@@ -42,7 +42,7 @@ BLOCS = [
   "Sur la ligne **{N:Langue}**, touche le bouton qui porte le nom de la langue actuelle (par exemple « Français › »).",
   "Touche la nouvelle langue : YopD change tout de suite, sans redémarrer.",
  ]),
- ('img', 'langue_1.jpg', "La fenêtre {N:Réglages} : la ligne {N:Langue} est tout en haut"),
+ ('img', 'reglages/{langue}.png', "La fenêtre {N:Réglages} : la ligne {N:Langue} est tout en haut"),
  ('p', "Quand un projet est ouvert, on y arrive aussi par le menu **{N:Outils}** : touche la ligne qui commence par « Langue de l'éditeur »."),
  ('tip', "Tu as choisi une langue que tu ne sais pas lire ? Cherche la roue dentée ⚙ en haut à droite de la page d'accueil, puis touche le **premier bouton** de la petite fenêtre : la liste des langues revient."),
 
@@ -56,7 +56,7 @@ BLOCS = [
 
  ('h2', "Dans la même fenêtre", 'reglages'),
  ('ul', [
-  "**{N:Taille}** : {N:Normale}, {N:Grande} ou {N:Très grande}, pour agrandir les boutons et les textes de YopD.",
+  "**{N:Taille}** : **{N:Petite}**, **{N:Normale}**, **{N:Grande}** ou **{N:Très grande}**, pour régler la grosseur des textes et des boutons de YopD. **{N:Petite}** laisse le plus de place à ton jeu : elle est pensée pour le PC.",
   "**{N:Statistiques anonymes}** : à décocher si tu ne veux pas les envoyer.",
   "**{N:Guides}** : ouvre les pages d'aide de YopD (elles existent dans les 13 langues).",
  ]),

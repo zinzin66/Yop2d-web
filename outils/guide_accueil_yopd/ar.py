@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "المس الترس ⚙ في أعلى اليمين."),
- ('img', 'accueil_5.jpg', "نافذة {N:Réglages}"),
+ ('img', 'reglages/{langue}.png', "نافذة {N:Réglages}"),
  ('ul', [
   "**{N:Langue}**: 13 لغة للاختيار. انظر [اختيار اللغة](guide:langue).",
-  "**{N:Taille}**: **{N:Normale}** أو **{N:Grande}** أو **{N:Très grande}**، لتكبير نصوص YopD وأزراره. ألعابك لا تتغير.",
+  "**{N:Taille}**: **{N:Petite}** أو **{N:Normale}** أو **{N:Grande}** أو **{N:Très grande}**، لضبط حجم نصوص YopD وأزراره. **{N:Petite}** يترك أكبر مساحة للعبتك، وهو مخصص للحاسوب. ألعابك لا تتغير.",
   "**{N:Statistiques anonymes}**: أزل العلامة إن لم ترد إرسالها.",
   "**{N:Guides}** و**Discord**: لقراءة الأدلة أو طرح سؤال.",
  ]),

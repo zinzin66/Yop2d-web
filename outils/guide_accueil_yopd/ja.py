@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "右上の歯車 ⚙ をタッチします。"),
- ('img', 'accueil_5.jpg', "{N:Réglages} ウィンドウ"),
+ ('img', 'reglages/{langue}.png', "{N:Réglages} ウィンドウ"),
  ('ul', [
   "**{N:Langue}**：13 の言語から選べます。[言語を選ぶ](guide:langue) を見てください。",
-  "**{N:Taille}**：**{N:Normale}**、**{N:Grande}**、**{N:Très grande}** から選び、YopD の文字とボタンを大きくします。ゲームは変わりません。",
+  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**、**{N:Très grande}** から選び、YopD の文字とボタンの大きさを決めます。**{N:Petite}** はゲームの場所がいちばん広く、パソコン向けです。ゲームは変わりません。",
   "**{N:Statistiques anonymes}**：送りたくないときはチェックを外します。",
   "**{N:Guides}** と **Discord**：ヘルプを読んだり、質問したりできます。",
  ]),

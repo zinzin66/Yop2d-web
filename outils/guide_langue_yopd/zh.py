@@ -41,7 +41,7 @@ BLOCS = [
   "在**{N:Langue}**这一行，点按写着当前语言名称的按钮（例如“中文 ›”）。",
   "点按新的语言：YopD 会立刻切换，不用重新启动。",
  ]),
- ('img', 'langue_1.jpg', "{N:Réglages}窗口：{N:Langue}在最上面一行（截图为法语界面）"),
+ ('img', 'reglages/{langue}.png', "{N:Réglages}窗口：{N:Langue}在最上面一行（截图为法语界面）"),
  ('p', "打开项目后，也可以从**{N:Outils}**菜单进入：点按以“编辑器语言”开头的那一行。"),
  ('tip', "不小心选了看不懂的语言？在首页右上角找到齿轮 ⚙，然后点按小窗口里的**第一个按钮**：语言列表就会再次出现。"),
 
@@ -55,7 +55,7 @@ BLOCS = [
 
  ('h2', "同一个窗口里还有", 'reglages'),
  ('ul', [
-  "**{N:Taille}**：{N:Normale}、{N:Grande}或{N:Très grande}，用来放大 YopD 的按钮和文字。",
+  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，用来调整 YopD 文字和按钮的大小。**{N:Petite}**给游戏留出的空间最多，适合电脑使用。",
   "**{N:Statistiques anonymes}**：如果不想发送，取消勾选即可。",
   "**{N:Guides}**：打开 YopD 的帮助页面（共有 13 种语言）。",
  ]),

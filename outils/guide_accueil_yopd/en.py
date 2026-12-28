@@ -55,10 +55,10 @@ BLOCS = [
 
  ('h2', "{N:Réglages} ⚙", 'reglages'),
  ('p', "Tap the gear ⚙, at the top right."),
- ('img', 'accueil_5.jpg', "The {N:Réglages} window"),
+ ('img', 'reglages/{langue}.png', "The {N:Réglages} window"),
  ('ul', [
   "**{N:Langue}**: 13 languages to choose from. See [Choose the language](guide:langue).",
-  "**{N:Taille}**: **{N:Normale}**, **{N:Grande}** or **{N:Très grande}**, to make the texts and buttons of YopD bigger. Your games do not change.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}** or **{N:Très grande}**, to set how big the texts and buttons of YopD are. **{N:Petite}** leaves the most room for your game: it is made for PC. Your games do not change.",
   "**{N:Statistiques anonymes}**: untick the box if you do not want to send any.",
   "**{N:Guides}** and **Discord**: read the help pages, or ask a question.",
  ]),

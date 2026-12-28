@@ -41,7 +41,7 @@ BLOCS = [
   "Tippe in der Zeile **{N:Langue}** auf den Button mit dem Namen der aktuellen Sprache (zum Beispiel „Deutsch ›“).",
   "Tippe auf die neue Sprache: YopD wechselt sofort, ohne Neustart.",
  ]),
- ('img', 'langue_1.jpg', "Das Fenster {N:Réglages}: Die Zeile {N:Langue} steht ganz oben"),
+ ('img', 'reglages/{langue}.png', "Das Fenster {N:Réglages}: Die Zeile {N:Langue} steht ganz oben"),
  ('p', "Wenn ein Projekt offen ist, geht es auch über das Menü **{N:Outils}**: Tippe auf die Zeile, die mit „Sprache des Editors“ beginnt."),
  ('tip', "Hast du eine Sprache gewählt, die du nicht lesen kannst? Suche oben rechts auf der Startseite das Zahnrad ⚙ und tippe dann auf den **ersten Button** des kleinen Fensters: Die Liste der Sprachen ist wieder da."),
 
@@ -55,7 +55,7 @@ BLOCS = [
 
  ('h2', "Im selben Fenster", 'reglages'),
  ('ul', [
-  "**{N:Taille}**: {N:Normale}, {N:Grande} oder {N:Très grande}, um die Buttons und Texte von YopD zu vergrößern.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}** oder **{N:Très grande}**, um einzustellen, wie groß die Texte und Knöpfe von YopD sind. **{N:Petite}** lässt deinem Spiel am meisten Platz und ist für den PC gedacht.",
   "**{N:Statistiques anonymes}**: Entferne das Häkchen, wenn du keine senden möchtest.",
   "**{N:Guides}**: öffnet die Hilfeseiten von YopD (es gibt sie in den 13 Sprachen).",
  ]),

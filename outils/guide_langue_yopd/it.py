@@ -41,7 +41,7 @@ BLOCS = [
   "Alla riga **{N:Langue}**, tocca il pulsante che mostra il nome della lingua attuale (per esempio «Italiano ›»).",
   "Tocca la nuova lingua: YopD cambia subito, senza riavviarsi.",
  ]),
- ('img', 'langue_1.jpg', "La finestra {N:Réglages}: la riga {N:Langue} è la prima in alto"),
+ ('img', 'reglages/{langue}.png', "La finestra {N:Réglages}: la riga {N:Langue} è la prima in alto"),
  ('p', "Quando un progetto è aperto, puoi arrivarci anche dal menu **{N:Outils}**: tocca la riga che inizia con «Lingua dell'editor»."),
  ('tip', "Hai scelto una lingua che non sai leggere? Cerca l'ingranaggio ⚙ in alto a destra nella pagina iniziale, poi tocca il **primo pulsante** della piccola finestra: ritrovi l'elenco delle lingue."),
 
@@ -55,7 +55,7 @@ BLOCS = [
 
  ('h2', "Nella stessa finestra", 'reglages'),
  ('ul', [
-  "**{N:Taille}**: {N:Normale}, {N:Grande} o {N:Très grande}, per ingrandire i pulsanti e i testi di YopD.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}** o **{N:Très grande}**, per regolare la grandezza dei testi e dei pulsanti di YopD. **{N:Petite}** lascia più spazio al tuo gioco: è pensata per il PC.",
   "**{N:Statistiques anonymes}**: togli la spunta se non vuoi inviarle.",
   "**{N:Guides}**: apre le pagine di aiuto di YopD (esistono nelle 13 lingue).",
  ]),

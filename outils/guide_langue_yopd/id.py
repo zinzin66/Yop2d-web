@@ -41,7 +41,7 @@ BLOCS = [
   "Di baris **{N:Langue}**, sentuh tombol yang bertuliskan nama bahasa saat ini (misalnya “Bahasa Indonesia ›”).",
   "Sentuh bahasa yang baru: YopD langsung berganti bahasa, tanpa perlu dibuka ulang.",
  ]),
- ('img', 'langue_1.jpg', "Jendela {N:Réglages}: baris {N:Langue} ada di paling atas"),
+ ('img', 'reglages/{langue}.png', "Jendela {N:Réglages}: baris {N:Langue} ada di paling atas"),
  ('p', "Saat sebuah proyek terbuka, kamu juga bisa lewat menu **{N:Outils}**: sentuh baris yang diawali dengan “Bahasa editor”."),
  ('tip', "Terlanjur memilih bahasa yang tidak bisa kamu baca? Cari roda gigi ⚙ di kanan atas halaman awal, lalu sentuh **tombol pertama** di jendela kecil itu: daftar bahasa akan muncul lagi."),
 
@@ -55,7 +55,7 @@ BLOCS = [
 
  ('h2', "Di jendela yang sama", 'reglages'),
  ('ul', [
-  "**{N:Taille}**: {N:Normale}, {N:Grande}, atau {N:Très grande}, untuk memperbesar tombol dan teks YopD.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}**, atau **{N:Très grande}**, untuk mengatur besar teks dan tombol YopD. **{N:Petite}** memberi ruang paling luas untuk game-mu: ukuran ini dibuat untuk PC.",
   "**{N:Statistiques anonymes}**: hilangkan centangnya kalau kamu tidak mau mengirimnya.",
   "**{N:Guides}**: membuka halaman bantuan YopD (tersedia dalam 13 bahasa).",
  ]),
