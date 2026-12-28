@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}**: una imagen en el botón, al lado del texto, encima o sola.",
  ]),
  ('p', "**{N:Style de départ}** lo deja todo como al principio."),
- ('att', "Algunos elementos todavía no tienen esta ventana: barra de progreso, interruptor, casilla, control deslizante, estrellas, joystick y botón de acción."),
+ ('tip', "El joystick y el botón de acción también tienen **{N:Style...}** (a partir de la versión de prueba 260): colores, imagen de la base y de la bola, texto e imagen del botón."),
+
+ ('h2', "Cambiar el joystick y los botones del jugador", 'hud'),
+ ('p', "YopD muestra solo un joystick y un botón de salto. Para poner los tuyos, haz un **HUD**: una escena que se pone encima del juego."),
+ ('img', 'interface_5.jpg', "Un joystick y dos botones con nuestros colores, encima de un juego en 3D"),
+ ('ol', [
+  "Crea una **escena 2D** (aunque tu juego sea en 3D) y llámala `HUD`.",
+  "Añade un **{N:Joystick}** y uno o varios **{N:Bouton d'action}**. Colócalos donde quieras.",
+  "Para cada botón, elige su función en **{N:Ce bouton fait}**: **{N:Saut}**, **{N:Action}**...",
+  "Toca **{N:Style...}** para cambiar los colores, las imágenes y el texto.",
+  "En la escena del juego, añade estos dos nodos:",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "El HUD se abre con el juego"),
+ ('p', "El joystick y el botón de YopD desaparecen: los tuyos los sustituyen. El nodo **{N:Bouton appuyé}**, puesto en **{N:Action}**, lanza lo que quieras. Ejemplo: [Coger y lanzar un objeto](guide:prendre)."),
+ ('tip', "Pon también en este HUD la puntuación o la barra de vida: se quedarán en la pantalla."),
 
  ('h2', "Un control deslizante o una barra", 'curseur'),
  ('p', "**{N:Départ, min, max}**: el valor al empezar el juego, el más pequeño y el más grande."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**El botón no hace nada**: necesita un nodo **{N:Au clic sur un objet}**.",
   "**El botón está tapado**: dale un **Z** más grande.",
-  "**No hay botón para el estilo**: ese elemento aún no lo tiene, o la escena es 3D.",
+  "**No hay botón para el estilo**: la escena es 3D.",
  ]),
 
  ('h2', "Para ir más lejos", 'plus'),

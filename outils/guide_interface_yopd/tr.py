@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}**: düğmenin içinde bir resim, metnin yanında, üstünde ya da tek başına.",
  ]),
  ('p', "**{N:Style de départ}** her şeyi baştaki hâline getirir."),
- ('att', "Bazı öğelerde bu pencere henüz yok: ilerleme çubuğu, anahtar, onay kutusu, kaydırıcı, yıldızlar, joystick ve eylem düğmesi."),
+ ('tip', "Joystick ve eylem düğmesinde de **{N:Style...}** var (260 numaralı deneme sürümünden itibaren): renkler, taban ve top resmi, düğmenin metni ve resmi."),
+
+ ('h2', "Oyuncunun joystick'ini ve düğmelerini değiştirmek", 'hud'),
+ ('p', "YopD kendiliğinden bir joystick ve bir zıplama düğmesi gösterir. Kendininkileri koymak için bir **HUD** yap: oyunun üstüne konan bir sahne."),
+ ('img', 'interface_5.jpg', "3D bir oyunun üstünde, bizim renklerimizle bir joystick ve iki düğme"),
+ ('ol', [
+  "Bir **2D sahne** oluştur (oyunun 3D olsa bile) ve adını `HUD` koy.",
+  "Bir **{N:Joystick}** ve bir ya da birkaç **{N:Bouton d'action}** ekle. Onları istediğin yere koy.",
+  "Her düğme için görevini **{N:Ce bouton fait}** bölümünde seç: **{N:Saut}**, **{N:Action}**...",
+  "Renkleri, resimleri ve metni değiştirmek için **{N:Style...}** düğmesine dokun.",
+  "Oyun sahnesine şu iki düğümü ekle:",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "HUD oyunla birlikte açılır"),
+ ('p', "YopD'nin joystick'i ve düğmesi kaybolur: yerlerine seninkiler gelir. **{N:Action}** olarak ayarlanan **{N:Bouton appuyé}** düğümü istediğini başlatır. Örnek: [Bir nesneyi almak ve fırlatmak](guide:prendre)."),
+ ('tip', "Skoru ya da can çubuğunu da bu HUD'a koy: ekranda kalırlar."),
 
  ('h2', "Kaydırıcı ya da çubuk", 'curseur'),
  ('p', "**{N:Départ, min, max}**: oyunun başındaki değer, en küçüğü ve en büyüğü."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**Düğme hiçbir şey yapmıyor**: bir **{N:Au clic sur un objet}** düğümü gerekir.",
   "**Düğme arkada kalıyor**: ona daha büyük bir **Z** ver.",
-  "**Stil için düğme yok**: bu öğede henüz yok ya da sahne 3D.",
+  "**Stil için düğme yok**: sahne 3D.",
  ]),
 
  ('h2', "Daha ileri gitmek için", 'plus'),

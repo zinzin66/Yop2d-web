@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}**: ein Bild im Button, neben dem Text, darüber oder allein.",
  ]),
  ('p', "**{N:Style de départ}** stellt alles wie am Anfang ein."),
- ('att', "Einige Elemente haben dieses Fenster noch nicht: Fortschrittsbalken, Schalter, Kontrollkästchen, Schieberegler, Sterne, Joystick und Aktionsknopf."),
+ ('tip', "Auch der Joystick und der Aktionsknopf haben **{N:Style...}** (ab Testversion 260): Farben, Bild für Sockel und Kugel, Text und Bild des Buttons."),
+
+ ('h2', "Den Joystick und die Buttons des Spielers ändern", 'hud'),
+ ('p', "YopD zeigt von selbst einen Joystick und einen Sprung-Button. Für deine eigenen mach ein **HUD**: eine Szene, die über dem Spiel liegt."),
+ ('img', 'interface_5.jpg', "Ein Joystick und zwei Buttons in unseren Farben, über einem 3D-Spiel"),
+ ('ol', [
+  "Erstelle eine **2D-Szene** (auch wenn dein Spiel in 3D ist) und nenne sie `HUD`.",
+  "Füge **{N:Joystick}** und ein- oder mehrmals **{N:Bouton d'action}** hinzu. Stell sie hin, wo du willst.",
+  "Wähle für jeden Button seine Aufgabe bei **{N:Ce bouton fait}**: **{N:Saut}**, **{N:Action}**...",
+  "Tippe auf **{N:Style...}**, um Farben, Bilder und Text zu ändern.",
+  "Füge in der Spielszene diese zwei Knoten hinzu:",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "Das HUD öffnet sich mit dem Spiel"),
+ ('p', "Joystick und Button von YopD verschwinden: Deine ersetzen sie. Der Knoten **{N:Bouton appuyé}**, auf **{N:Action}** gestellt, startet, was du willst. Beispiel: [Ein Objekt aufheben und werfen](guide:prendre)."),
+ ('tip', "Setz auch die Punkte oder den Lebensbalken in dieses HUD: Sie bleiben auf dem Bildschirm."),
 
  ('h2', "Ein Schieberegler oder ein Balken", 'curseur'),
  ('p', "**{N:Départ, min, max}**: der Wert am Spielanfang, der kleinste und der größte."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**Der Button macht nichts**: Er braucht einen Knoten **{N:Au clic sur un objet}**.",
   "**Der Button ist verdeckt**: Gib ihm ein größeres **Z**.",
-  "**Kein Button für den Stil**: Dieses Element hat ihn noch nicht, oder die Szene ist in 3D.",
+  "**Kein Button für den Stil**: Die Szene ist in 3D.",
  ]),
 
  ('h2', "Weiter geht's", 'plus'),

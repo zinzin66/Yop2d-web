@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}**: an image in the button, next to the text, above it or alone.",
  ]),
  ('p', "**{N:Style de départ}** puts everything back as it was at first."),
- ('att', "Some elements do not have this window yet: progress bar, switch, checkbox, slider, stars, joystick and action button."),
+ ('tip', "The joystick and the action button also have their **{N:Style...}** window (from build 260): colours, picture of the base and of the stick, text and picture of the button."),
+
+ ('h2', "Changing the joystick and the player's buttons", 'hud'),
+ ('p', "YopD shows a joystick and a jump button by itself. To use your own, make a **HUD**: a scene placed on top of the game."),
+ ('img', 'interface_5.jpg', "A joystick and two buttons in our own colours, on top of a 3D game"),
+ ('ol', [
+  "Create a **2D scene** (even if your game is in 3D) and call it `HUD`.",
+  "Add a **{N:Joystick}** and one or more **{N:Bouton d'action}**. Place them where you want.",
+  "For each button, choose its role in **{N:Ce bouton fait}**: **{N:Saut}**, **{N:Action}**...",
+  "Tap **{N:Style...}** to change the colours, the pictures and the text.",
+  "In the game scene, add these two nodes:",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "The HUD opens with the game"),
+ ('p', "YopD's joystick and button disappear: yours replace them. The **{N:Bouton appuyé}** node, set to **{N:Action}**, starts whatever you want. Example: [Pick up and throw an object](guide:prendre)."),
+ ('tip', "Put the score or the life bar in this HUD too: they will stay on the screen."),
 
  ('h2', "A slider or a bar", 'curseur'),
  ('p', "**{N:Départ, min, max}**: the value when the game starts, the smallest and the largest."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**The button does nothing**: it needs a **{N:Au clic sur un objet}** node.",
   "**The button is hidden**: give it a larger **Z**.",
-  "**No button for the style**: this element does not have it yet, or the scene is in 3D.",
+  "**No button for the style**: the scene is in 3D.",
  ]),
 
  ('h2', "To go further", 'plus'),

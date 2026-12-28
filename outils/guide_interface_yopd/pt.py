@@ -37,7 +37,21 @@ BLOCS = [
   "**{N:Image}**: uma imagem no botão, ao lado do texto, acima ou sozinha.",
  ]),
  ('p', "**{N:Style de départ}** deixa tudo como no começo."),
- ('att', "Alguns elementos ainda não têm esta janela: barra de progresso, interruptor, caixa de seleção, controle deslizante, estrelas, joystick e botão de ação."),
+ ('tip', "O joystick e o botão de ação também têm **{N:Style...}** (a partir da versão de teste 260): cores, imagem da base e da bola, texto e imagem do botão."),
+
+ ('h2', "Mudar o joystick e os botões do jogador", 'hud'),
+ ('p', "O YopD mostra sozinho um joystick e um botão de pulo. Para colocar os seus, faça um **HUD**: uma cena que fica por cima do jogo."),
+ ('img', 'interface_5.jpg', "Um joystick e dois botões com as nossas cores, por cima de um jogo em 3D"),
+ ('ol', [
+  "Crie uma **cena 2D** (mesmo que o seu jogo seja em 3D) e dê a ela o nome `HUD`.",
+  "Adicione um **{N:Joystick}** e um ou vários **{N:Bouton d'action}**. Coloque-os onde quiser.",
+  "Para cada botão, escolha a função dele em **{N:Ce bouton fait}**: **{N:Saut}**, **{N:Action}**...",
+  "Toque em **{N:Style...}** para mudar as cores, as imagens e o texto.",
+  "Na cena do jogo, adicione estes dois nós:",
+ ]),
+ ('img', 'prendre/{langue}/hud.png', "O HUD abre com o jogo"),
+ ('p', "O joystick e o botão do YopD somem: os seus os substituem. O nó **{N:Bouton appuyé}**, ajustado para **{N:Action}**, faz o que você quiser. Exemplo: [Pegar e lançar um objeto](guide:prendre)."),
+ ('tip', "Ponha também neste HUD a pontuação ou a barra de vida: elas ficam na tela."),
 
  ('h2', "Um controle deslizante ou uma barra", 'curseur'),
  ('p', "**{N:Départ, min, max}**: o valor no começo do jogo, o menor e o maior."),
@@ -59,7 +73,7 @@ BLOCS = [
  ('ul', [
   "**O botão não faz nada**: ele precisa de um nó **{N:Au clic sur un objet}**.",
   "**O botão está escondido**: dê a ele um **Z** maior.",
-  "**Nenhum botão para o estilo**: esse elemento ainda não tem, ou a cena é 3D.",
+  "**Nenhum botão para o estilo**: a cena é 3D.",
  ]),
 
  ('h2', "Para ir mais longe", 'plus'),

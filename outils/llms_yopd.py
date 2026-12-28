@@ -62,7 +62,8 @@ def _simple(texte, noms=None):
         if cible.startswith('accueil:'):
             cible = SITE + 'yopd/en/#' + cible[8:]
         if cible.startswith('guide:'):
-            cible = SITE + gy.page_guide(cible[6:], 'en')
+            guide, _, ancre = cible[6:].partition('#')
+            cible = SITE + gy.page_guide(guide, 'en') + ('#' + ancre if ancre else '')
         return '%s (%s)' % (m.group(1), cible)
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lien, texte)
 

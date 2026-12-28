@@ -6150,6 +6150,65 @@ Tip: For a trembling flame, use the **Torch** object: it does it by itself, with
 
 See also Scene settings (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/scene.html) · The basics with nodes (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bases.html)
 
+### YopD help: Pick up, hold and throw an object in YopD
+(https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prendre.html)
+
+Pick up an object, hold it in the hand and lob it in YopD, in 2D, in 3D and in first person, with pictures of the nodes.
+ℹ️ For YopD, from build 280.
+
+The hero touches a ball: he picks it up. The player taps a button: the ball flies away. The method is the same in 2D and in 3D.
+
+#### Prepare the objects
+
+The trick: we use **three balls**, and the player thinks there is only one.
+- **ball**: the one to pick up. Write `ball` in its **Tag** box.
+- **held ball**: place it where the hero should hold it, right next to him.
+- **ball to throw**: put it on the ground, far from the game. In **Behaviour**, choose **Falls (gravity)**. Do not give it a tag.
+Also create a variable (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/variables.html) called `holding`, starting at `0`. `0` = the hand is empty, `1` = the hero holds the ball.
+When the game starts, the held ball attaches to the hero and hides:
+
+#### Pick up
+
+The hero touches the ball: it disappears, and the one in his hand appears.
+In **Destroy**, choose **The object involved**: it is the ball he touched. So you can place several balls with the same tag.
+
+#### Throw in 2D
+
+- **Button pressed**: YopD adds the **Action** button to the screen by itself. To change it, read Buttons and interface (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/interface.html#hud).
+- **Shoot**: the higher the speed, the further the ball goes.
+- **Push (angle, force)**: `90` = upwards. The stronger the push, the higher the ball rises. For a straight throw, remove this node.
+- **Wait** then **Give a tag**: after half a second, the ball can be picked up again.
+
+#### Throw in 3D
+
+It is the same chain, with two different nodes:
+- **Spawn**: the copy starts from the held ball.
+- **Set speed (3D)**: **To front** = the distance, **Upwards** = the lob. For a straight throw, set upwards to `0` or `1`.
+Warning: In 3D, give the held ball the same **Rotation (degrees)** as the hero. Otherwise, the ball goes sideways or backwards.
+
+#### See the object in first person
+
+In Scene settings, Camera tab (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/camera-3d.html#vues), follow your hero and choose the **Through its eyes** view.
+Then adjust the held ball. It keeps this look during the whole game:
+- **Position**: place it in front of the hero, a little to the side. For the height, drag the green arrow.
+- **Rotation (degrees)**: turn it. To tilt it, read Move, turn, tilt (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/bandeau.html).
+- **Size (%)** for a model, or the three sizes for a shape.
+Tip: Play the game to check, then correct. With a character, you often have to place the object quite far in front of him, about 3 metres: closer than that, the camera does not see it.
+Does your object need a different angle from the hero, like a sword? Add a small cube, turned like the hero. Attach it and hide it when the game starts, too. Then choose this cube in **Spawn**, instead of the held ball.
+
+#### Hide the hero's body
+
+With the **Through its eyes** view, you normally do not see the body. If it still gets in the way, make it transparent:
+To remove his shadow too, untick **Casts a shadow** in his settings.
+Warning: Do not use **Hide** on the hero: a hidden object no longer touches anything, so he could not pick anything up.
+
+#### If it does not work
+
+- **He picks nothing up**: check that the tag is written the same way on the ball and in the node.
+- **He takes the ball back as soon as he throws it**: the ball to throw must not have a tag, and you need the **Wait** node.
+- **The ball stays in the air**: give the ball to throw the **Falls (gravity)** behaviour.
+- **The held ball cannot be seen**: move it a little further in front of the hero.
+
 ### YopD help: Buttons, sliders and bars: the interface in YopD
 (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/interface.html)
 
@@ -6183,7 +6242,18 @@ Under the colour, the **Style...** button opens a small window.
 - **Rounded corners**: from square to fully round.
 - **Image**: an image in the button, next to the text, above it or alone.
 **Original style** puts everything back as it was at first.
-Warning: Some elements do not have this window yet: progress bar, switch, checkbox, slider, stars, joystick and action button.
+Tip: The joystick and the action button also have their **Style...** window (from build 260): colours, picture of the base and of the stick, text and picture of the button.
+
+#### Changing the joystick and the player's buttons
+
+YopD shows a joystick and a jump button by itself. To use your own, make a **HUD**: a scene placed on top of the game.
+1. Create a **2D scene** (even if your game is in 3D) and call it `HUD`.
+2. Add a **Joystick** and one or more **Action button**. Place them where you want.
+3. For each button, choose its role in **This button does**: **Jump**, **Action**...
+4. Tap **Style...** to change the colours, the pictures and the text.
+5. In the game scene, add these two nodes:
+YopD's joystick and button disappear: yours replace them. The **Button pressed** node, set to **Action**, starts whatever you want. Example: Pick up and throw an object (https://zinzin66.github.io/Yop2d-web/yopd/guides/en/prendre.html).
+Tip: Put the score or the life bar in this HUD too: they will stay on the screen.
 
 #### A slider or a bar
 
@@ -6204,7 +6274,7 @@ Take a ready-made colour, slide your finger in the big square, or type its code.
 
 - **The button does nothing**: it needs a **When an object is tapped** node.
 - **The button is hidden**: give it a larger **Z**.
-- **No button for the style**: this element does not have it yet, or the scene is in 3D.
+- **No button for the style**: the scene is in 3D.
 
 #### To go further
 
