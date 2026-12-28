@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "想要开门声，就在最后连接 **{N:Jouer un son}**。"),
 
+ ('h2', "知道什么时候进入一个区域", 'zone'),
+ ('p', "区域是一个**游戏中看不见**的矩形。**player** 进入时触发一件事，离开时触发另一件事：提示、门、陷阱、终点……"),
+ ('img', 'bases/{langue}/zone_scene.png', "在编辑器里能看到区域：就是被选中的绿色矩形。"),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**先做**：点 **{N:+ Ajouter...}** → **{N:Zone}**。放到想要的位置，再拉动控制点把它放大。",
+  "**{N:Quand se touchent}**：选择 **player**，**{N:Zone}**。",
+  "**{N:Petit message}**：**{N:Le texte}** = **你好！**",
+  "**{N:Ne se touchent plus}**：选择 **player**，**{N:Zone}**。",
+  "**{N:Petit message}**：**{N:Le texte}** = **再见！**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "游戏中它看不见，但 **player** 确实在里面：提示出现了。这里加上的虚线标出了它的位置。"),
+ ('tip', "不用提示也行，可以连接任何节点：**{N:Détruire}**、**{N:Jouer un son}**、**{N:Aller à la scène}**……"),
+ ('tip', "区域不会挡住 **player**：它会直接穿过。想做一面看不见的墙，就选择[行为](guide:comportement) **{N:Solide (ne bouge pas)}**。另外不要旋转区域：旋转后，它仍然按没有旋转的样子来检测。"),
+
  ('h2', "掉下去就回到起点", 'tomber'),
  ('p', "如果 **player** 掉进洞里，就会回到开始时的位置。"),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

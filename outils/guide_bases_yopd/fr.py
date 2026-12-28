@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "Pour un bruit de porte, relie **{N:Jouer un son}** à la suite."),
 
+ ('h2', "Savoir quand on entre dans une zone", 'zone'),
+ ('p', "Une zone est un rectangle **invisible pendant le jeu**. Elle sert à lancer quelque chose quand **player** y entre, et autre chose quand il en sort : un message, une porte, un piège, l'arrivée…"),
+ ('img', 'bases/{langue}/zone_scene.png', "Dans l'éditeur, la zone se voit : c'est le rectangle vert choisi."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**Avant** : touche **{N:+ Ajouter...}** → **{N:Zone}**. Pose-la où tu veux, puis tire ses poignées pour l'agrandir.",
+  "**{N:Quand se touchent}** : choisis **player**, **{N:Zone}**.",
+  "**{N:Petit message}** : **{N:Le texte}** = **Bonjour !**",
+  "**{N:Ne se touchent plus}** : choisis **player**, **{N:Zone}**.",
+  "**{N:Petit message}** : **{N:Le texte}** = **À bientôt !**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "Pendant le jeu, elle est invisible, mais **player** est bien dedans : le message apparaît. Le pointillé, ajouté ici, montre où elle est."),
+ ('tip', "À la place du message, relie ce que tu veux : **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "La zone ne bloque pas **player** : il la traverse. Pour en faire un mur invisible, choisis le [comportement](guide:comportement) **{N:Solide (ne bouge pas)}**. Et laisse la zone bien droite : si tu la tournes, elle réagit encore comme si elle était droite."),
+
  ('h2', "Revenir au départ quand on tombe", 'tomber'),
  ('p', "Si **player** tombe dans un trou, il revient à l'endroit où il était au début."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

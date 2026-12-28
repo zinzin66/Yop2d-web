@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "لإضافة صوت باب، صِل **{N:Jouer un son}** في النهاية."),
 
+ ('h2', "معرفة متى ندخل إلى منطقة", 'zone'),
+ ('p', "المنطقة مستطيل **غير مرئي أثناء اللعب**. تُطلق شيئًا عندما يدخلها **player**، وشيئًا آخر عندما يخرج منها: رسالة، باب، فخ، خط النهاية…"),
+ ('img', 'bases/{langue}/zone_scene.png', "في المحرر نرى المنطقة: إنها المستطيل الأخضر المحدد."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} ← {N:Petit message} · {N:Ne se touchent plus} ← {N:Petit message}"),
+ ('ul', [
+  "**أولًا**: المس **{N:+ Ajouter...}** ← **{N:Zone}**. ضعها حيث تريد، ثم اسحب مقابضها لتكبيرها.",
+  "**{N:Quand se touchent}**: اختر **player**، **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **مرحبًا!**",
+  "**{N:Ne se touchent plus}**: اختر **player**، **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **إلى اللقاء!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "أثناء اللعب هي غير مرئية، لكن **player** داخلها فعلًا: تظهر الرسالة. الخط المتقطع المضاف هنا يبيّن مكانها."),
+ ('tip', "بدلًا من الرسالة، صِل ما تريد: **{N:Détruire}**، **{N:Jouer un son}**، **{N:Aller à la scène}**…"),
+ ('tip', "المنطقة لا توقف **player**: إنه يعبرها. لتجعلها جدارًا غير مرئي، اختر [السلوك](guide:comportement) **{N:Solide (ne bouge pas)}**. واترك المنطقة مستقيمة: إذا أدرتها، تبقى تتفاعل كأنها مستقيمة."),
+
  ('h2', "العودة إلى البداية عند السقوط", 'tomber'),
  ('p', "إذا سقط **player** في حفرة، يعود إلى المكان الذي كان فيه في البداية."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} ← {N:Remettre au départ}"),

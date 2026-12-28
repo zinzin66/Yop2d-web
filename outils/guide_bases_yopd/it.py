@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "Per un rumore di porta, collega **{N:Jouer un son}** alla fine."),
 
+ ('h2', "Sapere quando si entra in una zona", 'zone'),
+ ('p', "Una zona è un rettangolo **invisibile durante il gioco**. Serve ad avviare qualcosa quando **player** entra, e qualcos'altro quando esce: un messaggio, una porta, una trappola, il traguardo…"),
+ ('img', 'bases/{langue}/zone_scene.png', "Nell'editor la zona si vede: è il rettangolo verde selezionato."),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**Prima**: tocca **{N:+ Ajouter...}** → **{N:Zone}**. Mettila dove vuoi, poi tira le sue maniglie per ingrandirla.",
+  "**{N:Quand se touchent}**: scegli **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **Ciao!**",
+  "**{N:Ne se touchent plus}**: scegli **player**, **{N:Zone}**.",
+  "**{N:Petit message}**: **{N:Le texte}** = **A presto!**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "Durante il gioco è invisibile, ma **player** è proprio dentro: appare il messaggio. Il tratteggio, aggiunto qui, mostra dov'è."),
+ ('tip', "Al posto del messaggio, collega quello che vuoi: **{N:Détruire}**, **{N:Jouer un son}**, **{N:Aller à la scène}**…"),
+ ('tip', "La zona non blocca **player**: la attraversa. Per farne un muro invisibile, scegli il [comportamento](guide:comportement) **{N:Solide (ne bouge pas)}**. E lascia la zona dritta: se la ruoti, reagisce ancora come se fosse dritta."),
+
  ('h2', "Tornare all'inizio quando si cade", 'tomber'),
  ('p', "Se **player** cade in un buco, torna dove si trovava all'inizio."),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),

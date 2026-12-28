@@ -189,6 +189,21 @@ BLOCS = [
  ]),
  ('tip', "ドアの音をつけるには、最後に **{N:Jouer un son}** をつなぎます。"),
 
+ ('h2', "ゾーンに入ったことを知る", 'zone'),
+ ('p', "ゾーンは**ゲーム中は見えない**四角形です。**player** が入ったとき、出たときに何かを始められます：メッセージ、ドア、わな、ゴールなど。"),
+ ('img', 'bases/{langue}/zone_scene.png', "エディターではゾーンが見えます。選択中の緑の四角形です。"),
+ ('img', 'bases/{langue}/zone.png', "{N:Quand se touchent} → {N:Petit message} · {N:Ne se touchent plus} → {N:Petit message}"),
+ ('ul', [
+  "**準備**：**{N:+ Ajouter...}** → **{N:Zone}** をタップします。好きな場所に置き、ハンドルを引いて大きくします。",
+  "**{N:Quand se touchent}**：選ぶもの：**player**、**{N:Zone}**。",
+  "**{N:Petit message}**：**{N:Le texte}** = **こんにちは！**",
+  "**{N:Ne se touchent plus}**：選ぶもの：**player**、**{N:Zone}**。",
+  "**{N:Petit message}**：**{N:Le texte}** = **またね！**",
+ ]),
+ ('img', 'bases/{langue}/zone_jeu.png', "ゲーム中は見えませんが、**player** は中にいます。メッセージが出ます。ここで加えた点線がその場所です。"),
+ ('tip', "メッセージの代わりに、好きなものをつなげます：**{N:Détruire}**、**{N:Jouer un son}**、**{N:Aller à la scène}** など。"),
+ ('tip', "ゾーンは **player** を止めません。通り抜けます。見えない壁にするには、[動き方](guide:comportement)を **{N:Solide (ne bouge pas)}** にします。ゾーンは回転させないでください。回転させても、まっすぐなときと同じ範囲で反応します。"),
+
  ('h2', "落ちたらスタートに戻る", 'tomber'),
  ('p', "**player** が穴に落ちると、最初にいた場所に戻ります。"),
  ('img', 'bases/{langue}/tomber.png', "{N:Tombe dans le vide} → {N:Remettre au départ}"),
