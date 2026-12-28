@@ -78,10 +78,26 @@ BLOCS = [
  ('ul', [
   "**Une vidéo** : pose un objet {N:Vidéo} dans la scène, puis le nœud {N:Jouer la vidéo} (une intro, un souvenir, un écran de télé…).",
   "**Des animations** : un personnage qui sautille, une porte qui s'ouvre, avec {N:Jouer une animation}.",
-  "**Un mini-jeu** : une scène peut être un vrai petit jeu 2D. Quand le joueur a gagné, une variable change, et une flèche « {N:une variable} » fait continuer l'histoire.",
+  "**Un mini-jeu** : une scène peut être un vrai petit jeu 2D. Voir [Un mini-jeu dans ton histoire](guide:novel#mini-jeu).",
   "**Les nœuds du Novel** : {N:Quand le dialogue est fini}, {N:Lancer le dialogue}, {N:Aller à la ligne du dialogue}, {N:Poser un choix}…",
  ]),
  ('p', "Tout ce que ton imagination a envie de faire : la carte raconte l'histoire, les nœuds lui donnent vie."),
+
+ ('h2', "7. Un mini-jeu dans ton histoire", 'mini-jeu'),
+ ('p', "Un mini-jeu est une scène comme les autres : sur la carte, touche **{N:+ Nouvelle}** et construis ton jeu dedans. Ensuite, choisis comment il arrive dans l'histoire :"),
+ ('ul', [
+  "**À la place de l'image** (le plus simple) : relie la scène d'avant au mini-jeu avec une flèche, comme n'importe quelle carte.",
+  "**Par-dessus l'image** : dans la scène de l'histoire, le nœud {N:Quand le dialogue est fini}, puis {N:Ouvrir le HUD} avec la scène du mini-jeu. Le décor reste derrière.",
+  "**Dans la scène** : pareil, avec {N:Placer une scène} à la place de {N:Ouvrir le HUD}. Ses objets s'ajoutent à ta scène, comme un prefab (le bouton {N:→ Prefab} n'existe pas dans un projet Novel).",
+ ]),
+ ('img', 'novel_6.jpg', "Le mini-jeu ouvert par-dessus l'image de l'histoire"),
+ ('img', 'novel/{langue}/lancer.png', "Dans la scène de l'histoire"),
+ ('p', "**Pour revenir à l'histoire**, c'est le mini-jeu qui décide. Quand le joueur a gagné, utilise {N:Aller à la scène} et choisis la suite. Les variables gardent leur valeur : un score ou un choix compte encore après."),
+ ('img', 'novel/{langue}/gagner.png', "Dans le mini-jeu : le joueur touche l'ours, et l'histoire continue"),
+ ('att', "Un seul HUD peut être ouvert. Si ton mini-jeu est un HUD, rouvre le **{N:Menu du joueur}** juste avant {N:Aller à la scène}, comme sur l'image. Sinon, le mini-jeu recommence dans la scène suivante."),
+ ('att', "Avec {N:Ouvrir le HUD} ou {N:Placer une scène}, YopD ne montre pas son joystick. Ajoute un **{N:Joystick}** et un **{N:Bouton d'action}** dans la scène du mini-jeu."),
+ ('att', "La flèche « {N:une variable} » est regardée une seule fois, à la fin du dialogue. Elle ne fait pas sortir d'un mini-jeu : prends {N:Aller à la scène}."),
+ ('p', "**Et en 3D ?** Les cartes d'un projet Novel sont en 2D. Pour mélanger une histoire et un jeu en 3D, crée un projet 2D ou 3D : il accepte les deux sortes de scènes. Raconte ton histoire avec les nœuds {N:Dire} et {N:Poser un choix}, sans la carte."),
 
  ('h2', "Pour aller plus loin", 'plus'),
  ('p', "Pour voir une histoire complète, ouvre l'onglet **{N:Exemples}** de l'écran d'accueil de YopD et télécharge « Où est Pompon ? » : chrono, clé cachée, coffre à code, prénom du joueur et 4 fins."),
