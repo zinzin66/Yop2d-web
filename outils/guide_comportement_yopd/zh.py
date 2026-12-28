@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**：角色可以从下面跳穿平台，落在上面。",
   "**{N:Une échelle}**：勾选了**{N:Grimpe aux échelles}**的角色可以爬上去。做梯子最好选**{N:Décor (traversable)}**：固体对象会挡住去路。",
  ]),
+ ('tip', "物体在图案周围的空白处就碰到了？请设置它的[接触区域](guide:zone)。"),
 
  ('h2', "下落", 'tombe'),
  ('p', "选**{N:Tombe (gravité)}**，对象会下落、滚动、弹跳，也能被推动：球、箱子、石头。"),

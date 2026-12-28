@@ -115,7 +115,7 @@ I('toucher', 'objets', '💥', {
 I('zone', 'objets', '🔲', {
     'fr': ("Savoir quand on entre dans une zone", "zone entrer entre entrée sortir sortie dedans détecter détection invisible déclencher déclencheur trigger arrivée passage piège secteur endroit"),
     'en': ("Know when someone enters a zone", "zone area enter entering leave exit inside detect detection invisible trigger finish line trap region")},
-  noeuds=['Quand se touchent', 'Ne se touchent plus'], guides=['bases#zone', 'comportement#decor'], aussi=['Quand touche un tag', 'Si se touchent'])
+  noeuds=['Quand se touchent', 'Ne se touchent plus'], guides=['bases#zone', 'comportement#decor', 'zone'], aussi=['Quand touche un tag', 'Si se touchent'])
 I('detruire', 'objets', '🗑️', {
     'fr': ("Faire disparaître un objet", "détruire supprimer disparaître enlever effacer cacher montrer invisible apparaître"),
     'en': ("Make an object disappear", "destroy delete remove disappear erase hide show invisible appear")},
@@ -155,6 +155,10 @@ I('annuler', 'objets', '↩️', {
     'fr': ("Annuler une erreur, revenir en arrière", "annuler refaire revenir arrière retour erreur trompé défaire rétablir flèche flèches undo redo ctrl z supprimé effacé par erreur récupérer"),
     'en': ("Undo a mistake, go back", "undo redo back mistake error wrong revert restore arrow arrows ctrl z deleted erased by accident recover")},
   guides=['objet#annuler', 'pc#souris'])
+I('zone-contact', 'objets', '🎯', {
+    'fr': ("Régler la zone de contact d'une image", "zone contact collision collisions hitbox boîte précise précision forme rond cercle rectangle polygone points contour automatique transparent vide autour toucher traverser bloque trop tôt masque"),
+    'en': ("Set the contact area of an image", "contact area collision collisions hitbox collider custom accurate shape circle rectangle polygon points outline automatic transparent empty space touch mask")},
+  noeuds=['Quand se touchent'], outils=['Zone de contact...'], guides=['zone', 'comportement#decor'])
 I('comportement', 'objets', '⚙️', {
     'fr': ("Choisir comment un objet bouge (comportement)", "comportement façon bouger réglage réglages fenêtre solide décor traverser traversable bloquer mur sol collision capteur échelle gravité tomber patrouille plateforme sans nœud"),
     'en': ("Choose how an object moves (behaviour)", "behaviour behavior way moving setting settings window solid scenery pass through block wall floor ground collision sensor ladder gravity fall patrol platform without node")},

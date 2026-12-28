@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: the character jumps through the platform and lands on it.",
   "**{N:Une échelle}**: a character with **{N:Grimpe aux échelles}** can climb it. Prefer **{N:Décor (traversable)}** for a ladder: a solid object blocks the way.",
  ]),
+ ('tip', "Does the object touch things in the empty space around the drawing? Set its [contact area](guide:zone)."),
 
  ('h2', "Falls", 'tombe'),
  ('p', "With **{N:Tombe (gravité)}**, the object falls, rolls, bounces and can be pushed: a ball, a crate, a rock."),

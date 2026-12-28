@@ -37,6 +37,7 @@ BLOCS = [
   "**{N:Traversable par dessous}**: il personaggio salta attraverso la piattaforma e ci si posa sopra.",
   "**{N:Une échelle}**: un personaggio che ha **{N:Grimpe aux échelles}** può salirci. Per una scala scegli piuttosto **{N:Décor (traversable)}**: un oggetto solido sbarra la strada.",
  ]),
+ ('tip', "L'oggetto tocca nel vuoto intorno al disegno? Regola la sua [zona di contatto](guide:zone)."),
 
  ('h2', "Cade", 'tombe'),
  ('p', "Con **{N:Tombe (gravité)}**, l'oggetto cade, rotola, rimbalza e si può spingere: un pallone, una cassa, una roccia."),

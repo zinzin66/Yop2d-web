@@ -368,6 +368,9 @@ Ne plus rien ajouter pour le Yop2D actuel (ni `exemples/`, ni guides du moteur J
   le nombre de colonnes change selon l'écran. 11 langues traduites par Claude, PAS RELUES. `texte_1.jpg` recadrée sur les réglages du texte. PIÈGE : ne pas mettre le mot « photos » avec « menuhaut » (la fenêtre Comportement s'ouvre derrière).
 28/12/2026 : aide « Créer un bruitage » (`bruitages`, `outils/guide_bruitages_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES) pour l'outil « Bruitages » de YopD (essai 284, validé) : choisir, changer, lieu, vrais sons du module,
   tous les réglages, nœud « Jouer un son », retoucher. 3 images par langue `yopd/guides/img/bruitages/<langue>/` DU ROBOT, par `photos.py` du même dossier ; photos du menu « Outils » refaites (« Bruitages... » y est). Idée `creer_bruitage` dans « Je veux faire… », sitemap.
+28/12/2026 : aide « Régler la zone de contact d'un objet » (`zone`, `outils/guide_zone_yopd/`, 13 langues ; hors fr / en traduites par Claude, PAS RELUES) pour l'outil « Zone de contact » de YopD (essai 286, validé) : ouvrir (3 chemins),
+  4 formes, points à la main, image ou objet seul, essayer. 4 captures `zone_1..4.jpg` DU ROBOT de YopD (cas `zone_outil`), en français. Idée `zone-contact` dans « Je veux faire… », astuce dans l'aide « comportement » (section `#decor`), sitemap.
+  PAS FAIT : projet d'essai en ligne.
 25/12/2026 : MENUS DÉROULANTS PAR THÈME (demande de l'utilisateur : « beaucoup plus visible que plein de petites cartes ») : `outils/themes_yopd.py` range les aides (accueil YopD + menu « Aides » de chaque
   page) et les mini fiches de « bases » (sommaire et ordre de la page fabriqués tout seuls, plus de liste à la main dans les 13 fichiers). NOUVELLE AIDE ou NOUVELLE MINI FICHE = l'ajouter dans un thème de ce
   fichier (generer_yopd.py s'arrête sinon). Bouton rond ↑ = retour au sommaire. Noms des thèmes en 13 langues (hors fr / en PAS RELUS).
