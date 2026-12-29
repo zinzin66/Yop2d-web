@@ -1,7 +1,13 @@
 # Demandes des utilisateurs (Discord, testeurs)
 
 Liste à relire facilement. Le détail technique est dans le `CLAUDE.md` du moteur (dépôt privé `yop2d-moteur`).
-Mise à jour : 26/12/2026.
+Mise à jour : 29/12/2026.
+
+## YopNext (nouveau moteur) : demandes ouvertes
+Demandes d'un testeur sur PC (Windows 10 et 11, connaît Construct), 29/12/2026. Très content : planche découpée, sol solide et joueur de plateforme en 1 minute.
+Notées d'après les aides du site, sans lire le code : vérifier dans le dépôt privé `yopd` avant de construire.
+- [ ] **Vue d'ensemble des animations d'un personnage** : voir au même endroit toutes les animations d'un même héros (marche, saut, repos…). Aujourd'hui : Assets → dossier Animations, une ligne par animation, rangées sous le nom du personnage. Idée à confirmer avec lui : une page où elles bougent toutes côte à côte, et où on touche l'une d'elles pour la modifier. À faire en premier (avis de Claude : paraît le plus petit des deux chantiers).
+- [ ] **Outil tileset (décor 2D case par case)** : choisir une planche de carreaux (herbe, terre, mur…), la découper, puis peindre le décor au doigt ou à la souris (pinceau, rectangle, gomme), avec des carreaux solides. Aujourd'hui : la grille aimantée existe seulement en 3D (aide « Construire avec la grille (3D) »). À lui demander : jeu de plateforme ou vu de dessus ? Gros chantier : faire une maquette avant.
 
 ## Encore ouvert
 - **Abandon d'Android 7 (décision du 05/11/2026)** : trop lent pour un moteur avec des effets, aucun testeur ne l'a. Côté moteur : `minSdk` 26 dans le même build que PostHog (consignes dans `Doc/STATISTIQUES_POSTHOG.md`, dépôt privé). Les joueurs sur Android 7 gardent leur version actuelle, sans nouvelles mises à jour. **Côté site, À FAIRE LE JOUR DE LA PUBLICATION** (pas avant, car la version Play actuelle accepte encore Android 7) : remplacer « Android 7+ » par « Android 8+ » dans l'accueil (`outils/accueil/<langue>.json`, 9 langues, et `generer_accueil.py`), les FAQ, `llms.txt` (relancer `generer_accueil.py`), la page testeurs, `CLAUDE.md` (« Faits à respecter ») ; et, à la main par l'utilisateur : fiche Google Play et page itch.io. Publier la mise à jour avec un **déploiement progressif** (20 à 50 % des joueurs puis 100 %) et regarder *Android vitals* de la console.
