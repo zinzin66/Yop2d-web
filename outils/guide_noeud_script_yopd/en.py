@@ -1,11 +1,11 @@
-"""“Create a node with a script” guide (YopD), in English. Same blocks, same order as fr.py."""
+"""“Create a node with a script” guide (YopNext), in English. Same blocks, same order as fr.py."""
 TITRE = "Create a node with a script"
 MENU = "Create a node with a script"
 SOUS_TITRE = "Guide · step by step, with screenshots"
-DESCRIPTION = "In YopD, turn a small Lua script into a node: write it, check it, find it in the “+” menu and connect it to other nodes."
+DESCRIPTION = "In YopNext, turn a small Lua script into a node: write it, check it, find it in the “+” menu and connect it to other nodes."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 199. The screenshots are in French."
-PIED = "YopD · create a node with a script"
+DEPUIS = "ℹ️ For YopNext, from test build 199. The screenshots are in French."
+PIED = "YopNext · create a node with a script"
 BLOCS = [
  ('h2', "What we are going to do", 'but'),
  ('p', "We write a small script that heals the hero, then use it like any other node: the **Soigner** (heal) node, with one box and two outputs. Once it is written, anyone can place it without ever seeing the script."),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. Check", 'verifier'),
- ('p', "Tap the script in the list. The bottom line says what YopD understood: “Node “Soigner” · 1 box(es) · 2 output(s) · “+” menu of the nodes”. If there is a mistake, it says which one and on which line."),
+ ('p', "Tap the script in the list. The bottom line says what YopNext understood: “Node “Soigner” · 1 box(es) · 2 output(s) · “+” menu of the nodes”. If there is a mistake, it says which one and on which line."),
  ('img', 'noeud_script_3.jpg', "The script is recognised as a node: 1 box, 2 outputs"),
  ('tip', "The node name comes from the `-- node:` line, not from the file name. You can still give the file a clear name with {N:Renommer}."),
 
@@ -46,7 +46,7 @@ BLOCS = [
   "In {N:Chercher :}, type “soi”. Your node is also in the {N:Jeu et scènes} family.",
  ]),
  ('img', 'noeud_script_4.jpg', "Searching “soi”: two “Soigner” nodes"),
- ('att', "There are **two** “Soigner” nodes! In the list, the **green** one is your script. The **blue** one is a node already built into YopD (Points and Maximum boxes). Pick the green one. To avoid confusion, give your nodes a name that does not already exist in YopD."),
+ ('att', "There are **two** “Soigner” nodes! In the list, the **green** one is your script. The **blue** one is a node already built into YopNext (Points and Maximum boxes). Pick the green one. To avoid confusion, give your nodes a name that does not already exist in YopNext."),
  ('p', "On the placed card: the first menu picks the object (in the script it is called `self`), then comes the **quantite** box. On the right, three outputs: **soigne**, **deja_plein** and **{N:ensuite}**."),
 
  ('img', 'noeud_script_5.jpg', 'Your “Soigner” card: the quantite box and the soigne, deja_plein, {N:ensuite} outputs'),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "Going further", 'plus'),
  ('p', "A script can also **give a value** without a node header: place the green node **{N:Valeur d'un script}** and pick the script; its value is what the script returns with `return`."),
  ('code', 'vert'),
- ('p', "Every command a script understands is in the guide [Scripts in YopD](guide:scripts)."),
+ ('p', "Every command a script understands is in the guide [Scripts in YopNext](guide:scripts)."),
 ]

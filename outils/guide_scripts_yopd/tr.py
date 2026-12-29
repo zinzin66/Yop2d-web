@@ -1,16 +1,16 @@
-"""Guide des scripts (YopD), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
-TITRE = "YopD'de betikler"
+"""Guide des scripts (YopNext), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+TITRE = "YopNext'te betikler"
 SOUS_TITRE = "Kılavuz · düğümlerden daha ileri"
-DESCRIPTION = "YopD'de küçük betikler yazmak: betik oluşturmak, onu bir düğümden çalıştırmak, değişkenler, nesneler, joystick, kamera ve bir betiği düğüme dönüştürmek."
+DESCRIPTION = "YopNext'te küçük betikler yazmak: betik oluşturmak, onu bir düğümden çalıştırmak, değişkenler, nesneler, joystick, kamera ve bir betiği düğüme dönüştürmek."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 202 numaralı deneme sürümünden itibaren. Betikler isteğe bağlıdır: YopD'nin tamamı tek satır yazmadan kullanılabilir."
+DEPUIS = "ℹ️ YopNext için, 202 numaralı deneme sürümünden itibaren. Betikler isteğe bağlıdır: YopNext'in tamamı tek satır yazmadan kullanılabilir."
 TABLE = ("Yazdığınız", "Ne yapar?")
-PIED = "YopD · betik kılavuzu"
+PIED = "YopNext · betik kılavuzu"
 BLOCS = [
  ('h2', "Betik nedir?", 'quoi'),
- ('p', "Betik, YopD'ye satır satır komut veren kısa bir metindir. Düğümlerle aynı işi yapar, ama bir sürü kart yerine birkaç satırla. Komutlar her dilde olduğu gibi, **İngilizce** yazılır."),
+ ('p', "Betik, YopNext'e satır satır komut veren kısa bir metindir. Düğümlerle aynı işi yapar, ama bir sürü kart yerine birkaç satırla. Komutlar her dilde olduğu gibi, **İngilizce** yazılır."),
  ('p', "Betikler ve düğümler **birlikte** çalışır: düğüm bir betiği çalıştırır, betik düğümlerle aynı değişkenleri okur ve değiştirir. Hatta bir betik, herkesin metni görmeden yerleştirebileceği bir düğüme dönüşebilir."),
- ('tip', "Hepsini ezberlemenize gerek yok: YopD'de {N:Outils} → {N:Aide} → {N:Scripts (aide)...} bütün komutları kısa birer açıklamayla listeler."),
+ ('tip', "Hepsini ezberlemenize gerek yok: YopNext'te {N:Outils} → {N:Aide} → {N:Scripts (aide)...} bütün komutları kısa birer açıklamayla listeler."),
 
  ('h2', "1. İlk betiğinizi oluşturun", 'creer'),
  ('ol', [
@@ -20,13 +20,13 @@ BLOCS = [
   "Örneği silip aşağıdaki satırı yazın, sonra **{N:Enregistrer}** düğmesine dokunun.",
  ]),
  ('code', 'premier'),
- ('p', "Listede bir betiğe dokunduğunuzda YopD onu yeniden okur: ya doğru yazıldığını söyler ya da hatayı ve satır numarasını gösterir."),
+ ('p', "Listede bir betiğe dokunduğunuzda YopNext onu yeniden okur: ya doğru yazıldığını söyler ya da hatayı ve satır numarasını gösterir."),
  ('h2', "Telefonda dik yazmak", 'debout'),
  ('p', "Yazma penceresinin üstünde 3 tuş vardır: **↶** son yazdığınızı geri alır, **↷** yineler, **↻** ise **dik** yazabilmeniz için ekranı döndürür (219 numaralı deneme sürümünden itibaren). Dik ekran daha uzundur: daha çok satır görürsünüz ve klavye daha az yer kaplar; telefonda bu çok daha rahattır. Pencereyi kapatınca ekran kendiliğinden yeniden yatay olur."),
  ('video', 'uVZj8gs9XNE', "Video: betiği dik yazmak için ↻ tuşu"),
  ('img', 'scripts_ecrire_couche.jpg', "Yatay yazma penceresi, üstte ↶ ↷ ↻ (ekran görüntüsü Fransızcadır)"),
  ('img', 'scripts_ecrire_debout.jpg', "↻ tuşundan sonra aynı betik: ekran dik"),
- ('tip', "**{N:Fermer}** düğmesi çalışmanızı yanlışlıkla asla kaybettirmez: metin değiştiyse YopD kapatmadan önce “{N:Fermer sans enregistrer ?}” diye sorar."),
+ ('tip', "**{N:Fermer}** düğmesi çalışmanızı yanlışlıkla asla kaybettirmez: metin değiştiyse YopNext kapatmadan önce “{N:Fermer sans enregistrer ?}” diye sorar."),
 
  ('h2', "2. Bir düğümden çalıştırın", 'lancer'),
  ('ol', [
@@ -48,14 +48,14 @@ BLOCS = [
  ('p', "Konumlar ve boyutlar, düğümlerde olduğu gibi **metre** cinsindendir (resimdeki 100 piksel = 1 metre)."),
 
  ('h2', "5. Kısa betik ya da süren betik", 'dure'),
- ('p', "Sıradan bir betik işini **bir kerede** yapar ve biter. **Her karede** bir şey yapmak için (dönmek, ilerlemek, gözetlemek) `update` adlı bir fonksiyon yazın. YopD onu tekrar tekrar çağırır; `dt`, önceki kareden bu yana geçen süredir."),
+ ('p', "Sıradan bir betik işini **bir kerede** yapar ve biter. **Her karede** bir şey yapmak için (dönmek, ilerlemek, gözetlemek) `update` adlı bir fonksiyon yazın. YopNext onu tekrar tekrar çağırır; `dt`, önceki kareden bu yana geçen süredir."),
  ('code', 'update'),
  ('p', "Süren bir betik, **{N:Arrêter un script}** düğümüyle, betiğe yazılan `stop()` komutuyla, nesnesi yok edilince ya da sahne değişince durur."),
 
  ('h2', "6. Beklemek", 'attendre'),
  ('p', "`wait(1)` betiği 1 saniye uyutur. Oyun bu arada devam eder. Sonra betik bir sonraki satırdan sürer: geri sayım ya da küçük bir sahneleme için kullanışlıdır."),
  ('code', 'wait'),
- ('att', "`wait`, `update` içinde de yeşil bir düğümde de çalışmaz: YopD bunu bir şeritle söyler."),
+ ('att', "`wait`, `update` içinde de yeşil bir düğümde de çalışmaz: YopNext bunu bir şeritle söyler."),
 
  ('h2', "7. Joystick, parmak ve düğmeler", 'manette'),
  ('p', "Betik, joysticki `joystick_x` ve `joystick_y` ile (−1 ile 1 arası), parmağı `touch_x`, `touch_y` ve `touching` ile, cihazın eğimini `tilt_x` ve `tilt_y` ile okur. `button(\"jump\")` bir oyun düğmesine basılı tutulup tutulmadığını söyler: `\"left\"`, `\"right\"`, `\"jump\"` ya da `\"action\"`."),
@@ -85,23 +85,23 @@ BLOCS = [
  ('h2', "10. Çalışmadığında", 'erreurs'),
  ('ul', [
   "Bir yazım hatası oyunu asla bozmaz: bir şerit **hangi betikte**, **hangi satırda** ve neden hata olduğunu söyler, sonra oyun devam eder.",
-  "Hiç bitmeyen bir betiği YopD kendisi durdurur.",
+  "Hiç bitmeyen bir betiği YopNext kendisi durdurur.",
   "`print(n)` oyun sırasında {N:Variables} penceresinin günlüğüne bir değer yazar: neler olduğunu anlamak için kullanışlıdır.",
   "Bir betik dosyalara ya da telefona dokunamaz: yalnızca oyunu yönetir.",
  ]),
 
  ('h2', "11. Eksiksiz bir örnek", 'exemple'),
- ('p', "YopD'nin ana sayfasında, **{N:Exemples}** sekmesinde **Çiçek yağmuru (betikler)** projesini açın: 3 düğüm ve satır satır açıklanmış 2 betikten oluşan küçük, eksiksiz bir oyun. Betikleri okumak için {N:Assets} penceresinin {N:Scripts} klasörünü açın, sonra bir sayıyı değiştirip ne olduğuna bakın."),
+ ('p', "YopNext'in ana sayfasında, **{N:Exemples}** sekmesinde **Çiçek yağmuru (betikler)** projesini açın: 3 düğüm ve satır satır açıklanmış 2 betikten oluşan küçük, eksiksiz bir oyun. Betikleri okumak için {N:Assets} penceresinin {N:Scripts} klasörünü açın, sonra bir sayıyı değiştirip ne olduğuna bakın."),
 
  ('h2', "Bütün komutlar", 'ordres'),
  ('ordres',),
 ]
 ORDRES = {
  'bases': "Temeller", 'jeu': "Oyun", 'objets': "Nesneler", 'camera': "Kamera",
- 'o_note': "Kendinize bir not: YopD onu okumaz", 'o_local': "Yalnızca betiğe ait bir değişken", 'o_var': "Oyun ya da sahne değişkeni",
+ 'o_note': "Kendinize bir not: YopNext onu okumaz", 'o_local': "Yalnızca betiğe ait bir değişken", 'o_var': "Oyun ya da sahne değişkeni",
  'o_get': "Aynısı, adıyla (boşluk, özel harfler)", 'o_if': "Eğer… değilse", 'o_for': "10 kez tekrarla", 'o_tap': "Nesneye dokunulunca (deneme 220)", 'o_update': "Her karede",
  'o_wait': "1,5 saniye bekle, sonra devam et", 'o_stop': "Bu betiği durdur", 'o_random': "1 ile 6 arasında rastgele bir sayı",
- 'o_time': "Oyunun başından beri geçen saniye", 'o_calc': "Bir YopD formülü", 'o_joy': "Joystick, −1 ile 1 arası", 'o_touch': "Parmak nerede; ekrana değiyor mu?", 'o_touched_object': "Parmağın altındaki nesne; bu yerdeki nesne (deneme 219)",
+ 'o_time': "Oyunun başından beri geçen saniye", 'o_calc': "Bir YopNext formülü", 'o_joy': "Joystick, −1 ile 1 arası", 'o_touch': "Parmak nerede; ekrana değiyor mu?", 'o_touched_object': "Parmağın altındaki nesne; bu yerdeki nesne (deneme 219)",
  'o_tilt': "Cihazın eğimi", 'o_button': "Bu oyun düğmesi basılı mı?",
  'o_message': "2 saniyelik bir şerit", 'o_show': "Büyük bir metin; onu sil", 'o_print': "Günlüğe yaz",
  'o_sound': "Ses çal (adı ya da 1 ile 4 arası)", 'o_music': "Müzik çal; durdur", 'o_scene': "Bir sahneye git",

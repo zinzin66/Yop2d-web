@@ -1,26 +1,26 @@
-"""Guide « Le mode Novel » (YopD), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Le mode Novel » (YopNext), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Novel modu: kartlardan oluşan bir hikâye"
 MENU = "Novel modu"
 SOUS_TITRE = "Tanıtım · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de çizgi roman kurar gibi görsel roman yapın: her kart gerçek bir sahnedir, kartları birbirine bağlar, sonrakine ne zaman geçileceğini seçer, düğümleri ise yalnızca isterseniz eklersiniz."
+DESCRIPTION = "YopNext'te çizgi roman kurar gibi görsel roman yapın: her kart gerçek bir sahnedir, kartları birbirine bağlar, sonrakine ne zaman geçileceğini seçer, düğümleri ise yalnızca isterseniz eklersiniz."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için. Ekran görüntüleri 206 numaralı deneme sürümünden alınmıştır ve Fransızcadır. Bu sayfa yavaş yavaş genişleyecek."
-PIED = "YopD · Novel modu"
+DEPUIS = "ℹ️ YopNext için. Ekran görüntüleri 206 numaralı deneme sürümünden alınmıştır ve Fransızcadır. Bu sayfa yavaş yavaş genişleyecek."
+PIED = "YopNext · Novel modu"
 BLOCS = [
  ('h2', "Çizgi roman gibi kurulan bir hikâye", 'idee'),
  ('p', "**{N:Novel}** modunda hikâyeniz bir **haritadır**: her kart bir sahnedir, oklar onları birbirine bağlar. Bütün hikâyenizi, yollarıyla ve sonlarıyla, bir bakışta görürsünüz."),
- ('p', "Her kart **gerçek bir YopD sahnesidir**: arka plan, karakterler, diyalog… ve motorun yapabildiği her şey. Seçimleri ve birkaç sonu olan eksiksiz bir hikâye **tek bir düğüm olmadan** yapılır. Düğümler, bir sahneyi daha da canlandırmak için fazladan oradadır."),
+ ('p', "Her kart **gerçek bir YopNext sahnesidir**: arka plan, karakterler, diyalog… ve motorun yapabildiği her şey. Seçimleri ve birkaç sonu olan eksiksiz bir hikâye **tek bir düğüm olmadan** yapılır. Düğümler, bir sahneyi daha da canlandırmak için fazladan oradadır."),
 
  ('h2', "1. Novel projesi oluşturun", 'creer'),
  ('ol', [
-  "YopD'nin ana ekranında **{N:+ Créer un projet...}** düğmesine dokunun.",
+  "YopNext'in ana ekranında **{N:+ Créer un projet...}** düğmesine dokunun.",
   "**{N:Nom du jeu}** alanını doldurun.",
   "**{N:Première scène}** bölümünde **{N:Novel}** seçeneğini seçin.",
   "Ekranı seçin: **{N:Paysage (couché)}** ya da **{N:Portrait (debout)}**.",
   "**{N:Créer}** düğmesine dokunun.",
  ]),
  ('img', 'novel_1.jpg', "{N:Nouveau projet} penceresi, {N:Novel} seçili"),
- ('tip', "YopD sizin için bir **{N:Écran titre}** ({N:Départ} sahnesi) ve **{N:Menu du joueur}** (kayıtlar, geçmiş, otomatik okuma…) hazırlar. Bunlar sıradan sahnelerdir: istediğiniz gibi değiştirin."),
+ ('tip', "YopNext sizin için bir **{N:Écran titre}** ({N:Départ} sahnesi) ve **{N:Menu du joueur}** (kayıtlar, geçmiş, otomatik okuma…) hazırlar. Bunlar sıradan sahnelerdir: istediğiniz gibi değiştirin."),
 
  ('h2', "2. Hikâye haritası", 'carte'),
  ('p', "Üstteki **{N:Histoire}** düğmesi haritayı açar. Her kart kendi sahnesinin resmini gösterir."),
@@ -35,12 +35,12 @@ BLOCS = [
  ('h2', "3. Kartları bağlayın", 'relier'),
  ('ol', [
   "Bir kartın sağındaki küçük **▶** okunu başka bir kartın üstüne çekin: iki sahne bağlanır.",
-  "Oku boş bir yere bırakın: YopD, bağlantısı hazır **yeni bir sahne** oluşturur.",
+  "Oku boş bir yere bırakın: YopNext, bağlantısı hazır **yeni bir sahne** oluşturur.",
   "Aynı karttan çıkan iki ok bir **seçim** demektir: bağlantı çizgileri turuncu olur.",
  ]),
 
  ('h2', "4. Kartın içi: gerçek bir sahne", 'scene'),
- ('p', "Bir kartı açın: arka planı ve karakterleriyle bir YopD sahnesidir. Alttaki çubuk, hikâyeyi anlatmak için gereken her şeyi bir araya toplar:"),
+ ('p', "Bir kartı açın: arka planı ve karakterleriyle bir YopNext sahnesidir. Alttaki çubuk, hikâyeyi anlatmak için gereken her şeyi bir araya toplar:"),
  ('img', 'novel_4.jpg', "“Dans la maison” (Evde) sahnesi ve alttaki çubuk"),
  ('ul', [
   "**{N:Personnages}**: sahnede kimlerin olduğu.",
@@ -69,10 +69,10 @@ BLOCS = [
   "**{N:Voir la carte}**: hikâye haritasına geri dönün.",
   "**{N:+ Lancer mon nœud}**: ok bir sahneye gitmek yerine düğümlerinizden birini çalıştırır (örneğin devam etmeden önce kısa bir animasyon).",
  ]),
- ('tip', "Bunların hepsi **düğümsüz** çalışır: YopD okları kendisi okur. Seçimleri, sayaçları ve birkaç sonuyla bütün bir hikâye, harita ve {N:Suite de la scène|Suite} penceresiyle kurulur."),
+ ('tip', "Bunların hepsi **düğümsüz** çalışır: YopNext okları kendisi okur. Seçimleri, sayaçları ve birkaç sonuyla bütün bir hikâye, harita ve {N:Suite de la scène|Suite} penceresiyle kurulur."),
 
  ('h2', "6. Düğümlerle daha ileri (isterseniz)", 'noeuds'),
- ('p', "Her kart gerçek bir sahne olduğu için **{N:Nœuds}** sayfasını açıp YopD'nin yapabildiği her şeyi ekleyebilirsiniz. Birkaç fikir:"),
+ ('p', "Her kart gerçek bir sahne olduğu için **{N:Nœuds}** sayfasını açıp YopNext'in yapabildiği her şeyi ekleyebilirsiniz. Birkaç fikir:"),
  ('ul', [
   "**Bir video**: sahneye bir {N:Vidéo} nesnesi, ardından {N:Jouer la vidéo} düğümünü koyun (bir giriş, bir anı, bir televizyon ekranı…).",
   "**Animasyonlar**: {N:Jouer une animation} ile zıplayan bir karakter, açılan bir kapı.",
@@ -92,11 +92,11 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Hikâye sahnesinde"),
  ('p', "**Hikâyeye dönmeye** mini oyun karar verir. Oyuncu kazanınca {N:Aller à la scène} kullan ve devamını seç. Değişkenler değerini korur: bir puan ya da seçim sonrasında da geçerlidir."),
  ('img', 'novel/{langue}/gagner.png', "Mini oyunda: oyuncu ayıya dokunur ve hikâye devam eder"),
- ('att', "{N:Placer une scène} ile YopD kendi joystick'ini göstermez. Mini oyun sahnesine bir **{N:Joystick}** ve bir **{N:Bouton d'action}** ekle."),
+ ('att', "{N:Placer une scène} ile YopNext kendi joystick'ini göstermez. Mini oyun sahnesine bir **{N:Joystick}** ve bir **{N:Bouton d'action}** ekle."),
  ('att', "“{N:une variable}” oku yalnızca bir kez, diyaloğun sonunda denetlenir. Mini oyundan çıkarmaz: {N:Aller à la scène} kullan."),
  ('p', "**Peki 3D?** Novel projesinin kartları 2D'dir. Bir hikâyeyi 3D oyunla birleştirmek için 2D ya da 3D proje oluştur: iki tür sahneyi de kabul eder. Hikâyeni harita olmadan {N:Dire} ve {N:Poser un choix} düğümleriyle anlat."),
 
  ('h2', "Daha fazlası", 'plus'),
- ('p', "Eksiksiz bir hikâye görmek için YopD'nin ana ekranında **{N:Exemples}** sekmesini açın ve “Pompon nerede?” projesini indirin: sayaç, gizli anahtar, şifreli sandık, oyuncunun adı ve 4 farklı son."),
+ ('p', "Eksiksiz bir hikâye görmek için YopNext'in ana ekranında **{N:Exemples}** sekmesini açın ve “Pompon nerede?” projesini indirin: sayaç, gizli anahtar, şifreli sandık, oyuncunun adı ve 4 farklı son."),
  ('p', "Kendinize ait bir düğüm mü istiyorsunuz? [Betikle düğüm oluşturmak](guide:noeud-script) kılavuzunu okuyun."),
 ]

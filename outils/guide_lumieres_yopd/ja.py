@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopDで2Dと3Dのライトを調整する"
+"""Guide « Régler les lumières » (YopNext), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNextで2Dと3Dのライトを調整する"
 MENU = "ライトを調整する"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopDで夜にする、ランプを置く、明るさを変える方法。2Dと3D、エディターでもノードでも。画像つき。"
+DESCRIPTION = "YopNextで夜にする、ランプを置く、明るさを変える方法。2Dと3D、エディターでもノードでも。画像つき。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 276 以降。"
-PIED = "YopD · ライトを調整する"
+DEPUIS = "ℹ️ YopNext テスト版 276 以降。"
+PIED = "YopNext · ライトを調整する"
 BLOCS = [
  ('h2', "2D：夜と、まわりを照らすオブジェクト", '2d'),
  ('p', "2Dでは、最初は全体が明るい状態です。まず夜にして、次に照らすオブジェクトを選びます。"),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "**{N:Cacher}** と **{N:Montrer}** のノードでもランプを消したりつけたりできますが、光といっしょにオブジェクトも消えます。"),
  ('h2', "ちらつくランプ", 'gresille'),
  ('p', "古い電球のように、ランプがランダムに強くなったり弱くなったりします："),
- ('img', 'lumieres/{langue}/gresille.png', "1秒に10回、YopDがランダムに選びます：強いか、弱いか"),
+ ('img', 'lumieres/{langue}/gresille.png', "1秒に10回、YopNextがランダムに選びます：強いか、弱いか"),
  ('ul', [
   "**{N:Répéter toutes les}**：`0.1` 秒、回数は `0` にするとずっと続きます。**{N:chaque}** の出口をつなぎます。",
   "**{N:Une chance sur 100}**：`70`% の確率でランプが強く光ります（**{N:oui}** の出口）。それ以外は弱く光ります（**{N:non}** の出口）。",

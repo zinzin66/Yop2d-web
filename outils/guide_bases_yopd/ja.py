@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : ja. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : ja. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "ノードの基本"
 MENU = "ノードの基本"
 SOUS_TITRE = "ミニカード：画像1枚、ノード数個、その設定。それだけです。"
-DESCRIPTION = "YopD 初心者向けミニカード：オブジェクトの移動、ジャンプ、スコア、ライフ、シーンの切り替え、音の再生など。つないだノードの画像と設定を紹介します。"
+DESCRIPTION = "YopNext 初心者向けミニカード：オブジェクトの移動、ジャンプ、スコア、ライフ、シーンの切り替え、音の再生など。つないだノードの画像と設定を紹介します。"
 DEPUIS = "**btn1**、**player**、**coin** などの名前は例です。自分のオブジェクトの名前を使ってください。"
-PIED = "YopD · ノードの基本"
+PIED = "YopNext · ノードの基本"
 BLOCS = [
 
  ('h2', "ボタンでオブジェクトを動かす", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**：選ぶもの：**btn1**。",
  ]),
- ('tip', "YopDの中では、ゲームが止まってプロジェクトに戻ります。"),
+ ('tip', "YopNextの中では、ゲームが止まってプロジェクトに戻ります。"),
 ]

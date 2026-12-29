@@ -1,11 +1,11 @@
-"""Guide « Créer une musique » (YopD), in English (same blocks as fr.py)."""
+"""Guide « Créer une musique » (YopNext), in English (same blocks as fr.py)."""
 TITRE = "Make music for your game"
 MENU = "Music"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "In YopD, the Music tool makes the music of your game with no music theory at all: you place ready-made blocks, choose among 34 instruments, or let YopD invent a tune."
+DESCRIPTION = "In YopNext, the Music tool makes the music of your game with no music theory at all: you place ready-made blocks, choose among 34 instruments, or let YopNext invent a tune."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 243. The screenshots are in French."
-PIED = "YopD · the Music tool"
+DEPUIS = "ℹ️ For YopNext, from test build 243. The screenshots are in French."
+PIED = "YopNext · the Music tool"
 BLOCS = [
  ('h2', "What we are going to do", 'but'),
  ('p', "The **Music** tool makes the music of your game, **with no music theory at all**. A tune is made of ready-made **blocks** (a melody, chords, a bass line, a rhythm) placed side by side, like bricks. Each row is played by an **instrument**."),
@@ -26,14 +26,14 @@ BLOCS = [
  ]),
  ('tip', "With **two fingers** on the grid, you move around and zoom. One finger sliding on the instrument column scrolls it."),
 
- ('h2', "3. Let YopD invent", 'inventer'),
+ ('h2', "3. Let YopNext invent", 'inventer'),
  ('ol', [
   "Tap **{N:Inventer...}**.",
   "Pick a mood: **{N:Joyeux}**, **{N:Calme}**, **{N:Mystère}**, **{N:Donjon}**, **{N:Pirate}**…",
   "The music plays right away. Tap **the same mood again** for another idea.",
   "When you like it, tap **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.jpg', "{N:Inventer une musique}: one mood, and YopD picks the blocks and the instruments"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: one mood, and YopNext picks the blocks and the instruments"),
  ('p', "Nothing is lost: **↶** brings your previous tune back."),
 
  ('h2', "4. Place a block", 'bloc'),
@@ -66,12 +66,12 @@ BLOCS = [
   "**{N:Défiler}**: your finger moves the grid instead of drawing. Tap it again to draw.",
   "**{N:Vider}** erases all the notes of the block.",
  ]),
- ('att', "A block placed several times in the tune changes **everywhere** when you edit its notes. YopD then offers **{N:Seulement celui-ci}**."),
+ ('att', "A block placed several times in the tune changes **everywhere** when you edit its notes. YopNext then offers **{N:Seulement celui-ci}**."),
 
  ('h2', "7. Create the sound and hear it in the game", 'son'),
  ('ol', [
   "Tap **{N:Créer le son}**: a window opens, with the name, the length and the size of the tune.",
-  "Change the **name** if you want, then tap **{N:Valider}**. YopD then writes the file: a few seconds.",
+  "Change the **name** if you want, then tap **{N:Valider}**. YopNext then writes the file: a few seconds.",
   "Tap **{N:Musique de cette scène}**: the open scene will play this music.",
  ]),
  ('img', 'musique_10.jpg', "The {N:Créer le son} window: the name, then {N:Valider} or {N:Annuler}"),

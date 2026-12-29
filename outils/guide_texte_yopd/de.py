@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en allemand (mêmes blocs que fr.py)."""
+"""Guide « Écrire et placer un texte » (YopNext), en allemand (mêmes blocs que fr.py)."""
 TITRE = "Text in deinem Spiel schreiben und platzieren"
 MENU = "Text"
 SOUS_TITRE = "Anleitung · mit Bildschirmfotos"
-DESCRIPTION = "In YopD schreibst du im Fenster Text einen Punktestand, eine Anweisung oder eine Nachricht, platzierst sie mit dem Finger auf der echten Szene und wählst Schrift, Farbe und Umriss."
+DESCRIPTION = "In YopNext schreibst du im Fenster Text einen Punktestand, eine Anweisung oder eine Nachricht, platzierst sie mit dem Finger auf der echten Szene und wählst Schrift, Farbe und Umriss."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 252. Die Bildschirmfotos sind auf Französisch."
-PIED = "YopD · das Fenster Text"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 252. Die Bildschirmfotos sind auf Französisch."
+PIED = "YopNext · das Fenster Text"
 BLOCS = [
  ('h2', "Was wir vorhaben", 'but'),
  ('p', "Ein Punktestand, eine Anweisung, die Beschriftung eines Knopfs: Im Fenster **Text** kannst du einen Text an einem Ort **schreiben**, **platzieren** und **verzieren**. Dabei siehst du die ganze Zeit deine echte Szene."),

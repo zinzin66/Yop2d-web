@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en espagnol (mêmes blocs que fr.py)."""
-TITRE = "Retocar una imagen en YopD"
+"""Guide « Retoucher une image » (YopNext), en espagnol (mêmes blocs que fr.py)."""
+TITRE = "Retocar una imagen en YopNext"
 MENU = "Retoque"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "En YopD, la herramienta Retoque corrige los pequeños defectos de una imagen sin salir del motor: borrar una raya que sobra, hacer transparente un fondo, repintar un detalle, recortar, voltear, aclarar. También sirve para dibujar en pixel art, imagen por imagen."
+DESCRIPTION = "En YopNext, la herramienta Retoque corrige los pequeños defectos de una imagen sin salir del motor: borrar una raya que sobra, hacer transparente un fondo, repintar un detalle, recortar, voltear, aclarar. También sirve para dibujar en pixel art, imagen por imagen."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 279. Las capturas están en francés."
-PIED = "YopD · la herramienta Retoque"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 279. Las capturas están en francés."
+PIED = "YopNext · la herramienta Retoque"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
- ('p', "Una imagen importada suele tener un **pequeño defecto**: una raya que sobra, un fondo blanco que tapa el decorado, vacío alrededor del personaje, colores demasiado oscuros. La herramienta **{N:Retouche}** lo corrige **dentro de YopD**, con el dedo, sin ningún programa de dibujo."),
+ ('p', "Una imagen importada suele tener un **pequeño defecto**: una raya que sobra, un fondo blanco que tapa el decorado, vacío alrededor del personaje, colores demasiado oscuros. La herramienta **{N:Retouche}** lo corrige **dentro de YopNext**, con el dedo, sin ningún programa de dibujo."),
  ('img', 'retouche_1.jpg', "La herramienta {N:Retouche}: la imagen a la izquierda, la barra de las 8 herramientas colocada encima, los ajustes a la derecha"),
  ('tip', "El tablero gris que hay detrás de la imagen no forma parte de la imagen: muestra lo que es **transparente**. En el juego, ahí se verá el decorado."),
 

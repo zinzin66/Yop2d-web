@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Photo de la fenêtre « Réglages » (roue ⚙ de l'accueil de YopD) dans les 13 langues, prise par le robot de YopD (mot « accueil ») :
-    YOPD=<clone de YopD> YOPD_BIN=<dossier bin compilé par outils_essai/controle/compiler.sh> SORTIE=<dossier de travail> python3 outils/photo_reglages_yopd.py [langue…]
+"""Photo de la fenêtre « Réglages » (roue ⚙ de l'accueil de YopNext) dans les 13 langues, prise par le robot de YopNext (mot « accueil ») :
+    YOPD=<clone de YopNext> YOPD_BIN=<dossier bin compilé par outils_essai/controle/compiler.sh> SORTIE=<dossier de travail> python3 outils/photo_reglages_yopd.py [langue…]
         -> yopd/guides/img/reglages/<langue>.png
 À RELANCER si cette fenêtre change (utilisée par les aides « accueil » et « langue »). ESSAI = le numéro écrit en bas de la fenêtre."""
 import os, sys

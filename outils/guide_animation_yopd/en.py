@@ -1,17 +1,17 @@
-"""Guide "Create an animation" for YopD, in English."""
+"""Guide "Create an animation" for YopNext, in English."""
 TITRE = "Create an animation"
 MENU = "Animation"
 SOUS_TITRE = "Guide · cartoon-style frames, sprite sheets, moving objects"
-DESCRIPTION = "With YopD's Animation tool, you make a character walk from several images or a sprite sheet, and you move any object of the scene by dragging it with your finger. Nothing to write, with a preview inside the real scene."
+DESCRIPTION = "With YopNext's Animation tool, you make a character walk from several images or a sprite sheet, and you move any object of the scene by dragging it with your finger. Nothing to write, with a preview inside the real scene."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test version 248. The Animation tool works in 2D scenes. The screenshots are in French."
-PIED = "YopD · create an animation"
+DEPUIS = "ℹ️ For YopNext, from test version 248. The Animation tool works in 2D scenes. The screenshots are in French."
+PIED = "YopNext · create an animation"
 BLOCS = [
  ('h2', "Two kinds of animation", 'deux'),
- ('p', "To bring a game to life, you need two different things. YopD puts them in **one single tool**:"),
+ ('p', "To bring a game to life, you need two different things. YopNext puts them in **one single tool**:"),
  ('ul', [
   "**{N:Avec plusieurs images}**: like a cartoon. Drawings that are almost the same follow each other very quickly, and the character seems to walk. It walks **on the spot**.",
-  "**{N:Faire bouger un objet}**: the object moves forward, turns, grows or disappears. You show where it must be at certain moments, and YopD does the rest of the way.",
+  "**{N:Faire bouger un objet}**: the object moves forward, turns, grows or disappears. You show where it must be at certain moments, and YopNext does the rest of the way.",
  ]),
  ('p', "And you can **mix both**: a penguin that walks with its feet while it crosses the screen (see step 5)."),
 
@@ -44,21 +44,21 @@ BLOCS = [
  ]),
 
  ('h2', "3. Cut a sprite sheet", 'planche'),
- ('p', "On the Internet, all the drawings of a character are often stored **in one big image**: a sprite sheet. YopD cuts it for you."),
+ ('p', "On the Internet, all the drawings of a character are often stored **in one big image**: a sprite sheet. YopNext cuts it for you."),
  ('ol', [
   "In the screen of step 2, tap **{N:Découper une planche...}**, then choose the image.",
-  "YopD finds the number of **{N:Colonnes}** and **{N:Lignes}** by itself. If the grid is wrong, correct it with **–** and **+**. **{N:Trouver pour moi}** searches again.",
+  "YopNext finds the number of **{N:Colonnes}** and **{N:Lignes}** by itself. If the grid is wrong, correct it with **–** and **+**. **{N:Trouver pour moi}** searches again.",
   "At first, only the first row is kept, because there is often one animation per row. Tap another row, or **{N:Toutes}** to keep the whole sheet.",
   "Tap a cell to keep it or remove it. Empty cells are already removed.",
   "Look at the preview, then tap **{N:Créer l'animation}**.",
  ]),
  ('img', 'animation_3.jpg', "A sheet with 6 columns and 2 rows, cut automatically. The first row is kept"),
- ('att', "A sheet must have a **transparent** background. If its background is white or coloured, YopD still finds the cells, but the background will stay visible around the character."),
+ ('att', "A sheet must have a **transparent** background. If its background is white or coloured, YopNext still finds the cells, but the background will stay visible around the character."),
 
  ('h2', "4. Move an object", 'bouger'),
  ('p', "In the scene, tap the object you want to move, then **{N:Outils}**, **{N:Animation...}** and the **{N:Faire bouger un objet}** card. You can also choose it afterwards, in the list: on the right, **{N:Objets de la scène}** shows everything you have already placed (images, texts, buttons, particles…) and **{N:Images du projet}** shows your images."),
  ('img', 'animation_4.jpg', "The list to choose what moves: each object of the scene has its picture"),
- ('p', "Everything is based on **keys**. A key is a snapshot of the object at one moment: where it is, its size, its tilt. Between two keys, YopD moves the object by itself."),
+ ('p', "Everything is based on **keys**. A key is a snapshot of the object at one moment: where it is, its size, its tilt. Between two keys, YopNext moves the object by itself."),
  ('ol', [
   "At the bottom is the timeline. The first key, at 0 seconds, is the start. The **red line** shows the moment you are at.",
   "Drag the red line to the moment you want, for example 1 second.",
@@ -89,7 +89,7 @@ BLOCS = [
   "Add other blocks after it: walk, jump, walk…",
  ]),
  ('p', "Tap a block to set its **{N:Vitesse}**, its **{N:Durée}**, or to use **{N:Changer l'animation...}**. Between two blocks, the character goes back to its normal animation."),
- ('tip', "The **Animation test** project, on YopD's home page, **{N:Exemples}** tab, shows all of this: a penguin walks, jumps, turns around and comes back. Open its movement “promenade” with **{N:Modifier une animation...}** to see how it is made."),
+ ('tip', "The **Animation test** project, on YopNext's home page, **{N:Exemples}** tab, shows all of this: a penguin walks, jumps, turns around and comes back. Open its movement “promenade” with **{N:Modifier une animation...}** to see how it is made."),
 
  ('h2', "6. Start an animation with a node", 'noeuds'),
  ('p', "A movement placed in the scene starts by itself at the beginning of the game. To start it **at a precise moment**, use nodes:"),
@@ -113,7 +113,7 @@ BLOCS = [
  ('ul', [
   "**Fewer keys look better.** Two or three keys often give a smoother movement than ten.",
   "**For a loop without a jump**, the last key must look like the first one.",
-  "**Your images must all have the same size**, otherwise the character shakes. A sheet cut by YopD never has this problem.",
+  "**Your images must all have the same size**, otherwise the character shakes. A sheet cut by YopNext never has this problem.",
   "**For an enemy that paces back and forth**, you don't need keys: the **{N:Patrouille}** way of moving is enough.",
  ]),
 ]

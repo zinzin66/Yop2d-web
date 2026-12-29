@@ -1,11 +1,11 @@
-"""Guide « Réglages de la scène » (YopD), en japonais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD のシーンの設定"
+"""Guide « Réglages de la scène » (YopNext), en japonais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext のシーンの設定"
 MENU = "シーンの設定"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD のシーン設定ウィンドウ：1 秒あたりのコマ数、主人公を追うカメラ、背景、空、重力、音楽、画面のスタイルを、ノードなしで決められます。"
+DESCRIPTION = "YopNext のシーン設定ウィンドウ：1 秒あたりのコマ数、主人公を追うカメラ、背景、空、重力、音楽、画面のスタイルを、ノードなしで決められます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。"
-PIED = "YopD · シーンの設定"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットは英語です。"
+PIED = "YopNext · シーンの設定"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "このウィンドウでは、1 つのオブジェクトではなく**シーン全体**のことを決めます。カメラ、背景、重力、音楽、画面の色などです。"),

@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue fr. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue fr. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Régler la zone de contact d'un objet"
 MENU = "Zone de contact"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Dans YopD, l'outil Zone de contact dit où une image touche vraiment les autres : rectangle, rond, contour automatique ou points à la main. Fini les contacts dans le vide autour du dessin."
+DESCRIPTION = "Dans YopNext, l'outil Zone de contact dit où une image touche vraiment les autres : rectangle, rond, contour automatique ou points à la main. Fini les contacts dans le vide autour du dessin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 286."
-PIED = "YopD · Zone de contact"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 286."
+PIED = "YopNext · Zone de contact"
 BLOCS = [
 
  ('h2', "À quoi ça sert", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}** : tire les ronds blancs. **{N:Serrer sur le dessin}** le met tout de suite à la bonne taille.",
   "**{N:Rond}** : le meilleur choix pour une balle ou un personnage rond.",
-  "**{N:Automatique}** : YopD suit le contour du dessin, sans la partie transparente. **{N:Simple}**, **{N:Moyen}** ou **{N:Précis}** règle la finesse.",
+  "**{N:Automatique}** : YopNext suit le contour du dessin, sans la partie transparente. **{N:Simple}**, **{N:Moyen}** ou **{N:Précis}** règle la finesse.",
   "**{N:À la main}** : tu poses les points toi-même.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} a suivi le dessin en L : le creux ne compte plus"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "La zone est rangée avec l'image : tous les objets qui la montrent en profitent, c'est **{N:Cette image partout}**. Si tu ouvres l'outil depuis un objet, tu peux choisir **{N:Cet objet seulement}** : les autres ne changent pas."),
 
  ('h2', "5. Essayer sans lancer le jeu", 'essayer'),
- ('p', "Touche **{N:Essayer}**, puis glisse la balle orange contre ton dessin : YopD te dit si ça touche. **{N:Faire tomber des balles}** montre comment elles roulent dessus."),
+ ('p', "Touche **{N:Essayer}**, puis glisse la balle orange contre ton dessin : YopNext te dit si ça touche. **{N:Faire tomber des balles}** montre comment elles roulent dessus."),
  ('img', 'zone_4.jpg', "La balle orange est sur la zone : ça touche"),
 
  ('h2', "Bon à savoir", 'savoir'),
  ('ul', [
   "**Personnage de plateforme** : préfère un rond ou un rectangle. Avec un contour précis, il peut s'accrocher aux petits angles.",
   "**Personnage animé** : une seule zone sert pour toutes ses images.",
-  "**Nouvelle image** : la première fois que tu la poses, YopD met un rectangle serré autour du dessin. Les images déjà utilisées dans ton projet ne changent pas.",
+  "**Nouvelle image** : la première fois que tu la poses, YopNext met un rectangle serré autour du dessin. Les images déjà utilisées dans ton projet ne changent pas.",
   "**Le doigt** : **{N:Au clic sur un objet}** réagit toujours sur toute l'image.",
  ]),
 

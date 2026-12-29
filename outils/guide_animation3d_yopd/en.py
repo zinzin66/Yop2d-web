@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : en. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Animate a 3D model in YopD"
+"""Guide « Animer un modèle 3D » (YopNext), langue : en. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Animate a 3D model in YopNext"
 MENU = "3D animation"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "Open a chest, make a robot wave, move a character's arms: YopD's 3D animation tool animates a 3D model with your finger, with nothing else to install."
+DESCRIPTION = "Open a chest, make a robot wave, move a character's arms: YopNext's 3D animation tool animates a 3D model with your finger, with nothing else to install."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 267. The screenshots are in French."
-PIED = "YopD · 3D animation"
+DEPUIS = "ℹ️ For YopNext, from test build 267. The screenshots are in French."
+PIED = "YopNext · 3D animation"
 BLOCS = [
  ('h2', "What it is for", 'but'),
- ('p', "A 3D model often comes without any movement. With the **{N:Animation 3D}** tool, you make it move right inside YopD. There are 3 ways:"),
+ ('p', "A 3D model often comes without any movement. With the **{N:Animation 3D}** tool, you make it move right inside YopNext. There are 3 ways:"),
  ('ul', [
   "**{N:Pièces}**: move one part of the model, such as the lid of a chest, a door or a wheel.",
   "**{N:Squelette}**: bend the arms, legs or head of a character that already has bones.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**On the left**: the list of parts or bones. You can also tap the part on the model. A yellow ball shows the chosen one.",
   "**In the middle**: drag your finger to turn around the model.",
   "**On the right**: the sliders of the part. The **{N:Tourner}** page tilts or turns it, the **{N:Déplacer, taille}** page moves it or makes it bigger or smaller.",
-  "**At the bottom**: the keyframes. A keyframe is a pose at a given moment. YopD works out the movement between two poses by itself.",
+  "**At the bottom**: the keyframes. A keyframe is a pose at a given moment. YopNext works out the movement between two poses by itself.",
  ]),
 
  ('h2', "Example: a chest that opens", 'coffre'),

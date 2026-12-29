@@ -1,11 +1,11 @@
-"""Guia “Criar um nó com um script” (YopD), em português (traduzido por Claude, NÃO REVISADO). Mesmos blocos que fr.py."""
+"""Guia “Criar um nó com um script” (YopNext), em português (traduzido por Claude, NÃO REVISADO). Mesmos blocos que fr.py."""
 TITRE = "Criar um nó com um script"
 MENU = "Criar um nó com um script"
 SOUS_TITRE = "Guia · passo a passo, com capturas de tela"
-DESCRIPTION = "No YopD, transformar um pequeno script Lua em nó: escrevê-lo, verificá-lo, encontrá-lo no menu “+” e ligá-lo aos outros nós."
+DESCRIPTION = "No YopNext, transformar um pequeno script Lua em nó: escrevê-lo, verificá-lo, encontrá-lo no menu “+” e ligá-lo aos outros nós."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 199. As capturas de tela estão em francês."
-PIED = "YopD · criar um nó com um script"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 199. As capturas de tela estão em francês."
+PIED = "YopNext · criar um nó com um script"
 BLOCS = [
  ('h2', "O que vamos fazer", 'but'),
  ('p', "Vamos escrever um pequeno script que cura o herói e depois usá-lo como qualquer outro nó: o nó **Soigner** (curar), com uma caixa e duas saídas. Depois de escrito, qualquer pessoa pode colocá-lo sem nunca ver o script."),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. Verificar", 'verifier'),
- ('p', "Toque no script na lista. A linha de baixo diz o que o YopD entendeu: “Nó “Soigner” · 1 caixa(s) · 2 saída(s) · menu “+” dos nós”. Se houver um erro, ela diz qual e em que linha."),
+ ('p', "Toque no script na lista. A linha de baixo diz o que o YopNext entendeu: “Nó “Soigner” · 1 caixa(s) · 2 saída(s) · menu “+” dos nós”. Se houver um erro, ela diz qual e em que linha."),
  ('img', 'noeud_script_3.jpg', "O script é reconhecido como um nó: 1 caixa, 2 saídas"),
  ('tip', "O nome do nó vem da linha `-- node:`, não do nome do arquivo. Mesmo assim, você pode dar um nome claro ao arquivo com {N:Renommer}."),
 
@@ -46,7 +46,7 @@ BLOCS = [
   "Em {N:Chercher :}, escreva “soi”. Seu nó também fica na família {N:Jeu et scènes}.",
  ]),
  ('img', 'noeud_script_4.jpg', "A busca “soi”: dois nós “Soigner”"),
- ('att', "Há **dois** “Soigner”! Na lista, o **verde** é o seu script. O **azul** é um nó que já existe no YopD (caixas Pontos e Máximo). Escolha o verde. Para evitar confusão, dê aos seus nós um nome que ainda não exista no YopD."),
+ ('att', "Há **dois** “Soigner”! Na lista, o **verde** é o seu script. O **azul** é um nó que já existe no YopNext (caixas Pontos e Máximo). Escolha o verde. Para evitar confusão, dê aos seus nós um nome que ainda não exista no YopNext."),
  ('p', "No cartão colocado: o primeiro menu escolhe o objeto (no script ele se chama `self`), depois vem a caixa **quantite**. À direita, três saídas: **soigne**, **deja_plein** e **{N:ensuite}**."),
 
  ('img', 'noeud_script_5.jpg', 'Seu cartão “Soigner”: a caixa quantite e as saídas soigne, deja_plein, {N:ensuite}'),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "Para ir mais longe", 'plus'),
  ('p', "Um script também pode **dar um valor** sem cabeçalho de nó: coloque o nó verde **{N:Valeur d'un script}** e escolha o script; o valor dele é o que o script devolve com `return`."),
  ('code', 'vert'),
- ('p', "Todas as ordens que um script entende estão no guia [Os scripts no YopD](guide:scripts)."),
+ ('p', "Todas as ordens que um script entende estão no guia [Os scripts no YopNext](guide:scripts)."),
 ]

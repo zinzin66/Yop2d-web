@@ -1,15 +1,15 @@
-"""Guide "Create your own particle effects" for YopD, in Brazilian Portuguese (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
+"""Guide "Create your own particle effects" for YopNext, in Brazilian Portuguese (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
 TITRE = "Crie seus próprios efeitos de partículas"
 MENU = "Efeitos de partículas"
 SOUS_TITRE = "Guia · fogo, neve, faíscas, magia… em 2D e em 3D"
-DESCRIPTION = "Com a ferramenta Partículas do YopD, você cria seus próprios efeitos sem escrever nada: comece por um modelo (fogo, fumaça, neve, explosão…), ajuste com controles deslizantes vendo o resultado na hora, depois coloque o efeito na cena ou dispare-o com um nó. Em 2D e em 3D."
+DESCRIPTION = "Com a ferramenta Partículas do YopNext, você cria seus próprios efeitos sem escrever nada: comece por um modelo (fogo, fumaça, neve, explosão…), ajuste com controles deslizantes vendo o resultado na hora, depois coloque o efeito na cena ou dispare-o com um nó. Em 2D e em 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 247 (a ferramenta existe desde a versão de teste 235, o 3D desde a versão de teste 243). As capturas de tela estão em francês."
-PIED = "YopD · crie seus próprios efeitos de partículas"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 247 (a ferramenta existe desde a versão de teste 235, o 3D desde a versão de teste 243). As capturas de tela estão em francês."
+PIED = "YopNext · crie seus próprios efeitos de partículas"
 BLOCS = [
  ('h2', "O que são partículas?", 'quoi'),
  ('p', "Um efeito de partículas é **uma imagem pequena repetida dezenas de vezes**, que se move, cresce, muda de cor e depois some. Com uma imagem de chama que sobe, você tem um fogo. Com um floco que cai, neve. Com uma estrela que voa para todos os lados, um brilho de magia."),
- ('p', "No YopD, você cria seus efeitos em uma ferramenta à parte, **sem escrever nada**: você mexe nos controles e vê o resultado na hora."),
+ ('p', "No YopNext, você cria seus efeitos em uma ferramenta à parte, **sem escrever nada**: você mexe nos controles e vê o resultado na hora."),
 
  ('h2', "1. Abrir a ferramenta", 'ouvrir'),
  ('ol', [
@@ -60,7 +60,7 @@ BLOCS = [
  ('h2', "5. Escolher a imagem da partícula", 'image'),
  ('p', "Toque em **{N:Choisir une image...}**. Um menu bem no alto diz de onde vêm as imagens mostradas:"),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}**: algumas formas simples e 34 imagens que já vêm no YopD.",
+  "**{N:Images fournies avec YopNext (libres de droits)}**: algumas formas simples e 34 imagens que já vêm no YopNext.",
   "**Um tema de um módulo instalado**: por exemplo o módulo **Partículas** (50 imagens: folhas, flocos, gotas, estrelas, brilhos de luz, corações, notas…), organizadas em quatro temas.",
   "**{N:Plus d'images (Modules)...}**: leva você à aba **{N:Modules}** da tela inicial para instalar mais. Salve seu efeito antes.",
  ]),
@@ -79,7 +79,7 @@ BLOCS = [
  ('p', "Mais tarde, para mudar um efeito já colocado: toque no objeto na cena e, no Inspetor, a linha **{N:Effet}** deixa escolher outro, e **{N:Régler cet effet...}** reabre a ferramenta nele. Depois de **{N:Enregistrer}**, o objeto da cena fica com os novos ajustes."),
 
  ('h2', "7. Disparar um efeito com nós", 'noeuds'),
- ('p', "Um objeto colocado na cena toca seu efeito o tempo todo. Para um efeito que acontece **em um momento exato**, use dois nós. Seus efeitos aparecem na lista deles, ao lado dos efeitos do próprio YopD."),
+ ('p', "Um objeto colocado na cena toca seu efeito o tempo todo. Para um efeito que acontece **em um momento exato**, use dois nós. Seus efeitos aparecem na lista deles, ao lado dos efeitos do próprio YopNext."),
  ('ul', [
   "**{N:Particules}**: liga um efeito que dura em um objeto (uma tocha que pega fogo, o motor de um foguete).",
   "**{N:Salve de particules}**: dispara o efeito uma vez só no lugar do objeto (uma explosão, estrelas quando uma moeda é pega).",

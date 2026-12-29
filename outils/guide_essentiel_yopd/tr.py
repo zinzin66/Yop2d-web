@@ -1,11 +1,11 @@
-"""Fiche « L'essentiel à savoir » (YopD), en turc. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD hakkında bilmen gerekenler: dosyalar, birimler, konumlar"
+"""Fiche « L'essentiel à savoir » (YopNext), en turc. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext hakkında bilmen gerekenler: dosyalar, birimler, konumlar"
 MENU = "Bilmen gerekenler"
 SOUS_TITRE = "Elinin altında dursun diye kısa bir sayfa"
-DESCRIPTION = "YopD'nin okuyabildiği dosyalar (resim, ses, müzik, 3D, video, yazı tipi), birimler (metre, saniye, derece), sahnenin ve nesnelerin merkezi, sınırlar."
+DESCRIPTION = "YopNext'in okuyabildiği dosyalar (resim, ses, müzik, 3D, video, yazı tipi), birimler (metre, saniye, derece), sahnenin ve nesnelerin merkezi, sınırlar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 264 numaralı deneme sürümünden itibaren."
-PIED = "YopD · Bilmen gerekenler"
+DEPUIS = "ℹ️ YopNext için, 264 numaralı deneme sürümünden itibaren."
+PIED = "YopNext · Bilmen gerekenler"
 BLOCS = [
  ('h2', "10 satırda özet", 'resume'),
  ('ul', [
@@ -21,20 +21,20 @@ BLOCS = [
   "**Bir hesap şununla başlar**: `=`, örneğin `=score + 1`.",
  ]),
 
- ('h2', "YopD'nin okuyabildiği dosyalar", 'fichiers'),
+ ('h2', "YopNext'in okuyabildiği dosyalar", 'fichiers'),
  ('p', "Dosyaları **{N:Outils}** → **{N:Assets...}** ile eklersin: solda doğru klasörü seç, sonra **{N:Importer...}** düğmesine dokun. Aynı anda birkaç dosya alabilirsin."),
  ('table', ["Ne için", "Kabul edilen dosyalar", "Bilmekte fayda var"], [
   ["Resimler", "`.png` `.jpg` `.webp` `.bmp`", "**{N:Images}** klasörü. Karakter için PNG kullan: saydam arka planı korur."],
   ["2D animasyonlar", "Resimlerle aynı", "**{N:Animations}** klasörü. Numaralı birkaç resim ya da Animasyon aracının kestiği tek bir resim sayfası."],
   ["Sesler", "`.ogg` `.wav` `.mp3`", "**{N:Sons}** klasörü. Kısa sesler için: zıplama, para, patlama."],
   ["Müzikler", "`.ogg` `.wav` `.mp3`", "**{N:Musiques}** klasörü. Müzik kendiliğinden tekrar eder."],
-  ["3D modeller", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "**{N:Modèles 3D}** klasörü. Model birkaç dosyadan oluşuyorsa **hepsini birlikte** ya da `.zip` dosyasını seç. YopD onu kendisi GLB'ye çevirir."],
+  ["3D modeller", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "**{N:Modèles 3D}** klasörü. Model birkaç dosyadan oluşuyorsa **hepsini birlikte** ya da `.zip` dosyasını seç. YopNext onu kendisi GLB'ye çevirir."],
   ["Videolar", "`.mp4` `.webm`", "**{N:Vidéos}** klasörü. Android'de ve web oyununda oynar, PC'de henüz oynamaz."],
   ["Yazı tipleri", "`.ttf` `.otf`", "**{N:Polices}** klasörü. Bir metnin harflerini değiştirmek için."],
   ["Betikler", "`.lua`", "**{N:Scripts}** klasörü. İsteğe bağlı: düğümler yeterlidir."],
-  ["Prefab'lar", "`.prefab`", "**{N:Prefabs}** klasörü. YopD ile yapılmış hazır nesneler."],
-  ["3D araziler", "`.map3d`", "**{N:Maps 3D}** klasörü. YopD ile yapılmış manzaralar."],
-  ["Bütün bir proje", "`.zip`", "Paylaşılan bir YopD projesi. Açılış ekranından açılır."],
+  ["Prefab'lar", "`.prefab`", "**{N:Prefabs}** klasörü. YopNext ile yapılmış hazır nesneler."],
+  ["3D araziler", "`.map3d`", "**{N:Maps 3D}** klasörü. YopNext ile yapılmış manzaralar."],
+  ["Bütün bir proje", "`.zip`", "Paylaşılan bir YopNext projesi. Açılış ekranından açılır."],
  ]),
  ('tip', "Bir dosya en fazla **50 MB** olabilir. 2048 pikselden büyük bir resim kendiliğinden 2048'e küçültülür."),
 
@@ -94,7 +94,7 @@ BLOCS = [
  ('ul', [
   "**X**: sol ve sağ. **Y**: yükseklik. **Z**: uzağa (artı) ya da bize doğru (eksi).",
   "**Yer, 0 yüksekliğindedir.**",
-  "**YopD'nin küpü, topu ya da silindiri** için konum alttadır: 0 yüksekliğinde yerin üstünde durur.",
+  "**YopNext'in küpü, topu ya da silindiri** için konum alttadır: 0 yüksekliğinde yerin üstünde durur.",
   "**Bir GLB modeli**, yapan kişinin seçtiği başlangıç noktasını korur; bu çoğu zaman iki ayağın arasıdır. Dosyadaki 1 birim = 1 metre.",
   "**Ayarlar penceresinde** **{N:Position}** X ve Z'yi gösterir. Yüksekliği yeşil okla değiştirirsin.",
   "**Düğümlerde**, örneğin **{N:Placer à}** ya da **{N:Déplacer de}** düğümünde, ikinci sayı 3D'de Z'dir. Yükseklik için **{N:Hauteur (3D)}** vardır.",
@@ -108,7 +108,7 @@ BLOCS = [
   ["Para, küçük nesne", "100 piksel", "1 m"],
  ]),
  ('ul', [
-  "**Bir resim koyduğunda** YopD, ekrana sığsın diye önce onu 1.5 metre uzunluğunda yapar. Sonra Ayarlar penceresinde **{N:Largeur, hauteur}** değerini değiştir.",
+  "**Bir resim koyduğunda** YopNext, ekrana sığsın diye önce onu 1.5 metre uzunluğunda yapar. Sonra Ayarlar penceresinde **{N:Largeur, hauteur}** değerini değiştir.",
   "**Çok küçük bir resim bulanıklaşır**, onu büyüttüğünde. Biraz fazla büyük çizmek daha iyidir. Piksel sanatı için **{N:Pixels nets}** ayarını aç: [Rötuş rehberine bak](guide:retouche).",
   "**Resimlerin boyutunu makul tut**: çok sayıda dev resim, oyuncunun telefonunun belleğini doldurur.",
  ]),
@@ -140,12 +140,12 @@ BLOCS = [
   ["Aynı anda çalan müzik", "1 (sesler ise birbirine karışabilir)"],
  ]),
 
- ('h2', "YopD'nin hazırladığı dosyalar", 'exports'),
+ ('h2', "YopNext'in hazırladığı dosyalar", 'exports'),
  ('table', ["Dosya", "Kimin için"], [
-  ["`.apk`", "Android 8 ya da daha yenisine kurulacak bir oyun. Android'deki YopD ile hazırlanır."],
+  ["`.apk`", "Android 8 ya da daha yenisine kurulacak bir oyun. Android'deki YopNext ile hazırlanır."],
   ["`.html`", "Tarayıcıda açılan, tek dosyalık bir oyun."],
-  ["`.exe`", "Windows 10 ya da 11 için bir oyun. PC'deki YopD ile hazırlanır."],
-  ["`.zip`", "Projen: güvende tutmak ya da YopD'si olan birine vermek için."],
+  ["`.exe`", "Windows 10 ya da 11 için bir oyun. PC'deki YopNext ile hazırlanır."],
+  ["`.zip`", "Projen: güvende tutmak ya da YopNext'i olan birine vermek için."],
  ]),
  ('p', "Hepsi **{N:Projet}** menüsündedir, bak: [Proje menüsü](guide:projet)."),
 
@@ -160,9 +160,9 @@ BLOCS = [
  ('h2', "Çalışmıyorsa", 'souci'),
  ('ul', [
   "**Nesnem kayboldu**: belki piksel yazdın. X = 500, 500 metre sağda demektir! **{N:Position}** değerlerini yeniden 0 ve 0 yap.",
-  "**Nesnem yukarı değil aşağı gidiyor**: YopD'de yukarı çıkmak, Y'nin artması demektir.",
+  "**Nesnem yukarı değil aşağı gidiyor**: YopNext'te yukarı çıkmak, Y'nin artması demektir.",
   "**Nesnem çok fazla hızlı**: 200 hız, saniyede 200 metre demektir. 4'ü dene.",
-  "**3D modelim kabul edilmiyor**: YopD'nin mesajını oku. Çoğu zaman modelin bir dosyası eksiktir ya da model çok büyük veya sıkıştırılmıştır.",
+  "**3D modelim kabul edilmiyor**: YopNext'in mesajını oku. Çoğu zaman modelin bir dosyası eksiktir ya da model çok büyük veya sıkıştırılmıştır.",
   "**3D modelim bembeyaz ya da gri**: resimleri büyük olasılıkla eksikti. Resimlerini de ya da `.zip` dosyasını seçerek yeniden içe aktar.",
   "**Resmimin arka planı beyaz**: JPG'de saydamlık yoktur. PNG kullan.",
  ]),

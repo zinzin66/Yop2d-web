@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : es. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : es. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "Lo básico con los nodos"
 MENU = "Lo básico con los nodos"
 SOUS_TITRE = "Mini fichas: una imagen, unos pocos nodos, los ajustes. Nada más."
-DESCRIPTION = "Mini fichas para empezar en YopD: mover un objeto, saltar, puntos, vidas, cambiar de escena, reproducir un sonido… Una imagen de los nodos conectados y sus ajustes."
+DESCRIPTION = "Mini fichas para empezar en YopNext: mover un objeto, saltar, puntos, vidas, cambiar de escena, reproducir un sonido… Una imagen de los nodos conectados y sus ajustes."
 DEPUIS = "Los nombres **btn1**, **player**, **coin**… son ejemplos: usa los nombres de tus objetos."
-PIED = "YopD · Lo básico con los nodos"
+PIED = "YopNext · Lo básico con los nodos"
 BLOCS = [
 
  ('h2', "Mover un objeto con un botón", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: elige **btn1**.",
  ]),
- ('tip', "En YopD, el juego se detiene y vuelves a tu proyecto."),
+ ('tip', "En YopNext, el juego se detiene y vuelves a tu proyecto."),
 ]

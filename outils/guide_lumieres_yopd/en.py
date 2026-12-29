@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : en. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Setting up lights in 2D and 3D in YopD"
+"""Guide « Régler les lumières » (YopNext), langue : en. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Setting up lights in 2D and 3D in YopNext"
 MENU = "Setting up lights"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "Make it night, place a lamp and change its strength in YopD, in 2D and 3D, in the editor or with nodes, with pictures."
+DESCRIPTION = "Make it night, place a lamp and change its strength in YopNext, in 2D and 3D, in the editor or with nodes, with pictures."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 276."
-PIED = "YopD · Setting up lights"
+DEPUIS = "ℹ️ For YopNext, from test build 276."
+PIED = "YopNext · Setting up lights"
 BLOCS = [
  ('h2', "In 2D: night and objects that give light", '2d'),
  ('p', "In 2D, everything is lit at the start. First make it night, then choose the objects that give light."),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "The **{N:Cacher}** and **{N:Montrer}** nodes also turn the lamp off and on, but the object disappears along with its light."),
  ('h2', "A lamp that flickers", 'gresille'),
  ('p', "The lamp shines bright, then weak, at random, like a worn-out bulb:"),
- ('img', 'lumieres/{langue}/gresille.png', "Ten times a second, YopD draws at random: bright or weak"),
+ ('img', 'lumieres/{langue}/gresille.png', "Ten times a second, YopNext draws at random: bright or weak"),
  ('ul', [
   "**{N:Répéter toutes les}**: `0.1` second, and `0` times so it never stops. Connect its **{N:chaque}** output.",
   "**{N:Une chance sur 100}**: `70`% of the time, the lamp shines bright (**{N:oui}** output). Otherwise it shines weakly (**{N:non}** output).",

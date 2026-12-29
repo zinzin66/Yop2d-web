@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de bir nesneyi almak, tutmak ve fırlatmak"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te bir nesneyi almak, tutmak ve fırlatmak"
 MENU = "Bir nesneyi almak ve fırlatmak"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de bir nesneyi yerden al, elde tut ve kavisli fırlat: 2D, 3D ve birinci şahıs görünümünde, düğüm resimleriyle."
+DESCRIPTION = "YopNext'te bir nesneyi yerden al, elde tut ve kavisli fırlat: 2D, 3D ve birinci şahıs görünümünde, düğüm resimleriyle."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 280 numaralı deneme sürümünden itibaren."
-PIED = "YopD · Bir nesneyi almak ve fırlatmak"
+DEPUIS = "ℹ️ YopNext için, 280 numaralı deneme sürümünden itibaren."
+PIED = "YopNext · Bir nesneyi almak ve fırlatmak"
 BLOCS = [
  ('p', "Kahraman bir topa dokunur: onu alır. Oyuncu bir düğmeye basar: top fırlar. Yöntem 2D ve 3D'de aynıdır."),
  ('img', 'prendre_1.jpg', "2D'de: top elde, sonra fırlatılmış"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "2D'de fırlatmak", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "Topun bir kopyası kahramanın önüne doğru gider ve biraz yükselir"),
  ('ul', [
-  "**{N:Bouton appuyé}**: YopD, **{N:Action}** düğmesini ekrana kendisi ekler. Onu değiştirmek için [Düğmeler ve arayüz](guide:interface#hud) rehberini oku.",
+  "**{N:Bouton appuyé}**: YopNext, **{N:Action}** düğmesini ekrana kendisi ekler. Onu değiştirmek için [Düğmeler ve arayüz](guide:interface#hud) rehberini oku.",
   "**{N:Tirer}**: hız ne kadar büyükse top o kadar uzağa gider.",
   "**{N:Pousser (angle, force)}**: `90` = yukarı. Güç ne kadar büyükse top o kadar yükselir. Düz bir atış için bu düğümü kaldır.",
   "**{N:Attendre}**, sonra **{N:Donner un tag}**: yarım saniye sonra top yeniden alınabilir.",

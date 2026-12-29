@@ -1,11 +1,11 @@
-"""Guide « Prefab » (YopD), en turc. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de prefab oluşturmak"
+"""Guide « Prefab » (YopNext), en turc. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te prefab oluşturmak"
 MENU = "Prefab"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de prefab, tek bir nesneye dönüştürülmüş bir sahnedir: adıyla birlikte bir karakter, bir düşman, bir düğme... Bir kez yapılır, düğümleriyle birlikte her yere konur."
+DESCRIPTION = "YopNext'te prefab, tek bir nesneye dönüştürülmüş bir sahnedir: adıyla birlikte bir karakter, bir düşman, bir düğme... Bir kez yapılır, düğümleriyle birlikte her yere konur."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · prefab'lar"
+DEPUIS = "ℹ️ YopNext için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · prefab'lar"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "**Prefab**, başka bir sahneye **tek bir nesne gibi** koyduğun küçük bir sahnedir. Düşmanını, düğmeni ya da karakterini **yalnızca bir kez** yaparsın, sonra istediğin kadar koyarsın. Resimleri, metinleri, düğümleri ve değişkenleri de onunla gelir."),

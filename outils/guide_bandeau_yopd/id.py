@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Menggeser, memutar, dan memiringkan objek 3D di YopD"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : id. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Menggeser, memutar, dan memiringkan objek 3D di YopNext"
 MENU = "Geser, putar, miringkan (3D)"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Bilah kecil untuk objek 3D di YopD: geser, putar, miringkan, perbesar, letakkan di tanah. Untuk membuat perosotan, atap, atau tong yang rebah."
+DESCRIPTION = "Bilah kecil untuk objek 3D di YopNext: geser, putar, miringkan, perbesar, letakkan di tanah. Untuk membuat perosotan, atap, atau tong yang rebah."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 280. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · Geser, putar, miringkan (3D)"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 280. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · Geser, putar, miringkan (3D)"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Di adegan 3D, sebuah bilah kecil muncul begitu kamu menyentuh objek. Gunanya untuk menggeser, memutar, memiringkan, dan mengubah ukurannya: perosotan, atap, tong yang rebah."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**: menutup bilah, dan tidak ada objek yang terpilih lagi. Praktis kalau tidak ada lagi tempat kosong untuk disentuh.",
  ]),
  ('img', 'bandeau_3.jpg', "Dengan {N:Taille}: tiga kubus berwarna, dan kubus putih di tengah"),
- ('tip', "Bilahnya mengganggu? Seret lewat pegangannya, 3 garis kecil di kiri. YopD mengingat tempatnya."),
+ ('tip', "Bilahnya mengganggu? Seret lewat pegangannya, 3 garis kecil di kiri. YopNext mengingat tempatnya."),
 
  ('h2', "Membuat perosotan", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "Atap: satu sisi miring 35, sisi lainnya -35"),
 
  ('h2', "Memiringkan selama game", 'jeu'),
- ('p', "Node **{N:Pencher un objet (3D)}** memiringkan objek saat game berjalan: jembatan angkat, pintu jebakan, jungkat-jungkit. Perlu YopD mulai uji coba 281."),
+ ('p', "Node **{N:Pencher un objet (3D)}** memiringkan objek saat game berjalan: jembatan angkat, pintu jebakan, jungkat-jungkit. Perlu YopNext mulai uji coba 281."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: arahnya. **{N:Tout droit}** menegakkan objek kembali.",
   "**{N:Angle (°)}**: angka yang sama seperti di **{N:Réglages}**. **{N:Secondes}**: lama gerakan; 0 = langsung.",

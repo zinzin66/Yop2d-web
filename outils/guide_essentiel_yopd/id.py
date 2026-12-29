@@ -1,11 +1,11 @@
-"""Fiche « L'essentiel à savoir » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Hal penting tentang YopD: file, satuan, posisi"
+"""Fiche « L'essentiel à savoir » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Hal penting tentang YopNext: file, satuan, posisi"
 MENU = "Hal-hal penting"
 SOUS_TITRE = "Lembar ringkas untuk disimpan di dekatmu"
-DESCRIPTION = "File yang bisa dibaca YopD (gambar, suara, musik, 3D, video, font), satuannya (meter, detik, derajat), titik tengah adegan dan objek, serta batas-batasnya."
+DESCRIPTION = "File yang bisa dibaca YopNext (gambar, suara, musik, 3D, video, font), satuannya (meter, detik, derajat), titik tengah adegan dan objek, serta batas-batasnya."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 264."
-PIED = "YopD · Hal-hal penting"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 264."
+PIED = "YopNext · Hal-hal penting"
 BLOCS = [
  ('h2', "Dalam 10 baris", 'resume'),
  ('ul', [
@@ -21,20 +21,20 @@ BLOCS = [
   "**Perhitungan diawali dengan** `=`: `=score + 1`.",
  ]),
 
- ('h2', "File yang bisa dibaca YopD", 'fichiers'),
+ ('h2', "File yang bisa dibaca YopNext", 'fichiers'),
  ('p', "Tambahkan file lewat **{N:Outils}** → **{N:Assets...}**: pilih folder yang tepat di kiri, lalu sentuh **{N:Importer...}**. Kamu bisa mengambil beberapa file sekaligus."),
  ('table', ["Untuk apa", "File yang diterima", "Perlu diketahui"], [
   ["Gambar", "`.png` `.jpg` `.webp` `.bmp`", "Folder **{N:Images}**. Untuk karakter, pakai PNG: latar transparannya tetap ada."],
   ["Animasi 2D", "Sama seperti gambar", "Folder **{N:Animations}**. Beberapa gambar bernomor, atau satu lembar gambar yang dipotong oleh alat Animasi."],
   ["Suara", "`.ogg` `.wav` `.mp3`", "Folder **{N:Sons}**. Untuk bunyi pendek: lompatan, koin, ledakan."],
   ["Musik", "`.ogg` `.wav` `.mp3`", "Folder **{N:Musiques}**. Musik berulang dengan sendirinya."],
-  ["Model 3D", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Folder **{N:Modèles 3D}**. Model yang terdiri dari beberapa file: pilih **semuanya sekaligus**, atau `.zip`-nya. YopD mengubahnya menjadi GLB secara otomatis."],
+  ["Model 3D", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Folder **{N:Modèles 3D}**. Model yang terdiri dari beberapa file: pilih **semuanya sekaligus**, atau `.zip`-nya. YopNext mengubahnya menjadi GLB secara otomatis."],
   ["Video", "`.mp4` `.webm`", "Folder **{N:Vidéos}**. Video bisa diputar di Android dan di game web, belum di PC."],
   ["Font", "`.ttf` `.otf`", "Folder **{N:Polices}**. Untuk mengganti bentuk huruf sebuah teks."],
   ["Skrip", "`.lua`", "Folder **{N:Scripts}**. Tidak wajib: node saja sudah cukup."],
-  ["Prefab", "`.prefab`", "Folder **{N:Prefabs}**. Objek siap pakai yang dibuat dengan YopD."],
-  ["Medan 3D", "`.map3d`", "Folder **{N:Maps 3D}**. Pemandangan yang dibuat dengan YopD."],
-  ["Seluruh proyek", "`.zip`", "Proyek YopD yang dibagikan. Bukalah dari layar awal."],
+  ["Prefab", "`.prefab`", "Folder **{N:Prefabs}**. Objek siap pakai yang dibuat dengan YopNext."],
+  ["Medan 3D", "`.map3d`", "Folder **{N:Maps 3D}**. Pemandangan yang dibuat dengan YopNext."],
+  ["Seluruh proyek", "`.zip`", "Proyek YopNext yang dibagikan. Bukalah dari layar awal."],
  ]),
  ('tip', "Ukuran file paling besar **50 MB**. Gambar yang lebih besar dari 2048 piksel otomatis dikecilkan menjadi 2048."),
 
@@ -94,7 +94,7 @@ BLOCS = [
  ('ul', [
   "**X**: kiri dan kanan. **Y**: ketinggian. **Z**: menjauh (plus) atau ke arah kita (minus).",
   "**Tanah ada di ketinggian 0.**",
-  "**Kubus, bola, atau silinder dari YopD** posisinya ada di bawah: di ketinggian 0, objek itu berdiri di tanah.",
+  "**Kubus, bola, atau silinder dari YopNext** posisinya ada di bawah: di ketinggian 0, objek itu berdiri di tanah.",
   "**Model GLB** tetap memakai titik asal pilihan pembuatnya, sering kali di antara kedua kaki. 1 satuan di file = 1 meter.",
   "**Di jendela Pengaturan**, **{N:Position}** menampilkan X dan Z. Ketinggian diubah dengan panah hijau.",
   "**Di node** seperti **{N:Placer à}** atau **{N:Déplacer de}**, angka kedua adalah Z dalam 3D. Untuk ketinggian, ada **{N:Hauteur (3D)}**.",
@@ -108,7 +108,7 @@ BLOCS = [
   ["Koin, objek kecil", "100 piksel", "1 m"],
  ]),
  ('ul', [
-  "**Saat kamu menaruh gambar**, YopD mula-mula memberinya panjang 1.5 meter, supaya muat di layar. Setelah itu, ubah **{N:Largeur, hauteur}** di jendela Pengaturan.",
+  "**Saat kamu menaruh gambar**, YopNext mula-mula memberinya panjang 1.5 meter, supaya muat di layar. Setelah itu, ubah **{N:Largeur, hauteur}** di jendela Pengaturan.",
   "**Gambar yang terlalu kecil menjadi buram** saat diperbesar. Lebih baik menggambar sedikit terlalu besar. Untuk pixel art, nyalakan **{N:Pixels nets}**: [lihat panduan Retus](guide:retouche).",
   "**Pakai gambar dengan ukuran wajar**: banyak gambar yang sangat besar memenuhi memori ponsel pemain.",
  ]),
@@ -140,12 +140,12 @@ BLOCS = [
   ["Musik yang diputar bersamaan", "1 (suara boleh bercampur)"],
  ]),
 
- ('h2', "Yang dibuat YopD", 'exports'),
+ ('h2', "Yang dibuat YopNext", 'exports'),
  ('table', ["File", "Untuk siapa"], [
-  ["`.apk`", "Game untuk dipasang di Android 8 atau lebih baru. Dibuat dengan YopD di Android."],
+  ["`.apk`", "Game untuk dipasang di Android 8 atau lebih baru. Dibuat dengan YopNext di Android."],
   ["`.html`", "Game dalam satu file, yang dibuka di browser."],
-  ["`.exe`", "Game untuk Windows 10 atau 11. Dibuat dengan YopD di PC."],
-  ["`.zip`", "Proyekmu, untuk disimpan dengan aman atau diberikan kepada orang yang punya YopD."],
+  ["`.exe`", "Game untuk Windows 10 atau 11. Dibuat dengan YopNext di PC."],
+  ["`.zip`", "Proyekmu, untuk disimpan dengan aman atau diberikan kepada orang yang punya YopNext."],
  ]),
  ('p', "Semuanya ada di menu **{N:Projet}**: lihat [Menu Proyek](guide:projet)."),
 
@@ -160,9 +160,9 @@ BLOCS = [
  ('h2', "Kalau tidak berhasil", 'souci'),
  ('ul', [
   "**Objek saya hilang**: mungkin kamu menulis piksel. X = 500 berarti 500 meter ke kanan! Kembalikan **{N:Position}** ke 0 dan 0.",
-  "**Objek saya turun, bukan naik**: di YopD, naik berarti Y bertambah.",
+  "**Objek saya turun, bukan naik**: di YopNext, naik berarti Y bertambah.",
   "**Objek saya terlalu cepat**: kecepatan 200 berarti 200 meter per detik. Coba 4.",
-  "**Model 3D saya ditolak**: baca pesan dari YopD. Sering kali ada file model yang kurang, atau modelnya terlalu besar atau terkompresi.",
+  "**Model 3D saya ditolak**: baca pesan dari YopNext. Sering kali ada file model yang kurang, atau modelnya terlalu besar atau terkompresi.",
   "**Model 3D saya putih atau abu-abu semua**: gambarnya mungkin tidak ikut. Impor lagi dan pilih juga gambarnya, atau `.zip`-nya.",
   "**Gambar saya berlatar putih**: JPG tidak punya transparansi. Pakai PNG.",
  ]),

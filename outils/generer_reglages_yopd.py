@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Lit les RÉGLAGES dans le code de YopD et dit lesquels n'ont pas de fiche dans outils/recherche_yopd/reglages.py.
+"""Lit les RÉGLAGES dans le code de YopNext et dit lesquels n'ont pas de fiche dans outils/recherche_yopd/reglages.py.
 
-    python3 outils/generer_reglages_yopd.py <clone de YopD>
+    python3 outils/generer_reglages_yopd.py <clone de YopNext>
     puis python3 outils/generer_recherche_yopd.py
 
 - Refait outils/recherche_yopd/reglages.json : façons de bouger, valeurs de départ, choix des menus, noms traduits.
 - S'ARRÊTE (sans rien écrire) s'il trouve un réglage sans fiche, ou une fiche dont le réglage n'existe plus.
-À lancer quand un essai de YopD ajoute ou renomme un réglage. Pour l'instant : l'Inspecteur (fenêtre « Réglages »),
+À lancer quand un essai de YopNext ajoute ou renomme un réglage. Pour l'instant : l'Inspecteur (fenêtre « Réglages »),
 la fenêtre « Comportement » et la fenêtre « Écran du jeu ».
 """
 import glob, json, os, re, sys
@@ -54,7 +54,7 @@ def lire(clone):
     for nom in set(re.findall(r'\b(Creer\w+)\((?:icones|place|apparence|comportement|variables)\b', bloc)) - {'CreerReglagesPropres'}:
         definition = [(c, m) for c in codes.values() for m in re.finditer(r'void %s\(UIElement\* \w+\)' % nom, c)]
         if not definition:
-            sys.exit('%s : introuvable dans le code de YopD' % nom)
+            sys.exit('%s : introuvable dans le code de YopNext' % nom)
         vus |= textes(corps(definition[0][0], definition[0][1].end()))
     vus |= textes(corps(code, code.index('void MontrerReglagesObjet()')))   # les titres qui changent selon l'objet
     vus |= textes(corps(codes['InspecteurPixelsYop.inl'], codes['InspecteurPixelsYop.inl'].index('void TitresIp(')))
@@ -126,10 +126,10 @@ def principal(clone):
     for cle in sorted(set(compo) - set(fiches)):
         fautes.append('Réglage de « Comportement » sans fiche : %s (« %s »)' % (cle, compo[cle]['nom']))
     for cle in sorted(set(fiches) - set(compo)):
-        fautes.append("La fiche %s ne correspond plus à un réglage de YopD" % cle)
+        fautes.append("La fiche %s ne correspond plus à un réglage de YopNext" % cle)
     for cle in set(fiches) & set(compo):
         if fiches[cle]['noms'][0] != compo[cle]['nom']:
-            fautes.append('%s : YopD dit « %s », la fiche dit « %s »' % (cle, compo[cle]['nom'], fiches[cle]['noms'][0]))
+            fautes.append('%s : YopNext dit « %s », la fiche dit « %s »' % (cle, compo[cle]['nom'], fiches[cle]['noms'][0]))
     tables = {f[:-5]: json.load(open(os.path.join(clone, 'bin/Data/Yop/langues', f), encoding='utf-8'))
               for f in sorted(os.listdir(os.path.join(clone, 'bin/Data/Yop/langues'))) if f.endswith('.json')}
     voulus = {n for g in REGLAGES for n in g['noms']} | {n for _, _, chemin in LIEUX for n in chemin}
@@ -139,7 +139,7 @@ def principal(clone):
     for langue, table in tables.items():
         manque = sorted(voulus - set(table))
         if manque:
-            fautes.append('Noms inconnus de YopD en %s : %s' % (langue, ', '.join(manque)))
+            fautes.append('Noms inconnus de YopNext en %s : %s' % (langue, ', '.join(manque)))
     if fautes:
         sys.exit('\n'.join(fautes) + '\n-> outils/recherche_yopd/reglages.py (rien écrit)')
     donnees = dict(compo=compo, choix=choix, noms={l: {n: t[n] for n in sorted(voulus)} for l, t in tables.items()})

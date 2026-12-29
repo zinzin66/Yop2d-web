@@ -1,11 +1,11 @@
-"""Guide « Caméra d'une scène 3D » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Mengatur kamera adegan 3D di YopD"
+"""Guide « Caméra d'une scène 3D » (YopNext), langue : id. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Mengatur kamera adegan 3D di YopNext"
 MENU = "Kamera adegan 3D"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Memilih pandangan game 3D di YopD: di belakang pahlawan, dari matanya, dari atas, atau seperti di editor, tanpa satu node pun."
+DESCRIPTION = "Memilih pandangan game 3D di YopNext: di belakang pahlawan, dari matanya, dari atas, atau seperti di editor, tanpa satu node pun."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · Kamera adegan 3D"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · Kamera adegan 3D"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Kamu memilih bagaimana pemain melihat game 3D-mu: di belakang pahlawan, dari matanya, dari atas... **Tidak perlu node**."),

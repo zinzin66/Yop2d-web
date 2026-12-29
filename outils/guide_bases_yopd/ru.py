@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : ru. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : ru. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "Основы работы с узлами"
 MENU = "Основы работы с узлами"
 SOUS_TITRE = "Мини-карточки: одна картинка, несколько узлов, настройки. И всё."
-DESCRIPTION = "Мини-карточки для начинающих в YopD: движение объекта, прыжок, счёт, жизни, смена сцены, звук… Картинка соединённых узлов и их настройки."
+DESCRIPTION = "Мини-карточки для начинающих в YopNext: движение объекта, прыжок, счёт, жизни, смена сцены, звук… Картинка соединённых узлов и их настройки."
 DEPUIS = "Имена **btn1**, **player**, **coin**… — это примеры: используй имена своих объектов."
-PIED = "YopD · Основы работы с узлами"
+PIED = "YopNext · Основы работы с узлами"
 BLOCS = [
 
  ('h2', "Двигать объект кнопкой", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: выбери **btn1**.",
  ]),
- ('tip', "В YopD игра останавливается, и ты возвращаешься к своему проекту."),
+ ('tip', "В YopNext игра останавливается, и ты возвращаешься к своему проекту."),
 ]

@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Construire avec la grille aimantée dans YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Construire avec la grille aimantée dans YopNext"
 MENU = "Construire avec la grille (3D)"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Construire une maison ou une route en 3D dans YopD : la grille colle les pièces bord à bord, avec pinceau, rectangle et gomme, et les murs sont solides."
+DESCRIPTION = "Construire une maison ou une route en 3D dans YopNext : la grille colle les pièces bord à bord, avec pinceau, rectangle et gomme, et les murs sont solides."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 276. Les captures sont en français."
-PIED = "YopD · Construire avec la grille (3D)"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 276. Les captures sont en français."
+PIED = "YopNext · Construire avec la grille (3D)"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
  ('p', "Dans une scène 3D, la grille aimantée colle les pièces bord à bord : murs, sols, routes. Tu construis une maison sans régler chaque position à la main."),

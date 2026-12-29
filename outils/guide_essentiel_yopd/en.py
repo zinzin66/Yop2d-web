@@ -1,11 +1,11 @@
-"""Fiche « L'essentiel à savoir » (YopD), en anglais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD essentials: files, units, positions"
+"""Fiche « L'essentiel à savoir » (YopNext), en anglais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext essentials: files, units, positions"
 MENU = "The essentials"
 SOUS_TITRE = "A sheet to keep at hand"
-DESCRIPTION = "The files YopD can read (images, sounds, music, 3D, videos, fonts), the units (metres, seconds, degrees), the centre of the scene and of objects, the limits."
+DESCRIPTION = "The files YopNext can read (images, sounds, music, 3D, videos, fonts), the units (metres, seconds, degrees), the centre of the scene and of objects, the limits."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 264."
-PIED = "YopD · The essentials"
+DEPUIS = "ℹ️ For YopNext, from test build 264."
+PIED = "YopNext · The essentials"
 BLOCS = [
  ('h2', "In 10 lines", 'resume'),
  ('ul', [
@@ -21,20 +21,20 @@ BLOCS = [
   "**A calculation starts with** `=`: `=score + 1`.",
  ]),
 
- ('h2', "The files YopD can read", 'fichiers'),
+ ('h2', "The files YopNext can read", 'fichiers'),
  ('p', "You add them with **{N:Outils}** → **{N:Assets...}**: choose the right folder on the left, then tap **{N:Importer...}**. You can pick several at once."),
  ('table', ["What for", "Accepted files", "Good to know"], [
   ["Images", "`.png` `.jpg` `.webp` `.bmp`", "Folder **{N:Images}**. For a character, use a PNG: it keeps the transparent background."],
   ["2D animations", "The same as images", "Folder **{N:Animations}**. Several numbered images, or one sheet that the Animation tool cuts up."],
   ["Sounds", "`.ogg` `.wav` `.mp3`", "Folder **{N:Sons}**. For short noises: jump, coin, explosion."],
   ["Music", "`.ogg` `.wav` `.mp3`", "Folder **{N:Musiques}**. Music repeats by itself."],
-  ["3D models", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Folder **{N:Modèles 3D}**. A model made of several files: choose them **all together**, or its `.zip`. YopD turns it into a GLB by itself."],
+  ["3D models", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Folder **{N:Modèles 3D}**. A model made of several files: choose them **all together**, or its `.zip`. YopNext turns it into a GLB by itself."],
   ["Videos", "`.mp4` `.webm`", "Folder **{N:Vidéos}**. They play on Android and in a web game, not on PC yet."],
   ["Fonts", "`.ttf` `.otf`", "Folder **{N:Polices}**. To change the letters of a text."],
   ["Scripts", "`.lua`", "Folder **{N:Scripts}**. Optional: nodes are enough."],
-  ["Prefabs", "`.prefab`", "Folder **{N:Prefabs}**. Ready-made objects, built with YopD."],
-  ["3D terrains", "`.map3d`", "Folder **{N:Maps 3D}**. Landscapes built with YopD."],
-  ["A whole project", "`.zip`", "A shared YopD project. It opens from the home screen."],
+  ["Prefabs", "`.prefab`", "Folder **{N:Prefabs}**. Ready-made objects, built with YopNext."],
+  ["3D terrains", "`.map3d`", "Folder **{N:Maps 3D}**. Landscapes built with YopNext."],
+  ["A whole project", "`.zip`", "A shared YopNext project. It opens from the home screen."],
  ]),
  ('tip', "A file can weigh up to **50 MB**. An image larger than 2048 pixels is reduced to 2048 automatically."),
 
@@ -94,7 +94,7 @@ BLOCS = [
  ('ul', [
   "**X**: left and right. **Y**: the height. **Z**: into the distance (plus) or towards us (minus).",
   "**The ground is at height 0.**",
-  "**A YopD cube, ball or cylinder** has its position at the bottom: at height 0, it rests on the ground.",
+  "**A YopNext cube, ball or cylinder** has its position at the bottom: at height 0, it rests on the ground.",
   "**A GLB model** keeps the origin point chosen by its author, often between the feet. 1 unit in the file = 1 metre.",
   "**In the Inspector**, **{N:Position}** shows X and Z. You change the height with the green arrow.",
   "**In nodes** such as **{N:Placer à}** or **{N:Déplacer de}**, the second number is Z in 3D. For the height, there is **{N:Hauteur (3D)}**.",
@@ -108,7 +108,7 @@ BLOCS = [
   ["A coin, a small object", "100 pixels", "1 m"],
  ]),
  ('ul', [
-  "**When you place an image**, YopD first makes it 1.5 metres long, so that it fits on the screen. Then change **{N:Largeur, hauteur}** in the Inspector.",
+  "**When you place an image**, YopNext first makes it 1.5 metres long, so that it fits on the screen. Then change **{N:Largeur, hauteur}** in the Inspector.",
   "**An image that is too small becomes blurry** when you enlarge it. It is better to draw a little too big. For pixel art, turn on **{N:Pixels nets}**: [see the Retouch guide](guide:retouche).",
   "**Keep images reasonable**: many very large images fill up the memory of the player's phone.",
  ]),
@@ -140,12 +140,12 @@ BLOCS = [
   ["Music playing at the same time", "1 (sounds can mix together)"],
  ]),
 
- ('h2', "What YopD makes", 'exports'),
+ ('h2', "What YopNext makes", 'exports'),
  ('table', ["File", "Who it is for"], [
-  ["`.apk`", "A game to install on Android 8 or later. It is made with YopD on Android."],
+  ["`.apk`", "A game to install on Android 8 or later. It is made with YopNext on Android."],
   ["`.html`", "A game in a single file, which opens in a browser."],
-  ["`.exe`", "A game for Windows 10 or 11. It is made with YopD on PC."],
-  ["`.zip`", "Your project, to keep it safe or give it to someone who has YopD."],
+  ["`.exe`", "A game for Windows 10 or 11. It is made with YopNext on PC."],
+  ["`.zip`", "Your project, to keep it safe or give it to someone who has YopNext."],
  ]),
  ('p', "Everything is in the **{N:Projet}** menu: see [The Project menu](guide:projet)."),
 
@@ -160,9 +160,9 @@ BLOCS = [
  ('h2', "If it does not work", 'souci'),
  ('ul', [
   "**My object has vanished**: perhaps you wrote pixels. X = 500 means 500 metres to the right! Set **{N:Position}** back to 0 and 0.",
-  "**My object goes down instead of up**: in YopD, going up means Y increases.",
+  "**My object goes down instead of up**: in YopNext, going up means Y increases.",
   "**My object is far too fast**: a speed of 200 means 200 metres per second. Try 4.",
-  "**My 3D model is refused**: read YopD's message. Often, one of the model's files is missing, or the model is too heavy or compressed.",
+  "**My 3D model is refused**: read YopNext's message. Often, one of the model's files is missing, or the model is too heavy or compressed.",
   "**My 3D model is all white or grey**: its images were probably missing. Import it again and choose its images too, or its `.zip`.",
   "**My image has a white background**: a JPG has no transparency. Use a PNG.",
  ]),

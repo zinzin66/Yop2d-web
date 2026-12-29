@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en français. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Les variables dans YopD"
+"""Guide « Les variables » (YopNext), en français. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Les variables dans YopNext"
 MENU = "Variables"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Créer une variable dans YopD pour compter un score, des vies ou retenir un prénom : variable du jeu, de la scène ou d'un objet, avec des captures."
+DESCRIPTION = "Créer une variable dans YopNext pour compter un score, des vies ou retenir un prénom : variable du jeu, de la scène ou d'un objet, avec des captures."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 254. Les captures sont en anglais."
-PIED = "YopD · Variables"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 254. Les captures sont en anglais."
+PIED = "YopNext · Variables"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
  ('p', "Une variable est une **boîte avec un nom**, qui retient une valeur pendant le jeu : le score, les vies, la clé trouvée, le prénom du joueur. Les nœuds changent ce qu'il y a dedans."),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "La fenêtre {N:Variables} : celles du jeu, puis de la scène, puis de l'objet choisi"),
  ('ul', [
   "Touche une variable pour la changer. Si tu changes son nom, les nœuds suivent tout seuls.",
-  "**{N:Supprimer}** demande de toucher deux fois. YopD te dit d'abord combien de nœuds s'en servent.",
+  "**{N:Supprimer}** demande de toucher deux fois. YopNext te dit d'abord combien de nœuds s'en servent.",
  ]),
 
  ('h2', "Pour un seul objet", 'objet'),

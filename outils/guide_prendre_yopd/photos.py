@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Essais et images de l'aide « Prendre, tenir et lancer un objet » (YopD) et du HUD de l'aide « Boutons et interface », avec le robot de YopD
+"""Essais et images de l'aide « Prendre, tenir et lancer un objet » (YopNext) et du HUD de l'aide « Boutons et interface », avec le robot de YopNext
 (mêmes variables YOPD, YOPD_BIN et SORTIE que outils/guide_bases_yopd/recettes.py, dont ce script reprend la photo des nœuds).
 
     python3 photos.py essai             -> joue les recettes (2D à droite et à gauche, 3D dans deux directions) et montre où va la balle

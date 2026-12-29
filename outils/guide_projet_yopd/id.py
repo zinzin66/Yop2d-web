@@ -1,11 +1,11 @@
-"""Guide « Le menu Projet » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Menu Proyek di YopD: layar, berbagi, dan menerbitkan"
+"""Guide « Le menu Projet » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Menu Proyek di YopNext: layar, berbagi, dan menerbitkan"
 MENU = "Menu Proyek"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, menu Proyek mengatur layar game, menyimpan proyek dalam file zip, dan membuat game kamu menjadi APK Android atau halaman web."
+DESCRIPTION = "Di YopNext, menu Proyek mengatur layar game, menyimpan proyek dalam file zip, dan membuat game kamu menjadi APK Android atau halaman web."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
-PIED = "YopD · Menu Proyek"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
+PIED = "YopNext · Menu Proyek"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Semua yang menyangkut seluruh game ada di menu **{N:Projet}**, di kiri atas."),
@@ -23,7 +23,7 @@ BLOCS = [
  ('tip', "Pilih bentuknya sejak awal. Jika diubah nanti, objek harus ditempatkan ulang."),
 
  ('h2', "Membagikan proyek", 'partager'),
- ('p', "Jendela **{N:Partager le projet (zip)...}** dipakai untuk menyimpan salinan, atau memberikan proyekmu kepada orang yang punya YopD."),
+ ('p', "Jendela **{N:Partager le projet (zip)...}** dipakai untuk menyimpan salinan, atau memberikan proyekmu kepada orang yang punya YopNext."),
  ('img', 'projet_3.jpg', "Mengekspor atau mengimpor proyek"),
  ('ul', [
   "**{N:Exporter le projet (zip)}**: seluruh proyek dalam satu file, dengan gambar dan suaranya. Pilih tempat menyimpannya.",
@@ -33,16 +33,16 @@ BLOCS = [
  ('tip', "**Menyimpan proyek di internet**: saat mengekspor, pilih **Google Drive** atau **Dropbox** di jendela yang menanyakan tempat menyimpan file (aplikasinya harus terpasang). Kalau tabletmu rusak, proyekmu tetap ada."),
 
  ('h2', "Menerbitkan game", 'publier'),
- ('p', "Jendela **{N:Publier le jeu (APK, page web)...}** membuat game jadi: pemain tidak memerlukan YopD."),
+ ('p', "Jendela **{N:Publier le jeu (APK, page web)...}** membuat game jadi: pemain tidak memerlukan YopNext."),
  ('img', 'projet_4.jpg', "Nama game, lalu satu tombol untuk setiap jenis game"),
  ('ul', [
   "**{N:Nom du jeu}**: nama di bawah ikon.",
-  "**{N:Identifiant Android (vide = automatique)}**: biarkan kosong, YopD yang mengurusnya. Jika diisi, tulis kata tanpa spasi, dipisahkan titik: `namaku.gameku`.",
+  "**{N:Identifiant Android (vide = automatique)}**: biarkan kosong, YopNext yang mengurusnya. Jika diisi, tulis kata tanpa spasi, dipisahkan titik: `namaku.gameku`.",
   "**{N:Exporter le jeu en APK (Android)}**: file untuk dipasang di ponsel atau tablet Android.",
   "**{N:Exporter le jeu web (un fichier HTML)}**: halaman yang terbuka di browser, di komputer atau ponsel.",
-  "**{N:Exporter le jeu pour Windows (.exe)}**: game untuk Windows, hanya di versi PC YopD. Baca [YopD di PC](guide:pc).",
+  "**{N:Exporter le jeu pour Windows (.exe)}**: game untuk Windows, hanya di versi PC YopNext. Baca [YopNext di PC](guide:pc).",
  ]),
- ('tip', "Untuk memperbarui game yang sudah terpasang, pakai nama dan ID yang sama, dan ekspor dari pemasangan YopD yang sama."),
+ ('tip', "Untuk memperbarui game yang sudah terpasang, pakai nama dan ID yang sama, dan ekspor dari pemasangan YopNext yang sama."),
 
  ('h2', "Kalau tidak berhasil", 'souci'),
  ('ul', [

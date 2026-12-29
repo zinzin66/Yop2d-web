@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : fa. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "ساختن با شبکهٔ آهن‌ربایی در YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : fa. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "ساختن با شبکهٔ آهن‌ربایی در YopNext"
 MENU = "ساختن با شبکه (3D)"
 SOUS_TITRE = "راهنما · همراه با تصویر"
-DESCRIPTION = "در YopD خانه یا جادهٔ سه‌بعدی بسازید: شبکه قطعه‌ها را لبه به لبه می‌چسباند، با قلم‌مو، مستطیل و پاک‌کن، و دیوارها جامدند."
+DESCRIPTION = "در YopNext خانه یا جادهٔ سه‌بعدی بسازید: شبکه قطعه‌ها را لبه به لبه می‌چسباند، با قلم‌مو، مستطیل و پاک‌کن، و دیوارها جامدند."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ برای YopD، از نسخه آزمایشی 276 به بعد. تصویرها به زبان فرانسوی هستند."
-PIED = "YopD · ساختن با شبکه (3D)"
+DEPUIS = "ℹ️ برای YopNext، از نسخه آزمایشی 276 به بعد. تصویرها به زبان فرانسوی هستند."
+PIED = "YopNext · ساختن با شبکه (3D)"
 BLOCS = [
  ('h2', "به چه درد می‌خورد", 'but'),
  ('p', "در صحنهٔ 3D، شبکهٔ آهن‌ربایی قطعه‌ها را لبه به لبه می‌چسباند: دیوار، کف، جاده. بدون تنظیم دستی هر موقعیت خانه می‌سازید."),

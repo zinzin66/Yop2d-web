@@ -1,14 +1,14 @@
-"""Guide « Portrait animé » (YopD), em português (mesmos blocos de fr.py ; traduzido por Claude, não revisado)."""
+"""Guide « Portrait animé » (YopNext), em português (mesmos blocos de fr.py ; traduzido por Claude, não revisado)."""
 TITRE = "O retrato animado: uma imagem que pisca e fala"
 MENU = "Retrato animado"
 SOUS_TITRE = "Guia · com um vídeo e capturas de tela"
-DESCRIPTION = "No YopD, uma única imagem de um personagem visto de frente vira um retrato vivo: ele pisca, respira, inclina a cabeça e fala. Você contorna a cabeça, os olhos e a boca com o dedo."
+DESCRIPTION = "No YopNext, uma única imagem de um personagem visto de frente vira um retrato vivo: ele pisca, respira, inclina a cabeça e fala. Você contorna a cabeça, os olhos e a boca com o dedo."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 210. O vídeo e as capturas vêm da versão de teste 211, em francês."
-PIED = "YopD · o retrato animado"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 210. O vídeo e as capturas vêm da versão de teste 211, em francês."
+PIED = "YopNext · o retrato animado"
 BLOCS = [
  ('h2', "O que vamos fazer", 'but'),
- ('p', "Com **uma única imagem** de um personagem, o YopD cria um retrato vivo: ele **pisca**, **respira**, **inclina a cabeça** e **fala** (a boca abre e fecha). Basta mostrar ao YopD onde ficam a cabeça, os olhos, a boca e o pescoço."),
+ ('p', "Com **uma única imagem** de um personagem, o YopNext cria um retrato vivo: ele **pisca**, **respira**, **inclina a cabeça** e **fala** (a boca abre e fecha). Basta mostrar ao YopNext onde ficam a cabeça, os olhos, a boca e o pescoço."),
  ('video', 'k1eGkgPxdeE', "O vídeo: fazer um retrato animado do começo ao fim"),
  ('tip', "Escolha uma imagem em que o personagem está **de frente**, com os olhos bem abertos. Com fundo transparente, o resultado fica mais limpo."),
 
@@ -47,7 +47,7 @@ BLOCS = [
  ]),
  ('tip', "Para **dar zoom**, afaste dois dedos sobre a imagem, seja qual for a ferramenta. Nada é desenhado durante o zoom."),
  ('img', 'portrait_4.jpg', "O contorno do olho esquerdo, em pontos: o ponto branco está escolhido, {N:Enlever} está pronto"),
- ('p', "Depois de contornar a cabeça, o YopD coloca **sozinho** os olhos e a boca uma primeira vez (o botão **{N:Trouver pour moi}** faz o mesmo). Confira cada aba e corrija o que estiver fora do lugar. Toque num olho ou na boca na imagem para ir direto para essa parte."),
+ ('p', "Depois de contornar a cabeça, o YopNext coloca **sozinho** os olhos e a boca uma primeira vez (o botão **{N:Trouver pour moi}** faz o mesmo). Confira cada aba e corrija o que estiver fora do lugar. Toque num olho ou na boca na imagem para ir direto para essa parte."),
  ('att', "Contorne a cabeça com **folga**, com o cabelo: uma mecha que fica fora do contorno não se mexe quando a cabeça inclina."),
  ('img', 'portrait_5.jpg', "Todas as partes prontas: cada aba tem o seu ✓"),
  ('p', "Última aba, **{N:Cou}**: um ponto amarelo fica embaixo do queixo. É em volta dele que a cabeça inclina. Arraste-o se precisar."),

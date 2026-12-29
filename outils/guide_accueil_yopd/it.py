@@ -1,14 +1,14 @@
-"""Guide « L'écran d'accueil » (YopD), en italien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "La schermata iniziale di YopD"
+"""Guide « L'écran d'accueil » (YopNext), en italien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "La schermata iniziale di YopNext"
 MENU = "La schermata iniziale"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "La prima schermata di YopD: ritrovare i progetti, creare un gioco, aprire un esempio, installare un modulo e regolare la lingua o la grandezza dei pulsanti."
+DESCRIPTION = "La prima schermata di YopNext: ritrovare i progetti, creare un gioco, aprire un esempio, installare un modulo e regolare la lingua o la grandezza dei pulsanti."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 254. Le schermate sono in inglese."
-PIED = "YopD · La schermata iniziale"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 254. Le schermate sono in inglese."
+PIED = "YopNext · La schermata iniziale"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
- ('p', "È la prima schermata di YopD. In alto ci sono 3 schede: **{N:Mes projets}**, **{N:Exemples}** e **{N:Modules}**. A sinistra scegli; a destra vedi i dettagli e i pulsanti."),
+ ('p', "È la prima schermata di YopNext. In alto ci sono 3 schede: **{N:Mes projets}**, **{N:Exemples}** e **{N:Modules}**. A sinistra scegli; a destra vedi i dettagli e i pulsanti."),
  ('img', 'accueil_1.jpg', "La scheda {N:Mes projets}: i progetti a sinistra, il progetto scelto a destra"),
 
  ('h2', "{N:Mes projets}", 'projets'),
@@ -17,9 +17,9 @@ BLOCS = [
   "**{N:Ouvrir}**: modificare il progetto. **{N:▶  Jouer}**: avviare subito il gioco.",
   "**{N:Renommer...}**: cambiare il nome.",
   "**{N:Dupliquer}**: fare una copia, utile prima di un grande cambiamento.",
-  "**{N:Copies...}**: YopD conserva da solo le ultime 3 versioni, una ogni 10 minuti di lavoro. Tocca **{N:Revenir à cette version}** per ritrovare una vecchia versione.",
-  "**{N:Supprimer}**: YopD chiede prima se sei sicuro.",
-  "**{N:Importer (zip)...}**, in alto: aggiungere un progetto YopD ricevuto in un file .zip.",
+  "**{N:Copies...}**: YopNext conserva da solo le ultime 3 versioni, una ogni 10 minuti di lavoro. Tocca **{N:Revenir à cette version}** per ritrovare una vecchia versione.",
+  "**{N:Supprimer}**: YopNext chiede prima se sei sicuro.",
+  "**{N:Importer (zip)...}**, in alto: aggiungere un progetto YopNext ricevuto in un file .zip.",
  ]),
  ('att', "Un progetto eliminato sparisce **per sempre**, con le sue copie."),
 
@@ -44,11 +44,11 @@ BLOCS = [
  ('tip', "Un ✓ indica gli esempi già sul tuo dispositivo. **{N:Ouvrir}** riapre la tua copia; **{N:Nouvelle copie}** riparte dall'esempio originale."),
 
  ('h2', "{N:Modules}", 'modules'),
- ('p', "Altre immagini, suoni e strumenti per i tuoi giochi. Installi solo ciò che ti serve, e YopD resta leggero."),
+ ('p', "Altre immagini, suoni e strumenti per i tuoi giochi. Installi solo ciò che ti serve, e YopNext resta leggero."),
  ('img', 'accueil_4.jpg', "La scheda {N:Modules}: la dimensione è scritta sotto ogni nome"),
  ('ol', [
   "Tocca un modulo, poi **{N:Installer}**.",
-  "Nel tuo progetto, vai in **{N:Outils}** → **{N:Assets...}** → **{N:Bibliothèque YopD}**. Gli strumenti musicali sono in **{N:Outils}** → **{N:Musique...}**",
+  "Nel tuo progetto, vai in **{N:Outils}** → **{N:Assets...}** → **{N:Bibliothèque YopNext}**. Gli strumenti musicali sono in **{N:Outils}** → **{N:Musique...}**",
   "Prendi ciò che ti serve: viene copiato nel tuo progetto.",
  ]),
  ('tip', "Puoi eliminare un modulo per guadagnare spazio: i tuoi progetti conservano ciò che usano già."),
@@ -58,7 +58,7 @@ BLOCS = [
  ('img', 'reglages/{langue}.png', "La finestra {N:Réglages}"),
  ('ul', [
   "**{N:Langue}**: 13 lingue tra cui scegliere. Vedi [Scegliere la lingua](guide:langue).",
-  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}** o **{N:Très grande}**, per regolare la grandezza dei testi e dei pulsanti di YopD. **{N:Petite}** lascia più spazio al tuo gioco: è pensata per il PC. I tuoi giochi non cambiano.",
+  "**{N:Taille}**: **{N:Petite}**, **{N:Normale}**, **{N:Grande}** o **{N:Très grande}**, per regolare la grandezza dei testi e dei pulsanti di YopNext. **{N:Petite}** lascia più spazio al tuo gioco: è pensata per il PC. I tuoi giochi non cambiano.",
   "**{N:Statistiques anonymes}**: togli la spunta se non vuoi inviarle.",
   "**{N:Guides}** e **Discord**: leggere le guide o fare una domanda.",
  ]),
@@ -66,7 +66,7 @@ BLOCS = [
  ('h2', "Se non funziona", 'souci'),
  ('ul', [
   "**L'elenco degli esempi è quasi vuoto**: serve Internet. Controlla la connessione, poi tocca ↻.",
-  "**«{N:Mettez YopD à jour}» è scritto in rosso**: questo esempio richiede una versione di YopD più recente della tua.",
+  "**«{N:Mettez YopNext à jour}» è scritto in rosso**: questo esempio richiede una versione di YopNext più recente della tua.",
   "**I testi sono troppo piccoli**: tocca ⚙, poi scegli **{N:Grande}** in **{N:Taille}**.",
   "**Il progetto si è rovinato dopo un errore**: sceglilo, poi tocca **{N:Copies...}**",
  ]),

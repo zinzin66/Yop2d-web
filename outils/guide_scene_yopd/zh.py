@@ -1,11 +1,11 @@
-"""Guide « Réglages de la scène » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD 的场景设置"
+"""Guide « Réglages de la scène » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext 的场景设置"
 MENU = "场景设置"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "YopD 的场景设置窗口：每秒帧数、跟随主角的摄像机、背景、天空、重力、音乐和画面风格，不用任何节点。"
+DESCRIPTION = "YopNext 的场景设置窗口：每秒帧数、跟随主角的摄像机、背景、天空、重力、音乐和画面风格，不用任何节点。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为英语界面。"
-PIED = "YopD · 场景设置"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为英语界面。"
+PIED = "YopNext · 场景设置"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "这个窗口调整的是**整个场景**，而不是单个对象：摄像机、背景、重力、音乐、画面颜色。"),

@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : it. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Animare un modello 3D in YopD"
+"""Guide « Animer un modèle 3D » (YopNext), langue : it. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Animare un modello 3D in YopNext"
 MENU = "Animazione 3D"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "Aprire un forziere, far salutare un robot, muovere le braccia di un personaggio: lo strumento Animazione 3D di YopD anima un modello 3D con il dito, senza installare altro."
+DESCRIPTION = "Aprire un forziere, far salutare un robot, muovere le braccia di un personaggio: lo strumento Animazione 3D di YopNext anima un modello 3D con il dito, senza installare altro."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 267. Le schermate sono in francese."
-PIED = "YopD · Animazione 3D"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 267. Le schermate sono in francese."
+PIED = "YopNext · Animazione 3D"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
- ('p', "Un modello 3D arriva spesso immobile. Con lo strumento **{N:Animation 3D}** gli dai un movimento direttamente in YopD. Ci sono 3 modi:"),
+ ('p', "Un modello 3D arriva spesso immobile. Con lo strumento **{N:Animation 3D}** gli dai un movimento direttamente in YopNext. Ci sono 3 modi:"),
  ('ul', [
   "**{N:Pièces}**: muovere una parte del modello, come il coperchio di un forziere, una porta o una ruota.",
   "**{N:Squelette}**: piegare le braccia, le gambe o la testa di un personaggio che ha già le ossa.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**A sinistra**: l'elenco dei pezzi o delle ossa. Puoi anche toccare il pezzo sul modello. Una pallina gialla mostra quello scelto.",
   "**Al centro**: trascina il dito per girare intorno al modello.",
   "**A destra**: i cursori del pezzo. La pagina **{N:Tourner}** lo inclina o lo ruota, la pagina **{N:Déplacer, taille}** lo sposta, lo ingrandisce o lo rimpicciolisce.",
-  "**In basso**: i fotogrammi chiave. Un fotogramma chiave è una posa in un momento preciso. YopD calcola da solo il movimento tra due pose.",
+  "**In basso**: i fotogrammi chiave. Un fotogramma chiave è una posa in un momento preciso. YopNext calcola da solo il movimento tra due pose.",
  ]),
 
  ('h2', "Esempio: un forziere che si apre", 'coffre'),

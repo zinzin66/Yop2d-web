@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en portugais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Os ajustes de um objeto no YopD"
+"""Guide « Les réglages d'un objet » (YopNext), en portugais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Os ajustes de um objeto no YopNext"
 MENU = "Ajustes de um objeto"
 SOUS_TITRE = "Guia · com capturas"
-DESCRIPTION = "A janela “Ajustes” do YopD, em 2D e em 3D: mudar o lugar, o tamanho, a imagem, a cor e a opacidade de um objeto, seu material, e dar a ele um som de motor."
+DESCRIPTION = "A janela “Ajustes” do YopNext, em 2D e em 3D: mudar o lugar, o tamanho, a imagem, a cor e a opacidade de um objeto, seu material, e dar a ele um som de motor."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 254. As capturas estão em inglês."
-PIED = "YopD · Ajustes de um objeto"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 254. As capturas estão em inglês."
+PIED = "YopNext · Ajustes de um objeto"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
  ('p', "Cada objeto da sua cena tem seus próprios ajustes: o nome, o lugar, o tamanho, a aparência, o jeito de se mover. Tudo está na janela **{N:Réglages}**, à direita."),

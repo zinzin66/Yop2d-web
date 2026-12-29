@@ -1,11 +1,11 @@
-"""Guide « Réglages de la scène » (YopD), en italien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Le impostazioni della scena in YopD"
+"""Guide « Réglages de la scène » (YopNext), en italien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Le impostazioni della scena in YopNext"
 MENU = "Impostazioni della scena"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "La finestra delle impostazioni della scena di YopD: immagini al secondo, telecamera che segue l'eroe, sfondo, cielo, gravità, musica e stile dell'immagine, senza nessun nodo."
+DESCRIPTION = "La finestra delle impostazioni della scena di YopNext: immagini al secondo, telecamera che segue l'eroe, sfondo, cielo, gravità, musica e stile dell'immagine, senza nessun nodo."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 254. Le schermate sono in inglese."
-PIED = "YopD · Impostazioni della scena"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 254. Le schermate sono in inglese."
+PIED = "YopNext · Impostazioni della scena"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "Questa finestra regola ciò che riguarda **tutta la scena** e non un solo oggetto: la telecamera, lo sfondo, la gravità, la musica, i colori dell'immagine."),

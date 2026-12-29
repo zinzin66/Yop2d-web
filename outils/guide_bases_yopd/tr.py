@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : tr. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : tr. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "Düğümlerle temel bilgiler"
 MENU = "Düğümlerle temel bilgiler"
 SOUS_TITRE = "Mini kartlar: bir resim, birkaç düğüm, ayarlar. Hepsi bu."
-DESCRIPTION = "YopD'ye yeni başlayanlar için mini kartlar: nesne hareket ettirme, zıplama, skor, can, sahne değiştirme, ses çalma… Bağlı düğümlerin resmi ve ayarları."
+DESCRIPTION = "YopNext'e yeni başlayanlar için mini kartlar: nesne hareket ettirme, zıplama, skor, can, sahne değiştirme, ses çalma… Bağlı düğümlerin resmi ve ayarları."
 DEPUIS = "**btn1**, **player**, **coin**… adları örnektir: kendi nesnelerinin adlarını kullan."
-PIED = "YopD · Düğümlerle temel bilgiler"
+PIED = "YopNext · Düğümlerle temel bilgiler"
 BLOCS = [
 
  ('h2', "Bir nesneyi düğmeyle hareket ettirmek", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: seç: **btn1**.",
  ]),
- ('tip', "YopD içinde oyun durur ve projene dönersin."),
+ ('tip', "YopNext içinde oyun durur ve projene dönersin."),
 ]

@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en anglais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Variables in YopD"
+"""Guide « Les variables » (YopNext), en anglais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Variables in YopNext"
 MENU = "Variables"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "Create a variable in YopD to count a score, lives or remember a name: a variable of the game, of the scene or of an object, with screenshots."
+DESCRIPTION = "Create a variable in YopNext to count a score, lives or remember a name: a variable of the game, of the scene or of an object, with screenshots."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 254. The screenshots are in English."
-PIED = "YopD · Variables"
+DEPUIS = "ℹ️ For YopNext, from test build 254. The screenshots are in English."
+PIED = "YopNext · Variables"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "A variable is a **box with a name** that remembers a value during the game: the score, the lives, the key you found, the player's name. Nodes change what is inside."),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "The {N:Variables} window: those of the game, then of the scene, then of the selected object"),
  ('ul', [
   "Tap a variable to change it. If you change its name, the nodes follow by themselves.",
-  "**{N:Supprimer}** needs two taps. YopD first tells you how many nodes use it.",
+  "**{N:Supprimer}** needs two taps. YopNext first tells you how many nodes use it.",
  ]),
 
  ('h2', "For a single object", 'objet'),

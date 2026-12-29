@@ -1,18 +1,18 @@
-"""Guide « Créer une animation » de YopD, en français.
-Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopD} (traduit tout seul)."""
+"""Guide « Créer une animation » de YopNext, en français.
+Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopNext} (traduit tout seul)."""
 TITRE = "Créer une animation"
 MENU = "Animation"
 SOUS_TITRE = "Guide · dessin animé, planche à découper, objet qui se déplace"
-DESCRIPTION = "Avec l'outil Animation de YopD, on fait marcher un personnage à partir de plusieurs images ou d'une planche, et on fait bouger n'importe quel objet de la scène en le glissant au doigt. Sans rien écrire, avec un aperçu dans la vraie scène."
+DESCRIPTION = "Avec l'outil Animation de YopNext, on fait marcher un personnage à partir de plusieurs images ou d'une planche, et on fait bouger n'importe quel objet de la scène en le glissant au doigt. Sans rien écrire, avec un aperçu dans la vraie scène."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 248. L'outil Animation travaille dans les scènes 2D. Les captures sont en français."
-PIED = "YopD · créer une animation"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 248. L'outil Animation travaille dans les scènes 2D. Les captures sont en français."
+PIED = "YopNext · créer une animation"
 BLOCS = [
  ('h2', "Deux sortes d'animation", 'deux'),
- ('p', "Pour animer un jeu, on a besoin de deux choses différentes. YopD les range dans **un seul outil** :"),
+ ('p', "Pour animer un jeu, on a besoin de deux choses différentes. YopNext les range dans **un seul outil** :"),
  ('ul', [
   "**{N:Avec plusieurs images}** : comme un dessin animé. Des dessins presque pareils se suivent très vite, et on croit voir le personnage marcher. Il marche **sur place**.",
-  "**{N:Faire bouger un objet}** : l'objet avance, tourne, grossit ou disparaît. Tu montres où il doit être à certains moments, YopD fait le reste du chemin.",
+  "**{N:Faire bouger un objet}** : l'objet avance, tourne, grossit ou disparaît. Tu montres où il doit être à certains moments, YopNext fait le reste du chemin.",
  ]),
  ('p', "Et on peut **mélanger les deux** : un pingouin qui marche avec ses pattes pendant qu'il traverse l'écran (voir l'étape 5)."),
 
@@ -45,21 +45,21 @@ BLOCS = [
  ]),
 
  ('h2', "3. Découper une planche", 'planche'),
- ('p', "Souvent, sur Internet, tous les dessins d'un personnage sont rangés **dans une seule grande image** : c'est une planche. YopD la découpe pour toi."),
+ ('p', "Souvent, sur Internet, tous les dessins d'un personnage sont rangés **dans une seule grande image** : c'est une planche. YopNext la découpe pour toi."),
  ('ol', [
   "Dans l'écran de l'étape 2, touche **{N:Découper une planche...}**, puis choisis l'image.",
-  "YopD cherche tout seul le nombre de **{N:Colonnes}** et de **{N:Lignes}**. Si le quadrillage tombe mal, corrige avec **–** et **+**. **{N:Trouver pour moi}** relance la recherche.",
+  "YopNext cherche tout seul le nombre de **{N:Colonnes}** et de **{N:Lignes}**. Si le quadrillage tombe mal, corrige avec **–** et **+**. **{N:Trouver pour moi}** relance la recherche.",
   "Au début, seule la première ligne est gardée, car il y a souvent une animation par ligne. Touche une autre ligne, ou **{N:Toutes}** pour garder toute la planche.",
   "Touche une case pour la garder ou l'enlever. Les cases vides sont déjà enlevées.",
   "Regarde l'aperçu, puis touche **{N:Créer l'animation}**.",
  ]),
  ('img', 'animation_3.jpg', "Une planche de 6 colonnes et 2 lignes, découpée toute seule. La première ligne est gardée"),
- ('att', "Une planche doit avoir un fond **transparent**. Si son fond est blanc ou coloré, YopD trouve quand même les cases, mais le fond restera visible autour du personnage."),
+ ('att', "Une planche doit avoir un fond **transparent**. Si son fond est blanc ou coloré, YopNext trouve quand même les cases, mais le fond restera visible autour du personnage."),
 
  ('h2', "4. Faire bouger un objet", 'bouger'),
  ('p', "Touche dans la scène l'objet à faire bouger, puis **{N:Outils}**, **{N:Animation...}** et la carte **{N:Faire bouger un objet}**. Tu peux aussi le choisir après, dans la liste : à droite, **{N:Objets de la scène}** montre tout ce que tu as déjà posé (images, textes, boutons, particules…) et **{N:Images du projet}** montre tes images."),
  ('img', 'animation_4.jpg', "La liste pour choisir ce qui bouge : chaque objet de la scène a sa photo"),
- ('p', "Tout repose sur les **clés**. Une clé, c'est une photo de l'objet à un moment : où il est, sa taille, son inclinaison. Entre deux clés, YopD fait avancer l'objet tout seul."),
+ ('p', "Tout repose sur les **clés**. Une clé, c'est une photo de l'objet à un moment : où il est, sa taille, son inclinaison. Entre deux clés, YopNext fait avancer l'objet tout seul."),
  ('ol', [
   "En bas, la ligne du temps. La première clé, à 0 seconde, est le départ. Le **trait rouge** montre le moment où tu te trouves.",
   "Glisse le trait rouge jusqu'au moment voulu, par exemple 1 seconde.",
@@ -90,7 +90,7 @@ BLOCS = [
   "Ajoute d'autres blocs à la suite : marche, saut, marche…",
  ]),
  ('p', "Touche un bloc pour régler sa **{N:Vitesse}**, sa **{N:Durée}**, ou pour **{N:Changer l'animation...}**. Entre deux blocs, le personnage reprend son animation normale."),
- ('tip', "Le projet **Essai animation**, dans la page d'accueil de YopD, onglet **{N:Exemples}**, montre tout cela : un pingouin marche, saute, se retourne et revient. Ouvre son mouvement « promenade » avec **{N:Modifier une animation...}** pour voir comment il est fait."),
+ ('tip', "Le projet **Essai animation**, dans la page d'accueil de YopNext, onglet **{N:Exemples}**, montre tout cela : un pingouin marche, saute, se retourne et revient. Ouvre son mouvement « promenade » avec **{N:Modifier une animation...}** pour voir comment il est fait."),
 
  ('h2', "6. Lancer une animation avec un nœud", 'noeuds'),
  ('p', "Un mouvement posé dans la scène part tout seul au début du jeu. Pour le lancer **à un moment précis**, on utilise des nœuds :"),
@@ -114,7 +114,7 @@ BLOCS = [
  ('ul', [
   "**Peu de clés, c'est plus beau.** Deux ou trois clés donnent souvent un mouvement plus souple que dix.",
   "**Pour une boucle sans saut**, la dernière clé doit ressembler à la première.",
-  "**Tes images doivent avoir la même taille**, sinon le personnage tremble. Une planche découpée par YopD n'a jamais ce problème.",
+  "**Tes images doivent avoir la même taille**, sinon le personnage tremble. Une planche découpée par YopNext n'a jamais ce problème.",
   "**Pour un ennemi qui fait les cent pas**, tu n'as pas besoin de clés : la façon de bouger **{N:Patrouille}** suffit.",
  ]),
 ]

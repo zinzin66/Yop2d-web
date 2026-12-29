@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en indonésien (mêmes blocs que fr.py)."""
-TITRE = "Meretus gambar di YopD"
+"""Guide « Retoucher une image » (YopNext), en indonésien (mêmes blocs que fr.py)."""
+TITRE = "Meretus gambar di YopNext"
 MENU = "Retus"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan. Di sini kamu juga bisa menggambar pixel art, gambar demi gambar."
+DESCRIPTION = "Di YopNext, alat Retus memperbaiki cacat kecil pada gambar tanpa keluar dari engine: menghapus garis yang berlebih, membuat latar jadi transparan, mengecat ulang detail, memotong, membalik, mencerahkan. Di sini kamu juga bisa menggambar pixel art, gambar demi gambar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 279. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · alat Retus"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 279. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · alat Retus"
 BLOCS = [
  ('h2', "Apa gunanya", 'but'),
- ('p', "Gambar yang diimpor sering punya **cacat kecil**: garis yang berlebih, latar putih yang menutupi dekor, ruang kosong di sekitar karakter, warna yang terlalu gelap. Alat **{N:Retouche}** memperbaikinya **di dalam YopD**, dengan jari, tanpa aplikasi menggambar."),
+ ('p', "Gambar yang diimpor sering punya **cacat kecil**: garis yang berlebih, latar putih yang menutupi dekor, ruang kosong di sekitar karakter, warna yang terlalu gelap. Alat **{N:Retouche}** memperbaikinya **di dalam YopNext**, dengan jari, tanpa aplikasi menggambar."),
  ('img', 'retouche_1.jpg', "Alat {N:Retouche}: gambar di kiri, bilah 8 alat di atasnya, pengaturan di kanan"),
  ('tip', "Kotak-kotak abu-abu di belakang gambar bukan bagian dari gambar: itu menunjukkan bagian yang **transparan**. Di dalam game, dekor akan terlihat di bagian itu."),
 

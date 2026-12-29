@@ -1,17 +1,17 @@
-"""Guide "Create an animation" for YopD, in Turkish (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
+"""Guide "Create an animation" for YopNext, in Turkish (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
 TITRE = "Bir animasyon yap"
 MENU = "Animasyon"
 SOUS_TITRE = "Kılavuz · çizgi film gibi resimler, resim sayfaları, hareket eden nesneler"
-DESCRIPTION = "YopD'nin Animasyon aracıyla birkaç resimden ya da bir resim sayfasından bir karakteri yürütürsün, sahnedeki her nesneyi de parmağınla sürükleyerek hareket ettirirsin. Hiçbir şey yazmadan, gerçek sahnenin içinde önizlemeyle."
+DESCRIPTION = "YopNext'in Animasyon aracıyla birkaç resimden ya da bir resim sayfasından bir karakteri yürütürsün, sahnedeki her nesneyi de parmağınla sürükleyerek hareket ettirirsin. Hiçbir şey yazmadan, gerçek sahnenin içinde önizlemeyle."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 248 numaralı deneme sürümünden itibaren. Animasyon aracı 2D sahnelerde çalışır. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · bir animasyon yap"
+DEPUIS = "ℹ️ YopNext için, 248 numaralı deneme sürümünden itibaren. Animasyon aracı 2D sahnelerde çalışır. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · bir animasyon yap"
 BLOCS = [
  ('h2', "İki tür animasyon", 'deux'),
- ('p', "Bir oyunu canlandırmak için iki farklı şeye ihtiyacın var. YopD ikisini **tek bir araçta** toplar:"),
+ ('p', "Bir oyunu canlandırmak için iki farklı şeye ihtiyacın var. YopNext ikisini **tek bir araçta** toplar:"),
  ('ul', [
   "**{N:Avec plusieurs images}**: çizgi film gibi. Birbirine çok benzeyen çizimler hızla art arda gelir ve karakter yürüyor gibi görünür. **Olduğu yerde** yürür.",
-  "**{N:Faire bouger un objet}**: nesne ilerler, döner, büyür ya da kaybolur. Belirli anlarda nerede olması gerektiğini sen gösterirsin, yolun gerisini YopD yapar.",
+  "**{N:Faire bouger un objet}**: nesne ilerler, döner, büyür ya da kaybolur. Belirli anlarda nerede olması gerektiğini sen gösterirsin, yolun gerisini YopNext yapar.",
  ]),
  ('p', "Üstelik **ikisini birleştirebilirsin**: ekranı baştan başa geçerken ayaklarını oynatarak yürüyen bir penguen (5. adıma bak)."),
 
@@ -44,21 +44,21 @@ BLOCS = [
  ]),
 
  ('h2', "3. Bir resim sayfasını kes", 'planche'),
- ('p', "İnternette bir karakterin bütün çizimleri çoğu zaman **tek bir büyük resimde** durur: buna resim sayfası denir. YopD onu senin için keser."),
+ ('p', "İnternette bir karakterin bütün çizimleri çoğu zaman **tek bir büyük resimde** durur: buna resim sayfası denir. YopNext onu senin için keser."),
  ('ol', [
   "2. adımdaki ekranda **{N:Découper une planche...}** düğmesine dokun, sonra resmi seç.",
-  "YopD **{N:Colonnes}** ve **{N:Lignes}** sayılarını kendisi bulur. Çizgiler yanlış yere düşerse **–** ve **+** ile düzelt. **{N:Trouver pour moi}** düğmesi yeniden arar.",
+  "YopNext **{N:Colonnes}** ve **{N:Lignes}** sayılarını kendisi bulur. Çizgiler yanlış yere düşerse **–** ve **+** ile düzelt. **{N:Trouver pour moi}** düğmesi yeniden arar.",
   "Başta yalnızca ilk satır alınır, çünkü çoğu zaman her satırda bir animasyon vardır. Başka bir satıra dokun ya da bütün sayfayı almak için **{N:Toutes}** düğmesine dokun.",
   "Bir kareyi almak ya da çıkarmak için ona dokun. Boş kareler zaten çıkarılmıştır.",
   "Önizlemeye bak, sonra **{N:Créer l'animation}** düğmesine dokun.",
  ]),
  ('img', 'animation_3.jpg', "6 sütunlu ve 2 satırlı, kendiliğinden kesilmiş bir sayfa. İlk satır alındı"),
- ('att', "Resim sayfasının arka planı **saydam** olmalı. Arka plan beyaz ya da renkliyse YopD kareleri yine bulur, ama arka plan karakterin çevresinde görünmeye devam eder."),
+ ('att', "Resim sayfasının arka planı **saydam** olmalı. Arka plan beyaz ya da renkliyse YopNext kareleri yine bulur, ama arka plan karakterin çevresinde görünmeye devam eder."),
 
  ('h2', "4. Bir nesneyi hareket ettir", 'bouger'),
  ('p', "Sahnede hareket edecek nesneye dokun, sonra sırayla **{N:Outils}**, **{N:Animation...}** ve **{N:Faire bouger un objet}** kartına dokun. Nesneyi sonradan listeden de seçebilirsin: sağdaki **{N:Objets de la scène}** bölümü daha önce koyduğun her şeyi gösterir (resimler, yazılar, düğmeler, parçacıklar…), **{N:Images du projet}** bölümü ise resimlerini gösterir."),
  ('img', 'animation_4.jpg', "Neyin hareket edeceğini seçtiğin liste: sahnedeki her nesnenin bir resmi var"),
- ('p', "Her şey **anahtarlara** dayanır. Anahtar, nesnenin bir andaki fotoğrafı gibidir: nerede olduğu, boyutu, eğikliği. İki anahtar arasında YopD nesneyi kendisi hareket ettirir."),
+ ('p', "Her şey **anahtarlara** dayanır. Anahtar, nesnenin bir andaki fotoğrafı gibidir: nerede olduğu, boyutu, eğikliği. İki anahtar arasında YopNext nesneyi kendisi hareket ettirir."),
  ('ol', [
   "Altta zaman çizgisi var. 0. saniyedeki ilk anahtar başlangıçtır. **Kırmızı çizgi** hangi anda olduğunu gösterir.",
   "Kırmızı çizgiyi istediğin ana sürükle, örneğin 1. saniyeye.",
@@ -89,7 +89,7 @@ BLOCS = [
   "Arkasına başka bloklar ekle: yürüme, zıplama, yürüme…",
  ]),
  ('p', "Bir bloğa dokununca ayarları çıkar: **{N:Vitesse}**, **{N:Durée}** ve **{N:Changer l'animation...}** düğmesi. İki blok arasında karakter normal animasyonuna döner."),
- ('tip', "YopD'nin ana sayfasında, **{N:Exemples}** sekmesindeki **Animasyon denemesi** projesi bunların hepsini gösterir: bir penguen yürür, zıplar, arkasını döner ve geri gelir. Nasıl yapıldığını görmek için **{N:Modifier une animation...}** düğmesiyle “promenade” hareketini aç."),
+ ('tip', "YopNext'in ana sayfasında, **{N:Exemples}** sekmesindeki **Animasyon denemesi** projesi bunların hepsini gösterir: bir penguen yürür, zıplar, arkasını döner ve geri gelir. Nasıl yapıldığını görmek için **{N:Modifier une animation...}** düğmesiyle “promenade” hareketini aç."),
 
  ('h2', "6. Bir animasyonu düğümle başlat", 'noeuds'),
  ('p', "Sahneye konan bir hareket oyunun başında kendiliğinden başlar. Onu **tam istediğin anda** başlatmak için düğümleri kullan:"),
@@ -113,7 +113,7 @@ BLOCS = [
  ('ul', [
   "**Az anahtar daha güzel durur.** İki ya da üç anahtar çoğu zaman on anahtardan daha akıcı bir hareket verir.",
   "**Takılmadan tekrarlayan bir hareket için** son anahtar ilkine benzemelidir.",
-  "**Bütün resimlerin aynı boyutta olmalı**, yoksa karakter titrer. YopD'nin kestiği bir sayfada bu sorun hiç olmaz.",
+  "**Bütün resimlerin aynı boyutta olmalı**, yoksa karakter titrer. YopNext'in kestiği bir sayfada bu sorun hiç olmaz.",
   "**İleri geri dolaşan bir düşman için** anahtara gerek yok: **{N:Patrouille}** hareket biçimi yeter.",
  ]),
 ]

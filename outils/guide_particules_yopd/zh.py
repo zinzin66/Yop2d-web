@@ -1,15 +1,15 @@
-"""Guide "Create your own particle effects" for YopD, in Simplified Chinese (same blocks as en.py). Translated by Claude, not proofread."""
+"""Guide "Create your own particle effects" for YopNext, in Simplified Chinese (same blocks as en.py). Translated by Claude, not proofread."""
 TITRE = "制作你自己的粒子特效"
 MENU = "粒子特效"
 SOUS_TITRE = "指南 · 火焰、雪花、火花、魔法……2D 和 3D 都可以"
-DESCRIPTION = "用 YopD 的「粒子」工具，不用写任何东西就能做出自己的特效：从一个样板开始（火焰、烟雾、雪花、爆炸……），一边拖动滑块一边实时看效果，然后把它放进场景，或者用节点来播放。2D 和 3D 都可以。"
+DESCRIPTION = "用 YopNext 的「粒子」工具，不用写任何东西就能做出自己的特效：从一个样板开始（火焰、烟雾、雪花、爆炸……），一边拖动滑块一边实时看效果，然后把它放进场景，或者用节点来播放。2D 和 3D 都可以。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 247 及以后（这个工具从测试版 235 起就有，3D 从测试版 243 起）。截图为法语界面。"
-PIED = "YopD · 制作你自己的粒子特效"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 247 及以后（这个工具从测试版 235 起就有，3D 从测试版 243 起）。截图为法语界面。"
+PIED = "YopNext · 制作你自己的粒子特效"
 BLOCS = [
  ('h2', "什么是粒子？", 'quoi'),
  ('p', "粒子特效就是**把一张小图片重复几十次**，让它们移动、变大、变色，然后消失。用一张向上飘的火苗图片，就得到一团火。用一片往下落的雪花，就得到下雪。用一颗向四面八方飞出去的星星，就得到一阵魔法闪光。"),
- ('p', "在 YopD 里，特效是在一个单独的工具里做的，**不用写任何东西**：拖动滑块，马上就能看到效果。"),
+ ('p', "在 YopNext 里，特效是在一个单独的工具里做的，**不用写任何东西**：拖动滑块，马上就能看到效果。"),
 
  ('h2', "1. 打开工具", 'ouvrir'),
  ('ol', [
@@ -60,7 +60,7 @@ BLOCS = [
  ('h2', "5. 选择粒子的图片", 'image'),
  ('p', "点按**{N:Choisir une image...}**。最上面的菜单说明显示的图片来自哪里："),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}**：几个简单的形状，以及 YopD 里自带的 34 张图片。",
+  "**{N:Images fournies avec YopNext (libres de droits)}**：几个简单的形状，以及 YopNext 里自带的 34 张图片。",
   "**已安装模块里的一个主题**：比如**「粒子」**模块（50 张图片：树叶、雪花、水滴、星星、光点、爱心、音符……），分成四个主题。",
   "**{N:Plus d'images (Modules)...}**：带你去首页的**{N:Modules}**标签页安装更多图片。请先保存你的特效。",
  ]),
@@ -79,7 +79,7 @@ BLOCS = [
  ('p', "以后想修改已经放好的特效：点按场景里的对象，然后在检查器里，**{N:Effet}**这一行可以换成另一个特效，**{N:Régler cet effet...}**会重新打开工具来调整它。点按**{N:Enregistrer}**之后，场景里的对象就会用上新的设置。"),
 
  ('h2', "7. 用节点播放特效", 'noeuds'),
- ('p', "放在场景里的对象会一直播放它的特效。如果想让特效**在某个确定的时刻**出现，就用两个节点。你的特效会出现在节点的列表里，和 YopD 自带的特效放在一起。"),
+ ('p', "放在场景里的对象会一直播放它的特效。如果想让特效**在某个确定的时刻**出现，就用两个节点。你的特效会出现在节点的列表里，和 YopNext 自带的特效放在一起。"),
  ('ul', [
   "**{N:Particules}**：在一个对象上开启持续播放的特效（点着的火把、火箭的发动机）。",
   "**{N:Salve de particules}**：在对象所在的位置喷一次（一次爆炸、捡到金币时的星星）。",

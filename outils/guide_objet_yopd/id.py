@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Pengaturan objek di YopD"
+"""Guide « Les réglages d'un objet » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Pengaturan objek di YopNext"
 MENU = "Pengaturan objek"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Jendela “Pengaturan” di YopD, dalam 2D dan 3D: mengubah posisi, ukuran, gambar, warna, dan opasitas objek, bahannya, serta memberinya suara mesin."
+DESCRIPTION = "Jendela “Pengaturan” di YopNext, dalam 2D dan 3D: mengubah posisi, ukuran, gambar, warna, dan opasitas objek, bahannya, serta memberinya suara mesin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
-PIED = "YopD · Pengaturan objek"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
+PIED = "YopNext · Pengaturan objek"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Setiap objek di adeganmu punya pengaturan sendiri: nama, posisi, ukuran, tampilan, cara bergerak. Semuanya ada di jendela **{N:Réglages}**, di sebelah kanan."),

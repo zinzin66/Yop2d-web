@@ -1,15 +1,15 @@
-"""Guide "Create your own particle effects" for YopD, in Indonesian (same blocks as en.py). Translated by Claude, not proofread."""
+"""Guide "Create your own particle effects" for YopNext, in Indonesian (same blocks as en.py). Translated by Claude, not proofread."""
 TITRE = "Membuat efek partikelmu sendiri"
 MENU = "Efek partikel"
 SOUS_TITRE = "Panduan · api, salju, percikan, sihir… dalam 2D dan 3D"
-DESCRIPTION = "Dengan alat Partikel di YopD, kamu membuat efekmu sendiri tanpa menulis apa pun: mulai dari sebuah contoh (api, asap, salju, ledakan…), atur dengan penggeser sambil melihat hasilnya langsung, lalu taruh di adegan atau jalankan dengan sebuah node. Dalam 2D dan 3D."
+DESCRIPTION = "Dengan alat Partikel di YopNext, kamu membuat efekmu sendiri tanpa menulis apa pun: mulai dari sebuah contoh (api, asap, salju, ledakan…), atur dengan penggeser sambil melihat hasilnya langsung, lalu taruh di adegan atau jalankan dengan sebuah node. Dalam 2D dan 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 247 (alat ini ada sejak versi uji 235, 3D sejak versi uji 243). Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · membuat efek partikelmu sendiri"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 247 (alat ini ada sejak versi uji 235, 3D sejak versi uji 243). Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · membuat efek partikelmu sendiri"
 BLOCS = [
  ('h2', "Apa itu partikel?", 'quoi'),
  ('p', "Efek partikel adalah **satu gambar kecil yang diulang puluhan kali**, yang bergerak, membesar, berubah warna, lalu menghilang. Dengan gambar nyala api yang naik, jadilah api. Dengan butiran salju yang turun, jadilah salju. Dengan bintang yang terbang ke segala arah, jadilah percikan sihir."),
- ('p', "Di YopD, kamu membuat efek di alat tersendiri, **tanpa menulis apa pun**: kamu menggeser penggeser dan langsung melihat hasilnya."),
+ ('p', "Di YopNext, kamu membuat efek di alat tersendiri, **tanpa menulis apa pun**: kamu menggeser penggeser dan langsung melihat hasilnya."),
 
  ('h2', "1. Membuka alatnya", 'ouvrir'),
  ('ol', [
@@ -60,7 +60,7 @@ BLOCS = [
  ('h2', "5. Memilih gambar partikel", 'image'),
  ('p', "Sentuh **{N:Choisir une image...}**. Menu di bagian paling atas menunjukkan dari mana gambar yang ditampilkan berasal:"),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}**: beberapa bentuk sederhana dan 34 gambar yang sudah ada di dalam YopD.",
+  "**{N:Images fournies avec YopNext (libres de droits)}**: beberapa bentuk sederhana dan 34 gambar yang sudah ada di dalam YopNext.",
   "**Tema dari modul yang terpasang**: misalnya modul **Partikel** (50 gambar: daun, butiran salju, tetesan, bintang, kilau cahaya, hati, not musik…), yang dikelompokkan dalam empat tema.",
   "**{N:Plus d'images (Modules)...}**: membawamu ke tab **{N:Modules}** di halaman awal untuk memasang yang lain. Simpan dulu efekmu.",
  ]),
@@ -79,7 +79,7 @@ BLOCS = [
  ('p', "Nanti, untuk mengubah efek yang sudah ditaruh: sentuh objeknya di adegan lalu, di Inspektur, baris **{N:Effet}** memungkinkanmu memilih efek lain dan **{N:Régler cet effet...}** membuka lagi alatnya untuk efek itu. Setelah **{N:Enregistrer}**, objek di adegan memakai pengaturan yang baru."),
 
  ('h2', "7. Menjalankan efek dengan node", 'noeuds'),
- ('p', "Objek yang ditaruh di adegan memainkan efeknya terus-menerus. Untuk efek yang muncul **pada saat tertentu**, pakailah dua node. Efek-efekmu ditawarkan di daftarnya, di samping efek bawaan YopD."),
+ ('p', "Objek yang ditaruh di adegan memainkan efeknya terus-menerus. Untuk efek yang muncul **pada saat tertentu**, pakailah dua node. Efek-efekmu ditawarkan di daftarnya, di samping efek bawaan YopNext."),
  ('ul', [
   "**{N:Particules}**: menyalakan efek yang terus berlangsung pada sebuah objek (obor yang menyala, mesin roket).",
   "**{N:Salve de particules}**: melepaskan satu semburan di tempat objek berada (ledakan, bintang-bintang saat koin diambil).",

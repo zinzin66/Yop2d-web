@@ -158,7 +158,7 @@ def titre():
         j.suite(j.quand('Au clic sur un objet', objet=boutons[n]), j.son('tap'), j.appelle('shuffle'), j.met('size', n), j.met('cell', case), j.met('par', par), j.met('max', maxi),
                 j.met('best', j.va('best%d' % n)), j.n('Aller à la scène en fondu', choix=1, valeur=0.5))
     # Battre les cartes : les centièmes de seconde où l'on touche le bouton donnent le nombre de tirages pour rien (0 à 396). Sans cela,
-    # le premier tableau serait le même à chaque ouverture (YopD commence toujours ses tirages au même point : SetRandomSeed(1))
+    # le premier tableau serait le même à chaque ouverture (YopNext commence toujours ses tirages au même point : SetRandomSeed(1))
     j.suite(j.quand('Quand on appelle', texte='shuffle'), j.met('luck', j.v('Temps de jeu', choix=1)),
             j.met('luck', j.v('Calcul', j.v('Calcul', j.va('luck'), j.v('Transformer un nombre', j.va('luck'), choix=1), choix=1), 400, choix=2)),
             j.avec('Répéter', j.va('luck'), oui=[j.n('Tirer au hasard', variable='number', texte='1', texte2='6')]))
@@ -323,7 +323,7 @@ def fabriquer(sortie):
     f.update({'Sons/' + n: lire('sons', n) for n in sorted(os.listdir(os.path.join(ICI, 'sons'))) if n != 'musique.ogg'})
     f.update({'Musiques/color.ogg': lire('sons', 'musique.ogg'), 'Polices/Fredoka.ttf': lire('polices', 'Fredoka.ttf')})
     projet = j.projet()
-    if '--propre' in sys.argv:  # la 2e scène réécrite à la façon de YopD (voir mise_au_propre de creer_exemples.py), AVEC ses images
+    if '--propre' in sys.argv:  # la 2e scène réécrite à la façon de YopNext (voir mise_au_propre de creer_exemples.py), AVEC ses images
         import tempfile
         sys.path.insert(0, os.path.join(ICI, '..', 'controle'))
         import robot

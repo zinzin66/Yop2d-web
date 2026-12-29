@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en anglais. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Écrire et placer un texte » (YopNext), en anglais. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Write and place text in your game"
 MENU = "Text"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "In YopD, the Text window lets you write a score, an instruction or a message, place it with your finger on the real scene, and choose its font, color and outline."
+DESCRIPTION = "In YopNext, the Text window lets you write a score, an instruction or a message, place it with your finger on the real scene, and choose its font, color and outline."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 252. The screenshots are in French."
-PIED = "YopD · the Text window"
+DEPUIS = "ℹ️ For YopNext, from test build 252. The screenshots are in French."
+PIED = "YopNext · the Text window"
 BLOCS = [
  ('h2', "What we will do", 'but'),
  ('p', "A score, an instruction, the label of a button: the **Text** window lets you **write**, **place** and **decorate** a text in one spot, with your real scene in view while you adjust it."),

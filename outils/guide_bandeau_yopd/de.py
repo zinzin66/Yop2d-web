@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : de. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Ein 3D-Objekt in YopD bewegen, drehen und neigen"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : de. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Ein 3D-Objekt in YopNext bewegen, drehen und neigen"
 MENU = "Bewegen, drehen, neigen (3D)"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "Die kleine Leiste für 3D-Objekte in YopD: bewegen, drehen, neigen, vergrößern, auf den Boden stellen. Für eine Rutsche, ein Dach oder ein liegendes Fass."
+DESCRIPTION = "Die kleine Leiste für 3D-Objekte in YopNext: bewegen, drehen, neigen, vergrößern, auf den Boden stellen. Für eine Rutsche, ein Dach oder ein liegendes Fass."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 280. Die Screenshots sind auf Französisch."
-PIED = "YopD · Bewegen, drehen, neigen (3D)"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 280. Die Screenshots sind auf Französisch."
+PIED = "YopNext · Bewegen, drehen, neigen (3D)"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
  ('p', "In einer 3D-Szene erscheint eine kleine Leiste, sobald du ein Objekt antippst. Damit kannst du es bewegen, drehen, neigen und seine Größe ändern: eine Rutsche, ein Dach, ein liegendes Fass."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**: schließt die Leiste, und kein Objekt ist mehr ausgewählt. Praktisch, wenn es keine leere Stelle mehr zum Antippen gibt.",
  ]),
  ('img', 'bandeau_3.jpg', "Mit {N:Taille}: drei farbige Würfel und der weiße Würfel in der Mitte"),
- ('tip', "Die Leiste stört dich? Zieh sie an ihrem Griff, den 3 kleinen Strichen links. YopD merkt sich ihren Platz."),
+ ('tip', "Die Leiste stört dich? Zieh sie an ihrem Griff, den 3 kleinen Strichen links. YopNext merkt sich ihren Platz."),
 
  ('h2', "Eine Rutsche bauen", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "Ein Dach: eine Seite um 35 geneigt, die andere um -35"),
 
  ('h2', "Während des Spiels neigen", 'jeu'),
- ('p', "Der Knoten **{N:Pencher un objet (3D)}** neigt ein Objekt, während das Spiel läuft: eine Zugbrücke, eine Falltür, eine Wippe. Du brauchst YopD ab Test 281."),
+ ('p', "Der Knoten **{N:Pencher un objet (3D)}** neigt ein Objekt, während das Spiel läuft: eine Zugbrücke, eine Falltür, eine Wippe. Du brauchst YopNext ab Test 281."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: die Richtung. **{N:Tout droit}** richtet das Objekt wieder auf.",
   "**{N:Angle (°)}**: dieselbe Zahl wie in **{N:Réglages}**. **{N:Secondes}**: die Dauer der Bewegung; 0 = sofort.",

@@ -1,10 +1,10 @@
 TITRE = "Créer un bruitage pour son jeu"
 MENU = "Bruitages"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Dans YopD, l'outil Bruitages fabrique les sons de ton jeu : laser, saut, pièce, explosion… On touche un son, on l'entend, on le change et on le met dans le jeu. 29 sons tout prêts et 435 vrais sons enregistrés."
+DESCRIPTION = "Dans YopNext, l'outil Bruitages fabrique les sons de ton jeu : laser, saut, pièce, explosion… On touche un son, on l'entend, on le change et on le met dans le jeu. 29 sons tout prêts et 435 vrais sons enregistrés."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 284."
-PIED = "YopD · l'outil Bruitages"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 284."
+PIED = "YopNext · l'outil Bruitages"
 BLOCS = [
  ('h2', "Un son en trois gestes", 'rapide'),
  ('ol', [

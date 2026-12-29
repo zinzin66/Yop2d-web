@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Mengatur cahaya 2D dan 3D di YopD"
+"""Guide « Régler les lumières » (YopNext), langue : id. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Mengatur cahaya 2D dan 3D di YopNext"
 MENU = "Mengatur cahaya"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Membuat malam, memasang lampu, dan mengubah kekuatannya di YopD, dalam 2D dan 3D, di editor atau dengan node, disertai gambar."
+DESCRIPTION = "Membuat malam, memasang lampu, dan mengubah kekuatannya di YopNext, dalam 2D dan 3D, di editor atau dengan node, disertai gambar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 276."
-PIED = "YopD · Mengatur cahaya"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 276."
+PIED = "YopNext · Mengatur cahaya"
 BLOCS = [
  ('h2', "Dalam 2D: malam dan objek yang bercahaya", '2d'),
  ('p', "Dalam 2D, semuanya terang di awal. Buat malam dulu, lalu pilih objek yang menerangi."),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "Node **{N:Cacher}** dan **{N:Montrer}** juga memadamkan dan menyalakan lampu, tetapi objeknya ikut hilang bersama cahayanya."),
  ('h2', "Lampu yang berkedip-kedip", 'gresille'),
  ('p', "Lampu kadang terang, kadang redup, secara acak, seperti bohlam yang sudah tua:"),
- ('img', 'lumieres/{langue}/gresille.png', "Sepuluh kali per detik, YopD memilih secara acak: terang atau redup"),
+ ('img', 'lumieres/{langue}/gresille.png', "Sepuluh kali per detik, YopNext memilih secara acak: terang atau redup"),
  ('ul', [
   "**{N:Répéter toutes les}**: `0.1` detik, dan `0` kali supaya tidak pernah berhenti. Hubungkan keluaran **{N:chaque}**.",
   "**{N:Une chance sur 100}**: `70` % dari waktu, lampu bersinar terang (keluaran **{N:oui}**). Jika tidak, lampu redup (keluaran **{N:non}**).",

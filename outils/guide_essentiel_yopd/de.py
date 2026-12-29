@@ -1,11 +1,11 @@
-"""Fiche « L'essentiel à savoir » (YopD), en allemand. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Das Wichtigste zu YopD: Dateien, Einheiten, Positionen"
+"""Fiche « L'essentiel à savoir » (YopNext), en allemand. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Das Wichtigste zu YopNext: Dateien, Einheiten, Positionen"
 MENU = "Das Wichtigste"
 SOUS_TITRE = "Ein Merkblatt zum Griffbereithalten"
-DESCRIPTION = "Die Dateien, die YopD lesen kann (Bilder, Töne, Musik, 3D, Videos, Schriften), die Einheiten (Meter, Sekunden, Grad), die Mitte der Szene und der Objekte, die Grenzen."
+DESCRIPTION = "Die Dateien, die YopNext lesen kann (Bilder, Töne, Musik, 3D, Videos, Schriften), die Einheiten (Meter, Sekunden, Grad), die Mitte der Szene und der Objekte, die Grenzen."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 264."
-PIED = "YopD · Das Wichtigste"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 264."
+PIED = "YopNext · Das Wichtigste"
 BLOCS = [
  ('h2', "In 10 Zeilen", 'resume'),
  ('ul', [
@@ -21,20 +21,20 @@ BLOCS = [
   "**Eine Rechnung beginnt mit** `=`: `=score + 1`.",
  ]),
 
- ('h2', "Dateien, die YopD lesen kann", 'fichiers'),
+ ('h2', "Dateien, die YopNext lesen kann", 'fichiers'),
  ('p', "Du fügst sie mit **{N:Outils}** → **{N:Assets...}** hinzu: Wähle links den richtigen Ordner und tippe dann auf **{N:Importer...}**. Du kannst mehrere auf einmal nehmen."),
  ('table', ["Wofür", "Erlaubte Dateien", "Gut zu wissen"], [
   ["Bilder", "`.png` `.jpg` `.webp` `.bmp`", "Ordner **{N:Images}**. Nimm für eine Figur ein PNG: Es behält den durchsichtigen Hintergrund."],
   ["2D-Animationen", "Dieselben wie bei Bildern", "Ordner **{N:Animations}**. Mehrere nummerierte Bilder oder ein Spritesheet, das das Animations-Werkzeug zerschneidet."],
   ["Töne", "`.ogg` `.wav` `.mp3`", "Ordner **{N:Sons}**. Für kurze Geräusche: Sprung, Münze, Explosion."],
   ["Musik", "`.ogg` `.wav` `.mp3`", "Ordner **{N:Musiques}**. Musik wiederholt sich von selbst."],
-  ["3D-Modelle", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Ordner **{N:Modèles 3D}**. Ein Modell aus mehreren Dateien: Wähle sie **alle zusammen** aus, oder seine `.zip`. YopD macht daraus von selbst ein GLB."],
+  ["3D-Modelle", "`.glb` `.gltf` `.fbx` `.obj` `.vrm` `.stl` `.zip`", "Ordner **{N:Modèles 3D}**. Ein Modell aus mehreren Dateien: Wähle sie **alle zusammen** aus, oder seine `.zip`. YopNext macht daraus von selbst ein GLB."],
   ["Videos", "`.mp4` `.webm`", "Ordner **{N:Vidéos}**. Sie laufen auf Android und in einem Webspiel, noch nicht auf dem PC."],
   ["Schriften", "`.ttf` `.otf`", "Ordner **{N:Polices}**. Um die Buchstaben eines Textes zu ändern."],
   ["Skripte", "`.lua`", "Ordner **{N:Scripts}**. Kein Muss: Knoten reichen aus."],
-  ["Prefabs", "`.prefab`", "Ordner **{N:Prefabs}**. Fertige Objekte, mit YopD gemacht."],
-  ["3D-Gelände", "`.map3d`", "Ordner **{N:Maps 3D}**. Landschaften, mit YopD gemacht."],
-  ["Ein ganzes Projekt", "`.zip`", "Ein geteiltes YopD-Projekt. Es wird auf dem Startbildschirm geöffnet."],
+  ["Prefabs", "`.prefab`", "Ordner **{N:Prefabs}**. Fertige Objekte, mit YopNext gemacht."],
+  ["3D-Gelände", "`.map3d`", "Ordner **{N:Maps 3D}**. Landschaften, mit YopNext gemacht."],
+  ["Ein ganzes Projekt", "`.zip`", "Ein geteiltes YopNext-Projekt. Es wird auf dem Startbildschirm geöffnet."],
  ]),
  ('tip', "Eine Datei darf höchstens **50 MB** groß sein. Ein Bild mit mehr als 2048 Pixeln wird automatisch auf 2048 verkleinert."),
 
@@ -94,7 +94,7 @@ BLOCS = [
  ('ul', [
   "**X**: links und rechts. **Y**: die Höhe. **Z**: in die Tiefe (plus) oder zu uns hin (minus).",
   "**Der Boden liegt auf Höhe 0.**",
-  "**Ein Würfel, eine Kugel oder ein Zylinder von YopD** hat die Position unten: Auf Höhe 0 steht das Objekt auf dem Boden.",
+  "**Ein Würfel, eine Kugel oder ein Zylinder von YopNext** hat die Position unten: Auf Höhe 0 steht das Objekt auf dem Boden.",
   "**Ein GLB-Modell** behält den Ursprung, den sein Autor gewählt hat, oft zwischen den Füßen. 1 Einheit in der Datei = 1 Meter.",
   "**Im Inspektor** zeigt **{N:Position}** X und Z. Die Höhe änderst du mit dem grünen Pfeil.",
   "**In Knoten** wie **{N:Placer à}** oder **{N:Déplacer de}** ist die zweite Zahl in 3D Z. Für die Höhe gibt es **{N:Hauteur (3D)}**.",
@@ -108,7 +108,7 @@ BLOCS = [
   ["Eine Münze, ein kleines Objekt", "100 Pixel", "1 m"],
  ]),
  ('ul', [
-  "**Wenn du ein Bild einfügst**, macht YopD es zuerst 1.5 Meter lang, damit es auf den Bildschirm passt. Ändere danach **{N:Largeur, hauteur}** im Inspektor.",
+  "**Wenn du ein Bild einfügst**, macht YopNext es zuerst 1.5 Meter lang, damit es auf den Bildschirm passt. Ändere danach **{N:Largeur, hauteur}** im Inspektor.",
   "**Ein zu kleines Bild wird unscharf**, wenn du es vergrößerst. Zeichne lieber etwas zu groß. Für Pixel-Art schalte **{N:Pixels nets}** ein: [siehe Anleitung Retusche](guide:retouche).",
   "**Nimm Bilder in vernünftiger Größe**: Viele sehr große Bilder füllen den Speicher im Handy des Spielers.",
  ]),
@@ -140,12 +140,12 @@ BLOCS = [
   ["Musikstücke, die gleichzeitig laufen", "1 (Töne können sich mischen)"],
  ]),
 
- ('h2', "Was YopD erstellt", 'exports'),
+ ('h2', "Was YopNext erstellt", 'exports'),
  ('table', ["Datei", "Für wen"], [
-  ["`.apk`", "Ein Spiel zum Installieren auf Android 8 oder neuer. Du erstellst es mit YopD auf Android."],
+  ["`.apk`", "Ein Spiel zum Installieren auf Android 8 oder neuer. Du erstellst es mit YopNext auf Android."],
   ["`.html`", "Ein Spiel in einer einzigen Datei, die sich im Browser öffnet."],
-  ["`.exe`", "Ein Spiel für Windows 10 oder 11. Du erstellst es mit YopD auf dem PC."],
-  ["`.zip`", "Dein Projekt, zum Sichern oder Weitergeben an jemanden, der YopD hat."],
+  ["`.exe`", "Ein Spiel für Windows 10 oder 11. Du erstellst es mit YopNext auf dem PC."],
+  ["`.zip`", "Dein Projekt, zum Sichern oder Weitergeben an jemanden, der YopNext hat."],
  ]),
  ('p', "Alles steht im Menü **{N:Projet}**: siehe [Menü Projekt](guide:projet)."),
 
@@ -160,9 +160,9 @@ BLOCS = [
  ('h2', "Wenn es nicht klappt", 'souci'),
  ('ul', [
   "**Mein Objekt ist verschwunden**: Vielleicht hast du Pixel eingegeben. X = 500 heißt 500 Meter nach rechts! Setze **{N:Position}** wieder auf 0 und 0.",
-  "**Mein Objekt geht nach unten statt nach oben**: In YopD heißt nach oben, dass Y größer wird.",
+  "**Mein Objekt geht nach unten statt nach oben**: In YopNext heißt nach oben, dass Y größer wird.",
   "**Mein Objekt ist viel zu schnell**: Eine Geschwindigkeit von 200 heißt 200 Meter pro Sekunde. Versuche es mit 4.",
-  "**Mein 3D-Modell wird abgelehnt**: Lies die Meldung von YopD. Oft fehlt eine Datei des Modells, oder das Modell ist zu groß oder komprimiert.",
+  "**Mein 3D-Modell wird abgelehnt**: Lies die Meldung von YopNext. Oft fehlt eine Datei des Modells, oder das Modell ist zu groß oder komprimiert.",
   "**Mein 3D-Modell ist ganz weiß oder grau**: Wahrscheinlich fehlten die Bilder. Importiere es noch einmal und wähle auch die Bilder aus, oder seine `.zip`.",
   "**Mein Bild hat einen weißen Hintergrund**: Ein JPG kann nicht durchsichtig sein. Nimm ein PNG.",
  ]),

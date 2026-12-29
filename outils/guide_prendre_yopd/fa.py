@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : fa. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "برداشتن، نگه داشتن و پرتاب یک شیء در YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : fa. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "برداشتن، نگه داشتن و پرتاب یک شیء در YopNext"
 MENU = "برداشتن و پرتاب یک شیء"
 SOUS_TITRE = "راهنما · همراه با تصویر"
-DESCRIPTION = "در YopD یک شیء را بردار، در دست نگه دار و قوسی پرتاب کن: در 2D، در 3D و از دید اول شخص، همراه با تصویر گره‌ها."
+DESCRIPTION = "در YopNext یک شیء را بردار، در دست نگه دار و قوسی پرتاب کن: در 2D، در 3D و از دید اول شخص، همراه با تصویر گره‌ها."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ برای YopD، از نسخه آزمایشی 280 به بعد."
-PIED = "YopD · برداشتن و پرتاب یک شیء"
+DEPUIS = "ℹ️ برای YopNext، از نسخه آزمایشی 280 به بعد."
+PIED = "YopNext · برداشتن و پرتاب یک شیء"
 BLOCS = [
  ('p', "قهرمان به توپ می‌خورد و آن را برمی‌دارد. بازیکن دکمه را می‌زند و توپ پرتاب می‌شود. روش در 2D و 3D یکی است."),
  ('img', 'prendre_1.jpg', "در 2D: توپ در دست، سپس پرتاب‌شده"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "پرتاب در 2D", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "یک کپی از توپ جلوی قهرمان می‌رود و کمی بالا می‌رود"),
  ('ul', [
-  "**{N:Bouton appuyé}**: YopD خودش دکمه **{N:Action}** را روی صفحه می‌گذارد. برای تغییر آن، [دکمه‌ها و رابط](guide:interface#hud) را بخوان.",
+  "**{N:Bouton appuyé}**: YopNext خودش دکمه **{N:Action}** را روی صفحه می‌گذارد. برای تغییر آن، [دکمه‌ها و رابط](guide:interface#hud) را بخوان.",
   "**{N:Tirer}**: هرچه سرعت بیشتر باشد، توپ دورتر می‌رود.",
   "**{N:Pousser (angle, force)}**: `90` = به بالا. هرچه نیرو بیشتر باشد، توپ بالاتر می‌رود. برای پرتاب مستقیم، این گره را بردار.",
   "**{N:Attendre}** و بعد **{N:Donner un tag}**: پس از نیم ثانیه می‌شود توپ را دوباره برداشت.",

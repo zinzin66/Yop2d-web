@@ -1,26 +1,26 @@
-"""Guide « Le mode Novel » (YopD), indonésien (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Le mode Novel » (YopNext), indonésien (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Mode Novel: cerita dalam bentuk kartu"
 MENU = "Mode Novel"
 SOUS_TITRE = "Perkenalan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, buat visual novel seperti membuat komik: setiap kartu adalah adegan sungguhan, kamu menghubungkan kartu-kartunya, menentukan kapan pindah ke kartu berikutnya, dan menambahkan node hanya kalau kamu mau."
+DESCRIPTION = "Di YopNext, buat visual novel seperti membuat komik: setiap kartu adalah adegan sungguhan, kamu menghubungkan kartu-kartunya, menentukan kapan pindah ke kartu berikutnya, dan menambahkan node hanya kalau kamu mau."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD. Tangkapan layar berasal dari versi uji 206, dalam bahasa Prancis. Halaman ini akan dilengkapi sedikit demi sedikit."
-PIED = "YopD · mode Novel"
+DEPUIS = "ℹ️ Untuk YopNext. Tangkapan layar berasal dari versi uji 206, dalam bahasa Prancis. Halaman ini akan dilengkapi sedikit demi sedikit."
+PIED = "YopNext · mode Novel"
 BLOCS = [
  ('h2', "Cerita yang disusun seperti komik", 'idee'),
  ('p', "Di mode **{N:Novel}**, ceritamu adalah sebuah **peta**: setiap gambar kecil adalah satu adegan, dan panah menghubungkannya. Kamu melihat seluruh ceritamu sekaligus, lengkap dengan jalur dan akhirnya."),
- ('p', "Setiap gambar kecil adalah **adegan sungguhan** di YopD: latar, karakter, dialog… dan semua yang bisa dilakukan YopD. Cerita lengkap, dengan pilihan dan beberapa akhir, bisa dibuat **tanpa satu node pun**. Node hanyalah tambahan, untuk membuat adegan semakin hidup."),
+ ('p', "Setiap gambar kecil adalah **adegan sungguhan** di YopNext: latar, karakter, dialog… dan semua yang bisa dilakukan YopNext. Cerita lengkap, dengan pilihan dan beberapa akhir, bisa dibuat **tanpa satu node pun**. Node hanyalah tambahan, untuk membuat adegan semakin hidup."),
 
  ('h2', "1. Membuat proyek Novel", 'creer'),
  ('ol', [
-  "Di layar awal YopD, sentuh **{N:+ Créer un projet...}**.",
+  "Di layar awal YopNext, sentuh **{N:+ Créer un projet...}**.",
   "Tulis **{N:Nom du jeu}**.",
   "Di **{N:Première scène}**, pilih **{N:Novel}**.",
   "Pilih arah layar: **{N:Paysage (couché)}** atau **{N:Portrait (debout)}**.",
   "Sentuh **{N:Créer}**.",
  ]),
  ('img', 'novel_1.jpg', "Jendela {N:Nouveau projet}, dengan {N:Novel} terpilih"),
- ('tip', "YopD menyiapkan sendiri **{N:Écran titre}** (adegan {N:Départ}) dan **{N:Menu du joueur}** (simpanan, riwayat, putar otomatis…). Keduanya adegan biasa: kamu bebas mengubahnya."),
+ ('tip', "YopNext menyiapkan sendiri **{N:Écran titre}** (adegan {N:Départ}) dan **{N:Menu du joueur}** (simpanan, riwayat, putar otomatis…). Keduanya adegan biasa: kamu bebas mengubahnya."),
 
  ('h2', "2. Peta cerita", 'carte'),
  ('p', "Tombol **{N:Histoire}** di bagian atas membuka peta. Setiap gambar kecil menampilkan foto adegannya."),
@@ -35,12 +35,12 @@ BLOCS = [
  ('h2', "3. Menghubungkan kartu", 'relier'),
  ('ol', [
   "Tarik panah kecil **▶** di sisi kanan gambar kecil ke gambar kecil lain: kedua adegan pun terhubung.",
-  "Lepaskan panah di tempat kosong: YopD membuat **adegan baru** yang sudah terhubung.",
+  "Lepaskan panah di tempat kosong: YopNext membuat **adegan baru** yang sudah terhubung.",
   "Dua panah yang keluar dari gambar kecil yang sama membentuk sebuah **pilihan**: kabelnya berubah menjadi oranye.",
  ]),
 
  ('h2', "4. Di dalam kartu: adegan sungguhan", 'scene'),
- ('p', "Buka sebuah gambar kecil: isinya adalah adegan YopD, dengan latar dan karakternya. Di bagian bawah, sebuah bilah mengumpulkan semua yang kamu perlukan untuk bercerita:"),
+ ('p', "Buka sebuah gambar kecil: isinya adalah adegan YopNext, dengan latar dan karakternya. Di bagian bawah, sebuah bilah mengumpulkan semua yang kamu perlukan untuk bercerita:"),
  ('img', 'novel_4.jpg', "Adegan “Dans la maison” (Di dalam rumah) dan bilah bawah"),
  ('ul', [
   "**{N:Personnages}**: siapa saja yang ada di adegan.",
@@ -69,10 +69,10 @@ BLOCS = [
   "**{N:Voir la carte}**: kembali ke peta cerita.",
   "**{N:+ Lancer mon nœud}**: panah tidak menuju ke sebuah adegan, melainkan menjalankan salah satu node kamu (misalnya animasi kecil sebelum cerita berlanjut).",
  ]),
- ('tip', "Semua ini berjalan **tanpa node**: YopD membaca panahnya sendiri. Cerita utuh, dengan pilihan, timer, dan beberapa akhir, bisa disusun dengan peta dan jendela {N:Suite de la scène|Suite}."),
+ ('tip', "Semua ini berjalan **tanpa node**: YopNext membaca panahnya sendiri. Cerita utuh, dengan pilihan, timer, dan beberapa akhir, bisa disusun dengan peta dan jendela {N:Suite de la scène|Suite}."),
 
  ('h2', "6. Node, untuk melangkah lebih jauh (kalau kamu mau)", 'noeuds'),
- ('p', "Karena setiap kartu adalah adegan sungguhan, kamu bisa membuka halaman **{N:Nœuds}** miliknya dan menambahkan semua yang bisa dilakukan YopD. Beberapa ide:"),
+ ('p', "Karena setiap kartu adalah adegan sungguhan, kamu bisa membuka halaman **{N:Nœuds}** miliknya dan menambahkan semua yang bisa dilakukan YopNext. Beberapa ide:"),
  ('ul', [
   "**Video**: taruh objek {N:Vidéo} di adegan, lalu node {N:Jouer la vidéo} (pembuka, kenangan, layar televisi…).",
   "**Animasi**: karakter yang melompat-lompat, pintu yang terbuka, dengan {N:Jouer une animation}.",
@@ -92,11 +92,11 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Di adegan cerita"),
  ('p', "**Untuk kembali ke cerita**, mini-game yang menentukan. Saat pemain menang, pakai {N:Aller à la scène} dan pilih kelanjutannya. Variabel menyimpan nilainya: skor atau pilihan tetap dihitung setelahnya."),
  ('img', 'novel/{langue}/gagner.png', "Di mini-game: pemain menyentuh beruang, dan cerita berlanjut"),
- ('att', "Dengan {N:Placer une scène}, YopD tidak menampilkan joystick-nya sendiri. Tambahkan **{N:Joystick}** dan **{N:Bouton d'action}** di adegan mini-game."),
+ ('att', "Dengan {N:Placer une scène}, YopNext tidak menampilkan joystick-nya sendiri. Tambahkan **{N:Joystick}** dan **{N:Bouton d'action}** di adegan mini-game."),
  ('att', "Panah “{N:une variable}” hanya diperiksa sekali, di akhir dialog. Panah ini tidak bisa mengeluarkan pemain dari mini-game: pakai {N:Aller à la scène}."),
  ('p', "**Bagaimana dengan 3D?** Kartu proyek Novel berupa 2D. Untuk menggabungkan cerita dan game 3D, buat proyek 2D atau 3D: proyek itu menerima kedua jenis adegan. Ceritakan kisahmu dengan node {N:Dire} dan {N:Poser un choix}, tanpa peta."),
 
  ('h2', "Langkah berikutnya", 'plus'),
- ('p', "Untuk melihat cerita yang lengkap, buka tab **{N:Exemples}** di layar awal YopD dan unduh “Di mana Pompon?”: timer, kunci tersembunyi, peti berkode, nama pemain, dan 4 akhir cerita."),
+ ('p', "Untuk melihat cerita yang lengkap, buka tab **{N:Exemples}** di layar awal YopNext dan unduh “Di mana Pompon?”: timer, kunci tersembunyi, peti berkode, nama pemain, dan 4 akhir cerita."),
  ('p', "Ingin punya node buatanmu sendiri? Baca [Membuat node dengan skrip](guide:noeud-script)."),
 ]

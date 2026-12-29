@@ -1,14 +1,14 @@
-"""Guide « L'écran d'accueil » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD 的主页"
+"""Guide « L'écran d'accueil » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext 的主页"
 MENU = "主页"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "YopD 的第一个画面：找到你的项目、创建游戏、打开示例、安装模块，以及设置语言或按钮大小。"
+DESCRIPTION = "YopNext 的第一个画面：找到你的项目、创建游戏、打开示例、安装模块，以及设置语言或按钮大小。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为英语界面。"
-PIED = "YopD · 主页"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为英语界面。"
+PIED = "YopNext · 主页"
 BLOCS = [
  ('h2', "有什么用", 'but'),
- ('p', "这是 YopD 的第一个画面。上方有 3 个标签页：**{N:Mes projets}**、**{N:Exemples}**和**{N:Modules}**。在左边选择，在右边查看详情和按钮。"),
+ ('p', "这是 YopNext 的第一个画面。上方有 3 个标签页：**{N:Mes projets}**、**{N:Exemples}**和**{N:Modules}**。在左边选择，在右边查看详情和按钮。"),
  ('img', 'accueil_1.jpg', "{N:Mes projets}标签页：左边是项目，右边是选中的项目"),
 
  ('h2', "{N:Mes projets}", 'projets'),
@@ -17,9 +17,9 @@ BLOCS = [
   "**{N:Ouvrir}**：修改项目。**{N:▶  Jouer}**：马上开始游戏。",
   "**{N:Renommer...}**：更改名称。",
   "**{N:Dupliquer}**：复制一份，做大改动之前很有用。",
-  "**{N:Copies...}**：YopD 会自动保留最近 3 个版本，每工作 10 分钟保存一个。点**{N:Revenir à cette version}**可以找回旧版本。",
-  "**{N:Supprimer}**：YopD 会先问你是否确定。",
-  "上方的**{N:Importer (zip)...}**：添加别人以 .zip 文件发给你的 YopD 项目。",
+  "**{N:Copies...}**：YopNext 会自动保留最近 3 个版本，每工作 10 分钟保存一个。点**{N:Revenir à cette version}**可以找回旧版本。",
+  "**{N:Supprimer}**：YopNext 会先问你是否确定。",
+  "上方的**{N:Importer (zip)...}**：添加别人以 .zip 文件发给你的 YopNext 项目。",
  ]),
  ('att', "删除的项目会**永远**消失，备份也一起删除。"),
 
@@ -44,11 +44,11 @@ BLOCS = [
  ('tip', "✓ 表示示例已经在你的设备上。**{N:Ouvrir}**会再次打开你的副本；**{N:Nouvelle copie}**会从原来的示例重新开始。"),
 
  ('h2', "{N:Modules}", 'modules'),
- ('p', "为你的游戏准备的更多图片、声音和乐器。只安装需要的，YopD 就能保持小巧。"),
+ ('p', "为你的游戏准备的更多图片、声音和乐器。只安装需要的，YopNext 就能保持小巧。"),
  ('img', 'accueil_4.jpg', "{N:Modules}标签页：大小写在每个名称下面"),
  ('ol', [
   "点一个模块，再点**{N:Installer}**。",
-  "在你的项目中，打开**{N:Outils}** → **{N:Assets...}** → **{N:Bibliothèque YopD}**。乐器则在**{N:Outils}** → **{N:Musique...}**里。",
+  "在你的项目中，打开**{N:Outils}** → **{N:Assets...}** → **{N:Bibliothèque YopNext}**。乐器则在**{N:Outils}** → **{N:Musique...}**里。",
   "拿你需要的东西：它会复制到你的项目中。",
  ]),
  ('tip', "可以删除模块来节省空间：你的项目会保留已经用到的内容。"),
@@ -58,7 +58,7 @@ BLOCS = [
  ('img', 'reglages/{langue}.png', "{N:Réglages}窗口"),
  ('ul', [
   "**{N:Langue}**：有 13 种语言可选。请看[选择语言](guide:langue)。",
-  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，用来调整 YopD 文字和按钮的大小。**{N:Petite}**给游戏留出的空间最多，适合电脑使用。你的游戏不会改变。",
+  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，用来调整 YopNext 文字和按钮的大小。**{N:Petite}**给游戏留出的空间最多，适合电脑使用。你的游戏不会改变。",
   "**{N:Statistiques anonymes}**：如果不想发送，就取消勾选。",
   "**{N:Guides}**和 **Discord**：阅读帮助或提问。",
  ]),
@@ -66,7 +66,7 @@ BLOCS = [
  ('h2', "如果不起作用", 'souci'),
  ('ul', [
   "**示例列表几乎是空的**：需要联网。检查网络连接，然后点 ↻。",
-  "**出现红字“{N:Mettez YopD à jour}”**：这个示例需要比你的更新的 YopD 版本。",
+  "**出现红字“{N:Mettez YopNext à jour}”**：这个示例需要比你的更新的 YopNext 版本。",
   "**文字太小**：点 ⚙，然后在**{N:Taille}**中选择**{N:Grande}**。",
   "**项目因失误而损坏**：选中它，然后点**{N:Copies...}**。",
  ]),

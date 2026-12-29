@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "在 YopD 里移动、旋转和倾斜 3D 物体"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "在 YopNext 里移动、旋转和倾斜 3D 物体"
 MENU = "移动、旋转、倾斜（3D）"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "YopD 里 3D 物体的小工具条：移动、旋转、倾斜、放大、贴地。可以做滑梯、屋顶或横放的木桶。"
+DESCRIPTION = "YopNext 里 3D 物体的小工具条：移动、旋转、倾斜、放大、贴地。可以做滑梯、屋顶或横放的木桶。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 280 起。截图为法语界面。"
-PIED = "YopD · 移动、旋转、倾斜（3D）"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 280 起。截图为法语界面。"
+PIED = "YopNext · 移动、旋转、倾斜（3D）"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "在 3D 场景里，点一下物体就会出现一条小工具条。用它可以移动、旋转、倾斜物体，还能改变大小：滑梯、屋顶、横放的木桶。"),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**：关闭工具条，不再选中任何物体。没有空白处可点时很方便。",
  ]),
  ('img', 'bandeau_3.jpg', "使用 {N:Taille}：三个彩色方块，中间是白色方块"),
- ('tip', "工具条挡住了？拖动它左边的把手（3 条小横线）。YopD 会记住它的位置。"),
+ ('tip', "工具条挡住了？拖动它左边的把手（3 条小横线）。YopNext 会记住它的位置。"),
 
  ('h2', "做一个滑梯", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "屋顶：一边倾斜 35，另一边 -35"),
 
  ('h2', "在游戏中倾斜", 'jeu'),
- ('p', "**{N:Pencher un objet (3D)}** 节点可以在游戏运行时倾斜物体：吊桥、活板门、跷跷板。需要 YopD 测试版 281 或更新的版本。"),
+ ('p', "**{N:Pencher un objet (3D)}** 节点可以在游戏运行时倾斜物体：吊桥、活板门、跷跷板。需要 YopNext 测试版 281 或更新的版本。"),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**：方向。**{N:Tout droit}** 让物体重新摆正。",
   "**{N:Angle (°)}**：和 **{N:Réglages}** 里的数字一样。**{N:Secondes}**：动作的时长；0 = 立刻。",

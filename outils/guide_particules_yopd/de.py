@@ -1,15 +1,15 @@
-"""Guide "Create your own particle effects" for YopD, in German."""
+"""Guide "Create your own particle effects" for YopNext, in German."""
 TITRE = "Eigene Partikeleffekte erstellen"
 MENU = "Partikeleffekte"
 SOUS_TITRE = "Anleitung · Feuer, Schnee, Funken, Magie … in 2D und in 3D"
-DESCRIPTION = "Mit dem Partikel-Werkzeug von YopD machst du deine eigenen Effekte, ohne etwas zu schreiben: Du startest mit einer Vorlage (Feuer, Rauch, Schnee, Explosion …), stellst sie mit Schiebereglern ein und siehst das Ergebnis sofort. Dann setzt du den Effekt in die Szene oder startest ihn mit einem Knoten. In 2D und in 3D."
+DESCRIPTION = "Mit dem Partikel-Werkzeug von YopNext machst du deine eigenen Effekte, ohne etwas zu schreiben: Du startest mit einer Vorlage (Feuer, Rauch, Schnee, Explosion …), stellst sie mit Schiebereglern ein und siehst das Ergebnis sofort. Dann setzt du den Effekt in die Szene oder startest ihn mit einem Knoten. In 2D und in 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 247 (das Werkzeug gibt es seit Testversion 235, 3D seit Testversion 243). Die Bildschirmfotos sind auf Französisch."
-PIED = "YopD · eigene Partikeleffekte erstellen"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 247 (das Werkzeug gibt es seit Testversion 235, 3D seit Testversion 243). Die Bildschirmfotos sind auf Französisch."
+PIED = "YopNext · eigene Partikeleffekte erstellen"
 BLOCS = [
  ('h2', "Was sind Partikel?", 'quoi'),
  ('p', "Ein Partikeleffekt ist **ein kleines Bild, das Dutzende Male wiederholt wird**. Es bewegt sich, wird größer, wechselt die Farbe und verschwindet dann. Mit dem Bild einer Flamme, die aufsteigt, bekommst du ein Feuer. Mit einer Flocke, die fällt, Schnee. Mit einem Stern, der in alle Richtungen fliegt, einen Zauberblitz."),
- ('p', "In YopD machst du deine Effekte in einem eigenen Werkzeug, **ohne etwas zu schreiben**: Du schiebst Regler und siehst das Ergebnis sofort."),
+ ('p', "In YopNext machst du deine Effekte in einem eigenen Werkzeug, **ohne etwas zu schreiben**: Du schiebst Regler und siehst das Ergebnis sofort."),
 
  ('h2', "1. Das Werkzeug öffnen", 'ouvrir'),
  ('ol', [
@@ -60,7 +60,7 @@ BLOCS = [
  ('h2', "5. Das Bild der Partikel wählen", 'image'),
  ('p', "Tippe auf **{N:Choisir une image...}**. Ein Menü ganz oben sagt, woher die gezeigten Bilder kommen:"),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}**: ein paar einfache Formen und 34 Bilder, die schon in YopD stecken.",
+  "**{N:Images fournies avec YopNext (libres de droits)}**: ein paar einfache Formen und 34 Bilder, die schon in YopNext stecken.",
   "**Ein Thema eines installierten Moduls**: zum Beispiel das Modul **Partikel** (50 Bilder: Blätter, Flocken, Tropfen, Sterne, Lichtfunkeln, Herzen, Noten …), in vier Themen sortiert.",
   "**{N:Plus d'images (Modules)...}**: bringt dich zum Tab **{N:Modules}** der Startseite, um weitere zu installieren. Speichere vorher deinen Effekt.",
  ]),
@@ -79,7 +79,7 @@ BLOCS = [
  ('p', "Später, um einen Effekt zu ändern, der schon in der Szene ist: Tippe auf das Objekt in der Szene. Im Inspektor kannst du dann in der Zeile **{N:Effet}** einen anderen wählen, und **{N:Régler cet effet...}** öffnet das Werkzeug wieder mit diesem Effekt. Nach **{N:Enregistrer}** übernimmt das Objekt in der Szene die neuen Einstellungen."),
 
  ('h2', "7. Einen Effekt mit Knoten starten", 'noeuds'),
- ('p', "Ein Objekt in der Szene spielt seinen Effekt die ganze Zeit. Für einen Effekt, der **in einem bestimmten Moment** kommt, nimm zwei Knoten. Deine Effekte stehen in ihrer Liste, neben denen von YopD."),
+ ('p', "Ein Objekt in der Szene spielt seinen Effekt die ganze Zeit. Für einen Effekt, der **in einem bestimmten Moment** kommt, nimm zwei Knoten. Deine Effekte stehen in ihrer Liste, neben denen von YopNext."),
  ('ul', [
   "**{N:Particules}**: schaltet einen andauernden Effekt auf einem Objekt ein (eine Fackel, die Feuer fängt, ein Raketenmotor).",
   "**{N:Salve de particules}**: startet einen einzigen Stoß dort, wo das Objekt ist (eine Explosion, Sterne beim Einsammeln einer Münze).",

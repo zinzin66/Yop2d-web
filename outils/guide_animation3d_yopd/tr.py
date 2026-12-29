@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de 3D bir modeli canlandırmak"
+"""Guide « Animer un modèle 3D » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te 3D bir modeli canlandırmak"
 MENU = "3D animasyon"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "Bir sandığı açmak, bir robota el sallatmak, bir karakterin kollarını oynatmak: YopD'nin 3D animasyon aracı, başka bir şey kurmadan 3D modeli parmağınla canlandırır."
+DESCRIPTION = "Bir sandığı açmak, bir robota el sallatmak, bir karakterin kollarını oynatmak: YopNext'in 3D animasyon aracı, başka bir şey kurmadan 3D modeli parmağınla canlandırır."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 267 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · 3D animasyon"
+DEPUIS = "ℹ️ YopNext için, 267 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · 3D animasyon"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
- ('p', "3D modeller çoğu zaman hareketsiz gelir. **{N:Animation 3D}** aracıyla modeli doğrudan YopD içinde hareket ettirirsin. 3 yol var:"),
+ ('p', "3D modeller çoğu zaman hareketsiz gelir. **{N:Animation 3D}** aracıyla modeli doğrudan YopNext içinde hareket ettirirsin. 3 yol var:"),
  ('ul', [
   "**{N:Pièces}**: modelin bir parçasını oynatmak; örneğin sandığın kapağı, bir kapı ya da tekerlek.",
   "**{N:Squelette}**: kemikleri olan bir karakterin kollarını, bacaklarını ya da başını bükmek.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**Solda**: parçaların ya da kemiklerin listesi. Parçaya modelin üzerinde de dokunabilirsin. Sarı bir top seçili olanı gösterir.",
   "**Ortada**: modelin çevresinde dönmek için parmağını kaydır.",
   "**Sağda**: parçanın kaydırıcıları. **{N:Tourner}** sayfası parçayı eğer ya da döndürür, **{N:Déplacer, taille}** sayfası taşır, büyütür ya da küçültür.",
-  "**Altta**: anahtar kareler. Anahtar kare, belirli bir andaki pozdur. İki poz arasındaki hareketi YopD kendisi hesaplar.",
+  "**Altta**: anahtar kareler. Anahtar kare, belirli bir andaki pozdur. İki poz arasındaki hareketi YopNext kendisi hesaplar.",
  ]),
 
  ('h2', "Örnek: açılan bir sandık", 'coffre'),

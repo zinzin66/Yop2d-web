@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en français. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Retoucher une image dans YopD"
+"""Guide « Retoucher une image » (YopNext), en français. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Retoucher une image dans YopNext"
 MENU = "Retouche"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Dans YopD, l'outil Retouche corrige les petits défauts d'une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir. On y dessine aussi en pixel art, image par image."
+DESCRIPTION = "Dans YopNext, l'outil Retouche corrige les petits défauts d'une image sans quitter le moteur : gommer un trait en trop, rendre un fond transparent, repeindre un détail, rogner, retourner, éclaircir. On y dessine aussi en pixel art, image par image."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 279. Les captures sont en français."
-PIED = "YopD · l'outil Retouche"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 279. Les captures sont en français."
+PIED = "YopNext · l'outil Retouche"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
- ('p', "Une image importée a souvent un **petit défaut** : un trait en trop, un fond blanc qui cache le décor, du vide autour du personnage, des couleurs trop sombres. L'outil **{N:Retouche}** le corrige **dans YopD**, au doigt, sans logiciel de dessin."),
+ ('p', "Une image importée a souvent un **petit défaut** : un trait en trop, un fond blanc qui cache le décor, du vide autour du personnage, des couleurs trop sombres. L'outil **{N:Retouche}** le corrige **dans YopNext**, au doigt, sans logiciel de dessin."),
  ('img', 'retouche_1.jpg', "L'outil {N:Retouche} : l'image à gauche, la barre des 8 outils posée dessus, les réglages à droite"),
  ('tip', "Le damier gris derrière l'image n'est pas dans l'image : il montre ce qui est **transparent**. Dans le jeu, on verra le décor à cet endroit."),
 

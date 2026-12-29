@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : de. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Ein Objekt aufheben, halten und werfen in YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : de. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Ein Objekt aufheben, halten und werfen in YopNext"
 MENU = "Ein Objekt aufheben und werfen"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "Ein Objekt aufheben, in der Hand halten und im Bogen werfen in YopD, in 2D, in 3D und in der Ich-Perspektive, mit Bildern der Knoten."
+DESCRIPTION = "Ein Objekt aufheben, in der Hand halten und im Bogen werfen in YopNext, in 2D, in 3D und in der Ich-Perspektive, mit Bildern der Knoten."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 280."
-PIED = "YopD · Ein Objekt aufheben und werfen"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 280."
+PIED = "YopNext · Ein Objekt aufheben und werfen"
 BLOCS = [
  ('p', "Der Held berührt einen Ball: Er hebt ihn auf. Der Spieler tippt auf einen Button: Der Ball fliegt los. In 2D und in 3D geht es gleich."),
  ('img', 'prendre_1.jpg', "In 2D: der Ball in der Hand, dann geworfen"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "In 2D werfen", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "Eine Kopie des Balls fliegt vor dem Helden los und steigt ein wenig"),
  ('ul', [
-  "**{N:Bouton appuyé}**: YopD zeigt den Button **{N:Action}** von selbst auf dem Bildschirm. Um ihn zu ändern, lies [Buttons und Oberfläche](guide:interface#hud).",
+  "**{N:Bouton appuyé}**: YopNext zeigt den Button **{N:Action}** von selbst auf dem Bildschirm. Um ihn zu ändern, lies [Buttons und Oberfläche](guide:interface#hud).",
   "**{N:Tirer}**: Je höher die Geschwindigkeit, desto weiter fliegt der Ball.",
   "**{N:Pousser (angle, force)}**: `90` = nach oben. Je größer die Kraft, desto höher steigt der Ball. Für einen geraden Wurf entferne diesen Knoten.",
   "**{N:Attendre}**, dann **{N:Donner un tag}**: Nach einer halben Sekunde kann man den Ball wieder aufheben.",

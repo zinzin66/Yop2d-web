@@ -1,11 +1,11 @@
-"""Guide « Réglages de la scène » (YopD), en turc. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de sahne ayarları"
+"""Guide « Réglages de la scène » (YopNext), en turc. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te sahne ayarları"
 MENU = "Sahne ayarları"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'nin sahne ayarları penceresi: saniyedeki kare sayısı, kahramanı izleyen kamera, arka plan, gökyüzü, yerçekimi, müzik ve görüntü stili; tek bir düğüm olmadan."
+DESCRIPTION = "YopNext'in sahne ayarları penceresi: saniyedeki kare sayısı, kahramanı izleyen kamera, arka plan, gökyüzü, yerçekimi, müzik ve görüntü stili; tek bir düğüm olmadan."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
-PIED = "YopD · Sahne ayarları"
+DEPUIS = "ℹ️ YopNext için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
+PIED = "YopNext · Sahne ayarları"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "Bu pencere tek bir nesneyi değil, **bütün sahneyi** ilgilendiren şeyleri ayarlar: kamera, arka plan, yerçekimi, müzik, görüntünün renkleri."),

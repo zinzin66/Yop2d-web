@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Fabrique la page « Je veux faire… » de YopD : yopd/recherche.html (français), yopd/<langue>/recherche.html.
+"""Fabrique la page « Je veux faire… » de YopNext : yopd/recherche.html (français), yopd/<langue>/recherche.html.
 
-    python3 outils/generer_recherche_yopd.py [clone de YopD]        (lancé aussi par generer_yopd.py)
+    python3 outils/generer_recherche_yopd.py [clone de YopNext]        (lancé aussi par generer_yopd.py)
 
 On tape ce qu'on veut faire ; la page montre les tutoriels, les exemples en ligne et les nœuds. Tout se passe dans la page (pas de serveur).
 - Les EXEMPLES sont trouvés tout seuls : le script ouvre chaque zip de yopd/projets.json et regarde ses nœuds, objets et comportements.
   NOUVEAU PROJET EN LIGNE = relancer ce script.
 - Les idées et leurs mots proches : outils/recherche_yopd/idees.py. Les textes de la page : textes.py. Le moteur de recherche : recherche.js.
-- Les RÉGLAGES (Inspecteur, Comportement, Écran du jeu ; fr et en) : recherche_yopd/reglages.py, contrôlés avec le code de YopD par generer_reglages_yopd.py.
-- noms.json : les noms exacts des nœuds dans chaque langue, refaits quand on donne le clone de YopD (à faire quand YopD a de nouveaux nœuds).
+- Les RÉGLAGES (Inspecteur, Comportement, Écran du jeu ; fr et en) : recherche_yopd/reglages.py, contrôlés avec le code de YopNext par generer_reglages_yopd.py.
+- noms.json : les noms exacts des nœuds dans chaque langue, refaits quand on donne le clone de YopNext (à faire quand YopNext a de nouveaux nœuds).
 """
 import html, json, math, os, re, sys, zipfile
 
@@ -53,7 +53,7 @@ def lire_noms(clone):
             table = json.load(open(os.path.join(clone, 'bin/Data/Yop/langues/%s.json' % langue), encoding='utf-8'))
             manque = sorted(voulus - set(table))
             if manque:
-                sys.exit('Noms de YopD inconnus en %s : %s' % (langue, ', '.join(manque)))
+                sys.exit('Noms de YopNext inconnus en %s : %s' % (langue, ', '.join(manque)))
             noms[langue] = {n: table[n] for n in sorted(voulus)}
     open(NOMS, 'w', encoding='utf-8').write(json.dumps(noms, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
     return noms
@@ -161,7 +161,7 @@ def reglages(langue):
     t, info = TEXTES_REGLAGES[langue], INFO_REGLAGES
     def N(n):
         if n not in info['noms']['en']:
-            sys.exit('reglages.py : « %s » inconnu ; lancer generer_reglages_yopd.py <clone de YopD>' % n)
+            sys.exit('reglages.py : « %s » inconnu ; lancer generer_reglages_yopd.py <clone de YopNext>' % n)
         return n if langue == 'fr' else info['noms'][langue][n]
     propre = lambda x: re.sub(r'\{N:([^}]+)\}', lambda m: '**%s**' % N(m.group(1)), x)
     nombre = lambda x: ('%g' % x).replace('.', ',' if langue == 'fr' else '.')
@@ -233,7 +233,7 @@ def faire_page(langue, noms, projets):
     d = donnees(langue, noms, projets, ici)
     N = lambda m: m.group(1) if langue == 'fr' else noms[langue][m.group(1)]
     t = {k: re.sub(r'\{N:([^}]+)\}', N, v) for k, v in t.items()}
-    s = gen.debut(langue, ici, '%s | YopD' % t['titre'], t['description'], adresses, haut, 'recherche')
+    s = gen.debut(langue, ici, '%s | YopNext' % t['titre'], t['description'], adresses, haut, 'recherche')
     s.insert(s.index('</head>'), '<style>%s</style>' % STYLE)
     s += ['<header>', '<h1>%s</h1>' % html.escape(t['titre']), '<p>%s</p>' % html.escape(t['sous']),
           '<div class="boite"><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="%s" aria-label="%s">'

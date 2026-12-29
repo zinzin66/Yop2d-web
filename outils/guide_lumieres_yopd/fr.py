@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Régler les lumières en 2D et en 3D dans YopD"
+"""Guide « Régler les lumières » (YopNext), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Régler les lumières en 2D et en 3D dans YopNext"
 MENU = "Régler les lumières"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Faire la nuit, poser une lampe et changer sa force dans YopD, en 2D et en 3D, dans l'éditeur ou avec les nœuds, avec des images."
+DESCRIPTION = "Faire la nuit, poser une lampe et changer sa force dans YopNext, en 2D et en 3D, dans l'éditeur ou avec les nœuds, avec des images."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 276."
-PIED = "YopD · Régler les lumières"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 276."
+PIED = "YopNext · Régler les lumières"
 BLOCS = [
  ('h2', "En 2D : la nuit et les objets qui éclairent", '2d'),
  ('p', "En 2D, tout est éclairé au départ. Fais d'abord la nuit, puis choisis les objets qui éclairent."),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "Les nœuds **{N:Cacher}** et **{N:Montrer}** éteignent et rallument aussi la lampe, mais l'objet disparaît avec sa lumière."),
  ('h2', "Une lampe qui grésille", 'gresille'),
  ('p', "La lampe éclaire tantôt fort, tantôt faiblement, au hasard, comme une ampoule fatiguée :"),
- ('img', 'lumieres/{langue}/gresille.png', "Dix fois par seconde, YopD tire au hasard : fort ou faible"),
+ ('img', 'lumieres/{langue}/gresille.png', "Dix fois par seconde, YopNext tire au hasard : fort ou faible"),
  ('ul', [
   "**{N:Répéter toutes les}** : `0.1` seconde, et `0` fois pour ne jamais s'arrêter. Relie sa sortie **{N:chaque}**.",
   "**{N:Une chance sur 100}** : `70` % du temps, la lampe éclaire fort (sortie **{N:oui}**). Sinon, elle éclaire peu (sortie **{N:non}**).",

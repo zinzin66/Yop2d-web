@@ -1,23 +1,23 @@
-"""Guide « YopD sur PC » (YopD), langue : ja. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "パソコン版 YopD（Windows）：インストールと .exe の書き出し"
-MENU = "パソコン版 YopD"
+"""Guide « YopNext sur PC » (YopNext), langue : ja. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "パソコン版 YopNext（Windows）：インストールと .exe の書き出し"
+MENU = "パソコン版 YopNext"
 SOUS_TITRE = "ガイド · Windows 版"
-DESCRIPTION = "YopD には Windows 10 / 11 のパソコン版もあります。インストール、タブレットからパソコンへのプロジェクトの移動、ゲームの .exe 書き出しを説明します。"
-DEPUIS = "ℹ️ Windows 版 YopD、Windows テスト版 11 以降が対象です。"
-PIED = "YopD · パソコン版 YopD"
+DESCRIPTION = "YopNext には Windows 10 / 11 のパソコン版もあります。インストール、タブレットからパソコンへのプロジェクトの移動、ゲームの .exe 書き出しを説明します。"
+DEPUIS = "ℹ️ Windows 版 YopNext、Windows テスト版 11 以降が対象です。"
+PIED = "YopNext · パソコン版 YopNext"
 BLOCS = [
  ('h2', "できること", 'but'),
- ('p', "Android 版と同じ YopD を、マウスと大きな画面で使えます。タブレットで作り始めたゲームを、パソコンで続けられます。パソコン版では、Windows 用のゲームを 1 つの **.exe** ファイルとして作ることもできます。"),
+ ('p', "Android 版と同じ YopNext を、マウスと大きな画面で使えます。タブレットで作り始めたゲームを、パソコンで続けられます。パソコン版では、Windows 用のゲームを 1 つの **.exe** ファイルとして作ることもできます。"),
  ('tip', "パソコン版はテスト版のたびに良くなっています。プロジェクトのコピーも残しておきましょう。"),
 
- ('h2', "YopD をインストールする", 'installer'),
+ ('h2', "YopNext をインストールする", 'installer'),
  ('ol', [
   "パソコンを確認します。64 ビットの Windows 10 または 11 が必要です。",
-  "[YopD のページ](accueil:essai)から Windows 版（zip ファイル）をダウンロードします。",
-  "zip を右クリックして「すべて展開」を選びます。zip の中から YopD を起動しないでください。",
-  "`YopD` フォルダーを開き、`YopD.exe` をダブルクリックします。",
+  "[YopNext のページ](accueil:essai)から Windows 版（zip ファイル）をダウンロードします。",
+  "zip を右クリックして「すべて展開」を選びます。zip の中から YopNext を起動しないでください。",
+  "`YopNext` フォルダーを開き、`YopNext.exe` をダブルクリックします。",
  ]),
- ('tip', "`YopD.pak` は `YopD.exe` と同じ場所に置いたままにしてください。起動に必要です。"),
+ ('tip', "`YopNext.pak` は `YopNext.exe` と同じ場所に置いたままにしてください。起動に必要です。"),
 
  ('h2', "マウスとキーボード", 'souris'),
  ('ul', [
@@ -42,16 +42,16 @@ BLOCS = [
  ('h2', "パソコンからゲームを公開する", 'publier'),
  ('p', "**{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}** を開きます。パソコンでは、Windows 用のゲーム（.exe）か Web ゲームを作れます："),
  ('ul', [
-  "✅ **{N:Exporter le jeu pour Windows (.exe)}**：Windows パソコン用のゲームです。Android 版の YopD にはこのボタンはありません。",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**：Windows パソコン用のゲームです。Android 版の YopNext にはこのボタンはありません。",
   "✅ **{N:Exporter le jeu web (un fichier HTML)}**：ブラウザーで開くページです。",
   "❌ **{N:Exporter le jeu en APK (Android)}**：パソコンではまだできません。プロジェクトを Android 端末に移し、そこで APK を書き出してください。",
  ]),
 
  ('h2', ".exe のゲーム", 'exe'),
  ('ul', [
-  "**ファイルは 1 つだけ**で、約 30-40 MB です。そのまま渡せます。遊ぶ人に YopD は必要ありません。",
+  "**ファイルは 1 つだけ**で、約 30-40 MB です。そのまま渡せます。遊ぶ人に YopNext は必要ありません。",
   "**全画面**：ゲームは全画面で始まります。F11 で切り替えます。Esc で全画面を終了し、もう一度押すとゲームを閉じます。",
-  "**アイコン**：`icon` という名前の画像をプロジェクトに追加します。ない場合は YopD のアイコンになります。",
+  "**アイコン**：`icon` という名前の画像をプロジェクトに追加します。ない場合は YopNext のアイコンになります。",
   "**Windows の警告**：ファイルに署名がないため、「Windows によって PC が保護されました」と表示されることがあります。遊ぶ人に伝えておきましょう。",
   "**新しいバージョン**：ゲームの名前を変えなければ、セーブデータはそのまま使えます。",
  ]),
@@ -60,14 +60,14 @@ BLOCS = [
  ('ul', [
   "**APK を作る**：Android 端末が必要です。",
   "**動画の再生**：今のところ、Android と Web ゲームでだけ動きます。",
-  "**YopD の中でスクリプトを書く**：スクリプトは Windows のメモ帳で開きます。",
+  "**YopNext の中でスクリプトを書く**：スクリプトは Windows のメモ帳で開きます。",
  ]),
 
  ('h2', "うまくいかないとき", 'souci'),
  ('ul', [
   "**「Windows によって PC が保護されました」**：テスト版には署名がありません。確かに私たちのサイトか Discord から入手したファイルなら、「詳細情報」、「実行」の順に選びます。",
-  "**YopD が起動しない**：zip を展開したか、`YopD.pak` が `YopD.exe` と同じ場所にあるかを確認してください。",
-  "**遅い、または不具合がある**：`YopD.exe` と同じ場所にある `DIAGNOSTIC.txt` を [Discord](https://discord.gg/nHqCcqHZNQ) で送ってください。個人的な情報は入っていません。",
+  "**YopNext が起動しない**：zip を展開したか、`YopNext.pak` が `YopNext.exe` と同じ場所にあるかを確認してください。",
+  "**遅い、または不具合がある**：`YopNext.exe` と同じ場所にある `DIAGNOSTIC.txt` を [Discord](https://discord.gg/nHqCcqHZNQ) で送ってください。個人的な情報は入っていません。",
  ]),
 
  ('h2', "もっと知りたいとき", 'plus'),

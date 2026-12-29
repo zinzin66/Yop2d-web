@@ -1,16 +1,16 @@
-"""YopD scripts guide, English. Same blocks, same order as fr.py."""
-TITRE = "Scripts in YopD"
+"""YopNext scripts guide, English. Same blocks, same order as fr.py."""
+TITRE = "Scripts in YopNext"
 SOUS_TITRE = "Guide · going further than nodes"
-DESCRIPTION = "Writing small scripts in YopD: create a script, run it from a node, variables, objects, joystick, camera, and turning a script into a node."
+DESCRIPTION = "Writing small scripts in YopNext: create a script, run it from a node, variables, objects, joystick, camera, and turning a script into a node."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 202. Scripts are optional: all of YopD can be used without writing a single line."
+DEPUIS = "ℹ️ For YopNext, from test build 202. Scripts are optional: all of YopNext can be used without writing a single line."
 TABLE = ("What you write", "What it does")
-PIED = "YopD · scripts guide"
+PIED = "YopNext · scripts guide"
 BLOCS = [
  ('h2', "What is a script?", 'quoi'),
- ('p', "A script is a short text that gives orders to YopD, line after line. It does the same job as nodes, but in a few lines instead of many cards. Orders are written **in English**, as they are, in every language."),
+ ('p', "A script is a short text that gives orders to YopNext, line after line. It does the same job as nodes, but in a few lines instead of many cards. Orders are written **in English**, as they are, in every language."),
  ('p', "Scripts and nodes work **together**: a node runs a script, the script reads and changes the same variables as the nodes, and a script can even become a node that anyone can place without seeing the text."),
- ('tip', "No need to learn everything: in YopD, {N:Outils} → {N:Aide} → {N:Scripts (aide)...} shows the list of all orders, with a short explanation for each."),
+ ('tip', "No need to learn everything: in YopNext, {N:Outils} → {N:Aide} → {N:Scripts (aide)...} shows the list of all orders, with a short explanation for each."),
 
  ('h2', "1. Create your first script", 'creer'),
  ('ol', [
@@ -20,13 +20,13 @@ BLOCS = [
   "Erase the example and write the line below, then tap **{N:Enregistrer}**.",
  ]),
  ('code', 'premier'),
- ('p', "When you tap a script in the list, YopD reads it again: it answers that the script is well written, or it shows the mistake and its line number."),
+ ('p', "When you tap a script in the list, YopNext reads it again: it answers that the script is well written, or it shows the mistake and its line number."),
  ('h2', "Writing upright, on a phone", 'debout'),
  ('p', "The writing window has 3 keys at the top: **↶** undoes the last typing, **↷** redoes it, and **↻** turns the screen so you can write **upright** (from test build 219). Upright, the screen is taller: you see more lines and the keyboard gets in the way less, which is much more comfortable on a phone. When you close the window, the screen lies back down on its own."),
  ('video', 'uVZj8gs9XNE', "The video: the ↻ key to write a script upright"),
  ('img', 'scripts_ecrire_couche.jpg', "The writing window lying down, with ↶ ↷ ↻ at the top (screenshot in French)"),
  ('img', 'scripts_ecrire_debout.jpg', "The same script after ↻: the screen is upright"),
- ('tip', "**{N:Fermer}** never loses your work by mistake: if the text has changed, YopD asks “{N:Fermer sans enregistrer ?}” before closing."),
+ ('tip', "**{N:Fermer}** never loses your work by mistake: if the text has changed, YopNext asks “{N:Fermer sans enregistrer ?}” before closing."),
 
  ('h2', "2. Run it from a node", 'lancer'),
  ('ol', [
@@ -48,14 +48,14 @@ BLOCS = [
  ('p', "Positions and sizes are in **metres**, as in nodes (100 image pixels = 1 metre)."),
 
  ('h2', "5. A short script, or a script that lasts", 'dure'),
- ('p', "An ordinary script does its job **in one go**, then it is over. To do something **every frame** (spin, move forward, watch), write a function called `update`. YopD calls it again and again; `dt` is the time since the previous frame."),
+ ('p', "An ordinary script does its job **in one go**, then it is over. To do something **every frame** (spin, move forward, watch), write a function called `update`. YopNext calls it again and again; `dt` is the time since the previous frame."),
  ('code', 'update'),
  ('p', "A lasting script stops with the **{N:Arrêter un script}** node, with the `stop()` order written in the script, when its object is destroyed, or when the scene changes."),
 
  ('h2', "6. Waiting", 'attendre'),
  ('p', "`wait(1)` puts the script to sleep for 1 second. The game itself goes on. Then the script resumes at the next line: handy for a countdown or a little staging."),
  ('code', 'wait'),
- ('att', "`wait` does not work inside `update`, nor in a green node: YopD says so in a banner."),
+ ('att', "`wait` does not work inside `update`, nor in a green node: YopNext says so in a banner."),
 
  ('h2', "7. Joystick, finger and buttons", 'manette'),
  ('p', "A script reads the joystick with `joystick_x` and `joystick_y` (from −1 to 1), the finger with `touch_x`, `touch_y` and `touching`, the tilted device with `tilt_x` and `tilt_y`. `button(\"jump\")` tells whether a game button is held: `\"left\"`, `\"right\"`, `\"jump\"` or `\"action\"`."),
@@ -85,23 +85,23 @@ BLOCS = [
  ('h2', "10. When it does not work", 'erreurs'),
  ('ul', [
   "A typing mistake never breaks the game: a banner says **which script**, **which line** and why, then the game goes on.",
-  "A script that runs forever is stopped by YopD itself.",
+  "A script that runs forever is stopped by YopNext itself.",
   "`print(n)` writes a value in the log of the {N:Variables} window, during the game: handy to understand what is going on.",
   "A script cannot touch files or the phone: it only commands the game.",
  ]),
 
  ('h2', "11. A complete example", 'exemple'),
- ('p', "On YopD's home page, **{N:Exemples}** tab, open **Flower rain (scripts)**: a whole little game made of 3 nodes and 2 scripts explained line by line. Open the {N:Scripts} folder of the {N:Assets} to read them, then change a number to see what it does."),
+ ('p', "On YopNext's home page, **{N:Exemples}** tab, open **Flower rain (scripts)**: a whole little game made of 3 nodes and 2 scripts explained line by line. Open the {N:Scripts} folder of the {N:Assets} to read them, then change a number to see what it does."),
 
  ('h2', "All the orders", 'ordres'),
  ('ordres',),
 ]
 ORDRES = {
  'bases': "The basics", 'jeu': "The game", 'objets': "Objects", 'camera': "The camera",
- 'o_note': "A note for yourself: YopD does not read it", 'o_local': "A variable of the script only", 'o_var': "A game or scene variable",
+ 'o_note': "A note for yourself: YopNext does not read it", 'o_local': "A variable of the script only", 'o_var': "A game or scene variable",
  'o_get': "The same, by its name (spaces, accents)", 'o_if': "If… else", 'o_for': "Repeat 10 times", 'o_tap': 'When the object is tapped (build 220)', 'o_update': "Every frame",
  'o_wait': "Wait 1.5 seconds, then go on", 'o_stop': "Stop this script", 'o_random': "A random number from 1 to 6",
- 'o_time': "Seconds of play", 'o_calc': "A YopD formula", 'o_joy': "The joystick, from −1 to 1", 'o_touch': "Where the finger is; is it down?", 'o_touched_object': "The object under the finger; the object at this place (test build 219)",
+ 'o_time': "Seconds of play", 'o_calc': "A YopNext formula", 'o_joy': "The joystick, from −1 to 1", 'o_touch': "Where the finger is; is it down?", 'o_touched_object': "The object under the finger; the object at this place (test build 219)",
  'o_tilt': "The tilted device", 'o_button': "Is this game button held?",
  'o_message': "A banner for 2 seconds", 'o_show': "A big text; erase it", 'o_print': "Write in the log",
  'o_sound': "Play a sound (its name, or 1 to 4)", 'o_music': "Play a music; stop it", 'o_scene': "Go to a scene",

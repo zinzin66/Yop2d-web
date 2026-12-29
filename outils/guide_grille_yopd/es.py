@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : es. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Construir con la cuadrícula magnética en YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : es. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Construir con la cuadrícula magnética en YopNext"
 MENU = "Construir con la cuadrícula (3D)"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "Construye una casa o una carretera en 3D en YopD: la cuadrícula pega las piezas borde con borde, con pincel, rectángulo y goma, y las paredes son sólidas."
+DESCRIPTION = "Construye una casa o una carretera en 3D en YopNext: la cuadrícula pega las piezas borde con borde, con pincel, rectángulo y goma, y las paredes son sólidas."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 276. Las capturas están en francés."
-PIED = "YopD · Construir con la cuadrícula (3D)"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 276. Las capturas están en francés."
+PIED = "YopNext · Construir con la cuadrícula (3D)"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
  ('p', "En una escena 3D, la cuadrícula magnética pega las piezas borde con borde: paredes, suelos, carreteras. Construyes una casa sin ajustar cada posición a mano."),

@@ -1,4 +1,4 @@
-"""Les IDÉES de la page « Je veux faire… » de YopD (outils/generer_recherche_yopd.py).
+"""Les IDÉES de la page « Je veux faire… » de YopNext (outils/generer_recherche_yopd.py).
 
 Une idée = ce que quelqu'un veut faire. Les exemples sont trouvés TOUT SEULS : ce sont les projets en ligne qui contiennent un des nœuds,
 objets ou comportements de l'idée. Rien à changer ici quand un projet est ajouté.
@@ -6,13 +6,13 @@ objets ou comportements de l'idée. Rien à changer ici quand un projet est ajou
 I(identifiant, thème, icône, {langue: (titre, mots proches)}, réglages...)
   noeuds   : les nœuds qui font la chose (nom français exact ; un projet qui en a un est un exemple)
   aussi    : nœuds utiles, montrés, mais qui ne suffisent pas à faire un exemple
-  comps    : comportements ('2d3' = 2D, comportement numéro 3 de YopD : 1 solide, 2 tombe, 3 plateforme, 4 vu de dessus, 5 patrouille,
+  comps    : comportements ('2d3' = 2D, comportement numéro 3 de YopNext : 1 solide, 2 tombe, 3 plateforme, 4 vu de dessus, 5 patrouille,
              6 plateforme mobile, 7 glissé au doigt)
   objets   : objets du menu « + Ajouter » (clé du projet)
   outils   : entrées du menu « Outils » (nom français exact)
   guides   : 'guide' ou 'guide#ancre'
   projets  : exemples à mettre en premier, même sans les nœuds
-Un nom de nœud inconnu arrête le générateur. Les mots proches sont ce que les gens TAPENT (« tirer », « explosion »), pas les noms de YopD.
+Un nom de nœud inconnu arrête le générateur. Les mots proches sont ce que les gens TAPENT (« tirer », « explosion »), pas les noms de YopNext.
 """
 
 THEMES = [
@@ -509,17 +509,17 @@ I('projet', 'logique', '📤', {
     'fr': ("Publier, partager son jeu, régler l'écran", "publier partager exporter apk android web html zip copie sauvegarder google drive dropbox internet nuage cloud projet installer donner ami identifiant écran portrait paysage debout couché bandes noires taille cadre jaune"),
     'en': ("Publish or share a game, set up the screen", "publish share export apk android web html zip copy backup google drive dropbox online internet cloud project install give friend id screen portrait landscape upright sideways black bars size yellow frame")}, guides=['projet', 'projet#partager', 'projet#publier', 'projet#ecran'])
 I('pc', 'logique', '💻', {
-    'fr': ("Utiliser YopD sur un PC, exporter en .exe", "pc ordinateur windows exe exécutable souris clavier installer télécharger portable bureau linux mac tablette vers pc google drive dropbox internet nuage"),
-    'en': ("Use YopD on a PC, export an .exe", "pc computer windows exe executable mouse keyboard install download laptop desktop linux mac tablet to pc google drive dropbox internet cloud")}, guides=['pc', 'pc#exe', 'pc#passer'])
+    'fr': ("Utiliser YopNext sur un PC, exporter en .exe", "pc ordinateur windows exe exécutable souris clavier installer télécharger portable bureau linux mac tablette vers pc google drive dropbox internet nuage"),
+    'en': ("Use YopNext on a PC, export an .exe", "pc computer windows exe executable mouse keyboard install download laptop desktop linux mac tablet to pc google drive dropbox internet cloud")}, guides=['pc', 'pc#exe', 'pc#passer'])
 I('accueil', 'logique', '🏠', {
     'fr': ("Se repérer sur l'écran d'accueil (projets, exemples, modules)", "accueil démarrage premier écran projet projets créer nouveau ouvrir renommer dupliquer supprimer copie sauvegarde récupérer version exemple module installer importer zip paramètres"),
     'en': ("Find your way on the home screen (projects, examples, modules)", "home start first screen project projects create new open rename duplicate delete backup restore version example module install import zip settings")}, guides=['accueil'])
 I('langue', 'logique', '🌍', {
-    'fr': ("Changer la langue de YopD", "langue traduire traduction français anglais espagnol"),
-    'en': ("Change the language of YopD", "language translate translation english french spanish")}, guides=['langue'])
+    'fr': ("Changer la langue de YopNext", "langue traduire traduction français anglais espagnol"),
+    'en': ("Change the language of YopNext", "language translate translation english french spanish")}, guides=['langue'])
 I('fichiers', 'logique', '📁', {
-    'fr': ("Quels fichiers YopD sait lire (images, sons, 3D…)", "fichier fichiers extension extensions format formats lire importer accepté refusé convertir png jpg webp gif svg ogg wav mp3 glb gltf fbx obj vrm stl mp4 webm ttf otf poids limite maximum"),
-    'en': ("Which files YopD can read (images, sounds, 3D…)", "file files extension extensions format formats read import accepted refused convert png jpg webp gif svg ogg wav mp3 glb gltf fbx obj vrm stl mp4 webm ttf otf weight limit maximum")},
+    'fr': ("Quels fichiers YopNext sait lire (images, sons, 3D…)", "fichier fichiers extension extensions format formats lire importer accepté refusé convertir png jpg webp gif svg ogg wav mp3 glb gltf fbx obj vrm stl mp4 webm ttf otf poids limite maximum"),
+    'en': ("Which files YopNext can read (images, sounds, 3D…)", "file files extension extensions format formats read import accepted refused convert png jpg webp gif svg ogg wav mp3 glb gltf fbx obj vrm stl mp4 webm ttf otf weight limit maximum")},
   guides=['essentiel#fichiers', 'essentiel#refuses', 'essentiel#limites'])
 I('unites', 'logique', '📏', {
     'fr': ("Les unités et le centre de la scène (mètres, X, Y)", "unité unités mesure mètre mètres pixel pixels degré degrés seconde centre milieu origine zéro coordonnées repère axe axes x y z position coin taille image résolution"),

@@ -1,11 +1,11 @@
-"""Guide « Comportement » (YopD), en français. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Le comportement d'un objet dans YopD"
+"""Guide « Comportement » (YopNext), en français. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Le comportement d'un objet dans YopNext"
 MENU = "Comportement"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Dans YopD, le comportement d'un objet le fait marcher, sauter, tomber ou patrouiller sans aucun nœud. Les 8 façons de bouger et tous leurs réglages, avec des captures."
+DESCRIPTION = "Dans YopNext, le comportement d'un objet le fait marcher, sauter, tomber ou patrouiller sans aucun nœud. Les 8 façons de bouger et tous leurs réglages, avec des captures."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 254. Les captures sont en anglais."
-PIED = "YopD · Comportement"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 254. Les captures sont en anglais."
+PIED = "YopNext · Comportement"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
  ('p', "Le **comportement** dit comment un objet bouge pendant le jeu : il bloque, il tombe, il court et saute, il fait sa ronde... Tu choisis dans une liste, tu règles quelques nombres, et ça marche **sans aucun nœud**."),

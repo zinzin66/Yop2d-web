@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : ru. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Строим по магнитной сетке в YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : ru. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Строим по магнитной сетке в YopNext"
 MENU = "Строительство по сетке (3D)"
 SOUS_TITRE = "Руководство · со снимками экрана"
-DESCRIPTION = "Постройте дом или дорогу в 3D в YopD: сетка ставит детали край к краю, есть кисть, прямоугольник и ластик, а стены сразу твёрдые."
+DESCRIPTION = "Постройте дом или дорогу в 3D в YopNext: сетка ставит детали край к краю, есть кисть, прямоугольник и ластик, а стены сразу твёрдые."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Для YopD, начиная с тестовой сборки 276. Снимки экрана на французском."
-PIED = "YopD · Строительство по сетке (3D)"
+DEPUIS = "ℹ️ Для YopNext, начиная с тестовой сборки 276. Снимки экрана на французском."
+PIED = "YopNext · Строительство по сетке (3D)"
 BLOCS = [
  ('h2', "Зачем это нужно", 'but'),
  ('p', "В 3D-сцене магнитная сетка ставит детали край к краю: стены, полы, дороги. Вы строите дом, не задавая каждое положение вручную."),

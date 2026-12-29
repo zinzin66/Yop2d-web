@@ -1,11 +1,11 @@
-"""Guide « Boutons et interface » (YopD), en anglais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Buttons, sliders and bars: the interface in YopD"
+"""Guide « Boutons et interface » (YopNext), en anglais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Buttons, sliders and bars: the interface in YopNext"
 MENU = "Buttons and interface"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "Place and set up interface elements in YopD: button with text, slider, switch, progress bar, their colour and their style, with screenshots."
+DESCRIPTION = "Place and set up interface elements in YopNext: button with text, slider, switch, progress bar, their colour and their style, with screenshots."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 254."
-PIED = "YopD · Buttons and interface"
+DEPUIS = "ℹ️ For YopNext, from test build 254."
+PIED = "YopNext · Buttons and interface"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "Interface elements are what the player taps or reads on the screen: a button, a slider, a health bar, a counter."),
@@ -40,7 +40,7 @@ BLOCS = [
  ('tip', "The joystick and the action button also have their **{N:Style...}** window (from build 260): colours, picture of the base and of the stick, text and picture of the button."),
 
  ('h2', "Changing the joystick and the player's buttons", 'hud'),
- ('p', "YopD shows a joystick and a jump button by itself. To use your own, make a **HUD**: a scene placed on top of the game."),
+ ('p', "YopNext shows a joystick and a jump button by itself. To use your own, make a **HUD**: a scene placed on top of the game."),
  ('img', 'interface_5.jpg', "A joystick and two buttons in our own colours, on top of a 3D game"),
  ('ol', [
   "Create a **2D scene** (even if your game is in 3D) and call it `HUD`.",
@@ -50,7 +50,7 @@ BLOCS = [
   "In the game scene, add these two nodes:",
  ]),
  ('img', 'prendre/{langue}/hud.png', "The HUD opens with the game"),
- ('p', "YopD's joystick and button disappear: yours replace them. The **{N:Bouton appuyé}** node, set to **{N:Action}**, starts whatever you want. Example: [Pick up and throw an object](guide:prendre)."),
+ ('p', "YopNext's joystick and button disappear: yours replace them. The **{N:Bouton appuyé}** node, set to **{N:Action}**, starts whatever you want. Example: [Pick up and throw an object](guide:prendre)."),
  ('tip', "Put the score or the life bar in this HUD too: they will stay on the screen."),
 
  ('h2', "A slider or a bar", 'curseur'),

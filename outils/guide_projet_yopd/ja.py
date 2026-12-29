@@ -1,11 +1,11 @@
-"""Guide « Le menu Projet » (YopD), en japonais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD の「プロジェクト」メニュー：画面、共有、公開"
+"""Guide « Le menu Projet » (YopNext), en japonais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext の「プロジェクト」メニュー：画面、共有、公開"
 MENU = "プロジェクトメニュー"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD の「プロジェクト」メニューでは、ゲーム画面の設定、zip ファイルへの保存、Android の APK やウェブページとしての書き出しができます。"
+DESCRIPTION = "YopNext の「プロジェクト」メニューでは、ゲーム画面の設定、zip ファイルへの保存、Android の APK やウェブページとしての書き出しができます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。"
-PIED = "YopD · プロジェクトメニュー"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットは英語です。"
+PIED = "YopNext · プロジェクトメニュー"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "ゲーム全体に関わることは、左上の**{N:Projet}**メニューにまとまっています。"),
@@ -23,7 +23,7 @@ BLOCS = [
  ('tip', "形は最初に決めましょう。あとで変えると、オブジェクトを置き直すことになります。"),
 
  ('h2', "プロジェクトを共有する", 'partager'),
- ('p', "**{N:Partager le projet (zip)...}**ウィンドウは、コピーを残したり、YopD を持っている人にプロジェクトを渡したりするときに使います。"),
+ ('p', "**{N:Partager le projet (zip)...}**ウィンドウは、コピーを残したり、YopNext を持っている人にプロジェクトを渡したりするときに使います。"),
  ('img', 'projet_3.jpg', "プロジェクトの書き出しと読み込み"),
  ('ul', [
   "**{N:Exporter le projet (zip)}**：画像や音も含めて、全部が 1 つのファイルになります。保存する場所を選びます。",
@@ -33,16 +33,16 @@ BLOCS = [
  ('tip', "**プロジェクトをインターネットに保管**：書き出すとき、保存先をたずねる画面で **Google Drive** か **Dropbox** を選びます（アプリのインストールが必要です）。タブレットが壊れても、プロジェクトは残ります。"),
 
  ('h2', "ゲームを公開する", 'publier'),
- ('p', "**{N:Publier le jeu (APK, page web)...}**ウィンドウは完成したゲームを作ります。プレイヤーに YopD は必要ありません。"),
+ ('p', "**{N:Publier le jeu (APK, page web)...}**ウィンドウは完成したゲームを作ります。プレイヤーに YopNext は必要ありません。"),
  ('img', 'projet_4.jpg', "ゲームの名前と、種類ごとのボタン"),
  ('ul', [
   "**{N:Nom du jeu}**：アイコンの下に出る名前です。",
-  "**{N:Identifiant Android (vide = automatique)}**：空のままで、YopD におまかせです。書く場合は、英字の言葉を空白なしで、点で区切ります：`myname.mygame`。",
+  "**{N:Identifiant Android (vide = automatique)}**：空のままで、YopNext におまかせです。書く場合は、英字の言葉を空白なしで、点で区切ります：`myname.mygame`。",
   "**{N:Exporter le jeu en APK (Android)}**：Android のスマホやタブレットに入れるファイルです。",
   "**{N:Exporter le jeu web (un fichier HTML)}**：パソコンやスマホのブラウザで開くページです。",
-  "**{N:Exporter le jeu pour Windows (.exe)}**：Windows 用のゲームです。パソコン版の YopD にだけあります。[パソコン版 YopD](guide:pc) を読んでください。",
+  "**{N:Exporter le jeu pour Windows (.exe)}**：Windows 用のゲームです。パソコン版の YopNext にだけあります。[パソコン版 YopNext](guide:pc) を読んでください。",
  ]),
- ('tip', "すでに入れてあるゲームを更新するには、同じ名前と同じ ID のまま、同じ YopD から書き出してください。"),
+ ('tip', "すでに入れてあるゲームを更新するには、同じ名前と同じ ID のまま、同じ YopNext から書き出してください。"),
 
  ('h2', "うまくいかないとき", 'souci'),
  ('ul', [

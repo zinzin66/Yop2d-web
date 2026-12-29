@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Les recettes de la page « Les bases avec les nœuds » (YopD) : le robot de YopD essaie chacune, puis photographie ses nœuds dans les 13 langues.
+"""Les recettes de la page « Les bases avec les nœuds » (YopNext) : le robot de YopNext essaie chacune, puis photographie ses nœuds dans les 13 langues.
 
-    YOPD=<clone de YopD> YOPD_BIN=<dossier bin de YopD compilé par outils_essai/controle/compiler.sh> SORTIE=<dossier de travail> \
+    YOPD=<clone de YopNext> YOPD_BIN=<dossier bin de YopNext compilé par outils_essai/controle/compiler.sh> SORTIE=<dossier de travail> \
         python3 recettes.py essai            -> joue les recettes et vérifie le résultat
         python3 recettes.py photos [langue…] -> yopd/guides/img/bases/<langue>/<recette>.png
         (quelques recettes seulement : RECETTE=<nom>,<nom>)
@@ -21,7 +21,7 @@ BRAVO = {'fr': 'Gagné !', 'en': 'You win!', 'es': '¡Ganaste!', 'de': 'Gewonnen
 BONJOUR = {'fr': 'Bonjour !', 'en': 'Hello!', 'es': '¡Hola!', 'de': 'Hallo!', 'it': 'Ciao!', 'pt': 'Olá!', 'ru': 'Привет!',
            'id': 'Halo!', 'tr': 'Merhaba!', 'zh': '你好！', 'ja': 'こんにちは！', 'ar': 'مرحبًا!', 'fa': 'سلام!'}
 
-ZONE = {'fr': 'Zone', 'en': 'Zone', 'es': 'Zona', 'de': 'Zone', 'it': 'Zona', 'pt': 'Zona', 'ru': 'Зона', 'id': 'Zona', 'tr': 'Bölge', 'zh': '区域', 'ja': 'ゾーン', 'ar': 'منطقة', 'fa': 'ناحیه'}  # le nom que YopD donne à une zone
+ZONE = {'fr': 'Zone', 'en': 'Zone', 'es': 'Zona', 'de': 'Zone', 'it': 'Zona', 'pt': 'Zona', 'ru': 'Зона', 'id': 'Zona', 'tr': 'Bölge', 'zh': '区域', 'ja': 'ゾーン', 'ar': 'منطقة', 'fa': 'ناحیه'}  # le nom que YopNext donne à une zone
 REVOIR = {'fr': 'À bientôt !', 'en': 'Bye!', 'es': '¡Adiós!', 'de': 'Bis bald!', 'it': 'A presto!',
           'pt': 'Até logo!', 'ru': 'До скорого!', 'id': 'Dadah!', 'tr': 'Görüşürüz!', 'zh': '再见！', 'ja': 'またね！', 'ar': 'إلى اللقاء!', 'fa': 'به امید دیدار!'}
 

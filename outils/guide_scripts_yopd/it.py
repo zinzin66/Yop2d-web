@@ -1,16 +1,16 @@
-"""Guide des scripts de YopD, italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
-TITRE = "Gli script in YopD"
+"""Guide des scripts de YopNext, italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+TITRE = "Gli script in YopNext"
 SOUS_TITRE = "Guida · per andare oltre i nodi"
-DESCRIPTION = "Scrivere piccoli script in YopD: creare uno script, avviarlo con un nodo, variabili, oggetti, joystick, telecamera, e trasformare uno script in un nodo."
+DESCRIPTION = "Scrivere piccoli script in YopNext: creare uno script, avviarlo con un nodo, variabili, oggetti, joystick, telecamera, e trasformare uno script in un nodo."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, dalla versione di prova 202. Gli script sono facoltativi: tutto YopD si usa senza scrivere una sola riga."
+DEPUIS = "ℹ️ Per YopNext, dalla versione di prova 202. Gli script sono facoltativi: tutto YopNext si usa senza scrivere una sola riga."
 TABLE = ("Che cosa scrivi", "Che cosa fa")
-PIED = "YopD · guida agli script"
+PIED = "YopNext · guida agli script"
 BLOCS = [
  ('h2', "Che cos'è uno script?", 'quoi'),
- ('p', "Uno script è un breve testo che dà ordini a YopD, riga dopo riga. Fa lo stesso lavoro dei nodi, ma in poche righe invece che con tante schede. I comandi si scrivono **in inglese**, così come sono, in tutte le lingue."),
+ ('p', "Uno script è un breve testo che dà ordini a YopNext, riga dopo riga. Fa lo stesso lavoro dei nodi, ma in poche righe invece che con tante schede. I comandi si scrivono **in inglese**, così come sono, in tutte le lingue."),
  ('p', "Script e nodi lavorano **insieme**: un nodo avvia uno script, lo script legge e cambia le stesse variabili dei nodi, e uno script può perfino diventare un nodo che chiunque può usare senza vedere il testo."),
- ('tip', "Non serve imparare tutto: in YopD, {N:Outils} → {N:Aide} → {N:Scripts (aide)...} mostra l'elenco di tutti i comandi, con una breve spiegazione per ognuno."),
+ ('tip', "Non serve imparare tutto: in YopNext, {N:Outils} → {N:Aide} → {N:Scripts (aide)...} mostra l'elenco di tutti i comandi, con una breve spiegazione per ognuno."),
 
  ('h2', "1. Creare il tuo primo script", 'creer'),
  ('ol', [
@@ -20,13 +20,13 @@ BLOCS = [
   "Cancella l'esempio e scrivi la riga qui sotto, poi tocca **{N:Enregistrer}**.",
  ]),
  ('code', 'premier'),
- ('p', "Quando tocchi uno script nell'elenco, YopD lo rilegge: ti dice che lo script è scritto bene, oppure mostra l'errore e il numero della riga."),
+ ('p', "Quando tocchi uno script nell'elenco, YopNext lo rilegge: ti dice che lo script è scritto bene, oppure mostra l'errore e il numero della riga."),
  ('h2', "Scrivere in verticale, su un telefono", 'debout'),
  ('p', "La finestra di scrittura ha 3 tasti in alto: **↶** annulla ciò che hai appena scritto, **↷** lo ripristina, e **↻** ruota lo schermo per scrivere **in verticale** (dalla versione di prova 219). In verticale lo schermo è più alto: vedi più righe e la tastiera dà meno fastidio, ed è molto più comodo su un telefono. Quando chiudi la finestra, lo schermo torna da solo in orizzontale."),
  ('video', 'uVZj8gs9XNE', "Il video: il tasto ↻ per scrivere uno script in verticale"),
  ('img', 'scripts_ecrire_couche.jpg', "La finestra di scrittura in orizzontale, con ↶ ↷ ↻ in alto (schermata in francese)"),
  ('img', 'scripts_ecrire_debout.jpg', "Lo stesso script dopo ↻: lo schermo è in verticale"),
- ('tip', "**{N:Fermer}** non fa mai perdere il tuo lavoro per sbaglio: se il testo è cambiato, YopD chiede «{N:Fermer sans enregistrer ?}» prima di chiudere."),
+ ('tip', "**{N:Fermer}** non fa mai perdere il tuo lavoro per sbaglio: se il testo è cambiato, YopNext chiede «{N:Fermer sans enregistrer ?}» prima di chiudere."),
 
  ('h2', "2. Avviarlo con un nodo", 'lancer'),
  ('ol', [
@@ -48,14 +48,14 @@ BLOCS = [
  ('p', "Le posizioni e le dimensioni sono in **metri**, come nei nodi (100 pixel dell'immagine = 1 metro)."),
 
  ('h2', "5. Uno script breve, o uno script che dura", 'dure'),
- ('p', "Uno script normale fa il suo lavoro **in un colpo solo**, poi è finito. Per fare qualcosa **a ogni fotogramma** (girare, avanzare, sorvegliare), scrivi una funzione chiamata `update`. YopD la richiama di continuo; `dt` è il tempo passato dal fotogramma precedente."),
+ ('p', "Uno script normale fa il suo lavoro **in un colpo solo**, poi è finito. Per fare qualcosa **a ogni fotogramma** (girare, avanzare, sorvegliare), scrivi una funzione chiamata `update`. YopNext la richiama di continuo; `dt` è il tempo passato dal fotogramma precedente."),
  ('code', 'update'),
  ('p', "Uno script che dura si ferma con il nodo **{N:Arrêter un script}**, con il comando `stop()` scritto nello script, quando il suo oggetto viene distrutto o quando cambia la scena."),
 
  ('h2', "6. Aspettare", 'attendre'),
  ('p', "`wait(1)` addormenta lo script per 1 secondo. Il gioco, intanto, continua. Poi lo script riprende dalla riga seguente: comodo per un conto alla rovescia o una piccola scenetta."),
  ('code', 'wait'),
- ('att', "`wait` non funziona dentro `update`, né in un nodo verde: YopD te lo dice con un avviso."),
+ ('att', "`wait` non funziona dentro `update`, né in un nodo verde: YopNext te lo dice con un avviso."),
 
  ('h2', "7. Joystick, dito e pulsanti", 'manette'),
  ('p', "Uno script legge il joystick con `joystick_x` e `joystick_y` (da −1 a 1), il dito con `touch_x`, `touch_y` e `touching`, il dispositivo inclinato con `tilt_x` e `tilt_y`. `button(\"jump\")` dice se un pulsante del gioco è premuto: `\"left\"`, `\"right\"`, `\"jump\"` o `\"action\"`."),
@@ -85,23 +85,23 @@ BLOCS = [
  ('h2', "10. Quando non funziona", 'erreurs'),
  ('ul', [
   "Un errore di scrittura non rompe mai il gioco: un avviso dice **quale script**, **quale riga** e perché, poi il gioco continua.",
-  "Uno script che gira all'infinito viene fermato da YopD stesso.",
+  "Uno script che gira all'infinito viene fermato da YopNext stesso.",
   "`print(n)` scrive un valore nel registro della finestra {N:Variables}, durante il gioco: comodo per capire che cosa succede.",
   "Uno script non può toccare né i file né il telefono: comanda solo il gioco.",
  ]),
 
  ('h2', "11. Un esempio completo", 'exemple'),
- ('p', "Nella pagina iniziale di YopD, scheda **{N:Exemples}**, apri **Pioggia di fiori (script)**: un piccolo gioco completo fatto con 3 nodi e 2 script spiegati riga per riga. Apri la cartella {N:Scripts} degli {N:Assets} per leggerli, poi cambia un numero per vedere che effetto fa."),
+ ('p', "Nella pagina iniziale di YopNext, scheda **{N:Exemples}**, apri **Pioggia di fiori (script)**: un piccolo gioco completo fatto con 3 nodi e 2 script spiegati riga per riga. Apri la cartella {N:Scripts} degli {N:Assets} per leggerli, poi cambia un numero per vedere che effetto fa."),
 
  ('h2', "Tutti i comandi", 'ordres'),
  ('ordres',),
 ]
 ORDRES = {
  'bases': "Le basi", 'jeu': "Il gioco", 'objets': "Gli oggetti", 'camera': "La telecamera",
- 'o_note': "Una nota per te: YopD non la legge", 'o_local': "Una variabile solo dello script", 'o_var': "Una variabile del gioco o della scena",
+ 'o_note': "Una nota per te: YopNext non la legge", 'o_local': "Una variabile solo dello script", 'o_var': "Una variabile del gioco o della scena",
  'o_get': "Lo stesso, con il suo nome (spazi, accenti)", 'o_if': "Se… altrimenti", 'o_for': "Ripeti 10 volte", 'o_tap': "Quando si tocca l'oggetto (versione di prova 220)", 'o_update': "A ogni fotogramma",
  'o_wait': "Aspetta 1,5 secondi, poi continua", 'o_stop': "Ferma questo script", 'o_random': "Un numero a caso da 1 a 6",
- 'o_time': "Secondi di gioco", 'o_calc': "Una formula di YopD", 'o_joy': "Il joystick, da −1 a 1", 'o_touch': "Dov'è il dito; è appoggiato?", 'o_touched_object': "L'oggetto sotto il dito; l'oggetto in questo punto (versione di prova 219)",
+ 'o_time': "Secondi di gioco", 'o_calc': "Una formula di YopNext", 'o_joy': "Il joystick, da −1 a 1", 'o_touch': "Dov'è il dito; è appoggiato?", 'o_touched_object': "L'oggetto sotto il dito; l'oggetto in questo punto (versione di prova 219)",
  'o_tilt': "Il dispositivo inclinato", 'o_button': "Questo pulsante del gioco è premuto?",
  'o_message': "Un avviso per 2 secondi", 'o_show': "Un testo grande; cancellarlo", 'o_print': "Scrivi nel registro",
  'o_sound': "Riproduci un suono (il suo nome, o da 1 a 4)", 'o_music': "Riproduci una musica; fermala", 'o_scene': "Vai a una scena",

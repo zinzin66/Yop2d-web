@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue en. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue en. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Set the contact area of an object"
 MENU = "Contact area"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "In YopD, the Contact area tool says where an image really touches the others: rectangle, circle, automatic outline or points placed by hand. No more contacts in the empty space around the drawing."
+DESCRIPTION = "In YopNext, the Contact area tool says where an image really touches the others: rectangle, circle, automatic outline or points placed by hand. No more contacts in the empty space around the drawing."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 286."
-PIED = "YopD · Contact area"
+DEPUIS = "ℹ️ For YopNext, from test build 286."
+PIED = "YopNext · Contact area"
 BLOCS = [
 
  ('h2', "What it is for", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**: drag the white dots. **{N:Serrer sur le dessin}** gives it the right size at once.",
   "**{N:Rond}**: the best choice for a ball or a round character.",
-  "**{N:Automatique}**: YopD follows the outline of the drawing, without the transparent part. **{N:Simple}**, **{N:Moyen}** or **{N:Précis}** sets how fine it is.",
+  "**{N:Automatique}**: YopNext follows the outline of the drawing, without the transparent part. **{N:Simple}**, **{N:Moyen}** or **{N:Précis}** sets how fine it is.",
   "**{N:À la main}**: you place the points yourself.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} followed the L-shaped drawing: the hollow no longer counts"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "The area is stored with the image: every object showing it uses it. That is **{N:Cette image partout}**. If you open the tool from an object, you can choose **{N:Cet objet seulement}**: the others do not change."),
 
  ('h2', "5. Try it without starting the game", 'essayer'),
- ('p', "Tap **{N:Essayer}**, then drag the orange ball against your drawing: YopD tells you whether it touches. **{N:Faire tomber des balles}** shows how balls roll on it."),
+ ('p', "Tap **{N:Essayer}**, then drag the orange ball against your drawing: YopNext tells you whether it touches. **{N:Faire tomber des balles}** shows how balls roll on it."),
  ('img', 'zone_4.jpg', "The orange ball is on the area: it touches"),
 
  ('h2', "Good to know", 'savoir'),
  ('ul', [
   "**Platformer character**: prefer a circle or a rectangle. With a precise outline, it can catch on small corners.",
   "**Animated character**: one area is used for all its frames.",
-  "**New image**: the first time you place it, YopD puts a tight rectangle around the drawing. Images already used in your project do not change.",
+  "**New image**: the first time you place it, YopNext puts a tight rectangle around the drawing. Images already used in your project do not change.",
   "**The finger**: **{N:Au clic sur un objet}** always reacts on the whole image.",
  ]),
 

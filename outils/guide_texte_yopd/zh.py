@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en chinois simplifié (mêmes blocs que fr.py)."""
+"""Guide « Écrire et placer un texte » (YopNext), en chinois simplifié (mêmes blocs que fr.py)."""
 TITRE = "在游戏里写文字、摆放文字"
 MENU = "文本"
 SOUS_TITRE = "指南 · 附截图"
-DESCRIPTION = "在 YopD 中，文本窗口用来写分数、提示或消息，用手指在真实的场景上摆放它，并选择它的字体、颜色和描边。"
+DESCRIPTION = "在 YopNext 中，文本窗口用来写分数、提示或消息，用手指在真实的场景上摆放它，并选择它的字体、颜色和描边。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 252 及以后。截图为法语界面。"
-PIED = "YopD · 文本窗口"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 252 及以后。截图为法语界面。"
+PIED = "YopNext · 文本窗口"
 BLOCS = [
  ('h2', "我们要做什么", 'but'),
  ('p', "分数、提示、按钮上的名字：在**文本**窗口里，**写**文字、**摆放**文字和**装饰**文字都在同一个地方完成，而且调整的时候一直能看到你真实的场景。"),

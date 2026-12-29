@@ -1,11 +1,11 @@
-"""Guide « Caméra d'une scène 3D » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de bir 3D sahnenin kamerasını ayarlamak"
+"""Guide « Caméra d'une scène 3D » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te bir 3D sahnenin kamerasını ayarlamak"
 MENU = "3D sahnenin kamerası"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de 3D oyunun görünümünü seçmek: kahramanın arkasından, gözünden, üstten ya da düzenleyicideki gibi; tek bir düğüm olmadan."
+DESCRIPTION = "YopNext'te 3D oyunun görünümünü seçmek: kahramanın arkasından, gözünden, üstten ya da düzenleyicideki gibi; tek bir düğüm olmadan."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · 3D sahnenin kamerası"
+DEPUIS = "ℹ️ YopNext için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · 3D sahnenin kamerası"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "Oyuncunun 3D oyununu nasıl göreceğini sen seçersin: kahramanın arkasından, gözünden, üstten... **Hiç düğüm gerekmez**."),

@@ -1,14 +1,14 @@
-"""Guide « Portrait animé » (YopD), allemand (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Portrait animé » (YopNext), allemand (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Das animierte Porträt: ein Bild, das blinzelt und spricht"
 MENU = "Animiertes Porträt"
 SOUS_TITRE = "Anleitung · mit Video und Bildschirmfotos"
-DESCRIPTION = "In YopD wird aus einem einzigen Bild einer Figur, die man von vorne sieht, ein lebendiges Porträt: Es blinzelt, atmet, neigt den Kopf und spricht. Du umkreist Kopf, Augen und Mund mit dem Finger."
+DESCRIPTION = "In YopNext wird aus einem einzigen Bild einer Figur, die man von vorne sieht, ein lebendiges Porträt: Es blinzelt, atmet, neigt den Kopf und spricht. Du umkreist Kopf, Augen und Mund mit dem Finger."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 210. Das Video und die Bildschirmfotos stammen aus Testversion 211, auf Französisch."
-PIED = "YopD · das animierte Porträt"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 210. Das Video und die Bildschirmfotos stammen aus Testversion 211, auf Französisch."
+PIED = "YopNext · das animierte Porträt"
 BLOCS = [
  ('h2', "Was wir vorhaben", 'but'),
- ('p', "Aus **einem einzigen Bild** einer Figur macht YopD ein lebendiges Porträt: Es **blinzelt**, **atmet**, **neigt den Kopf** und **spricht** (der Mund geht auf und zu). Du zeigst YopD nur, wo Kopf, Augen, Mund und Hals sind."),
+ ('p', "Aus **einem einzigen Bild** einer Figur macht YopNext ein lebendiges Porträt: Es **blinzelt**, **atmet**, **neigt den Kopf** und **spricht** (der Mund geht auf und zu). Du zeigst YopNext nur, wo Kopf, Augen, Mund und Hals sind."),
  ('video', 'k1eGkgPxdeE', "Das Video: ein animiertes Porträt von Anfang bis Ende"),
  ('tip', "Wähle ein Bild, auf dem man die Figur **von vorne sieht**, mit weit offenen Augen. Mit durchsichtigem Hintergrund wird das Ergebnis sauberer."),
 
@@ -47,7 +47,7 @@ BLOCS = [
  ]),
  ('tip', "Zum **Zoomen** spreizt du zwei Finger auf dem Bild, egal welches Werkzeug gewählt ist. Beim Zoomen wird nichts gezeichnet."),
  ('img', 'portrait_4.jpg', "Der Umriss des linken Auges aus Punkten: Der weiße Punkt ist gewählt, {N:Enlever} ist bereit"),
- ('p', "Ist der Kopf umkreist, setzt YopD Augen und Mund beim ersten Mal **von selbst** (der Button **{N:Trouver pour moi}** macht dasselbe). Prüfe jeden Tab und verbessere, was falsch sitzt. Tippe im Bild auf ein Auge oder den Mund, um direkt zu diesem Teil zu springen."),
+ ('p', "Ist der Kopf umkreist, setzt YopNext Augen und Mund beim ersten Mal **von selbst** (der Button **{N:Trouver pour moi}** macht dasselbe). Prüfe jeden Tab und verbessere, was falsch sitzt. Tippe im Bild auf ein Auge oder den Mund, um direkt zu diesem Teil zu springen."),
  ('att', "Umkreise den Kopf **großzügig**, mit den Haaren: Eine Strähne, die aus dem Umriss herausragt, bleibt stehen, wenn sich der Kopf neigt."),
  ('img', 'portrait_5.jpg', "Alle Teile sind fertig: Jeder Tab hat sein Häkchen ✓"),
  ('p', "Letzter Tab, **{N:Cou}**: Unter dem Kinn sitzt ein gelber Punkt. Um ihn herum neigt sich der Kopf. Verschiebe ihn, wenn nötig."),

@@ -1,17 +1,17 @@
-"""Guide "Create an animation" for YopD, in Brazilian Portuguese (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
+"""Guide "Create an animation" for YopNext, in Brazilian Portuguese (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
 TITRE = "Criar uma animação"
 MENU = "Animação"
 SOUS_TITRE = "Guia · desenho animado, folhas de sprites, objetos que se movem"
-DESCRIPTION = "Com a ferramenta Animação do YopD, você faz um personagem andar a partir de várias imagens ou de uma folha de sprites, e move qualquer objeto da cena arrastando-o com o dedo. Sem escrever nada, com uma prévia na cena de verdade."
+DESCRIPTION = "Com a ferramenta Animação do YopNext, você faz um personagem andar a partir de várias imagens ou de uma folha de sprites, e move qualquer objeto da cena arrastando-o com o dedo. Sem escrever nada, com uma prévia na cena de verdade."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 248. A ferramenta Animação funciona nas cenas 2D. As capturas de tela estão em francês."
-PIED = "YopD · criar uma animação"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 248. A ferramenta Animação funciona nas cenas 2D. As capturas de tela estão em francês."
+PIED = "YopNext · criar uma animação"
 BLOCS = [
  ('h2', "Dois tipos de animação", 'deux'),
- ('p', "Para dar vida a um jogo, você precisa de duas coisas diferentes. O YopD reúne as duas em **uma só ferramenta**:"),
+ ('p', "Para dar vida a um jogo, você precisa de duas coisas diferentes. O YopNext reúne as duas em **uma só ferramenta**:"),
  ('ul', [
   "**{N:Avec plusieurs images}**: como um desenho animado. Desenhos quase iguais passam bem depressa, um depois do outro, e o personagem parece andar. Ele anda **sem sair do lugar**.",
-  "**{N:Faire bouger un objet}**: o objeto avança, gira, cresce ou some. Você mostra onde ele deve estar em certos momentos, e o YopD faz o resto do caminho.",
+  "**{N:Faire bouger un objet}**: o objeto avança, gira, cresce ou some. Você mostra onde ele deve estar em certos momentos, e o YopNext faz o resto do caminho.",
  ]),
  ('p', "E dá para **misturar os dois**: um pinguim que mexe as patas enquanto atravessa a tela (veja o passo 5)."),
 
@@ -44,21 +44,21 @@ BLOCS = [
  ]),
 
  ('h2', "3. Recortar uma folha de sprites", 'planche'),
- ('p', "Na internet, todos os desenhos de um personagem costumam ficar guardados **em uma única imagem grande**: é uma folha de sprites. O YopD recorta a folha para você."),
+ ('p', "Na internet, todos os desenhos de um personagem costumam ficar guardados **em uma única imagem grande**: é uma folha de sprites. O YopNext recorta a folha para você."),
  ('ol', [
   "Na tela do passo 2, toque em **{N:Découper une planche...}** e escolha a imagem.",
-  "O YopD descobre sozinho o número de **{N:Colonnes}** e de **{N:Lignes}**. Se a grade ficar errada, corrija com **–** e **+**. **{N:Trouver pour moi}** procura de novo.",
+  "O YopNext descobre sozinho o número de **{N:Colonnes}** e de **{N:Lignes}**. Se a grade ficar errada, corrija com **–** e **+**. **{N:Trouver pour moi}** procura de novo.",
   "No começo, só a primeira linha é mantida, porque muitas vezes há uma animação por linha. Toque em outra linha, ou em **{N:Toutes}** para manter a folha inteira.",
   "Toque em uma casa para mantê-la ou tirá-la. As casas vazias já foram tiradas.",
   "Olhe a prévia e toque em **{N:Créer l'animation}**.",
  ]),
  ('img', 'animation_3.jpg', "Uma folha de 6 colunas e 2 linhas, recortada automaticamente. A primeira linha é mantida"),
- ('att', "Uma folha precisa ter o fundo **transparente**. Se o fundo for branco ou colorido, o YopD encontra as casas mesmo assim, mas o fundo vai continuar visível em volta do personagem."),
+ ('att', "Uma folha precisa ter o fundo **transparente**. Se o fundo for branco ou colorido, o YopNext encontra as casas mesmo assim, mas o fundo vai continuar visível em volta do personagem."),
 
  ('h2', "4. Mover um objeto", 'bouger'),
  ('p', "Na cena, toque no objeto que você quer mover, depois em **{N:Outils}**, em **{N:Animation...}** e no cartão **{N:Faire bouger un objet}**. Você também pode escolhê-lo depois, na lista: à direita, **{N:Objets de la scène}** mostra tudo o que você já colocou (imagens, textos, botões, partículas…) e **{N:Images du projet}** mostra suas imagens."),
  ('img', 'animation_4.jpg', "A lista para escolher o que se move: cada objeto da cena tem sua foto"),
- ('p', "Tudo se baseia nas **chaves**. Uma chave é uma foto do objeto em um momento: onde ele está, seu tamanho, sua inclinação. Entre duas chaves, o YopD move o objeto sozinho."),
+ ('p', "Tudo se baseia nas **chaves**. Uma chave é uma foto do objeto em um momento: onde ele está, seu tamanho, sua inclinação. Entre duas chaves, o YopNext move o objeto sozinho."),
  ('ol', [
   "Embaixo fica a linha do tempo. A primeira chave, em 0 segundo, é a partida. A **linha vermelha** mostra o momento em que você está.",
   "Arraste a linha vermelha até o momento que você quer, por exemplo 1 segundo.",
@@ -89,7 +89,7 @@ BLOCS = [
   "Adicione outros blocos em seguida: andar, pular, andar…",
  ]),
  ('p', "Toque em um bloco para ajustar sua **{N:Vitesse}**, sua **{N:Durée}**, ou para usar **{N:Changer l'animation...}**. Entre dois blocos, o personagem volta à sua animação normal."),
- ('tip', "O projeto **Teste de animação**, na página inicial do YopD, aba **{N:Exemples}**, mostra tudo isso: um pinguim anda, pula, se vira e volta. Abra o movimento “promenade” dele com **{N:Modifier une animation...}** para ver como foi feito."),
+ ('tip', "O projeto **Teste de animação**, na página inicial do YopNext, aba **{N:Exemples}**, mostra tudo isso: um pinguim anda, pula, se vira e volta. Abra o movimento “promenade” dele com **{N:Modifier une animation...}** para ver como foi feito."),
 
  ('h2', "6. Iniciar uma animação com um nó", 'noeuds'),
  ('p', "Um movimento colocado na cena começa sozinho no início do jogo. Para iniciá-lo **em um momento preciso**, use nós:"),
@@ -113,7 +113,7 @@ BLOCS = [
  ('ul', [
   "**Com poucas chaves, fica mais bonito.** Duas ou três chaves costumam dar um movimento mais suave do que dez.",
   "**Para uma repetição sem saltos**, a última chave deve ser parecida com a primeira.",
-  "**Suas imagens devem ter todas o mesmo tamanho**, senão o personagem treme. Uma folha recortada pelo YopD nunca tem esse problema.",
+  "**Suas imagens devem ter todas o mesmo tamanho**, senão o personagem treme. Uma folha recortada pelo YopNext nunca tem esse problema.",
   "**Para um inimigo que anda de um lado para o outro**, você não precisa de chaves: a forma de se mover **{N:Patrouille}** já basta.",
  ]),
 ]

@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en portugais (mêmes blocs que fr.py)."""
-TITRE = "Retocar uma imagem no YopD"
+"""Guide « Retoucher une image » (YopNext), en portugais (mêmes blocs que fr.py)."""
+TITRE = "Retocar uma imagem no YopNext"
 MENU = "Retoque"
 SOUS_TITRE = "Guia · com capturas de tela"
-DESCRIPTION = "No YopD, a ferramenta Retoque corrige os pequenos defeitos de uma imagem sem sair do motor: apagar um traço sobrando, deixar um fundo transparente, repintar um detalhe, recortar, virar, clarear. Também dá para desenhar em pixel art, imagem por imagem."
+DESCRIPTION = "No YopNext, a ferramenta Retoque corrige os pequenos defeitos de uma imagem sem sair do motor: apagar um traço sobrando, deixar um fundo transparente, repintar um detalhe, recortar, virar, clarear. Também dá para desenhar em pixel art, imagem por imagem."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 279. As capturas estão em francês."
-PIED = "YopD · a ferramenta Retoque"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 279. As capturas estão em francês."
+PIED = "YopNext · a ferramenta Retoque"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
- ('p', "Uma imagem importada costuma ter um **pequeno defeito**: um traço sobrando, um fundo branco que esconde o cenário, espaço vazio em volta do personagem, cores escuras demais. A ferramenta **{N:Retouche}** corrige isso **dentro do YopD**, com o dedo, sem nenhum programa de desenho."),
+ ('p', "Uma imagem importada costuma ter um **pequeno defeito**: um traço sobrando, um fundo branco que esconde o cenário, espaço vazio em volta do personagem, cores escuras demais. A ferramenta **{N:Retouche}** corrige isso **dentro do YopNext**, com o dedo, sem nenhum programa de desenho."),
  ('img', 'retouche_1.jpg', "A ferramenta {N:Retouche}: a imagem à esquerda, a barra das 8 ferramentas por cima dela, os ajustes à direita"),
  ('tip', "O xadrez cinza atrás da imagem não faz parte da imagem: ele mostra o que é **transparente**. No jogo, o cenário vai aparecer nesse lugar."),
 

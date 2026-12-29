@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en italien (mêmes blocs que fr.py)."""
-TITRE = "Ritoccare un'immagine in YopD"
+"""Guide « Retoucher une image » (YopNext), en italien (mêmes blocs que fr.py)."""
+TITRE = "Ritoccare un'immagine in YopNext"
 MENU = "Ritocco"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "In YopD, lo strumento Ritocco corregge i piccoli difetti di un'immagine senza uscire dal motore: cancellare un tratto di troppo, rendere trasparente uno sfondo, ridipingere un dettaglio, ritagliare, capovolgere, schiarire. Ci si disegna anche in pixel art, immagine per immagine."
+DESCRIPTION = "In YopNext, lo strumento Ritocco corregge i piccoli difetti di un'immagine senza uscire dal motore: cancellare un tratto di troppo, rendere trasparente uno sfondo, ridipingere un dettaglio, ritagliare, capovolgere, schiarire. Ci si disegna anche in pixel art, immagine per immagine."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, dalla versione di prova 279. Le schermate sono in francese."
-PIED = "YopD · lo strumento Ritocco"
+DEPUIS = "ℹ️ Per YopNext, dalla versione di prova 279. Le schermate sono in francese."
+PIED = "YopNext · lo strumento Ritocco"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
- ('p', "Un'immagine importata ha spesso un **piccolo difetto**: un tratto di troppo, uno sfondo bianco che nasconde lo scenario, del vuoto intorno al personaggio, colori troppo scuri. Lo strumento **{N:Retouche}** lo corregge **dentro YopD**, con il dito, senza nessun programma di disegno."),
+ ('p', "Un'immagine importata ha spesso un **piccolo difetto**: un tratto di troppo, uno sfondo bianco che nasconde lo scenario, del vuoto intorno al personaggio, colori troppo scuri. Lo strumento **{N:Retouche}** lo corregge **dentro YopNext**, con il dito, senza nessun programma di disegno."),
  ('img', 'retouche_1.jpg', "Lo strumento {N:Retouche}: l'immagine a sinistra, la barra dei 8 strumenti appoggiata sopra, le regolazioni a destra"),
  ('tip', "La scacchiera grigia dietro l'immagine non fa parte dell'immagine: mostra ciò che è **trasparente**. Nel gioco, in quel punto si vedrà lo scenario."),
 

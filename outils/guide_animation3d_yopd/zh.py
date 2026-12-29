@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "在 YopD 中让 3D 模型动起来"
+"""Guide « Animer un modèle 3D » (YopNext), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "在 YopNext 中让 3D 模型动起来"
 MENU = "3D 动画"
 SOUS_TITRE = "指南 · 附截图"
-DESCRIPTION = "打开宝箱、让机器人挥手、移动角色的手臂：YopD 的 3D 动画工具用手指就能让 3D 模型动起来，不需要安装其他软件。"
+DESCRIPTION = "打开宝箱、让机器人挥手、移动角色的手臂：YopNext 的 3D 动画工具用手指就能让 3D 模型动起来，不需要安装其他软件。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 267 起。截图为法语界面。"
-PIED = "YopD · 3D 动画"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 267 起。截图为法语界面。"
+PIED = "YopNext · 3D 动画"
 BLOCS = [
  ('h2', "有什么用", 'but'),
- ('p', "3D 模型往往是静止的。用 **{N:Animation 3D}** 工具，可以直接在 YopD 里让它动起来。有 3 种方法："),
+ ('p', "3D 模型往往是静止的。用 **{N:Animation 3D}** 工具，可以直接在 YopNext 里让它动起来。有 3 种方法："),
  ('ul', [
   "**{N:Pièces}**：移动模型的一部分，比如宝箱的盖子、一扇门或一个轮子。",
   "**{N:Squelette}**：弯曲角色的手臂、腿或头，前提是它已经有骨骼。",
@@ -31,7 +31,7 @@ BLOCS = [
   "**左边**：部件或骨骼的列表。也可以直接点模型上的部件。黄色小球表示当前选中的部件。",
   "**中间**：滑动手指，可以绕着模型转动。",
   "**右边**：部件的滑块。**{N:Tourner}** 页用来倾斜或旋转，**{N:Déplacer, taille}** 页用来移动、放大或缩小。",
-  "**下面**：关键帧。关键帧就是某个时刻的姿势。两个姿势之间的动作由 YopD 自动计算。",
+  "**下面**：关键帧。关键帧就是某个时刻的姿势。两个姿势之间的动作由 YopNext 自动计算。",
  ]),
 
  ('h2', "例子：会打开的宝箱", 'coffre'),

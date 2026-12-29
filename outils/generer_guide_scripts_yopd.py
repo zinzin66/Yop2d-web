@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ancien nom : la partie YopD du site (accueil de YopD + tous ses guides) est maintenant fabriquée par outils/generer_yopd.py."""
+"""Ancien nom : la partie YopNext du site (accueil de YopNext + tous ses guides) est maintenant fabriquée par outils/generer_yopd.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generer_yopd

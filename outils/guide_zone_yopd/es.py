@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue es. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue es. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Ajustar la zona de contacto de un objeto"
 MENU = "Zona de contacto"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "En YopD, la herramienta Zona de contacto indica dónde una imagen toca de verdad a las demás: rectángulo, círculo, contorno automático o puntos a mano. Se acabaron los contactos en el vacío alrededor del dibujo."
+DESCRIPTION = "En YopNext, la herramienta Zona de contacto indica dónde una imagen toca de verdad a las demás: rectángulo, círculo, contorno automático o puntos a mano. Se acabaron los contactos en el vacío alrededor del dibujo."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 286."
-PIED = "YopD · Zona de contacto"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 286."
+PIED = "YopNext · Zona de contacto"
 BLOCS = [
 
  ('h2', "Para qué sirve", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**: arrastra los círculos blancos. **{N:Serrer sur le dessin}** le da enseguida el tamaño correcto.",
   "**{N:Rond}**: la mejor opción para una pelota o un personaje redondo.",
-  "**{N:Automatique}**: YopD sigue el contorno del dibujo, sin la parte transparente. **{N:Simple}**, **{N:Moyen}** o **{N:Précis}** ajusta el detalle.",
+  "**{N:Automatique}**: YopNext sigue el contorno del dibujo, sin la parte transparente. **{N:Simple}**, **{N:Moyen}** o **{N:Précis}** ajusta el detalle.",
   "**{N:À la main}**: tú mismo colocas los puntos.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} ha seguido el dibujo en L: el hueco ya no cuenta"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "La zona se guarda con la imagen: todos los objetos que la muestran la usan, eso es **{N:Cette image partout}**. Si abres la herramienta desde un objeto, puedes elegir **{N:Cet objet seulement}**: los demás no cambian."),
 
  ('h2', "5. Probar sin iniciar el juego", 'essayer'),
- ('p', "Toca **{N:Essayer}** y arrastra la pelota naranja contra tu dibujo: YopD te dice si toca. **{N:Faire tomber des balles}** muestra cómo ruedan encima."),
+ ('p', "Toca **{N:Essayer}** y arrastra la pelota naranja contra tu dibujo: YopNext te dice si toca. **{N:Faire tomber des balles}** muestra cómo ruedan encima."),
  ('img', 'zone_4.jpg', "La pelota naranja está sobre la zona: toca"),
 
  ('h2', "Conviene saber", 'savoir'),
  ('ul', [
   "**Personaje de plataformas**: mejor un círculo o un rectángulo. Con un contorno preciso puede engancharse en las esquinas pequeñas.",
   "**Personaje animado**: una sola zona sirve para todas sus imágenes.",
-  "**Imagen nueva**: la primera vez que la colocas, YopD pone un rectángulo ajustado al dibujo. Las imágenes que ya usa tu proyecto no cambian.",
+  "**Imagen nueva**: la primera vez que la colocas, YopNext pone un rectángulo ajustado al dibujo. Las imágenes que ya usa tu proyecto no cambian.",
   "**El dedo**: **{N:Au clic sur un objet}** reacciona siempre en toda la imagen.",
  ]),
 

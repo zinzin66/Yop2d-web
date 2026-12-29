@@ -1,10 +1,10 @@
-TITRE = "Make a car you can drive in YopD"
+TITRE = "Make a car you can drive in YopNext"
 MENU = "Make a car (3D)"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "A 3D car that accelerates, brakes, drifts and jumps in YopD, without a single node: the controls, the 5 presets, the settings, your own 3D model."
+DESCRIPTION = "A 3D car that accelerates, brakes, drifts and jumps in YopNext, without a single node: the controls, the 5 presets, the settings, your own 3D model."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 282. The screenshots are in French."
-PIED = "YopD · Make a car (3D)"
+DEPUIS = "ℹ️ For YopNext, from test build 282. The screenshots are in French."
+PIED = "YopNext · Make a car (3D)"
 BLOCS = [
 
  ('h2', "The ready-made car", 'prete'),

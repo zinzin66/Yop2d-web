@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fabrique la partie YopD du site : la page d'accueil de YopD (yopd/index.html en français, yopd/<langue>/index.html) et ses guides
-(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans les 13 langues de YopD (6 jusqu'au 22/12/2026 ; + es, de, it, id, tr, ar, fa).
+"""Fabrique la partie YopNext du site : la page d'accueil de YopNext (yopd/index.html en français, yopd/<langue>/index.html) et ses guides
+(yopd/guides/<guide>.html en français, yopd/guides/<langue>/<guide>.html), dans les 13 langues de YopNext (6 jusqu'au 22/12/2026 ; + es, de, it, id, tr, ar, fa).
 
-    python3 outils/generer_yopd.py [clone de YopD]
+    python3 outils/generer_yopd.py [clone de YopNext]
 
-Chaque page a la même barre en haut : « YopD » (retour à l'accueil de YopD), le menu déroulant « Aides » (la liste GUIDES ci-dessous,
+Chaque page a la même barre en haut : « YopNext » (retour à l'accueil de YopNext), le menu déroulant « Aides » (la liste GUIDES ci-dessous,
 dans cet ordre) et « Yop2D » (accueil du site).
 NOUVEAU GUIDE = un dossier outils/<dossier>/ avec un fichier par langue de LANGUES (fr.py, en.py... : TITRE, MENU, SOUS_TITRE, DESCRIPTION, DEPUIS, PIED, BLOCS :
 mêmes blocs dans toutes les langues) et codes.py (CODES), une ligne dans GUIDES, une page dans sitemap.xml ; images dans yopd/guides/img/.
@@ -12,11 +12,11 @@ Blocs : ('h2', titre, ancre), ('p', texte), ('video', id YouTube, légende), ('o
 ('img', fichier de yopd/guides/img/, légende ; {langue} dans le nom = une image par langue), ('table', [entêtes], [[cellules], ...]) (première colonne en gras),
 et ('ordres',) pour la table des ordres du guide des scripts.
 Mise en forme des textes : **gras**, `code`, [texte](guide:autre_guide) ou [texte](https://...), {N:nom français} (ou {N:clé|texte montré en français}) = le nom exact d'un
-bouton de YopD, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopD
+bouton de YopNext, lu dans <dossier>/noms.json, que le script refait depuis bin/Data/Yop/langues/ quand on lui donne le clone de YopNext
 (un nom inconnu arrête le script).
 Page « Tous les nœuds » : outils/generer_noeuds_yopd.py (lancé à la fin aussi).
 Page de recherche « Je veux faire… » : outils/generer_recherche_yopd.py (lancé à la fin).
-Textes de l'accueil de YopD : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
+Textes de l'accueil de YopNext : outils/accueil_yopd.py. Le nombre de projets en ligne est lu dans yopd/projets.json.
 """
 import html, importlib.util, json, os, re, sys
 
@@ -25,8 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 SITE = 'https://zinzin66.github.io/Yop2d-web/'
-LANGUES = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'id', 'tr', 'zh', 'ja', 'ar', 'fa']   # langues des guides = celles de YopD
-# la page d'accueil de YopD : les 12 langues du site (21/12/2026, décision de l'utilisateur) + le turc (22/12/2026)
+LANGUES = ['fr', 'en', 'es', 'de', 'it', 'pt', 'ru', 'id', 'tr', 'zh', 'ja', 'ar', 'fa']   # langues des guides = celles de YopNext
+# la page d'accueil de YopNext : les 12 langues du site (21/12/2026, décision de l'utilisateur) + le turc (22/12/2026)
 LANGUES_ACCUEIL = LANGUES
 SANS_YOP2D = ('tr',)   # langues que l'accueil de Yop2D n'a pas : « ← Yop2D » va vers l'anglais
 RTL = ('ar', 'fa')
@@ -69,7 +69,7 @@ GUIDES = [
     ('pc', 'guide_pc_yopd'),
 ]
 
-from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, CONTINUER, EVOLUE, REMPLACE   # textes de la page d'accueil de YopD
+from accueil_yopd import ACCUEIL, VIDEO, NOUVEAU, PORTRAIT, TELECHARGER, PC, CONTINUER, EVOLUE, REMPLACE, RENOMME   # textes de la page d'accueil de YopNext
 from themes_yopd import AIDES, FICHES, THEMES, verifier   # menus déroulants par thème
 
 # Boutons « Télécharger l'essai » (24/12/2026 ; Windows et compteurs le 25/12). Les fichiers sont dans les « Releases » de CE dépôt (Yop2d-web), jamais
@@ -79,19 +79,21 @@ from themes_yopd import AIDES, FICHES, THEMES, verifier   # menus déroulants pa
 # téléchargements (toutes les versions additionnées). Fichier absent = bouton caché. ATTENTION : remplacer le fichier d'une version remet SON
 # compteur à zéro chez GitHub ; faire une NOUVELLE version à chaque essai garde le total.
 DEPOT_APK = 'zinzin66/Yop2d-web'
-FICHIER_APK = 'YopD.apk'
-FICHIER_PC = 'YopD-Windows.zip'
+FICHIER_APK = 'YopNext.apk'
+FICHIER_PC = 'YopNext-Windows.zip'
+# Anciens noms (jusqu'à l'essai 287, l'appli s'appelait Yop\u0044) : leurs téléchargements comptent encore, et le bouton marche tant que la version au nouveau nom n'est pas publiée.
+ANCIENS = {FICHIER_APK: 'Yop\u0044.apk', FICHIER_PC: 'Yop\u0044-Windows.zip'}
 TELECHARGEMENT = 'https://github.com/%s/releases/latest/download/%s' % (DEPOT_APK, FICHIER_APK)
-TELECHARGEMENT_PC = 'https://github.com/%s/releases/download/yopd-windows/%s' % (DEPOT_APK, FICHIER_PC)
+TELECHARGEMENT_PC = 'https://github.com/%s/releases/download/yopnext-windows/%s' % (DEPOT_APK, FICHIER_PC)
 SCRIPT_APK = '''<script>
 fetch('https://api.github.com/repos/%s/releases?per_page=100').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (liste) {
-  function numero(texte) { var m = (texte || '').match(/(?:yopd|essai)[ -]*(\\d+)/i); return m ? +m[1] : 0; }
+  function numero(texte) { var m = (texte || '').match(/(?:yopnext|yopd|essai|version|windows)[ -]*(\\d+)/i); return m ? +m[1] : 0; }
   document.querySelectorAll('#essai [data-fichier]').forEach(function (bloc) {
     var total = 0, dernier = null;
     liste.forEach(function (v) {
       if (v.draft) return;
       v.assets.forEach(function (a) {
-        if (a.name !== bloc.dataset.fichier) return;
+        if (a.name !== bloc.dataset.fichier && a.name !== bloc.dataset.ancien) return;
         total += a.download_count;
         var n = Math.max(numero(v.name), numero(v.tag_name));
         if (!dernier || n > dernier.n) dernier = { n: n, lien: a.browser_download_url };
@@ -109,8 +111,8 @@ fetch('https://api.github.com/repos/%s/releases?per_page=100').then(function (r)
 
 
 def bouton_essai(nom, adresse, fichier, compteur):
-    return ('<div class="choix" data-fichier="%s" data-nom="%s"><a class="bouton" href="%s">%s</a><p class="infos" hidden><bdi class="numero"></bdi>'
-            '<span class="point"> · </span>%s : <bdi class="total"></bdi></p></div>' % (fichier, 'YopD PC' if fichier == FICHIER_PC else 'YopD', adresse, nom, html.escape(compteur)))
+    return ('<div class="choix" data-fichier="%s" data-ancien="%s" data-nom="%s"><a class="bouton" href="%s">%s</a><p class="infos" hidden><bdi class="numero"></bdi>'
+            '<span class="point"> · </span>%s : <bdi class="total"></bdi></p></div>' % (fichier, ANCIENS[fichier], 'YopNext PC' if fichier == FICHIER_PC else 'YopNext', adresse, nom, html.escape(compteur)))
 
 
 STYLE = '''.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7rem; }
@@ -124,7 +126,7 @@ STYLE = '''.essai { text-align: center; margin: 1.4rem 0; scroll-margin-top: 7re
 .yopd-barre { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
  padding: 0.5rem 1rem; background: #11151b; border-bottom: 1px solid var(--bordure); }
 .yopd-barre .marque { display: flex; align-items: center; text-decoration: none; }
-.yopd-barre .marque img { height: 30px; width: auto; }
+.yopd-barre .marque img { height: 36px; width: auto; }
 .yopd-barre .retour { margin-left: auto; font-size: 0.9rem; }
 .yopd-barre details { position: relative; }
 .yopd-barre summary { list-style: none; cursor: pointer; padding: 0.3rem 0.9rem; border: 1px solid var(--bordure); border-radius: 999px;
@@ -245,7 +247,7 @@ def forme(texte, langue, ici, noms=None):
         if langue == 'fr':
             return montre_fr or fr
         if noms is None or fr not in noms.get(langue, {}):
-            sys.exit('Nom de YopD inconnu en %s : « %s » (relancer avec le clone de YopD)' % (langue, fr))
+            sys.exit('Nom de YopNext inconnu en %s : « %s » (relancer avec le clone de YopNext)' % (langue, fr))
         return noms[langue][fr]
     texte = html.escape(re.sub(r'\{N:([^}]+)\}', nom, texte), quote=False)
 
@@ -258,7 +260,7 @@ def forme(texte, langue, ici, noms=None):
             if ancre and ancre not in [b[2] for b in charger(dict(GUIDES)[guide], langue_guides(langue)).BLOCS if b[0] == 'h2']:
                 sys.exit("Lien vers une partie inconnue de l'aide %s : %s" % (guide, ancre))
             cible = relatif(ici, page_guide(guide, langue_guides(langue))) + ('#' + ancre if ancre else '')   # pas de guide dans la langue : l'anglais
-        elif cible.startswith('accueil:'):   # l'accueil de YopD dans la même langue, ex. (accueil:essai) = les boutons de téléchargement
+        elif cible.startswith('accueil:'):   # l'accueil de YopNext dans la même langue, ex. (accueil:essai) = les boutons de téléchargement
             cible = '%s#%s' % (relatif(ici, page_accueil(langue)), cible[8:])
         return '<a href="%s">%s</a>' % (cible, m.group(1))
     texte = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lien, texte)
@@ -275,7 +277,7 @@ def textes_guides(langue):
 
 
 def debut(langue, ici, titre, description, adresses, haut, actuel):
-    """En-tête HTML + barre YopD (logo, menu « Aides », retour à Yop2D). adresses = {langue: page} ; actuel = guide ouvert ou None."""
+    """En-tête HTML + barre YopNext (logo, menu « Aides », retour à Yop2D). adresses = {langue: page} ; actuel = guide ouvert ou None."""
     a = ACCUEIL[langue]
     s = ['<!DOCTYPE html>', '<html lang="%s"%s>' % (langue, ' dir="rtl"' if langue in RTL else ''), '<head>', '<meta charset="UTF-8">',
          '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
@@ -284,10 +286,10 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
          '<link rel="canonical" href="%s">' % (SITE + adresses[langue]),
          '<meta property="og:title" content="%s">' % html.escape(titre),
          '<meta property="og:description" content="%s">' % html.escape(description),
-         '<meta property="og:image" content="%syopd/logo_yopd.png">' % SITE]
+         '<meta property="og:image" content="%syopd/logo_yopnext.png">' % SITE]
     s += ['<link rel="alternate" hreflang="%s" href="%s">' % (l, SITE + adresses[l]) for l in adresses]
     s += ['<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + adresses['en'])]
-    s += ['<link rel="icon" href="%s">' % relatif(ici, 'yopd/logo_yopd.png'),
+    s += ['<link rel="icon" href="%s">' % relatif(ici, 'yopd/icone_yopnext.png'),
           '<link rel="stylesheet" href="%sguides/guide.css">' % haut, '<style>', STYLE, '</style>', '</head>', '<body>']
     liens = {'noeuds': ''.join(lien_noeuds(langue, ici, actuel))}
     for guide, t in textes_guides(langue):
@@ -295,9 +297,9 @@ def debut(langue, ici, titre, description, adresses, haut, actuel):
         classe = ' class="ici" aria-current="page"' if guide == actuel else ''
         liens[guide] = ('<a href="%s"%s>%s</a>' % (cible, classe, html.escape(getattr(t, 'MENU', t.TITRE))))
     accueil_yop2d = haut + ('index.html' if langue == 'en' or langue in SANS_YOP2D else langue + '/index.html')
-    s += ['<nav class="yopd-barre" aria-label="YopD">',
-          '<a class="marque" href="%s"><img src="%s" alt="YopD" width="90" height="30"></a>'
-          % (relatif(ici, page_accueil(langue)), relatif(ici, 'yopd/logo_yopd.png')),
+    s += ['<nav class="yopd-barre" aria-label="YopNext">',
+          '<a class="marque" href="%s"><img src="%s" alt="YopNext" width="67" height="36"></a>'
+          % (relatif(ici, page_accueil(langue)), relatif(ici, 'yopd/logo_yopnext_petit.png')),
           '<details><summary>%s ▾</summary><div class="liste">' % html.escape(a['aides']), *menus(langue, AIDES, liens, lambda noms: actuel in noms), '</div></details>',
           *lien_recherche(langue, ici, actuel),
           '<a class="retour" href="%s">← %s</a>' % (accueil_yop2d, html.escape(a['retour'])), '</nav>']
@@ -334,7 +336,7 @@ def carte_noeuds(langue, ici):
 
 
 def carte_recherche(langue, ici):
-    """Le grand lien vers « Je veux faire… » sur l'accueil de YopD."""
+    """Le grand lien vers « Je veux faire… » sur l'accueil de YopNext."""
     if langue not in LANGUES_RECHERCHE:
         return []
     from generer_recherche_yopd import TEXTES
@@ -360,19 +362,19 @@ def faire_accueil(langue, nb_projets):
     adresses = {l: page_accueil(l) for l in LANGUES_ACCUEIL}
     haut = '../' if langue == 'fr' else '../../'
     f = lambda texte: forme(texte, langue, ici)
-    # Référencement (22/12/2026) : YopD est un nom neuf ; le titre, la 1re phrase et les données pour les moteurs de recherche disent
-    # clairement « YopD = le nouveau moteur de Yop2D ». La description garde la suite de l'ancienne (après « : »).
+    # Référencement (22/12/2026) : YopNext est un nom neuf ; le titre, la 1re phrase et les données pour les moteurs de recherche disent
+    # clairement « YopNext = le nouveau moteur de Yop2D ». La description garde la suite de l'ancienne (après « : »).
     h1, phrase, debut_desc = (isoler(x, langue) for x in NOUVEAU[langue])
     reste = re.split(r'[:：]', a['description'], maxsplit=1)[1]
     description = debut_desc + ('：' if langue in ('zh', 'ja') else ' :' if langue == 'fr' else ':') + reste
     s = debut(langue, ici, h1, description, adresses, haut, None)
-    donnees = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'YopD', 'url': SITE + ici,
+    donnees = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'YopNext', 'alternateName': 'Yop\u0044', 'url': SITE + ici,
                'description': NOUVEAU[langue][1], 'inLanguage': langue, 'applicationCategory': 'DeveloperApplication',
-               'operatingSystem': 'Android, Windows 10, Windows 11', 'image': SITE + 'yopd/logo_yopd.png',
+               'operatingSystem': 'Android, Windows 10, Windows 11', 'image': SITE + 'yopd/logo_yopnext.png',
                'isBasedOn': {'@type': 'SoftwareApplication', 'name': 'Yop2D', 'url': SITE}}
     s.insert(s.index('</head>'), '<script type="application/ld+json">%s</script>'
              % json.dumps(donnees, ensure_ascii=False).replace('</', '<\\/'))
-    s += ['<header>', '<img class="logo-yopd" src="%s" alt="YopD" width="720" height="239">' % relatif(ici, 'yopd/logo_yopd.png'),
+    s += ['<header>', '<img class="logo-yopd" src="%s" alt="YopNext" width="840" height="451">' % relatif(ici, 'yopd/logo_yopnext.png'),
           '<h1 class="titre-yopd">%s</h1>' % html.escape(h1),
           '<p class="accroche">%s</p>' % html.escape(a['accroche']), ligne_langues(langue, ici, adresses), '</header>', '<main>',
           '<p class="presente"><strong>%s</strong></p>' % html.escape(phrase), '<p>%s</p>' % f(a['intro'])]
@@ -381,6 +383,7 @@ def faire_accueil(langue, nb_projets):
           bouton_essai('🤖 Android', TELECHARGEMENT, FICHIER_APK, compteur),
           bouton_essai('💻 Windows', TELECHARGEMENT_PC, FICHIER_PC, compteur), '</div>',
           '<p class="note">%s</p>' % f(note), '</div>', SCRIPT_APK, '<p class="tip">%s</p>' % f(PC[langue]),
+          '<p class="tip" id="yopd">🏷️ <strong>%s</strong> %s</p>' % tuple(html.escape(x) for x in RENOMME[langue]),
           '<p class="tip">🔄 <strong>%s</strong> %s</p>' % tuple(html.escape(x) for x in REMPLACE[langue])]
     # Commencer sur PC, continuer sur tablette (textes CONTINUER de accueil_yopd.py) : 2e bloc, après « ⚡ ».
     titre_c, texte_c, puces_c, lien_c = CONTINUER[langue]
@@ -423,7 +426,7 @@ def faire_guide(guide, dossier, langue, noms, codes):
     adresses = {l: page_guide(guide, l) for l in LANGUES}
     haut = '../../' if langue == 'fr' else '../../../'
     f = lambda texte: forme(texte, langue, ici, noms)
-    s = debut(langue, ici, '%s | YopD' % t.TITRE, t.DESCRIPTION, adresses, haut, guide)
+    s = debut(langue, ici, '%s | YopNext' % t.TITRE, t.DESCRIPTION, adresses, haut, guide)
     s += ['<header>', '<h1>%s</h1>' % html.escape(t.TITRE), '<p>%s</p>' % html.escape(t.SOUS_TITRE),
           ligne_langues(langue, ici, adresses), '</header>', '<main>', '<p class="depuis">%s</p>' % f(t.DEPUIS)]
     blocs = t.BLOCS

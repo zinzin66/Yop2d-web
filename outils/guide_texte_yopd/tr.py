@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en turc (mêmes blocs que fr.py)."""
+"""Guide « Écrire et placer un texte » (YopNext), en turc (mêmes blocs que fr.py)."""
 TITRE = "Oyununa metin yaz ve yerleştir"
 MENU = "Metin"
 SOUS_TITRE = "Kılavuz · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de Metin penceresiyle bir skor, bir yönerge ya da bir mesaj yazarsın, onu parmağınla gerçek sahnenin üzerine yerleştirirsin ve yazı tipini, rengini, kenar çizgisini seçersin."
+DESCRIPTION = "YopNext'te Metin penceresiyle bir skor, bir yönerge ya da bir mesaj yazarsın, onu parmağınla gerçek sahnenin üzerine yerleştirirsin ve yazı tipini, rengini, kenar çizgisini seçersin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 252 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · Metin penceresi"
+DEPUIS = "ℹ️ YopNext için, 252 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · Metin penceresi"
 BLOCS = [
  ('h2', "Ne yapacağız?", 'but'),
  ('p', "Bir skor, bir yönerge, bir düğmenin adı: **Metin** penceresinde bir metni aynı yerde **yazar**, **yerleştirir** ve **süslersin**. Ayar yaparken gerçek sahneni de görürsün."),

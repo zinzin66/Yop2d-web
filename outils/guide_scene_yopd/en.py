@@ -1,11 +1,11 @@
-"""Guide « Réglages de la scène » (YopD), en anglais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Scene settings in YopD"
+"""Guide « Réglages de la scène » (YopNext), en anglais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Scene settings in YopNext"
 MENU = "Scene settings"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "The “Scene settings” window of YopD: frames per second, a camera that follows the hero, background, sky, gravity, music and image style, without a single node."
+DESCRIPTION = "The “Scene settings” window of YopNext: frames per second, a camera that follows the hero, background, sky, gravity, music and image style, without a single node."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 254. The screenshots are in English."
-PIED = "YopD · Scene settings"
+DEPUIS = "ℹ️ For YopNext, from test build 254. The screenshots are in English."
+PIED = "YopNext · Scene settings"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "This window sets what concerns **the whole scene** rather than one object: the camera, the background, gravity, music, the colours of the image."),

@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : fa. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : fa. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "مبانی کار با گره‌ها"
 MENU = "مبانی کار با گره‌ها"
 SOUS_TITRE = "کارت‌های کوچک: یک تصویر، چند گره و تنظیماتشان. همین."
-DESCRIPTION = "کارت‌های کوچک برای شروع کار با YopD: حرکت دادن شیء، پرش، امتیاز، جان، تغییر صحنه، پخش صدا… تصویر گره‌های وصل‌شده و تنظیمات آن‌ها."
+DESCRIPTION = "کارت‌های کوچک برای شروع کار با YopNext: حرکت دادن شیء، پرش، امتیاز، جان، تغییر صحنه، پخش صدا… تصویر گره‌های وصل‌شده و تنظیمات آن‌ها."
 DEPUIS = "نام‌های **btn1**، **player**، **coin**… فقط نمونه‌اند: نام شیءهای خودت را بگذار."
-PIED = "YopD · مبانی کار با گره‌ها"
+PIED = "YopNext · مبانی کار با گره‌ها"
 BLOCS = [
 
  ('h2', "حرکت دادن شیء با دکمه", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: انتخاب کن: **btn1**.",
  ]),
- ('tip', "در YopD بازی می‌ایستد و به پروژه‌ات برمی‌گردی."),
+ ('tip', "در YopNext بازی می‌ایستد و به پروژه‌ات برمی‌گردی."),
 ]

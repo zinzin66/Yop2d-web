@@ -1,15 +1,15 @@
-"""Guide "Create your own particle effects" for YopD, in English."""
+"""Guide "Create your own particle effects" for YopNext, in English."""
 TITRE = "Create your own particle effects"
 MENU = "Particle effects"
 SOUS_TITRE = "Guide · fire, snow, sparks, magic… in 2D and in 3D"
-DESCRIPTION = "With YopD's Particles tool you make your own effects without writing anything: start from a template (fire, smoke, snow, explosion…), adjust it with sliders while watching the result live, then place it in the scene or launch it with a node. In 2D and in 3D."
+DESCRIPTION = "With YopNext's Particles tool you make your own effects without writing anything: start from a template (fire, smoke, snow, explosion…), adjust it with sliders while watching the result live, then place it in the scene or launch it with a node. In 2D and in 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 247 (the tool exists since test build 235, 3D since test build 243). The screenshots are in French."
-PIED = "YopD · create your own particle effects"
+DEPUIS = "ℹ️ For YopNext, from test build 247 (the tool exists since test build 235, 3D since test build 243). The screenshots are in French."
+PIED = "YopNext · create your own particle effects"
 BLOCS = [
  ('h2', "What are particles?", 'quoi'),
  ('p', "A particle effect is **one small image repeated dozens of times**, which moves, grows, changes color and then disappears. With a flame image that rises, you get a fire. With a snowflake that falls, snow. With a star flying in every direction, a burst of magic."),
- ('p', "In YopD you make your effects in a separate tool, **without writing anything**: you move sliders and see the result right away."),
+ ('p', "In YopNext you make your effects in a separate tool, **without writing anything**: you move sliders and see the result right away."),
 
  ('h2', "1. Open the tool", 'ouvrir'),
  ('ol', [
@@ -60,7 +60,7 @@ BLOCS = [
  ('h2', "5. Choose the particle image", 'image'),
  ('p', "Tap **{N:Choisir une image...}**. A menu at the very top says where the images shown come from:"),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}**: a few simple shapes and 34 images already inside YopD.",
+  "**{N:Images fournies avec YopNext (libres de droits)}**: a few simple shapes and 34 images already inside YopNext.",
   "**A theme of an installed module**: for example the **Particles** module (50 images: leaves, snowflakes, drops, stars, sparkles of light, hearts, notes…), sorted into four themes.",
   "**{N:Plus d'images (Modules)...}**: takes you to the **{N:Modules}** tab of the home page to install more. Save your effect first.",
  ]),
@@ -79,7 +79,7 @@ BLOCS = [
  ('p', "Later, to change an effect that is already placed: tap the object in the scene then, in the Inspector, the **{N:Effet}** line lets you pick another one and **{N:Régler cet effet...}** reopens the tool on it. After **{N:Enregistrer}**, the object in the scene takes the new settings."),
 
  ('h2', "7. Launch an effect with nodes", 'noeuds'),
- ('p', "An object placed in the scene plays its effect all the time. For an effect that happens **at a precise moment**, use two nodes. Your effects are offered in their list, next to YopD's own."),
+ ('p', "An object placed in the scene plays its effect all the time. For an effect that happens **at a precise moment**, use two nodes. Your effects are offered in their list, next to YopNext's own."),
  ('ul', [
   "**{N:Particules}**: turns on a lasting effect on an object (a torch catching fire, a rocket engine).",
   "**{N:Salve de particules}**: launches a single burst where the object is (an explosion, stars when a coin is picked up).",

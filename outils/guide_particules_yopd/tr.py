@@ -1,15 +1,15 @@
-"""Guide "Create your own particle effects" for YopD, in Turkish (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
+"""Guide "Create your own particle effects" for YopNext, in Turkish (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
 TITRE = "Kendi parçacık efektlerini yap"
 MENU = "Parçacık efektleri"
 SOUS_TITRE = "Kılavuz · ateş, kar, kıvılcım, sihir… 2D ve 3D olarak"
-DESCRIPTION = "YopD'nin Parçacıklar aracıyla hiçbir şey yazmadan kendi efektlerini yaparsın: bir hazır örnekle başla (ateş, duman, kar, patlama…), sonucu canlı izlerken kaydırıcılarla ayarla, sonra efekti sahneye koy ya da bir düğümle başlat. 2D ve 3D olarak."
+DESCRIPTION = "YopNext'in Parçacıklar aracıyla hiçbir şey yazmadan kendi efektlerini yaparsın: bir hazır örnekle başla (ateş, duman, kar, patlama…), sonucu canlı izlerken kaydırıcılarla ayarla, sonra efekti sahneye koy ya da bir düğümle başlat. 2D ve 3D olarak."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 247 numaralı deneme sürümünden itibaren (araç 235 numaralı deneme sürümünden beri, 3D ise 243 numaralı deneme sürümünden beri var). Ekran görüntüleri Fransızcadır."
-PIED = "YopD · kendi parçacık efektlerini yap"
+DEPUIS = "ℹ️ YopNext için, 247 numaralı deneme sürümünden itibaren (araç 235 numaralı deneme sürümünden beri, 3D ise 243 numaralı deneme sürümünden beri var). Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · kendi parçacık efektlerini yap"
 BLOCS = [
  ('h2', "Parçacık nedir?", 'quoi'),
  ('p', "Parçacık efekti, **onlarca kez tekrarlanan küçük bir resimdir**: hareket eder, büyür, renk değiştirir, sonra kaybolur. Yukarı çıkan bir alev resmiyle ateş elde edersin. Aşağı düşen bir kar tanesiyle kar. Her yöne uçan bir yıldızla bir sihir parıltısı."),
- ('p', "YopD'de efektlerini ayrı bir araçta, **hiçbir şey yazmadan** yaparsın: kaydırıcıları oynatırsın ve sonucu hemen görürsün."),
+ ('p', "YopNext'te efektlerini ayrı bir araçta, **hiçbir şey yazmadan** yaparsın: kaydırıcıları oynatırsın ve sonucu hemen görürsün."),
 
  ('h2', "1. Aracı aç", 'ouvrir'),
  ('ol', [
@@ -60,7 +60,7 @@ BLOCS = [
  ('h2', "5. Parçacığın resmini seç", 'image'),
  ('p', "**{N:Choisir une image...}** düğmesine dokun. En üstteki menü, gösterilen resimlerin nereden geldiğini söyler:"),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}**: birkaç basit şekil ve YopD'nin içinde hazır gelen 34 resim.",
+  "**{N:Images fournies avec YopNext (libres de droits)}**: birkaç basit şekil ve YopNext'in içinde hazır gelen 34 resim.",
   "**Yüklü bir modülün teması**: örneğin **Parçacıklar** modülü (50 resim: yapraklar, kar taneleri, damlalar, yıldızlar, ışık parıltıları, kalpler, notalar…), dört temaya ayrılmış.",
   "**{N:Plus d'images (Modules)...}**: daha fazlasını yüklemen için seni ana ekrandaki **{N:Modules}** sekmesine götürür. Önce efektini kaydet.",
  ]),
@@ -79,7 +79,7 @@ BLOCS = [
  ('p', "Daha sonra, sahneye konmuş bir efekti değiştirmek için: sahnedeki nesneye dokun; Denetçi'de **{N:Effet}** satırı başka bir efekt seçmeni sağlar, **{N:Régler cet effet...}** düğmesi de aracı o efektle yeniden açar. **{N:Enregistrer}** düğmesine dokunduktan sonra sahnedeki nesne yeni ayarları alır."),
 
  ('h2', "7. Bir efekti düğümlerle başlat", 'noeuds'),
- ('p', "Sahneye konan bir nesne efektini sürekli oynatır. **Belirli bir anda** olan bir efekt için iki düğüm kullan. Efektlerin bu düğümlerin listesinde, YopD'nin kendi efektlerinin yanında yer alır."),
+ ('p', "Sahneye konan bir nesne efektini sürekli oynatır. **Belirli bir anda** olan bir efekt için iki düğüm kullan. Efektlerin bu düğümlerin listesinde, YopNext'in kendi efektlerinin yanında yer alır."),
  ('ul', [
   "**{N:Particules}**: bir nesnenin üzerinde süren bir efekti açar (tutuşan bir meşale, bir roket motoru).",
   "**{N:Salve de particules}**: nesnenin olduğu yerde tek bir atış başlatır (bir patlama, bir para toplandığında çıkan yıldızlar).",

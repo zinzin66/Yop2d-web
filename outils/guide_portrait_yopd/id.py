@@ -1,14 +1,14 @@
-"""Guide « Portrait animé » (YopD), indonésien (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Portrait animé » (YopNext), indonésien (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Potret animasi: gambar yang berkedip dan berbicara"
 MENU = "Potret animasi"
 SOUS_TITRE = "Panduan · dengan video dan tangkapan layar"
-DESCRIPTION = "Di YopD, satu gambar karakter yang menghadap ke depan bisa menjadi potret hidup: berkedip, bernapas, memiringkan kepala, dan berbicara. Cukup lingkari kepala, mata, dan mulutnya dengan jari."
+DESCRIPTION = "Di YopNext, satu gambar karakter yang menghadap ke depan bisa menjadi potret hidup: berkedip, bernapas, memiringkan kepala, dan berbicara. Cukup lingkari kepala, mata, dan mulutnya dengan jari."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 210. Video dan tangkapan layar berasal dari versi uji 211, dalam bahasa Prancis."
-PIED = "YopD · potret animasi"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 210. Video dan tangkapan layar berasal dari versi uji 211, dalam bahasa Prancis."
+PIED = "YopNext · potret animasi"
 BLOCS = [
  ('h2', "Yang akan kita buat", 'but'),
- ('p', "Dari **satu gambar saja**, YopD membuat potret karakter yang hidup: ia **berkedip**, **bernapas**, **memiringkan kepala**, dan **berbicara** (mulutnya membuka dan menutup). Kamu hanya perlu menunjukkan kepada YopD letak kepala, mata, mulut, dan lehernya."),
+ ('p', "Dari **satu gambar saja**, YopNext membuat potret karakter yang hidup: ia **berkedip**, **bernapas**, **memiringkan kepala**, dan **berbicara** (mulutnya membuka dan menutup). Kamu hanya perlu menunjukkan kepada YopNext letak kepala, mata, mulut, dan lehernya."),
  ('video', 'k1eGkgPxdeE', "Videonya: membuat potret animasi dari awal sampai akhir"),
  ('tip', "Pilih gambar dengan karakter yang **menghadap ke depan** dan matanya terbuka lebar. Dengan latar transparan, hasilnya lebih rapi."),
 
@@ -47,7 +47,7 @@ BLOCS = [
  ]),
  ('tip', "Untuk **zoom**, renggangkan dua jari di gambar, alat apa pun yang sedang dipilih. Tidak ada yang tergambar selama zoom."),
  ('img', 'portrait_4.jpg', "Garis tepi mata kiri, dalam bentuk titik: titik putih sedang dipilih, {N:Enlever} siap dipakai"),
- ('p', "Setelah kepala dilingkari, YopD menempatkan mata dan mulut **secara otomatis** untuk pertama kalinya (tombol **{N:Trouver pour moi}** melakukan hal yang sama). Periksa setiap tab dan perbaiki yang letaknya kurang pas. Sentuh mata atau mulut di gambar untuk langsung pindah ke bagian itu."),
+ ('p', "Setelah kepala dilingkari, YopNext menempatkan mata dan mulut **secara otomatis** untuk pertama kalinya (tombol **{N:Trouver pour moi}** melakukan hal yang sama). Periksa setiap tab dan perbaiki yang letaknya kurang pas. Sentuh mata atau mulut di gambar untuk langsung pindah ke bagian itu."),
  ('att', "Lingkari kepala dengan **longgar**, termasuk rambutnya: helai rambut yang berada di luar garis akan diam saja saat kepala miring."),
  ('img', 'portrait_5.jpg', "Semua bagian selesai: setiap tab punya tanda centang ✓"),
  ('p', "Tab terakhir, **{N:Cou}**: sebuah titik kuning ada di bawah dagu. Kepala miring dengan titik ini sebagai porosnya. Geser kalau perlu."),

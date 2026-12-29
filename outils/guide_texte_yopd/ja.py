@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en japonais (mêmes blocs que fr.py)."""
+"""Guide « Écrire et placer un texte » (YopNext), en japonais (mêmes blocs que fr.py)."""
 TITRE = "ゲームに文字を書いて置こう"
 MENU = "テキスト"
 SOUS_TITRE = "ガイド · 画面の写真つき"
-DESCRIPTION = "YopDの「テキスト」ウィンドウでは、スコアや説明、メッセージを書いて、本物のシーンの上に指で置き、フォントや色、輪郭を選べます。"
+DESCRIPTION = "YopNextの「テキスト」ウィンドウでは、スコアや説明、メッセージを書いて、本物のシーンの上に指で置き、フォントや色、輪郭を選べます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopDのテスト版252以降が対象です。画面の写真はフランス語です。"
-PIED = "YopD · テキストのウィンドウ"
+DEPUIS = "ℹ️ YopNextのテスト版252以降が対象です。画面の写真はフランス語です。"
+PIED = "YopNext · テキストのウィンドウ"
 BLOCS = [
  ('h2', "これからすること", 'but'),
  ('p', "スコア、説明、ボタンの名前など、**テキスト**のウィンドウでは、文字を**書く**、**置く**、**かざる**が1つの場所でできます。設定している間も、本物のシーンが見えています。"),

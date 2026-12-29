@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie les guides de YopD d'une langue par rapport à l'anglais : python3 outils/verifier_guides_yopd.py <langue> [clone de YopD]
+"""Vérifie les guides de YopNext d'une langue par rapport à l'anglais : python3 outils/verifier_guides_yopd.py <langue> [clone de YopNext]
 Mêmes blocs, mêmes ancres, mêmes noms {N:...}, mêmes `codes`, mêmes liens, pas de « Godot », rien de resté en anglais."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +28,7 @@ def comparer(ou, a, b):
     for n in re.findall(r'\{N:([^}|]+)', b):
         if n not in table:
             nb += 1
-            print(ou, ': nom inconnu de YopD', n)
+            print(ou, ': nom inconnu de YopNext', n)
     if a == b and len(re.sub(r'\{N:[^}]+\}|`[^`]+`|[^A-Za-z]', '', a)) > 14:
         nb += 1
         print(ou, ': resté en anglais :', a[:80])

@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : zh. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "在 YopD 中用吸附网格搭建"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : zh. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "在 YopNext 中用吸附网格搭建"
 MENU = "用网格搭建（3D）"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 里搭建 3D 房子或道路：网格让部件边对边贴合，有画笔、矩形和橡皮，墙也是实心的。"
+DESCRIPTION = "在 YopNext 里搭建 3D 房子或道路：网格让部件边对边贴合，有画笔、矩形和橡皮，墙也是实心的。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 276 起。截图为法语界面。"
-PIED = "YopD · 用网格搭建（3D）"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 276 起。截图为法语界面。"
+PIED = "YopNext · 用网格搭建（3D）"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "在 3D 场景里，吸附网格让部件边对边贴合：墙、地板、道路。你不用手动调整每个位置就能搭好房子。"),

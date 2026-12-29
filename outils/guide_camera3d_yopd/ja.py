@@ -1,11 +1,11 @@
-"""Guide « Caméra d'une scène 3D » (YopD), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD で 3D シーンのカメラを設定する"
+"""Guide « Caméra d'une scène 3D » (YopNext), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext で 3D シーンのカメラを設定する"
 MENU = "3D シーンのカメラ"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD で 3D ゲームの見え方を選ぶ：主人公の後ろから、本人の目線、上から、エディターと同じ。ノードは不要です。"
+DESCRIPTION = "YopNext で 3D ゲームの見え方を選ぶ：主人公の後ろから、本人の目線、上から、エディターと同じ。ノードは不要です。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットはフランス語です。"
-PIED = "YopD · 3D シーンのカメラ"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットはフランス語です。"
+PIED = "YopNext · 3D シーンのカメラ"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "3D ゲームがプレイヤーにどう見えるかを選べます。主人公の後ろから、本人の目線で、上から……。**ノードは不要**です。"),

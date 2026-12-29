@@ -1,11 +1,11 @@
-"""Guide « Prefab » (YopD), en japonais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD で Prefab を作る"
+"""Guide « Prefab » (YopNext), en japonais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext で Prefab を作る"
 MENU = "Prefab"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD の Prefab は、1 つのオブジェクトになったシーンです。名前付きのキャラクター、敵、ボタンなど。一度作れば、ノードごとどこにでも置けます。"
+DESCRIPTION = "YopNext の Prefab は、1 つのオブジェクトになったシーンです。名前付きのキャラクター、敵、ボタンなど。一度作れば、ノードごとどこにでも置けます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットはフランス語です。"
-PIED = "YopD · Prefab"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットはフランス語です。"
+PIED = "YopNext · Prefab"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "**Prefab**は、別のシーンの中に **1 つのオブジェクトとして**置ける小さなシーンです。敵、ボタン、キャラクターを**一度だけ**作れば、好きなだけ置けます。画像、テキスト、ノード、変数も一緒についてきます。"),

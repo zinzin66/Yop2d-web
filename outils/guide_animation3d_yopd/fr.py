@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Animer un modèle 3D dans YopD"
+"""Guide « Animer un modèle 3D » (YopNext), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Animer un modèle 3D dans YopNext"
 MENU = "Animation 3D"
 SOUS_TITRE = "Guide · avec captures d'écran"
-DESCRIPTION = "Ouvrir un coffre, faire saluer un robot, bouger les bras d'un personnage : l'outil Animation 3D de YopD anime un modèle 3D au doigt, sans rien installer d'autre."
+DESCRIPTION = "Ouvrir un coffre, faire saluer un robot, bouger les bras d'un personnage : l'outil Animation 3D de YopNext anime un modèle 3D au doigt, sans rien installer d'autre."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 267. Les captures sont en français."
-PIED = "YopD · Animation 3D"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 267. Les captures sont en français."
+PIED = "YopNext · Animation 3D"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
- ('p', "Un modèle 3D arrive souvent immobile. Avec l'outil **{N:Animation 3D}**, tu lui donnes un mouvement, directement dans YopD. Il y a 3 façons de faire :"),
+ ('p', "Un modèle 3D arrive souvent immobile. Avec l'outil **{N:Animation 3D}**, tu lui donnes un mouvement, directement dans YopNext. Il y a 3 façons de faire :"),
  ('ul', [
   "**{N:Pièces}** : bouger un morceau du modèle, comme le couvercle d'un coffre, une porte ou une roue.",
   "**{N:Squelette}** : plier les bras, les jambes ou la tête d'un personnage qui a déjà des os.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**À gauche** : la liste des pièces ou des os. Tu peux aussi toucher la pièce sur le modèle. Une boule jaune montre celle qui est choisie.",
   "**Au milieu** : glisse le doigt pour tourner autour du modèle.",
   "**À droite** : les curseurs de la pièce. La page **{N:Tourner}** la penche ou la fait pivoter, la page **{N:Déplacer, taille}** la déplace, la grossit ou la rapetisse.",
-  "**En bas** : les images clés. Une image clé, c'est une pose à un moment précis. YopD calcule tout seul le mouvement entre deux poses.",
+  "**En bas** : les images clés. Une image clé, c'est une pose à un moment précis. YopNext calcule tout seul le mouvement entre deux poses.",
  ]),
 
  ('h2', "Exemple : un coffre qui s'ouvre", 'coffre'),

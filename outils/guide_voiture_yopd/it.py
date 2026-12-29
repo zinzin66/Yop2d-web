@@ -1,10 +1,10 @@
-TITRE = "Creare un'auto da guidare in YopD"
+TITRE = "Creare un'auto da guidare in YopNext"
 MENU = "Creare un'auto (3D)"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "Un'auto 3D che accelera, frena, sbanda e salta in YopD, senza nessun nodo: i comandi, i 5 modelli, le impostazioni, il tuo modello 3D."
+DESCRIPTION = "Un'auto 3D che accelera, frena, sbanda e salta in YopNext, senza nessun nodo: i comandi, i 5 modelli, le impostazioni, il tuo modello 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 282. Le schermate sono in francese."
-PIED = "YopD · Creare un'auto (3D)"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 282. Le schermate sono in francese."
+PIED = "YopNext · Creare un'auto (3D)"
 BLOCS = [
 
  ('h2', "L'auto già pronta", 'prete'),

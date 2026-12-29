@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de 2D ve 3D ışıkları ayarlama"
+"""Guide « Régler les lumières » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te 2D ve 3D ışıkları ayarlama"
 MENU = "Işıkları ayarlama"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de geceyi yapma, lamba koyma ve gücünü değiştirme: 2D ve 3D, düzenleyicide veya düğümlerle, resimlerle."
+DESCRIPTION = "YopNext'te geceyi yapma, lamba koyma ve gücünü değiştirme: 2D ve 3D, düzenleyicide veya düğümlerle, resimlerle."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 276 numaralı deneme sürümünden itibaren."
-PIED = "YopD · Işıkları ayarlama"
+DEPUIS = "ℹ️ YopNext için, 276 numaralı deneme sürümünden itibaren."
+PIED = "YopNext · Işıkları ayarlama"
 BLOCS = [
  ('h2', "2D'de: gece ve ışık veren nesneler", '2d'),
  ('p', "2D'de başlangıçta her yer aydınlıktır. Önce geceyi yap, sonra ışık verecek nesneleri seç."),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "**{N:Cacher}** ve **{N:Montrer}** düğümleri de lambayı kapatıp açar, ama nesne ışığıyla birlikte kaybolur."),
  ('h2', "Titreyen bir lamba", 'gresille'),
  ('p', "Lamba, eskimiş bir ampul gibi rastgele bazen güçlü, bazen zayıf yanar:"),
- ('img', 'lumieres/{langue}/gresille.png', "YopD saniyede on kez rastgele seçer: güçlü ya da zayıf"),
+ ('img', 'lumieres/{langue}/gresille.png', "YopNext saniyede on kez rastgele seçer: güçlü ya da zayıf"),
  ('ul', [
   "**{N:Répéter toutes les}**: `0.1` saniye ve hiç durmaması için `0` kez. **{N:chaque}** çıkışını bağla.",
   "**{N:Une chance sur 100}**: zamanın yüzde `70` kadarında lamba güçlü yanar (**{N:oui}** çıkışı). Yoksa zayıf yanar (**{N:non}** çıkışı).",

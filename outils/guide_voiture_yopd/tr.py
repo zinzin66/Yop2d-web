@@ -1,10 +1,10 @@
-TITRE = "YopD'de sürülebilen bir araba yapmak"
+TITRE = "YopNext'te sürülebilen bir araba yapmak"
 MENU = "Araba yapmak (3D)"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de hızlanan, fren yapan, kayan ve zıplayan bir 3D araba, tek bir düğüm bile olmadan: kontroller, 5 hazır ayar, ayarlar, kendi 3D modelin."
+DESCRIPTION = "YopNext'te hızlanan, fren yapan, kayan ve zıplayan bir 3D araba, tek bir düğüm bile olmadan: kontroller, 5 hazır ayar, ayarlar, kendi 3D modelin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 282 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · Araba yapmak (3D)"
+DEPUIS = "ℹ️ YopNext için, 282 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · Araba yapmak (3D)"
 BLOCS = [
 
  ('h2', "Hazır araba", 'prete'),

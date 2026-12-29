@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : ar. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "البناء بالشبكة المغناطيسية في YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : ar. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "البناء بالشبكة المغناطيسية في YopNext"
 MENU = "البناء بالشبكة (3D)"
 SOUS_TITRE = "دليل · مع لقطات شاشة"
-DESCRIPTION = "ابنِ منزلًا أو طريقًا ثلاثي الأبعاد في YopD: الشبكة تلصق القطع حافة بحافة، مع فرشاة ومستطيل وممحاة، والجدران صلبة."
+DESCRIPTION = "ابنِ منزلًا أو طريقًا ثلاثي الأبعاد في YopNext: الشبكة تلصق القطع حافة بحافة، مع فرشاة ومستطيل وممحاة، والجدران صلبة."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 276. لقطات الشاشة بالفرنسية."
-PIED = "YopD · البناء بالشبكة (3D)"
+DEPUIS = "ℹ️ لبرنامج YopNext ابتداءً من النسخة التجريبية 276. لقطات الشاشة بالفرنسية."
+PIED = "YopNext · البناء بالشبكة (3D)"
 BLOCS = [
  ('h2', "ما فائدتها", 'but'),
  ('p', "في مشهد 3D تلصق الشبكة المغناطيسية القطع حافة بحافة: جدران وأرضيات وطرق. تبني منزلًا دون ضبط كل موضع يدويًا."),

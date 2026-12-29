@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : de. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Bauen mit dem Einrastraster in YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : de. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Bauen mit dem Einrastraster in YopNext"
 MENU = "Bauen mit dem Raster (3D)"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "Baue in YopD ein Haus oder eine Straße in 3D: Das Raster setzt die Teile Kante an Kante, mit Pinsel, Rechteck und Radierer, und die Wände sind fest."
+DESCRIPTION = "Baue in YopNext ein Haus oder eine Straße in 3D: Das Raster setzt die Teile Kante an Kante, mit Pinsel, Rechteck und Radierer, und die Wände sind fest."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 276. Die Screenshots sind auf Französisch."
-PIED = "YopD · Bauen mit dem Raster (3D)"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 276. Die Screenshots sind auf Französisch."
+PIED = "YopNext · Bauen mit dem Raster (3D)"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
  ('p', "In einer 3D-Szene setzt das Raster die Teile Kante an Kante: Wände, Böden, Straßen. Du baust ein Haus, ohne jede Position von Hand einzustellen."),

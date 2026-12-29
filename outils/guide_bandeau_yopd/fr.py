@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Bouger, tourner et pencher un objet 3D dans YopD"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : fr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Bouger, tourner et pencher un objet 3D dans YopNext"
 MENU = "Bouger, tourner, pencher (3D)"
 SOUS_TITRE = "Guide · avec des captures"
-DESCRIPTION = "Le petit bandeau des objets 3D de YopD : bouger, tourner, pencher, agrandir, poser au sol. Pour faire un toboggan, un toit ou un tonneau couché."
+DESCRIPTION = "Le petit bandeau des objets 3D de YopNext : bouger, tourner, pencher, agrandir, poser au sol. Pour faire un toboggan, un toit ou un tonneau couché."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 280. Les captures sont en français."
-PIED = "YopD · Bouger, tourner, pencher (3D)"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 280. Les captures sont en français."
+PIED = "YopNext · Bouger, tourner, pencher (3D)"
 BLOCS = [
  ('h2', "À quoi ça sert", 'but'),
  ('p', "Dans une scène 3D, un petit bandeau apparaît dès que tu touches un objet. Il sert à le bouger, le tourner, le pencher et changer sa taille : un toboggan, un toit, un tonneau couché."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X** : ferme le bandeau, et plus aucun objet n'est choisi. Pratique quand il n'y a plus de vide à toucher.",
  ]),
  ('img', 'bandeau_3.jpg', "Avec {N:Taille} : trois cubes de couleur, et le cube blanc au milieu"),
- ('tip', "Le bandeau te gêne ? Tire-le par sa poignée, les 3 petits traits à gauche. YopD retient sa place."),
+ ('tip', "Le bandeau te gêne ? Tire-le par sa poignée, les 3 petits traits à gauche. YopNext retient sa place."),
 
  ('h2', "Faire un toboggan", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "Un toit : un côté penché de 35, l'autre de -35"),
 
  ('h2', "Pencher pendant le jeu", 'jeu'),
- ('p', "Le nœud **{N:Pencher un objet (3D)}** penche un objet pendant que le jeu tourne : un pont-levis, une trappe, une planche à bascule. Il faut YopD à partir de l'essai 281."),
+ ('p', "Le nœud **{N:Pencher un objet (3D)}** penche un objet pendant que le jeu tourne : un pont-levis, une trappe, une planche à bascule. Il faut YopNext à partir de l'essai 281."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}** : le sens. **{N:Tout droit}** remet l'objet droit.",
   "**{N:Angle (°)}** : le même nombre que dans **{N:Réglages}**. **{N:Secondes}** : la durée du mouvement ; 0 = d'un coup.",

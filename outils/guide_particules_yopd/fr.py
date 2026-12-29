@@ -1,16 +1,16 @@
-"""Guide « Créer ses effets de particules » de YopD, en français.
-Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopD} (traduit tout seul)."""
+"""Guide « Créer ses effets de particules » de YopNext, en français.
+Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopNext} (traduit tout seul)."""
 TITRE = "Créer ses effets de particules"
 MENU = "Effets de particules"
 SOUS_TITRE = "Guide · feu, neige, étincelles, magie… en 2D et en 3D"
-DESCRIPTION = "Avec l'outil Particules de YopD, on fabrique ses propres effets sans rien écrire : on part d'un modèle (feu, fumée, neige, explosion…), on le règle avec des curseurs en regardant le résultat en direct, puis on le pose dans la scène ou on le lance avec un nœud. En 2D comme en 3D."
+DESCRIPTION = "Avec l'outil Particules de YopNext, on fabrique ses propres effets sans rien écrire : on part d'un modèle (feu, fumée, neige, explosion…), on le règle avec des curseurs en regardant le résultat en direct, puis on le pose dans la scène ou on le lance avec un nœud. En 2D comme en 3D."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 247 (l'outil existe depuis l'essai 235, la 3D depuis l'essai 243). Les captures sont en français."
-PIED = "YopD · créer ses effets de particules"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 247 (l'outil existe depuis l'essai 235, la 3D depuis l'essai 243). Les captures sont en français."
+PIED = "YopNext · créer ses effets de particules"
 BLOCS = [
  ('h2', "C'est quoi, des particules ?", 'quoi'),
  ('p', "Un effet de particules, c'est **une petite image répétée des dizaines de fois**, qui bouge, grossit, change de couleur puis disparaît. Avec une image de flamme qui monte, on obtient un feu. Avec un flocon qui tombe, de la neige. Avec une étoile qui part dans tous les sens, une explosion de magie."),
- ('p', "Dans YopD, tu fabriques tes effets dans un outil à part, **sans rien écrire** : tu bouges des curseurs et tu vois tout de suite le résultat."),
+ ('p', "Dans YopNext, tu fabriques tes effets dans un outil à part, **sans rien écrire** : tu bouges des curseurs et tu vois tout de suite le résultat."),
 
  ('h2', "1. Ouvrir l'outil", 'ouvrir'),
  ('ol', [
@@ -61,7 +61,7 @@ BLOCS = [
  ('h2', "5. Choisir l'image des particules", 'image'),
  ('p', "Touche **{N:Choisir une image...}**. Un menu, tout en haut, dit d'où viennent les images montrées :"),
  ('ul', [
-  "**{N:Images fournies avec YopD (libres de droits)}** : quelques formes simples et 34 images déjà dans YopD.",
+  "**{N:Images fournies avec YopNext (libres de droits)}** : quelques formes simples et 34 images déjà dans YopNext.",
   "**Un thème d'un module installé** : par exemple le module **Particules** (50 images : feuilles, flocons, gouttes, étoiles, éclats de lumière, cœurs, notes…), rangé en quatre thèmes.",
   "**{N:Plus d'images (Modules)...}** : t'emmène à l'onglet **{N:Modules}** de la page d'accueil pour en installer d'autres. Enregistre ton effet avant.",
  ]),
@@ -80,7 +80,7 @@ BLOCS = [
  ('p', "Plus tard, pour changer un effet déjà posé : touche l'objet dans la scène puis, dans l'Inspecteur, la ligne **{N:Effet}** permet d'en choisir un autre et **{N:Régler cet effet...}** rouvre l'outil sur celui-ci. Après **{N:Enregistrer}**, l'objet de la scène prend les nouveaux réglages."),
 
  ('h2', "7. Lancer un effet avec des nœuds", 'noeuds'),
- ('p', "Un objet posé dans la scène joue son effet tout le temps. Pour un effet qui arrive **à un moment précis**, on utilise deux nœuds. Tes effets y sont proposés dans la liste, à côté de ceux de YopD."),
+ ('p', "Un objet posé dans la scène joue son effet tout le temps. Pour un effet qui arrive **à un moment précis**, on utilise deux nœuds. Tes effets y sont proposés dans la liste, à côté de ceux de YopNext."),
  ('ul', [
   "**{N:Particules}** : allume un effet qui dure sur un objet (une torche qui s'enflamme, un moteur de fusée).",
   "**{N:Salve de particules}** : lance un seul souffle à l'endroit de l'objet (une explosion, des étoiles quand on ramasse une pièce).",

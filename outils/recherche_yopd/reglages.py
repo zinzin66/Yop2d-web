@@ -1,15 +1,15 @@
-"""Les RÉGLAGES de YopD pour la page « Je veux faire… » : une fiche par réglage de l'Inspecteur (fenêtre « Réglages ») et de « Comportement », et de la fenêtre
+"""Les RÉGLAGES de YopNext pour la page « Je veux faire… » : une fiche par réglage de l'Inspecteur (fenêtre « Réglages ») et de « Comportement », et de la fenêtre
 « Écran du jeu » (lieu 'ecran', menu Projet).
 
 G(identifiant, lieu, noms, {langue: (explication, visible seulement si… ou None, mots proches[, titre])})
   lieu   : une clé de LIEUX (le chemin est écrit tout seul) ; 'compo' = fenêtre « Comportement »
-  noms   : les textes français EXACTS de YopD que la fiche explique ; le premier est le titre (traduit tout seul). Une icône sans texte : [] + un titre.
+  noms   : les textes français EXACTS de YopNext que la fiche explique ; le premier est le titre (traduit tout seul). Une icône sans texte : [] + un titre.
 Pour le lieu 'compo', l'identifiant est 'c-' + la clé du réglage dans REGLAGES_COMPO ; les façons de bouger, « 2D seulement », la valeur de départ et les
 choix sont ajoutés tout seuls d'après reglages.json. Les choix des menus de l'Inspecteur aussi.
-{N:nom français} = le nom exact de YopD dans la langue de la page.
-Les mots proches sont ce que les gens TAPENT, pas les noms de YopD.
+{N:nom français} = le nom exact de YopNext dans la langue de la page.
+Les mots proches sont ce que les gens TAPENT, pas les noms de YopNext.
 
-CONTRÔLE : python3 outils/generer_reglages_yopd.py <clone de YopD>   lit le code de YopD, refait reglages.json et dit quel réglage n'a pas de fiche.
+CONTRÔLE : python3 outils/generer_reglages_yopd.py <clone de YopNext>   lit le code de YopNext, refait reglages.json et dit quel réglage n'a pas de fiche.
 """
 
 LIEUX = [  # (clé, titre du groupe, chemin après « choisis l'objet »)
@@ -31,7 +31,7 @@ TEXTES_REGLAGES = {
                verbes="change edit set adjust give choose pick see find setting option put another too x"),
 }
 
-# Textes du code de YopD qui n'ont pas besoin de fiche : lettres des axes, titres de fenêtre et de colonne, boutons déjà expliqués ailleurs
+# Textes du code de YopNext qui n'ont pas besoin de fiche : lettres des axes, titres de fenêtre et de colonne, boutons déjà expliqués ailleurs
 SANS_FICHE = {'X', 'Y', '+', '−', '—', 'Auto', 'Aucun', 'Réglages', 'Automatique', "Rien à régler ici."}
 
 REGLAGES = []
@@ -164,7 +164,7 @@ G('texte', 'apparence', ['Le texte', 'Modifier le texte...'], {
 G('police', 'apparence', ['Police'], {
     'fr': ("La forme des lettres : une police fournie, ou une police à toi (« Importer… », fichier .ttf ou .otf). Pour un bouton ou un panneau, la police est dans "
            "{N:Style...}.", "pour un texte.", "police font lettres écriture caractère caractères typographie ttf otf"),
-    'en': ("The shape of the letters: a font that comes with YopD, or your own (“Import…”, .ttf or .otf file). For a button or a panel, the font is in {N:Style...}.",
+    'en': ("The shape of the letters: a font that comes with YopNext, or your own (“Import…”, .ttf or .otf file). For a button or a panel, the font is in {N:Style...}.",
            "for a text.", "font fonts letters typeface lettering typography ttf otf")})
 G('alignement', 'apparence', ['À gauche', 'Au centre', 'À droite'], {
     'fr': ("De quel côté le texte est aligné. Utile pour un score qui grandit : aligné à gauche, son début ne bouge pas.", "pour un texte.",

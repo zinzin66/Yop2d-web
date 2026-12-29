@@ -1,10 +1,10 @@
 TITRE = "Einen Soundeffekt für dein Spiel machen"
 MENU = "Soundeffekte"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "In YopD machst du mit dem Werkzeug Soundeffekte die Töne für dein Spiel: Laser, Sprung, Münze, Explosion… Ton antippen, anhören, ändern und ins Spiel übernehmen. 29 fertige Töne und 435 echte aufgenommene Klänge."
+DESCRIPTION = "In YopNext machst du mit dem Werkzeug Soundeffekte die Töne für dein Spiel: Laser, Sprung, Münze, Explosion… Ton antippen, anhören, ändern und ins Spiel übernehmen. 29 fertige Töne und 435 echte aufgenommene Klänge."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 284."
-PIED = "YopD · das Werkzeug Soundeffekte"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 284."
+PIED = "YopNext · das Werkzeug Soundeffekte"
 BLOCS = [
  ('h2', "Ein Ton in drei Schritten", 'rapide'),
  ('ol', [

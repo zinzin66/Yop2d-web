@@ -121,16 +121,16 @@ TOUS = {
 
 # Fiches « Comment faire » écrites pour Yop2D Next (01/12/2026) : "next": true dans la source
 FICHE_NEXT = {
-    "fr": "Fiche écrite pour Yop2D Next, une ancienne version de test remplacée par YopD. L'idée reste la même dans Yop2D, mais certains boutons ou nœuds peuvent être différents ou absents.",
-    "en": "Written for Yop2D Next, an earlier test version replaced by YopD. The idea is the same in Yop2D, but some buttons or nodes may be different or missing.",
-    "es": "Ficha escrita para Yop2D Next, una antigua versión de prueba reemplazada por YopD. La idea es la misma en Yop2D, pero algunos botones o nodos pueden ser diferentes o no estar.",
-    "de": "Geschrieben für Yop2D Next, eine frühere Testversion, die durch YopD ersetzt wurde. In Yop2D ist die Idee dieselbe, aber manche Schaltflächen oder Knoten können anders sein oder fehlen.",
-    "it": "Scheda scritta per Yop2D Next, una vecchia versione di prova sostituita da YopD. In Yop2D l'idea è la stessa, ma alcuni pulsanti o nodi possono essere diversi o mancare.",
-    "pt": "Ficha escrita para o Yop2D Next, uma antiga versão de teste substituída pelo YopD. No Yop2D a ideia é a mesma, mas alguns botões ou nós podem ser diferentes ou não existir.",
-    "ru": "Написано для Yop2D Next, прежней тестовой версии, которую заменил YopD. В Yop2D идея та же, но некоторые кнопки или узлы могут отличаться или отсутствовать.",
-    "zh": "本教程为 Yop2D Next 编写，这是已被 YopD 取代的旧测试版。在 Yop2D 中思路相同，但有些按钮或节点可能不同或没有。",
-    "ja": "Yop2D Next（YopD に置き換えられた以前のテスト版）向けに書かれたものです。Yop2D でも考え方は同じですが、一部のボタンやノードは違っていたり、なかったりします。",
-    "ar": "كُتبت هذه البطاقة لـ Yop2D Next، وهو إصدار تجريبي سابق حلّ محلّه YopD. الفكرة نفسها في Yop2D، لكن بعض الأزرار أو العقد قد تكون مختلفة أو غير موجودة.",
+    "fr": "Fiche écrite pour Yop2D Next, une ancienne version de test remplacée par YopNext. L'idée reste la même dans Yop2D, mais certains boutons ou nœuds peuvent être différents ou absents.",
+    "en": "Written for Yop2D Next, an earlier test version replaced by YopNext. The idea is the same in Yop2D, but some buttons or nodes may be different or missing.",
+    "es": "Ficha escrita para Yop2D Next, una antigua versión de prueba reemplazada por YopNext. La idea es la misma en Yop2D, pero algunos botones o nodos pueden ser diferentes o no estar.",
+    "de": "Geschrieben für Yop2D Next, eine frühere Testversion, die durch YopNext ersetzt wurde. In Yop2D ist die Idee dieselbe, aber manche Schaltflächen oder Knoten können anders sein oder fehlen.",
+    "it": "Scheda scritta per Yop2D Next, una vecchia versione di prova sostituita da YopNext. In Yop2D l'idea è la stessa, ma alcuni pulsanti o nodi possono essere diversi o mancare.",
+    "pt": "Ficha escrita para o Yop2D Next, uma antiga versão de teste substituída pelo YopNext. No Yop2D a ideia é a mesma, mas alguns botões ou nós podem ser diferentes ou não existir.",
+    "ru": "Написано для Yop2D Next, прежней тестовой версии, которую заменил YopNext. В Yop2D идея та же, но некоторые кнопки или узлы могут отличаться или отсутствовать.",
+    "zh": "本教程为 Yop2D Next 编写，这是已被 YopNext 取代的旧测试版。在 Yop2D 中思路相同，但有些按钮或节点可能不同或没有。",
+    "ja": "Yop2D Next（YopNext に置き換えられた以前のテスト版）向けに書かれたものです。Yop2D でも考え方は同じですが、一部のボタンやノードは違っていたり、なかったりします。",
+    "ar": "كُتبت هذه البطاقة لـ Yop2D Next، وهو إصدار تجريبي سابق حلّ محلّه YopNext. الفكرة نفسها في Yop2D، لكن بعض الأزرار أو العقد قد تكون مختلفة أو غير موجودة.",
 }
 
 

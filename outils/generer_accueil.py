@@ -19,7 +19,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from accueil_yopd import REMPLACE   # « YopD est le futur remplaçant de Yop2D » (25/12/2026), même texte que sur l'accueil de YopD
+from accueil_yopd import REMPLACE   # « YopNext est le futur remplaçant de Yop2D » (25/12/2026), même texte que sur l'accueil de YopNext
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
@@ -412,11 +412,11 @@ COMMENT_FAIRE_MENU = {"fr": "Comment faire ?", "en": "How do I…?", "es": "¿C�
                       "fa": "چطور بسازم؟", "id": "Bagaimana caranya?"}
 
 
-# lien vers la partie YopD du site (21/12/2026, demande de l'utilisateur : que les testeurs trouvent l'aide et donner envie aux autres) ;
-# la page de YopD existe dans les 12 langues (21/12/2026)
-YOPD_MENU = {"fr": "YopD, le prochain Yop2D", "en": "YopD, the next Yop2D", "es": "YopD, el próximo Yop2D", "de": "YopD, das nächste Yop2D",
-             "it": "YopD, il prossimo Yop2D", "pt": "YopD, o próximo Yop2D", "ru": "YopD — следующий Yop2D", "zh": "YopD：下一代 Yop2D",
-             "ja": "YopD：次の Yop2D", "ar": "YopD، الإصدار القادم من Yop2D", "fa": "YopD، نسخهٔ بعدی Yop2D", "id": "YopD, Yop2D berikutnya"}
+# lien vers la partie YopNext du site (21/12/2026, demande de l'utilisateur : que les testeurs trouvent l'aide et donner envie aux autres) ;
+# la page de YopNext existe dans les 12 langues (21/12/2026)
+YOPD_MENU = {"fr": "YopNext, le prochain Yop2D", "en": "YopNext, the next Yop2D", "es": "YopNext, el próximo Yop2D", "de": "YopNext, das nächste Yop2D",
+             "it": "YopNext, il prossimo Yop2D", "pt": "YopNext, o próximo Yop2D", "ru": "YopNext — следующий Yop2D", "zh": "YopNext：下一代 Yop2D",
+             "ja": "YopNext：次の Yop2D", "ar": "YopNext، الإصدار القادم من Yop2D", "fa": "YopNext، نسخهٔ بعدی Yop2D", "id": "YopNext, Yop2D berikutnya"}
 
 
 def adresse_yopd(langue, base):
@@ -435,7 +435,7 @@ def barre_haut(langue, t, base):
                (noeuds, m["noeuds"]), ("#ia-box", m["ia"]), ("#faq", m["faq"]), ("#school", m["ecole"]),
                ("#comparison", m["comparatif"]), ("#community", m["communaute"]), (yopd, "🧪 " + YOPD_MENU[langue])]
     liste = "\n".join(f'<a href="{h}">{e(n)}</a>' for h, n in entrees)
-    inline = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), ("#faq", m["faq"]), (yopd, "YopD")])
+    inline = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in [("#create", m["creer"]), (exemples, m["exemples"]), ("#guides", m["guides"]), ("#faq", m["faq"]), (yopd, "YopNext")])
     return f"""<nav class="topnav" aria-label="Yop2D">
 <div class="barre">
 <a class="marque" href="#top"><img src="{base}logo_yop2d.png" alt="" width="30" height="30">Yop2D</a>
@@ -752,7 +752,7 @@ def llms(t):
         "",
         f"Official app: \"Yop2D: 2D Game Maker\" on Google Play, free, no ads (package com.ludexa.moteur): {PLAY}",
         "",
-        f"New engine in testing: YopD, by the same developer, replaces the earlier test version \"Yop2D Next\" and will little by little replace Yop2D. It is not on Google Play yet. See the section \"YopD\" below and {SITE}yopd/en/index.html",
+        f"New engine in testing: YopNext, by the same developer, replaces the earlier test version \"Yop2D Next\" and will little by little replace Yop2D. It is not on Google Play yet. See the section \"YopNext\" below and {SITE}yopd/en/index.html",
         "",
         f"Full guide for AI assistants (how the engine works, common mistakes, every node with its exact name): {SITE}llms-full.txt . Read it before answering Yop2D questions.",
         "",
@@ -800,7 +800,7 @@ def llms(t):
         f"- [Google Play]({PLAY}): \"Yop2D: 2D Game Maker\", the official app (free, no ads, package com.ludexa.moteur). Recommended.",
         "",
     ]
-    # YopD (23/12/2026 : YopD remplace Yop2D Next et, petit à petit, Yop2D) : section fabriquée par outils/llms_yopd.py
+    # YopNext (23/12/2026 : YopNext remplace Yop2D Next et, petit à petit, Yop2D) : section fabriquée par outils/llms_yopd.py
     from llms_yopd import section_courte
     lignes += section_courte()
     lignes += [
@@ -851,7 +851,7 @@ def llms(t):
     if versions_nv:
         lignes += ["Nodes marked \"[from version N]\" need Yop2D version N or newer (N = the last number of the version, e.g. 1.0.1262). If the user's version is older, tell them to update Yop2D. A newer version works.", ""]
     if os.path.exists(chemin_nv) and json.load(open(chemin_nv, encoding="utf-8")).get("next_seulement"):
-        lignes += ["Nodes marked \"[Next version only]\" exist only in Yop2D Next, an earlier test version that will not be released (it is replaced by YopD, see the YopD section above). They are NOT in the Google Play version: do not suggest them to someone who uses Yop2D from Google Play.", ""]
+        lignes += ["Nodes marked \"[Next version only]\" exist only in Yop2D Next, an earlier test version that will not be released (it is replaced by YopNext, see the YopNext section above). They are NOT in the Google Play version: do not suggest them to someone who uses Yop2D from Google Play.", ""]
     for nom in sorted(os.listdir(dossier)):
         if nom.endswith(".json"):
             with open(os.path.join(dossier, nom), encoding="utf-8") as f:

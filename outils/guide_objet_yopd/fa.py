@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en persan. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "تنظیم‌های یک شیء در YopD"
+"""Guide « Les réglages d'un objet » (YopNext), en persan. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "تنظیم‌های یک شیء در YopNext"
 MENU = "تنظیم‌های شیء"
 SOUS_TITRE = "راهنما · همراه با تصویر"
-DESCRIPTION = "پنجره «تنظیمات» در YopD، در 2D و 3D: تغییر جا، اندازه، تصویر، رنگ، شفافیت و جنس یک شیء، و دادن صدای موتور به آن."
+DESCRIPTION = "پنجره «تنظیمات» در YopNext، در 2D و 3D: تغییر جا، اندازه، تصویر، رنگ، شفافیت و جنس یک شیء، و دادن صدای موتور به آن."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ برای YopD، از نسخه آزمایشی 254 به بعد. تصویرها به زبان انگلیسی هستند."
-PIED = "YopD · تنظیم‌های شیء"
+DEPUIS = "ℹ️ برای YopNext، از نسخه آزمایشی 254 به بعد. تصویرها به زبان انگلیسی هستند."
+PIED = "YopNext · تنظیم‌های شیء"
 BLOCS = [
  ('h2', "به چه درد می‌خورد", 'but'),
  ('p', "هر شیء در صحنه تنظیم‌های خودش را دارد: نام، جا، اندازه، ظاهر و شیوه حرکت. همه در پنجره **{N:Réglages}** در سمت راست است."),

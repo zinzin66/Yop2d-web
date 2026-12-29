@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : en. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Building with the snap grid in YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : en. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Building with the snap grid in YopNext"
 MENU = "Building with the grid (3D)"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "Build a house or a road in 3D in YopD: the grid snaps pieces edge to edge, with a brush, a rectangle and an eraser, and the walls are solid."
+DESCRIPTION = "Build a house or a road in 3D in YopNext: the grid snaps pieces edge to edge, with a brush, a rectangle and an eraser, and the walls are solid."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 276. The screenshots are in French."
-PIED = "YopD · Building with the grid (3D)"
+DEPUIS = "ℹ️ For YopNext, from test build 276. The screenshots are in French."
+PIED = "YopNext · Building with the grid (3D)"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "In a 3D scene, the snap grid sticks pieces together edge to edge: walls, floors, roads. You build a house without setting each position by hand."),

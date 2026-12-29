@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : es. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Ajustar las luces en 2D y en 3D en YopD"
+"""Guide « Régler les lumières » (YopNext), langue : es. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Ajustar las luces en 2D y en 3D en YopNext"
 MENU = "Ajustar las luces"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "Hacer de noche, poner una lámpara y cambiar su fuerza en YopD, en 2D y en 3D, en el editor o con nodos, con imágenes."
+DESCRIPTION = "Hacer de noche, poner una lámpara y cambiar su fuerza en YopNext, en 2D y en 3D, en el editor o con nodos, con imágenes."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 276."
-PIED = "YopD · Ajustar las luces"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 276."
+PIED = "YopNext · Ajustar las luces"
 BLOCS = [
  ('h2', "En 2D: la noche y los objetos que iluminan", '2d'),
  ('p', "En 2D, al principio todo está iluminado. Primero haz que sea de noche y luego elige los objetos que iluminan."),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "Los nodos **{N:Cacher}** y **{N:Montrer}** también apagan y encienden la lámpara, pero el objeto desaparece junto con su luz."),
  ('h2', "Una lámpara que parpadea", 'gresille'),
  ('p', "La lámpara ilumina a veces mucho y a veces poco, al azar, como una bombilla gastada:"),
- ('img', 'lumieres/{langue}/gresille.png', "Diez veces por segundo, YopD elige al azar: fuerte o débil"),
+ ('img', 'lumieres/{langue}/gresille.png', "Diez veces por segundo, YopNext elige al azar: fuerte o débil"),
  ('ul', [
   "**{N:Répéter toutes les}**: `0.1` segundos, y `0` veces para que no pare nunca. Conecta su salida **{N:chaque}**.",
   "**{N:Une chance sur 100}**: el `70` % del tiempo, la lámpara ilumina mucho (salida **{N:oui}**). Si no, ilumina poco (salida **{N:non}**).",

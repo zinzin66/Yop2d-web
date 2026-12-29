@@ -1,11 +1,11 @@
-"""Guide « Créer un nœud avec un script » (YopD), en chinois simplifié (mêmes blocs que fr.py)."""
+"""Guide « Créer un nœud avec un script » (YopNext), en chinois simplifié (mêmes blocs que fr.py)."""
 TITRE = "用脚本创建节点"
 MENU = "用脚本创建节点"
 SOUS_TITRE = "指南 · 一步一步来，附截图"
-DESCRIPTION = "在 YopD 中，把一小段 Lua 脚本变成节点：编写脚本、检查脚本、在“+”菜单里找到它，再把它和其他节点连接起来。"
+DESCRIPTION = "在 YopNext 中，把一小段 Lua 脚本变成节点：编写脚本、检查脚本、在“+”菜单里找到它，再把它和其他节点连接起来。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 199 及以后。截图为法语界面。"
-PIED = "YopD · 用脚本创建节点"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 199 及以后。截图为法语界面。"
+PIED = "YopNext · 用脚本创建节点"
 BLOCS = [
  ('h2', "我们要做什么", 'but'),
  ('p', "我们来写一小段给主角治疗的脚本，然后像普通节点一样使用它：这个节点叫 **Soigner**（法语，意思是“治疗”），有一个参数和两个出口。写好以后，任何人都可以放置它，完全不用看脚本。"),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. 检查", 'verifier'),
- ('p', "在列表里点按这个脚本。最下面一行会告诉你 YopD 理解了什么：“节点‘Soigner’ · 1 个参数 · 2 个出口 · 节点的‘+’菜单”。如果有错误，它会说明是什么错误、在哪一行。"),
+ ('p', "在列表里点按这个脚本。最下面一行会告诉你 YopNext 理解了什么：“节点‘Soigner’ · 1 个参数 · 2 个出口 · 节点的‘+’菜单”。如果有错误，它会说明是什么错误、在哪一行。"),
  ('img', 'noeud_script_3.jpg', "脚本被识别为节点：1 个参数，2 个出口"),
  ('tip', "节点的名称来自 `-- node:` 这一行，而不是文件名。你仍然可以用{N:Renommer}给文件起一个清楚的名称。"),
 
@@ -46,7 +46,7 @@ BLOCS = [
   "在{N:Chercher :}里输入“soi”。你的节点也在{N:Jeu et scènes}这一类里。",
  ]),
  ('img', 'noeud_script_4.jpg', "搜索“soi”：有两个“Soigner”节点（法语界面）"),
- ('att', "截图里有**两个**“Soigner”！在列表里，**绿色**的是你的脚本；**蓝色**的是 YopD 自带的节点（带有“点数”和“最大值”参数），它在中文界面里叫“治疗”。请选择绿色的。为了避免混淆，给你的节点起一个 YopD 里还没有的名称。"),
+ ('att', "截图里有**两个**“Soigner”！在列表里，**绿色**的是你的脚本；**蓝色**的是 YopNext 自带的节点（带有“点数”和“最大值”参数），它在中文界面里叫“治疗”。请选择绿色的。为了避免混淆，给你的节点起一个 YopNext 里还没有的名称。"),
  ('p', "在放好的卡片上：第一个菜单选择对象（在脚本里它叫 `self`），接着是参数 **quantite**。右边有三个出口：**soigne**、**deja_plein** 和**{N:ensuite}**。"),
 
  ('img', 'noeud_script_5.jpg', "你的“Soigner”卡片：参数 quantite，以及出口 soigne、deja_plein 和{N:ensuite}"),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "更进一步", 'plus'),
  ('p', "没有节点开头说明的脚本，也可以**给出一个值**：放置绿色节点**{N:Valeur d'un script}**并选择脚本；它的值就是脚本用 `return` 返回的内容。"),
  ('code', 'vert'),
- ('p', "脚本能理解的所有指令都在指南 [YopD 中的脚本](guide:scripts)里。"),
+ ('p', "脚本能理解的所有指令都在指南 [YopNext 中的脚本](guide:scripts)里。"),
 ]

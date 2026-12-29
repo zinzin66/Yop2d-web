@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en allemand. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Variablen in YopD"
+"""Guide « Les variables » (YopNext), en allemand. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Variablen in YopNext"
 MENU = "Variablen"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "Eine Variable in YopD erstellen, um Punkte oder Leben zu zählen oder sich einen Namen zu merken: Variable des Spiels, der Szene oder eines Objekts, mit Screenshots."
+DESCRIPTION = "Eine Variable in YopNext erstellen, um Punkte oder Leben zu zählen oder sich einen Namen zu merken: Variable des Spiels, der Szene oder eines Objekts, mit Screenshots."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 254. Die Screenshots sind auf Englisch."
-PIED = "YopD · Variablen"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 254. Die Screenshots sind auf Englisch."
+PIED = "YopNext · Variablen"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
  ('p', "Eine Variable ist eine **Schachtel mit einem Namen**, die sich im Spiel einen Wert merkt: die Punkte, die Leben, den gefundenen Schlüssel, den Namen des Spielers. Knoten ändern, was darin ist."),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "Das Fenster {N:Variables}: die des Spiels, dann der Szene, dann des ausgewählten Objekts"),
  ('ul', [
   "Tippe auf eine Variable, um sie zu ändern. Änderst du ihren Namen, folgen die Knoten von selbst.",
-  "**{N:Supprimer}** musst du zweimal antippen. YopD sagt dir vorher, wie viele Knoten sie benutzen.",
+  "**{N:Supprimer}** musst du zweimal antippen. YopNext sagt dir vorher, wie viele Knoten sie benutzen.",
  ]),
 
  ('h2', "Für ein einzelnes Objekt", 'objet'),

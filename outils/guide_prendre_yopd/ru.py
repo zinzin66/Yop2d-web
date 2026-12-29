@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : ru. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Взять, держать и бросить предмет в YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : ru. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Взять, держать и бросить предмет в YopNext"
 MENU = "Взять и бросить предмет"
 SOUS_TITRE = "Руководство · со снимками экрана"
-DESCRIPTION = "Подобрать предмет, держать его в руке и бросить навесом в YopD: в 2D, в 3D и от первого лица, с картинками узлов."
+DESCRIPTION = "Подобрать предмет, держать его в руке и бросить навесом в YopNext: в 2D, в 3D и от первого лица, с картинками узлов."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Для YopD, начиная с тестовой сборки 280."
-PIED = "YopD · Взять и бросить предмет"
+DEPUIS = "ℹ️ Для YopNext, начиная с тестовой сборки 280."
+PIED = "YopNext · Взять и бросить предмет"
 BLOCS = [
  ('p', "Герой касается мяча: он его берёт. Игрок нажимает кнопку: мяч летит. В 2D и в 3D всё делается одинаково."),
  ('img', 'prendre_1.jpg', "В 2D: мяч в руке, затем бросок"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "Бросить в 2D", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "Копия мяча летит вперёд от героя и немного поднимается"),
  ('ul', [
-  "**{N:Bouton appuyé}**: YopD сам добавляет на экран кнопку **{N:Action}**. Чтобы изменить её, читай [Кнопки и интерфейс](guide:interface#hud).",
+  "**{N:Bouton appuyé}**: YopNext сам добавляет на экран кнопку **{N:Action}**. Чтобы изменить её, читай [Кнопки и интерфейс](guide:interface#hud).",
   "**{N:Tirer}**: чем больше скорость, тем дальше летит мяч.",
   "**{N:Pousser (angle, force)}**: `90` = вверх. Чем больше сила, тем выше поднимается мяч. Для прямого броска убери этот узел.",
   "**{N:Attendre}**, затем **{N:Donner un tag}**: через полсекунды мяч снова можно подобрать.",

@@ -1,11 +1,11 @@
-"""Guide « Prefab » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Membuat prefab di YopD"
+"""Guide « Prefab » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Membuat prefab di YopNext"
 MENU = "Prefab"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, prefab adalah adegan yang dijadikan satu objek: karakter dengan namanya, musuh, tombol... Buat sekali, lalu pasang di mana saja, lengkap dengan node-nya."
+DESCRIPTION = "Di YopNext, prefab adalah adegan yang dijadikan satu objek: karakter dengan namanya, musuh, tombol... Buat sekali, lalu pasang di mana saja, lengkap dengan node-nya."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · prefab"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · prefab"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "**Prefab** adalah adegan kecil yang kamu pasang di adegan lain **sebagai satu objek**. Kamu membuat musuh, tombol, atau karakter **satu kali saja**, lalu memasangnya sebanyak yang kamu mau. Gambar, teks, node, dan variabelnya ikut serta."),

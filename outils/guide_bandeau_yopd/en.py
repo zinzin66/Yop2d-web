@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : en. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Move, turn and tilt a 3D object in YopD"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : en. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Move, turn and tilt a 3D object in YopNext"
 MENU = "Move, turn, tilt (3D)"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "The small toolbar for 3D objects in YopD: move, turn, tilt, resize, put on the ground. Make a slide, a roof or a barrel lying down."
+DESCRIPTION = "The small toolbar for 3D objects in YopNext: move, turn, tilt, resize, put on the ground. Make a slide, a roof or a barrel lying down."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 280. The screenshots are in French."
-PIED = "YopD · Move, turn, tilt (3D)"
+DEPUIS = "ℹ️ For YopNext, from test build 280. The screenshots are in French."
+PIED = "YopNext · Move, turn, tilt (3D)"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "In a 3D scene, a small toolbar appears as soon as you tap an object. Use it to move, turn, tilt and resize the object: a slide, a roof, a barrel lying down."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**: closes the toolbar, and no object is chosen any more. Handy when there is no empty space left to tap.",
  ]),
  ('img', 'bandeau_3.jpg', "With {N:Taille}: three coloured cubes, and the white cube in the middle"),
- ('tip', "Is the toolbar in your way? Drag it by its handle, the 3 small lines on the left. YopD remembers its place."),
+ ('tip', "Is the toolbar in your way? Drag it by its handle, the 3 small lines on the left. YopNext remembers its place."),
 
  ('h2', "Make a slide", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "A roof: one side tilted by 35, the other by -35"),
 
  ('h2', "Tilt during the game", 'jeu'),
- ('p', "The **{N:Pencher un objet (3D)}** node tilts an object while the game is running: a drawbridge, a trapdoor, a seesaw. You need YopD test 281 or later."),
+ ('p', "The **{N:Pencher un objet (3D)}** node tilts an object while the game is running: a drawbridge, a trapdoor, a seesaw. You need YopNext test 281 or later."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: the direction. **{N:Tout droit}** puts the object upright again.",
   "**{N:Angle (°)}**: the same number as in **{N:Réglages}**. **{N:Secondes}**: how long the move takes; 0 = at once.",

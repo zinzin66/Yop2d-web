@@ -1,11 +1,11 @@
-"""Guide « Créer une musique » (YopD), en indonésien (mêmes blocs que fr.py)."""
+"""Guide « Créer une musique » (YopNext), en indonésien (mêmes blocs que fr.py)."""
 TITRE = "Membuat musik untuk game-mu"
 MENU = "Musik"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, alat Musik membuat musik untuk game-mu tanpa perlu belajar teori musik sama sekali: kamu menaruh blok siap pakai, memilih dari 34 instrumen, atau membiarkan YopD mengarang musiknya."
+DESCRIPTION = "Di YopNext, alat Musik membuat musik untuk game-mu tanpa perlu belajar teori musik sama sekali: kamu menaruh blok siap pakai, memilih dari 34 instrumen, atau membiarkan YopNext mengarang musiknya."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 243. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · alat Musik"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 243. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · alat Musik"
 BLOCS = [
  ('h2', "Yang akan kita buat", 'but'),
  ('p', "Alat **Musik** membuat musik untuk game-mu, **tanpa teori musik sama sekali**. Sebuah musik tersusun dari **blok** siap pakai (melodi, akor, garis bas, irama) yang ditaruh berdampingan, seperti batu bata. Setiap baris dimainkan oleh satu **instrumen**."),
@@ -26,14 +26,14 @@ BLOCS = [
  ]),
  ('tip', "Dengan **dua jari** di kisi, kamu bisa bergeser dan memperbesar. Satu jari yang digeser di kolom instrumen akan menggulirnya."),
 
- ('h2', "3. Biarkan YopD mengarang", 'inventer'),
+ ('h2', "3. Biarkan YopNext mengarang", 'inventer'),
  ('ol', [
   "Sentuh **{N:Inventer...}**.",
   "Pilih suasana: **{N:Joyeux}**, **{N:Calme}**, **{N:Mystère}**, **{N:Donjon}**, **{N:Pirate}**…",
   "Musiknya langsung dimainkan. Sentuh **suasana yang sama sekali lagi** untuk ide lain.",
   "Kalau kamu sudah suka, sentuh **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.jpg', "{N:Inventer une musique}: satu suasana, dan YopD memilih blok serta instrumennya"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: satu suasana, dan YopNext memilih blok serta instrumennya"),
  ('p', "Tidak ada yang hilang: **↶** mengembalikan musikmu yang sebelumnya."),
 
  ('h2', "4. Menaruh blok", 'bloc'),
@@ -66,12 +66,12 @@ BLOCS = [
   "**{N:Défiler}**: jarimu menggeser kisi, bukan menggambar. Sentuh lagi untuk kembali menggambar.",
   "**{N:Vider}** menghapus semua not di blok itu.",
  ]),
- ('att', "Blok yang ditaruh beberapa kali dalam musik akan berubah **di semua tempat** saat kamu mengubah not-notnya. YopD lalu menawarkan **{N:Seulement celui-ci}**."),
+ ('att', "Blok yang ditaruh beberapa kali dalam musik akan berubah **di semua tempat** saat kamu mengubah not-notnya. YopNext lalu menawarkan **{N:Seulement celui-ci}**."),
 
  ('h2', "7. Membuat suaranya dan mendengarnya di dalam game", 'son'),
  ('ol', [
   "Ketuk **{N:Créer le son}**: sebuah jendela terbuka, berisi nama, durasi, dan ukuran musik.",
-  "Ubah **nama** jika mau, lalu ketuk **{N:Valider}**. Lalu YopD menulis berkasnya: beberapa detik saja.",
+  "Ubah **nama** jika mau, lalu ketuk **{N:Valider}**. Lalu YopNext menulis berkasnya: beberapa detik saja.",
   "Sentuh **{N:Musique de cette scène}**: adegan yang sedang terbuka akan memainkan musik ini.",
  ]),
  ('img', 'musique_10.jpg', "Jendela {N:Créer le son}: nama, lalu {N:Valider} atau {N:Annuler}"),
