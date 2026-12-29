@@ -7,6 +7,13 @@ Le code du moteur est dans le dépôt **PRIVÉ** `zinzin66/yop2d-moteur` (branch
 (Releases, fichier `Yop2D.apk`) : le bouton « Télécharger » du site et la recherche de mises à jour
 du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026).
 
+## YOPNEXT A SON PROPRE SITE (29/12/2026, décision de l'utilisateur : plus de « yop2d », « yopd » ni de pseudo dans l'adresse)
+Site : `https://yopnext.github.io/`, dépôt public `yopnext/yopnext.github.io` (organisation GitHub `yopnext`, créée par l'utilisateur). Pages, aides, projets et modules en ligne,
+textes, générateurs et TÉLÉCHARGEMENTS (Releases) de YopNext : TOUT EST LÀ-BAS, lire son CLAUDE.md. Lu par l'application à partir de la version 289 (Windows 37).
+ICI, `yopd/` est GELÉ : ses pages envoient vers le nouveau site ; `projets.json`, `modules.json`, zips et vignettes restent pour les anciennes applications (ne rien y ajouter, ne pas supprimer).
+`outils/yopnext.py` = ce que le site de Yop2D dit de YopNext. TOUTES LES NOTES CI-DESSOUS sur `yopd/`, `outils/*_yopd*`, les aides et les Releases de YopD / YopNext sont de l'HISTOIRE :
+les mêmes règles valent dans le nouveau dépôt, avec les noms sans « _yopd » (`generer_yopd.py` -> `generer_site.py`, `yopd/projets.json` -> `enligne/projets.json`).
+
 ## YOPD S'APPELLE YOPNEXT (28/12/2026, décision de l'utilisateur ; essai 288, validé le 29/12)
 Tout nouveau texte écrit « YopNext » (13 langues). Les notes ci-dessous disent encore YopD : c'est la même appli. Ne pas confondre avec « Yop2D Next » (ancienne version de test).
 GARDÉ : les adresses `/yopd/` (l'appli les lit), les noms de fichiers et de scripts en minuscules. Une demande écrite AVANT le changement de nom et fusionnée après :
