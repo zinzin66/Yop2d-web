@@ -153,7 +153,7 @@ def noeuds():
         lignes += ["", f"### {cat['categorie']}", ""]
         for n in cat["noeuds"]:
             marque = f" [newer than {n['nouveau']}]" if n.get("nouveau") else ""
-            marque += " [Next version only: Yop2D Next, an earlier test version replaced by YopNext; NOT in the Google Play version]" if n.get("next") else ""
+            marque += " [Next version only: Yop2D Next, an earlier test version replaced by YopNext, the successor to Yop2D; NOT in the Google Play version]" if n.get("next") else ""
             ligne = f"- **{n['nom']}**{marque}"
             if n.get("schema"):
                 ligne += f" ({sans_html(n['schema'])})"
@@ -301,7 +301,7 @@ def main():
     sortie = TEXTE.replace("{site}", SITE).replace("{NOMS_FREQUENTS}", noms_frequents() + "\n\n" + noms_interface())
     sortie += "\n## Guides\n\n" + "\n".join(guides()) + "\n"
     sortie += ("\n## How-to recipes (Yop2D Next)\n\nShort recipes for common tasks, with the exact object names, Inspector settings and nodes "
-               "of Yop2D Next, an earlier test version of Yop2D that will not be released (it is replaced by YopNext, see the end of this file). "
+               "of Yop2D Next, an earlier test version of Yop2D that will not be released (it is replaced by YopNext, the successor to Yop2D, see the end of this file). "
                "Many steps are the same in the Google Play Yop2D, but they were not checked there: a button or a node can have another name or be missing, "
                "so compare with the node reference before giving a recipe. They do not describe YopNext. Searchable list for humans: " + SITE + "guides/en/comment-faire.html\n" + recettes() + "\n")
     sortie += ("\n## Questions and answers (Yop2D Next)\n\nWhere each button and menu is, look-alike nodes compared, the most common "
@@ -312,8 +312,8 @@ def main():
                "from this table and never translate a node name yourself. English name first, then the exact name in "
                "fr, es, de, it, pt, ru, zh, ja.\n" + "\n".join(noms_langues()) + "\n")
     sortie += "\n## Node reference (English names)\n" + "\n".join(noeuds()) + "\n"
-    sortie += ("\n## YopNext (the new engine by the same developer, in testing)\n"
-               "Everything above is about Yop2D. YopNext is a separate app: its full documentation is https://yopnext.github.io/llms-full.txt\n")
+    sortie += ("\n## YopNext, the successor to Yop2D (in testing)\n"
+               "Everything above is about Yop2D. YopNext, its official successor by the same developer, is a separate app: its full documentation is https://yopnext.github.io/llms-full.txt\n")
     with open(os.path.join(RACINE, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write(sortie)
     print(f"llms-full.txt : {len(sortie) // 1024} Ko")

@@ -208,16 +208,16 @@ NOTICE = {
 
 # Nœuds qui n'existent que dans Yop2D Next, pas encore public (liste "next_seulement" de nouveautes.json, à vider à la sortie).
 NOTICE_NEXT = {
-    "fr": "Seulement dans Yop2D Next, une ancienne version de test remplacée par YopNext : ce nœud n'existe pas dans Yop2D.",
-    "en": "Only in Yop2D Next, an earlier test version replaced by YopNext: this node does not exist in Yop2D.",
-    "es": "Solo en Yop2D Next, una antigua versión de prueba reemplazada por YopNext: este nodo no existe en Yop2D.",
-    "de": "Nur in Yop2D Next, einer früheren Testversion, die durch YopNext ersetzt wurde: Diesen Knoten gibt es in Yop2D nicht.",
-    "it": "Solo in Yop2D Next, una vecchia versione di prova sostituita da YopNext: questo nodo non esiste in Yop2D.",
-    "pt": "Só no Yop2D Next, uma antiga versão de teste substituída pelo YopNext: este nó não existe no Yop2D.",
-    "ru": "Только в Yop2D Next, прежней тестовой версии, которую заменил YopNext: в Yop2D этого узла нет.",
-    "zh": "仅在 Yop2D Next 中提供，这是已被 YopNext 取代的旧测试版：Yop2D 中没有这个节点。",
-    "ja": "Yop2D Next（YopNext に置き換えられた以前のテスト版）のみ：このノードは Yop2D にはありません。",
-    "ar": "فقط في Yop2D Next، وهو إصدار تجريبي سابق حلّ محلّه YopNext: هذه العقدة غير موجودة في Yop2D.",
+    "fr": "Seulement dans Yop2D Next, une ancienne version de test remplacée par YopNext, le successeur de Yop2D : ce nœud n'existe pas dans Yop2D.",
+    "en": "Only in Yop2D Next, an earlier test version replaced by YopNext, the successor to Yop2D: this node does not exist in Yop2D.",
+    "es": "Solo en Yop2D Next, una antigua versión de prueba reemplazada por YopNext, el sucesor de Yop2D: este nodo no existe en Yop2D.",
+    "de": "Nur in Yop2D Next, einer früheren Testversion, die durch YopNext, den Nachfolger von Yop2D, ersetzt wurde: Diesen Knoten gibt es in Yop2D nicht.",
+    "it": "Solo in Yop2D Next, una vecchia versione di prova sostituita da YopNext, il successore di Yop2D: questo nodo non esiste in Yop2D.",
+    "pt": "Só no Yop2D Next, uma antiga versão de teste substituída pelo YopNext, o sucessor do Yop2D: este nó não existe no Yop2D.",
+    "ru": "Только в Yop2D Next, прежней тестовой версии, которую заменил YopNext, преемник Yop2D: в Yop2D этого узла нет.",
+    "zh": "仅在 Yop2D Next 中提供，这是已被 YopNext（Yop2D 的继任者）取代的旧测试版：Yop2D 中没有这个节点。",
+    "ja": "Yop2D Next（Yop2D の後継である YopNext に置き換えられた以前のテスト版）のみ：このノードは Yop2D にはありません。",
+    "ar": "فقط في Yop2D Next، وهو إصدار تجريبي سابق حلّ محلّه YopNext، خليفة Yop2D: هذه العقدة غير موجودة في Yop2D.",
 }
 
 
