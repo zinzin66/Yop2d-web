@@ -312,11 +312,8 @@ def main():
                "from this table and never translate a node name yourself. English name first, then the exact name in "
                "fr, es, de, it, pt, ru, zh, ja.\n" + "\n".join(noms_langues()) + "\n")
     sortie += "\n## Node reference (English names)\n" + "\n".join(noeuds()) + "\n"
-    # YopNext (23/12/2026 : YopNext remplace Yop2D Next et, petit à petit, Yop2D) : ses aides en entier, à la fin (outils/llms_yopd.py)
-    import sys
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from llms_yopd import section_longue
-    sortie += section_longue() + "\n"
+    sortie += ("\n## YopNext (the new engine by the same developer, in testing)\n"
+               "Everything above is about Yop2D. YopNext is a separate app: its full documentation is https://yopnext.github.io/llms-full.txt\n")
     with open(os.path.join(RACINE, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write(sortie)
     print(f"llms-full.txt : {len(sortie) // 1024} Ko")

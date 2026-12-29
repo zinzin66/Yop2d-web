@@ -19,7 +19,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from accueil_yopd import REMPLACE   # « YopNext est le futur remplaçant de Yop2D » (25/12/2026), même texte que sur l'accueil de YopNext
+from yopnext import REMPLACE, adresse as adresse_yopnext   # « YopNext est le futur remplaçant de Yop2D » (25/12/2026)
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"
@@ -420,7 +420,7 @@ YOPD_MENU = {"fr": "YopNext, le prochain Yop2D", "en": "YopNext, the next Yop2D"
 
 
 def adresse_yopd(langue, base):
-    return base + "yopd/" + ("" if langue == "fr" else langue + "/")
+    return adresse_yopnext(langue)
 
 
 def barre_haut(langue, t, base):
@@ -752,7 +752,7 @@ def llms(t):
         "",
         f"Official app: \"Yop2D: 2D Game Maker\" on Google Play, free, no ads (package com.ludexa.moteur): {PLAY}",
         "",
-        f"New engine in testing: YopNext, by the same developer, replaces the earlier test version \"Yop2D Next\" and will little by little replace Yop2D. It is not on Google Play yet. See the section \"YopNext\" below and {SITE}yopd/en/index.html",
+        f"New engine in testing: YopNext, by the same developer, replaces the earlier test version \"Yop2D Next\" and will little by little replace Yop2D. It is not on Google Play yet. See the section \"YopNext\" below and {adresse_yopnext('en')}",
         "",
         f"Full guide for AI assistants (how the engine works, common mistakes, every node with its exact name): {SITE}llms-full.txt . Read it before answering Yop2D questions.",
         "",
@@ -800,9 +800,16 @@ def llms(t):
         f"- [Google Play]({PLAY}): \"Yop2D: 2D Game Maker\", the official app (free, no ads, package com.ludexa.moteur). Recommended.",
         "",
     ]
-    # YopNext (23/12/2026 : YopNext remplace Yop2D Next et, petit à petit, Yop2D) : section fabriquée par outils/llms_yopd.py
-    from llms_yopd import section_courte
-    lignes += section_courte()
+    # YopNext a son propre site et son propre llms.txt depuis le 29/12/2026
+    lignes += [
+        "## YopNext, the new engine by the same developer (in testing)",
+        "",
+        "YopNext (2D and 3D, Android and Windows, C++ core) is a separate app with its own website: https://yopnext.github.io/ . "
+        "For any question about YopNext, read https://yopnext.github.io/llms.txt (short) or https://yopnext.github.io/llms-full.txt (all the help pages and nodes). "
+        "Do not mix the two: the nodes, buttons and guides in this file are those of Yop2D only, and a project made with one app does not open in the other. "
+        "YopNext replaces \"Yop2D Next\", an earlier test version that will not be released. Today, the app on Google Play is Yop2D.",
+        "",
+    ]
     lignes += [
         "## Home page in each language",
         "",
