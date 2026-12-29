@@ -640,7 +640,7 @@ fetch("https://api.github.com/repos/zinzin66/yop2d/releases?per_page=100").then(
 
 {note_installation}
 <div class="lang-badge">🌍 {e(t["langues_interface"])}</div>
-<p class="yopd-suite">🔄 <strong>{e(REMPLACE[langue][0])}</strong> {e(REMPLACE[langue][1])} <a href="{adresse_yopd(langue, base)}">{e(YOPD_MENU[langue])}</a></p>
+<p class="yopd-suite">🔄 <strong>{e(REMPLACE[langue][0])}</strong> {e(REMPLACE[langue][1])} <a href="{adresse_yopd(langue, base)}">yopnext.github.io</a></p>
 </header>
 <main>
 {bloc_types(langue, t, base)}
