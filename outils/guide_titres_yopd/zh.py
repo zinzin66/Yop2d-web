@@ -1,11 +1,11 @@
-"""Guide « Faire un beau titre » (YopD), en chinois simplifié (mêmes blocs que fr.py)."""
+"""Guide « Faire un beau titre » (YopNext), en chinois simplifié (mêmes blocs que fr.py)."""
 TITRE = "给你的游戏做一个漂亮的标题"
 MENU = "标题"
 SOUS_TITRE = "指南 · 附截图"
-DESCRIPTION = "在 YopD 中，标题工具能把文字变成游戏标志：12 种模板、成套的颜色、立体感、字里的图片和动画，一个节点都不用。"
+DESCRIPTION = "在 YopNext 中，标题工具能把文字变成游戏标志：12 种模板、成套的颜色、立体感、字里的图片和动画，一个节点都不用。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 252 及以后。截图为法语界面。"
-PIED = "YopD · 标题工具"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 252 及以后。截图为法语界面。"
+PIED = "YopNext · 标题工具"
 BLOCS = [
  ('h2', "我们要做什么", 'but'),
  ('p', "**{N:Titres}**工具能把几个字变成**真正的游戏标题**：金色、冰块或火焰的字，带有立体感、阴影，甚至还有动画。一切都是点一点就能完成，**不需要任何画图软件**。"),

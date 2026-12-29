@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Images de l'aide « Créer un bruitage » (YopD), prises par le robot de YopD dans les 13 langues (mot « bruitage », essai 284). YopD doit être compilé pour
+"""Images de l'aide « Créer un bruitage » (YopNext), prises par le robot de YopNext dans les 13 langues (mot « bruitage », essai 284). YopNext doit être compilé pour
 ordinateur (outils_essai/controle/compiler.sh du dépôt yopd).
     YOPD=<clone> YOPD_BIN=<fabrication>/bin SORTIE=<dossier> python3 photos.py [langue…]   -> yopd/guides/img/bruitages/<langue>/1..3.png
 La photo du menu « Outils » vient de outils/photos_menus_yopd.py, celle des nœuds de outils/guide_bases_yopd/recettes.py (jouer_son)."""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Image des nœuds de l'aide « Caméra d'une scène 3D » (YopD), prise par le robot de YopD (mêmes variables YOPD, YOPD_BIN et SORTIE que
+"""Image des nœuds de l'aide « Caméra d'une scène 3D » (YopNext), prise par le robot de YopNext (mêmes variables YOPD, YOPD_BIN et SORTIE que
 outils/guide_bases_yopd/recettes.py) :  python3 photos.py [langue…]  -> yopd/guides/img/camera3d/<langue>/respiration.png"""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor

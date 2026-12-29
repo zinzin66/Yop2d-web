@@ -1,11 +1,11 @@
-"""Guide « Créer un nœud avec un script » (YopD), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Créer un nœud avec un script » (YopNext), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Betikle düğüm oluşturmak"
 MENU = "Betikle düğüm oluşturmak"
 SOUS_TITRE = "Kılavuz · adım adım, ekran görüntüleriyle"
-DESCRIPTION = "YopD'de küçük bir Lua betiğini düğüme dönüştürün: betiği yazın, denetleyin, “+” menüsünde bulun ve öteki düğümlere bağlayın."
+DESCRIPTION = "YopNext'te küçük bir Lua betiğini düğüme dönüştürün: betiği yazın, denetleyin, “+” menüsünde bulun ve öteki düğümlere bağlayın."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 199 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · betikle düğüm oluşturmak"
+DEPUIS = "ℹ️ YopNext için, 199 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · betikle düğüm oluşturmak"
 BLOCS = [
  ('h2', "Ne yapacağız?", 'but'),
  ('p', "Kahramanı iyileştiren küçük bir betik yazacağız, sonra onu herhangi bir düğüm gibi kullanacağız: bir kutusu ve iki çıkışı olan **Soigner** (iyileştir) düğümü. Bir kez yazıldıktan sonra herkes onu betiği hiç görmeden yerleştirebilir."),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. Denetleyin", 'verifier'),
- ('p', "Listede betiğe dokunun. Alttaki satır YopD'nin ne anladığını söyler: “Soigner” düğümü, 1 kutu, 2 çıkış, düğümlerin “+” menüsü. Bir hata varsa, hatanın ne olduğunu ve hangi satırda bulunduğunu belirtir."),
+ ('p', "Listede betiğe dokunun. Alttaki satır YopNext'in ne anladığını söyler: “Soigner” düğümü, 1 kutu, 2 çıkış, düğümlerin “+” menüsü. Bir hata varsa, hatanın ne olduğunu ve hangi satırda bulunduğunu belirtir."),
  ('img', 'noeud_script_3.jpg', "Betik bir düğüm olarak tanındı: 1 kutu, 2 çıkış"),
  ('tip', "Düğümün adı dosya adından değil, `-- node:` satırından gelir. Yine de {N:Renommer} ile dosyaya anlaşılır bir ad verebilirsiniz."),
 
@@ -46,7 +46,7 @@ BLOCS = [
   "{N:Chercher :} alanına “soi” yazın. Düğümünüz {N:Jeu et scènes} grubunda da bulunur.",
  ]),
  ('img', 'noeud_script_4.jpg', "“soi” araması: iki “Soigner” düğümü"),
- ('att', "Fransızca ekranda **iki** “Soigner” düğümü var! Listedeki **yeşil** olan sizin betiğinizdir. **Mavi** olan ise YopD'nin hazır düğümüdür (Puan ve En fazla kutuları vardır; Türkçe düzenleyicide adı “İyileştir”dir). Yeşil olanı seçin. Karışıklığı önlemek için düğümlerinize YopD'de bulunmayan adlar verin."),
+ ('att', "Fransızca ekranda **iki** “Soigner” düğümü var! Listedeki **yeşil** olan sizin betiğinizdir. **Mavi** olan ise YopNext'in hazır düğümüdür (Puan ve En fazla kutuları vardır; Türkçe düzenleyicide adı “İyileştir”dir). Yeşil olanı seçin. Karışıklığı önlemek için düğümlerinize YopNext'te bulunmayan adlar verin."),
  ('p', "Yerleştirilen kartta ilk menü nesneyi seçer (betikteki adı `self`), ardından **quantite** kutusu gelir. Sağda üç çıkış vardır: **soigne**, **deja_plein** ve **{N:ensuite}**."),
 
  ('img', 'noeud_script_5.jpg', "“Soigner” kartınız: quantite kutusu ile soigne, deja_plein ve {N:ensuite} çıkışları"),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "Daha fazlası", 'plus'),
  ('p', "Bir betik, düğüm başlığı olmadan da **değer verebilir**: yeşil **{N:Valeur d'un script}** düğümünü yerleştirin ve betiği seçin; değeri, betiğin `return` ile döndürdüğü şeydir."),
  ('code', 'vert'),
- ('p', "Bir betiğin anladığı bütün komutlar [YopD'de betikler](guide:scripts) kılavuzundadır."),
+ ('p', "Bir betiğin anladığı bütün komutlar [YopNext'te betikler](guide:scripts) kılavuzundadır."),
 ]

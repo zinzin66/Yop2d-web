@@ -13,7 +13,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generer_guides import FICHE_NEXT   # bandeau « écrit pour Yop2D Next, remplacée par YopD » (25/12/2026)
+from generer_guides import FICHE_NEXT   # bandeau « écrit pour Yop2D Next, remplacée par YopNext » (25/12/2026)
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://zinzin66.github.io/Yop2d-web/"

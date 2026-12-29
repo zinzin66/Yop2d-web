@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "在 YopD 中设置 2D 和 3D 灯光"
+"""Guide « Régler les lumières » (YopNext), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "在 YopNext 中设置 2D 和 3D 灯光"
 MENU = "设置灯光"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 里制作夜晚、放置灯并改变亮度：2D 和 3D，在编辑器里或用节点，配有图片。"
+DESCRIPTION = "在 YopNext 里制作夜晚、放置灯并改变亮度：2D 和 3D，在编辑器里或用节点，配有图片。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 276 起。"
-PIED = "YopD · 设置灯光"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 276 起。"
+PIED = "YopNext · 设置灯光"
 BLOCS = [
  ('h2', "2D：夜晚和会发光的物体", '2d'),
  ('p', "在 2D 中，一开始到处都是亮的。先制作夜晚，再选择会照明的物体。"),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "**{N:Cacher}** 和 **{N:Montrer}** 节点也能关灯和开灯，但物体会和光一起消失。"),
  ('h2', "一盏闪烁的灯", 'gresille'),
  ('p', "灯随机地时强时弱，就像一个快坏的灯泡："),
- ('img', 'lumieres/{langue}/gresille.png', "YopD 每秒随机选择十次：强或弱"),
+ ('img', 'lumieres/{langue}/gresille.png', "YopNext 每秒随机选择十次：强或弱"),
  ('ul', [
   "**{N:Répéter toutes les}**：`0.1` 秒，次数填 `0` 就永不停止。连接它的 **{N:chaque}** 出口。",
   "**{N:Une chance sur 100}**：`70`% 的时候灯很亮（**{N:oui}** 出口），否则很暗（**{N:non}** 出口）。",

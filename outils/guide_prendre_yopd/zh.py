@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "在 YopD 中拿起、握住和投掷物体"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "在 YopNext 中拿起、握住和投掷物体"
 MENU = "拿起和投掷物体"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 中捡起物体、拿在手里并抛出去：2D、3D 和第一人称视角，附节点图片。"
+DESCRIPTION = "在 YopNext 中捡起物体、拿在手里并抛出去：2D、3D 和第一人称视角，附节点图片。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 280 起。"
-PIED = "YopD · 拿起和投掷物体"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 280 起。"
+PIED = "YopNext · 拿起和投掷物体"
 BLOCS = [
  ('p', "主角碰到球：他把球拿起来。玩家点按钮：球飞出去。2D 和 3D 的方法一样。"),
  ('img', 'prendre_1.jpg', "2D：球在手里，然后被扔出去"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "在 2D 中投掷", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "球的一个副本从主角前面飞出，并稍微上升"),
  ('ul', [
-  "**{N:Bouton appuyé}**：YopD 会自动在屏幕上加上**{N:Action}**按钮。想修改它，请看[按钮和界面](guide:interface#hud)。",
+  "**{N:Bouton appuyé}**：YopNext 会自动在屏幕上加上**{N:Action}**按钮。想修改它，请看[按钮和界面](guide:interface#hud)。",
   "**{N:Tirer}**：速度越大，球飞得越远。",
   "**{N:Pousser (angle, force)}**：`90` = 向上。力越大，球升得越高。想直线投掷，就去掉这个节点。",
   "**{N:Attendre}**，然后**{N:Donner un tag}**：半秒后，球又可以捡起来了。",

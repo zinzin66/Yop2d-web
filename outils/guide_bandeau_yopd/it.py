@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : it. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Spostare, ruotare e inclinare un oggetto 3D in YopD"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : it. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Spostare, ruotare e inclinare un oggetto 3D in YopNext"
 MENU = "Spostare, ruotare, inclinare (3D)"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "La piccola barra degli oggetti 3D di YopD: spostare, ruotare, inclinare, ingrandire, mettere a terra. Per fare uno scivolo, un tetto o un barile sdraiato."
+DESCRIPTION = "La piccola barra degli oggetti 3D di YopNext: spostare, ruotare, inclinare, ingrandire, mettere a terra. Per fare uno scivolo, un tetto o un barile sdraiato."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 280. Le schermate sono in francese."
-PIED = "YopD · Spostare, ruotare, inclinare (3D)"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 280. Le schermate sono in francese."
+PIED = "YopNext · Spostare, ruotare, inclinare (3D)"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "In una scena 3D, una piccola barra appare appena tocchi un oggetto. Serve a spostarlo, ruotarlo, inclinarlo e cambiarne la dimensione: uno scivolo, un tetto, un barile sdraiato."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**: chiude la barra e nessun oggetto è più scelto. Comodo quando non c'è più uno spazio vuoto da toccare.",
  ]),
  ('img', 'bandeau_3.jpg', "Con {N:Taille}: tre cubi colorati e il cubo bianco al centro"),
- ('tip', "La barra ti dà fastidio? Trascinala per la maniglia, le 3 lineette a sinistra. YopD ricorda la sua posizione."),
+ ('tip', "La barra ti dà fastidio? Trascinala per la maniglia, le 3 lineette a sinistra. YopNext ricorda la sua posizione."),
 
  ('h2', "Fare uno scivolo", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "Un tetto: un lato inclinato di 35, l'altro di -35"),
 
  ('h2', "Inclinare durante il gioco", 'jeu'),
- ('p', "Il nodo **{N:Pencher un objet (3D)}** inclina un oggetto mentre il gioco è in corso: un ponte levatoio, una botola, un'altalena. Serve YopD dalla prova 281 in poi."),
+ ('p', "Il nodo **{N:Pencher un objet (3D)}** inclina un oggetto mentre il gioco è in corso: un ponte levatoio, una botola, un'altalena. Serve YopNext dalla prova 281 in poi."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: il verso. **{N:Tout droit}** rimette l'oggetto dritto.",
   "**{N:Angle (°)}**: lo stesso numero che c'è in **{N:Réglages}**. **{N:Secondes}**: la durata del movimento; 0 = di colpo.",

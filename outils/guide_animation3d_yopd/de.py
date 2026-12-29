@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : de. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Ein 3D-Modell in YopD animieren"
+"""Guide « Animer un modèle 3D » (YopNext), langue : de. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Ein 3D-Modell in YopNext animieren"
 MENU = "3D-Animation"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "Eine Truhe öffnen, einen Roboter winken lassen, die Arme einer Figur bewegen: Das Werkzeug 3D-Animation von YopD animiert ein 3D-Modell mit dem Finger, ohne weitere Programme."
+DESCRIPTION = "Eine Truhe öffnen, einen Roboter winken lassen, die Arme einer Figur bewegen: Das Werkzeug 3D-Animation von YopNext animiert ein 3D-Modell mit dem Finger, ohne weitere Programme."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 267. Die Screenshots sind auf Französisch."
-PIED = "YopD · 3D-Animation"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 267. Die Screenshots sind auf Französisch."
+PIED = "YopNext · 3D-Animation"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
- ('p', "Ein 3D-Modell kommt oft ohne Bewegung. Mit dem Werkzeug **{N:Animation 3D}** bringst du es direkt in YopD in Bewegung. Es gibt 3 Wege:"),
+ ('p', "Ein 3D-Modell kommt oft ohne Bewegung. Mit dem Werkzeug **{N:Animation 3D}** bringst du es direkt in YopNext in Bewegung. Es gibt 3 Wege:"),
  ('ul', [
   "**{N:Pièces}**: ein Teil des Modells bewegen, zum Beispiel den Deckel einer Truhe, eine Tür oder ein Rad.",
   "**{N:Squelette}**: Arme, Beine oder Kopf einer Figur beugen, die schon Knochen hat.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**Links**: die Liste der Teile oder Knochen. Du kannst das Teil auch am Modell antippen. Eine gelbe Kugel zeigt das gewählte Teil.",
   "**In der Mitte**: Ziehe mit dem Finger, um das Modell zu drehen.",
   "**Rechts**: die Regler des Teils. Die Seite **{N:Tourner}** neigt oder dreht es, die Seite **{N:Déplacer, taille}** verschiebt es oder macht es größer oder kleiner.",
-  "**Unten**: die Schlüsselbilder. Ein Schlüsselbild ist eine Pose zu einem bestimmten Zeitpunkt. YopD berechnet die Bewegung zwischen zwei Posen von selbst.",
+  "**Unten**: die Schlüsselbilder. Ein Schlüsselbild ist eine Pose zu einem bestimmten Zeitpunkt. YopNext berechnet die Bewegung zwischen zwei Posen von selbst.",
  ]),
 
  ('h2', "Beispiel: eine Truhe, die sich öffnet", 'coffre'),

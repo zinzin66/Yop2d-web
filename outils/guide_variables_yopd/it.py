@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en italien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Le variabili in YopD"
+"""Guide « Les variables » (YopNext), en italien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Le variabili in YopNext"
 MENU = "Variabili"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "Creare una variabile in YopD per contare un punteggio, delle vite o ricordare un nome: variabile del gioco, della scena o di un oggetto, con schermate."
+DESCRIPTION = "Creare una variabile in YopNext per contare un punteggio, delle vite o ricordare un nome: variabile del gioco, della scena o di un oggetto, con schermate."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 254. Le schermate sono in inglese."
-PIED = "YopD · Variabili"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 254. Le schermate sono in inglese."
+PIED = "YopNext · Variabili"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "Una variabile è una **scatola con un nome**, che ricorda un valore durante il gioco: il punteggio, le vite, la chiave trovata, il nome del giocatore. I nodi cambiano quello che c'è dentro."),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "La finestra {N:Variables}: quelle del gioco, poi della scena, poi dell'oggetto scelto"),
  ('ul', [
   "Tocca una variabile per modificarla. Se cambi il suo nome, i nodi la seguono da soli.",
-  "**{N:Supprimer}** chiede di toccare due volte. YopD ti dice prima quanti nodi la usano.",
+  "**{N:Supprimer}** chiede di toccare due volte. YopNext ti dice prima quanti nodi la usano.",
  ]),
 
  ('h2', "Per un solo oggetto", 'objet'),

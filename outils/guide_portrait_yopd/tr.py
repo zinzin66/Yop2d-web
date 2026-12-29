@@ -1,14 +1,14 @@
-"""Guide « Portrait animé » (YopD), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Portrait animé » (YopNext), turc (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Canlı portre: göz kırpan ve konuşan bir resim"
 MENU = "Canlı portre"
 SOUS_TITRE = "Kılavuz · video ve ekran görüntüleriyle"
-DESCRIPTION = "YopD'de, önden görünen bir karakterin tek bir resmi canlı bir portreye dönüşür: göz kırpar, nefes alır, başını eğer ve konuşur. Başı, gözleri ve ağzı parmağınızla çevrelersiniz."
+DESCRIPTION = "YopNext'te, önden görünen bir karakterin tek bir resmi canlı bir portreye dönüşür: göz kırpar, nefes alır, başını eğer ve konuşur. Başı, gözleri ve ağzı parmağınızla çevrelersiniz."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 210 numaralı deneme sürümünden itibaren. Video ve ekran görüntüleri 211 numaralı deneme sürümünden alınmıştır ve Fransızcadır."
-PIED = "YopD · canlı portre"
+DEPUIS = "ℹ️ YopNext için, 210 numaralı deneme sürümünden itibaren. Video ve ekran görüntüleri 211 numaralı deneme sürümünden alınmıştır ve Fransızcadır."
+PIED = "YopNext · canlı portre"
 BLOCS = [
  ('h2', "Ne yapacağız?", 'but'),
- ('p', "YopD, bir karakterin **tek bir resminden** canlı bir portre yapar: **göz kırpar**, **nefes alır**, **başını eğer** ve **konuşur** (ağzı açılıp kapanır). Siz YopD'ye yalnızca başın, gözlerin, ağzın ve boynun nerede olduğunu gösterirsiniz."),
+ ('p', "YopNext, bir karakterin **tek bir resminden** canlı bir portre yapar: **göz kırpar**, **nefes alır**, **başını eğer** ve **konuşur** (ağzı açılıp kapanır). Siz YopNext'e yalnızca başın, gözlerin, ağzın ve boynun nerede olduğunu gösterirsiniz."),
  ('video', 'k1eGkgPxdeE', "Video: baştan sona bir canlı portre yapmak"),
  ('tip', "Karakterin **önden göründüğü**, gözlerinin iyice açık olduğu bir resim seçin. Arka plan saydamsa sonuç daha temiz olur."),
 
@@ -47,7 +47,7 @@ BLOCS = [
  ]),
  ('tip', "**Yakınlaştırmak** için, hangi araç seçili olursa olsun, resmin üzerinde iki parmağınızı açın. Yakınlaştırırken hiçbir şey çizilmez."),
  ('img', 'portrait_4.jpg', "Sol gözün noktalardan oluşan çevresi: beyaz nokta seçili, {N:Enlever} hazır"),
- ('p', "Baş çevrelenince YopD gözleri ve ağzı ilk seferinde **kendiliğinden** yerleştirir (**{N:Trouver pour moi}** düğmesi de aynı işi yapar). Her sekmeye bakın ve yanlış yerde olanı düzeltin. Doğrudan bir göze ya da ağza geçmek için resimde ona dokunun."),
+ ('p', "Baş çevrelenince YopNext gözleri ve ağzı ilk seferinde **kendiliğinden** yerleştirir (**{N:Trouver pour moi}** düğmesi de aynı işi yapar). Her sekmeye bakın ve yanlış yerde olanı düzeltin. Doğrudan bir göze ya da ağza geçmek için resimde ona dokunun."),
  ('att', "Başı saçlarıyla birlikte, **geniş** çevreleyin: çizginin dışında kalan bir tutam saç, baş eğilirken yerinde durur."),
  ('img', 'portrait_5.jpg', "Bütün parçalar tamam: her sekmede ✓ işareti var"),
  ('p', "Son sekme **{N:Cou}**: çenenin altında sarı bir nokta durur. Baş bu noktanın çevresinde eğilir. Gerekirse noktayı sürükleyin."),

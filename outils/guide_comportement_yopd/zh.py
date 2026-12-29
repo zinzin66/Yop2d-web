@@ -1,11 +1,11 @@
-"""Guide « Comportement » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD 中对象的行为"
+"""Guide « Comportement » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext 中对象的行为"
 MENU = "行为"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 中，行为让对象不用任何节点就能行走、跳跃、下落或巡逻。8 种移动方式和全部设置，附截图。"
+DESCRIPTION = "在 YopNext 中，行为让对象不用任何节点就能行走、跳跃、下落或巡逻。8 种移动方式和全部设置，附截图。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为英语界面。"
-PIED = "YopD · 行为"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为英语界面。"
+PIED = "YopNext · 行为"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "**行为**决定对象在游戏中怎样移动：挡路、下落、跑跳、巡逻……从列表里选一个，调几个数字，**不用任何节点**就能动起来。"),

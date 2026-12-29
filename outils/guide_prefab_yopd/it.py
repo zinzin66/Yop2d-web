@@ -1,11 +1,11 @@
-"""Guide « Prefab » (YopD), en italien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Creare un prefab in YopD"
+"""Guide « Prefab » (YopNext), en italien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Creare un prefab in YopNext"
 MENU = "Prefab"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "In YopD, un prefab è una scena trasformata in un solo oggetto: un personaggio con il suo nome, un nemico, un pulsante... Si crea una volta e si mette ovunque, con i suoi nodi."
+DESCRIPTION = "In YopNext, un prefab è una scena trasformata in un solo oggetto: un personaggio con il suo nome, un nemico, un pulsante... Si crea una volta e si mette ovunque, con i suoi nodi."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 254. Le schermate sono in francese."
-PIED = "YopD · i prefab"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 254. Le schermate sono in francese."
+PIED = "YopNext · i prefab"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "Un **prefab** è una piccola scena che metti dentro un'altra **come un solo oggetto**. Crei il tuo nemico, il tuo pulsante o il tuo personaggio **una volta sola**, poi lo metti quante volte vuoi. Immagini, testi, nodi e variabili vengono con lui."),

@@ -1,17 +1,17 @@
-"""Guide "Create an animation" for YopD, in Indonesian (same blocks as en.py). Translated by Claude, not proofread."""
+"""Guide "Create an animation" for YopNext, in Indonesian (same blocks as en.py). Translated by Claude, not proofread."""
 TITRE = "Membuat animasi"
 MENU = "Animasi"
 SOUS_TITRE = "Panduan · gambar berurutan ala kartun, lembar gambar, objek yang bergerak"
-DESCRIPTION = "Dengan alat Animasi di YopD, kamu membuat karakter berjalan dari beberapa gambar atau dari sebuah lembar gambar, dan kamu menggerakkan objek apa pun di adegan dengan menyeretnya memakai jari. Tanpa menulis apa pun, dengan pratinjau di adegan yang sebenarnya."
+DESCRIPTION = "Dengan alat Animasi di YopNext, kamu membuat karakter berjalan dari beberapa gambar atau dari sebuah lembar gambar, dan kamu menggerakkan objek apa pun di adegan dengan menyeretnya memakai jari. Tanpa menulis apa pun, dengan pratinjau di adegan yang sebenarnya."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 248. Alat Animasi bekerja di adegan 2D. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · membuat animasi"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 248. Alat Animasi bekerja di adegan 2D. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · membuat animasi"
 BLOCS = [
  ('h2', "Dua jenis animasi", 'deux'),
- ('p', "Untuk menghidupkan sebuah game, kamu butuh dua hal yang berbeda. YopD menaruh keduanya di **satu alat saja**:"),
+ ('p', "Untuk menghidupkan sebuah game, kamu butuh dua hal yang berbeda. YopNext menaruh keduanya di **satu alat saja**:"),
  ('ul', [
   "**{N:Avec plusieurs images}**: seperti film kartun. Gambar-gambar yang hampir sama muncul bergantian dengan sangat cepat, sehingga karakternya tampak berjalan. Ia berjalan **di tempat**.",
-  "**{N:Faire bouger un objet}**: objek maju, berputar, membesar, atau menghilang. Kamu menunjukkan di mana ia harus berada pada saat-saat tertentu, dan YopD mengerjakan sisa perjalanannya.",
+  "**{N:Faire bouger un objet}**: objek maju, berputar, membesar, atau menghilang. Kamu menunjukkan di mana ia harus berada pada saat-saat tertentu, dan YopNext mengerjakan sisa perjalanannya.",
  ]),
  ('p', "Kamu juga bisa **menggabungkan keduanya**: seekor penguin yang melangkahkan kakinya sambil menyeberangi layar (lihat langkah 5)."),
 
@@ -44,21 +44,21 @@ BLOCS = [
  ]),
 
  ('h2', "3. Memotong lembar gambar", 'planche'),
- ('p', "Di Internet, semua gambar sebuah karakter sering disimpan **dalam satu gambar besar**: itulah lembar gambar. YopD memotongnya untukmu."),
+ ('p', "Di Internet, semua gambar sebuah karakter sering disimpan **dalam satu gambar besar**: itulah lembar gambar. YopNext memotongnya untukmu."),
  ('ol', [
   "Di layar langkah 2, sentuh **{N:Découper une planche...}**, lalu pilih gambarnya.",
-  "YopD mencari sendiri jumlah **{N:Colonnes}** dan **{N:Lignes}**. Kalau kotak-kotaknya tidak pas, perbaiki dengan **–** dan **+**. **{N:Trouver pour moi}** mencarinya sekali lagi.",
+  "YopNext mencari sendiri jumlah **{N:Colonnes}** dan **{N:Lignes}**. Kalau kotak-kotaknya tidak pas, perbaiki dengan **–** dan **+**. **{N:Trouver pour moi}** mencarinya sekali lagi.",
   "Awalnya, hanya baris pertama yang disimpan, karena sering kali ada satu animasi per baris. Sentuh baris lain, atau **{N:Toutes}** untuk menyimpan seluruh lembar.",
   "Sentuh sebuah kotak untuk menyimpannya atau membuangnya. Kotak yang kosong sudah dibuang.",
   "Lihat pratinjaunya, lalu sentuh **{N:Créer l'animation}**.",
  ]),
  ('img', 'animation_3.jpg', "Lembar dengan 6 kolom dan 2 baris, terpotong otomatis. Baris pertama disimpan"),
- ('att', "Lembar gambar harus punya latar **transparan**. Kalau latarnya putih atau berwarna, YopD tetap menemukan kotak-kotaknya, tetapi latar itu akan tetap terlihat di sekitar karakter."),
+ ('att', "Lembar gambar harus punya latar **transparan**. Kalau latarnya putih atau berwarna, YopNext tetap menemukan kotak-kotaknya, tetapi latar itu akan tetap terlihat di sekitar karakter."),
 
  ('h2', "4. Menggerakkan objek", 'bouger'),
  ('p', "Di adegan, sentuh objek yang ingin kamu gerakkan, lalu **{N:Outils}**, **{N:Animation...}**, dan kartu **{N:Faire bouger un objet}**. Kamu juga bisa memilihnya nanti, di daftar: di kanan, **{N:Objets de la scène}** menampilkan semua yang sudah kamu taruh (gambar, teks, tombol, partikel…) dan **{N:Images du projet}** menampilkan gambar-gambarmu."),
  ('img', 'animation_4.jpg', "Daftar untuk memilih apa yang bergerak: setiap objek di adegan punya fotonya"),
- ('p', "Semuanya bertumpu pada **kunci**. Kunci adalah foto objek pada satu saat: di mana ia berada, ukurannya, kemiringannya. Di antara dua kunci, YopD menggerakkan objek dengan sendirinya."),
+ ('p', "Semuanya bertumpu pada **kunci**. Kunci adalah foto objek pada satu saat: di mana ia berada, ukurannya, kemiringannya. Di antara dua kunci, YopNext menggerakkan objek dengan sendirinya."),
  ('ol', [
   "Di bawah ada garis waktu. Kunci pertama, di detik 0, adalah awalnya. **Garis merah** menunjukkan saat di mana kamu berada.",
   "Seret garis merah ke saat yang kamu inginkan, misalnya 1 detik.",
@@ -89,7 +89,7 @@ BLOCS = [
   "Tambahkan blok lain sesudahnya: walk, jump, walk…",
  ]),
  ('p', "Sentuh sebuah blok untuk mengatur **{N:Vitesse}** dan **{N:Durée}**, atau untuk memakai **{N:Changer l'animation...}**. Di antara dua blok, karakter kembali ke animasi biasanya."),
- ('tip', "Proyek **Uji coba animasi**, di halaman awal YopD, tab **{N:Exemples}**, menunjukkan semua ini: seekor penguin berjalan, melompat, berbalik, lalu kembali. Buka gerakannya, “promenade”, dengan **{N:Modifier une animation...}** untuk melihat cara membuatnya."),
+ ('tip', "Proyek **Uji coba animasi**, di halaman awal YopNext, tab **{N:Exemples}**, menunjukkan semua ini: seekor penguin berjalan, melompat, berbalik, lalu kembali. Buka gerakannya, “promenade”, dengan **{N:Modifier une animation...}** untuk melihat cara membuatnya."),
 
  ('h2', "6. Menjalankan animasi dengan node", 'noeuds'),
  ('p', "Gerakan yang ditaruh di adegan dimulai dengan sendirinya di awal game. Untuk memulainya **pada saat tertentu**, pakailah node:"),
@@ -113,7 +113,7 @@ BLOCS = [
  ('ul', [
   "**Sedikit kunci lebih bagus.** Dua atau tiga kunci sering memberi gerakan yang lebih halus daripada sepuluh.",
   "**Untuk pengulangan yang tidak tersentak**, kunci terakhir harus mirip dengan kunci pertama.",
-  "**Semua gambarmu harus berukuran sama**, kalau tidak karakternya bergetar. Lembar yang dipotong oleh YopD tidak pernah punya masalah ini.",
+  "**Semua gambarmu harus berukuran sama**, kalau tidak karakternya bergetar. Lembar yang dipotong oleh YopNext tidak pernah punya masalah ini.",
   "**Untuk musuh yang mondar-mandir**, kamu tidak butuh kunci: cara bergerak **{N:Patrouille}** sudah cukup.",
  ]),
 ]

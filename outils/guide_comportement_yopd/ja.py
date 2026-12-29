@@ -1,11 +1,11 @@
-"""Guide « Comportement » (YopD), en japonais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD のオブジェクトの動き方"
+"""Guide « Comportement » (YopNext), en japonais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext のオブジェクトの動き方"
 MENU = "動き方"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD では、オブジェクトの動き方を選ぶだけで、ノードなしで歩く、跳ぶ、落ちる、見回るができます。8 種類の動き方とすべての設定を、画像付きで説明します。"
+DESCRIPTION = "YopNext では、オブジェクトの動き方を選ぶだけで、ノードなしで歩く、跳ぶ、落ちる、見回るができます。8 種類の動き方とすべての設定を、画像付きで説明します。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。"
-PIED = "YopD · 動き方"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットは英語です。"
+PIED = "YopNext · 動き方"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "**動き方**は、ゲーム中にオブジェクトがどう動くかを決めます。道をふさぐ、落ちる、走って跳ぶ、見回る……。リストから選んで数字をいくつか決めれば、**ノードなしで**動きます。"),

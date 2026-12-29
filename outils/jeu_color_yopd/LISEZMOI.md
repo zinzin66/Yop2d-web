@@ -1,4 +1,4 @@
-# Comment est fabriqué « Color » (projet en ligne de YopD)
+# Comment est fabriqué « Color » (projet en ligne de YopNext)
 
 À copier dans `outils_essai/color/` du dépôt yopd, puis, dans ce dossier (créer d'abord `images/` et `sons/`) :
 

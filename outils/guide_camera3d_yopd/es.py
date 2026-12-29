@@ -1,11 +1,11 @@
-"""Guide « Caméra d'une scène 3D » (YopD), langue : es. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Ajustar la cámara de una escena 3D en YopD"
+"""Guide « Caméra d'une scène 3D » (YopNext), langue : es. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Ajustar la cámara de una escena 3D en YopNext"
 MENU = "Cámara de una escena 3D"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "Elegir la vista de un juego 3D en YopD: detrás del héroe, por sus ojos, desde arriba o como en el editor, sin ningún nodo."
+DESCRIPTION = "Elegir la vista de un juego 3D en YopNext: detrás del héroe, por sus ojos, desde arriba o como en el editor, sin ningún nodo."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 254. Las capturas están en francés."
-PIED = "YopD · Cámara de una escena 3D"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 254. Las capturas están en francés."
+PIED = "YopNext · Cámara de una escena 3D"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
  ('p', "Tú eliges cómo ve el jugador tu juego 3D: detrás del héroe, por sus ojos, desde arriba... **No hace falta ningún nodo**."),

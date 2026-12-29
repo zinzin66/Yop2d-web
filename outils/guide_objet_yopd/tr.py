@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en turc. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de bir nesnenin ayarları"
+"""Guide « Les réglages d'un objet » (YopNext), en turc. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te bir nesnenin ayarları"
 MENU = "Nesne ayarları"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'nin “Ayarlar” penceresi, 2D ve 3D'de: bir nesnenin yerini, boyutunu, resmini, rengini, opaklığını ve malzemesini değiştir, ona motor sesi ver."
+DESCRIPTION = "YopNext'in “Ayarlar” penceresi, 2D ve 3D'de: bir nesnenin yerini, boyutunu, resmini, rengini, opaklığını ve malzemesini değiştir, ona motor sesi ver."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
-PIED = "YopD · Nesne ayarları"
+DEPUIS = "ℹ️ YopNext için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
+PIED = "YopNext · Nesne ayarları"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "Sahnendeki her nesnenin kendi ayarları vardır: adı, yeri, boyutu, görünümü, hareket biçimi. Hepsi sağdaki **{N:Réglages}** penceresindedir."),

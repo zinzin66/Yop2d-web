@@ -1,23 +1,23 @@
-"""Guide « YopD sur PC » (YopD), langue : pt. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "YopD no PC (Windows): instalar e exportar em .exe"
-MENU = "YopD no PC"
+"""Guide « YopNext sur PC » (YopNext), langue : pt. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "YopNext no PC (Windows): instalar e exportar em .exe"
+MENU = "YopNext no PC"
 SOUS_TITRE = "Guia · versão Windows"
-DESCRIPTION = "O YopD também existe para PCs com Windows 10 e 11: instale a versão PC, passe um projeto do tablet para o PC e exporte seu jogo em .exe."
-DEPUIS = "ℹ️ Para o YopD no Windows, a partir da versão de teste 11 para Windows."
-PIED = "YopD · YopD no PC"
+DESCRIPTION = "O YopNext também existe para PCs com Windows 10 e 11: instale a versão PC, passe um projeto do tablet para o PC e exporte seu jogo em .exe."
+DEPUIS = "ℹ️ Para o YopNext no Windows, a partir da versão de teste 11 para Windows."
+PIED = "YopNext · YopNext no PC"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
- ('p', "É o mesmo YopD do Android, com mouse e tela grande. Você pode começar um jogo no tablet e continuar no PC. A versão PC também cria jogos para Windows, em um único arquivo **.exe**."),
+ ('p', "É o mesmo YopNext do Android, com mouse e tela grande. Você pode começar um jogo no tablet e continuar no PC. A versão PC também cria jogos para Windows, em um único arquivo **.exe**."),
  ('tip', "A versão PC melhora a cada versão de teste. Lembre-se de guardar uma cópia dos seus projetos."),
 
- ('h2', "Instalar o YopD", 'installer'),
+ ('h2', "Instalar o YopNext", 'installer'),
  ('ol', [
   "Confira seu PC: é preciso ter Windows 10 ou 11, de 64 bits.",
-  "Baixe a versão Windows (um arquivo zip) na [página do YopD](accueil:essai).",
-  "Clique com o botão direito no zip e escolha “Extrair tudo”. Não abra o YopD de dentro do zip.",
-  "Abra a pasta `YopD` e dê dois cliques em `YopD.exe`.",
+  "Baixe a versão Windows (um arquivo zip) na [página do YopNext](accueil:essai).",
+  "Clique com o botão direito no zip e escolha “Extrair tudo”. Não abra o YopNext de dentro do zip.",
+  "Abra a pasta `YopNext` e dê dois cliques em `YopNext.exe`.",
  ]),
- ('tip', "Deixe `YopD.pak` ao lado de `YopD.exe`: o YopD precisa dele para abrir."),
+ ('tip', "Deixe `YopNext.pak` ao lado de `YopNext.exe`: o YopNext precisa dele para abrir."),
 
  ('h2', "O mouse e o teclado", 'souris'),
  ('ul', [
@@ -42,16 +42,16 @@ BLOCS = [
  ('h2', "Publicar o jogo pelo PC", 'publier'),
  ('p', "Abra **{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}**. No PC, você pode criar um jogo para Windows (.exe) ou um jogo web:"),
  ('ul', [
-  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: um jogo para PCs com Windows. O YopD no Android não tem este botão.",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: um jogo para PCs com Windows. O YopNext no Android não tem este botão.",
   "✅ **{N:Exporter le jeu web (un fichier HTML)}**: uma página que se abre em um navegador.",
   "❌ **{N:Exporter le jeu en APK (Android)}**: ainda não é possível no PC. Passe seu projeto para um aparelho Android e exporte o APK por lá.",
  ]),
 
  ('h2', "O jogo em .exe", 'exe'),
  ('ul', [
-  "**Um único arquivo**, de cerca de 30-40 MB. Entregue-o como está: o jogador não precisa do YopD.",
+  "**Um único arquivo**, de cerca de 30-40 MB. Entregue-o como está: o jogador não precisa do YopNext.",
   "**Tela cheia**: o jogo começa em tela cheia. F11 troca de modo. Esc sai da tela cheia e depois fecha o jogo.",
-  "**O ícone**: adicione ao projeto uma imagem chamada `icon`. Senão, o jogo usa o ícone do YopD.",
+  "**O ícone**: adicione ao projeto uma imagem chamada `icon`. Senão, o jogo usa o ícone do YopNext.",
   "**O aviso do Windows**: o jogador pode ver “O Windows protegeu o computador”, porque o arquivo não é assinado. Avise-o.",
   "**Uma nova versão**: mantenha o mesmo nome do jogo, e o jogador encontra de novo suas partidas salvas.",
  ]),
@@ -60,14 +60,14 @@ BLOCS = [
  ('ul', [
   "**Criar um APK**: é preciso um aparelho Android.",
   "**Reproduzir vídeos**: por enquanto eles só funcionam no Android e no jogo web.",
-  "**Escrever um script dentro do YopD**: ele se abre no Bloco de Notas do Windows.",
+  "**Escrever um script dentro do YopNext**: ele se abre no Bloco de Notas do Windows.",
  ]),
 
  ('h2', "Se não funcionar", 'souci'),
  ('ul', [
   "**“O Windows protegeu o computador”**: a versão de teste não é assinada. Se o arquivo vem mesmo do nosso site ou do nosso Discord, escolha “Mais informações” e depois “Executar assim mesmo”.",
-  "**O YopD não abre**: confira se o zip foi extraído e se `YopD.pak` está ao lado de `YopD.exe`.",
-  "**Está lento ou há um defeito**: envie o arquivo `DIAGNOSTIC.txt`, que fica ao lado de `YopD.exe`, no [Discord](https://discord.gg/nHqCcqHZNQ). Ele não contém nada pessoal.",
+  "**O YopNext não abre**: confira se o zip foi extraído e se `YopNext.pak` está ao lado de `YopNext.exe`.",
+  "**Está lento ou há um defeito**: envie o arquivo `DIAGNOSTIC.txt`, que fica ao lado de `YopNext.exe`, no [Discord](https://discord.gg/nHqCcqHZNQ). Ele não contém nada pessoal.",
  ]),
 
  ('h2', "Para ir mais longe", 'plus'),

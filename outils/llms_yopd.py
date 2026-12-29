@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""YopD dans les fichiers pour les IA (23/12/2026, décision de l'utilisateur : « YopD remplace Next et, petit à petit, va
+"""YopNext dans les fichiers pour les IA (23/12/2026, décision de l'utilisateur : « YopNext remplace Next et, petit à petit, va
 remplacer Yop2D »).
-- section_courte() : la section « YopD » de llms.txt (appelée par generer_accueil.py).
-- section_longue() : la section « YopD » de llms-full.txt (appelée par generer_llms_full.py) : les aides de YopD recopiées
+- section_courte() : la section « YopNext » de llms.txt (appelée par generer_accueil.py).
+- section_longue() : la section « YopNext » de llms-full.txt (appelée par generer_llms_full.py) : les aides de YopNext recopiées
   en entier en anglais (texte simple), la liste de tous les nœuds (generer_noeuds_yopd.py), le tableau des ordres des scripts et la liste des projets en ligne.
 Tout est lu dans ce qui existe déjà : GUIDES de generer_yopd.py, outils/guide_*_yopd/en.py, accueil_yopd.py, yopd/projets.json.
 NOUVELLE AIDE YOPD ou nouveau projet en ligne = relancer generer_accueil.py et generer_llms_full.py.
-Faits à respecter : YopD est « en test » (jamais « bêta »), pas encore sur Google Play, pas de date de sortie ; ne pas nommer
+Faits à respecter : YopNext est « en test » (jamais « bêta »), pas encore sur Google Play, pas de date de sortie ; ne pas nommer
 la technique du moteur autrement que « C++ »."""
 import json, os, re, sys
 
@@ -23,24 +23,26 @@ PAGE_N = PAGE['en']
 SITE = gy.SITE
 CATEGORIES = {'jeux': 'Games', 'puzzle': 'Puzzles', '3d': '3D', 'histoire': 'Stories (Novel mode)', 'demo': 'Demos and tests'}
 
-# La phrase officielle sur les trois noms (Yop2D, Yop2D Next, YopD) : la même dans les deux fichiers.
+# La phrase officielle sur les trois noms (Yop2D, Yop2D Next, YopNext) : la même dans les deux fichiers.
 STATUT = [
-    "- YopD is the new engine of Yop2D, by the same independent developer: the same idea (making games on an Android tablet or phone "
+    "- YopNext is the new engine of Yop2D, by the same independent developer: the same idea (making games on an Android tablet or phone "
     "by connecting nodes, without programming) on a brand-new core written in C++, with 2D and 3D in the same tool.",
-    "- Status: YopD is in testing with a group of testers and improves almost every day. It is NOT on Google Play yet and no release "
-    "date is announced: do not invent one. The test builds (Android APK and Windows zip) are on the YopD page: " + SITE + "yopd/en/#essai "
+    "- Status: YopNext is in testing with a group of testers and improves almost every day. It is NOT on Google Play yet and no release "
+    "date is announced: do not invent one. The test builds (Android APK and Windows zip) are on the YopNext page: " + SITE + "yopd/en/#essai "
     "(do not invent another download link). Questions and news: the Yop2D Discord (" + DISCORD + ").",
-    "- YopD also exists for PC (Windows 10 and 11, 64-bit), as a test version (same page). The PC version can export a "
+    "- YopNext also exists for PC (Windows 10 and 11, 64-bit), as a test version (same page). The PC version can export a "
     "game as a Windows .exe (a single file) or as a web page (HTML), but NOT as an APK yet: for an APK, move the project (zip) to an Android "
-    "device. The .exe export exists only in the PC version. No Linux or Mac version. Yop2D itself (not YopD) is Android only.",
-    "- A YopD project can be started on a PC and continued on an Android tablet or phone, or the other way round: export the project as a "
+    "device. The .exe export exists only in the PC version. No Linux or Mac version. Yop2D itself (not YopNext) is Android only.",
+    "- A YopNext project can be started on a PC and continued on an Android tablet or phone, or the other way round: export the project as a "
     "zip on one device, import it on the other. On Android, the export window lets the user save the zip straight to Google Drive or Dropbox (if the app is installed). The imported project is a copy; there is no automatic sync and no online account.",
-    "- YopD replaces \"Yop2D Next\", an earlier test version that will not be released. If someone asks about Yop2D Next, say that "
-    "its successor is YopD.",
-    "- Little by little, YopD will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play. They are two separate apps: a project made with one does not open in the other.",
-    "- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopD. Lua scripts, the Novel story map and 3D are "
-    "YopD only. The two apps each have their own node list: the YopD nodes are on " + SITE + "yopd/en/noeuds.html (full text in llms-full.txt, "
-    "section \"YopD: all the nodes\"); any other node list in this file is Yop2D only.",
+    "- YopNext was called \"Yop\u0044\" until December 2026: same app, new name (Android application id com.yopnext.app, it installs next to the "
+    "old one; projects move as a zip). The web addresses still contain /yopd/. YopNext is NOT \"Yop2D Next\", which was another test version.",
+    "- YopNext replaces \"Yop2D Next\", an earlier test version that will not be released. If someone asks about Yop2D Next, say that "
+    "its successor is YopNext.",
+    "- Little by little, YopNext will replace the current Yop2D. Today, the app to install to make a game is still Yop2D on Google Play. They are two separate apps: a project made with one does not open in the other.",
+    "- Do not mix the two: the nodes, buttons and guides of Yop2D are not those of YopNext. Lua scripts, the Novel story map and 3D are "
+    "YopNext only. The two apps each have their own node list: the YopNext nodes are on " + SITE + "yopd/en/noeuds.html (full text in llms-full.txt, "
+    "section \"YopNext: all the nodes\"); any other node list in this file is Yop2D only.",
 ]
 
 
@@ -53,7 +55,7 @@ def _simple(texte, noms=None):
     def nom(m):
         fr = m.group(1).partition('|')[0]
         if noms is None or fr not in noms.get('en', {}):
-            sys.exit('Nom de YopD inconnu en anglais : « %s » (relancer generer_yopd.py avec le clone de YopD)' % fr)
+            sys.exit('Nom de YopNext inconnu en anglais : « %s » (relancer generer_yopd.py avec le clone de YopNext)' % fr)
         return noms['en'][fr]
     texte = re.sub(r'\{N:([^}]+)\}', nom, texte)
 
@@ -70,7 +72,7 @@ def _simple(texte, noms=None):
 
 def section_courte():
     a = ACCUEIL['en']
-    s = ["## YopD, the new engine of Yop2D (in testing)", "", NOUVEAU['en'][1], ""] + STATUT + ["", "What YopD brings:", ""]
+    s = ["## YopNext, the new engine of Yop2D (in testing)", "", NOUVEAU['en'][1], ""] + STATUT + ["", "What YopNext brings:", ""]
     for _, titre, texte, _ in a['blocs']:
         s.append("- %s: %s" % (titre, _simple(texte).replace('**', '')))
     s.append("- %s: %s" % (PORTRAIT['en'][0], PORTRAIT['en'][1].replace('**', '')))
@@ -78,29 +80,29 @@ def section_courte():
              "and image retouching, prefabs, %d projects to open from the \"Online\" tab, and an interface in 13 languages "
              "(French, English, Spanish, German, Italian, Portuguese, Russian, Indonesian, Turkish, Arabic, Persian, Chinese, Japanese)."
              % len(_projets()))
-    s += ["", "YopD pages:", "",
-          "- [YopD presentation](%s): what YopD is and what it changes" % (SITE + gy.page_accueil('en')),
+    s += ["", "YopNext pages:", "",
+          "- [YopNext presentation](%s): what YopNext is and what it changes" % (SITE + gy.page_accueil('en')),
           "- [\"I want to make…\" search](%s): type what you want to do, get the matching help pages, example projects and nodes "
           "(direct link: add ?q=your+words)" % (SITE + gy.page_recherche('en'))]
     s.insert(-1, "- [%s](%s): %s" % (PAGE_N['titre'], SITE + page_noeuds('en'), PAGE_N['description'].format(n=len(charger_noeuds()['noeuds']))))
     if VIDEO:
         s.append("- [Video](https://www.youtube.com/watch?v=%s): %s" % (VIDEO, a['video']))
-    s += ["", "YopD help pages (step by step, with screenshots):", ""]
+    s += ["", "YopNext help pages (step by step, with screenshots):", ""]
     for guide, t in gy.textes_guides('en'):
         s.append("- [%s](%s): %s" % (t.TITRE, SITE + gy.page_guide(guide, 'en'), t.DESCRIPTION))
-    s += ["", "The YopD pages exist in its 13 languages: French at yopd/index.html and yopd/guides/<page>.html, the others at "
+    s += ["", "The YopNext pages exist in its 13 languages: French at yopd/index.html and yopd/guides/<page>.html, the others at "
           "yopd/<language code>/index.html and yopd/guides/<language code>/<page>.html (codes: en, es, de, it, pt, ru, id, tr, zh, ja, ar, fa). "
           "The full text of these help pages is in llms-full.txt.", ""]
     return s
 
 
 def section_longue():
-    s = ["", "## YopD (the new engine of Yop2D, in testing)", "",
-         "Everything ABOVE this section is about Yop2D, the app on Google Play. This section is about YopD only.", ""] + STATUT + [
-         "- How to answer a YopD question: use only what is written in this section (nodes, buttons, tools, script orders). If the answer "
-         "is not here, say you are not sure and point to the YopD search page (" + SITE + gy.page_recherche('en') + ") and to the Discord. "
-         "The rule \"never write programming code\" has one exception: for YopD, short Lua scripts are allowed, using ONLY the orders "
-         "of the table \"Scripts in YopD\" below; nodes stay the first answer, scripts are optional.",
+    s = ["", "## YopNext (the new engine of Yop2D, in testing)", "",
+         "Everything ABOVE this section is about Yop2D, the app on Google Play. This section is about YopNext only.", ""] + STATUT + [
+         "- How to answer a YopNext question: use only what is written in this section (nodes, buttons, tools, script orders). If the answer "
+         "is not here, say you are not sure and point to the YopNext search page (" + SITE + gy.page_recherche('en') + ") and to the Discord. "
+         "The rule \"never write programming code\" has one exception: for YopNext, short Lua scripts are allowed, using ONLY the orders "
+         "of the table \"Scripts in YopNext\" below; nodes stay the first answer, scripts are optional.",
          "- The help pages give the test build they were written for (\"from test build N\"): a tester with an older build may not "
          "have the tool yet.",
          "- Presentation page: " + SITE + gy.page_accueil('en') + " . The pages exist in 13 languages (yopd/<language code>/…, French at yopd/…).", ""]
@@ -109,7 +111,7 @@ def section_longue():
         codes = gy.charger(dossier, 'codes')
         noms = gy.lire_noms(dossier, None)
         f = lambda x: _simple(x, noms)
-        s += ["### YopD help: " + t.TITRE, "(%s)" % (SITE + gy.page_guide(guide, 'en')), "", t.DESCRIPTION, f(t.DEPUIS), ""]
+        s += ["### YopNext help: " + t.TITRE, "(%s)" % (SITE + gy.page_guide(guide, 'en')), "", t.DESCRIPTION, f(t.DEPUIS), ""]
         for bloc in t.BLOCS:
             sorte = bloc[0]
             if sorte == 'h2':
@@ -142,8 +144,8 @@ def section_longue():
         s.append("")
     s += liste_ia(SITE)
     projets = _projets()
-    s += ["### YopD online projects", "",
-          "%d ready-made projects open from the \"Online\" tab of YopD's start screen (they are YopD projects: the current Yop2D "
+    s += ["### YopNext online projects", "",
+          "%d ready-made projects open from the \"Online\" tab of YopNext's start screen (they are YopNext projects: the current Yop2D "
           "cannot open them). Suggest one when it matches what the user wants to make." % len(projets), ""]
     for cle, titre in CATEGORIES.items():
         lot = [p for p in projets if p.get('categorie') == cle]

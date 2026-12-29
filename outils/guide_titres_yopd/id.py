@@ -1,11 +1,11 @@
-"""Guide « Faire un beau titre » (YopD), en indonésien (mêmes blocs que fr.py)."""
+"""Guide « Faire un beau titre » (YopNext), en indonésien (mêmes blocs que fr.py)."""
 TITRE = "Membuat judul yang indah untuk game-mu"
 MENU = "Judul"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, alat Judul mengubah teks menjadi logo game: 12 contoh siap pakai, palet warna, efek timbul, gambar di dalam huruf, dan animasi, tanpa satu node pun."
+DESCRIPTION = "Di YopNext, alat Judul mengubah teks menjadi logo game: 12 contoh siap pakai, palet warna, efek timbul, gambar di dalam huruf, dan animasi, tanpa satu node pun."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 252. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · alat Judul"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 252. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · alat Judul"
 BLOCS = [
  ('h2', "Yang akan kita buat", 'but'),
  ('p', "Alat **{N:Titres}** mengubah beberapa kata menjadi **judul game sungguhan**: huruf dari emas, es, atau api, dengan efek timbul, bayangan, dan bahkan animasi. Semuanya cukup dengan sentuhan, **tanpa aplikasi menggambar**."),

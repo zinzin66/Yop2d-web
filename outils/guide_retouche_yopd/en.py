@@ -1,14 +1,14 @@
-"""Guide "Retouching an image" (YopD), in English. Formatting: see outils/generer_yopd.py."""
-TITRE = "Retouching an image in YopD"
+"""Guide "Retouching an image" (YopNext), in English. Formatting: see outils/generer_yopd.py."""
+TITRE = "Retouching an image in YopNext"
 MENU = "Retouch"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "In YopD, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten. You can also draw pixel art in it, frame by frame."
+DESCRIPTION = "In YopNext, the Retouch tool fixes small flaws in an image without leaving the engine: erase a stray line, make a background transparent, repaint a detail, crop, flip, brighten. You can also draw pixel art in it, frame by frame."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 279. The screenshots are in French."
-PIED = "YopD · the Retouch tool"
+DEPUIS = "ℹ️ For YopNext, from test build 279. The screenshots are in French."
+PIED = "YopNext · the Retouch tool"
 BLOCS = [
  ('h2', "What it is for", 'but'),
- ('p', "An imported image often has a **small flaw**: a stray line, a white background hiding the scenery, empty space around the character, colours that are too dark. The **{N:Retouche}** tool fixes it **inside YopD**, with your finger, without any drawing software."),
+ ('p', "An imported image often has a **small flaw**: a stray line, a white background hiding the scenery, empty space around the character, colours that are too dark. The **{N:Retouche}** tool fixes it **inside YopNext**, with your finger, without any drawing software."),
  ('img', 'retouche_1.jpg', "The {N:Retouche} tool: the image on the left, the bar of 8 tools lying on it, the settings on the right"),
  ('tip', "The grey checkerboard behind the image is not part of the image: it shows what is **transparent**. In the game, the scenery will show through there."),
 

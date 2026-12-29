@@ -1,11 +1,11 @@
-"""Guide « Comportement » (YopD), en anglais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "An object's behaviour in YopD"
+"""Guide « Comportement » (YopNext), en anglais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "An object's behaviour in YopNext"
 MENU = "Behaviour"
 SOUS_TITRE = "Guide · with screenshots"
-DESCRIPTION = "In YopD, an object's behaviour makes it walk, jump, fall or patrol without a single node. The 8 ways of moving and all their settings, with screenshots."
+DESCRIPTION = "In YopNext, an object's behaviour makes it walk, jump, fall or patrol without a single node. The 8 ways of moving and all their settings, with screenshots."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 254. The screenshots are in English."
-PIED = "YopD · Behaviour"
+DEPUIS = "ℹ️ For YopNext, from test build 254. The screenshots are in English."
+PIED = "YopNext · Behaviour"
 BLOCS = [
  ('h2', "What it is for", 'but'),
  ('p', "The **behaviour** says how an object moves during the game: it blocks, it falls, it runs and jumps, it goes on patrol... You pick from a list, set a few numbers, and it works **without a single node**."),

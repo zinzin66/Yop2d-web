@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en allemand (mêmes blocs que fr.py)."""
-TITRE = "Ein Bild in YopD retuschieren"
+"""Guide « Retoucher une image » (YopNext), en allemand (mêmes blocs que fr.py)."""
+TITRE = "Ein Bild in YopNext retuschieren"
 MENU = "Retusche"
 SOUS_TITRE = "Anleitung · mit Bildschirmfotos"
-DESCRIPTION = "In YopD behebt das Werkzeug Retusche kleine Fehler in einem Bild, ohne die Engine zu verlassen: einen überflüssigen Strich wegradieren, einen Hintergrund durchsichtig machen, ein Detail übermalen, zuschneiden, spiegeln, aufhellen. Du kannst darin auch Pixel-Art zeichnen, Bild für Bild."
+DESCRIPTION = "In YopNext behebt das Werkzeug Retusche kleine Fehler in einem Bild, ohne die Engine zu verlassen: einen überflüssigen Strich wegradieren, einen Hintergrund durchsichtig machen, ein Detail übermalen, zuschneiden, spiegeln, aufhellen. Du kannst darin auch Pixel-Art zeichnen, Bild für Bild."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 279. Die Bildschirmfotos sind auf Französisch."
-PIED = "YopD · das Werkzeug Retusche"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 279. Die Bildschirmfotos sind auf Französisch."
+PIED = "YopNext · das Werkzeug Retusche"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
- ('p', "Ein importiertes Bild hat oft einen **kleinen Fehler**: einen überflüssigen Strich, einen weißen Hintergrund, der die Kulisse verdeckt, leeren Rand um die Figur, zu dunkle Farben. Das Werkzeug **{N:Retouche}** behebt ihn **direkt in YopD**, mit dem Finger, ganz ohne Zeichenprogramm."),
+ ('p', "Ein importiertes Bild hat oft einen **kleinen Fehler**: einen überflüssigen Strich, einen weißen Hintergrund, der die Kulisse verdeckt, leeren Rand um die Figur, zu dunkle Farben. Das Werkzeug **{N:Retouche}** behebt ihn **direkt in YopNext**, mit dem Finger, ganz ohne Zeichenprogramm."),
  ('img', 'retouche_1.jpg', "Das Werkzeug {N:Retouche}: links das Bild, darauf die Leiste mit den 8 Werkzeugen, rechts die Einstellungen"),
  ('tip', "Das graue Schachbrettmuster hinter dem Bild gehört nicht zum Bild: Es zeigt, was **durchsichtig** ist. Im Spiel sieht man an dieser Stelle die Kulisse."),
 

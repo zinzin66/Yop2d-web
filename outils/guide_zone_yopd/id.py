@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue id. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue id. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Mengatur area kontak sebuah objek"
 MENU = "Area kontak"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, alat Area kontak menentukan bagian gambar yang benar-benar menyentuh gambar lain: persegi, lingkaran, garis tepi otomatis, atau titik manual. Tidak ada lagi sentuhan di ruang kosong sekitar gambar."
+DESCRIPTION = "Di YopNext, alat Area kontak menentukan bagian gambar yang benar-benar menyentuh gambar lain: persegi, lingkaran, garis tepi otomatis, atau titik manual. Tidak ada lagi sentuhan di ruang kosong sekitar gambar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 286."
-PIED = "YopD · Area kontak"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 286."
+PIED = "YopNext · Area kontak"
 BLOCS = [
 
  ('h2', "Untuk apa", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**: tarik lingkaran putih. **{N:Serrer sur le dessin}** langsung memberi ukuran yang pas.",
   "**{N:Rond}**: pilihan terbaik untuk bola atau karakter bulat.",
-  "**{N:Automatique}**: YopD mengikuti garis tepi lukisan, tanpa bagian transparan. **{N:Simple}**, **{N:Moyen}**, atau **{N:Précis}** mengatur kehalusannya.",
+  "**{N:Automatique}**: YopNext mengikuti garis tepi lukisan, tanpa bagian transparan. **{N:Simple}**, **{N:Moyen}**, atau **{N:Précis}** mengatur kehalusannya.",
   "**{N:À la main}**: kamu sendiri yang menaruh titiknya.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} mengikuti lukisan berbentuk L: bagian kosongnya tidak dihitung lagi"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "Area disimpan bersama gambarnya: semua objek yang menampilkannya ikut memakainya, itulah **{N:Cette image partout}**. Jika alat dibuka dari sebuah objek, kamu bisa memilih **{N:Cet objet seulement}**: yang lain tidak berubah."),
 
  ('h2', "5. Mencoba tanpa menjalankan game", 'essayer'),
- ('p', "Sentuh **{N:Essayer}**, lalu geser bola oranye ke lukisanmu: YopD memberi tahu apakah bersentuhan. **{N:Faire tomber des balles}** menunjukkan bagaimana bola menggelinding di atasnya."),
+ ('p', "Sentuh **{N:Essayer}**, lalu geser bola oranye ke lukisanmu: YopNext memberi tahu apakah bersentuhan. **{N:Faire tomber des balles}** menunjukkan bagaimana bola menggelinding di atasnya."),
  ('img', 'zone_4.jpg', "Bola oranye ada di area: bersentuhan"),
 
  ('h2', "Perlu diketahui", 'savoir'),
  ('ul', [
   "**Karakter platform**: lebih baik lingkaran atau persegi. Dengan garis tepi yang teliti, karakter bisa tersangkut di sudut kecil.",
   "**Karakter beranimasi**: satu area dipakai untuk semua gambarnya.",
-  "**Gambar baru**: saat pertama kali kamu menaruhnya, YopD memasang persegi yang pas di sekeliling lukisan. Gambar yang sudah dipakai di proyekmu tidak berubah.",
+  "**Gambar baru**: saat pertama kali kamu menaruhnya, YopNext memasang persegi yang pas di sekeliling lukisan. Gambar yang sudah dipakai di proyekmu tidak berubah.",
   "**Jari**: **{N:Au clic sur un objet}** selalu bereaksi di seluruh gambar.",
  ]),
 

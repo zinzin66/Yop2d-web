@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Page « Tous les nœuds de YopD » (25/12/2026) : yopd/noeuds.html (français), yopd/<langue>/noeuds.html ; la même liste va dans
+"""Page « Tous les nœuds de YopNext » (25/12/2026) : yopd/noeuds.html (français), yopd/<langue>/noeuds.html ; la même liste va dans
 llms-full.txt pour les IA (liste_ia(), appelée par llms_yopd.py).
 
-    python3 outils/generer_noeuds_yopd.py [clone de YopD]        (lancé aussi par generer_yopd.py)
+    python3 outils/generer_noeuds_yopd.py [clone de YopNext]        (lancé aussi par generer_yopd.py)
 
-- Noms, réglages, choix, valeurs de départ, sorties : lus dans le CODE de YopD par noeuds_yopd/lire_code.py -> noeuds_yopd/noeuds.json
-  (refait seulement quand on donne le clone de YopD ; sans clone, le fichier gardé sert).
+- Noms, réglages, choix, valeurs de départ, sorties : lus dans le CODE de YopNext par noeuds_yopd/lire_code.py -> noeuds_yopd/noeuds.json
+  (refait seulement quand on donne le clone de YopNext ; sans clone, le fichier gardé sert).
 - Explications : noeuds_yopd/<langue>.txt, une ligne par nœud. NOUVEAU NŒUD DANS YOPD = lancer avec le clone : le script S'ARRÊTE et dit
   quels nœuds n'ont pas d'explication (ou lesquels n'existent plus). 2D / 3D seulement : noeuds_yopd/modes.txt.
 - 13 langues : <langue>.txt + page_<langue>.json (les textes de la page ; fr et en sont dans PAGE ci-dessous). NOUVEAU NŒUD = une ligne dans chacun des 13
@@ -29,12 +29,12 @@ CASES = {'N_MODIFIER': ["Nouvelle valeur"], 'N_AJOUTER': ["Combien en plus"], 'N
 SONS_FOURNIS = ["Pièce", "Saut", "Explosion", "Coup"]
 
 PAGE = {
- 'fr': dict(titre="Tous les nœuds de YopD", menu="Tous les nœuds",
+ 'fr': dict(titre="Tous les nœuds de YopNext", menu="Tous les nœuds",
   sous="Chaque nœud expliqué simplement, avec ses réglages. Il y en a {n}.",
-  description="La liste complète des {n} nœuds de YopD : à quoi sert chaque nœud, ses réglages, ses choix, ses sorties, 2D ou 3D.",
+  description="La liste complète des {n} nœuds de YopNext : à quoi sert chaque nœud, ses réglages, ses choix, ses sorties, 2D ou 3D.",
   chercher="Chercher un nœud : sauter, vie, caméra…", effacer="Effacer", tout="Tous", valeurs="Valeurs (nœuds verts)",
   rien="Aucun nœud trouvé. Essaie un autre mot, ou la page « Je veux faire… » :", trouves="{n} nœud(s)",
-  lire="Comment lire cette page", concerne="L'objet concerné", version="Liste tirée de l'essai {e} de YopD.",
+  lire="Comment lire cette page", concerne="L'objet concerné", version="Liste tirée de l'essai {e} de YopNext.",
   aide=["**Un nœud** est une petite carte. On les relie par un fil : quand le premier a fini, le suivant commence.",
         "**{N:Événements}** : ils commencent une suite (« quand on touche… »). Les autres nœuds se mettent derrière.",
         "**{N:Conditions}** : ils posent une question. La suite part par « oui » ou par « non », puis par « ensuite » dans les deux cas.",
@@ -46,14 +46,14 @@ PAGE = {
   objet="Objet", objet1="un objet de la scène", objet2="deux objets de la scène", variable="Variable", var="une variable à choisir",
   curseur="Curseur", de="de {a} à {b}", depart="au départ : {v}", choix="Choix", sorties="Sorties", d2="2D seulement", d3="3D seulement", novel="Projet Novel",
   exemples="🎮 {n} projet(s) d'exemple", aides="📖 Aide", liste="Liste",
-  reperes=dict(SCENES="les scènes du projet", TABLEAUX="les tableaux de données du projet", FONCTIONS="tes « Mes nœuds »", POLICES="la police de YopD ou une police du projet",
+  reperes=dict(SCENES="les scènes du projet", TABLEAUX="les tableaux de données du projet", FONCTIONS="tes « Mes nœuds »", POLICES="la police de YopNext ou une police du projet",
                SCRIPTS="les scripts du projet", MUSIQUES="les musiques du projet", SONS="{s}, ou un son du projet")),
- 'en': dict(titre="All the nodes of YopD", menu="All the nodes",
+ 'en': dict(titre="All the nodes of YopNext", menu="All the nodes",
   sous="Every node explained simply, with its settings. There are {n} of them.",
-  description="The complete list of the {n} nodes of YopD: what each node does, its settings, its choices, its outputs, 2D or 3D.",
+  description="The complete list of the {n} nodes of YopNext: what each node does, its settings, its choices, its outputs, 2D or 3D.",
   chercher="Search for a node: jump, health, camera…", effacer="Clear", tout="All", valeurs="Values (green nodes)",
   rien="No node found. Try another word, or the \"I want to make…\" page:", trouves="{n} node(s)",
-  lire="How to read this page", concerne="The object involved", version="List taken from YopD test build {e}.",
+  lire="How to read this page", concerne="The object involved", version="List taken from YopNext test build {e}.",
   aide=["**A node** is a small card. Cards are joined by a wire: when the first one is done, the next one starts.",
         "**{N:Événements}**: they start a chain (\"when something is touched…\"). The other nodes go behind them.",
         "**{N:Conditions}**: they ask a question. The chain leaves through \"yes\" or \"no\", then through \"then\" in both cases.",
@@ -65,7 +65,7 @@ PAGE = {
   objet="Object", objet1="one object of the scene", objet2="two objects of the scene", variable="Variable", var="a variable to choose",
   curseur="Slider", de="from {a} to {b}", depart="at first: {v}", choix="Choices", sorties="Outputs", d2="2D only", d3="3D only", novel="Novel project",
   exemples="🎮 {n} example project(s)", aides="📖 Help", liste="List",
-  reperes=dict(SCENES="the scenes of the project", TABLEAUX="the data tables of the project", FONCTIONS="your \"My nodes\"", POLICES="YopD's font or a font of the project",
+  reperes=dict(SCENES="the scenes of the project", TABLEAUX="the data tables of the project", FONCTIONS="your \"My nodes\"", POLICES="YopNext's font or a font of the project",
                SCRIPTS="the scripts of the project", MUSIQUES="the music files of the project", SONS="{s}, or a sound of the project")),
 }
 PAGE.update({l: json.load(open(os.path.join(DOSSIER, 'page_%s.json' % l), encoding='utf-8')) for l in LANGUES_NOEUDS if l not in PAGE})
@@ -155,7 +155,7 @@ SANS_TRADUCTION = set()
 
 def absent(x, langue):
     if re.search(r'[A-Za-zÀ-ÿ]{3}', x) and not re.fullmatch(r'#\w+|cases|force|px', x):
-        SANS_TRADUCTION.add((langue, x))   # YopD lui-même montre alors le français
+        SANS_TRADUCTION.add((langue, x))   # YopNext lui-même montre alors le français
     return x
 
 
@@ -205,7 +205,7 @@ def faire_page(langue, data, gen):
     noms_gen = {l: data['textes'][l] for l in data['textes']}
 
     def forme(texte):
-        # {N:…} : un nœud devient un lien vers sa fiche, un autre mot de YopD est en gras
+        # {N:…} : un nœud devient un lien vers sa fiche, un autre mot de YopNext est en gras
         def nom(m):
             d = par_nom.get(m.group(1))
             return '<a href="#%s">%s</a>' % (ancre(d), html.escape(N(m.group(1)))) if d else '<strong>%s</strong>' % html.escape(N(m.group(1)))
@@ -223,7 +223,7 @@ def faire_page(langue, data, gen):
             for g in i['guides']:
                 aides.setdefault(n, {}).setdefault(g.split('#')[0], g)
 
-    s = gen.debut(langue, ici, '%s | YopD' % p['titre'], p['description'].format(n=total), adresses, haut, 'noeuds')
+    s = gen.debut(langue, ici, '%s | YopNext' % p['titre'], p['description'].format(n=total), adresses, haut, 'noeuds')
     s.insert(s.index('</head>'), '<style>%s</style>' % STYLE)
     s += ['<header>', '<h1>%s</h1>' % html.escape(p['titre']), '<p>%s</p>' % html.escape(p['sous'].format(n=total)),
           '<div class="boite"><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="%s" aria-label="%s">'
@@ -255,7 +255,7 @@ def faire_page(langue, data, gen):
         s.append('</section>')
     s.append('</div>')
     s.append('<p class="note">%s</p>' % html.escape(p['version'].format(e=data['essai'])))
-    s += ['</main>', '<footer>YopD · %s</footer>' % html.escape(p['titre']), '<script>const TROUVES=%s;\n%s</script>' % (json.dumps(p['trouves'], ensure_ascii=False), JS), '</body>', '</html>', '']
+    s += ['</main>', '<footer>YopNext · %s</footer>' % html.escape(p['titre']), '<script>const TROUVES=%s;\n%s</script>' % (json.dumps(p['trouves'], ensure_ascii=False), JS), '</body>', '</html>', '']
     return '\n'.join(s)
 
 
@@ -359,13 +359,13 @@ def liste_ia(site):
     data = charger()
     N, p = data['traduire']('en'), PAGE['en']
     simple = lambda x: re.sub(r'\{N:([^}]+)\}', lambda m: '"%s"' % N(m.group(1)), x).replace('**', '')
-    s = ['### YopD: all the nodes', '(%s)' % (site + page('en')), '',
-         'The complete list of the %d nodes of YopD (test build %d): exact English name, French name in brackets, what it does, its settings. '
-         'Use ONLY these names and settings when you explain a YopD game; if a node is not in this list, YopD does not have it. '
+    s = ['### YopNext: all the nodes', '(%s)' % (site + page('en')), '',
+         'The complete list of the %d nodes of YopNext (test build %d): exact English name, French name in brackets, what it does, its settings. '
+         'Use ONLY these names and settings when you explain a YopNext game; if a node is not in this list, YopNext does not have it. '
          'Direct link to a node: the page above + the #anchor given after its name.' % (len(data['noeuds']), data['essai']), '', p['lire'].replace('this page', 'the list') + ':', '']
     s += ['- ' + simple(x) for x in p['aide']]
     for g, nom in ordre_groupes(data):
-        s += ['', '#### ' + ('YopD nodes, "%s" group of the "+" menu' % N(nom) if nom else 'YopD green nodes (values to plug into a box or a slider)'), '']
+        s += ['', '#### ' + ('YopNext nodes, "%s" group of the "+" menu' % N(nom) if nom else 'YopNext green nodes (values to plug into a box or a slider)'), '']
         for d in data['noeuds']:
             if d['groupe'] != g:
                 continue
@@ -381,7 +381,7 @@ def faire_noeuds(clone=None):
     for langue in LANGUES_NOEUDS:
         gen.ecrire(page(langue), faire_page(langue, data, gen))
     for langue, x in sorted(SANS_TRADUCTION):
-        print('  (YopD montre ce mot en français en %s : « %s »)' % (langue, x))
+        print('  (YopNext montre ce mot en français en %s : « %s »)' % (langue, x))
 
 
 if __name__ == '__main__':

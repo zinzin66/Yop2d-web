@@ -1,14 +1,14 @@
-"""Guide « Portrait animé » (YopD), in English (same blocks as fr.py)."""
+"""Guide « Portrait animé » (YopNext), in English (same blocks as fr.py)."""
 TITRE = "The animated portrait: a picture that blinks and talks"
 MENU = "Animated portrait"
 SOUS_TITRE = "Guide · with a video and screenshots"
-DESCRIPTION = "In YopD, a single picture of a character seen from the front becomes a living portrait: it blinks, breathes, tilts its head and talks. You outline the head, the eyes and the mouth with your finger."
+DESCRIPTION = "In YopNext, a single picture of a character seen from the front becomes a living portrait: it blinks, breathes, tilts its head and talks. You outline the head, the eyes and the mouth with your finger."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from test build 210. The video and the screenshots come from test build 211, in French."
-PIED = "YopD · the animated portrait"
+DEPUIS = "ℹ️ For YopNext, from test build 210. The video and the screenshots come from test build 211, in French."
+PIED = "YopNext · the animated portrait"
 BLOCS = [
  ('h2', "What we are going to do", 'but'),
- ('p', "With **a single picture** of a character, YopD makes a living portrait: it **blinks**, **breathes**, **tilts its head** and **talks** (its mouth opens and closes). You only show YopD where the head, the eyes, the mouth and the neck are."),
+ ('p', "With **a single picture** of a character, YopNext makes a living portrait: it **blinks**, **breathes**, **tilts its head** and **talks** (its mouth opens and closes). You only show YopNext where the head, the eyes, the mouth and the neck are."),
  ('video', 'k1eGkgPxdeE', "The video: making an animated portrait from start to finish"),
  ('tip', "Choose a picture where the character is **seen from the front**, eyes wide open. With a transparent background, the result is cleaner."),
 
@@ -47,7 +47,7 @@ BLOCS = [
  ]),
  ('tip', "To **zoom**, spread two fingers on the picture, whatever tool is chosen. Nothing is drawn while you zoom."),
  ('img', 'portrait_4.jpg', "The outline of the left eye, as points: the white point is selected, {N:Enlever} is ready"),
- ('p', "Once the head is outlined, YopD places the eyes and the mouth **by itself** a first time (the **{N:Trouver pour moi}** button does the same). Check each tab and fix what is misplaced. Tap an eye or the mouth on the picture to jump straight to that part."),
+ ('p', "Once the head is outlined, YopNext places the eyes and the mouth **by itself** a first time (the **{N:Trouver pour moi}** button does the same). Check each tab and fix what is misplaced. Tap an eye or the mouth on the picture to jump straight to that part."),
  ('att', "Outline the head **wide**, with its hair: a lock that sticks out of the outline stays still when the head tilts."),
  ('img', 'portrait_5.jpg', "All the parts are done: every tab has its tick ✓"),
  ('p', "Last tab, **{N:Cou}**: a yellow point sits under the chin. The head tilts around it. Drag it if needed."),

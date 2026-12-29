@@ -1,11 +1,11 @@
-"""Guide « Créer une musique » (YopD), en allemand (mêmes blocs que fr.py)."""
+"""Guide « Créer une musique » (YopNext), en allemand (mêmes blocs que fr.py)."""
 TITRE = "Musik für dein Spiel machen"
 MENU = "Musik"
 SOUS_TITRE = "Anleitung · mit Bildschirmfotos"
-DESCRIPTION = "In YopD machst du mit dem Werkzeug Musik die Musik für dein Spiel, ganz ohne Notenkenntnisse: Du setzt fertige Blöcke ein, wählst aus 34 Instrumenten oder lässt YopD eine Musik erfinden."
+DESCRIPTION = "In YopNext machst du mit dem Werkzeug Musik die Musik für dein Spiel, ganz ohne Notenkenntnisse: Du setzt fertige Blöcke ein, wählst aus 34 Instrumenten oder lässt YopNext eine Musik erfinden."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 243. Die Bildschirmfotos sind auf Französisch."
-PIED = "YopD · das Werkzeug Musik"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 243. Die Bildschirmfotos sind auf Französisch."
+PIED = "YopNext · das Werkzeug Musik"
 BLOCS = [
  ('h2', "Was wir vorhaben", 'but'),
  ('p', "Mit dem Werkzeug **Musik** machst du die Musik für dein Spiel, **ganz ohne Notenkenntnisse**. Eine Musik besteht aus fertigen **Blöcken** (eine Melodie, Akkorde, eine Basslinie, ein Rhythmus), die du nebeneinander setzt, wie Bausteine. Jede Zeile wird von einem **Instrument** gespielt."),
@@ -26,14 +26,14 @@ BLOCS = [
  ]),
  ('tip', "Mit **zwei Fingern** auf dem Raster verschiebst und vergrößerst du die Ansicht. Wenn du mit einem Finger über die Spalte der Instrumente streichst, rollt sie weiter."),
 
- ('h2', "3. YopD erfinden lassen", 'inventer'),
+ ('h2', "3. YopNext erfinden lassen", 'inventer'),
  ('ol', [
   "Tippe auf **{N:Inventer...}**.",
   "Wähle eine Stimmung: **{N:Joyeux}**, **{N:Calme}**, **{N:Mystère}**, **{N:Donjon}**, **{N:Pirate}**…",
   "Die Musik spielt sofort. Tippe noch einmal auf **dieselbe Stimmung**, um eine andere Idee zu bekommen.",
   "Wenn sie dir gefällt, tippe auf **{N:Garder celle-ci}**.",
  ]),
- ('img', 'musique_3.jpg', "{N:Inventer une musique}: eine Stimmung, und YopD sucht die Blöcke und die Instrumente aus"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: eine Stimmung, und YopNext sucht die Blöcke und die Instrumente aus"),
  ('p', "Nichts geht verloren: **↶** holt deine vorherige Musik zurück."),
 
  ('h2', "4. Einen Block setzen", 'bloc'),
@@ -66,12 +66,12 @@ BLOCS = [
   "**{N:Défiler}**: Dein Finger verschiebt das Raster, statt zu zeichnen. Tippe noch einmal darauf, um wieder zu zeichnen.",
   "**{N:Vider}** löscht alle Noten des Blocks.",
  ]),
- ('att', "Ein Block, der mehrmals in der Musik vorkommt, ändert sich **überall**, wenn du seine Noten bearbeitest. YopD bietet dir dann **{N:Seulement celui-ci}** an."),
+ ('att', "Ein Block, der mehrmals in der Musik vorkommt, ändert sich **überall**, wenn du seine Noten bearbeitest. YopNext bietet dir dann **{N:Seulement celui-ci}** an."),
 
  ('h2', "7. Den Ton erstellen und im Spiel hören", 'son'),
  ('ol', [
   "Tippe auf **{N:Créer le son}**: Ein Fenster öffnet sich, mit Name, Dauer und Größe der Musik.",
-  "Ändere den **Namen**, wenn du willst, und tippe dann auf **{N:Valider}**. YopD schreibt dann die Datei: ein paar Sekunden.",
+  "Ändere den **Namen**, wenn du willst, und tippe dann auf **{N:Valider}**. YopNext schreibt dann die Datei: ein paar Sekunden.",
   "Tippe auf **{N:Musique de cette scène}**: Die geöffnete Szene spielt dann diese Musik.",
  ]),
  ('img', 'musique_10.jpg', "Das Fenster {N:Créer le son}: der Name, dann {N:Valider} oder {N:Annuler}"),

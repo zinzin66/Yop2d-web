@@ -1,16 +1,16 @@
-"""Guide « Portrait animé » (YopD), en français.
-Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopD} (traduit tout seul),
+"""Guide « Portrait animé » (YopNext), en français.
+Mise en forme : **gras**, `code`, [texte](guide:autre_guide), {N:nom français d'un bouton de YopNext} (traduit tout seul),
 {N:clé|texte} quand le français montre un autre texte que la clé (l'outil « Points »)."""
 TITRE = "Le portrait animé : une image qui cligne des yeux et parle"
 MENU = "Portrait animé"
 SOUS_TITRE = "Guide · avec une vidéo et des captures"
-DESCRIPTION = "Dans YopD, une seule image d'un personnage vu de face devient un portrait vivant : il cligne des yeux, respire, penche la tête et parle. On entoure la tête, les yeux et la bouche au doigt."
+DESCRIPTION = "Dans YopNext, une seule image d'un personnage vu de face devient un portrait vivant : il cligne des yeux, respire, penche la tête et parle. On entoure la tête, les yeux et la bouche au doigt."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Pour YopD, à partir de l'essai 210. La vidéo et les captures viennent de l'essai 211, en français."
-PIED = "YopD · le portrait animé"
+DEPUIS = "ℹ️ Pour YopNext, à partir de l'essai 210. La vidéo et les captures viennent de l'essai 211, en français."
+PIED = "YopNext · le portrait animé"
 BLOCS = [
  ('h2', "Ce qu'on va faire", 'but'),
- ('p', "Avec **une seule image** d'un personnage, YopD fabrique un portrait vivant : il **cligne des yeux**, **respire**, **penche la tête** et **parle** (sa bouche s'ouvre et se ferme). Il suffit de montrer à YopD où sont la tête, les yeux, la bouche et le cou."),
+ ('p', "Avec **une seule image** d'un personnage, YopNext fabrique un portrait vivant : il **cligne des yeux**, **respire**, **penche la tête** et **parle** (sa bouche s'ouvre et se ferme). Il suffit de montrer à YopNext où sont la tête, les yeux, la bouche et le cou."),
  ('video', 'k1eGkgPxdeE', "La vidéo : faire un portrait animé du début à la fin"),
  ('tip', "Choisis une image où le personnage est **vu de face**, les yeux bien ouverts. Avec un fond transparent, le résultat est plus propre."),
 
@@ -49,7 +49,7 @@ BLOCS = [
  ]),
  ('tip', "Pour **zoomer**, écarte deux doigts sur l'image, quel que soit l'outil choisi. Rien ne se dessine pendant le zoom."),
  ('img', 'portrait_4.jpg', "Le contour de l'œil gauche, en points : le point blanc est choisi, {N:Enlever} est prêt"),
- ('p', "Une fois la tête entourée, YopD place **tout seul** les yeux et la bouche une première fois (le bouton **{N:Trouver pour moi}** fait pareil). Vérifie chaque onglet et corrige ce qui est mal placé. Touche un œil ou la bouche sur l'image pour passer directement à cette partie."),
+ ('p', "Une fois la tête entourée, YopNext place **tout seul** les yeux et la bouche une première fois (le bouton **{N:Trouver pour moi}** fait pareil). Vérifie chaque onglet et corrige ce qui est mal placé. Touche un œil ou la bouche sur l'image pour passer directement à cette partie."),
  ('att', "Entoure la tête **large**, avec ses cheveux : une mèche qui dépasse du contour reste immobile quand la tête penche."),
  ('img', 'portrait_5.jpg', "Toutes les parties sont faites : chaque onglet a sa coche ✓"),
  ('p', "Dernier onglet, **{N:Cou}** : un point jaune est posé sous le menton. C'est autour de lui que la tête penche. Glisse-le si besoin."),

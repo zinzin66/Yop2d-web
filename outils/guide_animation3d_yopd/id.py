@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Menganimasikan model 3D di YopD"
+"""Guide « Animer un modèle 3D » (YopNext), langue : id. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Menganimasikan model 3D di YopNext"
 MENU = "Animasi 3D"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Membuka peti, membuat robot melambai, menggerakkan lengan tokoh: alat Animasi 3D di YopD menganimasikan model 3D dengan jari, tanpa memasang apa pun lagi."
+DESCRIPTION = "Membuka peti, membuat robot melambai, menggerakkan lengan tokoh: alat Animasi 3D di YopNext menganimasikan model 3D dengan jari, tanpa memasang apa pun lagi."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 267. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · Animasi 3D"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 267. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · Animasi 3D"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
- ('p', "Model 3D sering datang tanpa gerakan. Dengan alat **{N:Animation 3D}**, kamu membuatnya bergerak langsung di YopD. Ada 3 cara:"),
+ ('p', "Model 3D sering datang tanpa gerakan. Dengan alat **{N:Animation 3D}**, kamu membuatnya bergerak langsung di YopNext. Ada 3 cara:"),
  ('ul', [
   "**{N:Pièces}**: menggerakkan satu bagian model, seperti tutup peti, pintu, atau roda.",
   "**{N:Squelette}**: menekuk lengan, kaki, atau kepala tokoh yang sudah punya tulang.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**Di kiri**: daftar bagian atau tulang. Kamu juga bisa menyentuh bagiannya di model. Bola kuning menunjukkan yang dipilih.",
   "**Di tengah**: geser jari untuk berputar mengelilingi model.",
   "**Di kanan**: penggeser bagian itu. Halaman **{N:Tourner}** memiringkan atau memutarnya, halaman **{N:Déplacer, taille}** memindahkan, membesarkan, atau mengecilkannya.",
-  "**Di bawah**: keyframe. Keyframe adalah pose pada saat tertentu. YopD menghitung sendiri gerakan di antara dua pose.",
+  "**Di bawah**: keyframe. Keyframe adalah pose pada saat tertentu. YopNext menghitung sendiri gerakan di antara dua pose.",
  ]),
 
  ('h2', "Contoh: peti yang terbuka", 'coffre'),

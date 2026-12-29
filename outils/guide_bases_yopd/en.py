@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : en. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : en. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "The basics with nodes"
 MENU = "The basics with nodes"
 SOUS_TITRE = "Mini cards: one picture, a few nodes, the settings. That's all."
-DESCRIPTION = "Mini cards for beginners in YopD: move an object, jump, score, lives, change scene, play a sound… A picture of the connected nodes and their settings."
+DESCRIPTION = "Mini cards for beginners in YopNext: move an object, jump, score, lives, change scene, play a sound… A picture of the connected nodes and their settings."
 DEPUIS = "The names **btn1**, **player**, **coin**… are examples: use the names of your own objects."
-PIED = "YopD · The basics with nodes"
+PIED = "YopNext · The basics with nodes"
 BLOCS = [
 
  ('h2', "Move an object with a button", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: choose **btn1**.",
  ]),
- ('tip', "In YopD, the game stops and you go back to your project."),
+ ('tip', "In YopNext, the game stops and you go back to your project."),
 ]

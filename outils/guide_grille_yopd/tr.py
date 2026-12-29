@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "YopD'de mıknatıslı ızgarayla inşa etmek"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "YopNext'te mıknatıslı ızgarayla inşa etmek"
 MENU = "Izgarayla inşa etmek (3D)"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de 3D bir ev veya yol inşa edin: ızgara parçaları kenar kenara yapıştırır; fırça, dikdörtgen ve silgi vardır, duvarlar da katıdır."
+DESCRIPTION = "YopNext'te 3D bir ev veya yol inşa edin: ızgara parçaları kenar kenara yapıştırır; fırça, dikdörtgen ve silgi vardır, duvarlar da katıdır."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 276 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · Izgarayla inşa etmek (3D)"
+DEPUIS = "ℹ️ YopNext için, 276 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · Izgarayla inşa etmek (3D)"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "3D bir sahnede mıknatıslı ızgara parçaları kenar kenara yapıştırır: duvarlar, zeminler, yollar. Her konumu elle ayarlamadan bir ev kurarsınız."),

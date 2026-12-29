@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : id. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : id. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "Dasar-dasar dengan node"
 MENU = "Dasar-dasar dengan node"
 SOUS_TITRE = "Kartu mini: satu gambar, beberapa node, pengaturannya. Itu saja."
-DESCRIPTION = "Kartu mini untuk pemula di YopD: menggerakkan objek, melompat, skor, nyawa, ganti adegan, memutar suara… Gambar node yang terhubung dan pengaturannya."
+DESCRIPTION = "Kartu mini untuk pemula di YopNext: menggerakkan objek, melompat, skor, nyawa, ganti adegan, memutar suara… Gambar node yang terhubung dan pengaturannya."
 DEPUIS = "Nama **btn1**, **player**, **coin**… hanyalah contoh: pakai nama objekmu sendiri."
-PIED = "YopD · Dasar-dasar dengan node"
+PIED = "YopNext · Dasar-dasar dengan node"
 BLOCS = [
 
  ('h2', "Menggerakkan objek dengan tombol", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: pilih **btn1**.",
  ]),
- ('tip', "Di YopD, permainan berhenti dan kamu kembali ke proyekmu."),
+ ('tip', "Di YopNext, permainan berhenti dan kamu kembali ke proyekmu."),
 ]

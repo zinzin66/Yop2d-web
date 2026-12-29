@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Images de l'aide « Régler les lumières » (YopD), prises par le robot de YopD (mêmes variables YOPD, YOPD_BIN, SORTIE et RECETTE que
+"""Images de l'aide « Régler les lumières » (YopNext), prises par le robot de YopNext (mêmes variables YOPD, YOPD_BIN, SORTIE et RECETTE que
 outils/guide_bases_yopd/recettes.py, dont ce script reprend la photo des nœuds).
 
     python3 photos.py jeu               -> yopd/guides/img/lumieres_1..2.jpg (la nuit en 2D, trois lampes en 3D)

@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de bir 3D nesneyi taşımak, döndürmek ve eğmek"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te bir 3D nesneyi taşımak, döndürmek ve eğmek"
 MENU = "Taşı, döndür, eğ (3D)"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'nin 3D nesneler için küçük çubuğu: taşı, döndür, eğ, büyüt, yere koy. Kaydırak, çatı ya da yatık bir fıçı yapmak için."
+DESCRIPTION = "YopNext'in 3D nesneler için küçük çubuğu: taşı, döndür, eğ, büyüt, yere koy. Kaydırak, çatı ya da yatık bir fıçı yapmak için."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 280 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · Taşı, döndür, eğ (3D)"
+DEPUIS = "ℹ️ YopNext için, 280 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · Taşı, döndür, eğ (3D)"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "3D sahnede bir nesneye dokunduğunuz anda küçük bir çubuk belirir. Nesneyi taşımaya, döndürmeye, eğmeye ve boyutunu değiştirmeye yarar: kaydırak, çatı, yatık fıçı."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**: çubuğu kapatır ve artık hiçbir nesne seçili değildir. Dokunacak boş yer kalmadığında kullanışlıdır.",
  ]),
  ('img', 'bandeau_3.jpg', "{N:Taille} ile: üç renkli küp ve ortada beyaz küp"),
- ('tip', "Çubuk yolunuza mı çıkıyor? Tutamağından, soldaki 3 küçük çizgiden sürükleyin. YopD yerini hatırlar."),
+ ('tip', "Çubuk yolunuza mı çıkıyor? Tutamağından, soldaki 3 küçük çizgiden sürükleyin. YopNext yerini hatırlar."),
 
  ('h2', "Kaydırak yapmak", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "Bir çatı: bir yanı 35, öbür yanı -35 eğik"),
 
  ('h2', "Oyun sırasında eğmek", 'jeu'),
- ('p', "**{N:Pencher un objet (3D)}** düğümü, oyun çalışırken bir nesneyi eğer: asma köprü, kapak, tahterevalli. YopD'nin 281. denemesi veya sonrası gerekir."),
+ ('p', "**{N:Pencher un objet (3D)}** düğümü, oyun çalışırken bir nesneyi eğer: asma köprü, kapak, tahterevalli. YopNext'in 281. denemesi veya sonrası gerekir."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: yön. **{N:Tout droit}** nesneyi yeniden dikleştirir.",
   "**{N:Angle (°)}**: **{N:Réglages}** içindekiyle aynı sayı. **{N:Secondes}**: hareketin süresi; 0 = bir anda.",

@@ -1,16 +1,16 @@
-"""Guide des scripts (YopD), allemand (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
-TITRE = "Skripte in YopD"
+"""Guide des scripts (YopNext), allemand (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+TITRE = "Skripte in YopNext"
 SOUS_TITRE = "Anleitung · mehr als Knoten"
-DESCRIPTION = "Kleine Skripte in YopD schreiben: ein Skript erstellen, es mit einem Knoten starten, Variablen, Objekte, Joystick, Kamera, und wie aus einem Skript ein Knoten wird."
+DESCRIPTION = "Kleine Skripte in YopNext schreiben: ein Skript erstellen, es mit einem Knoten starten, Variablen, Objekte, Joystick, Kamera, und wie aus einem Skript ein Knoten wird."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 202. Skripte sind freiwillig: Du kannst ganz YopD benutzen, ohne eine einzige Zeile zu schreiben."
+DEPUIS = "ℹ️ Für YopNext ab Testversion 202. Skripte sind freiwillig: Du kannst ganz YopNext benutzen, ohne eine einzige Zeile zu schreiben."
 TABLE = ("Was du schreibst", "Was es macht")
-PIED = "YopD · Anleitung zu den Skripten"
+PIED = "YopNext · Anleitung zu den Skripten"
 BLOCS = [
  ('h2', "Was ist ein Skript?", 'quoi'),
- ('p', "Ein Skript ist ein kurzer Text, der YopD Zeile für Zeile Befehle gibt. Es macht dieselbe Arbeit wie Knoten, aber mit ein paar Zeilen statt vielen Karten. Die Befehle schreibt man in allen Sprachen **auf Englisch**, genau so, wie sie sind."),
+ ('p', "Ein Skript ist ein kurzer Text, der YopNext Zeile für Zeile Befehle gibt. Es macht dieselbe Arbeit wie Knoten, aber mit ein paar Zeilen statt vielen Karten. Die Befehle schreibt man in allen Sprachen **auf Englisch**, genau so, wie sie sind."),
  ('p', "Skripte und Knoten arbeiten **zusammen**: Ein Knoten startet ein Skript, das Skript liest und ändert dieselben Variablen wie die Knoten, und ein Skript kann sogar selbst zu einem Knoten werden, den jeder platzieren kann, ohne den Text zu sehen."),
- ('tip', "Du musst nicht alles lernen: In YopD zeigt {N:Outils} → {N:Aide} → {N:Scripts (aide)...} die Liste aller Befehle, jeweils mit einer kurzen Erklärung."),
+ ('tip', "Du musst nicht alles lernen: In YopNext zeigt {N:Outils} → {N:Aide} → {N:Scripts (aide)...} die Liste aller Befehle, jeweils mit einer kurzen Erklärung."),
 
  ('h2', "1. Dein erstes Skript erstellen", 'creer'),
  ('ol', [
@@ -20,13 +20,13 @@ BLOCS = [
   "Lösche das Beispiel, schreibe die Zeile hier unten und tippe dann auf **{N:Enregistrer}**.",
  ]),
  ('code', 'premier'),
- ('p', "Wenn du in der Liste auf ein Skript tippst, liest YopD es noch einmal: Es sagt dir, dass das Skript richtig geschrieben ist, oder zeigt den Fehler und die Nummer der Zeile."),
+ ('p', "Wenn du in der Liste auf ein Skript tippst, liest YopNext es noch einmal: Es sagt dir, dass das Skript richtig geschrieben ist, oder zeigt den Fehler und die Nummer der Zeile."),
  ('h2', "Im Hochformat schreiben, auf dem Handy", 'debout'),
  ('p', "Das Schreibfenster hat oben 3 Tasten: **↶** macht die letzte Eingabe rückgängig, **↷** stellt sie wieder her, und **↻** dreht den Bildschirm, damit du **im Hochformat** schreiben kannst (ab Testversion 219). Im Hochformat ist der Bildschirm höher: Du siehst mehr Zeilen und die Tastatur stört weniger, das ist auf dem Handy viel bequemer. Wenn du das Fenster schließt, dreht sich der Bildschirm von selbst zurück ins Querformat."),
  ('video', 'uVZj8gs9XNE', "Das Video: mit der Taste ↻ ein Skript im Hochformat schreiben"),
  ('img', 'scripts_ecrire_couche.jpg', "Das Schreibfenster im Querformat, mit ↶ ↷ ↻ oben (Bildschirmfoto auf Französisch)"),
  ('img', 'scripts_ecrire_debout.jpg', "Dasselbe Skript nach ↻: Der Bildschirm ist im Hochformat"),
- ('tip', "Mit **{N:Fermer}** verlierst du deine Arbeit nie aus Versehen: Wurde der Text geändert, fragt YopD vor dem Schließen „{N:Fermer sans enregistrer ?}“."),
+ ('tip', "Mit **{N:Fermer}** verlierst du deine Arbeit nie aus Versehen: Wurde der Text geändert, fragt YopNext vor dem Schließen „{N:Fermer sans enregistrer ?}“."),
 
  ('h2', "2. Es mit einem Knoten starten", 'lancer'),
  ('ol', [
@@ -48,14 +48,14 @@ BLOCS = [
  ('p', "Positionen und Größen sind in **Metern**, wie in den Knoten (100 Pixel eines Bilds = 1 Meter)."),
 
  ('h2', "5. Ein kurzes Skript oder eins, das weiterläuft", 'dure'),
- ('p', "Ein gewöhnliches Skript erledigt seine Arbeit **auf einmal**, dann ist es fertig. Soll etwas **in jedem Bild** passieren (drehen, vorwärtsgehen, überwachen), schreibe eine Funktion namens `update`. YopD ruft sie immer wieder auf; `dt` ist die Zeit seit dem vorigen Bild."),
+ ('p', "Ein gewöhnliches Skript erledigt seine Arbeit **auf einmal**, dann ist es fertig. Soll etwas **in jedem Bild** passieren (drehen, vorwärtsgehen, überwachen), schreibe eine Funktion namens `update`. YopNext ruft sie immer wieder auf; `dt` ist die Zeit seit dem vorigen Bild."),
  ('code', 'update'),
  ('p', "Ein Skript, das weiterläuft, stoppt mit dem Knoten **{N:Arrêter un script}**, mit dem Befehl `stop()` im Skript, wenn sein Objekt zerstört wird oder wenn die Szene wechselt."),
 
  ('h2', "6. Warten", 'attendre'),
  ('p', "`wait(1)` lässt das Skript 1 Sekunde schlafen. Das Spiel selbst läuft weiter. Danach macht das Skript in der nächsten Zeile weiter: praktisch für einen Countdown oder eine kleine Inszenierung."),
  ('code', 'wait'),
- ('att', "`wait` funktioniert weder in `update` noch in einem grünen Knoten: YopD sagt es dir in einem Hinweis."),
+ ('att', "`wait` funktioniert weder in `update` noch in einem grünen Knoten: YopNext sagt es dir in einem Hinweis."),
 
  ('h2', "7. Joystick, Finger und Tasten", 'manette'),
  ('p', "Ein Skript liest den Joystick mit `joystick_x` und `joystick_y` (von −1 bis 1), den Finger mit `touch_x`, `touch_y` und `touching`, das geneigte Gerät mit `tilt_x` und `tilt_y`. `button(\"jump\")` sagt, ob eine Spieltaste gedrückt ist: `\"left\"`, `\"right\"`, `\"jump\"` oder `\"action\"`."),
@@ -85,23 +85,23 @@ BLOCS = [
  ('h2', "10. Wenn es nicht klappt", 'erreurs'),
  ('ul', [
   "Ein Tippfehler macht das Spiel nie kaputt: Ein Hinweis sagt, **welches Skript**, **welche Zeile** und warum, dann läuft das Spiel weiter.",
-  "Ein Skript, das endlos läuft, stoppt YopD von selbst.",
+  "Ein Skript, das endlos läuft, stoppt YopNext von selbst.",
   "`print(n)` schreibt während des Spiels einen Wert ins Protokoll des Fensters {N:Variables}: praktisch, um zu verstehen, was passiert.",
   "Ein Skript kommt nicht an die Dateien oder das Handy heran: Es steuert nur das Spiel.",
  ]),
 
  ('h2', "11. Ein vollständiges Beispiel", 'exemple'),
- ('p', "Öffne auf der Startseite von YopD im Tab **{N:Exemples}** das Beispiel **Blumenregen (Skripte)**: ein ganzes kleines Spiel aus 3 Knoten und 2 Skripten, Zeile für Zeile erklärt. Öffne den Ordner {N:Scripts} der {N:Assets}, um sie zu lesen, und ändere dann eine Zahl, um zu sehen, was passiert."),
+ ('p', "Öffne auf der Startseite von YopNext im Tab **{N:Exemples}** das Beispiel **Blumenregen (Skripte)**: ein ganzes kleines Spiel aus 3 Knoten und 2 Skripten, Zeile für Zeile erklärt. Öffne den Ordner {N:Scripts} der {N:Assets}, um sie zu lesen, und ändere dann eine Zahl, um zu sehen, was passiert."),
 
  ('h2', "Alle Befehle", 'ordres'),
  ('ordres',),
 ]
 ORDRES = {
  'bases': "Die Grundlagen", 'jeu': "Das Spiel", 'objets': "Die Objekte", 'camera': "Die Kamera",
- 'o_note': "Eine Notiz für dich: YopD liest sie nicht", 'o_local': "Eine Variable nur für das Skript", 'o_var': "Eine Variable des Spiels oder der Szene",
+ 'o_note': "Eine Notiz für dich: YopNext liest sie nicht", 'o_local': "Eine Variable nur für das Skript", 'o_var': "Eine Variable des Spiels oder der Szene",
  'o_get': "Dasselbe, über den Namen (Leerzeichen, Umlaute)", 'o_if': "Wenn… sonst", 'o_for': "10-mal wiederholen", 'o_tap': "Wenn das Objekt angetippt wird (Testversion 220)", 'o_update': "In jedem Bild",
  'o_wait': "1,5 Sekunden warten, dann weiter", 'o_stop': "Dieses Skript stoppen", 'o_random': "Eine Zufallszahl von 1 bis 6",
- 'o_time': "Die Spielzeit in Sekunden", 'o_calc': "Eine YopD-Formel", 'o_joy': "Der Joystick, von −1 bis 1", 'o_touch': "Wo der Finger ist; berührt er den Bildschirm?", 'o_touched_object': "Das Objekt unter dem Finger; das Objekt an dieser Stelle (Testversion 219)",
+ 'o_time': "Die Spielzeit in Sekunden", 'o_calc': "Eine YopNext-Formel", 'o_joy': "Der Joystick, von −1 bis 1", 'o_touch': "Wo der Finger ist; berührt er den Bildschirm?", 'o_touched_object': "Das Objekt unter dem Finger; das Objekt an dieser Stelle (Testversion 219)",
  'o_tilt': "Das geneigte Gerät", 'o_button': "Ist diese Spieltaste gedrückt?",
  'o_message': "Ein Hinweis für 2 Sekunden", 'o_show': "Ein großer Text; ihn löschen", 'o_print': "Ins Protokoll schreiben",
  'o_sound': "Einen Ton abspielen (sein Name oder 1 bis 4)", 'o_music': "Eine Musik abspielen; sie stoppen", 'o_scene': "Zu einer Szene gehen",

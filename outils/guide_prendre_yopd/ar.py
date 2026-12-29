@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : ar. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "التقاط شيء وحمله ورميه في YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : ar. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "التقاط شيء وحمله ورميه في YopNext"
 MENU = "التقاط شيء ورميه"
 SOUS_TITRE = "دليل · مع لقطات شاشة"
-DESCRIPTION = "التقط شيئًا واحمله في اليد وارمه عاليًا في YopD، في 2D و3D ومن منظور الشخص الأول، مع صور للعُقد."
+DESCRIPTION = "التقط شيئًا واحمله في اليد وارمه عاليًا في YopNext، في 2D و3D ومن منظور الشخص الأول، مع صور للعُقد."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 280."
-PIED = "YopD · التقاط شيء ورميه"
+DEPUIS = "ℹ️ لبرنامج YopNext ابتداءً من النسخة التجريبية 280."
+PIED = "YopNext · التقاط شيء ورميه"
 BLOCS = [
  ('p', "يلمس البطل كرة فيلتقطها. يضغط اللاعب زرًا فتنطلق الكرة. الطريقة نفسها في 2D و3D."),
  ('img', 'prendre_1.jpg', "في 2D: الكرة في اليد، ثم بعد رميها"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "الرمي في 2D", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "تنطلق نسخة من الكرة أمام البطل وترتفع قليلًا"),
  ('ul', [
-  "**{N:Bouton appuyé}**: يضيف YopD زر **{N:Action}** إلى الشاشة وحده. لتغييره اقرأ [الأزرار والواجهة](guide:interface#hud).",
+  "**{N:Bouton appuyé}**: يضيف YopNext زر **{N:Action}** إلى الشاشة وحده. لتغييره اقرأ [الأزرار والواجهة](guide:interface#hud).",
   "**{N:Tirer}**: كلما زادت السرعة ابتعدت الكرة أكثر.",
   "**{N:Pousser (angle, force)}**: `90` = إلى الأعلى. كلما زادت القوة ارتفعت الكرة أكثر. لرمية مستقيمة احذف هذه العقدة.",
   "**{N:Attendre}** ثم **{N:Donner un tag}**: بعد نصف ثانية يمكن التقاط الكرة من جديد.",

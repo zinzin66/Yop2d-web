@@ -1,11 +1,11 @@
-"""Guide « Créer un nœud avec un script » (YopD), indonésien (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Créer un nœud avec un script » (YopNext), indonésien (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Membuat node dengan skrip"
 MENU = "Membuat node dengan skrip"
 SOUS_TITRE = "Panduan · langkah demi langkah, dengan tangkapan layar"
-DESCRIPTION = "Di YopD, ubah skrip Lua kecil menjadi node: menulisnya, memeriksanya, menemukannya di menu “+”, dan menghubungkannya ke node lain."
+DESCRIPTION = "Di YopNext, ubah skrip Lua kecil menjadi node: menulisnya, memeriksanya, menemukannya di menu “+”, dan menghubungkannya ke node lain."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 199. Tangkapan layarnya dalam bahasa Prancis."
-PIED = "YopD · membuat node dengan skrip"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 199. Tangkapan layarnya dalam bahasa Prancis."
+PIED = "YopNext · membuat node dengan skrip"
 BLOCS = [
  ('h2', "Yang akan kita buat", 'but'),
  ('p', "Kita akan menulis skrip kecil yang menyembuhkan pahlawan, lalu memakainya seperti node biasa: node **Soigner** (Sembuhkan), dengan satu kolom dan dua keluaran. Setelah ditulis, siapa saja bisa memasangnya tanpa pernah melihat skripnya."),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. Memeriksa", 'verifier'),
- ('p', "Sentuh skrip di daftar. Baris paling bawah menunjukkan apa yang dipahami YopD: “Node “Soigner” · 1 kolom · 2 keluaran · menu “+” node”. Kalau ada kesalahan, baris itu menyebutkan apa kesalahannya dan di baris mana."),
+ ('p', "Sentuh skrip di daftar. Baris paling bawah menunjukkan apa yang dipahami YopNext: “Node “Soigner” · 1 kolom · 2 keluaran · menu “+” node”. Kalau ada kesalahan, baris itu menyebutkan apa kesalahannya dan di baris mana."),
  ('img', 'noeud_script_3.jpg', "Skrip dikenali sebagai node: 1 kolom, 2 keluaran"),
  ('tip', "Nama node berasal dari baris `-- node:`, bukan dari nama file. Kamu tetap bisa memberi nama yang jelas pada filenya dengan {N:Renommer}."),
 
@@ -46,7 +46,7 @@ BLOCS = [
   "Di {N:Chercher :}, tulis “soi”. Node kamu juga ada di kelompok {N:Jeu et scènes}.",
  ]),
  ('img', 'noeud_script_4.jpg', "Mencari “soi”: dua node “Soigner”"),
- ('att', "Di gambar ini ada **dua** “Soigner”! Di daftar, yang **hijau** adalah skripmu. Yang **biru** adalah node yang memang sudah ada di YopD (kolom Titik dan Maksimum; dalam bahasa Indonesia namanya “Sembuhkan”). Pilih yang hijau. Supaya tidak tertukar, beri node buatanmu nama yang belum ada di YopD."),
+ ('att', "Di gambar ini ada **dua** “Soigner”! Di daftar, yang **hijau** adalah skripmu. Yang **biru** adalah node yang memang sudah ada di YopNext (kolom Titik dan Maksimum; dalam bahasa Indonesia namanya “Sembuhkan”). Pilih yang hijau. Supaya tidak tertukar, beri node buatanmu nama yang belum ada di YopNext."),
  ('p', "Di kartu yang sudah dipasang: menu pertama untuk memilih objek (di dalam skrip namanya `self`), lalu ada kolom **quantite**. Di kanan, ada tiga keluaran: **soigne**, **deja_plein**, dan **{N:ensuite}**."),
 
  ('img', 'noeud_script_5.jpg', "Kartu “Soigner” milikmu: kolom quantite dan keluaran soigne, deja_plein, {N:ensuite}"),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "Langkah berikutnya", 'plus'),
  ('p', "Skrip juga bisa **memberikan nilai** tanpa kepala node: pasang node hijau **{N:Valeur d'un script}** dan pilih skripnya; nilainya adalah apa yang dikembalikan skrip dengan `return`."),
  ('code', 'vert'),
- ('p', "Semua perintah yang dipahami skrip ada di panduan [Skrip di YopD](guide:scripts)."),
+ ('p', "Semua perintah yang dipahami skrip ada di panduan [Skrip di YopNext](guide:scripts)."),
 ]

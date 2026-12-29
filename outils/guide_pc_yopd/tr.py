@@ -1,23 +1,23 @@
-"""Guide « YopD sur PC » (YopD), langue : tr. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Bilgisayarda YopD (Windows): kurma ve .exe olarak aktarma"
-MENU = "Bilgisayarda YopD"
+"""Guide « YopNext sur PC » (YopNext), langue : tr. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Bilgisayarda YopNext (Windows): kurma ve .exe olarak aktarma"
+MENU = "Bilgisayarda YopNext"
 SOUS_TITRE = "Kılavuz · Windows sürümü"
-DESCRIPTION = "YopD, Windows 10 ve 11 yüklü bilgisayarlar için de var: bilgisayar sürümünü kur, projeni tabletten bilgisayara taşı ve oyununu .exe olarak aktar."
-DEPUIS = "ℹ️ Windows'ta YopD için, Windows deneme sürümü 11'dan itibaren."
-PIED = "YopD · Bilgisayarda YopD"
+DESCRIPTION = "YopNext, Windows 10 ve 11 yüklü bilgisayarlar için de var: bilgisayar sürümünü kur, projeni tabletten bilgisayara taşı ve oyununu .exe olarak aktar."
+DEPUIS = "ℹ️ Windows'ta YopNext için, Windows deneme sürümü 11'dan itibaren."
+PIED = "YopNext · Bilgisayarda YopNext"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
- ('p', "Android'dekiyle aynı YopD, ama fare ve büyük ekranla. Oyuna tabletinde başlayıp bilgisayarında devam edebilirsin. Bilgisayar sürümü, tek bir **.exe** dosyası hâlinde Windows oyunu da yapabilir."),
+ ('p', "Android'dekiyle aynı YopNext, ama fare ve büyük ekranla. Oyuna tabletinde başlayıp bilgisayarında devam edebilirsin. Bilgisayar sürümü, tek bir **.exe** dosyası hâlinde Windows oyunu da yapabilir."),
  ('tip', "Bilgisayar sürümü her deneme sürümünde gelişiyor. Projelerinin bir kopyasını saklamayı unutma."),
 
- ('h2', "YopD'yi kurmak", 'installer'),
+ ('h2', "YopNext'i kurmak", 'installer'),
  ('ol', [
   "Bilgisayarını kontrol et: 64 bit Windows 10 veya 11 gerekir.",
-  "Windows sürümünü (zip dosyası) [YopD sayfasından](accueil:essai) indir.",
-  "Zip dosyasına sağ tıkla, sonra “Tümünü ayıkla”yı seç. YopD'yi zip'in içinden başlatma.",
-  "`YopD` klasörünü aç, sonra `YopD.exe` dosyasına çift tıkla.",
+  "Windows sürümünü (zip dosyası) [YopNext sayfasından](accueil:essai) indir.",
+  "Zip dosyasına sağ tıkla, sonra “Tümünü ayıkla”yı seç. YopNext'i zip'in içinden başlatma.",
+  "`YopNext` klasörünü aç, sonra `YopNext.exe` dosyasına çift tıkla.",
  ]),
- ('tip', "`YopD.pak` dosyasını `YopD.exe` ile aynı yerde bırak: YopD'nin başlamak için ona ihtiyacı var."),
+ ('tip', "`YopNext.pak` dosyasını `YopNext.exe` ile aynı yerde bırak: YopNext'in başlamak için ona ihtiyacı var."),
 
  ('h2', "Fare ve klavye", 'souris'),
  ('ul', [
@@ -42,16 +42,16 @@ BLOCS = [
  ('h2', "Oyunu bilgisayardan yayımlamak", 'publier'),
  ('p', "**{N:Projet}** → **{N:Publier le jeu (.exe, page web)...}** yolunu aç. Bilgisayarda bir Windows oyunu (.exe) ya da bir web oyunu yapabilirsin:"),
  ('ul', [
-  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: Windows bilgisayarlar için bir oyun. Android'deki YopD'de bu düğme yok.",
+  "✅ **{N:Exporter le jeu pour Windows (.exe)}**: Windows bilgisayarlar için bir oyun. Android'deki YopNext'te bu düğme yok.",
   "✅ **{N:Exporter le jeu web (un fichier HTML)}**: tarayıcıda açılan bir sayfa.",
   "❌ **{N:Exporter le jeu en APK (Android)}**: bilgisayarda henüz mümkün değil. Projeni bir Android cihaza taşı ve APK'yı orada aktar.",
  ]),
 
  ('h2', ".exe hâlindeki oyun", 'exe'),
  ('ul', [
-  "**Tek bir dosya**, yaklaşık 30-40 MB. Olduğu gibi ver: oyuncunun YopD'ye ihtiyacı yok.",
+  "**Tek bir dosya**, yaklaşık 30-40 MB. Olduğu gibi ver: oyuncunun YopNext'e ihtiyacı yok.",
   "**Tam ekran**: oyun tam ekran başlar. F11 modu değiştirir. Esc önce tam ekrandan çıkar, sonra oyunu kapatır.",
-  "**Simge**: projene `icon` adlı bir resim ekle. Yoksa oyun YopD simgesini kullanır.",
+  "**Simge**: projene `icon` adlı bir resim ekle. Yoksa oyun YopNext simgesini kullanır.",
   "**Windows uyarısı**: dosya imzalı olmadığı için oyuncu “Windows bilgisayarınızı korudu” yazısını görebilir. Ona haber ver.",
   "**Yeni sürüm**: aynı oyun adını koru; oyuncu kayıtlı oyunlarını yeniden bulur.",
  ]),
@@ -60,14 +60,14 @@ BLOCS = [
  ('ul', [
   "**APK yapmak**: bir Android cihaz gerekir.",
   "**Video oynatmak**: şimdilik yalnızca Android'de ve web oyununda çalışır.",
-  "**YopD'nin içinde betik yazmak**: betik Windows Not Defteri'nde açılır.",
+  "**YopNext'in içinde betik yazmak**: betik Windows Not Defteri'nde açılır.",
  ]),
 
  ('h2', "Çalışmazsa", 'souci'),
  ('ul', [
   "**“Windows bilgisayarınızı korudu”**: deneme sürümü imzalı değil. Dosyan gerçekten bizim sitemizden veya Discord'umuzdan geldiyse “Ek bilgi”yi, sonra “Yine de çalıştır”ı seç.",
-  "**YopD başlamıyor**: zip'in ayıklandığını ve `YopD.pak` dosyasının `YopD.exe` ile aynı yerde olduğunu kontrol et.",
-  "**Yavaş veya bir hata var**: `YopD.exe` ile aynı yerdeki `DIAGNOSTIC.txt` dosyasını bize [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden gönder. İçinde kişisel hiçbir şey yok.",
+  "**YopNext başlamıyor**: zip'in ayıklandığını ve `YopNext.pak` dosyasının `YopNext.exe` ile aynı yerde olduğunu kontrol et.",
+  "**Yavaş veya bir hata var**: `YopNext.exe` ile aynı yerdeki `DIAGNOSTIC.txt` dosyasını bize [Discord](https://discord.gg/nHqCcqHZNQ) üzerinden gönder. İçinde kişisel hiçbir şey yok.",
  ]),
 
  ('h2', "Daha fazlası", 'plus'),

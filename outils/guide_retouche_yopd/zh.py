@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en chinois simplifié (mêmes blocs que fr.py)."""
-TITRE = "在 YopD 里修图"
+"""Guide « Retoucher une image » (YopNext), en chinois simplifié (mêmes blocs que fr.py)."""
+TITRE = "在 YopNext 里修图"
 MENU = "修图"
 SOUS_TITRE = "指南 · 附截图"
-DESCRIPTION = "在 YopD 中，修图工具不用离开引擎就能修好图片上的小毛病：擦掉多余的线、把背景变透明、重新涂一个细节、裁剪、翻转、调亮。还可以在里面一帧一帧地画像素画。"
+DESCRIPTION = "在 YopNext 中，修图工具不用离开引擎就能修好图片上的小毛病：擦掉多余的线、把背景变透明、重新涂一个细节、裁剪、翻转、调亮。还可以在里面一帧一帧地画像素画。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 279 及以后。截图为法语界面。"
-PIED = "YopD · 修图工具"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 279 及以后。截图为法语界面。"
+PIED = "YopNext · 修图工具"
 BLOCS = [
  ('h2', "它有什么用", 'but'),
- ('p', "导入的图片常常有一点**小毛病**：多了一条线、白色背景挡住了布景、角色周围有空白、颜色太暗。**{N:Retouche}**工具让你**在 YopD 里**用手指就能修好，不需要任何画图软件。"),
+ ('p', "导入的图片常常有一点**小毛病**：多了一条线、白色背景挡住了布景、角色周围有空白、颜色太暗。**{N:Retouche}**工具让你**在 YopNext 里**用手指就能修好，不需要任何画图软件。"),
  ('img', 'retouche_1.jpg', "{N:Retouche}工具：左边是图片，上面放着 8 种工具的工具栏，右边是设置"),
  ('tip', "图片后面的灰色棋盘格不是图片的一部分：它表示这里是**透明**的。在游戏里，这些地方会露出布景。"),
 

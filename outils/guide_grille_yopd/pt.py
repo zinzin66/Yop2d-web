@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : pt. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Construir com a grade magnética no YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : pt. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Construir com a grade magnética no YopNext"
 MENU = "Construir com a grade (3D)"
 SOUS_TITRE = "Guia · com capturas"
-DESCRIPTION = "Construa uma casa ou uma estrada em 3D no YopD: a grade cola as peças borda com borda, com pincel, retângulo e borracha, e as paredes são sólidas."
+DESCRIPTION = "Construa uma casa ou uma estrada em 3D no YopNext: a grade cola as peças borda com borda, com pincel, retângulo e borracha, e as paredes são sólidas."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 276. As capturas estão em francês."
-PIED = "YopD · Construir com a grade (3D)"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 276. As capturas estão em francês."
+PIED = "YopNext · Construir com a grade (3D)"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
  ('p', "Em uma cena 3D, a grade magnética cola as peças borda com borda: paredes, pisos, estradas. Você constrói uma casa sem ajustar cada posição à mão."),

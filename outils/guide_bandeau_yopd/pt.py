@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : pt. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Mover, girar e inclinar um objeto 3D no YopD"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : pt. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Mover, girar e inclinar um objeto 3D no YopNext"
 MENU = "Mover, girar, inclinar (3D)"
 SOUS_TITRE = "Guia · com capturas"
-DESCRIPTION = "A pequena barra dos objetos 3D do YopD: mover, girar, inclinar, aumentar, pôr no chão. Para fazer um escorregador, um telhado ou um barril deitado."
+DESCRIPTION = "A pequena barra dos objetos 3D do YopNext: mover, girar, inclinar, aumentar, pôr no chão. Para fazer um escorregador, um telhado ou um barril deitado."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 280. As capturas estão em francês."
-PIED = "YopD · Mover, girar, inclinar (3D)"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 280. As capturas estão em francês."
+PIED = "YopNext · Mover, girar, inclinar (3D)"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
  ('p', "Numa cena 3D, uma pequena barra aparece assim que você toca num objeto. Ela serve para mover, girar, inclinar e mudar o tamanho: um escorregador, um telhado, um barril deitado."),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**: fecha a barra, e nenhum objeto fica escolhido. Prático quando não há mais espaço vazio para tocar.",
  ]),
  ('img', 'bandeau_3.jpg', "Com {N:Taille}: três cubos coloridos e o cubo branco no meio"),
- ('tip', "A barra atrapalha? Arraste-a pela alça, os 3 tracinhos à esquerda. O YopD lembra o lugar dela."),
+ ('tip', "A barra atrapalha? Arraste-a pela alça, os 3 tracinhos à esquerda. O YopNext lembra o lugar dela."),
 
  ('h2', "Fazer um escorregador", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "Um telhado: um lado inclinado 35, o outro -35"),
 
  ('h2', "Inclinar durante o jogo", 'jeu'),
- ('p', "O nó **{N:Pencher un objet (3D)}** inclina um objeto enquanto o jogo está rodando: uma ponte levadiça, um alçapão, uma gangorra. É preciso o YopD a partir do teste 281."),
+ ('p', "O nó **{N:Pencher un objet (3D)}** inclina um objeto enquanto o jogo está rodando: uma ponte levadiça, um alçapão, uma gangorra. É preciso o YopNext a partir do teste 281."),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**: o sentido. **{N:Tout droit}** deixa o objeto reto de novo.",
   "**{N:Angle (°)}**: o mesmo número que em **{N:Réglages}**. **{N:Secondes}**: a duração do movimento; 0 = de uma vez.",

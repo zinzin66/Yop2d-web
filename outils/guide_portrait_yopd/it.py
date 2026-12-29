@@ -1,14 +1,14 @@
-"""Guide « Portrait animé » (YopD), italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Portrait animé » (YopNext), italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Il ritratto animato: un'immagine che sbatte le palpebre e parla"
 MENU = "Ritratto animato"
 SOUS_TITRE = "Guida · con un video e schermate"
-DESCRIPTION = "In YopD, una sola immagine di un personaggio visto di fronte diventa un ritratto vivo: sbatte le palpebre, respira, inclina la testa e parla. Basta contornare con il dito la testa, gli occhi e la bocca."
+DESCRIPTION = "In YopNext, una sola immagine di un personaggio visto di fronte diventa un ritratto vivo: sbatte le palpebre, respira, inclina la testa e parla. Basta contornare con il dito la testa, gli occhi e la bocca."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, dalla versione di prova 210. Il video e le schermate vengono dalla versione di prova 211, in francese."
-PIED = "YopD · il ritratto animato"
+DEPUIS = "ℹ️ Per YopNext, dalla versione di prova 210. Il video e le schermate vengono dalla versione di prova 211, in francese."
+PIED = "YopNext · il ritratto animato"
 BLOCS = [
  ('h2', "Che cosa faremo", 'but'),
- ('p', "Con **una sola immagine** di un personaggio, YopD crea un ritratto vivo: **sbatte le palpebre**, **respira**, **inclina la testa** e **parla** (la bocca si apre e si chiude). Devi solo mostrare a YopD dove sono la testa, gli occhi, la bocca e il collo."),
+ ('p', "Con **una sola immagine** di un personaggio, YopNext crea un ritratto vivo: **sbatte le palpebre**, **respira**, **inclina la testa** e **parla** (la bocca si apre e si chiude). Devi solo mostrare a YopNext dove sono la testa, gli occhi, la bocca e il collo."),
  ('video', 'k1eGkgPxdeE', "Il video: creare un ritratto animato dall'inizio alla fine"),
  ('tip', "Scegli un'immagine in cui il personaggio è **visto di fronte**, con gli occhi ben aperti. Con uno sfondo trasparente il risultato è più pulito."),
 
@@ -47,7 +47,7 @@ BLOCS = [
  ]),
  ('tip', "Per lo **zoom**, allarga due dita sull'immagine, con qualsiasi strumento. Durante lo zoom non si disegna nulla."),
  ('img', 'portrait_4.jpg', "Il contorno dell'occhio sinistro, a punti: il punto bianco è selezionato, {N:Enlever} è pronto"),
- ('p', "Una volta contornata la testa, YopD mette **da solo** gli occhi e la bocca una prima volta (il pulsante **{N:Trouver pour moi}** fa lo stesso). Controlla ogni scheda e correggi quello che è fuori posto. Tocca un occhio o la bocca sull'immagine per passare direttamente a quella parte."),
+ ('p', "Una volta contornata la testa, YopNext mette **da solo** gli occhi e la bocca una prima volta (il pulsante **{N:Trouver pour moi}** fa lo stesso). Controlla ogni scheda e correggi quello che è fuori posto. Tocca un occhio o la bocca sull'immagine per passare direttamente a quella parte."),
  ('att', "Contorna la testa **con un po' di margine**, capelli compresi: una ciocca che esce dal contorno resta ferma quando la testa si inclina."),
  ('img', 'portrait_5.jpg', "Tutte le parti sono fatte: ogni scheda ha il suo segno di spunta ✓"),
  ('p', "Ultima scheda, **{N:Cou}**: c'è un punto giallo sotto il mento. La testa si inclina intorno a quel punto. Trascinalo se serve."),

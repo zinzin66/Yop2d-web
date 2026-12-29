@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fabrique les modules de YopD faits à partir des packs du Yop2D actuel, mais RANGÉS POUR YOPD (zips dans yopd/modules/, 23/12/2026) :
+"""Fabrique les modules de YopNext faits à partir des packs du Yop2D actuel, mais RANGÉS POUR YOPD (zips dans yopd/modules/, 23/12/2026) :
 personnages (pack personnages_vn), heros (pack duelyst), donjon (pack donjon). Les packs d'origine ne changent pas.
 
-Pourquoi pas le zip du pack, comme les bruitages ? YopD (essais 240 et suivants) ne montre que des images .png, ne copie que les images de la liste
+Pourquoi pas le zip du pack, comme les bruitages ? YopNext (essais 240 et suivants) ne montre que des images .png, ne copie que les images de la liste
 « ap » d'une animation, et range une animation dans Animations/<nom du dossier de l'image>/ :
 - les personnages passent de .webp à .png, avec leur nom dans le nom du fichier (angie_fachee.png) ;
 - une animation = UN dossier par personnage, et « ap » contient TOUTES ses animations (l'aperçu les joue à la suite) ;
-- une animation commence par son action (marche_1.png, attaque_1.png) : YopD reconnaît la marche, l'attaque, « touché » et la mort au DÉBUT du nom ;
+- une animation commence par son action (marche_1.png, attaque_1.png) : YopNext reconnaît la marche, l'attaque, « touché » et la mort au DÉBUT du nom ;
 - l'animation « repos » s'appelle « arret » : elle arrive la première dans l'ordre alphabétique, donc un personnage posé est au repos.
 
 Lancer : python3 outils/creer_modules_packs_yopd.py  puis  python3 outils/generer_modules_yopd.py (textes et liste)

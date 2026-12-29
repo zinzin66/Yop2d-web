@@ -1,11 +1,11 @@
-"""Guide « Comportement » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Perilaku objek di YopD"
+"""Guide « Comportement » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Perilaku objek di YopNext"
 MENU = "Perilaku"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, perilaku membuat objek berjalan, melompat, jatuh, atau berpatroli tanpa satu node pun. 8 cara bergerak dan semua pengaturannya, dengan tangkapan layar."
+DESCRIPTION = "Di YopNext, perilaku membuat objek berjalan, melompat, jatuh, atau berpatroli tanpa satu node pun. 8 cara bergerak dan semua pengaturannya, dengan tangkapan layar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
-PIED = "YopD · Perilaku"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
+PIED = "YopNext · Perilaku"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "**Perilaku** menentukan cara objek bergerak saat permainan: menghalangi, jatuh, berlari dan melompat, berpatroli... Kamu memilih dari daftar, mengatur beberapa angka, dan semuanya jalan **tanpa satu node pun**."),

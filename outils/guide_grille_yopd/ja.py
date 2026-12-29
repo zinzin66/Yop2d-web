@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : ja. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "YopD の吸着グリッドで建物を作る"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : ja. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "YopNext の吸着グリッドで建物を作る"
 MENU = "グリッドで建てる（3D）"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD で 3D の家や道を作ろう。グリッドが部品を端と端でぴったり付け、ブラシ・四角形・消しゴムも使えて、壁は最初から固体です。"
+DESCRIPTION = "YopNext で 3D の家や道を作ろう。グリッドが部品を端と端でぴったり付け、ブラシ・四角形・消しゴムも使えて、壁は最初から固体です。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 276 以降。スクリーンショットはフランス語です。"
-PIED = "YopD · グリッドで建てる（3D）"
+DEPUIS = "ℹ️ YopNext テスト版 276 以降。スクリーンショットはフランス語です。"
+PIED = "YopNext · グリッドで建てる（3D）"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "3D シーンでは、吸着グリッドが部品を端と端でぴったり付けます。壁、床、道など。位置を一つずつ手で合わせなくても家が建てられます。"),

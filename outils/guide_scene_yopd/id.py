@@ -1,11 +1,11 @@
-"""Guide « Réglages de la scène » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Pengaturan adegan di YopD"
+"""Guide « Réglages de la scène » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Pengaturan adegan di YopNext"
 MENU = "Pengaturan adegan"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Jendela pengaturan adegan di YopD: gambar per detik, kamera yang mengikuti pahlawan, latar, langit, gravitasi, musik, dan gaya gambar, tanpa satu node pun."
+DESCRIPTION = "Jendela pengaturan adegan di YopNext: gambar per detik, kamera yang mengikuti pahlawan, latar, langit, gravitasi, musik, dan gaya gambar, tanpa satu node pun."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
-PIED = "YopD · Pengaturan adegan"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
+PIED = "YopNext · Pengaturan adegan"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Jendela ini mengatur hal yang menyangkut **seluruh adegan**, bukan satu objek: kamera, latar, gravitasi, musik, warna gambar."),

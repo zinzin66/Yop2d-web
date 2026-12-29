@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en japonais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD の変数"
+"""Guide « Les variables » (YopNext), en japonais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext の変数"
 MENU = "変数"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD で変数を作り、スコアや残り回数を数えたり、名前を覚えたりします。ゲーム、シーン、オブジェクトの変数を画像付きで説明します。"
+DESCRIPTION = "YopNext で変数を作り、スコアや残り回数を数えたり、名前を覚えたりします。ゲーム、シーン、オブジェクトの変数を画像付きで説明します。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。"
-PIED = "YopD · 変数"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットは英語です。"
+PIED = "YopNext · 変数"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "変数は**名前の付いた箱**です。スコア、残り回数、見つけた鍵、プレイヤーの名前など、ゲーム中の値を覚えます。中身はノードで変えます。"),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "{N:Variables}ウィンドウ：ゲーム、シーン、選んだオブジェクトの順に並びます"),
  ('ul', [
   "変数をタップすると変更できます。名前を変えると、ノードも自動で変わります。",
-  "**{N:Supprimer}**は 2 回タップします。先に、いくつのノードが使っているかを YopD が教えてくれます。",
+  "**{N:Supprimer}**は 2 回タップします。先に、いくつのノードが使っているかを YopNext が教えてくれます。",
  ]),
 
  ('h2', "1 つのオブジェクトだけに", 'objet'),

@@ -1,11 +1,11 @@
-"""Guide « Boutons et interface » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "按钮、滑块和进度条：YopD 的界面"
+"""Guide « Boutons et interface » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "按钮、滑块和进度条：YopNext 的界面"
 MENU = "按钮和界面"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 中放置和设置界面元素：带文本的按钮、滑块、开关、进度条，以及它们的颜色和样式，配有截图。"
+DESCRIPTION = "在 YopNext 中放置和设置界面元素：带文本的按钮、滑块、开关、进度条，以及它们的颜色和样式，配有截图。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。"
-PIED = "YopD · 按钮和界面"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。"
+PIED = "YopNext · 按钮和界面"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "界面元素就是玩家在屏幕上点击或阅读的东西：按钮、滑块、生命条、计数器。"),
@@ -40,7 +40,7 @@ BLOCS = [
  ('tip', "摇杆和动作按钮也有**{N:Style...}**（测试版 260 起）：颜色、底座和圆球的图片、按钮的文字和图片。"),
 
  ('h2', "更换玩家的摇杆和按钮", 'hud'),
- ('p', "YopD 会自动显示一个摇杆和一个跳跃按钮。想用自己的，就做一个 **HUD**：放在游戏上面的一个场景。"),
+ ('p', "YopNext 会自动显示一个摇杆和一个跳跃按钮。想用自己的，就做一个 **HUD**：放在游戏上面的一个场景。"),
  ('img', 'interface_5.jpg', "我们自己配色的摇杆和两个按钮，显示在 3D 游戏上面"),
  ('ol', [
   "创建一个 **2D 场景**（即使你的游戏是 3D 的），取名 `HUD`。",
@@ -50,7 +50,7 @@ BLOCS = [
   "在游戏场景里，添加这两个节点：",
  ]),
  ('img', 'prendre/{langue}/hud.png', "HUD 和游戏一起打开"),
- ('p', "YopD 的摇杆和按钮会消失，由你的来代替。把**{N:Bouton appuyé}**节点设为**{N:Action}**，就能启动你想要的动作。例子：[拿起和投掷物体](guide:prendre)。"),
+ ('p', "YopNext 的摇杆和按钮会消失，由你的来代替。把**{N:Bouton appuyé}**节点设为**{N:Action}**，就能启动你想要的动作。例子：[拿起和投掷物体](guide:prendre)。"),
  ('tip', "分数或生命条也可以放进这个 HUD：它们会留在屏幕上。"),
 
  ('h2', "滑块或进度条", 'curseur'),

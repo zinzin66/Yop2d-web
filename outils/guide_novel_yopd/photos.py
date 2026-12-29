@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Essais et images de la partie « Un mini-jeu dans ton histoire » de l'aide « Le mode Novel » (YopD), avec le robot de YopD
+"""Essais et images de la partie « Un mini-jeu dans ton histoire » de l'aide « Le mode Novel » (YopNext), avec le robot de YopNext
 (mêmes variables YOPD, YOPD_BIN et SORTIE que outils/guide_bases_yopd/recettes.py).
 
     python3 photos.py essai             -> histoire, mini-jeu (carte ou scène placée), puis retour à l'histoire (c = 1)
@@ -46,7 +46,7 @@ def projet(langue, facon='placer', ours=2.5):
             'objets': [obj('player', 'forme_carre', -3.6, -0.9, teinte='#E5484D', ordre=3, comportement=3, reglages={'commandes': 1, 'vitesse': 3.0}),
                        bloc('fenetre', 0, 0.2, 9.4, 5.4, '#2B2F4A', 0), bloc('fond', 0, 0.2, 9.0, 5.0, '#8FD3F4', 1), bloc('sol', 0, -1.9, 9.0, 0.8, '#4C8A4A', 2, comportement=1),
                        obj('ours' if fr else 'bear', 'perso:Images/Pompon/Objets/ours.png', ours, -0.8, taille=0.7, ordre=3, tag='ours' if fr else 'bear')]}
-    if facon != 'carte':  # par-dessus l'image ou dans la scène, YopD ne montre pas son joystick : le mini-jeu a le sien
+    if facon != 'carte':  # par-dessus l'image ou dans la scène, YopNext ne montre pas son joystick : le mini-jeu a le sien
         mini['objets'] += [obj('joystick', 'joystick', -6.4, -2.9, taille=1.7, teinte='#7C5CFF'), obj('saut', 'bouton_action', 6.6, -3.0, taille=1.1, teinte='#E5484D', action=2, texte_bouton='A')]
     if facon != 'photo':
         mini['noeuds'] = mini['noeuds'] + compter('mini')

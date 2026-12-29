@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue zh. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue zh. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "设置物体的接触区域"
 MENU = "接触区域"
 SOUS_TITRE = "指南 · 附截图"
-DESCRIPTION = "在 YopD 中，接触区域工具决定图像真正碰到其他物体的部分：矩形、圆形、自动轮廓或手动放点。图案周围的空白不再产生接触。"
+DESCRIPTION = "在 YopNext 中，接触区域工具决定图像真正碰到其他物体的部分：矩形、圆形、自动轮廓或手动放点。图案周围的空白不再产生接触。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 286 及以后。"
-PIED = "YopD · 接触区域"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 286 及以后。"
+PIED = "YopNext · 接触区域"
 BLOCS = [
 
  ('h2', "有什么用", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**：拖动白色圆点。**{N:Serrer sur le dessin}** 会立刻给出合适的大小。",
   "**{N:Rond}**：最适合球或圆形角色。",
-  "**{N:Automatique}**：YopD 沿着图案的轮廓，不含透明部分。用 **{N:Simple}**、**{N:Moyen}** 或 **{N:Précis}** 调整精细程度。",
+  "**{N:Automatique}**：YopNext 沿着图案的轮廓，不含透明部分。用 **{N:Simple}**、**{N:Moyen}** 或 **{N:Précis}** 调整精细程度。",
   "**{N:À la main}**：由你自己放置各个点。",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} 沿着 L 形图案：空缺处不再算在内"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "区域和图像保存在一起：所有显示这张图像的物体都会使用它，这就是 **{N:Cette image partout}**。如果从物体打开工具，可以选择 **{N:Cet objet seulement}**：其他物体不会改变。"),
 
  ('h2', "5. 不启动游戏就能试", 'essayer'),
- ('p', "点按 **{N:Essayer}**，再把橙色球拖到图案上：YopD 会告诉你有没有碰到。**{N:Faire tomber des balles}** 可以看到球在上面怎样滚动。"),
+ ('p', "点按 **{N:Essayer}**，再把橙色球拖到图案上：YopNext 会告诉你有没有碰到。**{N:Faire tomber des balles}** 可以看到球在上面怎样滚动。"),
  ('img', 'zone_4.jpg', "橙色球在区域上：接触了"),
 
  ('h2', "小知识", 'savoir'),
  ('ul', [
   "**平台角色**：最好用圆形或矩形。轮廓太精细时，角色可能会卡在小角上。",
   "**动画角色**：所有画面共用同一个区域。",
-  "**新图像**：第一次放置时，YopD 会给图案加上贴身的矩形。项目里已经用过的图像不会改变。",
+  "**新图像**：第一次放置时，YopNext 会给图案加上贴身的矩形。项目里已经用过的图像不会改变。",
   "**手指**：**{N:Au clic sur un objet}** 始终对整张图像有反应。",
  ]),
 

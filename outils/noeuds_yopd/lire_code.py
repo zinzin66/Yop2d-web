@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Lit la table des nœuds dans le CODE de YopD (Yop2DMaquette.cpp) et écrit noeuds.json : noms dans les 13 langues, réglages,
+"""Lit la table des nœuds dans le CODE de YopNext (Yop2DMaquette.cpp) et écrit noeuds.json : noms dans les 13 langues, réglages,
 choix, valeurs de départ, sorties, groupe du menu « + ». Rien n'est écrit à la main ici : tout vient du code.
-Lancé par generer_noeuds_yopd.py quand on lui donne un clone de YopD."""
+Lancé par generer_noeuds_yopd.py quand on lui donne un clone de YopNext."""
 import json, os, re
 
 ICI = os.path.dirname(os.path.abspath(__file__))

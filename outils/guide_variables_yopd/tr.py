@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en turc. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de değişkenler"
+"""Guide « Les variables » (YopNext), en turc. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te değişkenler"
 MENU = "Değişkenler"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de skor ya da can saymak veya bir adı hatırlamak için değişken oluştur: oyunun, sahnenin ya da bir nesnenin değişkeni, ekran görüntüleriyle."
+DESCRIPTION = "YopNext'te skor ya da can saymak veya bir adı hatırlamak için değişken oluştur: oyunun, sahnenin ya da bir nesnenin değişkeni, ekran görüntüleriyle."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
-PIED = "YopD · Değişkenler"
+DEPUIS = "ℹ️ YopNext için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
+PIED = "YopNext · Değişkenler"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "Değişken, oyun sırasında bir değeri hatırlayan **adı olan bir kutudur**: skor, canlar, bulunan anahtar, oyuncunun adı. Düğümler içindekini değiştirir."),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "{N:Variables} penceresi: önce oyunun, sonra sahnenin, sonra seçili nesnenin değişkenleri"),
  ('ul', [
   "Değiştirmek için bir değişkene dokun. Adını değiştirirsen düğümler kendiliğinden uyum sağlar.",
-  "**{N:Supprimer}** için iki kez dokunmak gerekir. YopD önce kaç düğümün onu kullandığını söyler.",
+  "**{N:Supprimer}** için iki kez dokunmak gerekir. YopNext önce kaç düğümün onu kullandığını söyler.",
  ]),
 
  ('h2', "Tek bir nesne için", 'objet'),

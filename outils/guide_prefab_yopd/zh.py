@@ -1,11 +1,11 @@
-"""Guide « Prefab » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "在 YopD 中创建 Prefab"
+"""Guide « Prefab » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "在 YopNext 中创建 Prefab"
 MENU = "Prefab"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 中，Prefab 就是变成一个对象的场景：带名字的角色、敌人、按钮……做一次，就能连同节点放到任何地方。"
+DESCRIPTION = "在 YopNext 中，Prefab 就是变成一个对象的场景：带名字的角色、敌人、按钮……做一次，就能连同节点放到任何地方。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为法语界面。"
-PIED = "YopD · Prefab"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为法语界面。"
+PIED = "YopNext · Prefab"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "**Prefab**是一个小场景，可以**像一个对象一样**放进另一个场景。敌人、按钮或角色**只做一次**，想放多少次都行。它的图片、文字、节点和变量都会一起带来。"),

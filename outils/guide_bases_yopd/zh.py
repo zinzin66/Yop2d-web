@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : zh. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : zh. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "用节点做基础功能"
 MENU = "用节点做基础功能"
 SOUS_TITRE = "迷你卡片：一张图、几个节点、它们的设置。就这么简单。"
-DESCRIPTION = "YopD 新手迷你卡片：移动对象、跳跃、分数、生命、切换场景、播放声音……每张卡片都有已连接节点的图片和设置。"
+DESCRIPTION = "YopNext 新手迷你卡片：移动对象、跳跃、分数、生命、切换场景、播放声音……每张卡片都有已连接节点的图片和设置。"
 DEPUIS = "**btn1**、**player**、**coin** 等名称只是示例：请使用你自己对象的名称。"
-PIED = "YopD · 用节点做基础功能"
+PIED = "YopNext · 用节点做基础功能"
 BLOCS = [
 
  ('h2', "用按钮移动对象", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**：选择 **btn1**。",
  ]),
- ('tip', "在 YopD 中，游戏会停止，并回到你的项目。"),
+ ('tip', "在 YopNext 中，游戏会停止，并回到你的项目。"),
 ]

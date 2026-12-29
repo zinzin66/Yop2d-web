@@ -1,11 +1,11 @@
-"""Guide « Caméra d'une scène 3D » (YopD), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "在 YopD 中设置 3D 场景的摄像机"
+"""Guide « Caméra d'une scène 3D » (YopNext), langue : zh. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "在 YopNext 中设置 3D 场景的摄像机"
 MENU = "3D 场景的摄像机"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 中选择 3D 游戏的视角：主角身后、主角眼中、从上往下，或和编辑器中一样，不用任何节点。"
+DESCRIPTION = "在 YopNext 中选择 3D 游戏的视角：主角身后、主角眼中、从上往下，或和编辑器中一样，不用任何节点。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为法语界面。"
-PIED = "YopD · 3D 场景的摄像机"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为法语界面。"
+PIED = "YopNext · 3D 场景的摄像机"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "由你决定玩家怎样看到你的 3D 游戏：在主角身后、用主角的眼睛、从上往下……**不需要任何节点**。"),

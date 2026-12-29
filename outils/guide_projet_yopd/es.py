@@ -1,11 +1,11 @@
-"""Guide « Le menu Projet » (YopD), en espagnol. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "El menú Proyecto de YopD: pantalla, compartir y publicar"
+"""Guide « Le menu Projet » (YopNext), en espagnol. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "El menú Proyecto de YopNext: pantalla, compartir y publicar"
 MENU = "Menú Proyecto"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "En YopD, el menú Proyecto ajusta la pantalla del juego, guarda el proyecto en un archivo zip y crea tu juego como APK de Android o página web."
+DESCRIPTION = "En YopNext, el menú Proyecto ajusta la pantalla del juego, guarda el proyecto en un archivo zip y crea tu juego como APK de Android o página web."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 254. Las capturas están en inglés."
-PIED = "YopD · Menú Proyecto"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 254. Las capturas están en inglés."
+PIED = "YopNext · Menú Proyecto"
 BLOCS = [
  ('h2', "Para qué sirve", 'but'),
  ('p', "Todo lo que afecta al juego entero está en el menú **{N:Projet}**, arriba a la izquierda."),
@@ -23,7 +23,7 @@ BLOCS = [
  ('tip', "Elige la forma al principio. Si la cambias más tarde, tendrás que recolocar los objetos."),
 
  ('h2', "Compartir el proyecto", 'partager'),
- ('p', "La ventana **{N:Partager le projet (zip)...}** sirve para guardar una copia, o para dar tu proyecto a alguien que tenga YopD."),
+ ('p', "La ventana **{N:Partager le projet (zip)...}** sirve para guardar una copia, o para dar tu proyecto a alguien que tenga YopNext."),
  ('img', 'projet_3.jpg', "Exportar o importar un proyecto"),
  ('ul', [
   "**{N:Exporter le projet (zip)}**: todo el proyecto en un solo archivo, con sus imágenes y sonidos. Elige dónde guardarlo.",
@@ -33,16 +33,16 @@ BLOCS = [
  ('tip', "**Guardar tus proyectos en internet**: al exportar, elige **Google Drive** o **Dropbox** en la ventana que pregunta dónde guardar el archivo (la aplicación debe estar instalada). Si tu tableta se estropea, tu proyecto sigue ahí."),
 
  ('h2', "Publicar el juego", 'publier'),
- ('p', "La ventana **{N:Publier le jeu (APK, page web)...}** crea el juego terminado: el jugador no necesita YopD."),
+ ('p', "La ventana **{N:Publier le jeu (APK, page web)...}** crea el juego terminado: el jugador no necesita YopNext."),
  ('img', 'projet_4.jpg', "El nombre del juego y un botón para cada tipo de juego"),
  ('ul', [
   "**{N:Nom du jeu}**: el nombre escrito bajo el icono.",
-  "**{N:Identifiant Android (vide = automatique)}**: déjalo vacío, YopD se encarga. Si lo rellenas, escribe palabras sin acentos ni espacios, separadas por puntos: `minombre.mijuego`.",
+  "**{N:Identifiant Android (vide = automatique)}**: déjalo vacío, YopNext se encarga. Si lo rellenas, escribe palabras sin acentos ni espacios, separadas por puntos: `minombre.mijuego`.",
   "**{N:Exporter le jeu en APK (Android)}**: un archivo para instalar en un teléfono o una tableta Android.",
   "**{N:Exporter le jeu web (un fichier HTML)}**: una página que se abre en un navegador, en un ordenador o un teléfono.",
-  "**{N:Exporter le jeu pour Windows (.exe)}**: un juego para Windows, solo en la versión PC de YopD. Lee [YopD en PC](guide:pc).",
+  "**{N:Exporter le jeu pour Windows (.exe)}**: un juego para Windows, solo en la versión PC de YopNext. Lee [YopNext en PC](guide:pc).",
  ]),
- ('tip', "Para actualizar un juego ya instalado, conserva el mismo nombre y el mismo identificador, y expórtalo con la misma instalación de YopD."),
+ ('tip', "Para actualizar un juego ya instalado, conserva el mismo nombre y el mismo identificador, y expórtalo con la misma instalación de YopNext."),
 
  ('h2', "Si no funciona", 'souci'),
  ('ul', [

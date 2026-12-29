@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD 中的变量"
+"""Guide « Les variables » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext 中的变量"
 MENU = "变量"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "在 YopD 中创建变量，用来计算分数、生命，或者记住名字：游戏变量、场景变量或对象变量，配有截图。"
+DESCRIPTION = "在 YopNext 中创建变量，用来计算分数、生命，或者记住名字：游戏变量、场景变量或对象变量，配有截图。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为英语界面。"
-PIED = "YopD · 变量"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为英语界面。"
+PIED = "YopNext · 变量"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "变量就是一个**有名字的盒子**，在游戏中记住一个值：分数、生命、找到的钥匙、玩家的名字。节点会改变里面的内容。"),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "{N:Variables}窗口：先是游戏的，然后是场景的，最后是所选对象的"),
  ('ul', [
   "点一个变量就能修改它。改了名字，节点会自动跟着改。",
-  "**{N:Supprimer}**需要点两次。YopD 会先告诉你有多少个节点在用它。",
+  "**{N:Supprimer}**需要点两次。YopNext 会先告诉你有多少个节点在用它。",
  ]),
 
  ('h2', "只给一个对象", 'objet'),

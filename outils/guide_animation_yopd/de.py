@@ -1,17 +1,17 @@
-"""Guide "Create an animation" for YopD, in German (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
+"""Guide "Create an animation" for YopNext, in German (same blocks as en.py). Translated by Claude, NOT PROOFREAD."""
 TITRE = "Eine Animation erstellen"
 MENU = "Animation"
 SOUS_TITRE = "Anleitung · Bilder wie im Zeichentrickfilm, Spritesheets, bewegte Objekte"
-DESCRIPTION = "Mit dem Animations-Werkzeug von YopD lässt du eine Figur aus mehreren Bildern oder einem Spritesheet laufen, und du bewegst jedes Objekt der Szene, indem du es mit dem Finger ziehst. Ohne etwas zu schreiben, mit einer Vorschau in der echten Szene."
+DESCRIPTION = "Mit dem Animations-Werkzeug von YopNext lässt du eine Figur aus mehreren Bildern oder einem Spritesheet laufen, und du bewegst jedes Objekt der Szene, indem du es mit dem Finger ziehst. Ohne etwas zu schreiben, mit einer Vorschau in der echten Szene."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 248. Das Animations-Werkzeug funktioniert in 2D-Szenen. Die Bildschirmfotos sind auf Französisch."
-PIED = "YopD · eine Animation erstellen"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 248. Das Animations-Werkzeug funktioniert in 2D-Szenen. Die Bildschirmfotos sind auf Französisch."
+PIED = "YopNext · eine Animation erstellen"
 BLOCS = [
  ('h2', "Zwei Arten von Animationen", 'deux'),
- ('p', "Um ein Spiel zum Leben zu erwecken, brauchst du zwei verschiedene Dinge. In YopD findest du sie in **einem einzigen Werkzeug**:"),
+ ('p', "Um ein Spiel zum Leben zu erwecken, brauchst du zwei verschiedene Dinge. In YopNext findest du sie in **einem einzigen Werkzeug**:"),
  ('ul', [
   "**{N:Avec plusieurs images}**: wie im Zeichentrickfilm. Fast gleiche Zeichnungen folgen sehr schnell aufeinander, und es sieht so aus, als ob die Figur läuft. Sie läuft **auf der Stelle**.",
-  "**{N:Faire bouger un objet}**: Das Objekt bewegt sich vorwärts, dreht sich, wird größer oder verschwindet. Du zeigst, wo es zu bestimmten Zeitpunkten sein soll, und YopD macht den Rest des Weges.",
+  "**{N:Faire bouger un objet}**: Das Objekt bewegt sich vorwärts, dreht sich, wird größer oder verschwindet. Du zeigst, wo es zu bestimmten Zeitpunkten sein soll, und YopNext macht den Rest des Weges.",
  ]),
  ('p', "Und du kannst **beides mischen**: ein Pinguin, der mit seinen Füßen läuft, während er den Bildschirm überquert (siehe Schritt 5)."),
 
@@ -44,21 +44,21 @@ BLOCS = [
  ]),
 
  ('h2', "3. Ein Spritesheet zerschneiden", 'planche'),
- ('p', "Im Internet sind oft alle Zeichnungen einer Figur **in einem einzigen großen Bild** gesammelt: Das ist ein Spritesheet. YopD zerschneidet es für dich."),
+ ('p', "Im Internet sind oft alle Zeichnungen einer Figur **in einem einzigen großen Bild** gesammelt: Das ist ein Spritesheet. YopNext zerschneidet es für dich."),
  ('ol', [
   "Tippe auf der Seite aus Schritt 2 auf **{N:Découper une planche...}** und wähle das Bild.",
-  "YopD findet die Anzahl bei **{N:Colonnes}** und **{N:Lignes}** von selbst. Wenn das Raster nicht passt, korrigiere es mit **–** und **+**. **{N:Trouver pour moi}** startet die Suche neu.",
+  "YopNext findet die Anzahl bei **{N:Colonnes}** und **{N:Lignes}** von selbst. Wenn das Raster nicht passt, korrigiere es mit **–** und **+**. **{N:Trouver pour moi}** startet die Suche neu.",
   "Am Anfang wird nur die erste Zeile behalten, denn oft gibt es eine Animation pro Zeile. Tippe auf eine andere Zeile oder auf **{N:Toutes}**, um das ganze Spritesheet zu behalten.",
   "Tippe auf ein Feld, um es zu behalten oder wegzulassen. Leere Felder sind schon weggelassen.",
   "Sieh dir die Vorschau an und tippe dann auf **{N:Créer l'animation}**.",
  ]),
  ('img', 'animation_3.jpg', "Ein Spritesheet mit 6 Spalten und 2 Zeilen, automatisch zerschnitten. Die erste Zeile wird behalten"),
- ('att', "Ein Spritesheet muss einen **durchsichtigen** Hintergrund haben. Ist der Hintergrund weiß oder farbig, findet YopD die Felder trotzdem, aber der Hintergrund bleibt um die Figur herum sichtbar."),
+ ('att', "Ein Spritesheet muss einen **durchsichtigen** Hintergrund haben. Ist der Hintergrund weiß oder farbig, findet YopNext die Felder trotzdem, aber der Hintergrund bleibt um die Figur herum sichtbar."),
 
  ('h2', "4. Ein Objekt bewegen", 'bouger'),
  ('p', "Tippe in der Szene auf das Objekt, das sich bewegen soll, dann auf **{N:Outils}**, **{N:Animation...}** und die Karte **{N:Faire bouger un objet}**. Du kannst es auch später in der Liste auswählen: Rechts zeigt **{N:Objets de la scène}** alles, was du schon platziert hast (Bilder, Texte, Knöpfe, Partikel …), und **{N:Images du projet}** zeigt deine Bilder."),
  ('img', 'animation_4.jpg', "Die Liste, in der du wählst, was sich bewegt: Jedes Objekt der Szene hat sein Bild"),
- ('p', "Alles beruht auf **Schlüsseln**. Ein Schlüssel ist wie ein Foto des Objekts zu einem bestimmten Zeitpunkt: wo es ist, wie groß es ist, wie schräg es steht. Zwischen zwei Schlüsseln bewegt YopD das Objekt von selbst."),
+ ('p', "Alles beruht auf **Schlüsseln**. Ein Schlüssel ist wie ein Foto des Objekts zu einem bestimmten Zeitpunkt: wo es ist, wie groß es ist, wie schräg es steht. Zwischen zwei Schlüsseln bewegt YopNext das Objekt von selbst."),
  ('ol', [
   "Unten ist die Zeitleiste. Der erste Schlüssel, bei 0 Sekunden, ist der Start. Der **rote Strich** zeigt den Zeitpunkt, an dem du gerade bist.",
   "Zieh den roten Strich zum gewünschten Zeitpunkt, zum Beispiel 1 Sekunde.",
@@ -89,7 +89,7 @@ BLOCS = [
   "Füge dahinter weitere Blöcke hinzu: laufen, springen, laufen …",
  ]),
  ('p', "Tippe auf einen Block, um **{N:Vitesse}** und **{N:Durée}** einzustellen oder um **{N:Changer l'animation...}** zu benutzen. Zwischen zwei Blöcken zeigt die Figur wieder ihre normale Animation."),
- ('tip', "Das Projekt **Animations-Test** auf der Startseite von YopD, Reiter **{N:Exemples}**, zeigt das alles: Ein Pinguin läuft, springt, dreht sich um und kommt zurück. Öffne seine Bewegung „promenade“ mit **{N:Modifier une animation...}**, um zu sehen, wie sie gemacht ist."),
+ ('tip', "Das Projekt **Animations-Test** auf der Startseite von YopNext, Reiter **{N:Exemples}**, zeigt das alles: Ein Pinguin läuft, springt, dreht sich um und kommt zurück. Öffne seine Bewegung „promenade“ mit **{N:Modifier une animation...}**, um zu sehen, wie sie gemacht ist."),
 
  ('h2', "6. Eine Animation mit einem Knoten starten", 'noeuds'),
  ('p', "Eine Bewegung, die in der Szene platziert ist, startet von selbst am Anfang des Spiels. Um sie **zu einem bestimmten Zeitpunkt** zu starten, nimmst du Knoten:"),
@@ -113,7 +113,7 @@ BLOCS = [
  ('ul', [
   "**Weniger Schlüssel sehen schöner aus.** Zwei oder drei Schlüssel ergeben oft eine weichere Bewegung als zehn.",
   "**Für eine Schleife ohne Ruck** muss der letzte Schlüssel wie der erste aussehen.",
-  "**Deine Bilder müssen alle gleich groß sein**, sonst zittert die Figur. Bei einem Spritesheet, das YopD zerschnitten hat, gibt es dieses Problem nie.",
+  "**Deine Bilder müssen alle gleich groß sein**, sonst zittert die Figur. Bei einem Spritesheet, das YopNext zerschnitten hat, gibt es dieses Problem nie.",
   "**Für einen Gegner, der hin und her läuft**, brauchst du keine Schlüssel: Die Bewegungsart **{N:Patrouille}** reicht aus.",
  ]),
 ]

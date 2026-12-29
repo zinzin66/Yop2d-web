@@ -1,26 +1,26 @@
-"""Guide « Le mode Novel » (YopD), italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Le mode Novel » (YopNext), italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "La modalità Novel: una storia fatta di carte"
 MENU = "La modalità Novel"
 SOUS_TITRE = "Presentazione · con schermate"
-DESCRIPTION = "In YopD, costruisci una visual novel come un fumetto: ogni carta è una vera scena, colleghi le carte, scegli quando passare alla successiva e aggiungi nodi solo se ne hai voglia."
+DESCRIPTION = "In YopNext, costruisci una visual novel come un fumetto: ogni carta è una vera scena, colleghi le carte, scegli quando passare alla successiva e aggiungi nodi solo se ne hai voglia."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD. Le schermate vengono dalla versione di prova 206, in francese. Questa pagina crescerà poco a poco."
-PIED = "YopD · la modalità Novel"
+DEPUIS = "ℹ️ Per YopNext. Le schermate vengono dalla versione di prova 206, in francese. Questa pagina crescerà poco a poco."
+PIED = "YopNext · la modalità Novel"
 BLOCS = [
  ('h2', "Una storia che si costruisce come un fumetto", 'idee'),
  ('p', "In modalità **{N:Novel}**, la tua storia è una **mappa**: ogni carta è una scena, e delle frecce le collegano. Vedi tutta la storia con un colpo d'occhio, con i suoi percorsi e i suoi finali."),
- ('p', "Ogni carta è una **vera scena di YopD**: sfondo, personaggi, dialogo… e tutto quello che il motore sa fare. Una storia completa, con scelte e più finali, si crea **senza nemmeno un nodo**. I nodi sono un di più, per rendere una scena ancora più viva."),
+ ('p', "Ogni carta è una **vera scena di YopNext**: sfondo, personaggi, dialogo… e tutto quello che il motore sa fare. Una storia completa, con scelte e più finali, si crea **senza nemmeno un nodo**. I nodi sono un di più, per rendere una scena ancora più viva."),
 
  ('h2', "1. Creare un progetto Novel", 'creer'),
  ('ol', [
-  "Nella pagina iniziale di YopD, tocca **{N:+ Créer un projet...}**.",
+  "Nella pagina iniziale di YopNext, tocca **{N:+ Créer un projet...}**.",
   "Scrivi il **{N:Nom du jeu}**.",
   "Sotto **{N:Première scène}**, scegli **{N:Novel}**.",
   "Scegli lo schermo: **{N:Paysage (couché)}** o **{N:Portrait (debout)}**.",
   "Tocca **{N:Créer}**.",
  ]),
  ('img', 'novel_1.jpg', "La finestra {N:Nouveau projet}, con {N:Novel} selezionato"),
- ('tip', "YopD prepara per te una **{N:Écran titre}** (la scena {N:Départ}) e il **{N:Menu du joueur}** (salvataggi, cronologia, lettura automatica…). Sono scene normali: modificale come vuoi."),
+ ('tip', "YopNext prepara per te una **{N:Écran titre}** (la scena {N:Départ}) e il **{N:Menu du joueur}** (salvataggi, cronologia, lettura automatica…). Sono scene normali: modificale come vuoi."),
 
  ('h2', "2. La mappa della storia", 'carte'),
  ('p', "Il pulsante **{N:Histoire}**, in alto, apre la mappa. Ogni carta mostra un'immagine della sua scena."),
@@ -35,12 +35,12 @@ BLOCS = [
  ('h2', "3. Collegare le carte", 'relier'),
  ('ol', [
   "Trascina la piccola freccia **▶**, a destra di una carta, fino a un'altra carta: le due scene sono collegate.",
-  "Lascia la freccia in un punto vuoto: YopD crea una **nuova scena**, già collegata.",
+  "Lascia la freccia in un punto vuoto: YopNext crea una **nuova scena**, già collegata.",
   "Due frecce che partono dalla stessa carta fanno una **scelta**: i fili diventano arancioni.",
  ]),
 
  ('h2', "4. Dentro una carta: una vera scena", 'scene'),
- ('p', "Apri una carta: è una scena di YopD, con il suo sfondo e i suoi personaggi. Una barra in basso raccoglie tutto quello che serve per raccontare:"),
+ ('p', "Apri una carta: è una scena di YopNext, con il suo sfondo e i suoi personaggi. Una barra in basso raccoglie tutto quello che serve per raccontare:"),
  ('img', 'novel_4.jpg', "La scena «Dans la maison» (Nella casa) e la barra in basso"),
  ('ul', [
   "**{N:Personnages}**: chi c'è nella scena.",
@@ -69,10 +69,10 @@ BLOCS = [
   "**{N:Voir la carte}**: torna alla mappa della storia.",
   "**{N:+ Lancer mon nœud}**: invece di andare a una scena, la freccia avvia uno dei tuoi nodi (per esempio una piccola animazione prima di proseguire).",
  ]),
- ('tip', "Tutto questo funziona **senza nodi**: YopD legge le frecce da solo. Un'intera storia, con le sue scelte, i suoi timer e più finali, si costruisce con la mappa e la finestra {N:Suite de la scène|Suite}."),
+ ('tip', "Tutto questo funziona **senza nodi**: YopNext legge le frecce da solo. Un'intera storia, con le sue scelte, i suoi timer e più finali, si costruisce con la mappa e la finestra {N:Suite de la scène|Suite}."),
 
  ('h2', "6. I nodi, per andare oltre (se vuoi)", 'noeuds'),
- ('p', "Dato che ogni carta è una vera scena, puoi aprire la sua pagina **{N:Nœuds}** e aggiungere tutto quello che YopD sa fare. Qualche idea:"),
+ ('p', "Dato che ogni carta è una vera scena, puoi aprire la sua pagina **{N:Nœuds}** e aggiungere tutto quello che YopNext sa fare. Qualche idea:"),
  ('ul', [
   "**Un video**: metti un oggetto {N:Vidéo} nella scena, poi il nodo {N:Jouer la vidéo} (un'introduzione, un ricordo, un televisore…).",
   "**Animazioni**: un personaggio che saltella, una porta che si apre, con {N:Jouer une animation}.",
@@ -92,11 +92,11 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "Nella scena della storia"),
  ('p', "**Per tornare alla storia**, decide il minigioco. Quando il giocatore ha vinto, usa {N:Aller à la scène} e scegli il seguito. Le variabili conservano il loro valore: un punteggio o una scelta conta ancora dopo."),
  ('img', 'novel/{langue}/gagner.png', "Nel minigioco: il giocatore tocca l'orso e la storia continua"),
- ('att', "Con {N:Placer une scène}, YopD non mostra il suo joystick. Aggiungi un **{N:Joystick}** e un **{N:Bouton d'action}** nella scena del minigioco."),
+ ('att', "Con {N:Placer une scène}, YopNext non mostra il suo joystick. Aggiungi un **{N:Joystick}** e un **{N:Bouton d'action}** nella scena del minigioco."),
  ('att', "La freccia «{N:une variable}» viene controllata una sola volta, alla fine del dialogo. Non fa uscire da un minigioco: usa {N:Aller à la scène}."),
  ('p', "**E in 3D?** Le schede di un progetto Novel sono in 2D. Per unire una storia e un gioco in 3D, crea un progetto 2D o 3D: accetta i due tipi di scene. Racconta la tua storia con i nodi {N:Dire} e {N:Poser un choix}, senza la mappa."),
 
  ('h2', "Per andare oltre", 'plus'),
- ('p', "Per vedere una storia completa, apri la scheda **{N:Exemples}** della pagina iniziale di YopD e scarica «Dov'è Pompon?»: timer, chiave nascosta, forziere con codice, nome del giocatore e 4 finali."),
+ ('p', "Per vedere una storia completa, apri la scheda **{N:Exemples}** della pagina iniziale di YopNext e scarica «Dov'è Pompon?»: timer, chiave nascosta, forziere con codice, nome del giocatore e 4 finali."),
  ('p', "Vuoi un nodo tutto tuo? Leggi [Creare un nodo con uno script](guide:noeud-script)."),
 ]

@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en espagnol (mêmes blocs que fr.py)."""
+"""Guide « Écrire et placer un texte » (YopNext), en espagnol (mêmes blocs que fr.py)."""
 TITRE = "Escribir y colocar un texto en tu juego"
 MENU = "Texto"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "En YopD, la ventana Texto sirve para escribir una puntuación, una instrucción o un mensaje, colocarlo con el dedo sobre la escena real y elegir su fuente, su color y su contorno."
+DESCRIPTION = "En YopNext, la ventana Texto sirve para escribir una puntuación, una instrucción o un mensaje, colocarlo con el dedo sobre la escena real y elegir su fuente, su color y su contorno."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 252. Las capturas están en francés."
-PIED = "YopD · la ventana Texto"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 252. Las capturas están en francés."
+PIED = "YopNext · la ventana Texto"
 BLOCS = [
  ('h2', "Lo que vamos a hacer", 'but'),
  ('p', "Una puntuación, una instrucción, el nombre de un botón: la ventana **Texto** permite **escribir**, **colocar** y **decorar** un texto en un mismo sitio, viendo tu escena real mientras lo ajustas."),

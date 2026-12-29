@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue pt. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue pt. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Ajustar a área de contato de um objeto"
 MENU = "Área de contato"
 SOUS_TITRE = "Guia · com capturas de tela"
-DESCRIPTION = "No YopD, a ferramenta Área de contato diz onde uma imagem toca de verdade nas outras: retângulo, círculo, contorno automático ou pontos à mão. Chega de contatos no vazio em volta do desenho."
+DESCRIPTION = "No YopNext, a ferramenta Área de contato diz onde uma imagem toca de verdade nas outras: retângulo, círculo, contorno automático ou pontos à mão. Chega de contatos no vazio em volta do desenho."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 286."
-PIED = "YopD · Área de contato"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 286."
+PIED = "YopNext · Área de contato"
 BLOCS = [
 
  ('h2', "Para que serve", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**: arraste os círculos brancos. **{N:Serrer sur le dessin}** deixa no tamanho certo na hora.",
   "**{N:Rond}**: a melhor escolha para uma bola ou um personagem redondo.",
-  "**{N:Automatique}**: o YopD segue o contorno do desenho, sem a parte transparente. **{N:Simple}**, **{N:Moyen}** ou **{N:Précis}** ajusta o detalhe.",
+  "**{N:Automatique}**: o YopNext segue o contorno do desenho, sem a parte transparente. **{N:Simple}**, **{N:Moyen}** ou **{N:Précis}** ajusta o detalhe.",
   "**{N:À la main}**: você mesmo coloca os pontos.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} seguiu o desenho em L: o vão não conta mais"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "A área fica guardada com a imagem: todos os objetos que a mostram usam essa área, é **{N:Cette image partout}**. Se você abrir a ferramenta a partir de um objeto, pode escolher **{N:Cet objet seulement}**: os outros não mudam."),
 
  ('h2', "5. Testar sem iniciar o jogo", 'essayer'),
- ('p', "Toque em **{N:Essayer}** e arraste a bola laranja até o desenho: o YopD diz se ela toca. **{N:Faire tomber des balles}** mostra como as bolas rolam em cima."),
+ ('p', "Toque em **{N:Essayer}** e arraste a bola laranja até o desenho: o YopNext diz se ela toca. **{N:Faire tomber des balles}** mostra como as bolas rolam em cima."),
  ('img', 'zone_4.jpg', "A bola laranja está sobre a área: ela toca"),
 
  ('h2', "Bom saber", 'savoir'),
  ('ul', [
   "**Personagem de plataforma**: prefira um círculo ou um retângulo. Com um contorno preciso, ele pode prender nos cantos pequenos.",
   "**Personagem animado**: uma só área serve para todas as imagens dele.",
-  "**Imagem nova**: na primeira vez que você a coloca, o YopD põe um retângulo justo em volta do desenho. As imagens já usadas no projeto não mudam.",
+  "**Imagem nova**: na primeira vez que você a coloca, o YopNext põe um retângulo justo em volta do desenho. As imagens já usadas no projeto não mudam.",
   "**O dedo**: **{N:Au clic sur un objet}** sempre reage na imagem inteira.",
  ]),
 

@@ -1,11 +1,11 @@
-"""Guide « Bouger, tourner, pencher (3D) » (YopD), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD で 3D オブジェクトを動かす・回す・傾ける"
+"""Guide « Bouger, tourner, pencher (3D) » (YopNext), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext で 3D オブジェクトを動かす・回す・傾ける"
 MENU = "動かす・回す・傾ける（3D）"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD の 3D オブジェクト用の小さなツールバー：動かす、回す、傾ける、大きくする、地面に置く。すべり台、屋根、横になったたるが作れます。"
+DESCRIPTION = "YopNext の 3D オブジェクト用の小さなツールバー：動かす、回す、傾ける、大きくする、地面に置く。すべり台、屋根、横になったたるが作れます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 280 以降。スクリーンショットはフランス語です。"
-PIED = "YopD · 動かす・回す・傾ける（3D）"
+DEPUIS = "ℹ️ YopNext テスト版 280 以降。スクリーンショットはフランス語です。"
+PIED = "YopNext · 動かす・回す・傾ける（3D）"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "3D シーンでは、オブジェクトをタップすると小さなツールバーが出ます。動かす、回す、傾ける、大きさを変えることができます：すべり台、屋根、横になったたるなど。"),
@@ -21,7 +21,7 @@ BLOCS = [
   "**X**：ツールバーを閉じ、何も選ばれていない状態にします。タップできる空いた場所がないときに便利です。",
  ]),
  ('img', 'bandeau_3.jpg', "{N:Taille} のとき：色付きのキューブが 3 つ、真ん中に白いキューブ"),
- ('tip', "ツールバーがじゃまですか？左の取っ手（3 本の短い線）をドラッグしてください。YopD は場所を覚えています。"),
+ ('tip', "ツールバーがじゃまですか？左の取っ手（3 本の短い線）をドラッグしてください。YopNext は場所を覚えています。"),
 
  ('h2', "すべり台を作る", 'pencher'),
  ('ol', [
@@ -38,7 +38,7 @@ BLOCS = [
  ('img', 'bandeau_4.jpg', "屋根：片側は 35、もう片側は -35 傾いています"),
 
  ('h2', "ゲーム中に傾ける", 'jeu'),
- ('p', "**{N:Pencher un objet (3D)}** ノードは、ゲームの実行中にオブジェクトを傾けます。跳ね橋、落とし戸、シーソーなどです。YopD のテスト 281 以降が必要です。"),
+ ('p', "**{N:Pencher un objet (3D)}** ノードは、ゲームの実行中にオブジェクトを傾けます。跳ね橋、落とし戸、シーソーなどです。YopNext のテスト 281 以降が必要です。"),
  ('ul', [
   "**{N:En avant}**, **{N:En arrière}**, **{N:À gauche}**, **{N:À droite}**：向き。**{N:Tout droit}** でまっすぐに戻ります。",
   "**{N:Angle (°)}**：**{N:Réglages}** と同じ数字です。**{N:Secondes}**：動きの長さ。0 = 一瞬で。",

@@ -1,11 +1,11 @@
-"""Guide « Boutons et interface » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Tombol, penggeser, dan bar: antarmuka di YopD"
+"""Guide « Boutons et interface » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Tombol, penggeser, dan bar: antarmuka di YopNext"
 MENU = "Tombol dan antarmuka"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Menempatkan dan mengatur elemen antarmuka YopD: tombol dengan teks, penggeser, sakelar, bar progres, warna dan gayanya, dengan tangkapan layar."
+DESCRIPTION = "Menempatkan dan mengatur elemen antarmuka YopNext: tombol dengan teks, penggeser, sakelar, bar progres, warna dan gayanya, dengan tangkapan layar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254."
-PIED = "YopD · Tombol dan antarmuka"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254."
+PIED = "YopNext · Tombol dan antarmuka"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Elemen antarmuka adalah yang disentuh atau dibaca pemain di layar: tombol, penggeser, bar nyawa, penghitung."),
@@ -40,7 +40,7 @@ BLOCS = [
  ('tip', "Joystick dan tombol aksi juga punya **{N:Style...}** (mulai versi uji 260): warna, gambar alas dan bola, teks dan gambar tombol."),
 
  ('h2', "Mengubah joystick dan tombol pemain", 'hud'),
- ('p', "YopD menampilkan sendiri sebuah joystick dan tombol lompat. Untuk memakai milikmu, buat **HUD**: adegan yang diletakkan di atas permainan."),
+ ('p', "YopNext menampilkan sendiri sebuah joystick dan tombol lompat. Untuk memakai milikmu, buat **HUD**: adegan yang diletakkan di atas permainan."),
  ('img', 'interface_5.jpg', "Joystick dan dua tombol dengan warna kita, di atas permainan 3D"),
  ('ol', [
   "Buat **adegan 2D** (walaupun permainanmu 3D) dan beri nama `HUD`.",
@@ -50,7 +50,7 @@ BLOCS = [
   "Di adegan permainan, tambahkan dua node ini:",
  ]),
  ('img', 'prendre/{langue}/hud.png', "HUD terbuka bersama permainan"),
- ('p', "Joystick dan tombol YopD menghilang: milikmu menggantikannya. Node **{N:Bouton appuyé}**, diatur ke **{N:Action}**, menjalankan apa pun yang kamu mau. Contoh: [Mengambil dan melempar objek](guide:prendre)."),
+ ('p', "Joystick dan tombol YopNext menghilang: milikmu menggantikannya. Node **{N:Bouton appuyé}**, diatur ke **{N:Action}**, menjalankan apa pun yang kamu mau. Contoh: [Mengambil dan melempar objek](guide:prendre)."),
  ('tip', "Taruh juga skor atau bar nyawa di HUD ini: semuanya tetap di layar."),
 
  ('h2', "Penggeser atau bar", 'curseur'),

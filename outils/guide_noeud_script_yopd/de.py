@@ -1,11 +1,11 @@
-"""Guide « Créer un nœud avec un script » (YopD), allemand (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Créer un nœud avec un script » (YopNext), allemand (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Einen Knoten mit einem Skript erstellen"
 MENU = "Einen Knoten mit einem Skript erstellen"
 SOUS_TITRE = "Anleitung · Schritt für Schritt, mit Bildschirmfotos"
-DESCRIPTION = "Mach in YopD aus einem kleinen Lua-Skript einen Knoten: schreiben, prüfen, im Menü „+“ wiederfinden und mit anderen Knoten verbinden."
+DESCRIPTION = "Mach in YopNext aus einem kleinen Lua-Skript einen Knoten: schreiben, prüfen, im Menü „+“ wiederfinden und mit anderen Knoten verbinden."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD ab Testversion 199. Die Bildschirmfotos sind auf Französisch."
-PIED = "YopD · einen Knoten mit einem Skript erstellen"
+DEPUIS = "ℹ️ Für YopNext ab Testversion 199. Die Bildschirmfotos sind auf Französisch."
+PIED = "YopNext · einen Knoten mit einem Skript erstellen"
 BLOCS = [
  ('h2', "Was wir vorhaben", 'but'),
  ('p', "Wir schreiben ein kleines Skript, das den Helden heilt, und benutzen es dann wie jeden anderen Knoten: den Knoten **Soigner** (heilen), mit einem Feld und zwei Ausgängen. Ist er einmal geschrieben, kann ihn jeder platzieren, ohne das Skript je zu sehen."),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. Prüfen", 'verifier'),
- ('p', "Tippe in der Liste auf das Skript. Die Zeile ganz unten sagt, was YopD verstanden hat: „Knoten „Soigner“ · 1 Feld(er) · 2 Ausgang/Ausgänge · Menü „+“ der Knoten“. Gibt es einen Fehler, sagt sie, welchen und in welcher Zeile."),
+ ('p', "Tippe in der Liste auf das Skript. Die Zeile ganz unten sagt, was YopNext verstanden hat: „Knoten „Soigner“ · 1 Feld(er) · 2 Ausgang/Ausgänge · Menü „+“ der Knoten“. Gibt es einen Fehler, sagt sie, welchen und in welcher Zeile."),
  ('img', 'noeud_script_3.jpg', "Das Skript wird als Knoten erkannt: 1 Feld, 2 Ausgänge"),
  ('tip', "Der Name des Knotens kommt aus der Zeile `-- node:`, nicht vom Namen der Datei. Du kannst der Datei trotzdem mit {N:Renommer} einen klaren Namen geben."),
 
@@ -45,8 +45,8 @@ BLOCS = [
   "Öffne die Seite **{N:Nœuds}** und tippe auf den Button **+**.",
   "Schreibe bei {N:Chercher :} „soi“. Dein Knoten steht auch in der Gruppe {N:Jeu et scènes}.",
  ]),
- ('img', 'noeud_script_4.jpg', "Suche nach „soi“: zwei Knoten „Soigner“ (YopD auf Französisch)"),
- ('att', "Auf dem Bild gibt es **zwei** Knoten „Soigner“! Der **grüne** in der Liste ist dein Skript. Der **blaue** ist ein Knoten, den YopD schon mitbringt (Felder „Punkte“ und „Maximum“); auf Deutsch heißt er „Heilen“. Nimm den grünen. Damit du nichts verwechselst, gib deinen Knoten einen Namen, den es in YopD noch nicht gibt."),
+ ('img', 'noeud_script_4.jpg', "Suche nach „soi“: zwei Knoten „Soigner“ (YopNext auf Französisch)"),
+ ('att', "Auf dem Bild gibt es **zwei** Knoten „Soigner“! Der **grüne** in der Liste ist dein Skript. Der **blaue** ist ein Knoten, den YopNext schon mitbringt (Felder „Punkte“ und „Maximum“); auf Deutsch heißt er „Heilen“. Nimm den grünen. Damit du nichts verwechselst, gib deinen Knoten einen Namen, den es in YopNext noch nicht gibt."),
  ('p', "Auf der platzierten Karte wählt das erste Menü das Objekt (im Skript heißt es `self`), dann kommt das Feld **quantite**. Rechts sind drei Ausgänge: **soigne**, **deja_plein** und **{N:ensuite}**."),
 
  ('img', 'noeud_script_5.jpg', "Deine Karte „Soigner“: das Feld quantite und die Ausgänge soigne, deja_plein, {N:ensuite}"),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "Wie geht es weiter?", 'plus'),
  ('p', "Ein Skript kann auch ohne Knoten-Kopf **einen Wert liefern**: Platziere den grünen Knoten **{N:Valeur d'un script}** und wähle das Skript; sein Wert ist das, was das Skript mit `return` zurückgibt."),
  ('code', 'vert'),
- ('p', "Alle Befehle, die ein Skript versteht, stehen in der Anleitung [Skripte in YopD](guide:scripts)."),
+ ('p', "Alle Befehle, die ein Skript versteht, stehen in der Anleitung [Skripte in YopNext](guide:scripts)."),
 ]

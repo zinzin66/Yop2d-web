@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exemple « Essai mini-jeu » (YopD, mode Novel) : une histoire, un mini-jeu incrusté avec « Placer une scène », puis la suite.
-    python3 exemple.py <fichier.zip>  -> fabrique le projet à ouvrir dans YopD
-    python3 exemple.py essai          -> le robot de YopD y joue (mêmes variables que photos.py)"""
+"""Exemple « Essai mini-jeu » (YopNext, mode Novel) : une histoire, un mini-jeu incrusté avec « Placer une scène », puis la suite.
+    python3 exemple.py <fichier.zip>  -> fabrique le projet à ouvrir dans YopNext
+    python3 exemple.py essai          -> le robot de YopNext y joue (mêmes variables que photos.py)"""
 import json, os, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

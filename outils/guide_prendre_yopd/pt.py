@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : pt. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Pegar, segurar e lançar um objeto no YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : pt. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Pegar, segurar e lançar um objeto no YopNext"
 MENU = "Pegar e lançar um objeto"
 SOUS_TITRE = "Guia · com capturas"
-DESCRIPTION = "Pegar um objeto, segurá-lo na mão e lançá-lo em arco no YopD, em 2D, em 3D e em primeira pessoa, com os nós em imagens."
+DESCRIPTION = "Pegar um objeto, segurá-lo na mão e lançá-lo em arco no YopNext, em 2D, em 3D e em primeira pessoa, com os nós em imagens."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 280."
-PIED = "YopD · Pegar e lançar um objeto"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 280."
+PIED = "YopNext · Pegar e lançar um objeto"
 BLOCS = [
  ('p', "O herói toca numa bola: ele a pega. O jogador toca num botão: a bola sai voando. O método é o mesmo em 2D e em 3D."),
  ('img', 'prendre_1.jpg', "Em 2D: a bola na mão, depois lançada"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "Lançar em 2D", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "Uma cópia da bola sai na frente do herói e sobe um pouco"),
  ('ul', [
-  "**{N:Bouton appuyé}**: o YopD coloca sozinho o botão **{N:Action}** na tela. Para mudá-lo, leia [Botões e interface](guide:interface#hud).",
+  "**{N:Bouton appuyé}**: o YopNext coloca sozinho o botão **{N:Action}** na tela. Para mudá-lo, leia [Botões e interface](guide:interface#hud).",
   "**{N:Tirer}**: quanto maior a velocidade, mais longe vai a bola.",
   "**{N:Pousser (angle, force)}**: `90` = para cima. Quanto maior a força, mais a bola sobe. Para um lançamento reto, tire este nó.",
   "**{N:Attendre}** e depois **{N:Donner un tag}**: após meio segundo, dá para pegar a bola de novo.",

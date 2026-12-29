@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fabrique le MODULE « Particules » de YopD : 48 images de particules DESSINÉES ICI (blanches sur fond transparent, 128 x 128, pour être
-teintées par l'outil « Particules » de YopD), en 4 thèmes. Rien ne vient d'ailleurs : elles sont offertes en CC0.
+"""Fabrique le MODULE « Particules » de YopNext : 48 images de particules DESSINÉES ICI (blanches sur fond transparent, 128 x 128, pour être
+teintées par l'outil « Particules » de YopNext), en 4 thèmes. Rien ne vient d'ailleurs : elles sont offertes en CC0.
 
 Écrit : yopd/modules/particules-<empreinte>.zip (index.json, Licence.txt, Images/Packs/particules/<Thème>/<nom>.png)
         yopd/module_particules.png (la vignette de l'onglet « Modules », 640 x 360)
 Puis lancer : python3 outils/generer_modules_yopd.py   (il ajoute le module à yopd/modules.json ; ses textes en 13 langues y sont).
 
-Ajouter une image : une fonction de dessin + une ligne dans THEMES, relancer les deux scripts (nouvelle empreinte = « Mettre à jour » dans YopD).
+Ajouter une image : une fonction de dessin + une ligne dans THEMES, relancer les deux scripts (nouvelle empreinte = « Mettre à jour » dans YopNext).
 """
 import glob, hashlib, io, json, math, os, zipfile
 import numpy as np
@@ -387,11 +387,11 @@ THEMES = [
 ]
 EN_PLUS = [('Nature', 'fumee', lambda: nuage(11, 9.0)), ('Lumiere', 'trainee', trait)]  # (rangées à la fin de leur thème)
 
-LICENCE = """Module « Particules » de YopD : images de particules dessinées pour YopD.
+LICENCE = """Module « Particules » de YopNext : images de particules dessinées pour YopNext.
 Licence : Creative Commons Zero (CC0, domaine public) - https://creativecommons.org/publicdomain/zero/1.0/
 Vous pouvez les utiliser dans vos jeux, même vendus, sans rien demander ni citer personne.
 
-YopD "Particles" module: particle images drawn for YopD.
+YopNext "Particles" module: particle images drawn for YopNext.
 License: Creative Commons Zero (CC0, public domain). Use them in your games, even sold ones, with no credit needed.
 """
 

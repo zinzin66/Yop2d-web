@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Mengambil, memegang, dan melempar objek di YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : id. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Mengambil, memegang, dan melempar objek di YopNext"
 MENU = "Mengambil dan melempar objek"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Mengambil objek, memegangnya di tangan, dan melemparnya melambung di YopD, dalam 2D, 3D, dan sudut pandang orang pertama, dengan gambar node."
+DESCRIPTION = "Mengambil objek, memegangnya di tangan, dan melemparnya melambung di YopNext, dalam 2D, 3D, dan sudut pandang orang pertama, dengan gambar node."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 280."
-PIED = "YopD · Mengambil dan melempar objek"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 280."
+PIED = "YopNext · Mengambil dan melempar objek"
 BLOCS = [
  ('p', "Pahlawan menyentuh bola: ia mengambilnya. Pemain mengetuk tombol: bola melayang. Caranya sama di 2D dan 3D."),
  ('img', 'prendre_1.jpg', "Di 2D: bola di tangan, lalu dilempar"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "Melempar di 2D", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "Salinan bola melayang di depan pahlawan dan naik sedikit"),
  ('ul', [
-  "**{N:Bouton appuyé}**: YopD menambahkan sendiri tombol **{N:Action}** di layar. Untuk mengubahnya, baca [Tombol dan antarmuka](guide:interface#hud).",
+  "**{N:Bouton appuyé}**: YopNext menambahkan sendiri tombol **{N:Action}** di layar. Untuk mengubahnya, baca [Tombol dan antarmuka](guide:interface#hud).",
   "**{N:Tirer}**: makin besar kecepatannya, makin jauh bolanya.",
   "**{N:Pousser (angle, force)}**: `90` = ke atas. Makin besar kekuatannya, makin tinggi bolanya. Untuk lemparan lurus, hapus node ini.",
   "**{N:Attendre}** lalu **{N:Donner un tag}**: setelah setengah detik, bola bisa diambil lagi.",

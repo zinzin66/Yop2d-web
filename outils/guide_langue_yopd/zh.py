@@ -1,14 +1,14 @@
-"""Guide « Choisir la langue de YopD », en chinois simplifié (mêmes blocs que fr.py)."""
-TITRE = "选择 YopD 的语言"
+"""Guide « Choisir la langue de YopNext », en chinois simplifié (mêmes blocs que fr.py)."""
+TITRE = "选择 YopNext 的语言"
 MENU = "选择语言"
 SOUS_TITRE = "指南 · 13 种语言，附截图"
-DESCRIPTION = "YopD 支持 13 种语言：法语、英语、西班牙语、德语、意大利语、葡萄牙语、俄语、印尼语、土耳其语、阿拉伯语、波斯语、中文和日语。这里介绍第一次启动时怎样选择语言，以及之后怎样更换。"
+DESCRIPTION = "YopNext 支持 13 种语言：法语、英语、西班牙语、德语、意大利语、葡萄牙语、俄语、印尼语、土耳其语、阿拉伯语、波斯语、中文和日语。这里介绍第一次启动时怎样选择语言，以及之后怎样更换。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 228 及以后（13 种语言；从测试版 216 起有 9 种）。"
-PIED = "YopD · 选择语言"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 228 及以后（13 种语言；从测试版 216 起有 9 种）。"
+PIED = "YopNext · 选择语言"
 BLOCS = [
- ('h2', "YopD 的 13 种语言", 'langues'),
- ('p', "YopD 的所有内容（按钮、菜单、节点、提示消息）都有 **13 种语言**："),
+ ('h2', "YopNext 的 13 种语言", 'langues'),
+ ('p', "YopNext 的所有内容（按钮、菜单、节点、提示消息）都有 **13 种语言**："),
  ('ul', [
   "**Français**（法语）",
   "**English**（英语）",
@@ -27,19 +27,19 @@ BLOCS = [
  ('tip', "阿拉伯语和波斯语是从右往左书写的：文字靠右对齐，按钮的位置和其他语言一样。"),
 
  ('h2', "1. 第一次启动时", 'premier'),
- ('p', "第一次打开 YopD 时，会出现 **Language / Langue** 窗口。每种语言都**用它自己的文字**书写：不懂法语也能认出自己的语言。"),
+ ('p', "第一次打开 YopNext 时，会出现 **Language / Langue** 窗口。每种语言都**用它自己的文字**书写：不懂法语也能认出自己的语言。"),
  ('ol', [
   "点按你的语言。",
-  "这样就好了：窗口关闭，YopD 会用这种语言显示。",
+  "这样就好了：窗口关闭，YopNext 会用这种语言显示。",
  ]),
  ('img', 'langue_2.jpg', "Language / Langue 窗口：蓝色的是正在使用的语言（截图为法语界面）"),
 
  ('h2', "2. 以后更换语言", 'changer'),
- ('p', "你可以随时更换语言，在 YopD 的首页（显示**{N:Mes projets}**的页面）操作："),
+ ('p', "你可以随时更换语言，在 YopNext 的首页（显示**{N:Mes projets}**的页面）操作："),
  ('ol', [
   "点按右上角的**齿轮 ⚙**：**{N:Réglages}**窗口会打开。",
   "在**{N:Langue}**这一行，点按写着当前语言名称的按钮（例如“中文 ›”）。",
-  "点按新的语言：YopD 会立刻切换，不用重新启动。",
+  "点按新的语言：YopNext 会立刻切换，不用重新启动。",
  ]),
  ('img', 'reglages/{langue}.png', "{N:Réglages}窗口：{N:Langue}在最上面一行（截图为法语界面）"),
  ('p', "打开项目后，也可以从**{N:Outils}**菜单进入：点按以“编辑器语言”开头的那一行。"),
@@ -47,7 +47,7 @@ BLOCS = [
 
  ('h2', "语言会改变什么（不会改变什么）", 'effet'),
  ('ul', [
-  "**会改变**：YopD 的所有文字，包括节点的名称。",
+  "**会改变**：YopNext 的所有文字，包括节点的名称。",
   "**不会改变**你的项目：对象和场景的名称，还有游戏里的文字，都保持你写的样子。",
   "用一种语言做的项目，换成另一种语言也能正常打开：什么都不会丢失。",
  ]),
@@ -55,9 +55,9 @@ BLOCS = [
 
  ('h2', "同一个窗口里还有", 'reglages'),
  ('ul', [
-  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，用来调整 YopD 文字和按钮的大小。**{N:Petite}**给游戏留出的空间最多，适合电脑使用。",
+  "**{N:Taille}**：**{N:Petite}**、**{N:Normale}**、**{N:Grande}**或**{N:Très grande}**，用来调整 YopNext 文字和按钮的大小。**{N:Petite}**给游戏留出的空间最多，适合电脑使用。",
   "**{N:Statistiques anonymes}**：如果不想发送，取消勾选即可。",
-  "**{N:Guides}**：打开 YopD 的帮助页面（共有 13 种语言）。",
+  "**{N:Guides}**：打开 YopNext 的帮助页面（共有 13 种语言）。",
  ]),
 
  ('h2', "更进一步", 'plus'),

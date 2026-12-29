@@ -1,11 +1,11 @@
-"""Guide « Créer un nœud avec un script » (YopD), italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
+"""Guide « Créer un nœud avec un script » (YopNext), italiano (mêmes blocs que fr.py). Traduit par Claude, pas relu."""
 TITRE = "Creare un nodo con uno script"
 MENU = "Creare un nodo con uno script"
 SOUS_TITRE = "Guida · passo dopo passo, con schermate"
-DESCRIPTION = "In YopD, trasforma un piccolo script Lua in un nodo: scrivilo, controllalo, ritrovalo nel menu «+» e collegalo ad altri nodi."
+DESCRIPTION = "In YopNext, trasforma un piccolo script Lua in un nodo: scrivilo, controllalo, ritrovalo nel menu «+» e collegalo ad altri nodi."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, dalla versione di prova 199. Le schermate sono in francese."
-PIED = "YopD · creare un nodo con uno script"
+DEPUIS = "ℹ️ Per YopNext, dalla versione di prova 199. Le schermate sono in francese."
+PIED = "YopNext · creare un nodo con uno script"
 BLOCS = [
  ('h2', "Che cosa faremo", 'but'),
  ('p', "Scriviamo un piccolo script che cura l'eroe, poi lo usiamo come qualsiasi altro nodo: il nodo **Soigner** (curare), con un campo e due uscite. Una volta scritto, chiunque può metterlo nel gioco senza mai vedere lo script."),
@@ -36,7 +36,7 @@ BLOCS = [
  ]),
 
  ('h2', "3. Controllare", 'verifier'),
- ('p', "Tocca lo script nell'elenco. La riga in basso dice che cosa ha capito YopD: «Nodo «Soigner» · 1 campo/i · 2 uscita/e · menu «+» dei nodi». Se c'è un errore, dice quale e in quale riga."),
+ ('p', "Tocca lo script nell'elenco. La riga in basso dice che cosa ha capito YopNext: «Nodo «Soigner» · 1 campo/i · 2 uscita/e · menu «+» dei nodi». Se c'è un errore, dice quale e in quale riga."),
  ('img', 'noeud_script_3.jpg', "Lo script è riconosciuto come nodo: 1 campo, 2 uscite"),
  ('tip', "Il nome del nodo viene dalla riga `-- node:`, non dal nome del file. Puoi comunque dare al file un nome chiaro con {N:Renommer}."),
 
@@ -46,7 +46,7 @@ BLOCS = [
   "In {N:Chercher :}, scrivi «soi». Il tuo nodo si trova anche nella famiglia {N:Jeu et scènes}.",
  ]),
  ('img', 'noeud_script_4.jpg', "La ricerca «soi»: due nodi «Soigner»"),
- ('att', "Nella schermata ci sono **due** nodi «Soigner»! Quello **verde** è il tuo script. Quello **blu** è un nodo già presente in YopD (campi Punti e Massimo); in italiano si chiama «Cura». Scegli quello verde. Per evitare confusione, dai ai tuoi nodi un nome che non esiste già in YopD."),
+ ('att', "Nella schermata ci sono **due** nodi «Soigner»! Quello **verde** è il tuo script. Quello **blu** è un nodo già presente in YopNext (campi Punti e Massimo); in italiano si chiama «Cura». Scegli quello verde. Per evitare confusione, dai ai tuoi nodi un nome che non esiste già in YopNext."),
  ('p', "Sulla scheda del nodo: il primo menu sceglie l'oggetto (nello script si chiama `self`), poi c'è il campo **quantite**. A destra, tre uscite: **soigne**, **deja_plein** e **{N:ensuite}**."),
 
  ('img', 'noeud_script_5.jpg', "La tua scheda «Soigner»: il campo quantite e le uscite soigne, deja_plein, {N:ensuite}"),
@@ -85,5 +85,5 @@ BLOCS = [
  ('h2', "Per andare oltre", 'plus'),
  ('p', "Uno script può anche **dare un valore**, senza l'intestazione di un nodo: metti il nodo verde **{N:Valeur d'un script}** e scegli lo script; il suo valore è quello che lo script restituisce con `return`."),
  ('code', 'vert'),
- ('p', "Tutti i comandi che uno script capisce sono nella guida [Gli script in YopD](guide:scripts)."),
+ ('p', "Tutti i comandi che uno script capisce sono nella guida [Gli script in YopNext](guide:scripts)."),
 ]

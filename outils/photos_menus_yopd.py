@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Photos des menus « Outils » et « Projet » de YopD pour les aides, prises par le robot de YopD dans les 13 langues (mot « menuhaut », essai 283) :
-    YOPD=<clone de YopD> YOPD_BIN=<dossier bin compilé par outils_essai/controle/compiler.sh> SORTIE=<dossier de travail> python3 outils/photos_menus_yopd.py [langue…]
+"""Photos des menus « Outils » et « Projet » de YopNext pour les aides, prises par le robot de YopNext dans les 13 langues (mot « menuhaut », essai 283) :
+    YOPD=<clone de YopNext> YOPD_BIN=<dossier bin compilé par outils_essai/controle/compiler.sh> SORTIE=<dossier de travail> python3 outils/photos_menus_yopd.py [langue…]
         -> yopd/guides/img/menus/<langue>/outils.png et projet.png
 UN OUTIL AJOUTÉ OU DÉPLACÉ DANS LE MENU « OUTILS » DE YOPD = RELANCER (utilisées par les aides musique, titres, animation-3d, noeud-script, projet)."""
 import json, os, sys

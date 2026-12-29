@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue de. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue de. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Die Kontaktzone eines Objekts einstellen"
 MENU = "Kontaktzone"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "In YopD legt das Werkzeug Kontaktzone fest, wo ein Bild die anderen wirklich berührt: Rechteck, Kreis, automatischer Umriss oder Punkte von Hand. Schluss mit Berührungen im leeren Raum um die Zeichnung."
+DESCRIPTION = "In YopNext legt das Werkzeug Kontaktzone fest, wo ein Bild die anderen wirklich berührt: Rechteck, Kreis, automatischer Umriss oder Punkte von Hand. Schluss mit Berührungen im leeren Raum um die Zeichnung."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 286."
-PIED = "YopD · Kontaktzone"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 286."
+PIED = "YopNext · Kontaktzone"
 BLOCS = [
 
  ('h2', "Wofür das gut ist", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**: Ziehe an den weißen Kreisen. **{N:Serrer sur le dessin}** gibt ihm sofort die richtige Größe.",
   "**{N:Rond}**: die beste Wahl für einen Ball oder eine runde Figur.",
-  "**{N:Automatique}**: YopD folgt dem Umriss der Zeichnung, ohne den transparenten Teil. **{N:Simple}**, **{N:Moyen}** oder **{N:Précis}** bestimmt, wie fein.",
+  "**{N:Automatique}**: YopNext folgt dem Umriss der Zeichnung, ohne den transparenten Teil. **{N:Simple}**, **{N:Moyen}** oder **{N:Précis}** bestimmt, wie fein.",
   "**{N:À la main}**: Du setzt die Punkte selbst.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} ist der L-förmigen Zeichnung gefolgt: Die Lücke zählt nicht mehr"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "Die Zone gehört zum Bild: Alle Objekte, die es zeigen, benutzen sie. Das ist **{N:Cette image partout}**. Öffnest du das Werkzeug über ein Objekt, kannst du **{N:Cet objet seulement}** wählen: Die anderen ändern sich nicht."),
 
  ('h2', "5. Ausprobieren, ohne das Spiel zu starten", 'essayer'),
- ('p', "Tippe auf **{N:Essayer}** und ziehe den orangen Ball an deine Zeichnung: YopD sagt dir, ob er sie berührt. **{N:Faire tomber des balles}** zeigt, wie Bälle darauf rollen."),
+ ('p', "Tippe auf **{N:Essayer}** und ziehe den orangen Ball an deine Zeichnung: YopNext sagt dir, ob er sie berührt. **{N:Faire tomber des balles}** zeigt, wie Bälle darauf rollen."),
  ('img', 'zone_4.jpg', "Der orange Ball ist auf der Zone: Er berührt sie"),
 
  ('h2', "Gut zu wissen", 'savoir'),
  ('ul', [
   "**Plattformfigur**: Nimm lieber einen Kreis oder ein Rechteck. Mit einem genauen Umriss kann sie an kleinen Ecken hängen bleiben.",
   "**Animierte Figur**: Eine einzige Zone gilt für alle ihre Bilder.",
-  "**Neues Bild**: Wenn du es zum ersten Mal platzierst, setzt YopD ein enges Rechteck um die Zeichnung. Bilder, die dein Projekt schon benutzt, ändern sich nicht.",
+  "**Neues Bild**: Wenn du es zum ersten Mal platzierst, setzt YopNext ein enges Rechteck um die Zeichnung. Bilder, die dein Projekt schon benutzt, ändern sich nicht.",
   "**Der Finger**: **{N:Au clic sur un objet}** reagiert immer auf das ganze Bild.",
  ]),
 

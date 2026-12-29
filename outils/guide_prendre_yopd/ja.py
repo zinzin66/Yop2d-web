@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD で物を拾う・持つ・投げる"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : ja. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext で物を拾う・持つ・投げる"
 MENU = "物を拾って投げる"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD で物を拾い、手に持ち、山なりに投げる方法。2D、3D、一人称視点で、ノードの画像付き。"
+DESCRIPTION = "YopNext で物を拾い、手に持ち、山なりに投げる方法。2D、3D、一人称視点で、ノードの画像付き。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 280 以降。"
-PIED = "YopD · 物を拾って投げる"
+DEPUIS = "ℹ️ YopNext テスト版 280 以降。"
+PIED = "YopNext · 物を拾って投げる"
 BLOCS = [
  ('p', "主人公がボールに触れると、拾います。プレイヤーがボタンを押すと、ボールが飛びます。やり方は 2D でも 3D でも同じです。"),
  ('img', 'prendre_1.jpg', "2D：手に持ったボールと、投げたボール"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "2D で投げる", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "ボールのコピーが主人公の前へ飛び、少し上がります"),
  ('ul', [
-  "**{N:Bouton appuyé}**：YopD が画面に**{N:Action}**ボタンを自動で出します。変えるには[ボタンと画面の部品](guide:interface#hud)を読んでください。",
+  "**{N:Bouton appuyé}**：YopNext が画面に**{N:Action}**ボタンを自動で出します。変えるには[ボタンと画面の部品](guide:interface#hud)を読んでください。",
   "**{N:Tirer}**：速さが大きいほど、ボールは遠くへ飛びます。",
   "**{N:Pousser (angle, force)}**：`90` = 上。力が大きいほど、ボールは高く上がります。まっすぐ投げるなら、このノードを外します。",
   "**{N:Attendre}**のあと**{N:Donner un tag}**：0.5 秒たつと、またボールを拾えます。",

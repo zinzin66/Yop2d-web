@@ -1,11 +1,11 @@
-"""Guide « Créer un bruitage » (YopD), en indonésien (mêmes blocs que fr.py)."""
+"""Guide « Créer un bruitage » (YopNext), en indonésien (mêmes blocs que fr.py)."""
 TITRE = "Membuat efek suara untuk game-mu"
 MENU = "Efek suara"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, alat Efek suara membuat suara untuk game-mu: laser, lompatan, koin, ledakan… Sentuh sebuah suara, dengarkan, ubah, lalu masukkan ke game-mu. 29 suara siap pakai dan 435 suara rekaman asli."
+DESCRIPTION = "Di YopNext, alat Efek suara membuat suara untuk game-mu: laser, lompatan, koin, ledakan… Sentuh sebuah suara, dengarkan, ubah, lalu masukkan ke game-mu. 29 suara siap pakai dan 435 suara rekaman asli."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 284."
-PIED = "YopD · alat Efek suara"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 284."
+PIED = "YopNext · alat Efek suara"
 BLOCS = [
  ('h2', "Satu suara dalam tiga langkah", 'rapide'),
  ('ol', [

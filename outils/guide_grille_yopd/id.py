@@ -1,11 +1,11 @@
-"""Guide « Construire avec la grille (3D) » (YopD), langue : id. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
-TITRE = "Membangun dengan kisi magnet di YopD"
+"""Guide « Construire avec la grille (3D) » (YopNext), langue : id. Mise en forme : voir outils/generer_yopd.py. Traduit par Claude, PAS RELU."""
+TITRE = "Membangun dengan kisi magnet di YopNext"
 MENU = "Membangun dengan kisi (3D)"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Bangun rumah atau jalan 3D di YopD: kisi menempelkan bagian tepi ke tepi, dengan kuas, persegi panjang, dan penghapus, dan dindingnya padat."
+DESCRIPTION = "Bangun rumah atau jalan 3D di YopNext: kisi menempelkan bagian tepi ke tepi, dengan kuas, persegi panjang, dan penghapus, dan dindingnya padat."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 276. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · Membangun dengan kisi (3D)"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 276. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · Membangun dengan kisi (3D)"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Di adegan 3D, kisi magnet menempelkan bagian tepi ke tepi: dinding, lantai, jalan. Anda membangun rumah tanpa mengatur setiap posisi dengan tangan."),

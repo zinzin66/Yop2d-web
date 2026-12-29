@@ -1,11 +1,11 @@
-"""Guide « Créer un bruitage » (YopD), en italien (mêmes blocs que fr.py)."""
+"""Guide « Créer un bruitage » (YopNext), en italien (mêmes blocs que fr.py)."""
 TITRE = "Creare un effetto sonoro per il tuo gioco"
 MENU = "Effetti sonori"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "In YopD, lo strumento Effetti sonori crea i suoni del tuo gioco: laser, salto, moneta, esplosione… Tocchi un suono, lo senti, lo cambi e lo metti nel gioco. 29 suoni già pronti e 435 veri suoni registrati."
+DESCRIPTION = "In YopNext, lo strumento Effetti sonori crea i suoni del tuo gioco: laser, salto, moneta, esplosione… Tocchi un suono, lo senti, lo cambi e lo metti nel gioco. 29 suoni già pronti e 435 veri suoni registrati."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 284."
-PIED = "YopD · lo strumento Effetti sonori"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 284."
+PIED = "YopNext · lo strumento Effetti sonori"
 BLOCS = [
  ('h2', "Un suono in tre passi", 'rapide'),
  ('ol', [

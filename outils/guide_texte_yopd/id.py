@@ -1,11 +1,11 @@
-"""Guide « Écrire et placer un texte » (YopD), en indonésien (mêmes blocs que fr.py)."""
+"""Guide « Écrire et placer un texte » (YopNext), en indonésien (mêmes blocs que fr.py)."""
 TITRE = "Menulis dan menaruh teks di game-mu"
 MENU = "Teks"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Di YopD, jendela Teks dipakai untuk menulis skor, petunjuk, atau pesan, menaruhnya dengan jari di adegan yang sebenarnya, serta memilih font, warna, dan garis tepinya."
+DESCRIPTION = "Di YopNext, jendela Teks dipakai untuk menulis skor, petunjuk, atau pesan, menaruhnya dengan jari di adegan yang sebenarnya, serta memilih font, warna, dan garis tepinya."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 252. Tangkapan layar dalam bahasa Prancis."
-PIED = "YopD · jendela Teks"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 252. Tangkapan layar dalam bahasa Prancis."
+PIED = "YopNext · jendela Teks"
 BLOCS = [
  ('h2', "Yang akan kita buat", 'but'),
  ('p', "Skor, petunjuk, tulisan di sebuah tombol: di jendela **Teks** kamu bisa **menulis**, **menaruh**, dan **menghias** teks di satu tempat, sambil melihat adeganmu yang sebenarnya saat mengatur."),

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maquette de l'outil Bruitages</title>
-<meta name="claude:search" content="Maquette jouable de l'outil Bruitages de YopD : on choisit un bruitage tout prêt, on en invente un au hasard, on règle des curseurs et on écoute le vrai résultat. Interface sombre bleue et ambre, générateur de sons de jeu proche de sfxr.">
+<meta name="claude:search" content="Maquette jouable de l'outil Bruitages de YopNext : on choisit un bruitage tout prêt, on en invente un au hasard, on règle des curseurs et on écoute le vrai résultat. Interface sombre bleue et ambre, générateur de sons de jeu proche de sfxr.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--fond:#1A1F26;--entete:#242A33;--carte:#252B33;--survol:#2F3B45;--bord:#3A4048;--sombre:#161A20;--texte:#ECEEF0;--doux:#A0A6B2;--bleu:#85B7EB;--ambre:#FAC775;--rouge:#F08A86}
@@ -73,7 +73,7 @@ dialog::backdrop{background:#0b0e13b0}dialog h2{margin:0 0 12px;font-size:18px;c
 <main><div id="gauche"><div><input type="search" id="cherche" placeholder="Chercher un son" aria-label="Chercher un son"></div><div id="liste"></div></div>
 <div id="droite"><canvas id="onde" aria-label="Dessin du son, toucher pour écouter"></canvas>
 <div id="pages"><button id="p0">Simple</button><button id="p1">Tous les réglages</button><span id="mesure"></span></div><div id="regl"></div></div></main>
-<footer>Maquette pour YopD : les sons sont calculés pour de vrai, mais rien n'est enregistré dans un projet.</footer></div>
+<footer>Maquette pour YopNext : les sons sont calculés pour de vrai, mais rien n'est enregistré dans un projet.</footer></div>
 <dialog id="dlg"><h2>Créer le son</h2><label for="nom2">Nom</label><input type="text" id="nom2" maxlength="40"><div id="avis"></div><p class="info" id="poids"></p><div class="bas"><button id="non">Annuler</button><button id="oui" class="plein">Valider</button></div></dialog>
 <div id="toast" role="status"></div>
 <script>{
@@ -142,7 +142,7 @@ const groupe=(t,l,info)=>{const v=l.filter(x=>!q||x[1].toLowerCase().includes(q)
 groupe('Au hasard',Object.keys(HASARD).map(k=>['h:'+k,k]),'Chaque toucher invente un son différent.');
 if(mes.length)groupe('Mes bruitages',mes.map((m,i)=>['p:'+i,m.nom]));
 for(const g in G)groupe(g,G[g].map(m=>['m:'+m[0],m[0]]));
-groupe('Module Bruitages',Object.keys(MODULE).map(k=>['s:'+k,k]),`Vrais sons enregistrés. ${Object.keys(MODULE).length} exemples ici, 435 dans YopD.`);
+groupe('Module Bruitages',Object.keys(MODULE).map(k=>['s:'+k,k]),`Vrais sons enregistrés. ${Object.keys(MODULE).length} exemples ici, 435 dans YopNext.`);
 $('liste').innerHTML=o||'<p class="info">Aucun son trouvé.</p>';$('liste').scrollTop=h;$('liste').querySelectorAll('canvas').forEach(c=>obs.observe(c))}
 async function prendre(k){const t=k[0],n=k.slice(2);
 if(t==='s'&&!decodes[n]){try{await audio();const u=Uint8Array.from(atob(MODULE[n]),c=>c.charCodeAt(0)),d=await ctx.decodeAudioData(u.buffer),a=d.getChannelData(0);decodes[n]=hauteur(a.slice(),12*Math.log2(d.sampleRate/HZ))}catch{dire('Ce navigateur ne sait pas lire ce son.');return}}
@@ -191,7 +191,7 @@ $('varier').onclick=()=>{memo();b=varie(b);tout()};
 $('annuler').onclick=()=>revenir(arr,av);$('refaire').onclick=()=>revenir(av,arr);
 $('nom').oninput=()=>b.nom=$('nom').value;
 let tt;function dire(t){$('toast').textContent=t;$('toast').className='vu';clearTimeout(tt);tt=setTimeout(()=>$('toast').className='',4500)}
-$('fermer').onclick=()=>dire("Dans YopD, ce bouton ferme l'outil. Votre travail en cours est gardé.");
+$('fermer').onclick=()=>dire("Dans YopNext, ce bouton ferme l'outil. Votre travail en cours est gardé.");
 const avis=()=>{const n=$('nom2').value.trim();$('avis').textContent=!n?'Donnez un nom à votre bruitage.':mes.some(m=>m.nom===n)?`« ${n} » existe déjà : il sera remplacé.`:''};
 $('creer').onclick=()=>{$('nom2').value=b.nom;avis();$('poids').textContent=`Durée ${$('mesure').textContent}, environ ${Math.max(5,Math.round(4+son.length/HZ*9))} Ko. Le son restera modifiable.`;$('dlg').showModal()};
 $('nom2').oninput=avis;$('non').onclick=()=>$('dlg').close();

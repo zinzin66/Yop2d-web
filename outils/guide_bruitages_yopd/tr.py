@@ -1,10 +1,10 @@
 TITRE = "Oyunun için ses efekti yap"
 MENU = "Ses efektleri"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de Ses efektleri aracı oyununun seslerini yapar: lazer, zıplama, altın, patlama… Bir sese dokun, dinle, değiştir ve oyununa koy. 29 hazır ses ve 435 gerçek kayıtlı ses."
+DESCRIPTION = "YopNext'te Ses efektleri aracı oyununun seslerini yapar: lazer, zıplama, altın, patlama… Bir sese dokun, dinle, değiştir ve oyununa koy. 29 hazır ses ve 435 gerçek kayıtlı ses."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 284 numaralı deneme sürümünden itibaren."
-PIED = "YopD · Ses efektleri aracı"
+DEPUIS = "ℹ️ YopNext için, 284 numaralı deneme sürümünden itibaren."
+PIED = "YopNext · Ses efektleri aracı"
 BLOCS = [
  ('h2', "Üç adımda bir ses", 'rapide'),
  ('ol', [

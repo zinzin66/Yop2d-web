@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en japonais. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD のオブジェクトの設定"
+"""Guide « Les réglages d'un objet » (YopNext), en japonais. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext のオブジェクトの設定"
 MENU = "オブジェクトの設定"
 SOUS_TITRE = "ガイド · スクリーンショット付き"
-DESCRIPTION = "YopD の「設定」ウィンドウ（2D と 3D）：オブジェクトの場所、大きさ、画像、色、不透明度、マテリアルを変えたり、エンジン音を付けたりできます。"
+DESCRIPTION = "YopNext の「設定」ウィンドウ（2D と 3D）：オブジェクトの場所、大きさ、画像、色、不透明度、マテリアルを変えたり、エンジン音を付けたりできます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD テスト版 254 以降。スクリーンショットは英語です。"
-PIED = "YopD · オブジェクトの設定"
+DEPUIS = "ℹ️ YopNext テスト版 254 以降。スクリーンショットは英語です。"
+PIED = "YopNext · オブジェクトの設定"
 BLOCS = [
  ('h2', "何に使うの？", 'but'),
  ('p', "シーンのオブジェクトには、それぞれ自分の設定があります。名前、場所、大きさ、見た目、動き方です。すべて右側の**{N:Réglages}**ウィンドウにあります。"),

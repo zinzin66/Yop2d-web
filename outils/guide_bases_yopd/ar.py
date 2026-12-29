@@ -1,10 +1,10 @@
-"""Page « Les bases avec les nœuds » (YopD), langue : ar. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
+"""Page « Les bases avec les nœuds » (YopNext), langue : ar. Mini fiches de quelques nœuds. Mise en forme : voir outils/generer_yopd.py ; recettes et images : recettes.py."""
 TITRE = "الأساسيات باستخدام العقد"
 MENU = "الأساسيات باستخدام العقد"
 SOUS_TITRE = "بطاقات صغيرة: صورة واحدة، بضع عقد، والإعدادات. هذا كل شيء."
-DESCRIPTION = "بطاقات صغيرة للمبتدئين في YopD: تحريك عنصر، القفز، النقاط، الأرواح، تغيير المشهد، تشغيل صوت… صورة للعقد الموصولة وإعداداتها."
+DESCRIPTION = "بطاقات صغيرة للمبتدئين في YopNext: تحريك عنصر، القفز، النقاط، الأرواح، تغيير المشهد، تشغيل صوت… صورة للعقد الموصولة وإعداداتها."
 DEPUIS = "الأسماء **btn1** و**player** و**coin**… مجرد أمثلة: استخدم أسماء عناصرك."
-PIED = "YopD · الأساسيات باستخدام العقد"
+PIED = "YopNext · الأساسيات باستخدام العقد"
 BLOCS = [
 
  ('h2', "تحريك عنصر بزر", 'deplacer-bouton'),
@@ -490,5 +490,5 @@ BLOCS = [
  ('ul', [
   "**{N:Au clic sur un objet}**: اختر **btn1**.",
  ]),
- ('tip', "في YopD تتوقف اللعبة وتعود إلى مشروعك."),
+ ('tip', "في YopNext تتوقف اللعبة وتعود إلى مشروعك."),
 ]

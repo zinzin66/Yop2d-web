@@ -1,11 +1,11 @@
-"""Guide « Caméra d'une scène 3D » (YopD), langue : ar. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "ضبط كاميرا مشهد 3D في YopD"
+"""Guide « Caméra d'une scène 3D » (YopNext), langue : ar. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "ضبط كاميرا مشهد 3D في YopNext"
 MENU = "كاميرا مشهد 3D"
 SOUS_TITRE = "دليل · مع لقطات شاشة"
-DESCRIPTION = "اختيار طريقة العرض للعبة 3D في YopD: خلف البطل، أو من عينيه، أو من فوق، أو كما في المحرر، من دون أي عقدة."
+DESCRIPTION = "اختيار طريقة العرض للعبة 3D في YopNext: خلف البطل، أو من عينيه، أو من فوق، أو كما في المحرر، من دون أي عقدة."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 254. لقطات الشاشة بالفرنسية."
-PIED = "YopD · كاميرا مشهد 3D"
+DEPUIS = "ℹ️ لبرنامج YopNext ابتداءً من النسخة التجريبية 254. لقطات الشاشة بالفرنسية."
+PIED = "YopNext · كاميرا مشهد 3D"
 BLOCS = [
  ('h2', "ما فائدتها", 'but'),
  ('p', "أنت تختار كيف يرى اللاعب لعبتك 3D: خلف البطل، من عينيه، من فوق... **لا حاجة إلى أي عقدة**."),

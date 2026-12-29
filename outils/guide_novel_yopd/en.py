@@ -1,26 +1,26 @@
-"""Guide « Le mode Novel » (YopD), in English (same blocks as fr.py)."""
+"""Guide « Le mode Novel » (YopNext), in English (same blocks as fr.py)."""
 TITRE = "Novel mode: a story made of cards"
 MENU = "Novel mode"
 SOUS_TITRE = "Overview · with screenshots"
-DESCRIPTION = "In YopD, build a visual novel like a comic strip: every card is a real scene, you link the cards, choose when to move on to the next one, and add nodes only if you want to."
+DESCRIPTION = "In YopNext, build a visual novel like a comic strip: every card is a real scene, you link the cards, choose when to move on to the next one, and add nodes only if you want to."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD. The screenshots come from test build 206, in French. This page will grow little by little."
-PIED = "YopD · Novel mode"
+DEPUIS = "ℹ️ For YopNext. The screenshots come from test build 206, in French. This page will grow little by little."
+PIED = "YopNext · Novel mode"
 BLOCS = [
  ('h2', "A story you build like a comic strip", 'idee'),
  ('p', "In **{N:Novel}** mode, your story is a **map**: every card is a scene, and arrows link them. You see your whole story at a glance, with its paths and its endings."),
- ('p', "Every card is a **real YopD scene**: background, characters, dialogue… and everything the engine can do. A complete story, with choices and several endings, is made **without a single node**. Nodes are there as an extra, to make a scene even more alive."),
+ ('p', "Every card is a **real YopNext scene**: background, characters, dialogue… and everything the engine can do. A complete story, with choices and several endings, is made **without a single node**. Nodes are there as an extra, to make a scene even more alive."),
 
  ('h2', "1. Create a Novel project", 'creer'),
  ('ol', [
-  "On YopD's home screen, tap **{N:+ Créer un projet...}**.",
+  "On YopNext's home screen, tap **{N:+ Créer un projet...}**.",
   "Type the **{N:Nom du jeu}**.",
   "Under **{N:Première scène}**, choose **{N:Novel}**.",
   "Choose the screen: **{N:Paysage (couché)}** or **{N:Portrait (debout)}**.",
   "Tap **{N:Créer}**.",
  ]),
  ('img', 'novel_1.jpg', "The {N:Nouveau projet} window, with {N:Novel} chosen"),
- ('tip', "YopD makes a **{N:Écran titre}** for you (the {N:Départ} scene) and the **{N:Menu du joueur}** (saves, history, auto reading…). They are ordinary scenes: change them as you like."),
+ ('tip', "YopNext makes a **{N:Écran titre}** for you (the {N:Départ} scene) and the **{N:Menu du joueur}** (saves, history, auto reading…). They are ordinary scenes: change them as you like."),
 
  ('h2', "2. The story map", 'carte'),
  ('p', "The **{N:Histoire}** button at the top opens the map. Every card shows a picture of its scene."),
@@ -35,12 +35,12 @@ BLOCS = [
  ('h2', "3. Link the cards", 'relier'),
  ('ol', [
   "Pull the small **▶** arrow on the right of a card onto another card: the two scenes are linked.",
-  "Drop the arrow on an empty spot: YopD creates a **new scene**, already linked.",
+  "Drop the arrow on an empty spot: YopNext creates a **new scene**, already linked.",
   "Two arrows leaving the same card make a **choice**: the wires turn orange.",
  ]),
 
  ('h2', "4. Inside a card: a real scene", 'scene'),
- ('p', "Open a card: it is a YopD scene, with its background and its characters. A bar at the bottom gathers everything you need to tell the story:"),
+ ('p', "Open a card: it is a YopNext scene, with its background and its characters. A bar at the bottom gathers everything you need to tell the story:"),
  ('img', 'novel_4.jpg', "The scene “Dans la maison” (In the house) and the bottom bar"),
  ('ul', [
   "**{N:Personnages}**: who is in the scene.",
@@ -69,10 +69,10 @@ BLOCS = [
   "**{N:Voir la carte}**: back to the story map.",
   "**{N:+ Lancer mon nœud}**: instead of going to a scene, the arrow runs one of your nodes (for example a short animation before going on).",
  ]),
- ('tip', "All this works **without nodes**: YopD reads the arrows by itself. A whole story, with its choices, its timers and several endings, is built with the map and the {N:Suite de la scène|Suite} window."),
+ ('tip', "All this works **without nodes**: YopNext reads the arrows by itself. A whole story, with its choices, its timers and several endings, is built with the map and the {N:Suite de la scène|Suite} window."),
 
  ('h2', "6. Nodes, to go further (if you want)", 'noeuds'),
- ('p', "Since every card is a real scene, you can open its **{N:Nœuds}** page and add anything YopD can do. A few ideas:"),
+ ('p', "Since every card is a real scene, you can open its **{N:Nœuds}** page and add anything YopNext can do. A few ideas:"),
  ('ul', [
   "**A video**: put a {N:Vidéo} object in the scene, then the {N:Jouer la vidéo} node (an intro, a memory, a TV screen…).",
   "**Animations**: a character who hops, a door that opens, with {N:Jouer une animation}.",
@@ -92,11 +92,11 @@ BLOCS = [
  ('img', 'novel/{langue}/lancer.png', "In the story scene"),
  ('p', "**To return to the story**, the mini-game decides. When the player wins, use {N:Aller à la scène} and choose what comes next. Variables keep their value: a score or a choice still counts afterwards."),
  ('img', 'novel/{langue}/gagner.png', "In the mini-game: the player touches the bear, and the story goes on"),
- ('att', "With {N:Placer une scène}, YopD does not show its own joystick. Add a **{N:Joystick}** and a **{N:Bouton d'action}** to the mini-game scene."),
+ ('att', "With {N:Placer une scène}, YopNext does not show its own joystick. Add a **{N:Joystick}** and a **{N:Bouton d'action}** to the mini-game scene."),
  ('att', "The “{N:une variable}” arrow is checked only once, at the end of the dialogue. It does not get you out of a mini-game: use {N:Aller à la scène}."),
  ('p', "**What about 3D?** The cards of a Novel project are in 2D. To mix a story and a 3D game, create a 2D or 3D project: it accepts both kinds of scenes. Tell your story with the {N:Dire} and {N:Poser un choix} nodes, without the map."),
 
  ('h2', "To go further", 'plus'),
- ('p', "To see a complete story, open the **{N:Exemples}** tab of YopD's home screen and download “Where is Pompon?”: timer, hidden key, code chest, the player's name and 4 endings."),
+ ('p', "To see a complete story, open the **{N:Exemples}** tab of YopNext's home screen and download “Where is Pompon?”: timer, hidden key, code chest, the player's name and 4 endings."),
  ('p', "Want a node of your own? Read [Create a node with a script](guide:noeud-script)."),
 ]

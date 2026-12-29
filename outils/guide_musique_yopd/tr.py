@@ -1,11 +1,11 @@
-"""Guide « Créer une musique » (YopD), en turc (mêmes blocs que fr.py)."""
+"""Guide « Créer une musique » (YopNext), en turc (mêmes blocs que fr.py)."""
 TITRE = "Oyunun için müzik yap"
 MENU = "Müzik"
 SOUS_TITRE = "Kılavuz · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de Müzik aracı, hiç nota bilgisi gerekmeden oyununun müziğini yapar: hazır blokları yerleştirirsin, 34 çalgı arasından seçersin ya da YopD'nin bir müzik uydurmasına izin verirsin."
+DESCRIPTION = "YopNext'te Müzik aracı, hiç nota bilgisi gerekmeden oyununun müziğini yapar: hazır blokları yerleştirirsin, 34 çalgı arasından seçersin ya da YopNext'in bir müzik uydurmasına izin verirsin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 243 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · Müzik aracı"
+DEPUIS = "ℹ️ YopNext için, 243 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · Müzik aracı"
 BLOCS = [
  ('h2', "Ne yapacağız?", 'but'),
  ('p', "**Müzik** aracı, oyununun müziğini **hiç nota bilgisi gerekmeden** yapar. Bir müzik, tuğlalar gibi yan yana konan hazır **bloklardan** oluşur (bir melodi, akorlar, bir bas çizgisi, bir ritim). Her satırı bir **çalgı** çalar."),
@@ -26,14 +26,14 @@ BLOCS = [
  ]),
  ('tip', "Izgarada **iki parmakla** gezinir ve yakınlaştırırsın. Tek parmağını çalgı sütununda kaydırırsan sütun kayar."),
 
- ('h2', "3. Bırak YopD uydursun", 'inventer'),
+ ('h2', "3. Bırak YopNext uydursun", 'inventer'),
  ('ol', [
   "**{N:Inventer...}** düğmesine dokun.",
   "Bir hava seç: **{N:Joyeux}**, **{N:Calme}**, **{N:Mystère}**, **{N:Donjon}**, **{N:Pirate}**…",
   "Müzik hemen çalar. Başka bir fikir için **aynı havaya yeniden** dokun.",
   "Beğendiğinde **{N:Garder celle-ci}** düğmesine dokun.",
  ]),
- ('img', 'musique_3.jpg', "{N:Inventer une musique}: tek bir hava, YopD blokları ve çalgıları kendi seçer"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}: tek bir hava, YopNext blokları ve çalgıları kendi seçer"),
  ('p', "Hiçbir şey kaybolmaz: **↶** önceki müziğini geri getirir."),
 
  ('h2', "4. Bir blok yerleştir", 'bloc'),
@@ -66,12 +66,12 @@ BLOCS = [
   "**{N:Défiler}**: parmağın çizmek yerine ızgarayı kaydırır. Yeniden çizmek için ona bir daha dokun.",
   "**{N:Vider}** bloğun bütün notalarını siler.",
  ]),
- ('att', "Müzikte birkaç kez yerleştirilmiş bir blok, notalarını değiştirdiğinde **her yerde** değişir. O zaman YopD sana **{N:Seulement celui-ci}** seçeneğini sunar."),
+ ('att', "Müzikte birkaç kez yerleştirilmiş bir blok, notalarını değiştirdiğinde **her yerde** değişir. O zaman YopNext sana **{N:Seulement celui-ci}** seçeneğini sunar."),
 
  ('h2', "7. Sesi oluştur ve oyunda dinle", 'son'),
  ('ol', [
   "**{N:Créer le son}** düğmesine dokun: müziğin adını, süresini ve boyutunu gösteren bir pencere açılır.",
-  "İstersen **adı** değiştir, sonra **{N:Valider}** düğmesine dokun. YopD o zaman dosyayı yazar: birkaç saniye sürer.",
+  "İstersen **adı** değiştir, sonra **{N:Valider}** düğmesine dokun. YopNext o zaman dosyayı yazar: birkaç saniye sürer.",
   "**{N:Musique de cette scène}** düğmesine dokun: açık olan sahne bu müziği çalacak.",
  ]),
  ('img', 'musique_10.jpg', "{N:Créer le son} penceresi: ad, sonra {N:Valider} veya {N:Annuler}"),

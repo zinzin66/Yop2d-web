@@ -1,11 +1,11 @@
-"""Guide « Régler les lumières » (YopD), langue : ar. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "ضبط الأضواء في 2D و3D في YopD"
+"""Guide « Régler les lumières » (YopNext), langue : ar. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "ضبط الأضواء في 2D و3D في YopNext"
 MENU = "ضبط الأضواء"
 SOUS_TITRE = "دليل · مع لقطات شاشة"
-DESCRIPTION = "كيف تصنع الليل وتضع مصباحًا وتغيّر قوته في YopD، في 2D و3D، من المحرر أو بالعُقد، مع صور."
+DESCRIPTION = "كيف تصنع الليل وتضع مصباحًا وتغيّر قوته في YopNext، في 2D و3D، من المحرر أو بالعُقد، مع صور."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 276."
-PIED = "YopD · ضبط الأضواء"
+DEPUIS = "ℹ️ لبرنامج YopNext ابتداءً من النسخة التجريبية 276."
+PIED = "YopNext · ضبط الأضواء"
 BLOCS = [
  ('h2', "في 2D: الليل والعناصر التي تضيء", '2d'),
  ('p', "في 2D يكون كل شيء مضاءً في البداية. اصنع الليل أولًا، ثم اختر العناصر التي تضيء."),
@@ -50,7 +50,7 @@ BLOCS = [
  ('p', "العُقدتان **{N:Cacher}** و**{N:Montrer}** تطفئان المصباح وتشعلانه أيضًا، لكن العنصر يختفي مع ضوئه."),
  ('h2', "مصباح يرتعش ضوؤه", 'gresille'),
  ('p', "يضيء المصباح بقوة حينًا وبضعف حينًا آخر، عشوائيًا، مثل لمبة قديمة:"),
- ('img', 'lumieres/{langue}/gresille.png', "عشر مرات في الثانية يختار YopD عشوائيًا: قوي أو ضعيف"),
+ ('img', 'lumieres/{langue}/gresille.png', "عشر مرات في الثانية يختار YopNext عشوائيًا: قوي أو ضعيف"),
  ('ul', [
   "**{N:Répéter toutes les}**: `0.1` ثانية، و`0` مرات كي لا يتوقف أبدًا. صِل مخرج **{N:chaque}**.",
   "**{N:Une chance sur 100}**: في `70` % من الوقت يضيء المصباح بقوة (مخرج **{N:oui}**). وإلا يضيء بضعف (مخرج **{N:non}**).",

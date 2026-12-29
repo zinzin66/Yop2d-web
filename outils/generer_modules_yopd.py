@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Écrit yopd/modules.json : la liste des MODULES de YopD (page d'accueil de YopD, onglet « Modules »), à partir des packs du site.
+"""Écrit yopd/modules.json : la liste des MODULES de YopNext (page d'accueil de YopNext, onglet « Modules »), à partir des packs du site.
 
-Un module = un pack de packs/ (le même zip) + ses textes dans les 13 langues de YopD. Le zip n'est PAS recopié.
-MODULES ci-dessous : quels packs sont des modules, leur catégorie (sons, images, 3d, outils), l'essai minimal de YopD.
+Un module = un pack de packs/ (le même zip) + ses textes dans les 13 langues de YopNext. Le zip n'est PAS recopié.
+MODULES ci-dessous : quels packs sont des modules, leur catégorie (sons, images, 3d, outils), l'essai minimal de YopNext.
 Les textes en 9 langues viennent de packs/packs.json et du zip (index.json) ; ceux qui manquent (id, tr, ar, fa) sont ici.
 Vignettes : yopd/module_<id>.png (640 x 360), dessinées ici à partir des images du pack.
-Relancé tout seul par le robot des packs (.github/workflows/packs.yml) : un pack modifié = « Mettre à jour » dans YopD.
+Relancé tout seul par le robot des packs (.github/workflows/packs.yml) : un pack modifié = « Mettre à jour » dans YopNext.
 
 Nouveau module : une entrée dans MODULES (avec tous ses textes), puis : python3 outils/generer_modules_yopd.py
 """
@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 LANGUES = 'fr en es de it pt ru zh ja id tr ar fa'.split()
-RESTE = ['id', 'tr', 'ar', 'fa']  # les langues de YopD que les packs n'ont pas (traduites par Claude, PAS RELUES)
+RESTE = ['id', 'tr', 'ar', 'fa']  # les langues de YopNext que les packs n'ont pas (traduites par Claude, PAS RELUES)
 
 POUR_JEUX = dict(zip(LANGUES, ['Pour vos jeux', 'For your games', 'Para tus juegos', 'Für deine Spiele', 'Per i tuoi giochi', 'Para seus jogos',
     'Для ваших игр', '用于你的游戏', 'ゲーム用', 'Untuk game Anda', 'Oyunlarınız için', 'لألعابك', 'برای بازی‌های شما']))
@@ -62,7 +62,7 @@ MODULES = [
          'Symboles': ['Simbol, panah, dan tanda', 'Simgeler, oklar ve işaretler', 'رموز وأسهم وعلامات', 'نماد، پیکان و نشانه'],
          'Visages': ['Wajah dan emosi', 'Yüzler ve duygular', 'وجوه ومشاعر', 'چهره و احساس'],
          'Voyage': ['Kendaraan dan tempat', 'Ulaşım ve yerler', 'مواصلات وأماكن', 'وسیله و مکان']}},
-    # Trois packs rangés pour YopD (zips de yopd/modules/ faits par outils/creer_modules_packs_yopd.py, à relancer AVANT ce script).
+    # Trois packs rangés pour YopNext (zips de yopd/modules/ faits par outils/creer_modules_packs_yopd.py, à relancer AVANT ce script).
     # Textes : fr en es de it pt ru zh ja id tr ar fa, traduits par Claude, PAS RELUS.
     {'id': 'personnages', 'zip': 'yopd/modules/personnages-', 'categorie': 'images', 'essai_min': 240, 'libre': True,
      'noms': ['Personnages pour histoires', 'Story characters', 'Personajes para historias', 'Figuren für Geschichten', 'Personaggi per storie',
@@ -136,7 +136,7 @@ MODULES = [
              'Dinding dan pintu', 'Duvarlar ve kapılar', 'جدران وأبواب', 'دیوارها و درها'],
          'donjon/Objets': ['Objets', 'Objects', 'Objetos', 'Gegenstände', 'Oggetti', 'Objetos', 'Предметы', '物品', 'アイテム', 'Benda', 'Nesneler', 'أشياء', 'اشیا'],
          'donjon/Squelettes': ['Squelettes', 'Skeletons', 'Esqueletos', 'Skelette', 'Scheletri', 'Esqueletos', 'Скелеты', '骷髅', 'ガイコツ', 'Kerangka', 'İskeletler', 'هياكل عظمية', 'اسکلت‌ها']}},
-    # Pas un pack : un zip fait exprès pour YopD (yopd/modules/), par outils_essai/musique/module.py du dépôt yopd. Tous ses textes sont ici.
+    # Pas un pack : un zip fait exprès pour YopNext (yopd/modules/), par outils_essai/musique/module.py du dépôt yopd. Tous ses textes sont ici.
     {'id': 'instruments', 'zip': 'yopd/modules/instruments-', 'categorie': 'sons', 'essai_min': 242, 'libre': True,
      'noms': ['Instruments de musique', 'Musical instruments', 'Instrumentos musicales', 'Musikinstrumente', 'Strumenti musicali', 'Instrumentos musicais',
          'Музыкальные инструменты', '乐器', '楽器', 'Alat musik', 'Müzik aletleri', 'آلات موسيقية', 'سازهای موسیقی'],
@@ -157,8 +157,8 @@ MODULES = [
          '27 آلة حقيقية لتأليف موسيقاك: بيانو، غيتارات، قيثارة، كمان، نايات، ساكسوفون، بوق، زيلوفون، باص، طبول… (CC0).',
          '۲۷ ساز واقعی برای ساختن موسیقی شما: پیانو، گیتار، چنگ، ویولن، فلوت، ساکسیفون، ترومپت، زیلوفون، بیس، درامز… (CC0).']},
     # Pas un pack non plus : 50 images de particules dessinées par outils/creer_module_particules_yopd.py (le relancer AVANT ce script).
-    # L'outil « Particules » de YopD propose les thèmes des modules installés dans son choix d'image (essai qui suit le 244) ;
-    # avant, les images sont dans la Bibliothèque YopD comme celles des autres modules. Textes traduits par Claude, PAS RELUS.
+    # L'outil « Particules » de YopNext propose les thèmes des modules installés dans son choix d'image (essai qui suit le 244) ;
+    # avant, les images sont dans la Bibliothèque YopNext comme celles des autres modules. Textes traduits par Claude, PAS RELUS.
     {'id': 'particules', 'zip': 'yopd/modules/particules-', 'categorie': 'images', 'essai_min': 240, 'libre': True,
      'noms': ['Particules', 'Particles', 'Partículas', 'Partikel', 'Particelle', 'Partículas', 'Частицы', '粒子', 'パーティクル', 'Partikel', 'Parçacıklar', 'جسيمات', 'ذرات'],
      'pours': ["Pour l'outil Particules", 'For the Particles tool', 'Para la herramienta Partículas', 'Für das Partikel-Werkzeug', 'Per lo strumento Particelle',

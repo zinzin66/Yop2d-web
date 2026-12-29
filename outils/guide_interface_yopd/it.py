@@ -1,11 +1,11 @@
-"""Guide « Boutons et interface » (YopD), en italien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Pulsanti, cursori e barre: l'interfaccia in YopD"
+"""Guide « Boutons et interface » (YopNext), en italien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Pulsanti, cursori e barre: l'interfaccia in YopNext"
 MENU = "Pulsanti e interfaccia"
 SOUS_TITRE = "Guida · con schermate"
-DESCRIPTION = "Posare e regolare gli elementi di interfaccia di YopD: pulsante con testo, cursore, interruttore, barra di avanzamento, il loro colore e il loro stile, con immagini."
+DESCRIPTION = "Posare e regolare gli elementi di interfaccia di YopNext: pulsante con testo, cursore, interruttore, barra di avanzamento, il loro colore e il loro stile, con immagini."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Per YopD, a partire dalla versione di prova 254."
-PIED = "YopD · Pulsanti e interfaccia"
+DEPUIS = "ℹ️ Per YopNext, a partire dalla versione di prova 254."
+PIED = "YopNext · Pulsanti e interfaccia"
 BLOCS = [
  ('h2', "A cosa serve", 'but'),
  ('p', "Gli elementi di interfaccia sono ciò che il giocatore tocca o legge sullo schermo: un pulsante, un cursore, una barra della vita, un contatore."),
@@ -40,7 +40,7 @@ BLOCS = [
  ('tip', "Anche il joystick e il pulsante d'azione hanno **{N:Style...}** (dalla versione di prova 260): colori, immagine della base e della pallina, testo e immagine del pulsante."),
 
  ('h2', "Cambiare il joystick e i pulsanti del giocatore", 'hud'),
- ('p', "YopD mostra da solo un joystick e un pulsante di salto. Per mettere i tuoi, fai un **HUD**: una scena posata sopra il gioco."),
+ ('p', "YopNext mostra da solo un joystick e un pulsante di salto. Per mettere i tuoi, fai un **HUD**: una scena posata sopra il gioco."),
  ('img', 'interface_5.jpg', "Un joystick e due pulsanti con i nostri colori, sopra un gioco in 3D"),
  ('ol', [
   "Crea una **scena 2D** (anche se il tuo gioco è in 3D) e chiamala `HUD`.",
@@ -50,7 +50,7 @@ BLOCS = [
   "Nella scena del gioco, aggiungi questi due nodi:",
  ]),
  ('img', 'prendre/{langue}/hud.png', "L'HUD si apre con il gioco"),
- ('p', "Il joystick e il pulsante di YopD spariscono: i tuoi li sostituiscono. Il nodo **{N:Bouton appuyé}**, impostato su **{N:Action}**, avvia quello che vuoi. Esempio: [Prendere e lanciare un oggetto](guide:prendre)."),
+ ('p', "Il joystick e il pulsante di YopNext spariscono: i tuoi li sostituiscono. Il nodo **{N:Bouton appuyé}**, impostato su **{N:Action}**, avvia quello che vuoi. Esempio: [Prendere e lanciare un oggetto](guide:prendre)."),
  ('tip', "Metti in questo HUD anche il punteggio o la barra della vita: resteranno sullo schermo."),
 
  ('h2', "Un cursore o una barra", 'curseur'),

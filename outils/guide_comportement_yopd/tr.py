@@ -1,11 +1,11 @@
-"""Guide « Comportement » (YopD), en turc. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD'de bir nesnenin davranışı"
+"""Guide « Comportement » (YopNext), en turc. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext'te bir nesnenin davranışı"
 MENU = "Davranış"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de davranış, bir nesneyi tek bir düğüm olmadan yürütür, zıplatır, düşürür ya da devriye gezdirir. 8 hareket biçimi ve tüm ayarları, ekran görüntüleriyle."
+DESCRIPTION = "YopNext'te davranış, bir nesneyi tek bir düğüm olmadan yürütür, zıplatır, düşürür ya da devriye gezdirir. 8 hareket biçimi ve tüm ayarları, ekran görüntüleriyle."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
-PIED = "YopD · Davranış"
+DEPUIS = "ℹ️ YopNext için, 254 numaralı deneme sürümünden itibaren. Ekran görüntüleri İngilizcedir."
+PIED = "YopNext · Davranış"
 BLOCS = [
  ('h2', "Ne işe yarar", 'but'),
  ('p', "**Davranış**, bir nesnenin oyun sırasında nasıl hareket ettiğini söyler: yolu keser, düşer, koşup zıplar, devriye gezer... Listeden seçersin, birkaç sayı ayarlarsın ve **tek bir düğüm olmadan** çalışır."),

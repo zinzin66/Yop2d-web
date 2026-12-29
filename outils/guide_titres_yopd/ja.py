@@ -1,11 +1,11 @@
-"""Guide « Faire un beau titre » (YopD), en japonais (mêmes blocs que fr.py)."""
+"""Guide « Faire un beau titre » (YopNext), en japonais (mêmes blocs que fr.py)."""
 TITRE = "ゲームのきれいなタイトルを作ろう"
 MENU = "タイトル"
 SOUS_TITRE = "ガイド · 画面の写真つき"
-DESCRIPTION = "YopDの「タイトル」ツールなら、文字がゲームのロゴに変わります。12種類のテンプレート、色の組み合わせ、立体感、文字の中の画像、アニメーションが、ノードなしで使えます。"
+DESCRIPTION = "YopNextの「タイトル」ツールなら、文字がゲームのロゴに変わります。12種類のテンプレート、色の組み合わせ、立体感、文字の中の画像、アニメーションが、ノードなしで使えます。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopDのテスト版252以降が対象です。画面の写真はフランス語です。"
-PIED = "YopD · タイトルツール"
+DEPUIS = "ℹ️ YopNextのテスト版252以降が対象です。画面の写真はフランス語です。"
+PIED = "YopNext · タイトルツール"
 BLOCS = [
  ('h2', "これから作るもの", 'but'),
  ('p', "**{N:Titres}**ツールは、短い言葉を**本物のゲームのタイトル**に変えます。金、氷、炎の文字に、立体感や影、さらにアニメーションもつけられます。すべてタッチするだけで、**お絵かきソフトはいりません**。"),

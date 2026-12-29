@@ -7,6 +7,15 @@ Le code du moteur est dans le dépôt **PRIVÉ** `zinzin66/yop2d-moteur` (branch
 (Releases, fichier `Yop2D.apk`) : le bouton « Télécharger » du site et la recherche de mises à jour
 du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026).
 
+## YOPD S'APPELLE YOPNEXT (28/12/2026, décision de l'utilisateur ; essai 288, validé le 29/12)
+Tout nouveau texte écrit « YopNext » (13 langues). Les notes ci-dessous disent encore YopD : c'est la même appli. Ne pas confondre avec « Yop2D Next » (ancienne version de test).
+GARDÉ : les adresses `/yopd/` (l'appli les lit), les noms de fichiers et de scripts en minuscules. Une demande écrite AVANT le changement de nom et fusionnée après :
+lancer `python3 outils/renommer_yopnext.py`, puis `generer_yopd.py <clone>`, `generer_accueil.py`, `generer_llms_full.py`.
+Logo `yopd/logo_yopnext.png` (petit : barre du haut), icône `yopd/icone_yopnext.png` ; `logo_yopd.png` reste pour les anciens liens. RENOMME (accueil_yopd.py) = la phrase « YopNext s'appelait YopD »
+sous les boutons (hors fr / en PAS RELUE), à enlever quand les testeurs seront passés à YopNext.
+FICHIERS À PUBLIER dans les Releases de CE dépôt (remplace les noms donnés plus bas) : `YopNext.apk` (« latest », étiquette `yopnext-288`) et `YopNext-Windows.zip` (« pre-release », étiquette
+`yopnext-windows-36`). Les boutons acceptent aussi les anciens noms (`YopD.apk`, `YopD-Windows.zip`) et additionnent leurs téléchargements. PAS FAIT : les captures montrent encore « YopD ».
+
 ## DÉCISION DU 23/12/2026 : YOPD REMPLACE NEXT (et, petit à petit, Yop2D)
 Phrase de l'utilisateur : « YopD remplace Next. Et petit à petit va remplacer Yop2D. » Yop2D Next ne sortira pas : tout le nouveau travail
 est pour YOPD (`yopd/`). La décision du 02/12 ci-dessous est gardée pour mémoire.

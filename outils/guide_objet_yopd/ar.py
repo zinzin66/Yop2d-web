@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en arabe. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "إعدادات الكائن في YopD"
+"""Guide « Les réglages d'un objet » (YopNext), en arabe. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "إعدادات الكائن في YopNext"
 MENU = "إعدادات الكائن"
 SOUS_TITRE = "دليل · مع لقطات شاشة"
-DESCRIPTION = "نافذة «الإعدادات» في YopD، في 2D و3D: تغيير مكان الكائن وحجمه وصورته ولونه وشفافيته ومادته، وإضافة صوت محرك إليه."
+DESCRIPTION = "نافذة «الإعدادات» في YopNext، في 2D و3D: تغيير مكان الكائن وحجمه وصورته ولونه وشفافيته ومادته، وإضافة صوت محرك إليه."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ لبرنامج YopD ابتداءً من النسخة التجريبية 254. لقطات الشاشة بالإنجليزية."
-PIED = "YopD · إعدادات الكائن"
+DEPUIS = "ℹ️ لبرنامج YopNext ابتداءً من النسخة التجريبية 254. لقطات الشاشة بالإنجليزية."
+PIED = "YopNext · إعدادات الكائن"
 BLOCS = [
  ('h2', "ما فائدتها", 'but'),
  ('p', "لكل كائن في مشهدك إعداداته الخاصة: اسمه ومكانه وحجمه ومظهره وطريقة حركته. كل ذلك في نافذة **{N:Réglages}** على اليمين."),

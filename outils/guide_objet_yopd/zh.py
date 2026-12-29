@@ -1,11 +1,11 @@
-"""Guide « Les réglages d'un objet » (YopD), en chinois. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "YopD 中对象的设置"
+"""Guide « Les réglages d'un objet » (YopNext), en chinois. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "YopNext 中对象的设置"
 MENU = "对象设置"
 SOUS_TITRE = "教程 · 附截图"
-DESCRIPTION = "YopD 的“设置”窗口，2D 和 3D 都有：更改对象的位置、大小、图片、颜色、不透明度和材质，还能给它加上引擎声。"
+DESCRIPTION = "YopNext 的“设置”窗口，2D 和 3D 都有：更改对象的位置、大小、图片、颜色、不透明度和材质，还能给它加上引擎声。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD，测试版 254 起。截图为英语界面。"
-PIED = "YopD · 对象设置"
+DEPUIS = "ℹ️ 适用于 YopNext，测试版 254 起。截图为英语界面。"
+PIED = "YopNext · 对象设置"
 BLOCS = [
  ('h2', "有什么用", 'but'),
  ('p', "场景里的每个对象都有自己的设置：名字、位置、大小、外观、移动方式。全部都在右边的**{N:Réglages}**窗口里。"),

@@ -1,11 +1,11 @@
-"""Guide « Faire un beau titre » (YopD), en espagnol (mêmes blocs que fr.py)."""
+"""Guide « Faire un beau titre » (YopNext), en espagnol (mêmes blocs que fr.py)."""
 TITRE = "Hacer un título bonito para tu juego"
 MENU = "Títulos"
 SOUS_TITRE = "Guía · con capturas"
-DESCRIPTION = "En YopD, la herramienta Títulos convierte un texto en el logo de un juego: 12 modelos, paletas de colores, relieve, imágenes dentro de las letras y animaciones, sin ningún nodo."
+DESCRIPTION = "En YopNext, la herramienta Títulos convierte un texto en el logo de un juego: 12 modelos, paletas de colores, relieve, imágenes dentro de las letras y animaciones, sin ningún nodo."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para YopD, a partir de la versión de prueba 252. Las capturas están en francés."
-PIED = "YopD · la herramienta Títulos"
+DEPUIS = "ℹ️ Para YopNext, a partir de la versión de prueba 252. Las capturas están en francés."
+PIED = "YopNext · la herramienta Títulos"
 BLOCS = [
  ('h2', "Lo que vamos a hacer", 'but'),
  ('p', "La herramienta **{N:Titres}** convierte unas pocas palabras en un **verdadero título de juego**: letras de oro, de hielo o de llamas, con relieve, una sombra e incluso una animación. Todo se hace tocando, **sin ningún programa de dibujo**."),

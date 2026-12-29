@@ -1,14 +1,14 @@
-"""Guide « Retoucher une image » (YopD), en turc (mêmes blocs que fr.py)."""
-TITRE = "YopD'de bir resme rötuş yapmak"
+"""Guide « Retoucher une image » (YopNext), en turc (mêmes blocs que fr.py)."""
+TITRE = "YopNext'te bir resme rötuş yapmak"
 MENU = "Rötuş"
 SOUS_TITRE = "Kılavuz · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak. Burada kare kare piksel sanatı da çizebilirsin."
+DESCRIPTION = "YopNext'te Rötuş aracı bir resmin küçük kusurlarını motordan çıkmadan düzeltir: fazla bir çizgiyi silmek, arka planı saydam yapmak, bir ayrıntıyı yeniden boyamak, kırpmak, çevirmek, aydınlatmak. Burada kare kare piksel sanatı da çizebilirsin."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 279 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
-PIED = "YopD · Rötuş aracı"
+DEPUIS = "ℹ️ YopNext için, 279 numaralı deneme sürümünden itibaren. Ekran görüntüleri Fransızcadır."
+PIED = "YopNext · Rötuş aracı"
 BLOCS = [
  ('h2', "Ne işe yarar?", 'but'),
- ('p', "İçe aktarılan bir resimde çoğu zaman **küçük bir kusur** olur: fazla bir çizgi, dekoru kapatan beyaz bir arka plan, karakterin çevresinde boşluk, fazla koyu renkler. **{N:Retouche}** aracı bunu **YopD'nin içinde**, parmağınla düzeltir; çizim programı gerekmez."),
+ ('p', "İçe aktarılan bir resimde çoğu zaman **küçük bir kusur** olur: fazla bir çizgi, dekoru kapatan beyaz bir arka plan, karakterin çevresinde boşluk, fazla koyu renkler. **{N:Retouche}** aracı bunu **YopNext'in içinde**, parmağınla düzeltir; çizim programı gerekmez."),
  ('img', 'retouche_1.jpg', "{N:Retouche} aracı: solda resim, üzerinde 8 araçlı çubuk, sağda ayarlar"),
  ('tip', "Resmin arkasındaki gri damalı desen resme ait değildir: **saydam** olan yerleri gösterir. Oyunda o yerlerde dekor görünür."),
 

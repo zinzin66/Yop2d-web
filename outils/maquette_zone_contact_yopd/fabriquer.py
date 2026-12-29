@@ -1,4 +1,4 @@
-"""Maquette « Zone de contact » de YopD : met les images (packs CC0 du site) dans modele.html -> index.html."""
+"""Maquette « Zone de contact » de YopNext : met les images (packs CC0 du site) dans modele.html -> index.html."""
 import base64, json, pathlib
 ici = pathlib.Path(__file__).parent
 packs = ici.parent.parent / 'packs'

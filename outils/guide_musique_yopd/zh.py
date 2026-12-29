@@ -1,11 +1,11 @@
-"""Guide « Créer une musique » (YopD), en chinois simplifié (mêmes blocs que fr.py)."""
+"""Guide « Créer une musique » (YopNext), en chinois simplifié (mêmes blocs que fr.py)."""
 TITRE = "给你的游戏做音乐"
 MENU = "音乐"
 SOUS_TITRE = "指南 · 附截图"
-DESCRIPTION = "在 YopD 中，音乐工具让你不用懂任何乐理就能给游戏做音乐：摆放现成的音乐块，从 34 种乐器里挑选，或者让 YopD 帮你编一首曲子。"
+DESCRIPTION = "在 YopNext 中，音乐工具让你不用懂任何乐理就能给游戏做音乐：摆放现成的音乐块，从 34 种乐器里挑选，或者让 YopNext 帮你编一首曲子。"
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ 适用于 YopD 测试版 243 及以后。截图为法语界面。"
-PIED = "YopD · 音乐工具"
+DEPUIS = "ℹ️ 适用于 YopNext 测试版 243 及以后。截图为法语界面。"
+PIED = "YopNext · 音乐工具"
 BLOCS = [
  ('h2', "我们要做什么", 'but'),
  ('p', "**音乐**工具用来给你的游戏做音乐，**完全不用懂乐理**。一首曲子由现成的**音乐块**（旋律、和弦、低音、节奏）组成，一块挨一块地摆好，就像搭积木。每一行由一种**乐器**来演奏。"),
@@ -26,14 +26,14 @@ BLOCS = [
  ]),
  ('tip', "用**两根手指**在格子上滑动，可以移动和缩放。用一根手指在乐器那一列上滑动，可以上下滚动它。"),
 
- ('h2', "3. 让 YopD 来编曲", 'inventer'),
+ ('h2', "3. 让 YopNext 来编曲", 'inventer'),
  ('ol', [
   "点按**{N:Inventer...}**。",
   "选一种气氛：**{N:Joyeux}**、**{N:Calme}**、**{N:Mystère}**、**{N:Donjon}**、**{N:Pirate}**……",
   "音乐马上开始播放。**再点一次同一种气氛**，就会换一个新点子。",
   "听到喜欢的，就点按**{N:Garder celle-ci}**。",
  ]),
- ('img', 'musique_3.jpg', "{N:Inventer une musique}：选一种气氛，YopD 就会挑好音乐块和乐器"),
+ ('img', 'musique_3.jpg', "{N:Inventer une musique}：选一种气氛，YopNext 就会挑好音乐块和乐器"),
  ('p', "什么都不会丢：**↶**能把你之前的曲子找回来。"),
 
  ('h2', "4. 放一个音乐块", 'bloc'),
@@ -66,12 +66,12 @@ BLOCS = [
   "**{N:Défiler}**：手指会移动格子，而不是画音符。再点一次就可以继续画。",
   "**{N:Vider}**会擦掉这个音乐块里所有的音符。",
  ]),
- ('att', "如果一个音乐块在曲子里放了好几次，修改它的音符时，**所有地方**都会跟着变。这时 YopD 会让你选**{N:Seulement celui-ci}**。"),
+ ('att', "如果一个音乐块在曲子里放了好几次，修改它的音符时，**所有地方**都会跟着变。这时 YopNext 会让你选**{N:Seulement celui-ci}**。"),
 
  ('h2', "7. 生成声音，并在游戏里听到它", 'son'),
  ('ol', [
   "点按 **{N:Créer le son}**：会打开一个窗口，显示音乐的名称、时长和大小。",
-  "想改的话就修改**名称**，然后点按 **{N:Valider}**。然后 YopD 写入文件：只需几秒。",
+  "想改的话就修改**名称**，然后点按 **{N:Valider}**。然后 YopNext 写入文件：只需几秒。",
   "点按**{N:Musique de cette scène}**：打开着的场景就会播放这段音乐。",
  ]),
  ('img', 'musique_10.jpg', "{N:Créer le son} 窗口：名称，然后 {N:Valider} 或 {N:Annuler}"),

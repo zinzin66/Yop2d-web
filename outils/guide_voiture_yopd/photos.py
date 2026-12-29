@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Images de l'aide « Faire une voiture (3D) » (YopD), prises par le robot de YopD. Il faut YopD compilé pour ordinateur (outils_essai/controle/compiler.sh du dépôt yopd).
+"""Images de l'aide « Faire une voiture (3D) » (YopNext), prises par le robot de YopNext. Il faut YopNext compilé pour ordinateur (outils_essai/controle/compiler.sh du dépôt yopd).
     YOPD=<clone> YOPD_BIN=<fabrication>/bin SORTIE=<dossier> python3 photos.py   -> yopd/guides/img/voiture_1..4.jpg et la vignette du projet
     ... python3 photos.py projet   -> seulement le zip du projet en ligne"""
 import json, os, sys, zipfile
@@ -11,7 +11,7 @@ for d in ('controle', 'voiture'):
 import robot
 import creer_essai_voiture as g
 IMG = os.path.join(ICI, '../../yopd/guides/img')
-# Le post-it de la scène HUD (question de l'utilisateur, 28/12/2026 : « où sont les nœuds ? »). YopD ne montre pas les notes dans une scène 3D.
+# Le post-it de la scène HUD (question de l'utilisateur, 28/12/2026 : « où sont les nœuds ? »). YopNext ne montre pas les notes dans une scène 3D.
 NOTE = {
     "fr": "La voiture roule sans nœud !\nDans la scène Terrain, touche-la\net regarde son Comportement.",
     "en": "The car drives without nodes!\nIn the Terrain scene, tap it\nand look at its Behaviour.",
@@ -58,7 +58,7 @@ def jouer(t):
 
 
 def projet_en_ligne():
-    """Le même terrain, avec l'herbe et le post-it dans les 13 langues (textes.json, lu par ExemplesLanguesYop.inl de YopD). Changer le jeu = changer le numéro."""
+    """Le même terrain, avec l'herbe et le post-it dans les 13 langues (textes.json, lu par ExemplesLanguesYop.inl de YopNext). Changer le jeu = changer le numéro."""
     noms = next(q['nom'] for q in json.load(open(os.path.join(ICI, '../../yopd/projets.json'), encoding='utf-8'))['projets'] if q['id'] == 'essai_voiture')
     projet = json.loads(terrain())
     textes = {l: {'textes': {NOTE['fr']: t, projet['nom']: noms[l]}} for l, t in NOTE.items() if l != 'fr'}

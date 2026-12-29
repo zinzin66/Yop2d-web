@@ -1,11 +1,11 @@
-"""Guide « Boutons et interface » (YopD), en allemand. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Buttons, Schieberegler und Balken: die Oberfläche in YopD"
+"""Guide « Boutons et interface » (YopNext), en allemand. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Buttons, Schieberegler und Balken: die Oberfläche in YopNext"
 MENU = "Buttons und Oberfläche"
 SOUS_TITRE = "Anleitung · mit Screenshots"
-DESCRIPTION = "Oberflächen-Elemente in YopD platzieren und einstellen: Button mit Text, Schieberegler, Schalter, Fortschrittsbalken, ihre Farbe und ihr Stil, mit Screenshots."
+DESCRIPTION = "Oberflächen-Elemente in YopNext platzieren und einstellen: Button mit Text, Schieberegler, Schalter, Fortschrittsbalken, ihre Farbe und ihr Stil, mit Screenshots."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Für YopD, ab Testversion 254."
-PIED = "YopD · Buttons und Oberfläche"
+DEPUIS = "ℹ️ Für YopNext, ab Testversion 254."
+PIED = "YopNext · Buttons und Oberfläche"
 BLOCS = [
  ('h2', "Wozu das gut ist", 'but'),
  ('p', "Oberflächen-Elemente sind das, was der Spieler auf dem Bildschirm antippt oder liest: ein Button, ein Schieberegler, ein Lebensbalken, ein Zähler."),
@@ -40,7 +40,7 @@ BLOCS = [
  ('tip', "Auch der Joystick und der Aktionsknopf haben **{N:Style...}** (ab Testversion 260): Farben, Bild für Sockel und Kugel, Text und Bild des Buttons."),
 
  ('h2', "Den Joystick und die Buttons des Spielers ändern", 'hud'),
- ('p', "YopD zeigt von selbst einen Joystick und einen Sprung-Button. Für deine eigenen mach ein **HUD**: eine Szene, die über dem Spiel liegt."),
+ ('p', "YopNext zeigt von selbst einen Joystick und einen Sprung-Button. Für deine eigenen mach ein **HUD**: eine Szene, die über dem Spiel liegt."),
  ('img', 'interface_5.jpg', "Ein Joystick und zwei Buttons in unseren Farben, über einem 3D-Spiel"),
  ('ol', [
   "Erstelle eine **2D-Szene** (auch wenn dein Spiel in 3D ist) und nenne sie `HUD`.",
@@ -50,7 +50,7 @@ BLOCS = [
   "Füge in der Spielszene diese zwei Knoten hinzu:",
  ]),
  ('img', 'prendre/{langue}/hud.png', "Das HUD öffnet sich mit dem Spiel"),
- ('p', "Joystick und Button von YopD verschwinden: Deine ersetzen sie. Der Knoten **{N:Bouton appuyé}**, auf **{N:Action}** gestellt, startet, was du willst. Beispiel: [Ein Objekt aufheben und werfen](guide:prendre)."),
+ ('p', "Joystick und Button von YopNext verschwinden: Deine ersetzen sie. Der Knoten **{N:Bouton appuyé}**, auf **{N:Action}** gestellt, startet, was du willst. Beispiel: [Ein Objekt aufheben und werfen](guide:prendre)."),
  ('tip', "Setz auch die Punkte oder den Lebensbalken in dieses HUD: Sie bleiben auf dem Bildschirm."),
 
  ('h2', "Ein Schieberegler oder ein Balken", 'curseur'),

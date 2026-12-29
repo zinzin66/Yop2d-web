@@ -1,11 +1,11 @@
-"""Guide « Les variables » (YopD), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Variabel di YopD"
+"""Guide « Les variables » (YopNext), en indonésien. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Variabel di YopNext"
 MENU = "Variabel"
 SOUS_TITRE = "Panduan · dengan tangkapan layar"
-DESCRIPTION = "Membuat variabel di YopD untuk menghitung skor, nyawa, atau mengingat nama: variabel game, adegan, atau objek, dengan tangkapan layar."
+DESCRIPTION = "Membuat variabel di YopNext untuk menghitung skor, nyawa, atau mengingat nama: variabel game, adegan, atau objek, dengan tangkapan layar."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Untuk YopD, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
-PIED = "YopD · Variabel"
+DEPUIS = "ℹ️ Untuk YopNext, mulai versi uji 254. Tangkapan layar dalam bahasa Inggris."
+PIED = "YopNext · Variabel"
 BLOCS = [
  ('h2', "Untuk apa", 'but'),
  ('p', "Variabel adalah **kotak yang punya nama**, yang mengingat sebuah nilai saat permainan: skor, nyawa, kunci yang ditemukan, nama pemain. Node mengubah isinya."),
@@ -41,7 +41,7 @@ BLOCS = [
  ('img', 'variables_1.jpg', "Jendela {N:Variables}: milik game, lalu adegan, lalu objek yang dipilih"),
  ('ul', [
   "Sentuh sebuah variabel untuk mengubahnya. Jika kamu mengganti namanya, node ikut berubah sendiri.",
-  "**{N:Supprimer}** harus disentuh dua kali. YopD memberi tahu dulu berapa node yang memakainya.",
+  "**{N:Supprimer}** harus disentuh dua kali. YopNext memberi tahu dulu berapa node yang memakainya.",
  ]),
 
  ('h2', "Untuk satu objek saja", 'objet'),

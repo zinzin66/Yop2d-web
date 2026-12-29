@@ -1,11 +1,11 @@
-"""Guide « Zone de contact » (YopD), langue tr. Mise en forme : voir outils/generer_yopd.py."""
+"""Guide « Zone de contact » (YopNext), langue tr. Mise en forme : voir outils/generer_yopd.py."""
 TITRE = "Bir nesnenin temas alanını ayarlamak"
 MENU = "Temas alanı"
 SOUS_TITRE = "Rehber · ekran görüntüleriyle"
-DESCRIPTION = "YopD'de Temas alanı aracı, bir resmin diğerlerine gerçekten nerede değdiğini belirler: dikdörtgen, daire, otomatik kontur ya da elle konan noktalar. Çizimin çevresindeki boşlukta temas olmaz artık."
+DESCRIPTION = "YopNext'te Temas alanı aracı, bir resmin diğerlerine gerçekten nerede değdiğini belirler: dikdörtgen, daire, otomatik kontur ya da elle konan noktalar. Çizimin çevresindeki boşlukta temas olmaz artık."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ YopD için, 286 numaralı deneme sürümünden itibaren."
-PIED = "YopD · Temas alanı"
+DEPUIS = "ℹ️ YopNext için, 286 numaralı deneme sürümünden itibaren."
+PIED = "YopNext · Temas alanı"
 BLOCS = [
 
  ('h2', "Ne işe yarar", 'but'),
@@ -24,7 +24,7 @@ BLOCS = [
  ('ul', [
   "**{N:Rectangle}**: beyaz daireleri çek. **{N:Serrer sur le dessin}** hemen doğru boyutu verir.",
   "**{N:Rond}**: top ya da yuvarlak bir karakter için en iyi seçim.",
-  "**{N:Automatique}**: YopD çizimin konturunu izler, saydam kısmı almaz. **{N:Simple}**, **{N:Moyen}** ya da **{N:Précis}** inceliği ayarlar.",
+  "**{N:Automatique}**: YopNext çizimin konturunu izler, saydam kısmı almaz. **{N:Simple}**, **{N:Moyen}** ya da **{N:Précis}** inceliği ayarlar.",
   "**{N:À la main}**: noktaları kendin koyarsın.",
  ]),
  ('img', 'zone_2.jpg', "{N:Automatique} L biçimindeki çizimi izledi: boş köşe artık sayılmıyor"),
@@ -44,14 +44,14 @@ BLOCS = [
  ('p', "Alan resimle birlikte saklanır: onu gösteren bütün nesneler kullanır, bu **{N:Cette image partout}** seçeneğidir. Aracı bir nesneden açarsan **{N:Cet objet seulement}** seçebilirsin: diğerleri değişmez."),
 
  ('h2', "5. Oyunu başlatmadan denemek", 'essayer'),
- ('p', "**{N:Essayer}** düğmesine dokun, sonra turuncu topu çizimine sürükle: YopD değip değmediğini söyler. **{N:Faire tomber des balles}** topların üzerinde nasıl yuvarlandığını gösterir."),
+ ('p', "**{N:Essayer}** düğmesine dokun, sonra turuncu topu çizimine sürükle: YopNext değip değmediğini söyler. **{N:Faire tomber des balles}** topların üzerinde nasıl yuvarlandığını gösterir."),
  ('img', 'zone_4.jpg', "Turuncu top alanın üzerinde: değiyor"),
 
  ('h2', "Bilmende yarar var", 'savoir'),
  ('ul', [
   "**Platform karakteri**: daire ya da dikdörtgen daha iyidir. Hassas konturla küçük köşelere takılabilir.",
   "**Animasyonlu karakter**: tek bir alan bütün resimleri için geçerlidir.",
-  "**Yeni resim**: ilk kez koyduğunda YopD çizimin çevresine sıkı bir dikdörtgen yerleştirir. Projende zaten kullanılan resimler değişmez.",
+  "**Yeni resim**: ilk kez koyduğunda YopNext çizimin çevresine sıkı bir dikdörtgen yerleştirir. Projende zaten kullanılan resimler değişmez.",
   "**Parmak**: **{N:Au clic sur un objet}** her zaman resmin tamamında çalışır.",
  ]),
 

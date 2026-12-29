@@ -1,11 +1,11 @@
-"""Guide « Prendre, tenir et lancer un objet » (YopD), langue : en. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Pick up, hold and throw an object in YopD"
+"""Guide « Prendre, tenir et lancer un objet » (YopNext), langue : en. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Pick up, hold and throw an object in YopNext"
 MENU = "Pick up and throw an object"
 SOUS_TITRE = "Guide · with pictures"
-DESCRIPTION = "Pick up an object, hold it in the hand and lob it in YopD, in 2D, in 3D and in first person, with pictures of the nodes."
+DESCRIPTION = "Pick up an object, hold it in the hand and lob it in YopNext, in 2D, in 3D and in first person, with pictures of the nodes."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ For YopD, from build 280."
-PIED = "YopD · Pick up and throw an object"
+DEPUIS = "ℹ️ For YopNext, from build 280."
+PIED = "YopNext · Pick up and throw an object"
 BLOCS = [
  ('p', "The hero touches a ball: he picks it up. The player taps a button: the ball flies away. The method is the same in 2D and in 3D."),
  ('img', 'prendre_1.jpg', "In 2D: the ball in the hand, then thrown"),
@@ -29,7 +29,7 @@ BLOCS = [
  ('h2', "Throw in 2D", 'lancer-2d'),
  ('img', 'prendre/{langue}/lancer_2d.png', "A copy of the ball flies in front of the hero, and rises a little"),
  ('ul', [
-  "**{N:Bouton appuyé}**: YopD adds the **{N:Action}** button to the screen by itself. To change it, read [Buttons and interface](guide:interface#hud).",
+  "**{N:Bouton appuyé}**: YopNext adds the **{N:Action}** button to the screen by itself. To change it, read [Buttons and interface](guide:interface#hud).",
   "**{N:Tirer}**: the higher the speed, the further the ball goes.",
   "**{N:Pousser (angle, force)}**: `90` = upwards. The stronger the push, the higher the ball rises. For a straight throw, remove this node.",
   "**{N:Attendre}** then **{N:Donner un tag}**: after half a second, the ball can be picked up again.",

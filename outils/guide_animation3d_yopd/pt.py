@@ -1,14 +1,14 @@
-"""Guide « Animer un modèle 3D » (YopD), langue : pt. Mise en forme : voir outils/generer_yopd.py."""
-TITRE = "Animar um modelo 3D no YopD"
+"""Guide « Animer un modèle 3D » (YopNext), langue : pt. Mise en forme : voir outils/generer_yopd.py."""
+TITRE = "Animar um modelo 3D no YopNext"
 MENU = "Animação 3D"
 SOUS_TITRE = "Guia · com capturas de tela"
-DESCRIPTION = "Abrir um baú, fazer um robô acenar, mexer os braços de um personagem: a ferramenta Animação 3D do YopD anima um modelo 3D com o dedo, sem instalar mais nada."
+DESCRIPTION = "Abrir um baú, fazer um robô acenar, mexer os braços de um personagem: a ferramenta Animação 3D do YopNext anima um modelo 3D com o dedo, sem instalar mais nada."
 RETOUR = "← Yop2D"
-DEPUIS = "ℹ️ Para o YopD, a partir da versão de teste 267. As capturas estão em francês."
-PIED = "YopD · Animação 3D"
+DEPUIS = "ℹ️ Para o YopNext, a partir da versão de teste 267. As capturas estão em francês."
+PIED = "YopNext · Animação 3D"
 BLOCS = [
  ('h2', "Para que serve", 'but'),
- ('p', "Um modelo 3D costuma chegar parado. Com a ferramenta **{N:Animation 3D}**, você dá movimento a ele direto no YopD. Há 3 maneiras:"),
+ ('p', "Um modelo 3D costuma chegar parado. Com a ferramenta **{N:Animation 3D}**, você dá movimento a ele direto no YopNext. Há 3 maneiras:"),
  ('ul', [
   "**{N:Pièces}**: mover uma parte do modelo, como a tampa de um baú, uma porta ou uma roda.",
   "**{N:Squelette}**: dobrar os braços, as pernas ou a cabeça de um personagem que já tem ossos.",
@@ -31,7 +31,7 @@ BLOCS = [
   "**À esquerda**: a lista das peças ou dos ossos. Você também pode tocar na peça no modelo. Uma bola amarela mostra a escolhida.",
   "**No meio**: deslize o dedo para girar em volta do modelo.",
   "**À direita**: os controles da peça. A página **{N:Tourner}** inclina ou gira a peça; a página **{N:Déplacer, taille}** move, aumenta ou diminui.",
-  "**Embaixo**: os quadros-chave. Um quadro-chave é uma pose em um momento exato. O YopD calcula sozinho o movimento entre duas poses.",
+  "**Embaixo**: os quadros-chave. Um quadro-chave é uma pose em um momento exato. O YopNext calcula sozinho o movimento entre duas poses.",
  ]),
 
  ('h2', "Exemplo: um baú que se abre", 'coffre'),
