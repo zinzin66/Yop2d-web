@@ -14,6 +14,8 @@ ICI, `yopd/` est GELÉ : ses pages envoient vers le nouveau site ; `projets.json
 `outils/yopnext.py` = ce que le site de Yop2D dit de YopNext. TOUTES LES NOTES CI-DESSOUS sur `yopd/`, `outils/*_yopd*`, les aides et les Releases de YopD / YopNext sont de l'HISTOIRE :
 les mêmes règles valent dans le nouveau dépôt, avec les noms sans « _yopd » (`generer_yopd.py` -> `generer_site.py`, `yopd/projets.json` -> `enligne/projets.json`).
 
+CE QU'IL RESTE À FAIRE POUR YOPNEXT : `A_FAIRE.md` du dépôt privé `zinzin66/yopd`, seule liste à jour (31/12/2026). Les « à faire » sur YopD plus bas, `SORTIE_YOPD.md` et les `PROJET_*_YOPD.md` sont de l'histoire.
+
 ## YOPD S'APPELLE YOPNEXT (28/12/2026, décision de l'utilisateur ; essai 288, validé le 29/12)
 Tout nouveau texte écrit « YopNext » (13 langues). Les notes ci-dessous disent encore YopD : c'est la même appli. Ne pas confondre avec « Yop2D Next » (ancienne version de test).
 GARDÉ : les adresses `/yopd/` (l'appli les lit), les noms de fichiers et de scripts en minuscules. Une demande écrite AVANT le changement de nom et fusionnée après :

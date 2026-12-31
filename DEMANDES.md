@@ -1,14 +1,11 @@
 # Demandes des utilisateurs (Discord, testeurs)
 
 Liste à relire facilement. Le détail technique est dans le `CLAUDE.md` du moteur (dépôt privé `yop2d-moteur`).
-Mise à jour : 29/12/2026.
+Mise à jour : 31/12/2026.
 
-## YopNext (nouveau moteur) : demandes ouvertes
-Demandes d'un testeur sur PC (Windows 10 et 11, connaît Construct), 29/12/2026. Très content : planche découpée, sol solide et joueur de plateforme en 1 minute.
-Notées d'après les aides du site, sans lire le code : vérifier dans le dépôt privé `yopd` avant de construire.
-- [ ] **Vue d'ensemble des animations d'un personnage** : voir au même endroit toutes les animations d'un même héros (marche, saut, repos…). Aujourd'hui : Assets → dossier Animations, une ligne par animation, rangées sous le nom du personnage. Et une vignette fixe par animation dans le bandeau « + Ajouter » → Image → « Animations ». PAS URGENT (décision de l'utilisateur) : l'outil existe, il pourra au pire être amélioré, en pensant au téléphone (peu de place). Noté dans `ANIMATION.md` du dépôt yopd.
-- [ ] **Retouche / Pixel art sur PC : clic droit = gomme** (même testeur, 29/12/2026) : dessiner avec le clic gauche, effacer avec le clic droit, sans changer d'outil. Rien n'en parle dans les aides ; vérifier dans le code ce que fait le clic droit dans cet outil. Proposition : la gomme prend la taille du pinceau, et l'outil choisi ne change pas quand on relâche. Petit chantier (avis de Claude). Une fois fait : l'ajouter aux aides « Retouche » et « PC » (13 langues).
-- [ ] **Outil tileset (décor 2D case par case)** : choisir une planche de carreaux (herbe, terre, mur…), la découper, puis peindre le décor au doigt ou à la souris (pinceau, rectangle, gomme), avec des carreaux solides. Aujourd'hui : la grille aimantée existe seulement en 3D (aide « Construire avec la grille (3D) »). À lui demander : jeu de plateforme ou vu de dessus ? Gros chantier : faire une maquette avant.
+## YopNext (nouveau moteur)
+Sa liste est dans SON dépôt privé : `A_FAIRE.md` (31/12/2026). Ne plus rien noter ici pour YopNext.
+Les 3 demandes du 29/12/2026 (testeur sur PC) y sont : clic droit = gomme (FAIT, version 304), outil tileset (à faire), vue d'ensemble des animations (pas urgent).
 
 ## Encore ouvert
 - **Abandon d'Android 7 (décision du 05/11/2026)** : trop lent pour un moteur avec des effets, aucun testeur ne l'a. Côté moteur : `minSdk` 26 dans le même build que PostHog (consignes dans `Doc/STATISTIQUES_POSTHOG.md`, dépôt privé). Les joueurs sur Android 7 gardent leur version actuelle, sans nouvelles mises à jour. **Côté site, À FAIRE LE JOUR DE LA PUBLICATION** (pas avant, car la version Play actuelle accepte encore Android 7) : remplacer « Android 7+ » par « Android 8+ » dans l'accueil (`outils/accueil/<langue>.json`, 9 langues, et `generer_accueil.py`), les FAQ, `llms.txt` (relancer `generer_accueil.py`), la page testeurs, `CLAUDE.md` (« Faits à respecter ») ; et, à la main par l'utilisateur : fiche Google Play et page itch.io. Publier la mise à jour avec un **déploiement progressif** (20 à 50 % des joueurs puis 100 %) et regarder *Android vitals* de la console.
