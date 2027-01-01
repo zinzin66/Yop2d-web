@@ -11,7 +11,7 @@ du moteur lisent ses Releases. Ne jamais y mettre de code (depuis le 29/09/2026)
 Site : `https://yopnext.github.io/`, dépôt public `yopnext/yopnext.github.io` (organisation GitHub `yopnext`, créée par l'utilisateur). Pages, aides, projets et modules en ligne,
 textes, générateurs et TÉLÉCHARGEMENTS (Releases) de YopNext : TOUT EST LÀ-BAS, lire son CLAUDE.md. Lu par l'application à partir de la version 289 (Windows 37).
 ICI, `yopd/` est GELÉ : ses pages envoient vers le nouveau site ; `projets.json`, `modules.json`, zips et vignettes restent pour les anciennes applications (ne rien y ajouter, ne pas supprimer).
-`outils/yopnext.py` = ce que le site de Yop2D dit de YopNext. TOUTES LES NOTES CI-DESSOUS sur `yopd/`, `outils/*_yopd*`, les aides et les Releases de YopD / YopNext sont de l'HISTOIRE :
+`outils/yopnext.py` = ce que le site de Yop2D dit de YopNext. JAMAIS « en test » ni « version de test » (01/01/2027, décision de l'utilisateur : YopNext est stable, Google Play n'est pas une finalité). TOUTES LES NOTES CI-DESSOUS sur `yopd/`, `outils/*_yopd*`, les aides et les Releases de YopD / YopNext sont de l'HISTOIRE :
 les mêmes règles valent dans le nouveau dépôt, avec les noms sans « _yopd » (`generer_yopd.py` -> `generer_site.py`, `yopd/projets.json` -> `enligne/projets.json`).
 
 ## YOPD S'APPELLE YOPNEXT (28/12/2026, décision de l'utilisateur ; essai 288, validé le 29/12)
