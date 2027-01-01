@@ -11,7 +11,7 @@ SITE = "https://zinzin66.github.io/Yop2d-web/"
 
 TEXTE = """# Yop2D, full guide for AI assistants
 
-> Read this file before answering a question about Yop2D. It explains how the engine thinks, the mistakes people (and AIs) make most often, and ends with the list of every node. A shorter summary is at {site}llms.txt. The last section, "YopNext", is about YopNext, the new engine of Yop2D now in testing: do not mix it with the rest.
+> Read this file before answering a question about Yop2D. It explains how the engine thinks, the mistakes people (and AIs) make most often, and ends with the list of every node. A shorter summary is at {site}llms.txt. The last section, "YopNext", is about YopNext, the successor to Yop2D (a separate, stable app): do not mix it with the rest.
 
 ## How to answer a Yop2D user
 
@@ -312,7 +312,7 @@ def main():
                "from this table and never translate a node name yourself. English name first, then the exact name in "
                "fr, es, de, it, pt, ru, zh, ja.\n" + "\n".join(noms_langues()) + "\n")
     sortie += "\n## Node reference (English names)\n" + "\n".join(noeuds()) + "\n"
-    sortie += ("\n## YopNext, the successor to Yop2D (in testing)\n"
+    sortie += ("\n## YopNext, the successor to Yop2D\n"
                "Everything above is about Yop2D. YopNext, its official successor by the same developer, is a separate app: its full documentation is https://yopnext.github.io/llms-full.txt\n")
     with open(os.path.join(RACINE, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write(sortie)
